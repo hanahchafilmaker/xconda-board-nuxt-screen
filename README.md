@@ -29,11 +29,61 @@ npm run build
    (`app/stores/example.ts`는 참고용 예시입니다. 필요 없으면 지우세요.)
 4. 공용 스타일은 `app/assets/css/main.css` 에 둡니다.
 
-## 계산 로직 재사용하기
+## 계산 로직 — 이식 완료 (`shared/blocking-core/`, 2026-12-06)
 
-화면과 무관한 순수 계산(좌석 고르기, 가구 개수, 프롬프트 문장 등)은
-이 스켈레톤에 다시 만들지 말고 `packages/blocking-core`(`@xconda/blocking-core`)에서
-가져와 쓰세요. DOM·보드 상태를 쓰지 않는 순수 함수만 담긴 꾸러미입니다.
+`xconda-board` 레포의 `packages/blocking-core` **0.3.1**
+(커밋 `9c9c3642589d9363c25e04341f93f523e24c96d2`)을 이 스켈레톤의
+`shared/blocking-core/`로 TypeScript로 이식했습니다. 원본 JS의 동작을
+그대로 옮긴 순수 계산만 있고, Vue/Pinia import는 없습니다.
+
+이식한 것 (`shared/blocking-core/index.ts`가 타입 있는 공개 표면):
+
+- 좌석·동선: `resolveFacingSeats`, `normalizeTimeline`, `propKindOf`,
+  `actionVerbKind`, `seatBindingAt`, `planSeatApproaches`, `planStretchFastWalks`
+- 움직임 숫자: `GAIT`, `strideLengthM`, `strideRatioAt`, `gaitPhaseAt`,
+  `humanoidGaitAngles`, `naturalGaitAngles`, `idleOffsets`, `poseBlendAt`,
+  `poseNameOf`, `FOOT_LOCK`, `footLockMode`, `footLockPre`, `footLockPost`
+- 가구: `presetFurnitureCounts`, `trimPresetToCounts`
+- Seedance 프롬프트: `promptForSource`, `mannequinPromptLines`,
+  `personImageTags`, `PROMPT_SOURCE_ARMS`, `editIntentWarnings`,
+  `cutRuleWarnings`, `CUT_RULES`, `promptCompiler`(`compile` 포함)
+- 그 외 순수 헬퍼(상위 꾸러미 공개 표면 밖이라 `index.ts` 하단 "Extras"로
+  따로 표기): `poseAt`, `openingAt`, `planStandUps`, `standUpEase`,
+  `assignSeatSlots`, `slotOffset`, `gaitAmplitudeDeg`, `motionIdOf`,
+  `motionLocalSec`, `motionBlendWeight`, `effectiveMotionWeight`,
+  `motionSampleAt`, `SEEDANCE_INPUT_LIMITS`, `collectReferenceTags`,
+  `parseReferenceTag`, `formatReferenceTag`, `kindOfSlot`, `promptTimeSpan`,
+  `rebasePromptTimes`, `splitReferenceHeader`, `selectReferenceHeader`,
+  `promptReferenceRows`, `nextPromptVideoTag`, `timingReferencePromptLine`
+
+Vue에서 쓰는 법:
+
+```ts
+import { resolveFacingSeats, promptCompiler } from '#shared/blocking-core'
+// 또는
+const core = useBlockingCore() // app/composables/useBlockingCore.ts
+```
+
+검증: `node test/blocking-core.test.mjs` — 원본 JS와 이식본을 같은 입력으로
+비교하는 차이 테스트 41건 통과(좌석 마주 앉히기·가구 개수·프롬프트·컷 경고·
+동선·걷기 속도·디딘 발 고정·보행 수학·컴파일러 포함). `npm run build`도 통과.
+
+### 일부러 안 가져온 것
+
+- DOM·UI 로직: `js/ui/`(33개), `js/timeline/`, `js/flow/` — 화면·이벤트 결합
+- three.js 3D: `js/viewer/`(22개) — `ops-motion.js`는 순수 숫자 부분(보행·
+  발 고정·포즈 블렌드)만 가져오고 본 드라이버·IK·GLTF는 제외
+- 물리 엔진: `js/physics/`(rapier), `js/mocap/`
+- FlexBoard 연동: `js/flex/`(6개), `js/io/`(20개), `js/llm/`, `js/media/`
+- 나머지 `js/core/`·`js/prompt/`·`js/motion/`·`js/video/`·`js/report/`·
+  `js/vendor/` — AI API·파일 형식·모션 클립·서버 결합. 단, 컴파일러가
+  안에서 쓰는 순수 의존성 3개(`shot_intent_resolver`, `motion-vocabulary`,
+  `actor-identity`)만 내부 모듈로 함께 이식했습니다.
+- `packages/blocking-core`의 조립 함수(`buildCutPackages`, `planParts`,
+  `buildRequest` 등)는 API·파일 조립이라 제외 — 경고·태그·시간 헬퍼만
+  가져왔습니다.
+
+자세한 파일별 출처는 `shared/blocking-core/README.md`를 참고하세요.
 
 ## 하지 말 것
 
