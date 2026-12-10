@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite'
 import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
@@ -7,6 +8,22 @@ export default defineNuxtConfig({
   // 나중에 필요하면 ssr: true 로 뒤집으면 된다.
   ssr: false,
   devtools: { enabled: false },
-  modules: ['@pinia/nuxt'],
-  css: ['~/assets/css/main.css'],
+  modules: ['@pinia/nuxt', 'shadcn-nuxt'],
+  css: ['~/assets/css/tailwind.css', '~/assets/css/main.css'],
+  vite: {
+    plugins: [
+      tailwindcss(),
+    ],
+  },
+  shadcn: {
+    /**
+     * Prefix for all the imported components.
+     * '' = <Button> 처럼 이름 그대로 씀 (UiButton 아님).
+     */
+    prefix: '',
+    /**
+     * Directory that the components live in.
+     */
+    componentDir: '@/components/ui',
+  },
 })

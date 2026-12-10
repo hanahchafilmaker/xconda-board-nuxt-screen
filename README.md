@@ -29,6 +29,31 @@ npm run build
    (`app/stores/example.ts`는 참고용 예시입니다. 필요 없으면 지우세요.)
 4. 공용 스타일은 `app/assets/css/main.css` 에 둡니다.
 
+## UI 컴포넌트 (shadcn-vue)
+
+이 레포의 UI 라이브러리는 shadcn-vue입니다. 컴포넌트 소스가 레포 안에 직접 들어 있습니다
+(패키지에서 가져오는 방식이 아니라, 필요할 때 파일을 직접 고치는 방식입니다).
+
+- 컴포넌트: `app/components/ui/<이름>/` — 지금은 Button, Card, Input, Dialog 4개
+- 유틸: `app/lib/utils.ts` (`cn()` — 클래스 합치기)
+- 테마: `app/assets/css/tailwind.css` (neutral 기본 색, CSS 변수 방식, 라이트/다크 토큰 포함)
+- 설정: `components.json`, `nuxt.config.ts`의 `shadcn` 항목
+- 확인용 페이지: `/ui-kit` (`app/pages/ui-kit.vue`)
+
+사용법 — import 없이 바로 쓰면 됩니다 (shadcn-nuxt 모듈이 auto-import합니다):
+
+```vue
+<template>
+  <Button variant="outline">버튼</Button>
+</template>
+```
+
+새 컴포넌트 추가:
+
+```bash
+npx shadcn-vue@latest add <이름>
+```
+
 ## 하지 말 것
 
 - 운영 레포(`Cubeberry-Xconda/xconda-fullstack`)의
