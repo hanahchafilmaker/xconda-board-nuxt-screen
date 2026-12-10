@@ -65,6 +65,7 @@
 <button class="btn btn-dark" style="flex:1;justify-content:center;min-height:40px">로그인</button>
 <button class="btn btn-yellow" style="flex:1;justify-content:center;min-height:40px">가입하기</button>
 </div>
+<button class="btn btn-yellow" style="display:flex;width:100%;justify-content:center;align-items:center;min-height:40px;margin-bottom:12px">AI에게 제작 맡기기</button>
 <nav>
 <details open>
 <summary style="display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:15px;cursor:pointer;list-style:none">스튜디오 <span aria-hidden="true">⌃</span></summary>

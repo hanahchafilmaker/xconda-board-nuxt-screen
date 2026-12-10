@@ -1,505 +1,481 @@
-<!-- 27 PC · 튜토리얼 · 영상 생성 버튼 — source: parts/screens-26-30.html — Figma 1208_대표공지_VIVE_AI, static mock UI (no logic, no API). Text kept exactly as designed. -->
+<!-- 27 PC · 튜토리얼 · 영상 생성 버튼 — Figma 1208_대표공지_VIVE_AI 1:15353 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. -->
 <template>
-<section id="screen-27" class="screen" data-title="27 PC · 튜토리얼 · 영상 생성 버튼" style="max-width:1280px;margin:0 auto;background:#0e0e10;color:#ececee;font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.5;border-bottom:1px solid #2a2a2e">
-
-<header style="display:flex;align-items:center;gap:6px;padding:12px 20px;border-bottom:1px solid #2a2a2e;background:#0e0e10;flex-wrap:wrap">
-  <div class="img-ph" style="width:113px;height:24px">Xconda 로고</div>
-  <button class="btn">• 스튜디오 ▾</button>
-  <button class="btn">이미지 ▾</button>
-  <button class="btn">영상 ▾</button>
-  <button class="btn">오디오</button><button class="btn">커뮤니티</button>
-  <button class="btn">AI에게 물어보기</button>
-  <span style="flex:1"></span>
-  <button class="btn">🧭 페이지 네비게이션</button>
-  <button class="btn">🌐 KO</button>
-  <button class="btn">프로젝트 <span class="chip">29</span></button>
-  <button class="btn">새 소식</button>
-  <span style="padding:6px 8px">✦ 52,587</span>
-  <button class="btn" style="border-radius:50%;width:34px;height:34px;padding:0">J</button>
-</header>
-
-<div style="display:flex">
-  
-<nav style="width:206px;flex:none;padding:12px 10px;border-right:1px solid #2a2a2e">
-  <input placeholder="메뉴 찾기" style="width:100%;box-sizing:border-box;padding:7px 10px;background:#161618;border:1px solid #2a2a2e;border-radius:8px;color:#ececee;margin-bottom:6px">
-  <div class="muted" style="font-size:12px;padding:14px 8px 6px">홈</div>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">홈</button>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">프로젝트 <span class='chip'>29</span></button>
-  <div class="muted" style="font-size:12px;padding:14px 8px 6px">스튜디오</div>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">어떻게 시작할까요?</button>
-  <div class="muted" style="font-size:12px;padding:14px 8px 6px">인물·공간 준비</div>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">Turn</button>
-  <div class="muted" style="font-size:12px;padding:14px 8px 6px">연출 — 둘 중 하나</div>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">Flex Board</button>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">Blocking Board</button>
-  <div class="muted" style="font-size:12px;padding:14px 8px 6px">이미지</div>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">이미지 생성</button>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">이미지 업스케일</button>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">배경 지우기</button>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">옷 바꾸기</button>
-  <div class="muted" style="font-size:12px;padding:14px 8px 6px">영상</div>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">영상 생성</button>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">립싱크</button>
-  <div class="muted" style="font-size:12px;padding:14px 8px 6px">오디오 · 커뮤니티</div>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">오디오</button>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">커뮤니티</button>
-  <button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:2px">전체 도구 보기</button>
-  <button class="btn" style="margin-top:16px">« 메뉴 접기</button>
-</nav>
-  <main style="flex:1;min-width:0;padding:0 28px 28px;position:relative">
-    <div style="display:flex;align-items:center;gap:10px;padding:24px 0 0">
-      <span class="muted">만들기 / 영상 생성</span>
-      <button class="btn btn-outline">▶ 사용법 따라 하기</button>
-    </div>
-    <h1 style="font-size:28px;margin:14px 0 0;color:#ececee">영상 생성</h1>
-    
-    <div style="display:flex;gap:24px;align-items:flex-start">
-<div style="width:520px;flex:none">
-  <div style="font-size:15px;font-weight:700;margin:18px 0 6px">모델</div>
-  <button class="btn btn-outline" style="width:100%;text-align:left;padding:10px 14px">Seedance 2.5 · 최대 30초 · 1080p <span style="float:right">▾</span></button>
-  <div style="display:flex;gap:4px;margin-top:14px;flex-wrap:wrap">
-    <button class="btn btn-dark">글</button><button class="btn">첫/끝 프레임</button><button class="btn">레퍼런스</button><button class="btn">편집</button><button class="btn">늘리기</button>
-    <span class="muted" style="font-size:13px">· 480p~1080p · 4~30초 · 초안 지원</span>
-  </div>
-  <div class="muted" style="font-size:13px;margin-top:6px">참조: 이미지 30 · 영상 10 · 오디오 10 (최대 50개)</div>
-  <div style="font-size:15px;font-weight:700;margin:18px 0 6px">모드</div>
-  <div style="display:flex;gap:6px">
-    <button class="btn btn-outline" style="flex:1;padding:12px 4px">Text to Video</button>
-    <button class="btn" style="flex:1;padding:12px 4px">Image to Video</button>
-    <button class="btn" style="flex:1;padding:12px 4px">Reference to Video</button>
-    <button class="btn" style="flex:1;padding:12px 4px">Edit Video</button>
-    <button class="btn" style="flex:1;padding:12px 4px">Extend Video</button>
-  </div>
-  <div class="card" style="margin-top:14px;padding:14px">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <b>Reference to Video 입력</b><span class="muted">0 / 30장</span>
-      <button class="btn">에셋 관리 ›</button>
-    </div>
-    <div style="display:flex;gap:8px;margin-top:12px">
-      <button class="btn btn-outline" style="flex:1;height:104px">+ @Image1<br><span class="chip">필수</span></button>
-      <button class="btn" style="flex:1;height:104px">+ @Image2 선택</button>
-      <button class="btn" style="flex:1;height:104px">+ @Image3 선택</button>
-      <button class="btn" style="flex:1;height:104px">+ @Image4 선택</button>
-    </div>
-    <p class="muted" style="font-size:13px;margin:10px 0 0">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다.</p>
-  </div>
-  <div style="display:flex;align-items:center;gap:8px;margin-top:16px">
-    <b style="font-size:15px">프롬프트</b><span class="muted" style="font-size:13px">@를 치면 내 에셋을 불러와요</span>
-    <span style="flex:1"></span>
-    <button class="btn">A−</button><span class="muted">13px</span><button class="btn">A+</button>
-  </div>
-  <textarea style="width:100%;box-sizing:border-box;height:110px;margin-top:8px;padding:10px;background:#161618;border:1px solid #2a2a2e;border-radius:8px;color:#ececee;font-size:13px;line-height:1.5;resize:vertical">Family commercial, everyone in the right seat, 10 seconds, one continuous shot.
-
-Setup. 16:9, 10 seconds, real-time speed, one continuous shot with no cuts. References: @Image1 is the house, driveway and car seen from across the street, @Image2 is the dad, @Image3 is the mom, @Image4 is the son, @Image5 is the baby, @Image6 is the baby car seat.
-
-Characters. The dad is a man in his early forties with short brown hair, a light stubble and a calm, friendly face. He wears an olive green cotton jacket over a plain white T-shirt, dark blue jeans and white sneakers. The mom is a woman in her late thirties with dark hair tied back in a low ponytail. She wears a cream knit cardigan over a light blue striped shirt, beige trousers, a small brown crossbody bag and white sneakers. The son is about six years old, with short light brown hair. He wears a navy and red windbreaker, beige shorts and navy sneakers. The baby is about nine months old, in a soft yellow one-piece with a small pink hair clip and a light blue pacifier. Keep every face, hairstyle and outfit exactly the same from the first frame to the last frame.
-
-Location. A quiet suburban street on a clear Saturday morning in early summer. A modern two-story house with dark gray panel siding, warm wood trim around the windows, a white front door, a few concrete steps and a flat overhang above the entrance. A narrow flower bed runs along the front wall. On the right side of the house there is an open carport, and a dark gray mid-size SUV is parked on the concrete driveway with its nose pointing toward the street. A young tree with a thin trunk stands on the left side of the lawn, and a white neighbor house with a tall green tree is visible on the right. The lawn is freshly cut and bright green. The sky is pale blue with almost no clouds.
-
-Action, moment by moment.
-
-From 0.0 to 1.0 seconds: The family is already close to the car. The dad stands at the back of the car near the carport, holding the baby upright against his chest with both arms; the baby has the pacifier in her mouth. The mom stands in the middle of the path between the steps and the driveway, in front of the flower bed. The son is right behind her, about seventy centimeters toward the steps. The dad is smiling and relaxed. The camera is placed across the street, at eye level, looking at the front right corner of the car and the house behind it, and it stays completely still for the whole shot.
-
-From 1.0 to 2.0 seconds: The mom and the son start walking across the edge of the lawn toward the passenger side of the car. The son walks right next to his mom, holding the strap of her bag. The dad turns and walks around the back of the car toward the driver&#x27;s side, carrying the baby carefully.
-
-From 2.0 to 3.0 seconds: The mom reaches the front passenger door, takes the handle with her right hand and opens it. The door swings outward toward the camera, and the open door forms a narrow V-shaped gap with the body of the car. The son stops at the rear passenger door right behind her.
-
-From 3.0 to 4.0 seconds: The son opens the rear passenger door himself, pulling it with both hands. He turns sideways and steps into the gap between the door and the car, then climbs up onto the rear seat and sits behind his mom&#x27;s seat. Part of his body is hidden by the door panel and the front seat, but his head and shoulders stay visible through the window.
-
-From 4.0 to 5.0 seconds: The mom turns sideways, steps into the gap between her open door and the car, lowers herself into the front passenger seat and pulls her legs in. On the far side of the car, the dad reaches the rear door behind the driver&#x27;s seat and opens it. Only his head and shoulders are visible above the roof line of the car.
-
-From 5.0 to 6.0 seconds: The dad leans into the rear door and lowers the baby into the gray car seat behind the driver&#x27;s seat. His upper body disappears for a moment behind the car, then he straightens up again. Inside the car, the front seats hide the baby seat, so the baby is not visible from this angle, which is correct and expected.
-
-From 6.0 to 7.0 seconds: The mom pulls her door closed. The son pulls his door closed. Both doors shut with a firm, solid thud one after another. The dad closes the rear door on his side and walks toward the driver&#x27;s door.
-
-From 7.0 to 8.5 seconds: The dad opens the driver&#x27;s door. His head and shoulders are visible over the roof as he turns sideways, steps into the gap and lowers himself into the driver&#x27;s seat. Through the windshield we can see him settle in behind the steering wheel.
-
-From 8.5 to 10.0 seconds: The dad closes the driver&#x27;s door. Through the windows we can see the whole family seated correctly: dad behind the wheel, mom in the front passenger seat, the son behind his mom. The car sits still in the sunlight. Hold on this calm, finished picture until the end of the shot.
-
-Light and look. Soft, bright morning sunlight comes from the upper left, so the front of the house is evenly lit and the shadows on the driveway are short and slightly soft. Colors stay natural and true to life: the green of the lawn is fresh but not oversaturated, the skin tones are warm and healthy, and the dark gray car keeps clear reflections of the sky and trees on its windows and paint. The image looks like it was filmed on a real camera with a natural lens, with a gentle depth of field where the family is sharp and the far background is only slightly softer. There is no visible grain, no color filter and no stylized look.
-
-Sound. Only natural sounds from the scene and the spoken lines. Birds in the trees, a light breeze moving the leaves, footsteps on concrete and grass, the click of each car door handle, the heavier thud of each door closing, the soft rustle of clothes, and the faint sound of a car passing far away on another street. There is no background music, no score, no humming and no sound effects that are not part of the scene.
-
-Camera notes. Keep the camera height and lens the same for the whole shot unless a cut is described. Do not add zooms, dolly moves or shakes that are not written here. Keep the horizon level. Keep the whole car inside the frame in the outside shots, with some lawn in front of it and the roof line of the house above it.
-
-Performance notes. Everyone moves at a normal real-life speed, not slow motion and not sped up. People keep breathing and blinking, and their clothes move naturally when they walk and sit. Hands touch handles and doors properly; nobody passes through a door or a seat. When a line is spoken, the mouth moves only during the line and closes right after.
-
-Consistency notes. The car keeps the same color, shape and position on the driveway from start to finish. The house, trees and neighbor house do not move or change. The light direction stays the same. Nobody new appears in the scene, and nobody disappears unless they get into the car.
-
-Things to avoid. No text, captions, logos or watermarks on screen. No extra people walking in the background. No other cars parked in front of the house. No change of weather or time of day. No cartoon look, no 3D render look and no game graphics look. The final result should look like real footage from a family commercial filmed on a real street.
-
-Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.
-
-Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.
-
-Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.
-
-Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.
-
-Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.
-
-Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.
-
-Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.
-
-Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</textarea>
-  <p class="muted" style="font-size:13px">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p>
-  <div style="display:flex;gap:6px;align-items:center;margin-top:12px;flex-wrap:wrap">
-    <button class="btn btn-outline">Draft</button>
-    <button class="btn">480p 🔒</button>
-    <button class="btn">16:9 ▾</button>
-    <button class="btn">5초 ▾</button>
-    <button class="btn">🔊 소리 켬</button>
-  </div>
-  <div class="card" style="margin-top:14px;padding:12px 14px">
-    <b>생성 전 점검</b>
-    <div style="margin-top:8px">✕ 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요 <button class="btn btn-outline">추가하러 가기 →</button></div>
-    <div style="margin-top:8px;color:#ff8f9d">{`✕ 프롬프트가 가리키는 레퍼런스 칸이 비어 있어요 `} <span class="chip">@Image1</span>, <span class="chip">@Image2</span>, <span class="chip">@Image3</span>, <span class="chip">@Image4</span>, <span class="chip">@Image5</span>, <span class="chip">@Image6</span></div>
-    <div style="margin-top:8px">✓ Draft 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</div>
-    
-    <div class="muted" style="margin-top:8px">생성이 꺼진 이유 · 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</div>
-  </div>
-  <div class="card" style="margin-top:14px;padding:12px 14px;display:flex;gap:10px;align-items:center">
-    <span>저장 위치</span><b>안3 가족 SUV 광고 › 집 앞 → 차 안</b>
-    <span style="flex:1"></span><button class="btn">바꾸기</button>
-  </div>
-  <div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-    <span>Draft · 5초 · 480p · 예상 차감 <b>205</b> 크레딧</span>
-  </div>
-  <div class="muted" style="font-size:13px;margin-top:6px">1080p 최종은 결과 카드에서 따로 · 1,130 크레딧</div>
-  <div style="margin-top:12px"><button class="btn btn-yellow" style="width:100%;padding:12px;font-size:15px">생성&nbsp;&nbsp;<span style="font-weight:400">○○ 크레딧</span></button></div>
-  <div style="display:flex;justify-content:space-between;margin-top:12px">
-    <button class="btn">🔔 끝나면 알림</button><span class="muted">잔액 52,587</span>
-  </div>
-</div>
-<div style="flex:1;min-width:320px">
-  <div style="display:flex;align-items:center;gap:10px;margin:18px 0 10px">
-    <b style="font-size:15px">생성 기록 · 5개</b><span style="flex:1"></span>
-    <span class="muted">레퍼런스 크기</span>
-    <input type="range" value="28" style="width:120px">
-  </div>
-  
-<div class="card" style="padding:14px;margin-bottom:16px">
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <div style="flex:1;min-width:280px"><div class="img-ph" style="aspect-ratio:16/9">영상 · G1 파트1 4차 — 잘못 탄 가족 (1080p 최종)</div></div>
-    <div style="flex:1;min-width:280px">
-      <div style="display:flex;align-items:center;gap:6px">
-        <b style="font-size:15px">G1 파트1 4차 — 잘못 탄 가족</b><button class="btn">✎</button>
-        <span style="flex:1"></span>
-        <button class="btn btn-outline">480p 초안</button>
-        <button class="btn">1080p 최종</button>
-        <button class="btn">＋</button><button class="btn">★</button>
-      </div>
-      <p class="muted" style="font-size:13px;margin:8px 0">📄 안3가족SUV광고_EP01_S01_C1_1080p.mp4</p>
-      <p class="muted" style="font-size:13px;margin:0">Seedance 2.5 · Reference to Video · 10,214자 · 11월 10일 14:02 시작 · 1분 48초</p>
-      <div style="margin:8px 0"><button class="btn">A−</button> <span class="muted">12.5px</span> <button class="btn">A+</button></div>
-      <div style="max-height:100px;overflow:hidden;font-size:13px;line-height:1.55;color:#cfcfd5"><p style="margin:0 0 10px">Family commercial, wrong seats, 8 seconds, one hard cut at 5.5 seconds.</p>
-<p style="margin:0 0 10px">Setup. 16:9, 8 seconds, real-time speed. The first part (0 to 5.5 seconds) is a wide shot outside the house, and the second part (5.5 to 8 seconds) is inside the car. References: <span class="chip">@Image1</span> is the house and driveway, <span class="chip">@Image2</span> is the car interior seen from the passenger seat, <span class="chip">@Image3</span> is the rear seat with the baby car seat, <span class="chip">@Image4</span> is the dad, <span class="chip">@Image5</span> is the mom, <span class="chip">@Image6</span> is the son, <span class="chip">@Image7</span> is the baby, <span class="chip">@Image8</span> is the baby car seat and the pacifier.</p>
-<p style="margin:0 0 10px">Characters. The dad is a man in his early forties with short brown hair, a light stubble and a calm, friendly face. He wears an olive green cotton jacket over a plain white T-shirt, dark blue jeans and white sneakers. The mom is a woman in her late thirties with dark hair tied back in a low ponytail. She wears a cream knit cardigan over a light blue striped shirt, beige trousers, a small brown crossbody bag and white sneakers. The son is about six years old, with short light brown hair. He wears a navy and red windbreaker, beige shorts and navy sneakers. The baby is about nine months old, in a soft yellow one-piece with a small pink hair clip and a light blue pacifier. Keep every face, hairstyle and outfit exactly the same from the first frame to the last frame.</p>
-<p style="margin:0 0 10px">Location. A quiet suburban street on a clear Saturday morning in early summer. A modern two-story house with dark gray panel siding, warm wood trim around the windows, a white front door, a few concrete steps and a flat overhang above the entrance. A narrow flower bed runs along the front wall. On the right side of the house there is an open carport, and a dark gray mid-size SUV is parked on the concrete driveway with its nose pointing toward the street. A young tree with a thin trunk stands on the left side of the lawn, and a white neighbor house with a tall green tree is visible on the right. The lawn is freshly cut and bright green. The sky is pale blue with almost no clouds.</p>
-<p style="margin:0 0 10px">Action, moment by moment.</p>
-<p style="margin:0 0 10px">From 0.0 to 0.5 seconds: The family is already outside, walking on the concrete path from the front steps toward the driveway. The son is in front, a few steps ahead, swinging his arms. The dad walks about one meter behind him with relaxed shoulders. The mom is still at the bottom of the steps holding the baby against her chest with both arms. The camera is still, placed on the sidewalk across from the house, showing the whole front of the house, the lawn and the car.</p>
-<p style="margin:0 0 10px">From 0.5 to 1.0 seconds: The son speeds up into a light run, his sneakers tapping on the concrete. He looks back once over his shoulder toward his dad with a grin, as if racing him. The dad smiles and keeps his normal walking pace. The mom steps off the last step onto the path and adjusts the baby higher on her shoulder. The baby holds the pacifier in her mouth and looks at the car.</p>
-<p style="margin:0 0 10px">From 1.0 to 1.5 seconds: The son reaches the driver&#x27;s side of the car first. He stops right next to the front door, stretches up on his toes and reaches for the handle with his right hand. The dad is now halfway across the lawn, walking toward the back of the car. The mom walks along the path toward the passenger side, staying close to the flower bed.</p>
-<p style="margin:0 0 10px">From 1.5 to 2.0 seconds: The son pulls the driver&#x27;s door open with both hands. The door swings out slowly toward the camera, showing part of the black interior and the steering wheel. He looks very proud of himself. The dad glances at the son but does not stop him; he is busy thinking about the baby seat in the back.</p>
-<p style="margin:0 0 10px">From 2.0 to 2.5 seconds: The son climbs up into the driver&#x27;s seat, one knee first, then pulls himself in. His head is barely higher than the steering wheel. The dad reaches the back corner of the car near the carport. The mom reaches the front passenger door and opens it with her free hand while keeping the baby secure with the other arm.</p>
-<p style="margin:0 0 10px">From 2.5 to 3.0 seconds: The dad walks along the driver&#x27;s side toward the rear door, passing the open front door. He does not look inside. He opens the rear door behind the driver&#x27;s seat with his right hand and leans in slightly to look at the gray baby car seat installed there. The mom turns sideways and starts to sit down in the front passenger seat with the baby still in her arms.</p>
-<p style="margin:0 0 10px">From 3.0 to 3.5 seconds: Instead of putting the baby in the car seat, the dad, distracted, turns his back to the seat and lowers himself into it himself. He bends his knees, ducks his head under the door frame and squeezes his hips into the narrow plastic shell of the baby seat. His jacket bunches up around his shoulders. The mom is now seated in the front passenger seat with the baby on her lap.</p>
-<p style="margin:0 0 10px">From 3.5 to 4.0 seconds: The dad pulls his knees up toward his chest because there is no room for his legs. His shoulders press against the padded side wings of the car seat. He reaches out and pulls the rear door closed with a soft thud. The son, in the driver&#x27;s seat, grips the steering wheel with both hands and looks at it with wide eyes.</p>
-<p style="margin:0 0 10px">From 4.0 to 4.5 seconds: The mom closes her door. From outside, through the side windows, we can just see the shapes of the family inside: a small head behind the wheel, the mom in the passenger seat and the dad&#x27;s head poking up unusually high from the rear seat behind the driver. The driver&#x27;s door is still open.</p>
-<p style="margin:0 0 10px">From 4.5 to 5.0 seconds: The son reaches out and pulls the driver&#x27;s door closed with both hands; it closes with a firm thud. The car sits still on the driveway in the sunlight. For a moment nothing moves except the leaves on the young tree.</p>
-<p style="margin:0 0 10px">From 5.0 to 5.5 seconds: Hold on the outside of the car. A small bird lands on the lawn and hops away. The camera stays perfectly still. This is the end of the outside part.</p>
-<p style="margin:0 0 10px">From 5.5 to 6.0 seconds: Hard cut to inside the car. The camera is now in the front passenger area, looking toward the driver&#x27;s seat. The son sits behind the steering wheel, both hands on the wheel at ten and two, his feet dangling far above the pedals. Behind him, through the gap between the seats, the dad is visible squeezed into the baby seat.</p>
-<p style="margin:0 0 10px">From 6.0 to 6.6 seconds: The son slowly turns his head toward the camera, then back to the wheel, then to the camera again. He raises his eyebrows and his mouth falls slightly open. In a small, uncertain child&#x27;s voice he says: &quot;Wait... am I driving?&quot;</p>
-<p style="margin:0 0 10px">From 6.6 to 7.0 seconds: Quick pan to the left and slightly back, moving from the son toward the rear seat behind the driver. The movement is fast but smooth, with a little natural motion blur.</p>
-<p style="margin:0 0 10px">From 7.0 to 7.5 seconds: The camera settles on the dad in the baby car seat. He sits curled up with his knees almost at his chin, the side wings of the seat pressing into his shoulders, his olive jacket crumpled. The light blue pacifier is in his mouth. He looks straight into the lens with a completely calm, serious face.</p>
-<p style="margin:0 0 10px">From 7.5 to 8.0 seconds: The dad sucks on the pacifier twice, then says through it in a short, low, baby-like sound: &quot;Waah?&quot; He blinks once. The shot ends on his calm face.</p>
-<p style="margin:0 0 10px">Light and look. Soft, bright morning sunlight comes from the upper left, so the front of the house is evenly lit and the shadows on the driveway are short and slightly soft. Colors stay natural and true to life: the green of the lawn is fresh but not oversaturated, the skin tones are warm and healthy, and the dark gray car keeps clear reflections of the sky and trees on its windows and paint. The image looks like it was filmed on a real camera with a natural lens, with a gentle depth of field where the family is sharp and the far background is only slightly softer. There is no visible grain, no color filter and no stylized look.</p>
-<p style="margin:0 0 10px">Sound. Only natural sounds from the scene and the spoken lines. Birds in the trees, a light breeze moving the leaves, footsteps on concrete and grass, the click of each car door handle, the heavier thud of each door closing, the soft rustle of clothes, and the faint sound of a car passing far away on another street. There is no background music, no score, no humming and no sound effects that are not part of the scene.</p>
-<p style="margin:0 0 10px">Camera notes. Keep the camera height and lens the same for the whole shot unless a cut is described. Do not add zooms, dolly moves or shakes that are not written here. Keep the horizon level. Keep the whole car inside the frame in the outside shots, with some lawn in front of it and the roof line of the house above it.</p>
-<p style="margin:0 0 10px">Performance notes. Everyone moves at a normal real-life speed, not slow motion and not sped up. People keep breathing and blinking, and their clothes move naturally when they walk and sit. Hands touch handles and doors properly; nobody passes through a door or a seat. When a line is spoken, the mouth moves only during the line and closes right after.</p>
-<p style="margin:0 0 10px">Consistency notes. The car keeps the same color, shape and position on the driveway from start to finish. The house, trees and neighbor house do not move or change. The light direction stays the same. Nobody new appears in the scene, and nobody disappears unless they get into the car.</p>
-<p style="margin:0 0 10px">Things to avoid. No text, captions, logos or watermarks on screen. No extra people walking in the background. No other cars parked in front of the house. No change of weather or time of day. No cartoon look, no 3D render look and no game graphics look. The final result should look like real footage from a family commercial filmed on a real street.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p></div>
-      <button class="btn" style="margin-top:6px">▼ 전체 프롬프트 보기</button>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><div class="img-ph" style="width:96px;height:96px">참조 1</div><div class="img-ph" style="width:96px;height:96px">참조 2</div><div class="img-ph" style="width:96px;height:96px">참조 3</div><div class="img-ph" style="width:96px;height:96px">참조 4</div><div class="img-ph" style="width:96px;height:96px">참조 5</div><div class="img-ph" style="width:96px;height:96px">참조 6</div><div class="img-ph" style="width:96px;height:96px">참조 7</div><div class="img-ph" style="width:96px;height:96px">참조 8</div></div>
-      <div style="display:flex;gap:6px;margin-top:12px"><span class="chip">1080p</span> <span class="chip">0:08</span> <span class="chip">16:9</span></div>
-      <p style="margin:12px 0 0">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 함께 있어요</p>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
-  <button class="btn btn-outline">↻ 다시 실행</button>
-  <button class="btn">이어서 ▾</button>
-  <button class="btn">⧉ 프롬프트 복사</button>
-  <button class="btn">🗑 삭제</button>
-  <button class="btn">⤴ 프롬프트·참조 가져오기</button>
-  <button class="btn">생성 기록 보기 →</button>
-</div>
-    </div>
-  </div>
-</div>
-<div class="card" style="padding:14px;margin-bottom:16px">
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <div style="flex:1;min-width:280px"><div class="img-ph" style="aspect-ratio:16/9">영상 · G2 파트2 바깥 4차 (480p 초안)</div></div>
-    <div style="flex:1;min-width:280px">
-      <div style="display:flex;align-items:center;gap:6px">
-        <b style="font-size:15px">G2 파트2 바깥 4차</b><button class="btn">✎</button>
-        <span style="flex:1"></span>
-        <button class="btn btn-outline">480p 초안</button>
-        <button class="btn">1080p 최종</button>
-        <button class="btn">＋</button><button class="btn">★</button>
-      </div>
-      <p class="muted" style="font-size:13px;margin:8px 0">📄 안3가족SUV광고_EP01_S01_C2_1080p_T1.mp4</p>
-      <p class="muted" style="font-size:13px;margin:0">Seedance 2.5 · Reference to Video · 10,401자 · 11월 10일 13:51 시작 · 2분 05초</p>
-      <div style="margin:8px 0"><button class="btn">A−</button> <span class="muted">12.5px</span> <button class="btn">A+</button></div>
-      <div style="max-height:100px;overflow:hidden;font-size:13px;line-height:1.55;color:#cfcfd5"><p style="margin:0 0 10px">Family commercial, everyone in the right seat, 10 seconds, one continuous shot.</p>
-<p style="margin:0 0 10px">Setup. 16:9, 10 seconds, real-time speed, one continuous shot with no cuts. References: <span class="chip">@Image1</span> is the house, driveway and car seen from across the street, <span class="chip">@Image2</span> is the dad, <span class="chip">@Image3</span> is the mom, <span class="chip">@Image4</span> is the son, <span class="chip">@Image5</span> is the baby, <span class="chip">@Image6</span> is the baby car seat.</p>
-<p style="margin:0 0 10px">Characters. The dad is a man in his early forties with short brown hair, a light stubble and a calm, friendly face. He wears an olive green cotton jacket over a plain white T-shirt, dark blue jeans and white sneakers. The mom is a woman in her late thirties with dark hair tied back in a low ponytail. She wears a cream knit cardigan over a light blue striped shirt, beige trousers, a small brown crossbody bag and white sneakers. The son is about six years old, with short light brown hair. He wears a navy and red windbreaker, beige shorts and navy sneakers. The baby is about nine months old, in a soft yellow one-piece with a small pink hair clip and a light blue pacifier. Keep every face, hairstyle and outfit exactly the same from the first frame to the last frame.</p>
-<p style="margin:0 0 10px">Location. A quiet suburban street on a clear Saturday morning in early summer. A modern two-story house with dark gray panel siding, warm wood trim around the windows, a white front door, a few concrete steps and a flat overhang above the entrance. A narrow flower bed runs along the front wall. On the right side of the house there is an open carport, and a dark gray mid-size SUV is parked on the concrete driveway with its nose pointing toward the street. A young tree with a thin trunk stands on the left side of the lawn, and a white neighbor house with a tall green tree is visible on the right. The lawn is freshly cut and bright green. The sky is pale blue with almost no clouds.</p>
-<p style="margin:0 0 10px">Action, moment by moment.</p>
-<p style="margin:0 0 10px">From 0.0 to 1.0 seconds: The family is already close to the car. The dad stands at the back of the car near the carport, holding the baby upright against his chest with both arms; the baby has the pacifier in her mouth. The mom stands in the middle of the path between the steps and the driveway, in front of the flower bed. The son is right behind her, about seventy centimeters toward the steps. The dad is smiling and relaxed. The camera is placed across the street, at eye level, looking at the front right corner of the car and the house behind it, and it stays completely still for the whole shot.</p>
-<p style="margin:0 0 10px">From 1.0 to 2.0 seconds: The mom and the son start walking across the edge of the lawn toward the passenger side of the car. The son walks right next to his mom, holding the strap of her bag. The dad turns and walks around the back of the car toward the driver&#x27;s side, carrying the baby carefully.</p>
-<p style="margin:0 0 10px">From 2.0 to 3.0 seconds: The mom reaches the front passenger door, takes the handle with her right hand and opens it. The door swings outward toward the camera, and the open door forms a narrow V-shaped gap with the body of the car. The son stops at the rear passenger door right behind her.</p>
-<p style="margin:0 0 10px">From 3.0 to 4.0 seconds: The son opens the rear passenger door himself, pulling it with both hands. He turns sideways and steps into the gap between the door and the car, then climbs up onto the rear seat and sits behind his mom&#x27;s seat. Part of his body is hidden by the door panel and the front seat, but his head and shoulders stay visible through the window.</p>
-<p style="margin:0 0 10px">From 4.0 to 5.0 seconds: The mom turns sideways, steps into the gap between her open door and the car, lowers herself into the front passenger seat and pulls her legs in. On the far side of the car, the dad reaches the rear door behind the driver&#x27;s seat and opens it. Only his head and shoulders are visible above the roof line of the car.</p>
-<p style="margin:0 0 10px">From 5.0 to 6.0 seconds: The dad leans into the rear door and lowers the baby into the gray car seat behind the driver&#x27;s seat. His upper body disappears for a moment behind the car, then he straightens up again. Inside the car, the front seats hide the baby seat, so the baby is not visible from this angle, which is correct and expected.</p>
-<p style="margin:0 0 10px">From 6.0 to 7.0 seconds: The mom pulls her door closed. The son pulls his door closed. Both doors shut with a firm, solid thud one after another. The dad closes the rear door on his side and walks toward the driver&#x27;s door.</p>
-<p style="margin:0 0 10px">From 7.0 to 8.5 seconds: The dad opens the driver&#x27;s door. His head and shoulders are visible over the roof as he turns sideways, steps into the gap and lowers himself into the driver&#x27;s seat. Through the windshield we can see him settle in behind the steering wheel.</p>
-<p style="margin:0 0 10px">From 8.5 to 10.0 seconds: The dad closes the driver&#x27;s door. Through the windows we can see the whole family seated correctly: dad behind the wheel, mom in the front passenger seat, the son behind his mom. The car sits still in the sunlight. Hold on this calm, finished picture until the end of the shot.</p>
-<p style="margin:0 0 10px">Light and look. Soft, bright morning sunlight comes from the upper left, so the front of the house is evenly lit and the shadows on the driveway are short and slightly soft. Colors stay natural and true to life: the green of the lawn is fresh but not oversaturated, the skin tones are warm and healthy, and the dark gray car keeps clear reflections of the sky and trees on its windows and paint. The image looks like it was filmed on a real camera with a natural lens, with a gentle depth of field where the family is sharp and the far background is only slightly softer. There is no visible grain, no color filter and no stylized look.</p>
-<p style="margin:0 0 10px">Sound. Only natural sounds from the scene and the spoken lines. Birds in the trees, a light breeze moving the leaves, footsteps on concrete and grass, the click of each car door handle, the heavier thud of each door closing, the soft rustle of clothes, and the faint sound of a car passing far away on another street. There is no background music, no score, no humming and no sound effects that are not part of the scene.</p>
-<p style="margin:0 0 10px">Camera notes. Keep the camera height and lens the same for the whole shot unless a cut is described. Do not add zooms, dolly moves or shakes that are not written here. Keep the horizon level. Keep the whole car inside the frame in the outside shots, with some lawn in front of it and the roof line of the house above it.</p>
-<p style="margin:0 0 10px">Performance notes. Everyone moves at a normal real-life speed, not slow motion and not sped up. People keep breathing and blinking, and their clothes move naturally when they walk and sit. Hands touch handles and doors properly; nobody passes through a door or a seat. When a line is spoken, the mouth moves only during the line and closes right after.</p>
-<p style="margin:0 0 10px">Consistency notes. The car keeps the same color, shape and position on the driveway from start to finish. The house, trees and neighbor house do not move or change. The light direction stays the same. Nobody new appears in the scene, and nobody disappears unless they get into the car.</p>
-<p style="margin:0 0 10px">Things to avoid. No text, captions, logos or watermarks on screen. No extra people walking in the background. No other cars parked in front of the house. No change of weather or time of day. No cartoon look, no 3D render look and no game graphics look. The final result should look like real footage from a family commercial filmed on a real street.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p></div>
-      <button class="btn" style="margin-top:6px">▼ 전체 프롬프트 보기</button>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><div class="img-ph" style="width:96px;height:96px">참조 1</div><div class="img-ph" style="width:96px;height:96px">참조 2</div><div class="img-ph" style="width:96px;height:96px">참조 3</div><div class="img-ph" style="width:96px;height:96px">참조 4</div><div class="img-ph" style="width:96px;height:96px">참조 5</div><div class="img-ph" style="width:96px;height:96px">참조 6</div></div>
-      <div style="display:flex;gap:6px;margin-top:12px"><span class="chip">480p</span> <span class="chip">0:10</span> <span class="chip">16:9</span></div>
-      <p style="margin:12px 0 0">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 함께 있어요</p>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
-  <button class="btn btn-outline">↻ 다시 실행</button>
-  <button class="btn">이어서 ▾</button>
-  <button class="btn">⧉ 프롬프트 복사</button>
-  <button class="btn">🗑 삭제</button>
-  <button class="btn">⤴ 프롬프트·참조 가져오기</button>
-  <button class="btn">생성 기록 보기 →</button>
-</div>
-    </div>
-  </div>
-</div>
-<div class="card" style="padding:14px;margin-bottom:16px">
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <div style="flex:1;min-width:280px"><div class="img-ph" style="aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
-      <b>⚠ 생성 실패 · 서버 오류</b>
-      <span>실패 → 돌려주는 중 → 돌려받음 · ○○ 크레딧</span>
-      <span>사용 내역에 + 로 남아요</span>
-      <button class="btn btn-outline">↻ 다시 실행</button>
-      <button class="btn">다른 모델로 시도 (Kling 4.0)</button>
-    </div></div>
-    <div style="flex:1;min-width:280px">
-      <div style="display:flex;align-items:center;gap:6px">
-        <b style="font-size:15px">G3 파트2 실내 1차</b><button class="btn">✎</button>
-        <span style="flex:1"></span>
-        <button class="btn btn-outline">480p 초안</button>
-        <button class="btn">1080p 최종</button>
-        <button class="btn">＋</button><button class="btn">★</button>
-      </div>
-      <p class="muted" style="font-size:13px;margin:8px 0">📄 안3가족SUV광고_EP01_S01_C5_Draft_T1.mp4</p>
-      <p class="muted" style="font-size:13px;margin:0">Seedance 2.5 · Reference to Video · 10,207자 · 11월 10일 14:11 시작 · 실패</p>
-      <div style="margin:8px 0"><button class="btn">A−</button> <span class="muted">12.5px</span> <button class="btn">A+</button></div>
-      <div style="max-height:100px;overflow:hidden;font-size:13px;line-height:1.55;color:#cfcfd5"><p style="margin:0 0 10px">Family commercial, happy ending inside the car, 5 seconds, one continuous shot.</p>
-<p style="margin:0 0 10px">Setup. 16:9, 5 seconds, real-time speed, one continuous shot. References: <span class="chip">@Image1</span> is the full car interior seen from the dashboard looking back, <span class="chip">@Image2</span> is the dad, <span class="chip">@Image3</span> is the mom, <span class="chip">@Image4</span> is the son, <span class="chip">@Image5</span> is the baby, <span class="chip">@Image6</span> is the baby car seat.</p>
-<p style="margin:0 0 10px">Characters. The dad is a man in his early forties with short brown hair, a light stubble and a calm, friendly face. He wears an olive green cotton jacket over a plain white T-shirt, dark blue jeans and white sneakers. The mom is a woman in her late thirties with dark hair tied back in a low ponytail. She wears a cream knit cardigan over a light blue striped shirt, beige trousers, a small brown crossbody bag and white sneakers. The son is about six years old, with short light brown hair. He wears a navy and red windbreaker, beige shorts and navy sneakers. The baby is about nine months old, in a soft yellow one-piece with a small pink hair clip and a light blue pacifier. Keep every face, hairstyle and outfit exactly the same from the first frame to the last frame.</p>
-<p style="margin:0 0 10px">Location. A quiet suburban street on a clear Saturday morning in early summer. A modern two-story house with dark gray panel siding, warm wood trim around the windows, a white front door, a few concrete steps and a flat overhang above the entrance. A narrow flower bed runs along the front wall. On the right side of the house there is an open carport, and a dark gray mid-size SUV is parked on the concrete driveway with its nose pointing toward the street. A young tree with a thin trunk stands on the left side of the lawn, and a white neighbor house with a tall green tree is visible on the right. The lawn is freshly cut and bright green. The sky is pale blue with almost no clouds.</p>
-<p style="margin:0 0 10px">Action, moment by moment.</p>
-<p style="margin:0 0 10px">From 0.0 to 1.0 seconds: Inside the car. The camera sits on the dashboard in the middle, looking back toward the whole cabin. The dad is in the driver&#x27;s seat on the left side of the frame, the mom in the front passenger seat on the right side. Behind the mom, the son sits in the rear seat. Behind the dad, the baby sits in a gray car seat. All four doors are closed. Soft morning light comes through the side windows and the rear window, where the front of the house and the lawn are visible.</p>
-<p style="margin:0 0 10px">From 1.0 to 2.0 seconds: The dad looks over his right shoulder toward the back seat and smiles. The mom turns to look at the baby and laughs softly. The son wiggles in his seat with excitement.</p>
-<p style="margin:0 0 10px">From 2.0 to 3.0 seconds: The son raises both arms high above his head and shouts happily: &quot;Let&#x27;s go!&quot; The mom laughs and claps once. The baby waves her small hand, the pacifier still in her mouth.</p>
-<p style="margin:0 0 10px">From 3.0 to 4.0 seconds: The dad turns back to face forward, puts both hands on the steering wheel and nods with a satisfied smile. The mom fastens her seat belt with a click.</p>
-<p style="margin:0 0 10px">From 4.0 to 5.0 seconds: Everyone settles. The family looks happy and relaxed. The light through the windows shifts very slightly as a leaf shadow moves across the glass. Hold on this warm picture until the end.</p>
-<p style="margin:0 0 10px">Light and look. Soft, bright morning sunlight comes from the upper left, so the front of the house is evenly lit and the shadows on the driveway are short and slightly soft. Colors stay natural and true to life: the green of the lawn is fresh but not oversaturated, the skin tones are warm and healthy, and the dark gray car keeps clear reflections of the sky and trees on its windows and paint. The image looks like it was filmed on a real camera with a natural lens, with a gentle depth of field where the family is sharp and the far background is only slightly softer. There is no visible grain, no color filter and no stylized look.</p>
-<p style="margin:0 0 10px">Sound. Only natural sounds from the scene and the spoken lines. Birds in the trees, a light breeze moving the leaves, footsteps on concrete and grass, the click of each car door handle, the heavier thud of each door closing, the soft rustle of clothes, and the faint sound of a car passing far away on another street. There is no background music, no score, no humming and no sound effects that are not part of the scene.</p>
-<p style="margin:0 0 10px">Camera notes. Keep the camera height and lens the same for the whole shot unless a cut is described. Do not add zooms, dolly moves or shakes that are not written here. Keep the horizon level. Keep the whole car inside the frame in the outside shots, with some lawn in front of it and the roof line of the house above it.</p>
-<p style="margin:0 0 10px">Performance notes. Everyone moves at a normal real-life speed, not slow motion and not sped up. People keep breathing and blinking, and their clothes move naturally when they walk and sit. Hands touch handles and doors properly; nobody passes through a door or a seat. When a line is spoken, the mouth moves only during the line and closes right after.</p>
-<p style="margin:0 0 10px">Consistency notes. The car keeps the same color, shape and position on the driveway from start to finish. The house, trees and neighbor house do not move or change. The light direction stays the same. Nobody new appears in the scene, and nobody disappears unless they get into the car.</p>
-<p style="margin:0 0 10px">Things to avoid. No text, captions, logos or watermarks on screen. No extra people walking in the background. No other cars parked in front of the house. No change of weather or time of day. No cartoon look, no 3D render look and no game graphics look. The final result should look like real footage from a family commercial filmed on a real street.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p></div>
-      <button class="btn" style="margin-top:6px">▼ 전체 프롬프트 보기</button>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><div class="img-ph" style="width:96px;height:96px">참조 1</div><div class="img-ph" style="width:96px;height:96px">참조 2</div><div class="img-ph" style="width:96px;height:96px">참조 3</div><div class="img-ph" style="width:96px;height:96px">참조 4</div></div>
-      <div style="display:flex;gap:6px;margin-top:12px"><span class="chip">480p</span> <span class="chip">0:05</span> <span class="chip">16:9</span></div>
-      
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
-  <button class="btn btn-outline">↻ 다시 실행</button>
-  <button class="btn">이어서 ▾</button>
-  <button class="btn">⧉ 프롬프트 복사</button>
-  <button class="btn">🗑 삭제</button>
-  <button class="btn">⤴ 프롬프트·참조 가져오기</button>
-  <button class="btn">생성 기록 보기 →</button>
-</div>
-    </div>
-  </div>
-</div>
-<div class="card" style="padding:14px;margin-bottom:16px">
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <div style="flex:1;min-width:280px"><div class="img-ph" style="aspect-ratio:16/9">영상 · G3 파트2 실내 (480p 초안)</div></div>
-    <div style="flex:1;min-width:280px">
-      <div style="display:flex;align-items:center;gap:6px">
-        <b style="font-size:15px">G3 파트2 실내</b><button class="btn">✎</button>
-        <span style="flex:1"></span>
-        <button class="btn btn-outline">480p 초안</button>
-        <button class="btn">1080p 최종</button>
-        <button class="btn">＋</button><button class="btn">★</button>
-      </div>
-      <p class="muted" style="font-size:13px;margin:8px 0">📄 안3가족SUV광고_EP01_S01_C5_Draft_T2.mp4</p>
-      <p class="muted" style="font-size:13px;margin:0">Seedance 2.5 · Reference to Video · 10,207자 · 11월 10일 14:20 시작 · 1분 12초</p>
-      <div style="margin:8px 0"><button class="btn">A−</button> <span class="muted">12.5px</span> <button class="btn">A+</button></div>
-      <div style="max-height:100px;overflow:hidden;font-size:13px;line-height:1.55;color:#cfcfd5"><p style="margin:0 0 10px">Family commercial, happy ending inside the car, 5 seconds, one continuous shot.</p>
-<p style="margin:0 0 10px">Setup. 16:9, 5 seconds, real-time speed, one continuous shot. References: <span class="chip">@Image1</span> is the full car interior seen from the dashboard looking back, <span class="chip">@Image2</span> is the dad, <span class="chip">@Image3</span> is the mom, <span class="chip">@Image4</span> is the son, <span class="chip">@Image5</span> is the baby, <span class="chip">@Image6</span> is the baby car seat.</p>
-<p style="margin:0 0 10px">Characters. The dad is a man in his early forties with short brown hair, a light stubble and a calm, friendly face. He wears an olive green cotton jacket over a plain white T-shirt, dark blue jeans and white sneakers. The mom is a woman in her late thirties with dark hair tied back in a low ponytail. She wears a cream knit cardigan over a light blue striped shirt, beige trousers, a small brown crossbody bag and white sneakers. The son is about six years old, with short light brown hair. He wears a navy and red windbreaker, beige shorts and navy sneakers. The baby is about nine months old, in a soft yellow one-piece with a small pink hair clip and a light blue pacifier. Keep every face, hairstyle and outfit exactly the same from the first frame to the last frame.</p>
-<p style="margin:0 0 10px">Location. A quiet suburban street on a clear Saturday morning in early summer. A modern two-story house with dark gray panel siding, warm wood trim around the windows, a white front door, a few concrete steps and a flat overhang above the entrance. A narrow flower bed runs along the front wall. On the right side of the house there is an open carport, and a dark gray mid-size SUV is parked on the concrete driveway with its nose pointing toward the street. A young tree with a thin trunk stands on the left side of the lawn, and a white neighbor house with a tall green tree is visible on the right. The lawn is freshly cut and bright green. The sky is pale blue with almost no clouds.</p>
-<p style="margin:0 0 10px">Action, moment by moment.</p>
-<p style="margin:0 0 10px">From 0.0 to 1.0 seconds: Inside the car. The camera sits on the dashboard in the middle, looking back toward the whole cabin. The dad is in the driver&#x27;s seat on the left side of the frame, the mom in the front passenger seat on the right side. Behind the mom, the son sits in the rear seat. Behind the dad, the baby sits in a gray car seat. All four doors are closed. Soft morning light comes through the side windows and the rear window, where the front of the house and the lawn are visible.</p>
-<p style="margin:0 0 10px">From 1.0 to 2.0 seconds: The dad looks over his right shoulder toward the back seat and smiles. The mom turns to look at the baby and laughs softly. The son wiggles in his seat with excitement.</p>
-<p style="margin:0 0 10px">From 2.0 to 3.0 seconds: The son raises both arms high above his head and shouts happily: &quot;Let&#x27;s go!&quot; The mom laughs and claps once. The baby waves her small hand, the pacifier still in her mouth.</p>
-<p style="margin:0 0 10px">From 3.0 to 4.0 seconds: The dad turns back to face forward, puts both hands on the steering wheel and nods with a satisfied smile. The mom fastens her seat belt with a click.</p>
-<p style="margin:0 0 10px">From 4.0 to 5.0 seconds: Everyone settles. The family looks happy and relaxed. The light through the windows shifts very slightly as a leaf shadow moves across the glass. Hold on this warm picture until the end.</p>
-<p style="margin:0 0 10px">Light and look. Soft, bright morning sunlight comes from the upper left, so the front of the house is evenly lit and the shadows on the driveway are short and slightly soft. Colors stay natural and true to life: the green of the lawn is fresh but not oversaturated, the skin tones are warm and healthy, and the dark gray car keeps clear reflections of the sky and trees on its windows and paint. The image looks like it was filmed on a real camera with a natural lens, with a gentle depth of field where the family is sharp and the far background is only slightly softer. There is no visible grain, no color filter and no stylized look.</p>
-<p style="margin:0 0 10px">Sound. Only natural sounds from the scene and the spoken lines. Birds in the trees, a light breeze moving the leaves, footsteps on concrete and grass, the click of each car door handle, the heavier thud of each door closing, the soft rustle of clothes, and the faint sound of a car passing far away on another street. There is no background music, no score, no humming and no sound effects that are not part of the scene.</p>
-<p style="margin:0 0 10px">Camera notes. Keep the camera height and lens the same for the whole shot unless a cut is described. Do not add zooms, dolly moves or shakes that are not written here. Keep the horizon level. Keep the whole car inside the frame in the outside shots, with some lawn in front of it and the roof line of the house above it.</p>
-<p style="margin:0 0 10px">Performance notes. Everyone moves at a normal real-life speed, not slow motion and not sped up. People keep breathing and blinking, and their clothes move naturally when they walk and sit. Hands touch handles and doors properly; nobody passes through a door or a seat. When a line is spoken, the mouth moves only during the line and closes right after.</p>
-<p style="margin:0 0 10px">Consistency notes. The car keeps the same color, shape and position on the driveway from start to finish. The house, trees and neighbor house do not move or change. The light direction stays the same. Nobody new appears in the scene, and nobody disappears unless they get into the car.</p>
-<p style="margin:0 0 10px">Things to avoid. No text, captions, logos or watermarks on screen. No extra people walking in the background. No other cars parked in front of the house. No change of weather or time of day. No cartoon look, no 3D render look and no game graphics look. The final result should look like real footage from a family commercial filmed on a real street.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p></div>
-      <button class="btn" style="margin-top:6px">▼ 전체 프롬프트 보기</button>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><div class="img-ph" style="width:96px;height:96px">참조 1</div><div class="img-ph" style="width:96px;height:96px">참조 2</div><div class="img-ph" style="width:96px;height:96px">참조 3</div><div class="img-ph" style="width:96px;height:96px">참조 4</div><div class="img-ph" style="width:96px;height:96px">참조 5</div><div class="img-ph" style="width:96px;height:96px">참조 6</div></div>
-      <div style="display:flex;gap:6px;margin-top:12px"><span class="chip">480p</span> <span class="chip">0:05</span> <span class="chip">16:9</span></div>
-      <div class="card" style="margin-top:12px;padding:12px">
-      <button class="btn btn-yellow">1080p 최종 만들기 · ○○ 크레딧</button>
-      <p style="margin:8px 0 0">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</p>
-      <p style="margin:8px 0 0"><span class="chip">1080p 전환 가능 · D-11</span></p>
-      <p class="muted" style="margin:8px 0 0">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p>
-    </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
-  <button class="btn btn-outline">↻ 다시 실행</button>
-  <button class="btn">이어서 ▾</button>
-  <button class="btn">⧉ 프롬프트 복사</button>
-  <button class="btn">🗑 삭제</button>
-  <button class="btn">⤴ 프롬프트·참조 가져오기</button>
-  <button class="btn">생성 기록 보기 →</button>
-</div>
-    </div>
-  </div>
-</div>
-<div class="card" style="padding:14px;margin-bottom:16px">
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <div style="flex:1;min-width:280px"><div class="img-ph" style="aspect-ratio:16/9">영상 · G2 파트2 바깥 3차 (480p 초안)</div></div>
-    <div style="flex:1;min-width:280px">
-      <div style="display:flex;align-items:center;gap:6px">
-        <b style="font-size:15px">G2 파트2 바깥 3차</b><button class="btn">✎</button>
-        <span style="flex:1"></span>
-        <button class="btn btn-outline">480p 초안</button>
-        <button class="btn">1080p 최종</button>
-        <button class="btn">＋</button><button class="btn">★</button>
-      </div>
-      <p class="muted" style="font-size:13px;margin:8px 0">📄 안3가족SUV광고_EP01_S01_C2_Draft_T2.mp4</p>
-      <p class="muted" style="font-size:13px;margin:0">Seedance 2.5 · Reference to Video · 10,401자 · 11월 9일 13:51 시작 · 2분 05초</p>
-      <div style="margin:8px 0"><button class="btn">A−</button> <span class="muted">12.5px</span> <button class="btn">A+</button></div>
-      <div style="max-height:100px;overflow:hidden;font-size:13px;line-height:1.55;color:#cfcfd5"><p style="margin:0 0 10px">Family commercial, everyone in the right seat, 10 seconds, one continuous shot.</p>
-<p style="margin:0 0 10px">Setup. 16:9, 10 seconds, real-time speed, one continuous shot with no cuts. References: <span class="chip">@Image1</span> is the house, driveway and car seen from across the street, <span class="chip">@Image2</span> is the dad, <span class="chip">@Image3</span> is the mom, <span class="chip">@Image4</span> is the son, <span class="chip">@Image5</span> is the baby, <span class="chip">@Image6</span> is the baby car seat.</p>
-<p style="margin:0 0 10px">Characters. The dad is a man in his early forties with short brown hair, a light stubble and a calm, friendly face. He wears an olive green cotton jacket over a plain white T-shirt, dark blue jeans and white sneakers. The mom is a woman in her late thirties with dark hair tied back in a low ponytail. She wears a cream knit cardigan over a light blue striped shirt, beige trousers, a small brown crossbody bag and white sneakers. The son is about six years old, with short light brown hair. He wears a navy and red windbreaker, beige shorts and navy sneakers. The baby is about nine months old, in a soft yellow one-piece with a small pink hair clip and a light blue pacifier. Keep every face, hairstyle and outfit exactly the same from the first frame to the last frame.</p>
-<p style="margin:0 0 10px">Location. A quiet suburban street on a clear Saturday morning in early summer. A modern two-story house with dark gray panel siding, warm wood trim around the windows, a white front door, a few concrete steps and a flat overhang above the entrance. A narrow flower bed runs along the front wall. On the right side of the house there is an open carport, and a dark gray mid-size SUV is parked on the concrete driveway with its nose pointing toward the street. A young tree with a thin trunk stands on the left side of the lawn, and a white neighbor house with a tall green tree is visible on the right. The lawn is freshly cut and bright green. The sky is pale blue with almost no clouds.</p>
-<p style="margin:0 0 10px">Action, moment by moment.</p>
-<p style="margin:0 0 10px">From 0.0 to 1.0 seconds: The family is already close to the car. The dad stands at the back of the car near the carport, holding the baby upright against his chest with both arms; the baby has the pacifier in her mouth. The mom stands in the middle of the path between the steps and the driveway, in front of the flower bed. The son is right behind her, about seventy centimeters toward the steps. The dad is smiling and relaxed. The camera is placed across the street, at eye level, looking at the front right corner of the car and the house behind it, and it stays completely still for the whole shot.</p>
-<p style="margin:0 0 10px">From 1.0 to 2.0 seconds: The mom and the son start walking across the edge of the lawn toward the passenger side of the car. The son walks right next to his mom, holding the strap of her bag. The dad turns and walks around the back of the car toward the driver&#x27;s side, carrying the baby carefully.</p>
-<p style="margin:0 0 10px">From 2.0 to 3.0 seconds: The mom reaches the front passenger door, takes the handle with her right hand and opens it. The door swings outward toward the camera, and the open door forms a narrow V-shaped gap with the body of the car. The son stops at the rear passenger door right behind her.</p>
-<p style="margin:0 0 10px">From 3.0 to 4.0 seconds: The son opens the rear passenger door himself, pulling it with both hands. He turns sideways and steps into the gap between the door and the car, then climbs up onto the rear seat and sits behind his mom&#x27;s seat. Part of his body is hidden by the door panel and the front seat, but his head and shoulders stay visible through the window.</p>
-<p style="margin:0 0 10px">From 4.0 to 5.0 seconds: The mom turns sideways, steps into the gap between her open door and the car, lowers herself into the front passenger seat and pulls her legs in. On the far side of the car, the dad reaches the rear door behind the driver&#x27;s seat and opens it. Only his head and shoulders are visible above the roof line of the car.</p>
-<p style="margin:0 0 10px">From 5.0 to 6.0 seconds: The dad leans into the rear door and lowers the baby into the gray car seat behind the driver&#x27;s seat. His upper body disappears for a moment behind the car, then he straightens up again. Inside the car, the front seats hide the baby seat, so the baby is not visible from this angle, which is correct and expected.</p>
-<p style="margin:0 0 10px">From 6.0 to 7.0 seconds: The mom pulls her door closed. The son pulls his door closed. Both doors shut with a firm, solid thud one after another. The dad closes the rear door on his side and walks toward the driver&#x27;s door.</p>
-<p style="margin:0 0 10px">From 7.0 to 8.5 seconds: The dad opens the driver&#x27;s door. His head and shoulders are visible over the roof as he turns sideways, steps into the gap and lowers himself into the driver&#x27;s seat. Through the windshield we can see him settle in behind the steering wheel.</p>
-<p style="margin:0 0 10px">From 8.5 to 10.0 seconds: The dad closes the driver&#x27;s door. Through the windows we can see the whole family seated correctly: dad behind the wheel, mom in the front passenger seat, the son behind his mom. The car sits still in the sunlight. Hold on this calm, finished picture until the end of the shot.</p>
-<p style="margin:0 0 10px">Light and look. Soft, bright morning sunlight comes from the upper left, so the front of the house is evenly lit and the shadows on the driveway are short and slightly soft. Colors stay natural and true to life: the green of the lawn is fresh but not oversaturated, the skin tones are warm and healthy, and the dark gray car keeps clear reflections of the sky and trees on its windows and paint. The image looks like it was filmed on a real camera with a natural lens, with a gentle depth of field where the family is sharp and the far background is only slightly softer. There is no visible grain, no color filter and no stylized look.</p>
-<p style="margin:0 0 10px">Sound. Only natural sounds from the scene and the spoken lines. Birds in the trees, a light breeze moving the leaves, footsteps on concrete and grass, the click of each car door handle, the heavier thud of each door closing, the soft rustle of clothes, and the faint sound of a car passing far away on another street. There is no background music, no score, no humming and no sound effects that are not part of the scene.</p>
-<p style="margin:0 0 10px">Camera notes. Keep the camera height and lens the same for the whole shot unless a cut is described. Do not add zooms, dolly moves or shakes that are not written here. Keep the horizon level. Keep the whole car inside the frame in the outside shots, with some lawn in front of it and the roof line of the house above it.</p>
-<p style="margin:0 0 10px">Performance notes. Everyone moves at a normal real-life speed, not slow motion and not sped up. People keep breathing and blinking, and their clothes move naturally when they walk and sit. Hands touch handles and doors properly; nobody passes through a door or a seat. When a line is spoken, the mouth moves only during the line and closes right after.</p>
-<p style="margin:0 0 10px">Consistency notes. The car keeps the same color, shape and position on the driveway from start to finish. The house, trees and neighbor house do not move or change. The light direction stays the same. Nobody new appears in the scene, and nobody disappears unless they get into the car.</p>
-<p style="margin:0 0 10px">Things to avoid. No text, captions, logos or watermarks on screen. No extra people walking in the background. No other cars parked in front of the house. No change of weather or time of day. No cartoon look, no 3D render look and no game graphics look. The final result should look like real footage from a family commercial filmed on a real street.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p>
-<p style="margin:0 0 10px">Alternate take note. If the first take feels rushed, keep exactly the same blocking, positions and timing, but let each movement breathe a little more inside its time window: start each action a fraction later, finish it cleanly, and hold the final picture for the last moment. Keep the same faces, outfits, car, house, light and sound. Do not add new actions, new people or new camera moves.</p></div>
-      <button class="btn" style="margin-top:6px">▼ 전체 프롬프트 보기</button>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><div class="img-ph" style="width:96px;height:96px">참조 1</div><div class="img-ph" style="width:96px;height:96px">참조 2</div><div class="img-ph" style="width:96px;height:96px">참조 3</div><div class="img-ph" style="width:96px;height:96px">참조 4</div><div class="img-ph" style="width:96px;height:96px">참조 5</div></div>
-      <div style="display:flex;gap:6px;margin-top:12px"><span class="chip">480p</span> <span class="chip">0:10</span> <span class="chip">16:9</span></div>
-      <div class="card" style="margin-top:12px;padding:12px">
-      <button class="btn btn-yellow">1080p 최종 만들기 · ○○ 크레딧</button>
-      <p style="margin:8px 0 0">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</p>
-      <p style="margin:8px 0 0"><span class="chip">1080p 전환 가능 · D-10</span></p>
-      <p class="muted" style="margin:8px 0 0">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p>
-    </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
-  <button class="btn btn-outline">↻ 다시 실행</button>
-  <button class="btn">이어서 ▾</button>
-  <button class="btn">⧉ 프롬프트 복사</button>
-  <button class="btn">🗑 삭제</button>
-  <button class="btn">⤴ 프롬프트·참조 가져오기</button>
-  <button class="btn">생성 기록 보기 →</button>
-</div>
-    </div>
-  </div>
-</div>
-</div></div>
-    
-<div style="position:absolute;left:170px;top:337px;width:360px;background:#17171b;border:1px solid #3a3a42;border-radius:16px;box-shadow:0 18px 25px rgba(0,0,0,.8);padding:14px 16px 12px;z-index:5;color:#eee">
-  <div style="display:flex;align-items:center;gap:8px">
-    <span style="font-size:22px">🚀</span>
-    <span style="flex:1"></span>
-    <button class="btn" style="color:#888">✕</button>
-  </div>
-  <div style="font-size:17px;font-weight:900;color:#fff;padding-top:8px">생성!</div>
-  <p style="color:#cfcfd5;font-size:14px;line-height:1.6;margin:8px 0 0">길이를 고르면 노란 버튼이 켜지고 이번에 쓸 크레딧이 적혀요. 누르면 「요청 보내는 중…」으로 잠겨서 여러 번 눌러도 한 번만 차감돼요. 크레딧이 모자라면 버튼이 꺼지고 「크레딧이 모자라요」가 떠요.</p>
-  <div style="background:#2a2a30;border-radius:99px;height:4px;margin-top:12px;overflow:hidden">
-    <div style="background:#FDCB1D;height:4px;width:67%"></div>
-  </div>
-  <div style="display:flex;gap:6px;justify-content:center;align-items:center;padding-top:10px">
-    <button class="btn" style="color:#888">건너뛰기</button><button class="btn btn-outline">← 이전</button><button class="btn btn-yellow">다음 →</button>
-  </div>
-  <div style="text-align:right;color:#888;font-size:12px;padding-top:8px">← → 키로도 넘길 수 있어요</div>
-</div>
-  </main>
-</div>
+<section id="screen-27" class="screen" data-title="27 PC · 튜토리얼 · 영상 생성 버튼" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
+<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" style="position:absolute;left:20px;top:17.8px;width:113.3px;height:24px;object-fit:cover;display:block">
+<div style="position:absolute;left:157.3px;top:13.6px;width:93.4px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:167.3px;top:16.6px;width:6px;height:21px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
+<div style="position:absolute;left:177.4px;top:16.6px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
+<div style="position:absolute;left:233.9px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:256.7px;top:13.6px;width:72.9px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:268.7px;top:16.6px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
+<div style="position:absolute;left:312.8px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:347.6px;top:16.6px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
+<div style="position:absolute;left:379.2px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:402.1px;top:13.2px;width:58px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:412.1px;top:19.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
+<div style="position:absolute;left:466.1px;top:13.2px;width:70px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:476.1px;top:19.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
+<div style="position:absolute;left:542.1px;top:12.8px;width:114px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:555.1px;top:19.8px;width:88px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 물어보기</div>
+<div style="position:absolute;left:662.1px;top:12.8px;width:129px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:675.1px;top:19.8px;width:103px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 제작 맡기기</div>
+<div style="position:absolute;left:799.6px;top:20.8px;width:65px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Workspace</div>
+<div style="position:absolute;left:875.1px;top:20.8px;width:25px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Hub</div>
+<div style="position:absolute;left:914.1px;top:20.8px;width:23px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">요금</div>
+<div style="position:absolute;left:953.6px;top:20.8px;width:27px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">MCP</div>
+<div style="position:absolute;left:1001.1px;top:12.8px;width:141px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1014.1px;top:19.8px;width:115px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🧭 페이지 네비게이션</div>
+<div style="position:absolute;left:1148.1px;top:12px;width:59.9px;height:35.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1161.1px;top:18px;width:35px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🌐 KO</div>
+<div style="position:absolute;left:1222px;top:12.8px;width:108px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1236px;top:19.8px;width:48px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
+<div style="position:absolute;left:1297px;top:21.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
+<div style="position:absolute;left:1336px;top:11.8px;width:73px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1336px;top:11.8px;width:65px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1349px;top:19.8px;width:39px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">새 소식</div>
+<div style="position:absolute;left:1429px;top:19.2px;width:63px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✦ 52,587</div>
+<div style="position:absolute;left:1512px;top:12.8px;width:34px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1524.5px;top:19.2px;width:9px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">J</div>
+<div style="position:absolute;left:21px;top:79.4px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">메뉴 찾기</div>
+<div style="position:absolute;left:18px;top:119.2px;width:11px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
+<div style="position:absolute;left:10px;top:136.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:142.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:150.2px;width:13px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
+<div style="position:absolute;left:10px;top:179.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:187.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
+<div style="position:absolute;left:172px;top:189.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
+<div style="position:absolute;left:18px;top:230.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
+<div style="position:absolute;left:10px;top:247.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:253.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:261.2px;width:109px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어떻게 시작할까요?</div>
+<div style="position:absolute;left:22px;top:296.2px;width:70px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">인물·공간 준비</div>
+<div style="position:absolute;left:10px;top:313.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:321.2px;width:30px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn</div>
+<div style="position:absolute;left:22px;top:356.2px;width:81px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연출 — 둘 중 하나</div>
+<div style="position:absolute;left:10px;top:373.2px;width:185px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:375.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:383.2px;width:67px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board</div>
+<div style="position:absolute;left:10px;top:412.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:420.2px;width:96px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Blocking Board</div>
+<div style="position:absolute;left:18px;top:463.2px;width:32px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
+<div style="position:absolute;left:10px;top:480.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:486.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:494.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성</div>
+<div style="position:absolute;left:10px;top:523.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:531.2px;width:90px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 업스케일</div>
+<div style="position:absolute;left:10px;top:560.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:568.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배경 지우기</div>
+<div style="position:absolute;left:10px;top:597.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:605.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">옷 바꾸기</div>
+<div style="position:absolute;left:18px;top:648.2px;width:21px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
+<div style="position:absolute;left:10px;top:665.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:671.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:679.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성</div>
+<div style="position:absolute;left:10px;top:708.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:716.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">립싱크</div>
+<div style="position:absolute;left:18px;top:759.2px;width:89px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오 · 커뮤니티</div>
+<div style="position:absolute;left:10px;top:776.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:782.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:790.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
+<div style="position:absolute;left:10px;top:819.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:827.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
+<div style="position:absolute;left:10px;top:856.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:864.2px;width:81px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체 도구 보기</div>
+<div style="position:absolute;left:10px;top:893.2px;width:185px;height:44px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:903.2px;width:185px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:20px;top:911.2px;width:56px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">« 메뉴 접기</div>
+<div style="position:absolute;left:234px;top:-1477.5px;width:98px;height:20px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">만들기 / 영상 생성</div>
+<div style="position:absolute;left:345.4px;top:-1479.5px;width:129.5px;height:28.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:359.4px;top:-1476.5px;width:102px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▶ 사용법 따라 하기</div>
+<div style="position:absolute;left:234px;top:-1444.8px;width:92px;height:36px;overflow:hidden;font-size:20px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성</div>
+<div style="position:absolute;left:789px;top:-1372.2px;width:99px;height:23px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 · 5개</div>
+<div style="position:absolute;left:1202px;top:-1369.8px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스 크기</div>
+<div style="position:absolute;left:1359.2px;top:-1316.8px;width:30px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1368.2px;top:-1313.8px;width:12px;height:24px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤢</div>
+<div style="position:absolute;left:813px;top:-1314.8px;width:57px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종</div>
+<div style="position:absolute;left:1149.9px;top:-1315.8px;width:93.7px;height:25px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G1 파트1 4차 — 잘못 탄 가족</div>
+<div style="position:absolute;left:1262.7px;top:-1314.8px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
+<div style="position:absolute;left:1303.7px;top:-1316.2px;width:74px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1314.7px;top:-1312.2px;width:52px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
+<div style="position:absolute;left:1379.7px;top:-1316.2px;width:81px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1390.7px;top:-1312.2px;width:59px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종</div>
+<div style="position:absolute;left:1477.7px;top:-1317.2px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1515.7px;top:-1317.2px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1525.7px;top:-1312.2px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
+<div style="position:absolute;left:1561.7px;top:-1316.2px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1567.7px;top:-1315.2px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
+<div style="position:absolute;left:1167.9px;top:-1277.8px;width:223px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C1_1080p.mp4</div>
+<div style="position:absolute;left:1167.9px;top:-1250.8px;width:75px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5</div>
+<div style="position:absolute;left:1248.9px;top:-1251.8px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1258.2px;top:-1251.8px;width:111px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
+<div style="position:absolute;left:1365px;top:-1251.8px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1377.4px;top:-1251.8px;width:46px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10,214자</div>
+<div style="position:absolute;left:1148.9px;top:-1222.6px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1161.4px;top:-1222.6px;width:159px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 10일 14:02 시작 · 1분 48초</div>
+<div style="position:absolute;left:1477.6px;top:-1224.6px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1486.6px;top:-1221.6px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
+<div style="position:absolute;left:1514.6px;top:-1221.1px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
+<div style="position:absolute;left:1554.6px;top:-1224.6px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1563.6px;top:-1221.6px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
+<div style="position:absolute;left:1148.9px;top:-1192.3px;width:440.8px;height:100px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, wrong seats, 8 seconds, one har</div>
+<div style="position:absolute;left:1308.7px;top:-1112.3px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
+<div style="position:absolute;left:1366.5px;top:-1112.3px;width:157px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the house and driveway,</div>
+<div style="position:absolute;left:1151.9px;top:-1092.3px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image2</div>
+<div style="position:absolute;left:1209.7px;top:-1092.3px;width:277px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the car interior seen from the passenger seat,</div>
+<div style="position:absolute;left:1498.9px;top:-1092.3px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image3</div>
+<div style="position:absolute;left:1148.9px;top:-1092.3px;width:440.8px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the rear seat with the baby car seat,</div>
+<div style="position:absolute;left:1365.8px;top:-1072.3px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image4</div>
+<div style="position:absolute;left:1423.6px;top:-1072.3px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the dad,</div>
+<div style="position:absolute;left:1495.1px;top:-1072.3px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image5</div>
+<div style="position:absolute;left:1148.9px;top:-1072.3px;width:443px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the mom,</div>
+<div style="position:absolute;left:1189.7px;top:-1052.3px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image6</div>
+<div style="position:absolute;left:1247.4px;top:-1052.3px;width:62px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the son,</div>
+<div style="position:absolute;left:1317.5px;top:-1052.3px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image7</div>
+<div style="position:absolute;left:1375.3px;top:-1052.3px;width:69px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby,</div>
+<div style="position:absolute;left:1453px;top:-1052.3px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image8</div>
+<div style="position:absolute;left:1148.9px;top:-1052.3px;width:445px;height:3440px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby car seat and the pacifier. Characters.</div>
+<div style="position:absolute;left:1148.9px;top:-1079.8px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1161.9px;top:-1074.8px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
+<div style="position:absolute;left:1157.9px;top:-834.8px;width:35px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p</div>
+<div style="position:absolute;left:1216.9px;top:-834.8px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0:08</div>
+<div style="position:absolute;left:1265.9px;top:-834.8px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
+<div style="position:absolute;left:1148.9px;top:-805.8px;width:408px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </div>
+<div style="position:absolute;left:1148.9px;top:-750.8px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1168.9px;top:-742.2px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
+<div style="position:absolute;left:1148.9px;top:-710.6px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1187.8px;top:-702px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
+<div style="position:absolute;left:1384.7px;top:-710.6px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1438.2px;top:-702px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
+<div style="position:absolute;left:1266.8px;top:-750.8px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1299.8px;top:-742.2px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
+<div style="position:absolute;left:1384.7px;top:-750.8px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1400.8px;top:-742.2px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
+<div style="position:absolute;left:1516.8px;top:-750.8px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1532.3px;top:-742.2px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
+<div style="position:absolute;left:1359.2px;top:-635.2px;width:30px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1368.2px;top:-632.2px;width:12px;height:24px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤢</div>
+<div style="position:absolute;left:813px;top:-633.2px;width:50px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
+<div style="position:absolute;left:1149.9px;top:-634.2px;width:93.7px;height:25px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G2 파트2 바깥 4차</div>
+<div style="position:absolute;left:1262.7px;top:-633.2px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
+<div style="position:absolute;left:1303.7px;top:-634.7px;width:74px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1314.7px;top:-630.7px;width:52px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
+<div style="position:absolute;left:1379.7px;top:-634.7px;width:81px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1390.7px;top:-630.7px;width:59px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종</div>
+<div style="position:absolute;left:1477.7px;top:-635.7px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1515.7px;top:-635.7px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1525.7px;top:-630.7px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
+<div style="position:absolute;left:1561.7px;top:-634.7px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1567.7px;top:-633.7px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
+<div style="position:absolute;left:1167.9px;top:-596.2px;width:243px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C2_1080p_T1.mp4</div>
+<div style="position:absolute;left:1167.9px;top:-569.3px;width:75px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5</div>
+<div style="position:absolute;left:1248.9px;top:-570.3px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1258.2px;top:-570.3px;width:111px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
+<div style="position:absolute;left:1365px;top:-570.3px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1377.4px;top:-570.3px;width:46px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10,401자</div>
+<div style="position:absolute;left:1148.9px;top:-541px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1161.4px;top:-541px;width:159px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 10일 13:51 시작 · 2분 05초</div>
+<div style="position:absolute;left:1477.6px;top:-543px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1486.6px;top:-540px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
+<div style="position:absolute;left:1514.6px;top:-539.5px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
+<div style="position:absolute;left:1554.6px;top:-543px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1563.6px;top:-540px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
+<div style="position:absolute;left:1148.9px;top:-510.8px;width:442px;height:100px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, everyone in the right seat, 10 </div>
+<div style="position:absolute;left:1253.7px;top:-430.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
+<div style="position:absolute;left:1148.9px;top:-430.8px;width:440.8px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the house, driveway and car seen from across th</div>
+<div style="position:absolute;left:1255.8px;top:-410.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image2</div>
+<div style="position:absolute;left:1313.6px;top:-410.8px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the dad,</div>
+<div style="position:absolute;left:1385.1px;top:-410.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image3</div>
+<div style="position:absolute;left:1442.9px;top:-410.8px;width:72px;height:20px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the mom,</div>
+<div style="position:absolute;left:1522.6px;top:-410.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image4</div>
+<div style="position:absolute;left:1148.9px;top:-410.8px;width:440.8px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the son,</div>
+<div style="position:absolute;left:1215.5px;top:-390.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image5</div>
+<div style="position:absolute;left:1273.3px;top:-390.8px;width:69px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby,</div>
+<div style="position:absolute;left:1351px;top:-390.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image6</div>
+<div style="position:absolute;left:1148.9px;top:-390.8px;width:445px;height:3500px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby car seat. Characters. The dad is a man</div>
+<div style="position:absolute;left:1148.9px;top:-398.3px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1161.9px;top:-393.3px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
+<div style="position:absolute;left:1157.9px;top:-153.3px;width:28px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p</div>
+<div style="position:absolute;left:1209.9px;top:-153.3px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0:10</div>
+<div style="position:absolute;left:1258.9px;top:-153.3px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
+<div style="position:absolute;left:1148.9px;top:-124.3px;width:408px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </div>
+<div style="position:absolute;left:1148.9px;top:-69.3px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1168.9px;top:-60.7px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
+<div style="position:absolute;left:1148.9px;top:-29.1px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1187.8px;top:-20.5px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
+<div style="position:absolute;left:1384.7px;top:-29.1px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1438.2px;top:-20.5px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
+<div style="position:absolute;left:1266.8px;top:-69.3px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1299.8px;top:-60.7px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
+<div style="position:absolute;left:1384.7px;top:-69.3px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1400.8px;top:-60.7px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
+<div style="position:absolute;left:1516.8px;top:-69.3px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1532.3px;top:-60.7px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
+<div style="position:absolute;left:1359.2px;top:46.4px;width:30px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1368.2px;top:49.4px;width:12px;height:24px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤢</div>
+<div style="position:absolute;left:813px;top:48.4px;width:50px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
+<div style="position:absolute;left:1030.1px;top:134.1px;width:132px;height:20px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⚠ 생성 실패 · 서버 오류</div>
+<div style="position:absolute;left:978.7px;top:161.6px;width:23px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">실패</div>
+<div style="position:absolute;left:1005.7px;top:159.6px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">→</div>
+<div style="position:absolute;left:1021.7px;top:159.6px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">돌려주는 중</div>
+<div style="position:absolute;left:1084.2px;top:159.6px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">→</div>
+<div style="position:absolute;left:1100.2px;top:159.6px;width:117px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">돌려받음 · ○○ 크레딧</div>
+<div style="position:absolute;left:1037.6px;top:187.6px;width:118px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">사용 내역에 + 로 남아요</div>
+<div style="position:absolute;left:1055.8px;top:213.6px;width:84px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1065.8px;top:218.6px;width:64px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
+<div style="position:absolute;left:1012.4px;top:249.6px;width:168px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1023.4px;top:255.6px;width:146px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">다른 모델로 시도 (Kling 4.0)</div>
+<div style="position:absolute;left:1149.9px;top:47.4px;width:154px;height:25px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G3 파트2 실내 1차</div>
+<div style="position:absolute;left:1326.5px;top:48.4px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
+<div style="position:absolute;left:1365.5px;top:46.9px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1371.5px;top:47.9px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
+<div style="position:absolute;left:1167.9px;top:85.4px;width:243px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C5_Draft_T1.mp4</div>
+<div style="position:absolute;left:1167.9px;top:112.3px;width:75px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5</div>
+<div style="position:absolute;left:1248.9px;top:111.3px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1258.2px;top:111.3px;width:111px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
+<div style="position:absolute;left:1365px;top:111.3px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1377.4px;top:111.3px;width:46px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10,207자</div>
+<div style="position:absolute;left:1429.1px;top:111.3px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1441.6px;top:111.3px;width:138px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 10일 14:11 시작 · 실패</div>
+<div style="position:absolute;left:1477.6px;top:138.6px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1486.6px;top:141.6px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
+<div style="position:absolute;left:1514.6px;top:142.1px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
+<div style="position:absolute;left:1554.6px;top:138.6px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1563.6px;top:141.6px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
+<div style="position:absolute;left:1148.9px;top:170.8px;width:440.8px;height:80px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, happy ending inside the car, 5 </div>
+<div style="position:absolute;left:1151.9px;top:250.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
+<div style="position:absolute;left:1209.7px;top:250.8px;width:352px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the full car interior seen from the dashboard l</div>
+<div style="position:absolute;left:1151.9px;top:270.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image2</div>
+<div style="position:absolute;left:1209.7px;top:270.8px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the dad,</div>
+<div style="position:absolute;left:1281.3px;top:270.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image3</div>
+<div style="position:absolute;left:1339.1px;top:270.8px;width:72px;height:20px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the mom,</div>
+<div style="position:absolute;left:1418.8px;top:270.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image4</div>
+<div style="position:absolute;left:1476.6px;top:270.8px;width:62px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the son,</div>
+<div style="position:absolute;left:1151.9px;top:290.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image5</div>
+<div style="position:absolute;left:1209.7px;top:290.8px;width:69px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby,</div>
+<div style="position:absolute;left:1287.4px;top:290.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image6</div>
+<div style="position:absolute;left:1148.9px;top:290.8px;width:445px;height:3480px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby car seat. Characters. The dad is a man</div>
+<div style="position:absolute;left:1148.9px;top:283.3px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1161.9px;top:288.3px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
+<div style="position:absolute;left:1157.9px;top:426.3px;width:28px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p</div>
+<div style="position:absolute;left:1209.9px;top:426.3px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0:05</div>
+<div style="position:absolute;left:1258.9px;top:426.3px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
+<div style="position:absolute;left:1148.9px;top:466.3px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1168.9px;top:474.9px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
+<div style="position:absolute;left:1148.9px;top:506.5px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1187.8px;top:515.1px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
+<div style="position:absolute;left:1384.7px;top:506.5px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1438.2px;top:515.1px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
+<div style="position:absolute;left:1266.8px;top:466.3px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1299.8px;top:474.9px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
+<div style="position:absolute;left:1384.7px;top:466.3px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1400.8px;top:474.9px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
+<div style="position:absolute;left:1516.8px;top:466.3px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1532.3px;top:474.9px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
+<div style="position:absolute;left:1359.2px;top:581.9px;width:30px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1368.2px;top:584.9px;width:12px;height:24px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤢</div>
+<div style="position:absolute;left:813px;top:583.9px;width:50px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
+<div style="position:absolute;left:1149.9px;top:582.9px;width:120px;height:25px;overflow:hidden;font-size:18px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G3 파트2 실내</div>
+<div style="position:absolute;left:1291px;top:583.9px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
+<div style="position:absolute;left:1336px;top:581.4px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1374px;top:581.4px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1384px;top:586.4px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
+<div style="position:absolute;left:1420px;top:582.4px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1426px;top:583.4px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
+<div style="position:absolute;left:1167.9px;top:620.9px;width:243px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C5_Draft_T2.mp4</div>
+<div style="position:absolute;left:1167.9px;top:647.9px;width:75px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5</div>
+<div style="position:absolute;left:1248.9px;top:646.9px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1258.2px;top:646.9px;width:111px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
+<div style="position:absolute;left:1365px;top:646.9px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1377.4px;top:646.9px;width:46px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10,207자</div>
+<div style="position:absolute;left:1148.9px;top:676.1px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1161.4px;top:676.1px;width:159px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 10일 14:20 시작 · 1분 12초</div>
+<div style="position:absolute;left:1477.6px;top:674.1px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1486.6px;top:677.1px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
+<div style="position:absolute;left:1514.6px;top:677.6px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
+<div style="position:absolute;left:1554.6px;top:674.1px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1563.6px;top:677.1px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
+<div style="position:absolute;left:1148.9px;top:706.4px;width:440.8px;height:80px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, happy ending inside the car, 5 </div>
+<div style="position:absolute;left:1151.9px;top:786.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
+<div style="position:absolute;left:1209.7px;top:786.4px;width:352px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the full car interior seen from the dashboard l</div>
+<div style="position:absolute;left:1151.9px;top:806.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image2</div>
+<div style="position:absolute;left:1209.7px;top:806.4px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the dad,</div>
+<div style="position:absolute;left:1281.3px;top:806.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image3</div>
+<div style="position:absolute;left:1339.1px;top:806.4px;width:72px;height:20px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the mom,</div>
+<div style="position:absolute;left:1418.8px;top:806.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image4</div>
+<div style="position:absolute;left:1476.6px;top:806.4px;width:62px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the son,</div>
+<div style="position:absolute;left:1151.9px;top:826.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image5</div>
+<div style="position:absolute;left:1209.7px;top:826.4px;width:69px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby,</div>
+<div style="position:absolute;left:1287.4px;top:826.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image6</div>
+<div style="position:absolute;left:1148.9px;top:826.4px;width:445px;height:3480px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby car seat. Characters. The dad is a man</div>
+<div style="position:absolute;left:1148.9px;top:818.9px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1161.9px;top:823.9px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
+<div style="position:absolute;left:1157.9px;top:1063.9px;width:28px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p</div>
+<div style="position:absolute;left:1209.9px;top:1063.9px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0:05</div>
+<div style="position:absolute;left:1258.9px;top:1063.9px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
+<div style="position:absolute;left:1148.9px;top:1092.9px;width:201px;height:31px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1160.9px;top:1098.9px;width:177px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종 만들기 · ○○ 크레딧</div>
+<div style="position:absolute;left:1148.9px;top:1131.6px;width:375px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</div>
+<div style="position:absolute;left:1158.9px;top:1160.6px;width:122px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">1080p 전환 가능 · D-11</div>
+<div style="position:absolute;left:1148.9px;top:1193.6px;width:308px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</div>
+<div style="position:absolute;left:1148.9px;top:1229.9px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1168.9px;top:1238.5px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
+<div style="position:absolute;left:1148.9px;top:1270.1px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1187.8px;top:1278.7px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
+<div style="position:absolute;left:1384.7px;top:1270.1px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1438.2px;top:1278.7px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
+<div style="position:absolute;left:1266.8px;top:1229.9px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1299.8px;top:1238.5px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
+<div style="position:absolute;left:1384.7px;top:1229.9px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1400.8px;top:1238.5px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
+<div style="position:absolute;left:1516.8px;top:1229.9px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1532.3px;top:1238.5px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
+<div style="position:absolute;left:1359.2px;top:1345.5px;width:30px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1368.2px;top:1348.5px;width:12px;height:24px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤢</div>
+<div style="position:absolute;left:813px;top:1347.5px;width:50px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
+<div style="position:absolute;left:1149.9px;top:1346.5px;width:154px;height:25px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G2 파트2 바깥 3차</div>
+<div style="position:absolute;left:1326.5px;top:1347.5px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
+<div style="position:absolute;left:1371.5px;top:1345px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1409.5px;top:1345px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1419.5px;top:1350px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
+<div style="position:absolute;left:1455.5px;top:1346px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1461.5px;top:1347px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
+<div style="position:absolute;left:1167.9px;top:1384.5px;width:243px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C2_Draft_T2.mp4</div>
+<div style="position:absolute;left:1167.9px;top:1411.4px;width:75px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5</div>
+<div style="position:absolute;left:1248.9px;top:1410.4px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1258.2px;top:1410.4px;width:111px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
+<div style="position:absolute;left:1365px;top:1410.4px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1377.4px;top:1410.4px;width:46px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10,401자</div>
+<div style="position:absolute;left:1148.9px;top:1439.7px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
+<div style="position:absolute;left:1161.4px;top:1439.7px;width:153px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 9일 13:51 시작 · 2분 05초</div>
+<div style="position:absolute;left:1477.6px;top:1437.7px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1486.6px;top:1440.7px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
+<div style="position:absolute;left:1514.6px;top:1441.2px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
+<div style="position:absolute;left:1554.6px;top:1437.7px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1563.6px;top:1440.7px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
+<div style="position:absolute;left:1148.9px;top:1469.9px;width:442px;height:100px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, everyone in the right seat, 10 </div>
+<div style="position:absolute;left:1253.7px;top:1549.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
+<div style="position:absolute;left:1148.9px;top:1549.9px;width:440.8px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the house, driveway and car seen from across th</div>
+<div style="position:absolute;left:1255.8px;top:1569.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image2</div>
+<div style="position:absolute;left:1313.6px;top:1569.9px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the dad,</div>
+<div style="position:absolute;left:1385.1px;top:1569.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image3</div>
+<div style="position:absolute;left:1442.9px;top:1569.9px;width:72px;height:20px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the mom,</div>
+<div style="position:absolute;left:1522.6px;top:1569.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image4</div>
+<div style="position:absolute;left:1148.9px;top:1569.9px;width:440.8px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the son,</div>
+<div style="position:absolute;left:1215.5px;top:1589.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image5</div>
+<div style="position:absolute;left:1273.3px;top:1589.9px;width:69px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby,</div>
+<div style="position:absolute;left:1351px;top:1589.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image6</div>
+<div style="position:absolute;left:1148.9px;top:1589.9px;width:445px;height:3500px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby car seat. Characters. The dad is a man</div>
+<div style="position:absolute;left:1148.9px;top:1582.4px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1161.9px;top:1587.4px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
+<div style="position:absolute;left:1157.9px;top:1827.4px;width:28px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p</div>
+<div style="position:absolute;left:1209.9px;top:1827.4px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0:10</div>
+<div style="position:absolute;left:1258.9px;top:1827.4px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
+<div style="position:absolute;left:1148.9px;top:1856.4px;width:201px;height:31px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1160.9px;top:1862.4px;width:177px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종 만들기 · ○○ 크레딧</div>
+<div style="position:absolute;left:1148.9px;top:1895.2px;width:375px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</div>
+<div style="position:absolute;left:1158.9px;top:1924.2px;width:122px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">1080p 전환 가능 · D-10</div>
+<div style="position:absolute;left:1148.9px;top:1957.2px;width:308px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</div>
+<div style="position:absolute;left:1148.9px;top:1993.4px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1168.9px;top:2002px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
+<div style="position:absolute;left:1148.9px;top:2033.6px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1187.8px;top:2042.2px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
+<div style="position:absolute;left:1384.7px;top:2033.6px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1438.2px;top:2042.2px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
+<div style="position:absolute;left:1266.8px;top:1993.4px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1299.8px;top:2002px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
+<div style="position:absolute;left:1384.7px;top:1993.4px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1400.8px;top:2002px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
+<div style="position:absolute;left:1516.8px;top:1993.4px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1532.3px;top:2002px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
+<div style="position:absolute;left:253px;top:-156.5px;width:27px;height:22px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">모델</div>
+<div style="position:absolute;left:253px;top:-128.5px;width:482px;height:40px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:268px;top:-117px;width:212px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5 · 최대 30초 · 1080p</div>
+<div style="position:absolute;left:261px;top:-78.5px;width:11px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">글</div>
+<div style="position:absolute;left:293.6px;top:-78.5px;width:60px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">첫/끝 프레임</div>
+<div style="position:absolute;left:376.2px;top:-78.5px;width:43px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스</div>
+<div style="position:absolute;left:440.6px;top:-78.5px;width:22px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">편집</div>
+<div style="position:absolute;left:483.7px;top:-78.5px;width:32px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">늘리기</div>
+<div style="position:absolute;left:529.5px;top:-78.5px;width:75px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">· 480p~1080p</div>
+<div style="position:absolute;left:607.3px;top:-78.5px;width:46px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">· 4~30초</div>
+<div style="position:absolute;left:658.4px;top:-78.5px;width:54px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">· 초안 지원</div>
+<div style="position:absolute;left:253px;top:-54.2px;width:239px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">참조: 이미지 30 · 영상 10 · 오디오 10 (최대 50개)</div>
+<div style="position:absolute;left:253px;top:-23px;width:27px;height:22px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">모드</div>
+<div style="position:absolute;left:258px;top:10px;width:91.2px;height:66.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:253.1px;top:46.9px;width:101px;height:15px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">텍스트로 영상 만들기</div>
+<div style="position:absolute;left:353.2px;top:10px;width:91.2px;height:66.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:348.3px;top:46.9px;width:101px;height:15px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지로 영상 만들기</div>
+<div style="position:absolute;left:448.4px;top:10px;width:91.2px;height:66.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:438px;top:46.9px;width:112px;height:15px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
+<div style="position:absolute;left:543.6px;top:10px;width:91.2px;height:66.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:566.7px;top:46.9px;width:45px;height:15px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 편집</div>
+<div style="position:absolute;left:638.8px;top:10px;width:91.2px;height:66.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:656.4px;top:46.9px;width:56px;height:15px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 늘리기</div>
+<div style="position:absolute;left:266px;top:110.2px;width:85px;height:22px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스 입력</div>
+<div style="position:absolute;left:445.8px;top:114.2px;width:43px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0 / 30장</div>
+<div style="position:absolute;left:287.8px;top:156.4px;width:60px;height:35px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image1</div>
+<div style="position:absolute;left:306.8px;top:216px;width:22px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">필수</div>
+<div style="position:absolute;left:399.2px;top:181.8px;width:60px;height:35px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image2 선택</div>
+<div style="position:absolute;left:510.8px;top:181.8px;width:60px;height:35px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image3 선택</div>
+<div style="position:absolute;left:622.2px;top:181.8px;width:60px;height:35px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image4 선택</div>
+<div style="position:absolute;left:266px;top:265px;width:326px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다.</div>
+<div style="position:absolute;left:712px;top:136.8px;width:22px;height:158.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:718px;top:199.4px;width:22px;height:33px;overflow:hidden;font-size:22px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">→</div>
+<div style="position:absolute;left:621.4px;top:108.8px;width:101px;height:31px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:652.4px;top:114.8px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">에셋 관리</div>
+<div style="position:absolute;left:706.4px;top:114.8px;width:5px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">›</div>
+<div style="position:absolute;left:253px;top:309.1px;width:54px;height:22px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프롬프트</div>
+<div style="position:absolute;left:317.2px;top:313.1px;width:147px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@를 치면 내 에셋을 불러와요</div>
+<div style="position:absolute;left:625px;top:310px;width:32px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:634px;top:314px;width:14px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
+<div style="position:absolute;left:667px;top:314px;width:26px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">13px</div>
+<div style="position:absolute;left:703px;top:310px;width:32px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:712px;top:314px;width:14px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
+<div style="position:absolute;left:264px;top:351px;width:464px;height:3744px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, everyone in the right seat, 10 </div>
+<div style="position:absolute;left:253px;top:458px;width:350px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</div>
+<div style="position:absolute;left:252px;top:486px;width:82px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:291px;top:491px;width:31px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Draft</div>
+<div style="position:absolute;left:340px;top:486px;width:65px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:351px;top:491px;width:43px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 🔒</div>
+<div style="position:absolute;left:411px;top:486px;width:53px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:422px;top:491px;width:31px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9 ▾</div>
+<div style="position:absolute;left:470px;top:486px;width:47px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:481px;top:491px;width:25px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">5초 ▾</div>
+<div style="position:absolute;left:523px;top:486px;width:73px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:534px;top:491px;width:51px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🔊 소리 켬</div>
+<div style="position:absolute;left:263px;top:531px;width:61px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">생성 전 점검</div>
+<div style="position:absolute;left:263px;top:555px;width:282px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕ 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</div>
+<div style="position:absolute;left:555.8px;top:552px;width:105px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:565.8px;top:555px;width:84px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">추가하러 가기 →</div>
+<div style="position:absolute;left:263px;top:583px;width:430px;height:32px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕ 프롬프트가 가리키는 레퍼런스 칸이 비어 있어요 @Image1, @Image2, @Ima</div>
+<div style="position:absolute;left:263px;top:618px;width:323px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓ Draft 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</div>
+<div style="position:absolute;left:263px;top:639px;width:368px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성이 꺼진 이유 · 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</div>
+<div style="position:absolute;left:290px;top:690px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">저장 위치</div>
+<div style="position:absolute;left:347px;top:690.1px;width:178px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">안3 가족 SUV 광고 › 집 앞 → 차 안</div>
+<div style="position:absolute;left:663px;top:685px;width:60px;height:29px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:674px;top:689px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">바꾸기</div>
+<div style="position:absolute;left:252px;top:729px;width:163px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Draft · 5초 · 480p · 예상 차감</div>
+<div style="position:absolute;left:453.9px;top:729px;width:35px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">크레딧</div>
+<div style="position:absolute;left:252px;top:753.8px;width:245px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종은 결과 카드에서 따로 · 1,130 크레딧</div>
+<div style="position:absolute;left:252px;top:771.8px;width:482px;height:56.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:252px;top:781.8px;width:482px;height:46.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:443.5px;top:793.5px;width:28px;height:23px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성</div>
+<div style="position:absolute;left:479.5px;top:795.5px;width:63px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○ 크레딧</div>
+<div style="position:absolute;left:252px;top:836.2px;width:95px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:263px;top:839.2px;width:73px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🔔 끝나면 알림</div>
+<div style="position:absolute;left:672px;top:839.2px;width:62px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">잔액 52,587</div>
+<div style="position:absolute;left:253px;top:502.8px;width:360px;height:266px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:270px;top:519.2px;width:22px;height:22px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🚀</div>
+<div style="position:absolute;left:402px;top:517.8px;width:194px;height:25px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:571px;top:517.8px;width:25px;height:25px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:577px;top:519.8px;width:13px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕</div>
+<div style="position:absolute;left:270px;top:550.8px;width:39px;height:26px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">생성!</div>
+<div style="position:absolute;left:270px;top:580.8px;width:310px;height:90px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">길이를 고르면 노란 버튼이 켜지고 이번에 쓸 크레딧이 적혀요. 누르면 「요청 보내는 중…」</div>
+<div style="position:absolute;left:270px;top:697.8px;width:56px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:274px;top:704.8px;width:48px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">건너뛰기</div>
+<div style="position:absolute;left:458px;top:696.8px;width:66px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:471px;top:704.8px;width:40px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">← 이전</div>
+<div style="position:absolute;left:530px;top:696.8px;width:66px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:543px;top:704.8px;width:40px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">다음 →</div>
+<div style="position:absolute;left:470px;top:738.8px;width:126px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">← → 키로도 넘길 수 있어요</div>
 </section>
 </template>

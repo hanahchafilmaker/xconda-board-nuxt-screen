@@ -1,230 +1,264 @@
-<!-- 18 PC · S-17 프로젝트(생성 기록) — source: parts/screens-16-20.html — Figma 1208_대표공지_VIVE_AI, static mock UI (no logic, no API). Text kept exactly as designed. -->
+<!-- 18 PC · S-17 프로젝트(생성 기록) — Figma 1208_대표공지_VIVE_AI 1:9672 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. -->
 <template>
-<section id="screen-18" class="screen" data-title="18 PC · S-17 프로젝트(생성 기록)" style="background:#ffffff;color:#111111;max-width:1280px;margin:0 auto 32px;border:1px solid #e5e5e5;border-radius:8px;overflow:hidden">
-<header style="display:flex;align-items:center;gap:6px;padding:12px 20px;border-bottom:1px solid #e5e5e5">
-<div class="img-ph" style="width:113px;height:24px;flex:none">Xconda 로고</div>
-<button class="btn">• 스튜디오 ▾</button>
-<button class="btn">이미지 ▾</button>
-<button class="btn">영상 ▾</button>
-<button class="btn">오디오</button>
-<button class="btn">커뮤니티</button>
-<button class="btn">AI에게 물어보기</button>
-<span style="flex:1"></span>
-<button class="btn btn-outline">🧭 페이지 네비게이션</button>
-<input type="search" aria-label="검색" style="width:110px;height:34px;border:1px solid #e5e5e5;border-radius:17px;padding:0 12px;font-size:14px">
-<button class="btn btn-outline">🌐 KO</button>
-<button class="btn btn-outline">프로젝트 <span class="chip" style="background:#FDCB1D;border:none">29</span></button>
-<button class="btn btn-outline">새 소식 <span style="color:#FDCB1D">•</span></button>
-<button class="btn btn-yellow">✦ 52,587</button>
-<button class="btn btn-dark" style="border-radius:50%;width:34px;height:34px;padding:0;justify-content:center">J</button>
-</header>
-<div style="display:flex">
-<nav style="width:206px;flex:none;border-right:1px solid #e5e5e5;padding:12px 10px">
-<input type="search" placeholder="메뉴 찾기" aria-label="메뉴 찾기" style="width:100%;height:33px;border:1px solid #e5e5e5;border-radius:6px;padding:0 11px;font-size:14px;margin-bottom:12px">
-<p class="muted" style="font-size:12px;margin:8px 8px 4px">홈</p>
-<button class="btn" style="width:100%;justify-content:flex-start">홈</button>
-<button class="btn" style="width:100%;justify-content:flex-start;background:#111111;color:#ffffff">프로젝트 <span style="margin-left:auto">29</span></button>
-<p class="muted" style="font-size:12px;margin:12px 8px 4px">스튜디오</p>
-<button class="btn" style="width:100%;justify-content:flex-start">어떻게 시작할까요?</button>
-<p class="muted" style="font-size:12px;margin:12px 8px 4px">인물·공간 준비</p>
-<button class="btn" style="width:100%;justify-content:flex-start">Turn</button>
-<p class="muted" style="font-size:12px;margin:12px 8px 4px">연출 — 둘 중 하나</p>
-<button class="btn" style="width:100%;justify-content:flex-start">Flex Board</button>
-<button class="btn" style="width:100%;justify-content:flex-start">Blocking Board</button>
-<p class="muted" style="font-size:12px;margin:12px 8px 4px">이미지</p>
-<button class="btn" style="width:100%;justify-content:flex-start">이미지 생성</button>
-<button class="btn" style="width:100%;justify-content:flex-start">이미지 업스케일</button>
-<button class="btn" style="width:100%;justify-content:flex-start">배경 지우기</button>
-<button class="btn" style="width:100%;justify-content:flex-start">옷 바꾸기</button>
-<p class="muted" style="font-size:12px;margin:12px 8px 4px">영상</p>
-<button class="btn" style="width:100%;justify-content:flex-start">영상 생성</button>
-<button class="btn" style="width:100%;justify-content:flex-start">립싱크</button>
-<p class="muted" style="font-size:12px;margin:12px 8px 4px">오디오 · 커뮤니티</p>
-<button class="btn" style="width:100%;justify-content:flex-start">오디오</button>
-<button class="btn" style="width:100%;justify-content:flex-start">커뮤니티</button>
-<button class="btn" style="width:100%;justify-content:flex-start">전체 도구 보기</button>
-<button class="btn" style="width:100%;justify-content:flex-start;margin-top:12px">« 메뉴 접기</button>
-</nav>
-<main style="flex:1;min-width:0;padding:24px 28px">
-<p style="font-size:14px;margin:0 0 8px"><span class="muted">홈 / 프로젝트</span> <button class="btn btn-outline" style="margin-left:8px">▶ 사용법 따라 하기</button></p>
-<h1 style="font-size:30px;margin:0 0 8px">프로젝트</h1>
-<p style="font-size:14px;margin:0 0 16px">만든 결과가 날짜별로 모여요. 다시 로그인해도 그대로 있어요.</p>
-<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-<button class="btn btn-dark">생성 기록 <span class="chip" style="background:#FDCB1D;border:none">14</span></button>
-<button class="btn btn-outline">에셋</button>
-<button class="btn btn-outline">전체 <span class="chip">29</span></button>
-<button class="btn btn-outline">인물 <span class="chip">11</span></button>
-<button class="btn btn-outline">배경 <span class="chip">11</span></button>
-<button class="btn btn-outline">소품 <span class="chip">5</span></button>
-<button class="btn btn-outline">영상 <span class="chip">2</span></button>
-<button class="btn btn-outline">프로젝트별</button>
-<button class="btn btn-outline">별도 개발 <span class="chip">8</span></button>
-</div>
-<p style="font-size:14px;margin:16px 0">생성 기록을 다운로드했다가 다시 올릴 필요 없이, 카드에서 바로 이어서 씁니다.</p>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-<select aria-label="범위" style="height:38px;border:1px solid #e5e5e5;border-radius:6px;padding:0 10px;font-size:14px;background:#ffffff"><option>전체</option></select>
-<input type="search" placeholder="이름·프로젝트로 찾기" aria-label="이름·프로젝트로 찾기" style="height:38px;border:1px solid #e5e5e5;border-radius:6px;padding:0 12px;font-size:14px;width:260px">
-<button class="btn btn-outline">★ 즐겨찾기만</button>
-<button class="btn btn-outline">영상만</button>
-<span style="flex:1"></span>
-<label style="font-size:13px;display:flex;align-items:center;gap:8px">썸네일 <input type="range" aria-label="썸네일 크기" style="width:120px"></label>
-</div>
-<p style="font-size:14px;margin:16px 0 0"><a href="#" style="color:#111111">AI에게 물어보기 · 계정·워크스페이스 기록에서 이전 영상을 찾아요 →</a></p>
-<p class="muted" style="font-size:13px;margin:6px 0 0">1080p 최종 생성 8초 1,808cr</p>
-<h2 style="font-size:18px;margin:24px 0 12px">오늘</h2>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">카드와 폰 1인칭 사진</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">카드와 폰 1인칭</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 10px">이미지 생성</p>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">에셋으로 저장</button>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">Flex Board에 쓰기</button>
-<button class="btn btn-outline" style="width:100%">영상 만들기</button>
-</div>
-</article>
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">회색 카드와 폰 사진</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">회색 카드와 폰</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 10px">이미지 생성</p>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">에셋으로 저장</button>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">Flex Board에 쓰기</button>
-<button class="btn btn-outline" style="width:100%">영상 만들기</button>
-</div>
-</article>
-</div>
-<h2 style="font-size:18px;margin:28px 0 12px">11월 11일</h2>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">집 앞 정면 2K 사진</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">집 앞 정면 2K</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 10px">이미지 생성 · 안3 가족 SUV 광고</p>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">✓ 에셋에 있음</button>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">Flex Board에 쓰기</button>
-<button class="btn btn-outline" style="width:100%">영상 만들기</button>
-</div>
-</article>
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">차 실내 전체 사진</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">차 실내 전체</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 10px">이미지 생성 · 안3 가족 SUV 광고</p>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">✓ 에셋에 있음</button>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">Flex Board에 쓰기</button>
-<button class="btn btn-outline" style="width:100%">영상 만들기</button>
-</div>
-</article>
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">배너 배경(가로) 사진</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">배너 배경(가로)</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 10px">이미지 생성 · Seedream 배너</p>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">에셋으로 저장</button>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">Flex Board에 쓰기</button>
-<button class="btn btn-outline" style="width:100%">영상 만들기</button>
-</div>
-</article>
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">배너 배경(세로) 사진</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">배너 배경(세로)</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 10px">이미지 생성 · Seedream 배너</p>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">에셋으로 저장</button>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">Flex Board에 쓰기</button>
-<button class="btn btn-outline" style="width:100%">영상 만들기</button>
-</div>
-</article>
-</div>
-<h2 style="font-size:18px;margin:28px 0 12px">11월 10일</h2>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">아기 카시트·쪽쪽이 사진</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">아기 카시트·쪽쪽이</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 10px">이미지 생성 · 안3 가족 SUV 광고</p>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">✓ 에셋에 있음</button>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">Flex Board에 쓰기</button>
-<button class="btn btn-outline" style="width:100%">영상 만들기</button>
-</div>
-</article>
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">2열 카시트 실내 사진</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">2열 카시트 실내</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 10px">Flex Board · 안3 가족 SUV 광고</p>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">에셋으로 저장</button>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">Flex Board에 쓰기</button>
-<button class="btn btn-outline" style="width:100%">영상 만들기</button>
-</div>
-</article>
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">차 실내 운전석 사진</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">차 실내 운전석</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 10px">Flex Board · 안3 가족 SUV 광고</p>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">✓ 에셋에 있음</button>
-<button class="btn btn-outline" style="width:100%;margin-bottom:6px">Flex Board에 쓰기</button>
-<button class="btn btn-outline" style="width:100%">영상 만들기</button>
-</div>
-</article>
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">G1 파트1 4차 영상 썸네일</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">G1 파트1 4차 — 잘못 탄 가족</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 2px">영상 생성 · 안3 가족 SUV 광고</p>
-<p class="muted" style="font-size:13px;margin:0 0 10px">안3가족SUV광고_EP01_S01_C1_1080p.mp4</p>
-<button class="btn btn-yellow" style="width:100%;margin-bottom:6px">1080p로 만들기 · ○○ 크레딧</button>
-<button class="btn btn-outline" style="width:100%">이어서 편집</button>
-</div>
-</article>
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">G2 파트2 바깥 4차 영상 썸네일</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">G2 파트2 바깥 4차</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 2px">영상 생성 · 안3 가족 SUV 광고</p>
-<p class="muted" style="font-size:13px;margin:0 0 10px">안3가족SUV광고_EP01_S01_C2_1080p_T1.mp4</p>
-<button class="btn btn-yellow" style="width:100%;margin-bottom:6px">1080p로 만들기 · ○○ 크레딧</button>
-<button class="btn btn-outline" style="width:100%">이어서 편집</button>
-</div>
-</article>
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">G3 파트2 실내 1차 영상 썸네일</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">G3 파트2 실내 1차</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 2px">영상 생성 · 안3 가족 SUV 광고</p>
-<p class="muted" style="font-size:13px;margin:0 0 10px">안3가족SUV광고_EP01_S01_C5_Draft_T1.mp4</p>
-<button class="btn btn-yellow" style="width:100%;margin-bottom:6px">1080p로 만들기 · ○○ 크레딧</button>
-<button class="btn btn-outline" style="width:100%">이어서 편집</button>
-</div>
-</article>
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">G3 파트2 실내 영상 썸네일</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">G3 파트2 실내</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 2px">영상 생성 · 안3 가족 SUV 광고</p>
-<p class="muted" style="font-size:13px;margin:0 0 10px">안3가족SUV광고_EP01_S01_C5_Draft_T2.mp4</p>
-<button class="btn btn-yellow" style="width:100%;margin-bottom:6px">1080p로 만들기 · ○○ 크레딧</button>
-<button class="btn btn-outline" style="width:100%">이어서 편집</button>
-</div>
-</article>
-</div>
-<h2 style="font-size:18px;margin:28px 0 12px">11월 9일</h2>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
-<article class="card" style="padding:0;overflow:hidden">
-<div class="img-ph" style="height:130px;border:none;border-radius:0">G2 파트2 바깥 3차 영상 썸네일</div>
-<div style="padding:12px">
-<div style="display:flex;align-items:center;gap:6px"><h3 style="font-size:15px;margin:0">G2 파트2 바깥 3차</h3><button class="btn btn-outline">✎</button></div>
-<p class="muted" style="font-size:13px;margin:6px 0 2px">영상 생성 · 안3 가족 SUV 광고</p>
-<p class="muted" style="font-size:13px;margin:0 0 10px">안3가족SUV광고_EP01_S01_C2_Draft_T2.mp4</p>
-<p style="font-size:13px;margin:0 0 8px">다운로드 링크가 만료됐어요 <button class="btn btn-outline">다시 받기</button></p>
-<button class="btn btn-yellow" style="width:100%;margin-bottom:6px">1080p로 만들기 · ○○ 크레딧</button>
-<button class="btn btn-outline" style="width:100%">이어서 편집</button>
-</div>
-</article>
-</div>
-</main>
-</div>
+<section id="screen-18" class="screen" data-title="18 PC · S-17 프로젝트(생성 기록)" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
+<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" style="position:absolute;left:20px;top:17.8px;width:113.3px;height:24px;object-fit:cover;display:block">
+<div style="position:absolute;left:157.3px;top:13.6px;width:93.4px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:167.3px;top:16.6px;width:6px;height:21px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
+<div style="position:absolute;left:177.4px;top:16.6px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
+<div style="position:absolute;left:233.9px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:256.7px;top:13.6px;width:72.9px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:268.7px;top:16.6px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
+<div style="position:absolute;left:312.8px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:335.6px;top:13.6px;width:60.5px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:347.6px;top:16.6px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
+<div style="position:absolute;left:379.2px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:402.1px;top:13.2px;width:58px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:412.1px;top:19.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
+<div style="position:absolute;left:466.1px;top:13.2px;width:70px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:476.1px;top:19.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
+<div style="position:absolute;left:542.1px;top:19.8px;width:88px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 물어보기</div>
+<div style="position:absolute;left:636.1px;top:19.8px;width:103px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 제작 맡기기</div>
+<div style="position:absolute;left:747.6px;top:20.8px;width:65px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Workspace</div>
+<div style="position:absolute;left:823.1px;top:20.8px;width:25px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Hub</div>
+<div style="position:absolute;left:862.1px;top:20.8px;width:23px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">요금</div>
+<div style="position:absolute;left:901.6px;top:20.8px;width:27px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">MCP</div>
+<div style="position:absolute;left:949.1px;top:12.8px;width:141px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:962.1px;top:19.8px;width:115px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🧭 페이지 네비게이션</div>
+<div style="position:absolute;left:1096.1px;top:12px;width:59.9px;height:35.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1109.1px;top:18px;width:35px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🌐 KO</div>
+<div style="position:absolute;left:1170px;top:12.8px;width:108px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1184px;top:19.8px;width:48px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
+<div style="position:absolute;left:1245px;top:21.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
+<div style="position:absolute;left:1284px;top:11.8px;width:73px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1284px;top:11.8px;width:65px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1297px;top:19.8px;width:39px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">새 소식</div>
+<div style="position:absolute;left:1377px;top:19.2px;width:63px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✦ 52,587</div>
+<div style="position:absolute;left:1460px;top:12.8px;width:34px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1472.5px;top:19.2px;width:9px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">J</div>
+<div style="position:absolute;left:21px;top:79.4px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">메뉴 찾기</div>
+<div style="position:absolute;left:18px;top:119.2px;width:11px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
+<div style="position:absolute;left:10px;top:136.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:142.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:150.2px;width:13px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
+<div style="position:absolute;left:10px;top:179.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:187.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
+<div style="position:absolute;left:172px;top:189.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
+<div style="position:absolute;left:18px;top:230.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
+<div style="position:absolute;left:10px;top:247.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:253.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:261.2px;width:109px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어떻게 시작할까요?</div>
+<div style="position:absolute;left:22px;top:296.2px;width:70px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">인물·공간 준비</div>
+<div style="position:absolute;left:10px;top:313.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:321.2px;width:30px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn</div>
+<div style="position:absolute;left:22px;top:356.2px;width:81px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연출 — 둘 중 하나</div>
+<div style="position:absolute;left:10px;top:373.2px;width:185px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:375.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:383.2px;width:67px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board</div>
+<div style="position:absolute;left:10px;top:412.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:420.2px;width:96px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Blocking Board</div>
+<div style="position:absolute;left:18px;top:463.2px;width:32px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
+<div style="position:absolute;left:10px;top:480.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:486.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:494.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성</div>
+<div style="position:absolute;left:10px;top:523.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:531.2px;width:90px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 업스케일</div>
+<div style="position:absolute;left:10px;top:560.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:568.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배경 지우기</div>
+<div style="position:absolute;left:10px;top:597.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:605.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">옷 바꾸기</div>
+<div style="position:absolute;left:18px;top:648.2px;width:21px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
+<div style="position:absolute;left:10px;top:665.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:671.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:679.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성</div>
+<div style="position:absolute;left:10px;top:708.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:716.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">립싱크</div>
+<div style="position:absolute;left:18px;top:759.2px;width:89px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오 · 커뮤니티</div>
+<div style="position:absolute;left:10px;top:776.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:782.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:790.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
+<div style="position:absolute;left:10px;top:819.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:827.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
+<div style="position:absolute;left:10px;top:856.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:864.2px;width:81px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체 도구 보기</div>
+<div style="position:absolute;left:10px;top:893.2px;width:185px;height:44px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:903.2px;width:185px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:20px;top:911.2px;width:56px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">« 메뉴 접기</div>
+<div style="position:absolute;left:234px;top:86.5px;width:71px;height:20px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈 / 프로젝트</div>
+<div style="position:absolute;left:317.8px;top:84.5px;width:129.5px;height:28.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:331.8px;top:87.5px;width:102px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▶ 사용법 따라 하기</div>
+<div style="position:absolute;left:234px;top:119.2px;width:87px;height:36px;overflow:hidden;font-size:21px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
+<div style="position:absolute;left:234px;top:159.2px;width:352px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">만든 결과가 날짜별로 모여요. 다시 로그인해도 그대로 있어요.</div>
+<div style="position:absolute;left:234px;top:196.2px;width:103.6px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:250px;top:202.2px;width:55px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록</div>
+<div style="position:absolute;left:308.5px;top:204.2px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">14</div>
+<div style="position:absolute;left:358.6px;top:205.8px;width:23px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">에셋</div>
+<div style="position:absolute;left:389.6px;top:196.2px;width:73.5px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:404.6px;top:202.2px;width:26px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체</div>
+<div style="position:absolute;left:434.4px;top:204.2px;width:14px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
+<div style="position:absolute;left:469.1px;top:196.2px;width:73.5px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:484.1px;top:202.2px;width:26px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">인물</div>
+<div style="position:absolute;left:513.8px;top:204.2px;width:14px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11</div>
+<div style="position:absolute;left:548.5px;top:196.2px;width:73.5px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:563.5px;top:202.2px;width:26px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배경</div>
+<div style="position:absolute;left:593.3px;top:204.2px;width:14px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11</div>
+<div style="position:absolute;left:628px;top:196.2px;width:66.6px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:643px;top:202.2px;width:26px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">소품</div>
+<div style="position:absolute;left:672.8px;top:204.2px;width:7px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">5</div>
+<div style="position:absolute;left:700.6px;top:196.2px;width:66.6px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:715.6px;top:202.2px;width:26px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
+<div style="position:absolute;left:745.4px;top:204.2px;width:7px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2</div>
+<div style="position:absolute;left:234px;top:249.2px;width:452px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록을 다운로드했다가 다시 올릴 필요 없이, 카드에서 바로 이어서 씁니다.</div>
+<div style="position:absolute;left:234px;top:284.8px;width:150px;height:40px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:249px;top:296.2px;width:26px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체</div>
+<div style="position:absolute;left:405px;top:294.2px;width:127px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이름·프로젝트로 찾기</div>
+<div style="position:absolute;left:569.9px;top:284.2px;width:109px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:584.9px;top:294.2px;width:79px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★ 즐겨찾기만</div>
+<div style="position:absolute;left:688.9px;top:284.2px;width:68px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:703.9px;top:294.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상만</div>
+<div style="position:absolute;left:1239px;top:295.2px;width:35px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">썸네일</div>
+<div style="position:absolute;left:234px;top:351.2px;width:403px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 물어보기 · 계정·워크스페이스 기록에서 이전 영상을 찾아요 →</div>
+<div style="position:absolute;left:234px;top:372.2px;width:32px;height:26px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오늘</div>
+<div style="position:absolute;left:247px;top:510.6px;width:96px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">카드와 폰 1인칭</div>
+<div style="position:absolute;left:346.3px;top:508.8px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:352.3px;top:511.3px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:247px;top:536.8px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성</div>
+<div style="position:absolute;left:247px;top:562.8px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:297px;top:567.8px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">에셋으로 저장</div>
+<div style="position:absolute;left:247px;top:596.8px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:284px;top:601.8px;width:95px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board에 쓰기</div>
+<div style="position:absolute;left:247px;top:630.8px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:302.5px;top:635.8px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 만들기</div>
+<div style="position:absolute;left:267.5px;top:710.8px;width:128px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종 생성 8초 1,808cr</div>
+<div style="position:absolute;left:396px;top:510.6px;width:87px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">회색 카드와 폰</div>
+<div style="position:absolute;left:487px;top:508.8px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:493px;top:511.3px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:396px;top:536.8px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성</div>
+<div style="position:absolute;left:396px;top:562.8px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:446px;top:567.8px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">에셋으로 저장</div>
+<div style="position:absolute;left:396px;top:596.8px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:433px;top:601.8px;width:95px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board에 쓰기</div>
+<div style="position:absolute;left:396px;top:630.8px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:451.5px;top:635.8px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 만들기</div>
+<div style="position:absolute;left:234px;top:695.8px;width:76px;height:26px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 11일</div>
+<div style="position:absolute;left:247px;top:855.1px;width:83px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">집 앞 정면 2K</div>
+<div style="position:absolute;left:334.1px;top:853.4px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:340.1px;top:855.9px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:247px;top:881.4px;width:163px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성 · 안3 가족 SUV 광고</div>
+<div style="position:absolute;left:247px;top:907.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:297px;top:912.4px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓ 에셋에 있음</div>
+<div style="position:absolute;left:247px;top:941.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:284px;top:946.4px;width:95px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board에 쓰기</div>
+<div style="position:absolute;left:247px;top:975.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:302.5px;top:980.4px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 만들기</div>
+<div style="position:absolute;left:396px;top:855.1px;width:74px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">차 실내 전체</div>
+<div style="position:absolute;left:474.2px;top:853.4px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:480.2px;top:855.9px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:396px;top:881.4px;width:163px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성 · 안3 가족 SUV 광고</div>
+<div style="position:absolute;left:396px;top:907.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:446px;top:912.4px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓ 에셋에 있음</div>
+<div style="position:absolute;left:396px;top:941.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:433px;top:946.4px;width:95px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board에 쓰기</div>
+<div style="position:absolute;left:396px;top:975.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:451.5px;top:980.4px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 만들기</div>
+<div style="position:absolute;left:545px;top:855.1px;width:95px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배너 배경(가로)</div>
+<div style="position:absolute;left:642.7px;top:853.4px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:648.7px;top:855.9px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:545px;top:881.4px;width:152px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성 · Seedream 배너</div>
+<div style="position:absolute;left:545px;top:907.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:595px;top:912.4px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">에셋으로 저장</div>
+<div style="position:absolute;left:545px;top:941.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:582px;top:946.4px;width:95px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board에 쓰기</div>
+<div style="position:absolute;left:545px;top:975.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:600.5px;top:980.4px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 만들기</div>
+<div style="position:absolute;left:694px;top:855.1px;width:95px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배너 배경(세로)</div>
+<div style="position:absolute;left:791.7px;top:853.4px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:797.7px;top:855.9px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:694px;top:881.4px;width:152px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성 · Seedream 배너</div>
+<div style="position:absolute;left:694px;top:907.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:744px;top:912.4px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">에셋으로 저장</div>
+<div style="position:absolute;left:694px;top:941.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:731px;top:946.4px;width:95px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board에 쓰기</div>
+<div style="position:absolute;left:694px;top:975.4px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:749.5px;top:980.4px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 만들기</div>
+<div style="position:absolute;left:234px;top:1040.4px;width:76px;height:26px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 10일</div>
+<div style="position:absolute;left:247px;top:1199.7px;width:118px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">아기 카시트·쪽쪽이</div>
+<div style="position:absolute;left:368.2px;top:1197.9px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:374.2px;top:1200.4px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:247px;top:1225.9px;width:163px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성 · 안3 가족 SUV 광고</div>
+<div style="position:absolute;left:247px;top:1251.9px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:297px;top:1256.9px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓ 에셋에 있음</div>
+<div style="position:absolute;left:247px;top:1285.9px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:284px;top:1290.9px;width:95px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board에 쓰기</div>
+<div style="position:absolute;left:247px;top:1319.9px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:302.5px;top:1324.9px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 만들기</div>
+<div style="position:absolute;left:396px;top:1199.7px;width:96px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2열 카시트 실내</div>
+<div style="position:absolute;left:495.3px;top:1197.9px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:501.3px;top:1200.4px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:396px;top:1225.9px;width:164px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board · 안3 가족 SUV 광고</div>
+<div style="position:absolute;left:396px;top:1251.9px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:446px;top:1256.9px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">에셋으로 저장</div>
+<div style="position:absolute;left:396px;top:1285.9px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:433px;top:1290.9px;width:95px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board에 쓰기</div>
+<div style="position:absolute;left:396px;top:1319.9px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:451.5px;top:1324.9px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 만들기</div>
+<div style="position:absolute;left:545px;top:1199.7px;width:87px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">차 실내 운전석</div>
+<div style="position:absolute;left:636px;top:1197.9px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:642px;top:1200.4px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:545px;top:1225.9px;width:164px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board · 안3 가족 SUV 광고</div>
+<div style="position:absolute;left:545px;top:1251.9px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:595px;top:1256.9px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓ 에셋에 있음</div>
+<div style="position:absolute;left:545px;top:1285.9px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:582px;top:1290.9px;width:95px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board에 쓰기</div>
+<div style="position:absolute;left:545px;top:1319.9px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:600.5px;top:1324.9px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 만들기</div>
+<div style="position:absolute;left:694px;top:1195.9px;width:141px;height:42px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G1 파트1 4차 — 잘못 탄 가족</div>
+<div style="position:absolute;left:725.7px;top:1218.9px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:731.7px;top:1221.4px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:694px;top:1246.9px;width:152px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성 · 안3 가족 SUV 광고</div>
+<div style="position:absolute;left:694px;top:1268.9px;width:169px;height:32px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C1_1080p.mp4</div>
+<div style="position:absolute;left:694px;top:1308.8px;width:169px;height:46px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:720px;top:1313.8px;width:117px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p로 만들기 · ○○ 크레딧</div>
+<div style="position:absolute;left:694px;top:1360.8px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:749.5px;top:1365.8px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 편집</div>
+<div style="position:absolute;left:843px;top:1199.7px;width:112px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G2 파트2 바깥 4차</div>
+<div style="position:absolute;left:959.9px;top:1197.9px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:965.9px;top:1200.4px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:843px;top:1225.9px;width:152px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성 · 안3 가족 SUV 광고</div>
+<div style="position:absolute;left:843px;top:1247.9px;width:169px;height:32px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C2_1080p_T1.mp4</div>
+<div style="position:absolute;left:843px;top:1287.8px;width:169px;height:46px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:869px;top:1292.8px;width:117px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p로 만들기 · ○○ 크레딧</div>
+<div style="position:absolute;left:843px;top:1339.8px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:898.5px;top:1344.8px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 편집</div>
+<div style="position:absolute;left:992px;top:1199.7px;width:112px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G3 파트2 실내 1차</div>
+<div style="position:absolute;left:1108.9px;top:1197.9px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1114.9px;top:1200.4px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:992px;top:1225.9px;width:152px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성 · 안3 가족 SUV 광고</div>
+<div style="position:absolute;left:992px;top:1247.9px;width:169px;height:32px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C5_Draft_T1.mp4</div>
+<div style="position:absolute;left:992px;top:1287.8px;width:169px;height:46px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1018px;top:1292.8px;width:117px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p로 만들기 · ○○ 크레딧</div>
+<div style="position:absolute;left:992px;top:1339.8px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1047.5px;top:1344.8px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 편집</div>
+<div style="position:absolute;left:1141px;top:1199.7px;width:88px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G3 파트2 실내</div>
+<div style="position:absolute;left:1232.8px;top:1197.9px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1238.8px;top:1200.4px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:1141px;top:1225.9px;width:152px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성 · 안3 가족 SUV 광고</div>
+<div style="position:absolute;left:1141px;top:1247.9px;width:169px;height:32px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C5_Draft_T2.mp4</div>
+<div style="position:absolute;left:1141px;top:1287.8px;width:169px;height:46px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1167px;top:1292.8px;width:117px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p로 만들기 · ○○ 크레딧</div>
+<div style="position:absolute;left:1141px;top:1339.8px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1196.5px;top:1344.8px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 편집</div>
+<div style="position:absolute;left:234px;top:1425.8px;width:66px;height:26px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 9일</div>
+<div style="position:absolute;left:247px;top:1585.1px;width:112px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G2 파트2 바깥 3차</div>
+<div style="position:absolute;left:363.9px;top:1583.4px;width:28px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:369.9px;top:1585.9px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✎</div>
+<div style="position:absolute;left:247px;top:1611.4px;width:152px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성 · 안3 가족 SUV 광고</div>
+<div style="position:absolute;left:247px;top:1633.4px;width:169px;height:32px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C2_Draft_T2.mp4</div>
+<div style="position:absolute;left:247px;top:1674.2px;width:122.9px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">다운로드 링크가 만료됐어요</div>
+<div style="position:absolute;left:375.9px;top:1671.2px;width:41px;height:42px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:384.9px;top:1674.2px;width:23px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">다시 받기</div>
+<div style="position:absolute;left:247px;top:1721.2px;width:169px;height:46px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:273px;top:1726.2px;width:117px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p로 만들기 · ○○ 크레딧</div>
+<div style="position:absolute;left:247px;top:1773.2px;width:169px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:302.5px;top:1778.2px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 편집</div>
 </section>
 </template>
