@@ -1,71 +1,65 @@
-<!-- 02 PC · 가입 창(가입 후 영상 만들기로) — source: parts/screens-01-05.html — Figma 1208_대표공지_VIVE_AI, static mock UI (no logic, no API). Text kept exactly as designed. -->
+<!-- 02 PC · 가입 창(가입 후 영상 만들기로) — Figma 1208_대표공지_VIVE_AI 1:107 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. -->
 <template>
-<section id="screen-02" class="screen" data-title="02 PC · 가입 창(가입 후 영상 만들기로)" style="background:#0e0e0f;color:#ececee;max-width:1280px;margin:0 auto 32px;border:1px solid #2a2a2e;border-radius:8px;overflow:hidden">
-<div style="position:relative">
-<header style="display:flex;align-items:center;gap:6px;padding:12px 20px;border-bottom:1px solid #1a1a1c">
-<div class="img-ph" style="width:113px;height:24px;flex:none">Xconda 로고</div>
-<button class="btn" style="color:#d7d7da"><span style="color:#FDCB1D">&#8226;</span> 스튜디오 &#9662;</button>
-<button class="btn" style="color:#d7d7da">이미지 &#9662;</button>
-<button class="btn" style="color:#d7d7da">영상 &#9662;</button>
-<button class="btn" style="color:#d7d7da">오디오</button>
-<button class="btn" style="color:#d7d7da">커뮤니티</button>
-<button class="btn btn-dark">AI에게 물어보기</button>
-<span style="flex:1"></span>
-<button class="btn btn-dark">로그인</button>
-<button class="btn btn-yellow">가입하고 시작하기</button>
-</header>
-<main style="display:flex;gap:40px;max-width:1240px;margin:0 auto;padding:24px 0 40px">
-<div style="width:558px;flex:none;padding-top:140px">
-<p style="font-size:14px;color:#d7d7da;margin:0 0 8px">AI로 영상 한 컷부터 작품까지</p>
-<h1 style="font-size:40px;font-weight:900;margin:0 0 24px;letter-spacing:-0.5px">무엇부터 만들까요?</h1>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-<button class="btn btn-yellow" style="min-height:78px;justify-content:flex-start;text-align:left;padding:16px">Vibe AI 제작하기</button>
-<button class="btn btn-yellow" style="min-height:78px;justify-content:flex-start;text-align:left;padding:16px">영상 한 컷 만들기<br><span style="font-size:12px;font-weight:400">참조 이미지와 설명으로 바로 생성</span></button>
-<button class="btn btn-dark" style="min-height:78px;justify-content:flex-start;text-align:left;padding:16px">작품 시작하기<br><span style="font-size:12px;font-weight:400">시나리오부터 컷까지, 스튜디오에서</span></button>
-</div>
-<button class="btn btn-dark" style="width:100%;justify-content:flex-start;margin-top:12px">이미지 만들기</button>
-<p class="muted" style="font-size:13px;margin:20px 0 0">만들기는 가입 후 바로 이어져요.</p>
-</div>
-<div style="flex:1;min-width:0">
-<div class="card" style="padding:0;overflow:hidden;background:#111114">
-<div class="img-ph" style="height:360px;border-radius:0;border:none;position:relative">Division 0 장면 스틸 (16:9)<br><span class="chip" style="position:absolute;top:12px;left:12px">방송급 웹드라마</span></div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px">
-<div><strong style="font-size:15px">Division 0</strong><p class="muted" style="font-size:13px;margin:2px 0 0">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p></div>
-<button class="btn btn-dark">예시 보기</button>
-</div>
-<div style="padding:0 16px 16px">
-<p style="font-size:14px;font-weight:700;margin:0 0 8px">이 컷의 설명</p>
-<p style="font-size:13px;line-height:1.6;color:#d8d8dc;margin:0">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서 불씨가 튀기 시작해 주황색 불덩이로 점점 커진다. 카메라는 손 높이에서 고정, 배경은 어둡고 불빛만 밝게.</p>
-
-</div>
-</div>
-</div>
-</main>
-<div style="max-width:1240px;margin:0 auto;padding:0 0 24px;display:flex;align-items:center;gap:10px">
-<button class="btn btn-dark">커뮤니티 갤러리 &rarr;</button>
-<span style="flex:1"></span>
-<a href="#" style="color:#9a9aa2;font-size:13px">이용약관</a>
-<a href="#" style="color:#9a9aa2;font-size:13px">개인정보 처리방침</a>
-</div>
-<footer style="max-width:1240px;margin:0 auto;padding:0 0 28px;color:#9a9aa2;font-size:12px;line-height:1.8">
-<p style="margin:0"><span style="color:#cfcfd4">Cubeberry Co., Ltd. (주식회사 큐브베리)</span> · 대표 Jin Seo Lee · 사업자등록번호 480-88-03079 · 통신판매업 2026-광주동구-0289</p>
-<p style="margin:0">광주광역시 동구 충장로 69-12 2층 (61482) · +82-70-8095-2302 · cubeberry@cuberry.kr · 업무 시간 09:00~18:00(한국 시간)</p>
-<p style="margin:0;color:#77777f">Xconda는 주식회사 큐브베리가 개발·운영합니다.</p>
-</footer>
-<div style="position:absolute;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center">
-<div class="card" style="width:420px;background:#161618;padding:21px">
-<div style="display:flex;justify-content:space-between;align-items:flex-start">
-<h3 style="font-size:18px;margin:0">가입하고 시작하기</h3>
-<button class="btn btn-outline">닫기</button>
-</div>
-<p style="font-size:14px;margin:16px 0">가입하면 고른 화면으로 바로 돌아가요.</p>
-<div style="display:flex;gap:8px">
-<button class="btn btn-yellow" style="flex:1">가입하고 계속</button>
-<button class="btn btn-outline" style="flex:1">이미 계정이 있어요</button>
-</div>
-<p class="muted" style="font-size:12px;margin:16px 0 0">이용약관 · 개인정보 처리방침</p>
-</div>
-</div>
-</div>
+<section id="screen-02" class="screen" data-title="02 PC · 가입 창(가입 후 영상 만들기로)" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
+<div class="img-ph" style="position:absolute;left:20px;top:20.1px;width:113.3px;height:24px;min-height:0">Xconda</div>
+<div style="position:absolute;left:157.3px;top:16px;width:93.4px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:167.3px;top:19px;width:6px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
+<div style="position:absolute;left:177.4px;top:19px;width:50px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
+<div style="position:absolute;left:233.9px;top:24px;width:5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:256.7px;top:16px;width:72.9px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:268.7px;top:19px;width:38px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
+<div style="position:absolute;left:312.8px;top:24px;width:5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:335.6px;top:16px;width:60.5px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:347.6px;top:19px;width:25px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
+<div style="position:absolute;left:379.2px;top:24px;width:5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:402.1px;top:15.6px;width:58px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:412.1px;top:21.6px;width:38px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
+<div style="position:absolute;left:466.1px;top:15.6px;width:70px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:476.1px;top:21.6px;width:50px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
+<div style="position:absolute;left:542.1px;top:11.6px;width:121px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:557.1px;top:21.6px;width:91px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 물어보기</div>
+<div style="position:absolute;left:671.6px;top:23.1px;width:65px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Workspace</div>
+<div style="position:absolute;left:747.1px;top:23.1px;width:25px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Hub</div>
+<div style="position:absolute;left:786.1px;top:23.1px;width:23px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">요금</div>
+<div style="position:absolute;left:825.6px;top:23.1px;width:27px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">MCP</div>
+<div style="position:absolute;left:1215px;top:11.6px;width:68px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1230px;top:21.6px;width:38px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">로그인</div>
+<div style="position:absolute;left:1289px;top:12.6px;width:131px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1303px;top:21.6px;width:103px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">가입하고 시작하기</div>
+<div style="position:absolute;left:100px;top:281px;width:167px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI로 영상 한 컷부터 작품까지</div>
+<div style="position:absolute;left:100px;top:310px;width:318px;height:48px;overflow:hidden;font-size:34px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">무엇부터 만들까요?</div>
+<div style="position:absolute;left:100px;top:376px;width:273.1px;height:78px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:150px;top:401px;width:117px;height:24px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Vibe AI 제작하기</div>
+<div style="position:absolute;left:385.1px;top:376px;width:273.1px;height:78px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:435.1px;top:390.5px;width:114px;height:24px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 한 컷 만들기</div>
+<div style="position:absolute;left:435.1px;top:418.5px;width:173px;height:19px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">참조 이미지와 설명으로 바로 생성</div>
+<div style="position:absolute;left:100px;top:466px;width:273.1px;height:78px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:151px;top:480.5px;width:92px;height:24px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">작품 시작하기</div>
+<div style="position:absolute;left:151px;top:508.5px;width:182px;height:19px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">시나리오부터 컷까지, 스튜디오에서</div>
+<div style="position:absolute;left:100px;top:556px;width:558.1px;height:42px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:143px;top:566.5px;width:78px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 만들기</div>
+<div style="position:absolute;left:100px;top:612px;width:165px;height:19px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">만들기는 가입 후 바로 이어져요.</div>
+<div class="img-ph" style="position:absolute;left:699.1px;top:118.2px;width:639.9px;height:359.9px;min-height:0">Division 0 장면</div>
+<div style="position:absolute;left:721.1px;top:133.2px;width:80px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">방송급 웹드라마</div>
+<div style="position:absolute;left:715.1px;top:490.2px;width:67px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Division 0</div>
+<div style="position:absolute;left:715.1px;top:515.2px;width:202px;height:19px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오컬트 스릴러 · 공식 공개 영상 중 한 컷</div>
+<div style="position:absolute;left:1212px;top:492.2px;width:111px;height:42px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1255px;top:502.7px;width:53px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">예시 보기</div>
+<div style="position:absolute;left:715.1px;top:546.2px;width:66px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이 컷의 설명</div>
+<div style="position:absolute;left:728.1px;top:584.7px;width:539px;height:42px;overflow:hidden;font-size:30px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</div>
+<div style="position:absolute;left:100px;top:744.5px;width:137px;height:40.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:115px;top:754.1px;width:107px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티 갤러리 →</div>
+<div style="position:absolute;left:1189px;top:755.1px;width:46px;height:19px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이용약관</div>
+<div style="position:absolute;left:1245px;top:755.1px;width:95px;height:19px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">개인정보 처리방침</div>
+<div style="position:absolute;left:100px;top:829.8px;width:659px;height:65px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Cubeberry Co., Ltd. (주식회사 큐브베리) · 대표 Jin Seo Lee ·</div>
+<div style="position:absolute;left:531px;top:378.2px;width:137px;height:27px;overflow:hidden;font-size:19px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">가입하고 시작하기</div>
+<div style="position:absolute;left:854px;top:371.2px;width:55px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:869px;top:381.2px;width:25px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">닫기</div>
+<div style="position:absolute;left:531px;top:418.2px;width:223px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">가입하면 고른 화면으로 바로 돌아가요.</div>
+<div style="position:absolute;left:531px;top:453.2px;width:184px;height:40.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:584px;top:462.9px;width:78px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">가입하고 계속</div>
+<div style="position:absolute;left:723px;top:453.2px;width:186px;height:40.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:763px;top:462.9px;width:106px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미 계정이 있어요</div>
+<div style="position:absolute;left:531px;top:501.5px;width:148px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이용약관 · 개인정보 처리방침</div>
 </section>
 </template>

@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* ---- base (skeleton) ---- */
 * {
   box-sizing: border-box;
 }
@@ -9,6 +12,7 @@ body {
   background: #fff;
 }
 
+/* ---- 1208 viewer additions (feature/1208-ui) ---- */
 /* ---- 1208 viewer (1208_대표공지_VIVE_AI) ----
  * PC 30 + 모바일 21화면 뷰어용 스타일. vive-ai-pc-30-screens/index.html의
  * <style>을 그대로 옮긴 것. /1208 페이지에서만 쓰이지만 전역 CSS로 둔다. */
@@ -38,7 +42,7 @@ button{font-family:inherit;cursor:pointer}
 .nav-item.active{background:#232326;border-color:var(--border-soft)}
 .nav-item.active .nav-num{color:var(--yellow)}
 .nav-num{display:inline-block;width:24px;color:var(--muted);font-weight:700}
-#stage{padding:20px 20px 60px;min-width:0}
+#stage{padding:20px 20px 60px;min-width:0;overflow-x:auto}
 .screen{display:none}
 .screen.active{display:block}
 .screen[id^="mo-"]{max-width:430px;margin-left:auto;margin-right:auto}

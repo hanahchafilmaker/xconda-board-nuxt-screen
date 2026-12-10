@@ -1,100 +1,190 @@
-<!-- 23 PC · 허브(고정 공지) — source: parts/screens-21-25.html — Figma 1208_대표공지_VIVE_AI, static mock UI (no logic, no API). Text kept exactly as designed. -->
+<!-- 23 PC · 허브(고정 공지) — Figma 1208_대표공지_VIVE_AI 1:12338 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. -->
 <template>
-<section id="screen-23" class="screen" data-title="23 PC · 허브(고정 공지)" style="max-width:1280px;margin:0 auto 48px;color:#111111;background:#fff;border:1px solid #e5e5e5">
-  <header style="display:flex;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid #e5e5e5;flex-wrap:wrap">
-    <div class="img-ph" style="width:113px;height:24px">Xconda 로고</div>
-    <button class="btn btn-outline">• 스튜디오 ▾</button>
-    <button class="btn btn-outline">이미지 ▾</button>
-    <button class="btn btn-outline">영상 ▾</button>
-    <button class="btn btn-outline">오디오</button>
-    <button class="btn btn-outline">커뮤니티</button>
-    <button class="btn btn-outline">AI에게 물어보기</button>
-    <span style="flex:1"></span>
-    <button class="btn btn-outline">🧭 페이지 네비게이션</button>
-    <button class="btn btn-outline">🌐 KO</button>
-    <button class="btn btn-outline">프로젝트 <span class="chip">29</span></button>
-    <button class="btn btn-outline">새 소식</button>
-    <span>✦ 52,587</span>
-    <button class="btn btn-outline" aria-label="계정 메뉴">J</button>
-  </header>
-  <div style="display:flex;align-items:flex-start">
-    <nav style="width:206px;flex:none;padding:12px 10px;border-right:1px solid #e5e5e5" aria-label="스튜디오 메뉴">
-      <input type="search" placeholder="메뉴 찾기" style="width:100%;padding:6px 8px;border:1px solid #e5e5e5;border-radius:6px;margin-bottom:8px" aria-label="메뉴 찾기">
-      <p class="muted" style="margin:12px 0 4px">홈</p>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">홈</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">프로젝트 <span class="chip">29</span></button>
-      <p class="muted" style="margin:12px 0 4px">스튜디오</p>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">어떻게 시작할까요?</button>
-      <p class="muted" style="margin:12px 0 4px">인물·공간 준비</p>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">캐릭터 시트</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">배경 시트</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">Turn</button>
-      <p class="muted" style="margin:12px 0 4px">연출 — 둘 중 하나</p>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">Flex Board</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">Blocking Board</button>
-      <p class="muted" style="margin:12px 0 4px">이미지</p>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">이미지 생성</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">이미지 업스케일</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">배경 지우기</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">옷 바꾸기</button>
-      <p class="muted" style="margin:12px 0 4px">영상</p>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">영상 생성</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">립싱크</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">영상 업스케일</button>
-      <p class="muted" style="margin:12px 0 4px">오디오 · 커뮤니티</p>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">오디오</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">커뮤니티</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-bottom:4px">전체 도구 보기</button>
-      <button class="btn btn-outline" style="display:block;width:100%;text-align:left;margin-top:12px">« 메뉴 접기</button>
-    </nav>
-    <main style="flex:1;min-width:0;padding:24px 28px">
-      <p class="muted" style="margin:0 0 8px">허브</p>
-      <h1 style="font-size:28px;margin:0 0 8px">허브</h1>
-      <p style="color:#666666;margin:0 0 20px">공지·뉴스·툴 사용법·블로그·Q&A는 Hub(hub.xconda.ai)에서 봐요. 새 창으로 열려요.</p>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
-        <span>무엇이 궁금하세요?</span>
-        <button class="btn btn-outline">모델·도구 사용법</button>
-        <button class="btn btn-outline">크레딧·요금</button>
-        <button class="btn btn-outline">초안·1080p</button>
-        <button class="btn btn-outline">문제 해결 Q&A</button>
-      </div>
-      <input type="search" placeholder="찾을 말 — 예: 크레딧, Turn, 초안" style="width:100%;max-width:520px;padding:10px 12px;border:1px solid #e5e5e5;border-radius:8px;margin-bottom:16px" aria-label="허브 글 찾기">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
-        <button class="btn btn-dark">전체</button>
-        <button class="btn btn-outline">공지사항 <span class="chip">12</span></button>
-        <button class="btn btn-outline">뉴스 <span class="chip">15</span></button>
-        <button class="btn btn-outline">툴 사용법 <span class="chip">5</span></button>
-        <button class="btn btn-outline">블로그 <span class="chip">15</span></button>
-        <button class="btn btn-outline">Q&amp;A <span class="chip">74</span></button>
-      </div>
-      <div class="card" style="padding:16px 20px;margin-bottom:20px;background:#f7f7f5">
-        <p class="muted" style="margin:0 0 6px">고정 공지</p>
-        <p style="margin:0 0 6px;font-weight:700">웰컴 크레딧 신규 지급을 잠시 멈췄어요</p>
-        <p style="margin:0;color:#666666">다시 지급하게 되면 공지로 알려 드려요. 지금 가입해도 만들기는 바로 할 수 있어요.</p>
-      </div>
-      <div style="display:flex;flex-direction:column">
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">공지사항</span><span style="font-weight:700;flex:1">[고정] 웰컴 크레딧 신규 지급을 잠시 멈췄어요</span><span class="muted">2026.11.29</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">공지사항</span><span style="font-weight:700;flex:1">Seedance 크레딧 단가표: 해상도·영상 길이별 차감 크레딧</span><span class="muted">2026.11.11</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">공지사항</span><span style="font-weight:700;flex:1">Kling 4.0 출시: XCONDA에서 최대 30초 영상 생성</span><span class="muted">2026.11.03</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">공지사항</span><span style="font-weight:700;flex:1">XCONDA 홈페이지 개편</span><span class="muted">2026.11.03</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">공지사항</span><span style="font-weight:700;flex:1">Seedance 2.5 Draft Mode 업데이트: 초안 보관 기간 최대 14일로 연장</span><span class="muted">2026.11.02</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">공지사항</span><span style="font-weight:700;flex:1">Seedance 2.5 Draft 기능 추가 — 480p 초안으로 확인하고 1080p로 완성</span><span class="muted">2026.10.23</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">뉴스</span><span style="font-weight:700;flex:1">힉스필드, 영상을 레이어로 쪼개 부분만 고치는 후반작업 기술 공개</span><span class="muted">2026.11.07</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">뉴스</span><span style="font-weight:700;flex:1">챗GPT, 이제 움짤(GIF)도 바로 만들 수 있다</span><span class="muted">2026.11.07</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">뉴스</span><span style="font-weight:700;flex:1">오픈AI, 이미지 생성 모델 Images 2.6 공개… 생성 속도 50% 향상</span><span class="muted">2026.11.06</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">뉴스</span><span style="font-weight:700;flex:1">사진 한 장으로 3D 모델을 만드는 Blender 애드온 출시</span><span class="muted">2026.10.31</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">툴 사용법</span><span style="font-weight:700;flex:1">[입력 조건 안내 ①] XCONDA Image Generator: 모델별 옵션과 참조 파일 규격</span><span class="muted">2026.11.07</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">툴 사용법</span><span style="font-weight:700;flex:1">[입력 조건 안내 ②] XCONDA Video Generator: 생성 모드·모델별 옵션·파일 규격</span><span class="muted">2026.11.07</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">툴 사용법</span><span style="font-weight:700;flex:1">Flex Board로 컷별 스토리보드 만들기 7단계 (AI 영상제작 과정 EP.03)</span><span class="muted">2026.10.19</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">툴 사용법</span><span style="font-weight:700;flex:1">사진 1장이면 충분, 방향별로 최대 4장까지 · 360° 공간 생성</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">툴 사용법</span><span style="font-weight:700;flex:1">프롬프트로 3D 블로킹, 마네킹 영상을 Seedance로</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">블로그</span><span style="font-weight:700;flex:1">AI 영상 제작 온보딩 — 시나리오에서 Seedance 프롬프트까지</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">Q&amp;A</span><span style="font-weight:700;flex:1">초안(480p)은 며칠 동안 보관되나요?</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">Q&amp;A</span><span style="font-weight:700;flex:1">레퍼런스 이미지는 몇 장까지 넣을 수 있나요?</span><span>↗</span></a>
-        <a href="https://hub.xconda.ai" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e5e5e5;color:#111111;text-decoration:none"><span class="chip">Q&amp;A</span><span style="font-weight:700;flex:1">생성이 실패하면 크레딧은 돌려받나요?</span><span>↗</span></a>
-      </div>
-      <p class="muted" style="margin:20px 0 0">시연에서는 글을 누르면 실제 허브(hub.xconda.ai)가 새 창으로 열려요. 실제로는 이 화면 오른쪽에 글을 바로 펼칩니다.</p>
-    </main>
-  </div>
+<section id="screen-23" class="screen" data-title="23 PC · 허브(고정 공지)" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
+<div class="img-ph" style="position:absolute;left:20px;top:17.8px;width:113.3px;height:24px;min-height:0">Xconda</div>
+<div style="position:absolute;left:157.3px;top:13.6px;width:93.4px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:167.3px;top:16.6px;width:6px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
+<div style="position:absolute;left:177.4px;top:16.6px;width:50px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
+<div style="position:absolute;left:233.9px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:256.7px;top:13.6px;width:72.9px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:268.7px;top:16.6px;width:38px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
+<div style="position:absolute;left:312.8px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:335.6px;top:13.6px;width:60.5px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:347.6px;top:16.6px;width:25px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
+<div style="position:absolute;left:379.2px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
+<div style="position:absolute;left:402.1px;top:13.2px;width:58px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:412.1px;top:19.2px;width:38px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
+<div style="position:absolute;left:466.1px;top:13.2px;width:70px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:476.1px;top:19.2px;width:50px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
+<div style="position:absolute;left:542.1px;top:19.8px;width:88px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 물어보기</div>
+<div style="position:absolute;left:638.6px;top:20.8px;width:65px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Workspace</div>
+<div style="position:absolute;left:714.1px;top:20.8px;width:25px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Hub</div>
+<div style="position:absolute;left:753.1px;top:20.8px;width:23px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">요금</div>
+<div style="position:absolute;left:792.6px;top:20.8px;width:27px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">MCP</div>
+<div style="position:absolute;left:875.1px;top:12.8px;width:141px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:888.1px;top:19.8px;width:115px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🧭 페이지 네비게이션</div>
+<div style="position:absolute;left:1022.1px;top:12px;width:59.9px;height:35.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1035.1px;top:18px;width:35px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🌐 KO</div>
+<div style="position:absolute;left:1096px;top:12.8px;width:108px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1110px;top:19.8px;width:48px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
+<div style="position:absolute;left:1171px;top:21.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
+<div style="position:absolute;left:1210px;top:11.8px;width:73px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1210px;top:11.8px;width:65px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1223px;top:19.8px;width:39px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">새 소식</div>
+<div style="position:absolute;left:1303px;top:19.2px;width:63px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✦ 52,587</div>
+<div style="position:absolute;left:1386px;top:12.8px;width:34px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1398.5px;top:19.2px;width:9px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">J</div>
+<div style="position:absolute;left:21px;top:79.4px;width:49px;height:19px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">메뉴 찾기</div>
+<div style="position:absolute;left:18px;top:119.2px;width:11px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
+<div style="position:absolute;left:10px;top:136.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:142.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:150.2px;width:13px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
+<div style="position:absolute;left:10px;top:179.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:187.2px;width:50px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
+<div style="position:absolute;left:172px;top:189.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
+<div style="position:absolute;left:18px;top:230.2px;width:43px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
+<div style="position:absolute;left:10px;top:247.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:253.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:261.2px;width:109px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어떻게 시작할까요?</div>
+<div style="position:absolute;left:22px;top:296.2px;width:70px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">인물·공간 준비</div>
+<div style="position:absolute;left:10px;top:313.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:321.2px;width:30px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn</div>
+<div style="position:absolute;left:22px;top:356.2px;width:81px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연출 — 둘 중 하나</div>
+<div style="position:absolute;left:10px;top:373.2px;width:185px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:375.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:383.2px;width:67px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board</div>
+<div style="position:absolute;left:10px;top:412.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:420.2px;width:96px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Blocking Board</div>
+<div style="position:absolute;left:18px;top:463.2px;width:32px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
+<div style="position:absolute;left:10px;top:480.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:486.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:494.2px;width:66px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성</div>
+<div style="position:absolute;left:10px;top:523.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:531.2px;width:90px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 업스케일</div>
+<div style="position:absolute;left:10px;top:560.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:568.2px;width:66px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배경 지우기</div>
+<div style="position:absolute;left:10px;top:597.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:605.2px;width:53px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">옷 바꾸기</div>
+<div style="position:absolute;left:18px;top:648.2px;width:21px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
+<div style="position:absolute;left:10px;top:665.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:671.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:679.2px;width:53px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성</div>
+<div style="position:absolute;left:10px;top:708.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:716.2px;width:38px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">립싱크</div>
+<div style="position:absolute;left:18px;top:759.2px;width:89px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오 · 커뮤니티</div>
+<div style="position:absolute;left:10px;top:776.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:782.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:790.2px;width:38px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
+<div style="position:absolute;left:10px;top:819.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:827.2px;width:50px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
+<div style="position:absolute;left:10px;top:856.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:48px;top:864.2px;width:81px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체 도구 보기</div>
+<div style="position:absolute;left:10px;top:893.2px;width:185px;height:44px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:10px;top:903.2px;width:185px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:20px;top:911.2px;width:56px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">« 메뉴 접기</div>
+<div style="position:absolute;left:263px;top:84.5px;width:24px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">허브</div>
+<div style="position:absolute;left:263px;top:110.5px;width:44px;height:36px;overflow:hidden;font-size:26px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">허브</div>
+<div style="position:absolute;left:263px;top:150.5px;width:512px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">공지·뉴스·툴 사용법·블로그·Q&amp;A는 Hub(hub.xconda.ai)에서 봐요. 새 창으로 열려요.</div>
+<div style="position:absolute;left:263px;top:184.5px;width:105px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">무엇이 궁금하세요?</div>
+<div style="position:absolute;left:376px;top:175.5px;width:124px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:391px;top:184.5px;width:94px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">모델·도구 사용법</div>
+<div style="position:absolute;left:508px;top:175.5px;width:98px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:523px;top:184.5px;width:68px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">크레딧·요금</div>
+<div style="position:absolute;left:614px;top:175.5px;width:99px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:629px;top:184.5px;width:69px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">초안·1080p</div>
+<div style="position:absolute;left:721px;top:175.5px;width:111px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:736px;top:184.5px;width:81px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">문제 해결 Q&amp;A</div>
+<div style="position:absolute;left:278px;top:241.5px;width:189px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">찾을 말 — 예: 크레딧, Turn, 초안</div>
+<div style="position:absolute;left:263px;top:286.5px;width:52px;height:33.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:277px;top:293.2px;width:24px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체</div>
+<div style="position:absolute;left:321px;top:286.5px;width:93.1px;height:33.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:337px;top:291.5px;width:48px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">공지사항</div>
+<div style="position:absolute;left:386.5px;top:294.5px;width:14px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">12</div>
+<div style="position:absolute;left:420.1px;top:286.5px;width:69.1px;height:33.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:436.1px;top:291.5px;width:24px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">뉴스</div>
+<div style="position:absolute;left:461.6px;top:294.5px;width:14px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">15</div>
+<div style="position:absolute;left:495.2px;top:286.5px;width:89.9px;height:33.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:512.2px;top:291.5px;width:51px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">툴 사용법</div>
+<div style="position:absolute;left:564.3px;top:294.5px;width:7px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">5</div>
+<div style="position:absolute;left:591.1px;top:286.5px;width:81.1px;height:33.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:607.1px;top:291.5px;width:36px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">블로그</div>
+<div style="position:absolute;left:644.7px;top:294.5px;width:14px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">15</div>
+<div style="position:absolute;left:678.2px;top:286.5px;width:73.2px;height:33.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:694.2px;top:291.5px;width:28px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Q&amp;A</div>
+<div style="position:absolute;left:723.8px;top:294.5px;width:14px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">74</div>
+<div style="position:absolute;left:288px;top:351px;width:43px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">고정 공지</div>
+<div style="position:absolute;left:281px;top:375.5px;width:222px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">웰컴 크레딧 신규 지급을 잠시 멈췄어요</div>
+<div style="position:absolute;left:281px;top:402.5px;width:471px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">다시 지급하게 되면 공지로 알려 드려요. 지금 가입해도 만들기는 바로 할 수 있어요.</div>
+<div style="position:absolute;left:286.9px;top:468.5px;width:41px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">공지사항</div>
+<div style="position:absolute;left:348.8px;top:466.2px;width:262px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">[고정] 웰컴 크레딧 신규 지급을 잠시 멈췄어요</div>
+<div style="position:absolute;left:1297px;top:467.8px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.11.29</div>
+<div style="position:absolute;left:1350px;top:466.2px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:286.9px;top:516px;width:41px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">공지사항</div>
+<div style="position:absolute;left:348.8px;top:513.8px;width:343px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">Seedance 크레딧 단가표: 해상도·영상 길이별 차감 크레딧</div>
+<div style="position:absolute;left:1297px;top:515.2px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.11.11</div>
+<div style="position:absolute;left:1350px;top:513.8px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:286.9px;top:563.5px;width:41px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">공지사항</div>
+<div style="position:absolute;left:348.8px;top:561.2px;width:299px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">Kling 4.0 출시: XCONDA에서 최대 30초 영상 생성</div>
+<div style="position:absolute;left:1297px;top:562.8px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.11.03</div>
+<div style="position:absolute;left:1350px;top:561.2px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:286.9px;top:611px;width:41px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">공지사항</div>
+<div style="position:absolute;left:348.8px;top:608.8px;width:141px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">XCONDA 홈페이지 개편</div>
+<div style="position:absolute;left:1297px;top:610.2px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.11.03</div>
+<div style="position:absolute;left:1350px;top:608.8px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:286.9px;top:658.5px;width:41px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">공지사항</div>
+<div style="position:absolute;left:348.8px;top:656.2px;width:420px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">Seedance 2.5 Draft Mode 업데이트: 초안 보관 기간 최대 14일로 연장</div>
+<div style="position:absolute;left:1297px;top:657.8px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.11.02</div>
+<div style="position:absolute;left:1350px;top:656.2px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:286.9px;top:706px;width:41px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">공지사항</div>
+<div style="position:absolute;left:348.8px;top:703.8px;width:436px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">Seedance 2.5 Draft 기능 추가 — 480p 초안으로 확인하고 1080p로 완</div>
+<div style="position:absolute;left:1297px;top:705.2px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.10.23</div>
+<div style="position:absolute;left:1350px;top:703.8px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:286px;top:763.5px;width:70px;height:16.5px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">뉴스</div>
+<div style="position:absolute;left:348.8px;top:756.2px;width:378px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">힉스필드, 영상을 레이어로 쪼개 부분만 고치는 후반작업 기술 공개</div>
+<div style="position:absolute;left:1297px;top:757.8px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.11.07</div>
+<div style="position:absolute;left:1350px;top:756.2px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:286px;top:821px;width:70px;height:16.5px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">뉴스</div>
+<div style="position:absolute;left:348.8px;top:813.8px;width:251px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">챗GPT, 이제 움짤(GIF)도 바로 만들 수 있다</div>
+<div style="position:absolute;left:1297px;top:815.2px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.11.07</div>
+<div style="position:absolute;left:1350px;top:813.8px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:286px;top:878.5px;width:70px;height:16.5px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">뉴스</div>
+<div style="position:absolute;left:348.8px;top:871.2px;width:384px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">오픈AI, 이미지 생성 모델 Images 2.6 공개… 생성 속도 50% 향상</div>
+<div style="position:absolute;left:1297px;top:872.8px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.11.06</div>
+<div style="position:absolute;left:1350px;top:871.2px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:286px;top:936px;width:70px;height:16.5px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">뉴스</div>
+<div style="position:absolute;left:348.8px;top:928.8px;width:317px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">사진 한 장으로 3D 모델을 만드는 Blender 애드온 출시</div>
+<div style="position:absolute;left:1297px;top:930.2px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.10.31</div>
+<div style="position:absolute;left:1350px;top:928.8px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:285.9px;top:983.5px;width:43px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">툴 사용법</div>
+<div style="position:absolute;left:348.8px;top:981.2px;width:465px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">[입력 조건 안내 ①] XCONDA Image Generator: 모델별 옵션과 참조 파일</div>
+<div style="position:absolute;left:1297px;top:982.8px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.11.07</div>
+<div style="position:absolute;left:1350px;top:981.2px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:285.9px;top:1031px;width:43px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">툴 사용법</div>
+<div style="position:absolute;left:348.8px;top:1028.8px;width:488px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">[입력 조건 안내 ②] XCONDA Video Generator: 생성 모드·모델별 옵션·</div>
+<div style="position:absolute;left:1297px;top:1030.2px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.11.07</div>
+<div style="position:absolute;left:1350px;top:1028.8px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:285.9px;top:1078.5px;width:43px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">툴 사용법</div>
+<div style="position:absolute;left:348.8px;top:1076.2px;width:413px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">Flex Board로 컷별 스토리보드 만들기 7단계 (AI 영상제작 과정 EP.03)</div>
+<div style="position:absolute;left:1297px;top:1077.8px;width:60px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2026.10.19</div>
+<div style="position:absolute;left:1350px;top:1076.2px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:285.9px;top:1126px;width:43px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">툴 사용법</div>
+<div style="position:absolute;left:348.8px;top:1123.8px;width:346px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">사진 1장이면 충분, 방향별로 최대 4장까지 · 360° 공간 생성</div>
+<div style="position:absolute;left:1350px;top:1123.8px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:285.9px;top:1173.5px;width:43px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">툴 사용법</div>
+<div style="position:absolute;left:348.8px;top:1171.2px;width:299px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">프롬프트로 3D 블로킹, 마네킹 영상을 Seedance로</div>
+<div style="position:absolute;left:1350px;top:1171.2px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:291.9px;top:1221px;width:31px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">블로그</div>
+<div style="position:absolute;left:348.8px;top:1218.8px;width:360px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">AI 영상 제작 온보딩 — 시나리오에서 Seedance 프롬프트까지</div>
+<div style="position:absolute;left:1350px;top:1218.8px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:294.9px;top:1268.5px;width:25px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Q&amp;A</div>
+<div style="position:absolute;left:348.8px;top:1266.2px;width:216px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">초안(480p)은 며칠 동안 보관되나요?</div>
+<div style="position:absolute;left:1350px;top:1266.2px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:294.9px;top:1316px;width:25px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Q&amp;A</div>
+<div style="position:absolute;left:348.8px;top:1313.8px;width:259px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">레퍼런스 이미지는 몇 장까지 넣을 수 있나요?</div>
+<div style="position:absolute;left:1350px;top:1313.8px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:294.9px;top:1363.5px;width:25px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Q&amp;A</div>
+<div style="position:absolute;left:348.8px;top:1361.2px;width:223px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">생성이 실패하면 크레딧은 돌려받나요?</div>
+<div style="position:absolute;left:1350px;top:1361.2px;width:14px;height:21px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↗</div>
+<div style="position:absolute;left:263px;top:1404px;width:584px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">시연에서는 글을 누르면 실제 허브(hub.xconda.ai)가 새 창으로 열려요. 실제로는</div>
 </section>
 </template>

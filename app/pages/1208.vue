@@ -1,10 +1,10 @@
-<!-- 1208_대표공지_VIVE_AI — PC 30 + 모바일 21화면 뷰어 (route: /1208)
+<!-- 1208_대표공지_VIVE_AI — PC 40 + 모바일 21화면 뷰어 (route: /1208)
      Figma 원본 그대로의 정적 목업 화면. API·백엔드 없음. 이미지 자리는 플레이스홀더.
      viewer 로직은 vive-ai-pc-30-screens/index.html의 뷰어 JS를 Vue로 옮긴 것. -->
 <template>
   <div>
     <header class="viewer-bar">
-      <h1><b>VIVE AI</b> · PC 30 + 모바일 21화면</h1>
+      <h1><b>VIVE AI</b> · PC 40 + 모바일 21화면</h1>
       <span class="sub">실제 DOM·텍스트·버튼 코드 — 스크린샷 아님 · Figma 1208_대표공지_VIVE_AI 기준 · 다크 테마는 Figma 원본 기준 · 이미지 자리는 플레이스홀더 · 반응형(1024/768/480px)</span>
       <span class="mode-toggle" role="tablist" aria-label="PC / 모바일 전환">
         <button type="button" :class="{ active: mode === 'pc' }" @click="setMode('pc')">PC</button>
@@ -71,6 +71,16 @@ import Pc27 from '~/components/viewer-1208/pc-27.vue'
 import Pc28 from '~/components/viewer-1208/pc-28.vue'
 import Pc29 from '~/components/viewer-1208/pc-29.vue'
 import Pc30 from '~/components/viewer-1208/pc-30.vue'
+import Pc31 from '~/components/viewer-1208/pc-31.vue'
+import Pc32 from '~/components/viewer-1208/pc-32.vue'
+import Pc33 from '~/components/viewer-1208/pc-33.vue'
+import Pc34 from '~/components/viewer-1208/pc-34.vue'
+import Pc35 from '~/components/viewer-1208/pc-35.vue'
+import Pc36 from '~/components/viewer-1208/pc-36.vue'
+import Pc37 from '~/components/viewer-1208/pc-37.vue'
+import Pc38 from '~/components/viewer-1208/pc-38.vue'
+import Pc39 from '~/components/viewer-1208/pc-39.vue'
+import Pc40 from '~/components/viewer-1208/pc-40.vue'
 import Mo01 from '~/components/viewer-1208/mo-01.vue'
 import Mo02 from '~/components/viewer-1208/mo-02.vue'
 import Mo03 from '~/components/viewer-1208/mo-03.vue'
@@ -123,7 +133,17 @@ const pcScreens = [
   { n: 27, title: "27 PC · 튜토리얼 · 영상 생성 버튼", comp: Pc27 },
   { n: 28, title: "28 PC · 튜토리얼 · 이미지 편집 바로 적용", comp: Pc28 },
   { n: 29, title: "29 PC · 튜토리얼 · 프로젝트 폴더", comp: Pc29 },
-  { n: 30, title: "30 PC · 튜토리얼 · 스튜디오 시작할 곳", comp: Pc30 }
+  { n: 30, title: "30 PC · 튜토리얼 · 스튜디오 시작할 곳", comp: Pc30 },
+  { n: 31, title: "31 PC · S-17 프로젝트 — 첫 생성 기록 없음", comp: Pc31 },
+  { n: 32, title: "32 PC · S-17 프로젝트 — 에셋 검색 결과 없음", comp: Pc32 },
+  { n: 33, title: "33 PC · S-17 프로젝트 — 생성 기록 불러오기 실패", comp: Pc33 },
+  { n: 34, title: "34 PC · S-16 영상 생성 — 대기 중", comp: Pc34 },
+  { n: 35, title: "35 PC · S-16 영상 생성 — 생성 중", comp: Pc35 },
+  { n: 36, title: "36 PC · S-16 영상 생성 — 최종 생성 크레딧 부족", comp: Pc36 },
+  { n: 37, title: "37 PC · S-04 결제 — 승인 실패", comp: Pc37 },
+  { n: 38, title: "38 PC · S-16 영상 생성 — 삭제 확인", comp: Pc38 },
+  { n: 39, title: "39 PC · S-16 영상 생성 — 생성 완료", comp: Pc39 },
+  { n: 40, title: "40 PC · S-16 영상 생성 — 삭제 완료", comp: Pc40 }
 ]
 const moScreens = [
   { n: 1, title: "01 모바일 · S-00 홈(로그인 전)", comp: Mo01 },
@@ -162,7 +182,7 @@ function show(n: number) {
   if (n < 1) n = len
   if (n > len) n = 1
   current.value = n
-  document.title = `${currentTitle.value} — VIVE AI PC 30 + 모바일 21화면`
+  document.title = `${currentTitle.value} — VIVE AI PC 40 + 모바일 21화면`
   history.replaceState(null, '', `#${mode.value}-${String(n).padStart(2, '0')}`)
   window.scrollTo({ top: 0 })
 }
