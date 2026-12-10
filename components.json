@@ -1,0 +1,1 @@
+{"$schema":"https://shadcn-vue.com/schema.json","aliases":{"components":"@/components","hooks":"@/hooks","lib":"@/lib","ui":"@/components/ui","utils":"@/lib/utils"},"iconLibrary":"lucide","style":"default","tailwind":{"baseColor":"neutral","config":"","css":"app/assets/css/tailwind.css","cssVariables":true},"typescript":true}

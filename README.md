@@ -1,8 +1,8 @@
 # xconda-board 새 화면용 Nuxt 스켈레톤
 
-새 화면 전용 스켈레톤입니다. 화면 내용은 아직 없습니다.
+새 화면 전용 스켈레톤입니다. MCP UI와 1208 대표공지 화면을 담고 있습니다.
 
-- 스택: Nuxt 4 + Vue 3 + TypeScript + Pinia (최소 구성)
+- 스택: Nuxt 4 + Vue 3 + TypeScript + Pinia + Tailwind CSS 4 + shadcn-vue
 - 기존 바닐라 JS/HTML 화면은 건드리지 않습니다.
 - 넣을 곳: `xconda-board` 레포의 `apps/nuxt-new-screen/`
 
@@ -21,6 +21,20 @@ npm run dev
 npm run build
 ```
 
+## 레포 구조
+
+- `app/pages/` — 라우트별 화면 (`index.vue`, `1208.vue`, `mcp/*`, `ui-kit.vue`)
+- `app/components/ui/` — shadcn-vue 컴포넌트 (Button, Card, Input, Dialog)
+- `app/components/mcp/` — MCP 화면용 컴포넌트 (PR #1 머지 후 합류)
+- `app/components/viewer-1208/` — 1208 뷰어용 화면 컴포넌트 (PR #2 머지 후 합류)
+- `app/lib/` — 공용 코드 (`utils.ts`의 `cn()`)
+- `app/assets/css/` — 관심사별 CSS (`main.css` 기본, `tailwind.css` shadcn 테마,
+  `mcp.css` MCP 화면, `viewer-1208.css` 1208 뷰어 — 자세한 건 `doc/css.md`)
+- `app/stores/` — Pinia 스토어
+- `doc/` — 문서 (shadcn-vue 세팅, CSS 정리 방식)
+- `.github/` — PR 템플릿
+- `.vscode/` — 권장 익스텐션·에디터 설정
+
 ## 새 화면 추가하기
 
 1. `app/pages/<이름>.vue` 파일을 만듭니다. (예: `app/pages/flex-cut.vue`)
@@ -28,6 +42,32 @@ npm run build
 3. 상태가 필요하면 `app/stores/<이름>.ts` 에 Pinia 스토어를 만듭니다.
    (`app/stores/example.ts`는 참고용 예시입니다. 필요 없으면 지우세요.)
 4. 공용 스타일은 `app/assets/css/main.css` 에 둡니다.
+
+## UI 컴포넌트 (shadcn-vue)
+
+이 레포의 UI 라이브러리는 shadcn-vue입니다. 컴포넌트 소스가 레포 안에 직접 들어 있습니다
+(패키지에서 가져오는 방식이 아니라, 필요할 때 파일을 직접 고치는 방식입니다).
+
+- 컴포넌트: `app/components/ui/<이름>/` — 지금은 Button, Card, Input, Dialog 4개
+- 유틸: `app/lib/utils.ts` (`cn()` — 클래스 합치기)
+- 테마: `app/assets/css/tailwind.css` (neutral 기본 색, CSS 변수 방식, 라이트/다크 토큰 포함)
+- 설정: `components.json`, `nuxt.config.ts`의 `shadcn` 항목
+- 확인용 페이지: `/ui-kit` (`app/pages/ui-kit.vue`)
+- 자세한 내용: `doc/shadcn-vue.md`
+
+사용법 — import 없이 바로 쓰면 됩니다 (shadcn-nuxt 모듈이 auto-import합니다):
+
+```vue
+<template>
+  <Button variant="outline">버튼</Button>
+</template>
+```
+
+새 컴포넌트 추가:
+
+```bash
+npx shadcn-vue@latest add <이름>
+```
 
 ## 하지 말 것
 
