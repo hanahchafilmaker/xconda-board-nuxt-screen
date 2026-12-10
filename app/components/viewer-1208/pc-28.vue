@@ -1,7 +1,7 @@
 <!-- 28 PC · 튜토리얼 · 이미지 편집 바로 적용 — Figma 1208_대표공지_VIVE_AI 1:16358 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. -->
 <template>
 <section id="screen-28" class="screen" data-title="28 PC · 튜토리얼 · 이미지 편집 바로 적용" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
-<div class="img-ph" style="position:absolute;left:20px;top:17.8px;width:113.3px;height:24px;min-height:0">Xconda</div>
+<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" style="position:absolute;left:20px;top:17.8px;width:113.3px;height:24px;object-fit:cover;display:block">
 <div style="position:absolute;left:157.3px;top:13.6px;width:93.4px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:167.3px;top:16.6px;width:6px;height:21px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
 <div style="position:absolute;left:177.4px;top:16.6px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
@@ -17,23 +17,25 @@
 <div style="position:absolute;left:476.1px;top:19.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
 <div style="position:absolute;left:542.1px;top:12.8px;width:114px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:555.1px;top:19.8px;width:88px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 물어보기</div>
-<div style="position:absolute;left:664.6px;top:20.8px;width:65px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Workspace</div>
-<div style="position:absolute;left:740.1px;top:20.8px;width:25px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Hub</div>
-<div style="position:absolute;left:779.1px;top:20.8px;width:23px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">요금</div>
-<div style="position:absolute;left:818.6px;top:20.8px;width:27px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">MCP</div>
-<div style="position:absolute;left:875.1px;top:12.8px;width:141px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:888.1px;top:19.8px;width:115px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🧭 페이지 네비게이션</div>
-<div style="position:absolute;left:1022.1px;top:12px;width:59.9px;height:35.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1035.1px;top:18px;width:35px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🌐 KO</div>
-<div style="position:absolute;left:1096px;top:12.8px;width:108px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1110px;top:19.8px;width:48px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
-<div style="position:absolute;left:1171px;top:21.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
-<div style="position:absolute;left:1210px;top:11.8px;width:73px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1210px;top:11.8px;width:65px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1223px;top:19.8px;width:39px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">새 소식</div>
-<div style="position:absolute;left:1303px;top:19.2px;width:63px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✦ 52,587</div>
-<div style="position:absolute;left:1386px;top:12.8px;width:34px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1398.5px;top:19.2px;width:9px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">J</div>
+<div style="position:absolute;left:662.1px;top:12.8px;width:129px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:675.1px;top:19.8px;width:103px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 제작 맡기기</div>
+<div style="position:absolute;left:799.6px;top:20.8px;width:65px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Workspace</div>
+<div style="position:absolute;left:875.1px;top:20.8px;width:25px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Hub</div>
+<div style="position:absolute;left:914.1px;top:20.8px;width:23px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">요금</div>
+<div style="position:absolute;left:953.6px;top:20.8px;width:27px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">MCP</div>
+<div style="position:absolute;left:1001.1px;top:12.8px;width:141px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1014.1px;top:19.8px;width:115px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🧭 페이지 네비게이션</div>
+<div style="position:absolute;left:1148.1px;top:12px;width:59.9px;height:35.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1161.1px;top:18px;width:35px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🌐 KO</div>
+<div style="position:absolute;left:1222px;top:12.8px;width:108px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1236px;top:19.8px;width:48px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
+<div style="position:absolute;left:1297px;top:21.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
+<div style="position:absolute;left:1336px;top:11.8px;width:73px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1336px;top:11.8px;width:65px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1349px;top:19.8px;width:39px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">새 소식</div>
+<div style="position:absolute;left:1429px;top:19.2px;width:63px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✦ 52,587</div>
+<div style="position:absolute;left:1512px;top:12.8px;width:34px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:1524.5px;top:19.2px;width:9px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">J</div>
 <div style="position:absolute;left:21px;top:79.4px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">메뉴 찾기</div>
 <div style="position:absolute;left:18px;top:119.2px;width:11px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
 <div style="position:absolute;left:10px;top:136.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
@@ -143,7 +145,7 @@
 <div style="position:absolute;left:673px;top:904px;width:62px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">잔액 52,587</div>
 <div style="position:absolute;left:789px;top:191.8px;width:99px;height:23px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 · 7개</div>
 <div style="position:absolute;left:1202px;top:194.2px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스 크기</div>
-<div class="img-ph" style="position:absolute;left:798px;top:239.2px;width:326.9px;height:520px;min-height:0">Image</div>
+<img src="~/assets/img/1208/dc2a47acb66531c78e3400c39895132d33ea5a39.jpg" alt="Image" style="position:absolute;left:798px;top:239.2px;width:326.9px;height:520px;object-fit:cover;display:block">
 <div style="position:absolute;left:1152.9px;top:247.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1207.5px;top:254.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
 <div style="position:absolute;left:1269px;top:247.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
@@ -179,7 +181,7 @@
 <div style="position:absolute;left:1180.9px;top:741px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">조명 바꾸기</div>
 <div style="position:absolute;left:1148.9px;top:770px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1180.9px;top:777px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">앵글 바꾸기</div>
-<div class="img-ph" style="position:absolute;left:798px;top:789.2px;width:326.9px;height:520px;min-height:0">Image</div>
+<img src="~/assets/img/1208/06ff73056ba8fc50521c60223ba914608b0dacf9.jpg" alt="Image" style="position:absolute;left:798px;top:789.2px;width:326.9px;height:520px;object-fit:cover;display:block">
 <div style="position:absolute;left:813px;top:799.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 1장</div>
 <div style="position:absolute;left:1152.9px;top:797.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1207.5px;top:804.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
@@ -221,7 +223,7 @@
 <div style="position:absolute;left:1261.2px;top:1239.5px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
 <div style="position:absolute;left:1346.6px;top:1230.9px;width:37.4px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1344.3px;top:1239.5px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div class="img-ph" style="position:absolute;left:798px;top:1339.2px;width:326.9px;height:337px;min-height:0">Image</div>
+<img src="~/assets/img/1208/90b3f03be8b6f7c762910752f3560c0e6dc3ace0.jpg" alt="Image" style="position:absolute;left:798px;top:1339.2px;width:326.9px;height:337px;object-fit:cover;display:block">
 <div style="position:absolute;left:813px;top:1349.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 1장</div>
 <div style="position:absolute;left:1152.9px;top:1347.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1207.5px;top:1354.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
@@ -263,7 +265,7 @@
 <div style="position:absolute;left:1400.8px;top:1731.1px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
 <div style="position:absolute;left:1516.8px;top:1722.5px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1532.3px;top:1731.1px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div class="img-ph" style="position:absolute;left:798px;top:1830.1px;width:326.9px;height:337px;min-height:0">Image</div>
+<img src="~/assets/img/1208/b0a045cd6383480c526572f4c3ed36598c50ac4d.jpg" alt="Image" style="position:absolute;left:798px;top:1830.1px;width:326.9px;height:337px;object-fit:cover;display:block">
 <div style="position:absolute;left:813px;top:1840.1px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 1장</div>
 <div style="position:absolute;left:1152.9px;top:1838.1px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1207.5px;top:1845.8px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
@@ -308,7 +310,7 @@
 <div style="position:absolute;left:1400.8px;top:2300px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
 <div style="position:absolute;left:1516.8px;top:2291.4px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1532.3px;top:2300px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div class="img-ph" style="position:absolute;left:798px;top:2399px;width:326.9px;height:449.4px;min-height:0">Image</div>
+<img src="~/assets/img/1208/fc44887f3f7f72a7e5000ec52a9d48ee639ef132.jpg" alt="Image" style="position:absolute;left:798px;top:2399px;width:326.9px;height:449.4px;object-fit:cover;display:block">
 <div style="position:absolute;left:813px;top:2409px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 1장</div>
 <div style="position:absolute;left:1152.9px;top:2407px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1207.5px;top:2414.6px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
@@ -351,7 +353,7 @@
 <div style="position:absolute;left:1400.8px;top:2846.3px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
 <div style="position:absolute;left:1516.8px;top:2837.8px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1532.3px;top:2846.3px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div class="img-ph" style="position:absolute;left:798px;top:2944.6px;width:326.9px;height:337px;min-height:0">Image</div>
+<img src="~/assets/img/1208/f060d766a83cfa2d69749870a50667608bb4fdb3.jpg" alt="Image" style="position:absolute;left:798px;top:2944.6px;width:326.9px;height:337px;object-fit:cover;display:block">
 <div style="position:absolute;left:813px;top:2954.6px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 2장</div>
 <div style="position:absolute;left:1152.9px;top:2952.6px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1207.5px;top:2960.2px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
@@ -393,7 +395,7 @@
 <div style="position:absolute;left:1400.8px;top:3314px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
 <div style="position:absolute;left:1516.8px;top:3305.4px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1532.3px;top:3314px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div class="img-ph" style="position:absolute;left:798px;top:3412.2px;width:326.9px;height:520px;min-height:0">Image</div>
+<img src="~/assets/img/1208/eee1cab2182107935c4b3071fdbb618aa7a7c7f1.jpg" alt="Image" style="position:absolute;left:798px;top:3412.2px;width:326.9px;height:520px;object-fit:cover;display:block">
 <div style="position:absolute;left:813px;top:3422.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 1장</div>
 <div style="position:absolute;left:1152.9px;top:3420.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1207.5px;top:3427.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>

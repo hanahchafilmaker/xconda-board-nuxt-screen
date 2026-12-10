@@ -1,7 +1,7 @@
 <!-- 02 PC · 가입 창(가입 후 영상 만들기로) — Figma 1208_대표공지_VIVE_AI 1:107 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. -->
 <template>
 <section id="screen-02" class="screen" data-title="02 PC · 가입 창(가입 후 영상 만들기로)" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
-<div class="img-ph" style="position:absolute;left:20px;top:20.1px;width:113.3px;height:24px;min-height:0">Xconda</div>
+<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" style="position:absolute;left:20px;top:20.1px;width:113.3px;height:24px;object-fit:cover;display:block">
 <div style="position:absolute;left:157.3px;top:16px;width:93.4px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:167.3px;top:19px;width:6px;height:21px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
 <div style="position:absolute;left:177.4px;top:19px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
@@ -16,12 +16,14 @@
 <div style="position:absolute;left:412.1px;top:21.6px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
 <div style="position:absolute;left:466.1px;top:15.6px;width:70px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:476.1px;top:21.6px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
-<div style="position:absolute;left:542.1px;top:11.6px;width:121px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:557.1px;top:21.6px;width:91px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 물어보기</div>
-<div style="position:absolute;left:671.6px;top:23.1px;width:65px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Workspace</div>
-<div style="position:absolute;left:747.1px;top:23.1px;width:25px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Hub</div>
-<div style="position:absolute;left:786.1px;top:23.1px;width:23px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">요금</div>
-<div style="position:absolute;left:825.6px;top:23.1px;width:27px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">MCP</div>
+<div style="position:absolute;left:542.1px;top:11.6px;width:137px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:557.1px;top:21.6px;width:107px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 제작 맡기기</div>
+<div style="position:absolute;left:685.1px;top:11.6px;width:121px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
+<div style="position:absolute;left:700.1px;top:21.6px;width:91px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 물어보기</div>
+<div style="position:absolute;left:814.6px;top:23.1px;width:65px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Workspace</div>
+<div style="position:absolute;left:890.1px;top:23.1px;width:25px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Hub</div>
+<div style="position:absolute;left:929.1px;top:23.1px;width:23px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">요금</div>
+<div style="position:absolute;left:968.6px;top:23.1px;width:27px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">MCP</div>
 <div style="position:absolute;left:1215px;top:11.6px;width:68px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:1230px;top:21.6px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">로그인</div>
 <div style="position:absolute;left:1289px;top:12.6px;width:131px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
@@ -39,7 +41,7 @@
 <div style="position:absolute;left:100px;top:556px;width:558.1px;height:42px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
 <div style="position:absolute;left:143px;top:566.5px;width:78px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 만들기</div>
 <div style="position:absolute;left:100px;top:612px;width:165px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">만들기는 가입 후 바로 이어져요.</div>
-<div class="img-ph" style="position:absolute;left:699.1px;top:118.2px;width:639.9px;height:359.9px;min-height:0">Division 0 장면</div>
+<img src="~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg" alt="Division 0 장면" style="position:absolute;left:699.1px;top:118.2px;width:639.9px;height:359.9px;object-fit:cover;display:block">
 <div style="position:absolute;left:721.1px;top:133.2px;width:80px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">방송급 웹드라마</div>
 <div style="position:absolute;left:715.1px;top:490.2px;width:67px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Division 0</div>
 <div style="position:absolute;left:715.1px;top:515.2px;width:202px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오컬트 스릴러 · 공식 공개 영상 중 한 컷</div>

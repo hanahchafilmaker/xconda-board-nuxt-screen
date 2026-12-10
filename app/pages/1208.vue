@@ -1,11 +1,11 @@
 <!-- 1208_대표공지_VIVE_AI — PC 40 + 모바일 21화면 뷰어 (route: /1208)
-     Figma 원본 그대로의 정적 목업 화면. API·백엔드 없음. 이미지 자리는 플레이스홀더.
+     Figma 원본 그대로의 정적 목업 화면. API·백엔드 없음. PC 화면 이미지는 Figma 원본 이미지 사용(모바일은 플레이스홀더 유지).
      viewer 로직은 vive-ai-pc-30-screens/index.html의 뷰어 JS를 Vue로 옮긴 것. -->
 <template>
   <div>
     <header class="viewer-bar">
       <h1><b>VIVE AI</b> · PC 40 + 모바일 21화면</h1>
-      <span class="sub">실제 DOM·텍스트·버튼 코드 — 스크린샷 아님 · Figma 1208_대표공지_VIVE_AI 기준 · 다크 테마는 Figma 원본 기준 · 이미지 자리는 플레이스홀더 · 반응형(1024/768/480px)</span>
+      <span class="sub">실제 DOM·텍스트·버튼 코드 — 스크린샷 아님 · Figma 1208_대표공지_VIVE_AI 기준 · 다크 테마는 Figma 원본 기준 · PC 이미지는 Figma 원본 사용 · 반응형(1024/768/480px)</span>
       <span class="mode-toggle" role="tablist" aria-label="PC / 모바일 전환">
         <button type="button" :class="{ active: mode === 'pc' }" @click="setMode('pc')">PC</button>
         <button type="button" :class="{ active: mode === 'mo' }" @click="setMode('mo')">모바일</button>
