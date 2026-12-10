@@ -92,3 +92,12 @@ const core = useBlockingCore() // app/composables/useBlockingCore.ts
   그 파일은 `composables`, `shared`, 스토어, 인증 미들웨어, Firebase까지 줄줄이 딸려옵니다.
 - Firebase, 인증, 결제, `@nuxt/ui`, i18n은 이 스켈레톤에 없습니다.
   새 화면에서 정말 필요해지면 그때 따로 추가하세요.
+
+## 화면 — 1208 대표공지 (2026-12-10)
+
+- `/1208`: Figma `1208_대표공지_VIVE_AI`의 PC 30 + 모바일 21화면을 그대로 옮긴 뷰어
+  (PC/모바일 전환, 화면 목록, ← → 키 이동, 해시 `#pc-01`/`#mo-01` 지원).
+- 화면 파일: `app/components/viewer-1208/pc-01.vue`~`pc-30.vue`, `mo-01.vue`~`mo-21.vue`
+  (Figma 기준 HTML을 섹션 단위로 그대로 옮김, 텍스트·가격·목업 수치 포함).
+- 정적 목업이라 API·백엔드 연결 없음. 이미지 438곳은 플레이스홀더(`.img-ph`).
+- 뷰어 스타일: `app/assets/css/main.css` 하단 "1208 viewer" 부분.
