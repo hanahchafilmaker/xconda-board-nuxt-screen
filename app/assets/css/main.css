@@ -491,23 +491,33 @@ a.bg-x-brand:focus-visible{
 .screen.x-polish[id^="screen-"] > :first-child [class*="text-[11px]"]{font-size:11px}
 .screen.x-polish[id^="screen-"] > :first-child [class*="text-[11px]"]{font-size:11px}
 
-/* ---- 모션그래픽 (2026-12-12 Cha "모션그래픽도 없고") ----
- * .x-rise: 카드·행 스태거 등장 (--i 순서, 60ms 간격, 14px 상승+페이드)
- * .x-lift: 호버 리프트 + 브랜드 테두리 + 그림자, 눌림 scale
- * .x-kenburns: 히어로 이미지 느린 줌 (14s 왕복)
- * .x-play-pulse: 재생 버튼 링 펄스
- * 전부 transform/opacity만, reduced-motion에서 정지. */
-@keyframes x-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.x-rise{animation:x-rise .55s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*60ms)}
-.x-lift{transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .22s ease}
-a:hover>.x-lift,.x-lift:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--x-brand) 55%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.45)}
-a:active>.x-lift,.x-lift:active{transform:translateY(-1px) scale(.99)}
-@keyframes x-kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
-.x-kenburns{animation:x-kenburns 14s ease-in-out infinite alternate}
-@keyframes x-play-pulse{0%{box-shadow:0 0 0 0 rgba(253,203,29,.45)}70%{box-shadow:0 0 0 18px rgba(253,203,29,0)}100%{box-shadow:0 0 0 0 rgba(253,203,29,0)}}
-.x-play-pulse{animation:x-play-pulse 2.4s ease-out infinite}
+/* ---- 모션그래픽 (2026-12-12 Cha "모션그래픽도 없고", 12-13 "모션도 없고" 재강화) ----
+ * 등장 0.55초·14px는 눈에 안 띄어 0.9초·30px+블러로 키우고, 등장 후에도
+ * 히어로 줌·팬, 재생 링, 카드 글로우가 계속 움직이게 한다.
+ * .x-rise: 카드·행 스태거 등장 (--i 순서, 100ms 간격)
+ * .x-lift: 호버 리프트(-6px)+브랜드 글로우, 아이콘 동반 이동, 눌림 scale
+ * .x-kenburns: 히어로 이미지 줌+팬 (9s 왕복, scale 1.02→1.15)
+ * .x-play-pulse: 재생 버튼 링 확산 + 호흡
+ * .x-glow-card: 히어로 카드 브랜드 글로우 호흡
+ * reduced-motion에서 전부 정지. */
+@keyframes x-rise{from{opacity:0;transform:translateY(30px) scale(.98);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.x-rise{animation:x-rise .9s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*100ms)}
+.x-lift{transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease,background-color .28s ease}
+a:hover>.x-lift,.x-lift:hover{transform:translateY(-6px) scale(1.012);border-color:color-mix(in srgb,var(--x-brand) 70%,transparent);box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 0 1px color-mix(in srgb,var(--x-brand) 35%,transparent),0 8px 32px color-mix(in srgb,var(--x-brand) 18%,transparent)}
+a:active>.x-lift,.x-lift:active{transform:translateY(-2px) scale(.985)}
+.x-lift svg{transition:transform .28s cubic-bezier(.22,1,.36,1)}
+a:hover>.x-lift svg,.x-lift:hover svg{transform:translateY(-2px) scale(1.12)}
+@keyframes x-kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.15) translate(-2.2%,1.6%)}}
+.x-kenburns{animation:x-kenburns 9s ease-in-out infinite alternate;will-change:transform}
+@keyframes x-play-pulse{0%{box-shadow:0 0 0 0 rgba(253,203,29,.55)}70%{box-shadow:0 0 0 34px rgba(253,203,29,0)}100%{box-shadow:0 0 0 0 rgba(253,203,29,0)}}
+.x-play-pulse{animation:x-play-pulse 2s ease-out infinite}
+@keyframes x-glow-card{0%,100%{box-shadow:0 18px 48px rgba(0,0,0,.5),0 0 0 1px rgba(253,203,29,.10)}50%{box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 42px rgba(253,203,29,.22),0 0 0 1px rgba(253,203,29,.32)}}
+.x-glow-card{animation:x-glow-card 4.5s ease-in-out infinite}
+/* 버튼 피드백: 화면 안 모든 버튼·링크가 눌림에 반응한다 */
+.screen button:not([class*="transition-"]),.screen a{transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.screen button:not(.x-play-pulse):active,.screen a:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){
-  .x-rise,.x-kenburns,.x-play-pulse{animation:none}
-  .x-lift{transition:none}
-  a:hover>.x-lift,.x-lift:hover{transform:none}
+  .x-rise,.x-kenburns,.x-play-pulse,.x-glow-card{animation:none}
+  .x-lift,.x-lift svg,.screen button,.screen a{transition:none}
+  a:hover>.x-lift,.x-lift:hover,.screen button:active,.screen a:active{transform:none}
 }

@@ -14,8 +14,7 @@ const sidebarOpen = ref(true)
     <Button as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">영상 ▾</Button>
     <Button as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">커뮤니티</Button>
-    <Button as="a" href="#screen-23" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">AI에게 물어보기</Button>
-    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
+    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작하기</Button>
     <Button as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</Button>
     <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</Button>
     <Button as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">요금</Button>
@@ -24,19 +23,16 @@ const sidebarOpen = ref(true)
     <div class="flex-1" />
     <Button as="a" href="#screen-04" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent w-9 px-0 justify-center text-[12px] text-(--x-text)" aria-label="페이지 네비게이션" title="페이지 네비게이션"><Compass :size="15" aria-hidden="true" class="shrink-0" /><span class="sr-only">페이지 네비게이션</span></Button>
     <Button as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</Button>
-    <Button as="a" href="#screen-18" variant="outline" class="h-9 w-[108px] shrink-0 justify-between whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">프로젝트 <span>29</span></Button>
+    <Button as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 justify-center gap-2 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">프로젝트 <span>29</span></Button>
     <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">새 소식</Button>
     <a href="#screen-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px]">개인 ✦ 52,587</span></a>
     <a href="#screen-05" class="contents"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
   </div>
 
-  <div class="flex" style="height:calc(890px - 60px)">
-    <aside class="flex w-[206px] shrink-0 flex-col gap-0 overflow-hidden border-r border-(--x-border) px-2.5 py-3" v-show="sidebarOpen">
+  <div class="flex min-h-0 flex-1" style="height:calc(100% - 64px)">
+    <aside class="flex w-[216px] shrink-0 flex-col gap-0.5 overflow-hidden border-r border-(--x-border) px-3 py-4" v-show="sidebarOpen">
       <p class="px-2 pt-[8px] pb-[8px] x-aux">메뉴 찾기</p>
       <Button as="a" href="#screen-03" variant="ghost" class="h-[31px] justify-start whitespace-nowrap px-3 text-[13px] text-(--x-text)">홈</Button>
-      <div class="flex h-[37px] items-center rounded-md border border-(--x-border) bg-(--x-card) px-2">
-        <span class="px-2 text-[13px]">홈</span>
-      </div>
       <Button as="a" href="#screen-18" data-tour="studio-projects" variant="ghost" class="h-[37px] px-3 justify-between whitespace-nowrap text-[12px] text-(--x-text)">프로젝트 <span>29</span></Button>
       <p class="px-2 pt-3 pb-1 x-aux">스튜디오</p>
       <Button as="a" href="#screen-06" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">어떻게 시작할까요?</Button>
@@ -70,8 +66,8 @@ const sidebarOpen = ref(true)
         <span class="flex-1" />
         <Button as="a" href="#screen-24" variant="outline" class="h-[29px] w-[130px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">▶ 사용법 따라 하기</Button><button type="button" data-studio-tour-replay class="flex h-11 shrink-0 items-center rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-[12px] font-semibold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">스튜디오 둘러보기</button>
       </div>
-      <p class="x-subtitle mt-3 max-w-[720px]">한 편을 만들 때 어디서부터 시작할지 고르세요. 한 컷만 빨리 만들 때는 위쪽 「영상」으로 바로 가면 돼요.</p>
-      <div class="mt-8 flex items-center gap-3">
+      <p class="x-subtitle x-rise mt-3 max-w-[720px]" style="--i:1">한 편을 만들 때 어디서부터 시작할지 고르세요. 한 컷만 빨리 만들 때는 위쪽 「영상」으로 바로 가면 돼요.</p>
+      <div class="x-rise mt-10 flex items-center gap-3" style="--i:2">
         <span class="flex h-8 w-8 items-center justify-center rounded-full border border-(--x-border-strong) bg-(--x-chip) text-[13px] font-bold text-(--x-text)">1</span>
         <span class="text-[14px] font-medium text-(--x-text)">대본·아이디어</span><span class="text-(--x-text-3)">→</span>
         <span class="flex h-8 w-8 items-center justify-center rounded-full border border-(--x-border-strong) bg-(--x-chip) text-[13px] font-bold text-(--x-text)">2</span>
@@ -81,11 +77,11 @@ const sidebarOpen = ref(true)
         <span class="flex h-8 w-8 items-center justify-center rounded-full border border-(--x-border-strong) bg-(--x-chip) text-[13px] font-bold text-(--x-text)">4</span>
         <span class="text-[14px] font-medium text-(--x-text)">영상으로 보내기</span>
       </div>
-      <div class="mt-8 grid grid-cols-4 gap-5 pb-4">
-        <a href="#screen-41" class="block cursor-pointer"><Card data-tour="studio-flex" class="x-rise x-lift gap-0 h-full py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:1"><CardContent class="p-6"><ToolIcon tool="Flex Board" /><CardTitle class="mt-4 text-[16px] font-bold tracking-[-0.2px] text-(--x-text-strong)">Flex Board</CardTitle><p class="x-eyebrow mt-2">대본으로 시작</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">대본을 컷으로 나누고 컷마다 그림을 고쳐요</p></CardContent></Card></a>
-        <a href="#screen-42" class="block cursor-pointer"><Card data-tour="studio-blocking" class="x-rise x-lift gap-0 h-full py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:2"><CardContent class="p-6"><ToolIcon tool="Blocking Board" /><CardTitle class="mt-4 text-[16px] font-bold tracking-[-0.2px] text-(--x-text-strong)">Blocking Board</CardTitle><p class="x-eyebrow mt-2">동선·카메라부터</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">인물 위치와 카메라를 3D로 먼저 잡아요</p></CardContent></Card></a>
-        <a href="#screen-09" class="block cursor-pointer"><Card class="x-rise x-lift gap-0 h-full py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:3"><CardContent class="p-6"><ToolIcon tool="Turn" /><CardTitle class="mt-4 text-[16px] font-bold tracking-[-0.2px] text-(--x-text-strong)">Turn</CardTitle><p class="x-eyebrow mt-2">공간부터</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">사진 한 장으로 360° 세트를 만들어요</p></CardContent></Card></a>
-        <a href="#screen-13" class="block cursor-pointer"><Card data-tour="studio-onecut" class="x-rise x-lift gap-0 h-full py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:4"><CardContent class="p-6"><ToolIcon tool="영상 생성" /><CardTitle class="mt-4 text-[16px] font-bold tracking-[-0.2px] text-(--x-text-strong)">영상 생성</CardTitle><p class="x-eyebrow mt-2">바로 한 컷</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">설명과 참조 이미지로 영상 한 컷을 바로 만들어요</p></CardContent></Card></a>
+      <div class="mt-10 grid grid-cols-4 gap-6 pb-4">
+        <a href="#screen-41" class="block cursor-pointer"><Card data-tour="studio-flex" class="x-rise x-lift gap-0 h-full min-h-[232px] py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:1"><CardContent class="flex h-full flex-col p-7"><ToolIcon tool="Flex Board" /><CardTitle class="mt-5 text-[17px] font-bold tracking-[-0.2px] text-(--x-text-strong)">Flex Board</CardTitle><p class="x-eyebrow mt-2">대본으로 시작</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">대본을 컷으로 나누고 컷마다 그림을 고쳐요</p><p class="mt-auto pt-6 text-[13px] font-semibold text-(--x-brand)">시작하기 →</p></CardContent></Card></a>
+        <a href="#screen-42" class="block cursor-pointer"><Card data-tour="studio-blocking" class="x-rise x-lift gap-0 h-full min-h-[232px] py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:2"><CardContent class="flex h-full flex-col p-7"><ToolIcon tool="Blocking Board" /><CardTitle class="mt-5 text-[17px] font-bold tracking-[-0.2px] text-(--x-text-strong)">Blocking Board</CardTitle><p class="x-eyebrow mt-2">동선·카메라부터</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">인물 위치와 카메라를 3D로 먼저 잡아요</p><p class="mt-auto pt-6 text-[13px] font-semibold text-(--x-brand)">시작하기 →</p></CardContent></Card></a>
+        <a href="#screen-09" class="block cursor-pointer"><Card class="x-rise x-lift gap-0 h-full min-h-[232px] py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:3"><CardContent class="flex h-full flex-col p-7"><ToolIcon tool="Turn" /><CardTitle class="mt-5 text-[17px] font-bold tracking-[-0.2px] text-(--x-text-strong)">Turn</CardTitle><p class="x-eyebrow mt-2">공간부터</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">사진 한 장으로 360° 세트를 만들어요</p><p class="mt-auto pt-6 text-[13px] font-semibold text-(--x-brand)">시작하기 →</p></CardContent></Card></a>
+        <a href="#screen-13" class="block cursor-pointer"><Card data-tour="studio-onecut" class="x-rise x-lift gap-0 h-full min-h-[232px] py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:4"><CardContent class="flex h-full flex-col p-7"><ToolIcon tool="영상 생성" /><CardTitle class="mt-5 text-[17px] font-bold tracking-[-0.2px] text-(--x-text-strong)">영상 생성</CardTitle><p class="x-eyebrow mt-2">바로 한 컷</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">설명과 참조 이미지로 영상 한 컷을 바로 만들어요</p><p class="mt-auto pt-6 text-[13px] font-semibold text-(--x-brand)">시작하기 →</p></CardContent></Card></a>
       </div>
     </main>
   </div>

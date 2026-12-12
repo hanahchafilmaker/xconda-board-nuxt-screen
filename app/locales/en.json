@@ -3073,5 +3073,8 @@
   "⚠ 다시 배치하면 현재 장면은 새로 분석됩니다.": "⚠ Re-placing analyzes the current scene anew.",
   "장면을 만들었어요": "Scene created",
   "사진 동선은 사진 위에서 같은 동선을 조정하는 화면이에요": "Photo path adjusts the same blocking on a real photo.",
-  "연출안은 같은 씬을 이름 붙여 저장하고 비교해요": "Variants save the same scene under names to compare."
+  "연출안은 같은 씬을 이름 붙여 저장하고 비교해요": "Variants save the same scene under names to compare.",
+  "견적 확인 후 바로 생성": "Generate after checking the quote",
+  "설명과 참조 이미지로 생성": "Generate from a prompt and reference images",
+  "시작하기 →": "Get started →"
 }

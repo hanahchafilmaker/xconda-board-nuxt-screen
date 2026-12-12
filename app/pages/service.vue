@@ -1571,8 +1571,29 @@ onUnmounted(() => {
 .service-stage.device-pc.lang-en .screen > :first-child button,
 .service-stage.device-pc.lang-en .screen > :first-child nav a,
 .service-stage.device-pc.lang-en .screen > :first-child nav span { padding-left: 4px; padding-right: 4px; font-size: 11px; }
+/* PC 간격 재작업 (2026-12-13 Cha "PC 간격이 별로야"): 헤더 알약 테두리를 걷어
+   텍스트 내비로 바꾸고 간격을 넓힌다. 브랜드/노랑 버튼만 테두리·면을 유지. */
+.service-stage.device-pc .screen > :first-child { gap: 4px; padding-left: 24px; padding-right: 24px; }
+/* 랜딩은 본문 좌우 72px와 헤더 로고·CTA 정렬선을 맞춘다 (EN은 40px) */
+.service-stage.device-pc .screen#screen-01 > :first-child { padding-left: 72px; padding-right: 72px; }
+.service-stage.device-pc.lang-en .screen#screen-01 > :first-child { padding-left: 40px; padding-right: 40px; }
+.service-stage.device-pc .screen > :first-child a,
+.service-stage.device-pc .screen > :first-child button { font-size: 13px; padding-left: 8px; padding-right: 8px; }
+.service-stage.device-pc .screen > :first-child a:not([class*="text-(--x-brand)"]):not([class*="bg-(--x-brand)"]),
+.service-stage.device-pc .screen > :first-child button:not([class*="text-(--x-brand)"]):not([class*="bg-(--x-brand)"]) { border-color: transparent; background: transparent; }
+.service-stage.device-pc .screen > :first-child a:hover,
+.service-stage.device-pc .screen > :first-child button:hover { background: var(--x-hover); }
+/* 본문 리듬: 제목 위 여백·섹션 간격을 한 기준으로 */
+.service-stage.device-pc .screen main { padding-top: 40px; }
+.service-stage.device-pc .screen main h1 { letter-spacing: -0.02em; line-height: 1.25; }
+.service-stage.device-pc .screen main h2 { margin-top: 8px; letter-spacing: -0.01em; }
+/* 하단 플로팅이 콘텐츠를 가리지 않게 PC 스크롤 끝 여백 확대 */
+.service-stage.device-pc .screen::after { flex-basis: 72px; }
 /* PC 가이드 FAB는 좌측 사이드바(206px) 위에 겹치지 않게 본문 쪽에 둔다 */
-.service-stage.device-pc ~ .service-guide-fab, .service:has(.device-pc) .service-guide-fab { left: 222px; }
+.service-stage.device-pc ~ .service-guide-fab, .service:has(.device-pc) .service-guide-fab { left: 20px; bottom: 76px; }
+.service:has(.device-pc) .device-switcher { left: 20px; transform: none; bottom: 20px; }
+.service:has(.device-pc) .service-ai-fab { right: 20px; bottom: 76px; }
+.service:has(.device-pc) .lang-switcher { right: 20px; bottom: 20px; }
 /* 고정 높이 행은 EN 줄바꿈 시 텍스트가 넘쳐 겹치지 않게 최소 높이로 바꾼다 */
 .service .screen div[class*="h-[18px]"] { height:auto; min-height:18px; }
 .service .screen div[class*="h-[28px]"] { height:auto; min-height:28px; }
