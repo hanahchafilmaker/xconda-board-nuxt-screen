@@ -26,10 +26,10 @@ const secs = (credits, rate) => Math.floor(credits / rate)
 </script>
 
 <template>
-<section id="mo-12" class="screen x-polish" data-title="12 모바일 · S-04 요금제" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-12" class="screen x-polish" data-title="12 모바일 · S-04 요금제" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <header class="flex h-[69px] items-center gap-2 border-b border-(--x-elevated) px-4">
-<Button as="a" href="#mo-14" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 text-[22px] text-(--x-text) hover:bg-(--x-elevated) hover:text-(--x-text)">‹</Button>
-<strong class="ml-2 whitespace-nowrap text-[15px]">요금제</strong>
+<Button as="a" href="#mo-14" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 text-[20px] text-(--x-text) hover:bg-(--x-elevated) hover:text-(--x-text)">‹</Button>
+<strong class="ml-2 whitespace-nowrap text-[14px]">요금제</strong>
 <span class="flex-1" />
 <span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-3 py-1.5 text-[13px]">✦ 52,587</span>
 </header>
@@ -50,28 +50,28 @@ const secs = (credits, rate) => Math.floor(credits / rate)
 <PlanCalculator v-model:recommended="recommended" class="mb-4" />
 <Card v-for="p in plans" :key="p.name" class="mb-4 gap-0 rounded-2xl bg-(--x-card) p-5 text-(--x-text) shadow-none" :class="[p.popular ? 'border-(--x-brand)' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
 <CardHeader class="gap-0 p-0">
-<div class="flex items-center justify-between"><CardTitle class="text-[18px] font-bold">{{ p.name }}</CardTitle><span v-if="p.popular" class="whitespace-nowrap rounded-full bg-(--x-brand) px-2.5 py-0.5 text-[12px] font-bold text-black">가장 많이 고름</span></div>
+<div class="flex items-center justify-between"><CardTitle class="text-[20px] font-bold">{{ p.name }}</CardTitle><span v-if="p.popular" class="whitespace-nowrap rounded-full bg-(--x-brand) px-2.5 py-0.5 text-[12px] font-bold text-black">가장 많이 고름</span></div>
 </CardHeader>
 <CardContent class="p-0">
 <p class="mt-1"><strong class="text-[32px] font-extrabold tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(billing === 'yearly' ? p.price * 12 : p.price) }}</strong> <span class="text-[14px] text-(--x-text-2)">{{ billing === 'yearly' ? '/년' : '/월' }}</span></p>
 <p class="mt-0 text-[12px] text-(--x-text-3)">부가세 포함</p>
-<p class="mb-[16px] mt-2 text-[15px]"><strong>매달 {{ fmt(p.credits) }} 크레딧</strong></p>
+<p class="mb-[16px] mt-2 text-[14px]"><strong>매달 {{ fmt(p.credits) }} 크레딧</strong></p>
 <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-[13px] text-(--x-text-soft)">Seedance 2.5 · 480p</span><strong class="whitespace-nowrap text-[13px]">약 {{ fmt(secs(p.credits, 41)) }}초</strong></div>
 <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-[13px] text-(--x-text-soft)">Seedance 2.5 · 720p</span><strong class="whitespace-nowrap text-[13px]">약 {{ fmt(secs(p.credits, 92)) }}초</strong></div>
 <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-[13px] text-(--x-text-soft)">Seedance 2.5 · 1080p</span><strong class="whitespace-nowrap text-[13px]">약 {{ fmt(secs(p.credits, 226)) }}초</strong></div>
-<a href="#mo-29" class="contents"><UButton block :color="p.popular ? 'primary' : 'neutral'" class="mt-5 h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) text-[15px] font-bold" :class="p.popular ? 'text-black hover:bg-(--x-brand)/90' : 'text-(--x-text)'">{{ p.name }} 시작하기</UButton></a>
+<a href="#mo-29" class="contents"><UButton block :color="p.popular ? 'primary' : 'neutral'" class="mt-5 h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) text-[14px] font-bold" :class="p.popular ? 'text-black hover:bg-(--x-brand)/90' : 'text-(--x-text)'">{{ p.name }} 시작하기</UButton></a>
 </CardContent>
 </Card>
 </div>
 <div v-show="planTab === 'pack'">
 <Card v-for="p in packs" :key="p.name" class="mb-4 gap-0 rounded-2xl border-(--x-border) bg-(--x-card) p-5 text-(--x-text) shadow-none">
-<CardHeader class="gap-0 p-0"><CardTitle class="text-[18px] font-bold">{{ p.name }}</CardTitle></CardHeader>
+<CardHeader class="gap-0 p-0"><CardTitle class="text-[20px] font-bold">{{ p.name }}</CardTitle></CardHeader>
 <CardContent class="p-0">
 <p class="mt-1"><strong class="text-[32px] font-extrabold tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(p.price) }}</strong></p>
 <p class="mt-0 text-[12px] text-(--x-text-3)">부가세 포함</p>
-<p class="mb-[16px] mt-2 text-[15px]"><strong>{{ fmt(p.credits) }} 크레딧</strong></p>
+<p class="mb-[16px] mt-2 text-[14px]"><strong>{{ fmt(p.credits) }} 크레딧</strong></p>
 <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-[13px] text-(--x-text-soft)">Seedance 2.5 · 1080p</span><strong class="whitespace-nowrap text-[13px]">약 {{ fmt(secs(p.credits, 226)) }}초</strong></div>
-<a href="#mo-29" class="contents"><UButton block color="neutral" class="mt-5 h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) text-[15px] font-bold text-(--x-text)">구매하기</UButton></a>
+<a href="#mo-29" class="contents"><UButton block color="neutral" class="mt-5 h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) text-[14px] font-bold text-(--x-text)">구매하기</UButton></a>
 </CardContent>
 </Card>
 <p class="mb-[24px] text-[13px] leading-[1.6] text-(--x-text-2)">크레딧 팩은 구매일로부터 1년 동안 쓸 수 있어요. 오래된 크레딧부터 차감돼요. 조직은 크레딧 팩을 직접 구매할 수 없고, 개인이 구매해 조직 워크스페이스로 할당하는 방식으로만 쓸 수 있어요.</p>
@@ -120,7 +120,7 @@ const secs = (credits, rate) => Math.floor(credits / rate)
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-[13px] text-(--x-text-soft)">가격</span><strong class="text-right text-[13px]">별도 협의</strong></div>
 </CardContent>
 </Card>
-<Button as="a" href="#mo-46" class="mb-[24px] h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) text-[15px] font-bold text-black hover:bg-(--x-brand)/90">이용 신청</Button>
+<Button as="a" href="#mo-46" class="mb-[24px] h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) text-[14px] font-bold text-black hover:bg-(--x-brand)/90">이용 신청</Button>
 
 <h2 class="x-h2 mb-2">자주 묻는 질문</h2>
 <details class="border-t border-(--x-border) py-[16px]">
@@ -142,11 +142,11 @@ const secs = (credits, rate) => Math.floor(credits / rate)
 <p class="mt-[12px] text-[13px]">생성이 실패하면 쓴 크레딧은 자동으로 돌아와요(결제 환불과 별개).</p>
 </main>
 <nav aria-label="하단 메뉴" class="flex border-t border-(--x-border) bg-(--x-bg) px-0.5 py-[8px]">
-<Button as="a" href="#mo-03" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-[12px] text-(--x-text-2) hover:bg-transparent hover:text-(--x-text)"><span class="text-[18px] leading-none"><House :size="18" /></span>스튜디오</Button>
-<Button as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-[12px] text-(--x-text-2) hover:bg-transparent hover:text-(--x-text)"><span class="text-[18px] leading-none"><ImageIcon :size="18" /></span>이미지</Button>
-<Button as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-[12px] text-(--x-text-2) hover:bg-transparent hover:text-(--x-text)"><span class="text-[18px] leading-none"><Clapperboard :size="18" /></span>영상</Button>
-<Button as="a" href="#mo-11" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-[12px] text-(--x-text-2) hover:bg-transparent hover:text-(--x-text)"><span class="text-[18px] leading-none"><Folder :size="18" /></span>프로젝트</Button>
-<Button as="a" href="#mo-14" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-[12px] text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><span class="text-[18px] leading-none"><Ellipsis :size="18" /></span>더보기</Button>
+<Button as="a" href="#mo-03" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-[12px] text-(--x-text-2) hover:bg-transparent hover:text-(--x-text)"><span class="text-[20px] leading-none"><House :size="18" /></span>스튜디오</Button>
+<Button as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-[12px] text-(--x-text-2) hover:bg-transparent hover:text-(--x-text)"><span class="text-[20px] leading-none"><ImageIcon :size="18" /></span>이미지</Button>
+<Button as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-[12px] text-(--x-text-2) hover:bg-transparent hover:text-(--x-text)"><span class="text-[20px] leading-none"><Clapperboard :size="18" /></span>영상</Button>
+<Button as="a" href="#mo-11" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-[12px] text-(--x-text-2) hover:bg-transparent hover:text-(--x-text)"><span class="text-[20px] leading-none"><Folder :size="18" /></span>프로젝트</Button>
+<Button as="a" href="#mo-14" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-[12px] text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><span class="text-[20px] leading-none"><Ellipsis :size="18" /></span>더보기</Button>
 </nav>
 </section>
 </template>

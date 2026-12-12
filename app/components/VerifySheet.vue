@@ -105,11 +105,11 @@ function confirmPhone() {
       aria-modal="true"
       aria-label="인증하기"
       class="w-full bg-(--x-card-muted) px-5 pb-6 pt-5 text-(--x-text)"
-      :class="sheet ? 'x-sheet rounded-t-[16px] pt-3' : 'x-modal max-w-[420px] rounded-[16px] border border-(--x-border)'"
+      :class="sheet ? 'x-sheet rounded-t-[16px] pt-3' : 'x-modal max-w-[420px] rounded-(--x-radius-lg) border border-(--x-border)'"
     >
       <div v-if="sheet" class="x-sheet-handle" aria-hidden="true" />
       <div class="flex items-start gap-3">
-        <strong class="text-[17px]">인증하기</strong>
+        <strong class="text-[16px]">인증하기</strong>
         <span class="flex-1" />
         <button
           type="button"
@@ -125,13 +125,13 @@ function confirmPhone() {
         <p class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-3)">이메일 인증을 마친 뒤 휴대폰 인증까지 마치면 무료 도구 하루 1회 제한이 풀려요.</p>
         <ol class="mb-0 mt-4 flex list-none gap-2 p-0 text-[12px] font-semibold">
           <li
-            class="flex-1 rounded-[10px] border px-3 py-2 text-center"
+            class="flex-1 rounded-(--x-radius-md) border px-3 py-2 text-center"
             :class="step === 1 ? 'border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3)'"
           >
             1단계 · 이메일 인증
           </li>
           <li
-            class="flex-1 rounded-[10px] border px-3 py-2 text-center"
+            class="flex-1 rounded-(--x-radius-md) border px-3 py-2 text-center"
             :class="step === 2 ? 'border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3)'"
           >
             2단계 · 휴대폰 인증
@@ -149,13 +149,13 @@ function confirmPhone() {
               autocomplete="email"
               placeholder="name@example.com"
               aria-label="이메일 주소"
-              class="h-11 min-w-0 flex-1 rounded-[10px] border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
+              class="h-11 min-w-0 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
               @input="error = ''"
             >
             <button
               type="button"
               :disabled="resendLeft > 0"
-              class="h-11 shrink-0 whitespace-nowrap rounded-[10px] border border-(--x-border) bg-(--x-chip) px-3 text-[13px] font-semibold text-(--x-text) hover:bg-(--x-border) disabled:opacity-50"
+              class="h-11 shrink-0 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 text-[13px] font-semibold text-(--x-text) hover:bg-(--x-border) disabled:opacity-50"
               @click="sendEmailCode"
             >
               {{ emailSent ? '재발송' : '인증번호 보내기' }}
@@ -169,14 +169,14 @@ function confirmPhone() {
               inputmode="numeric"
               autocomplete="one-time-code"
               aria-label="이메일 인증번호"
-              class="mt-1.5 h-11 w-full rounded-[10px] border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
+              class="mt-1.5 h-11 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
               @input="error = ''"
             >
           </template>
           <p v-if="error" role="alert" class="mb-0 mt-2 text-[12px] text-(--x-error-soft)">{{ error }}</p>
           <button
             type="submit"
-            class="mt-4 h-11 w-full whitespace-nowrap rounded-[10px] bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"
+            class="mt-4 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"
           >
             {{ emailSent ? '이메일 인증 확인' : '인증번호 보내기' }}
           </button>
@@ -193,13 +193,13 @@ function confirmPhone() {
               autocomplete="tel"
               placeholder="010-0000-0000"
               aria-label="휴대폰 번호"
-              class="h-11 min-w-0 flex-1 rounded-[10px] border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
+              class="h-11 min-w-0 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
               @input="error = ''"
             >
             <button
               type="button"
               :disabled="resendLeft > 0"
-              class="h-11 shrink-0 whitespace-nowrap rounded-[10px] border border-(--x-border) bg-(--x-chip) px-3 text-[13px] font-semibold text-(--x-text) hover:bg-(--x-border) disabled:opacity-50"
+              class="h-11 shrink-0 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 text-[13px] font-semibold text-(--x-text) hover:bg-(--x-border) disabled:opacity-50"
               @click="sendPhoneCode"
             >
               {{ phoneSent ? '재발송' : '인증번호 보내기' }}
@@ -213,14 +213,14 @@ function confirmPhone() {
               inputmode="numeric"
               autocomplete="one-time-code"
               aria-label="휴대폰 인증번호"
-              class="mt-1.5 h-11 w-full rounded-[10px] border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
+              class="mt-1.5 h-11 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
               @input="error = ''"
             >
           </template>
           <p v-if="error" role="alert" class="mb-0 mt-2 text-[12px] text-(--x-error-soft)">{{ error }}</p>
           <button
             type="submit"
-            class="mt-4 h-11 w-full whitespace-nowrap rounded-[10px] bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"
+            class="mt-4 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"
           >
             {{ phoneSent ? '휴대폰 인증 확인' : '인증번호 보내기' }}
           </button>
@@ -235,7 +235,7 @@ function confirmPhone() {
         <p class="mb-0 mt-1.5 text-[13px] leading-relaxed text-(--x-text-3)">무료 도구 하루 1회 제한이 풀렸어요. 이제 제한 없이 쓸 수 있어요.</p>
         <button
           type="button"
-          class="mt-5 h-11 w-full whitespace-nowrap rounded-[10px] bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"
+          class="mt-5 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"
           @click="emit('close')"
         >
           닫기

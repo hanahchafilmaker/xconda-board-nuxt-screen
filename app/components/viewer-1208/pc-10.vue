@@ -211,7 +211,7 @@ const onLayerKeydown = (event, layer) => {
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-[12px]">
             <p class="text-[12px] text-(--x-text-3)">만들기 / 이미지 생성</p>
-            <Button as="a" href="#screen-24" variant="outline" class="h-[29px] w-[130px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">▶ 사용법 따라 하기</Button>
+            <Button as="a" href="#screen-24" variant="outline" class="h-[29px] w-[130px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">▶ 사용법 따라 하기</Button>
           </div>
           <div class="mt-0 flex items-center gap-3">
             <h1 class="x-h1">이미지 생성</h1>
@@ -222,7 +222,7 @@ const onLayerKeydown = (event, layer) => {
           <div class="flex gap-4 p-[20px]">
             <img src="~/assets/img/1208/dc2a47acb66531c78e3400c39895132d33ea5a39.jpg" alt="카드와 폰 1인칭" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">편집</span></a></div>
+              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">편집</span></a></div>
               <div class="mt-2 flex items-center gap-1.5"><p class="text-[14px] font-medium">카드와 폰 1인칭</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Seedream 5.5 · 37자 · 오늘 09:52 시작 · 14초</p>
               <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
@@ -233,12 +233,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">9:16</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">2K</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">1장</span>
-                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">↻ 다시 실행</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
-                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[10px] text-(--x-text)">생성 기록 보기 →</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">이어서 ▾</Button>
-                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)" @click="copyText('축제 잔디밭, 한 손에 초록 카드, 다른 손에 폰을 든 1인칭 사진')">⧉ 프롬프트 복사</Button>
-                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
+                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">↻ 다시 실행</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
+                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">이어서 ▾</Button>
+                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)" @click="copyText('축제 잔디밭, 한 손에 초록 카드, 다른 손에 폰을 든 1인칭 사진')">⧉ 프롬프트 복사</Button>
+                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
           </div>
@@ -246,7 +246,7 @@ const onLayerKeydown = (event, layer) => {
           <div class="flex gap-4 p-[20px]">
             <img src="~/assets/img/1208/06ff73056ba8fc50521c60223ba914608b0dacf9.jpg" alt="회색 카드와 폰" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">편집</span></a></div>
+              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">편집</span></a></div>
               <div class="mt-2 flex items-center gap-1.5"><p class="text-[14px] font-medium">회색 카드와 폰</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Seedream 5.5 · 31자 · 오늘 10:05 시작 · 12초</p>
               <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
@@ -257,12 +257,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">9:16</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">2K</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">1장</span>
-                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">↻ 다시 실행</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
-                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[10px] text-(--x-text)">생성 기록 보기 →</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">이어서 ▾</Button>
-                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)" @click="copyText('축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진')">⧉ 프롬프트 복사</Button>
-                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
+                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">↻ 다시 실행</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
+                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">이어서 ▾</Button>
+                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)" @click="copyText('축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진')">⧉ 프롬프트 복사</Button>
+                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
           </div>
@@ -270,7 +270,7 @@ const onLayerKeydown = (event, layer) => {
           <div class="flex gap-4 p-[20px]">
             <img src="~/assets/img/1208/90b3f03be8b6f7c762910752f3560c0e6dc3ace0.jpg" alt="집 앞 정면 2K" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">편집</span></a></div>
+              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">편집</span></a></div>
               <div class="mt-2 flex items-center gap-1.5"><p class="text-[14px] font-medium">집 앞 정면 2K</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">GPT Image 2.5 Flare · 397자 · 11월 11일 10:41 시작 · 10초</p>
               <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
@@ -281,12 +281,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">16:9</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">2K</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">1장</span>
-                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">↻ 다시 실행</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
-                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[10px] text-(--x-text)">생성 기록 보기 →</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">이어서 ▾</Button>
-                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)" @click="copyText('Photorealistic exterior photograph, 16:9, eye leve')">⧉ 프롬프트 복사</Button>
-                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
+                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">↻ 다시 실행</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
+                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">이어서 ▾</Button>
+                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)" @click="copyText('Photorealistic exterior photograph, 16:9, eye leve')">⧉ 프롬프트 복사</Button>
+                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
           </div>
@@ -294,7 +294,7 @@ const onLayerKeydown = (event, layer) => {
           <div class="flex gap-4 p-[20px]">
             <img src="~/assets/img/1208/b0a045cd6383480c526572f4c3ed36598c50ac4d.jpg" alt="차 실내 전체" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">편집</span></a></div>
+              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">편집</span></a></div>
               <div class="mt-2 flex items-center gap-1.5"><p class="text-[14px] font-medium">차 실내 전체</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Nano Banana Pro · 445자 · 11월 11일 10:42 시작 · 11초</p>
               <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
@@ -305,12 +305,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">16:9</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">2K</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">1장</span>
-                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">↻ 다시 실행</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">⤴ 프롬프트·참조 가져오기</Button>
-                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[10px] text-(--x-text)">생성 기록 보기 →</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">이어서 ▾</Button>
-                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)" @click="copyText('Photorealistic car interior, 16:9, 24 mm lens, see@Image1. Beige leather seats, black dashboard, steering w@Image1, in the same morning light. No people, no text.')">⧉ 프롬프트 복사</Button>
-                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
+                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">↻ 다시 실행</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">⤴ 프롬프트·참조 가져오기</Button>
+                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">이어서 ▾</Button>
+                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)" @click="copyText('Photorealistic car interior, 16:9, 24 mm lens, see@Image1. Beige leather seats, black dashboard, steering w@Image1, in the same morning light. No people, no text.')">⧉ 프롬프트 복사</Button>
+                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
           </div>
@@ -318,7 +318,7 @@ const onLayerKeydown = (event, layer) => {
           <div class="flex gap-4 p-[20px]">
             <img src="~/assets/img/1208/fc44887f3f7f72a7e5000ec52a9d48ee639ef132.jpg" alt="아기 카시트·쪽쪽이" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">편집</span></a></div>
+              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">편집</span></a></div>
               <div class="mt-2 flex items-center gap-1.5"><p class="text-[14px] font-medium">아기 카시트·쪽쪽이</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Seedream 5.5 · 331자 · 11월 10일 10:43 시작 · 12초</p>
               <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
@@ -329,12 +329,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">4:3</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">2K</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">1장</span>
-                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">↻ 다시 실행</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">⤴ 프롬프트·참조 가져오기</Button>
-                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[10px] text-(--x-text)">생성 기록 보기 →</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">이어서 ▾</Button>
-                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)" @click="copyText('Photorealistic close-up, 4:3, 50 mm lens. The grey@Image1, shot from the open rear door. A light-blue pacif')">⧉ 프롬프트 복사</Button>
-                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
+                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">↻ 다시 실행</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">⤴ 프롬프트·참조 가져오기</Button>
+                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">이어서 ▾</Button>
+                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)" @click="copyText('Photorealistic close-up, 4:3, 50 mm lens. The grey@Image1, shot from the open rear door. A light-blue pacif')">⧉ 프롬프트 복사</Button>
+                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
           </div>
@@ -342,7 +342,7 @@ const onLayerKeydown = (event, layer) => {
           <div class="flex gap-4 p-[20px]">
             <img src="~/assets/img/1208/f060d766a83cfa2d69749870a50667608bb4fdb3.jpg" alt="배너 배경(가로)" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 2장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">편집</span></a></div>
+              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 2장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">편집</span></a></div>
               <div class="mt-2 flex items-center gap-1.5"><p class="text-[14px] font-medium">배너 배경(가로)</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Seedream 5.5 · 695자 · 11월 11일 10:41 시작 · 8초</p>
               <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
@@ -353,12 +353,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">16:9</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">2K</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">2장</span>
-                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">↻ 다시 실행</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
-                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[10px] text-(--x-text)">생성 기록 보기 →</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">이어서 ▾</Button>
-                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)" @click="copyText('Advertising banner photograph, 16:9, low angle, 35')">⧉ 프롬프트 복사</Button>
-                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
+                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">↻ 다시 실행</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
+                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">이어서 ▾</Button>
+                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)" @click="copyText('Advertising banner photograph, 16:9, low angle, 35')">⧉ 프롬프트 복사</Button>
+                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
           </div>
@@ -366,7 +366,7 @@ const onLayerKeydown = (event, layer) => {
           <div class="flex gap-4 p-[20px]">
             <img src="~/assets/img/1208/eee1cab2182107935c4b3071fdbb618aa7a7c7f1.jpg" alt="배너 배경(세로)" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[10px]">편집</span></a></div>
+              <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">정보</span></a><a href="#screen-11" class="contents"><span class="rounded border border-(--x-border) px-1.5 py-0.5 text-[11px]">편집</span></a></div>
               <div class="mt-2 flex items-center gap-1.5"><p class="text-[14px] font-medium">배너 배경(세로)</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Seedream 5.5 · 363자 · 11월 11일 10:42 시작 · 9초</p>
               <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
@@ -377,12 +377,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">9:16</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">2K</span>
                 <span class="rounded border border-(--x-border) px-2 py-0.5 text-[11px]">1장</span>
-                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">↻ 다시 실행</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">⤴ 프롬프트·참조 가져오기</Button>
-                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[10px] text-(--x-text)">생성 기록 보기 →</Button>
-                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">이어서 ▾</Button>
-                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)" @click="copyText('Same scene as@Image1, recomposed as a vertical 9:16 mobile banner. Kee@Image1. The model is centred and fills the lower half; t')">⧉ 프롬프트 복사</Button>
-                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
+                <Button as="a" href="#screen-35" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">↻ 다시 실행</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">⤴ 프롬프트·참조 가져오기</Button>
+                <Button as="a" href="#screen-18" variant="ghost" class="h-[34px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+                <Button as="a" href="#screen-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">이어서 ▾</Button>
+                <Button variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)" @click="copyText('Same scene as@Image1, recomposed as a vertical 9:16 mobile banner. Kee@Image1. The model is centred and fills the lower half; t')">⧉ 프롬프트 복사</Button>
+                <Button as="a" href="#screen-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
           </div>
@@ -454,7 +454,7 @@ const onLayerKeydown = (event, layer) => {
                   <p class="text-[13px] font-bold">레이어 분리</p>
                   <span v-if="layerEnabled" class="rounded-full border border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 text-[11px] font-semibold text-(--x-brand)">Seedream 5.5</span>
                   <span class="flex-1" />
-                  <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[11.5px] text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
+                  <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[11px] text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
                 </div>
                 <p v-if="layerEnabled" class="mt-1.5 leading-5 x-aux">생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요.</p>
                 <div>

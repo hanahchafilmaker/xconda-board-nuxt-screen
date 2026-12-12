@@ -4,11 +4,11 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Menu, Play } from '@lucide
 </script>
 
 <template>
-<section id="mo-30" class="screen" data-title="30 모바일 · 커뮤니티 (PC 22 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-30" class="screen" data-title="30 모바일 · 커뮤니티 (PC 22 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
-<strong class="ml-1 whitespace-nowrap text-[15px]">커뮤니티</strong>
+<strong class="ml-1 whitespace-nowrap text-[14px]">커뮤니티</strong>
 <span class="flex-1" />
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
 <a href="#mo-14" class="contents"><span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
@@ -30,28 +30,28 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Menu, Play } from '@lucide
 </details>
 <p class="mb-0 text-[12px] text-(--x-text-3)">커뮤니티</p>
 <div class="mb-2 mt-2 flex items-center gap-3">
-<h1 class="text-[22px] font-extrabold tracking-[-0.3px]">커뮤니티</h1>
+<h1 class="text-[20px] font-extrabold tracking-[-0.3px]">커뮤니티</h1>
 <span class="shrink-0 rounded-full border border-(--x-border) bg-white/[0.03] px-2.5 py-1 text-[12px] text-(--x-text-3)">곧 출시</span>
 </div>
 <p class="mb-0 mt-0 text-[13px] leading-relaxed text-(--x-text-3)">다른 제작자의 작품을 보고, 챌린지에 참여하고, 캐릭터·배경·소품을 사고팔 수 있어요.</p>
 <div class="mt-6 flex flex-col gap-3">
 <a href="#mo-30" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card) p-4 text-(--x-text) shadow-none">
 <div class="flex items-center justify-between gap-2">
-<CardTitle class="text-[18px] text-(--x-text)">갤러리</CardTitle>
+<CardTitle class="text-[20px] text-(--x-text)">갤러리</CardTitle>
 <span class="shrink-0 rounded-full border border-(--x-border) bg-white/[0.03] px-2.5 py-1 text-[12px] text-(--x-text-3)">곧 출시</span>
 </div>
 <p class="mb-0 mt-3 text-[14px] leading-relaxed text-(--x-text-3)">Xconda로 만든 작품을 보고 「이걸로 만들기」로 프롬프트·인물 시트·공간 시트를 그대로</p>
 </Card></a>
 <a href="#mo-30" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card) p-4 text-(--x-text) shadow-none">
 <div class="flex items-center justify-between gap-2">
-<CardTitle class="text-[18px] text-(--x-text)">챌린지</CardTitle>
+<CardTitle class="text-[20px] text-(--x-text)">챌린지</CardTitle>
 <span class="shrink-0 rounded-full border border-(--x-border) bg-white/[0.03] px-2.5 py-1 text-[12px] text-(--x-text-3)">곧 출시</span>
 </div>
 <p class="mb-0 mt-3 text-[14px] leading-relaxed text-(--x-text-3)">주제별 챌린지에 작품을 올리고 함께 봐요</p>
 </Card></a>
 <a href="#mo-30" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card) p-4 text-(--x-text) shadow-none">
 <div class="flex items-center justify-between gap-2">
-<CardTitle class="text-[18px] text-(--x-text)">에셋 마켓</CardTitle>
+<CardTitle class="text-[20px] text-(--x-text)">에셋 마켓</CardTitle>
 <span class="shrink-0 rounded-full border border-(--x-border) bg-white/[0.03] px-2.5 py-1 text-[12px] text-(--x-text-3)">별도 개발</span>
 </div>
 <p class="mb-0 mt-3 text-[14px] leading-relaxed text-(--x-text-3)">캐릭터·배경(3D 포함)·소품을 사고팔아요. 가져온 에셋은 프로젝트로 들어가요</p>

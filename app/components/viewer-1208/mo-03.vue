@@ -4,11 +4,11 @@ import { ArrowLeft, Ellipsis, Folder, House, Image as ImageIcon, Play, Graduatio
 </script>
 
 <template>
-<section id="mo-03" class="screen x-polish" data-title="03 모바일 · S-30 스튜디오" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-03" class="screen x-polish" data-title="03 모바일 · S-30 스튜디오" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex h-[69px] items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-4">
 <Button as="a" href="#mo-01" variant="outline" aria-label="뒤로" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><ArrowLeft :size="15" /></Button>
-<strong class="ml-2 whitespace-nowrap text-[15px]">스튜디오</strong>
+<strong class="ml-2 whitespace-nowrap text-[14px]">스튜디오</strong>
 <span class="flex-1" />
 <Button as="a" href="#mo-31" variant="outline" aria-label="사용법" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><GraduationCap :size="18" aria-hidden="true" /></Button>
 <span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-chip) px-2.5 py-1.5 text-[13px] text-(--x-text)">✦ 52,587</span>
@@ -25,27 +25,27 @@ import { ArrowLeft, Ellipsis, Folder, House, Image as ImageIcon, Play, Graduatio
 <div class="flex flex-col gap-3">
 <Button as="a" href="#mo-41" data-tour="studio-flex" variant="ghost" class="flex h-auto min-h-[84px] w-full items-center gap-4 whitespace-normal rounded-2xl border border-(--x-border) bg-(--x-card-muted) p-4 text-left text-(--x-text) hover:bg-(--x-elevated) hover:text-(--x-text)">
 <img src="~/assets/img/1208/dc6fd0a1d9c236caeea17caab072fe6226f9534f.jpg" alt="대본 썸네일" class="h-[54px] w-[72px] shrink-0 object-cover" loading="lazy">
-<span class="min-w-0 flex-1"><strong class="text-[15px] font-bold text-(--x-text-strong)">대본으로 시작 · Flex Board</strong><br><span class="text-[13px] font-normal leading-relaxed text-(--x-text-2)">대본을 컷으로 나누고 컷마다 그림</span></span>
+<span class="min-w-0 flex-1"><strong class="text-[14px] font-bold text-(--x-text-strong)">대본으로 시작 · Flex Board</strong><br><span class="text-[13px] font-normal leading-relaxed text-(--x-text-2)">대본을 컷으로 나누고 컷마다 그림</span></span>
 <span aria-hidden="true" class="faq-chevron shrink-0">›</span>
 </Button>
 <Button as="a" href="#mo-42" data-tour="studio-blocking" variant="ghost" class="flex h-auto min-h-[84px] w-full items-center gap-4 whitespace-normal rounded-2xl border border-(--x-border) bg-(--x-card-muted) p-4 text-left text-(--x-text) hover:bg-(--x-elevated) hover:text-(--x-text)">
 <img src="~/assets/img/1208/edc7b200596758c4c151c75b884ac739692ddaeb.jpg" alt="동선 썸네일" class="h-[54px] w-[72px] shrink-0 object-cover" loading="lazy">
-<span class="min-w-0 flex-1"><strong class="text-[15px] font-bold text-(--x-text-strong)">동선부터 · Blocking Board</strong><br><span class="text-[13px] font-normal leading-relaxed text-(--x-text-2)">인물 위치와 카메라를 3D로</span></span>
+<span class="min-w-0 flex-1"><strong class="text-[14px] font-bold text-(--x-text-strong)">동선부터 · Blocking Board</strong><br><span class="text-[13px] font-normal leading-relaxed text-(--x-text-2)">인물 위치와 카메라를 3D로</span></span>
 <span aria-hidden="true" class="faq-chevron shrink-0">›</span>
 </Button>
 <Button as="a" href="#mo-04" variant="ghost" class="flex h-auto min-h-[84px] w-full items-center gap-4 whitespace-normal rounded-2xl border border-(--x-border) bg-(--x-card-muted) p-4 text-left text-(--x-text) hover:bg-(--x-elevated) hover:text-(--x-text)">
 <img src="~/assets/img/1208/19ca7127574dc76bb1c12afd682b9a26eaff5cfc.jpg" alt="공간 썸네일" class="h-[54px] w-[72px] shrink-0 object-cover" loading="lazy">
-<span class="min-w-0 flex-1"><strong class="text-[15px] font-bold text-(--x-text-strong)">공간부터 · Turn</strong><br><span class="text-[13px] font-normal leading-relaxed text-(--x-text-2)">사진 한 장으로 360° 세트</span></span>
+<span class="min-w-0 flex-1"><strong class="text-[14px] font-bold text-(--x-text-strong)">공간부터 · Turn</strong><br><span class="text-[13px] font-normal leading-relaxed text-(--x-text-2)">사진 한 장으로 360° 세트</span></span>
 <span aria-hidden="true" class="faq-chevron shrink-0">›</span>
 </Button>
 <Button as="a" href="#mo-24" variant="ghost" class="flex h-auto min-h-[84px] w-full items-center gap-4 whitespace-normal rounded-2xl border border-(--x-border) bg-(--x-card-muted) p-4 text-left text-(--x-text) hover:bg-(--x-elevated) hover:text-(--x-text)">
 <img src="~/assets/img/1208/6b55265a06c091217ba1f4564caaecfe18f529a1.jpg" alt="인물 썸네일" class="h-[54px] w-[72px] shrink-0 object-cover" loading="lazy">
-<span class="min-w-0 flex-1"><strong class="text-[15px] font-bold text-(--x-text-strong)">인물부터 · 캐릭터 시트</strong> <span class="rounded-full border border-(--x-border) bg-(--x-chip) px-2 py-0.5 text-[11px] text-(--x-text)">차기</span><br><span class="text-[13px] font-normal leading-relaxed text-(--x-text-2)">얼굴 · 의상 · 소품을 시트로</span></span>
+<span class="min-w-0 flex-1"><strong class="text-[14px] font-bold text-(--x-text-strong)">인물부터 · 캐릭터 시트</strong> <span class="rounded-full border border-(--x-border) bg-(--x-chip) px-2 py-0.5 text-[11px] text-(--x-text)">차기</span><br><span class="text-[13px] font-normal leading-relaxed text-(--x-text-2)">얼굴 · 의상 · 소품을 시트로</span></span>
 <span aria-hidden="true" class="faq-chevron shrink-0">›</span>
 </Button>
 <Button as="a" href="#mo-06" data-tour="studio-onecut" variant="ghost" class="flex h-auto min-h-[84px] w-full items-center gap-4 whitespace-normal rounded-2xl border border-(--x-border) bg-(--x-card-muted) p-4 text-left text-(--x-text) hover:bg-(--x-elevated) hover:text-(--x-text)">
 <img src="~/assets/img/1208/ccf968fc78265488b2f8e98a173654ea8713604f.jpg" alt="한 컷 썸네일" class="h-[54px] w-[72px] shrink-0 object-cover" loading="lazy">
-<span class="min-w-0 flex-1"><strong class="text-[15px] font-bold text-(--x-text-strong)">바로 한 컷 → 영상 생성</strong><br><span class="text-[13px] font-normal leading-relaxed text-(--x-text-2)">참조 이미지와 설명으로 바로 생성</span></span>
+<span class="min-w-0 flex-1"><strong class="text-[14px] font-bold text-(--x-text-strong)">바로 한 컷 → 영상 생성</strong><br><span class="text-[13px] font-normal leading-relaxed text-(--x-text-2)">참조 이미지와 설명으로 바로 생성</span></span>
 <span aria-hidden="true" class="faq-chevron shrink-0">›</span>
 </Button>
 </div>

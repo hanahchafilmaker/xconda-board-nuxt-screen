@@ -5,11 +5,11 @@ import { Clapperboard, Ellipsis, Folder, House, Image as ImageIcon, Menu } from 
 const tab = ref('history')
 </script>
 <template>
-<section id="mo-32" class="screen" data-title="32 모바일 · S-17 프로젝트 — 첫 생성 기록 없음 (PC 31 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-32" class="screen" data-title="32 모바일 · S-17 프로젝트 — 첫 생성 기록 없음 (PC 31 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
-<Button as="a" href="#mo-23" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[22px] text-(--x-text) hover:bg-transparent hover:text-(--x-text)">‹</Button>
-<strong class="whitespace-nowrap text-[15px]">프로젝트</strong>
+<Button as="a" href="#mo-23" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[20px] text-(--x-text) hover:bg-transparent hover:text-(--x-text)">‹</Button>
+<strong class="whitespace-nowrap text-[14px]">프로젝트</strong>
 <span class="flex-1" />
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-3 py-1.5 text-[13px]"><strong>개인 ✦ 52,587</strong> <span class="text-(--x-text-2)">크레딧</span></span></a>
@@ -31,22 +31,22 @@ const tab = ref('history')
 </details>
 <p class="text-[13px] text-(--x-text-3)">홈 / 프로젝트</p>
 <p class="mt-2 text-[13px] font-medium text-(--x-brand)">▶ 사용법 따라 하기</p>
-<h1 class="mb-1.5 mt-3 text-[22px] font-extrabold tracking-[-0.3px]">프로젝트</h1>
+<h1 class="mb-1.5 mt-3 text-[20px] font-extrabold tracking-[-0.3px]">프로젝트</h1>
 <p class="mb-4 text-[13px] leading-relaxed text-(--x-text-3)">만든 결과가 날짜별로 모여요. 다시 로그인해도 그대로 있어요.</p>
 <div role="tablist" aria-label="프로젝트 보기" class="mb-3 flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
 <Button @click="tab = 'history'" role="tab" :aria-selected="tab === 'history'" :class="tab === 'history' ? 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-0 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90' : 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-transparent px-0 text-[13px] text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text-2)'">생성 기록 0</Button>
 <Button @click="tab = 'asset'" variant="ghost" role="tab" :aria-selected="tab === 'asset'" :class="tab === 'asset' ? 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-0 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90' : 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-transparent px-0 text-[13px] text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text-2)'">에셋</Button>
 </div>
 <div class="mb-5 flex flex-wrap gap-1.5">
-<span class="whitespace-nowrap rounded-full border border-(--x-brand) bg-(--x-brand)/10 px-3 py-1.5 text-[12.5px] text-(--x-text)">전체 0</span>
-<span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-[12.5px] text-(--x-text-3)">인물 0</span>
-<span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-[12.5px] text-(--x-text-3)">배경 0</span>
-<span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-[12.5px] text-(--x-text-3)">소품 0</span>
-<span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-[12.5px] text-(--x-text-3)">영상 0</span>
+<span class="whitespace-nowrap rounded-full border border-(--x-brand) bg-(--x-brand)/10 px-3 py-1.5 text-[12px] text-(--x-text)">전체 0</span>
+<span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-[12px] text-(--x-text-3)">인물 0</span>
+<span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-[12px] text-(--x-text-3)">배경 0</span>
+<span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-[12px] text-(--x-text-3)">소품 0</span>
+<span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-[12px] text-(--x-text-3)">영상 0</span>
 </div>
 <Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-center text-(--x-text) shadow-none">
 <div class="img-ph mx-auto mb-4 h-[120px] w-full">생성 기록 없음</div>
-<p class="text-[15px] font-bold">아직 생성 기록이 없어요</p>
+<p class="text-[14px] font-bold">아직 생성 기록이 없어요</p>
 <p class="mb-4 mt-1.5 text-[13px] leading-relaxed text-(--x-text-3)">이미지나 영상을 만들면 결과가 여기에 자동으로 모여요.</p>
 <Button as="a" href="#mo-03" class="h-[46.5px] w-full justify-center whitespace-nowrap bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90">스튜디오로 가기</Button>
 </Card>

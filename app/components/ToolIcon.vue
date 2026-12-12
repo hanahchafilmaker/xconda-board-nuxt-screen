@@ -79,12 +79,12 @@ const toolStyle = computed(() => ({
   <span v-else class="tool-icon mb-2.5 flex items-center gap-2" :data-tool="tool" :style="toolStyle">
     <span
       aria-hidden="true"
-      class="tool-icon-box flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border"
+      class="tool-icon-box flex h-9 w-9 shrink-0 items-center justify-center rounded-(--x-radius-md) border"
     >
       <component :is="icon" :size="18" :stroke-width="1.8" />
     </span>
     <span
-      class="tool-icon-badge whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-bold leading-[14px]"
+      class="tool-icon-badge whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-bold leading-[14px]"
     >{{ catLabel }}</span>
   </span>
 </template>

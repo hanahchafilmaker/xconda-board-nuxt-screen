@@ -54,23 +54,23 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t) } catc
       <h1 class="x-rise mt-2 text-[34px] leading-tight font-semibold">무엇부터 만들까요?</h1>
       <div class="mt-3 flex gap-3">
         <a href="#screen-ta-13" class="x-rise x-lift block min-w-0 flex-1 cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) p-4 text-(--x-text)" style="--i:1">
-          <p class="text-[15px] font-semibold">AI 제작하기</p>
+          <p class="text-[14px] font-semibold">AI 제작하기</p>
           <p class="mt-1 text-[12px] text-(--x-text-3)">말로 맡기면 계획과 견적부터 보여줘요</p>
         </Card></a>
         <a href="#screen-ta-13" class="x-rise x-lift block min-w-0 flex-1 cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) p-4 text-(--x-text)" style="--i:2">
-          <p class="text-[15px] font-semibold">영상 한 컷 만들기</p>
+          <p class="text-[14px] font-semibold">영상 한 컷 만들기</p>
           <p class="mt-1 text-[12px] text-(--x-text-3)">참조 이미지와 설명으로 바로 생성</p>
         </Card></a>
       </div>
       <a href="#screen-ta-06" class="x-rise x-lift mt-3 block cursor-pointer"><Card class="gap-2 w-full border-(--x-border) bg-(--x-card) p-4 text-(--x-text)" style="--i:3">
-        <p class="text-[15px] font-semibold">작품 시작하기</p>
+        <p class="text-[14px] font-semibold">작품 시작하기</p>
         <p class="mt-1 text-[12px] text-(--x-text-3)">시나리오부터 컷까지, 스튜디오에서</p>
       </Card></a>
       <a href="#screen-ta-10" class="x-rise x-lift mt-3 block cursor-pointer"><Card class="gap-2 border-(--x-border) bg-(--x-card) p-4 text-(--x-text)" style="--i:4">
-        <p class="text-[15px] font-semibold">이미지 만들기</p>
+        <p class="text-[14px] font-semibold">이미지 만들기</p>
         <p class="mt-1 text-[12px] text-(--x-text-3)">설명과 참조 이미지로 바로 생성</p>
       </Card></a>
-      <p class="mt-3 text-[10px] text-(--x-text-3)">만들기는 가입 후 바로 이어져요.</p>
+      <p class="mt-3 text-[11px] text-(--x-text-3)">만들기는 가입 후 바로 이어져요.</p>
     </div>
 
     <div class="min-w-0 flex-1">
@@ -85,8 +85,8 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t) } catc
               </div>
             </div>
           </div>
-          <span class="pointer-events-none absolute top-3 left-3 rounded bg-black/60 px-2 py-1 text-[10px]">방송급 웹드라마</span>
-          <button type="button" :aria-label="`${heroSlides[selectedIndex].title} 영상 재생`" class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-[22px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playCut(heroSlides[selectedIndex])"><Play :size="22" /></button>
+          <span class="pointer-events-none absolute top-3 left-3 rounded bg-black/60 px-2 py-1 text-[11px]">방송급 웹드라마</span>
+          <button type="button" :aria-label="`${heroSlides[selectedIndex].title} 영상 재생`" class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-[20px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playCut(heroSlides[selectedIndex])"><Play :size="22" /></button>
 
           <div class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
             <button v-for="(_, i) in scrollSnaps" :key="i" type="button" aria-label="슬라이드로 이동" class="h-1.5 rounded-full border-0 p-0 transition-[width,background-color]" :class="i === selectedIndex ? 'w-4 bg-(--x-brand)' : 'w-1.5 bg-white/40'" @click="scrollTo(i)" />
@@ -98,7 +98,7 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t) } catc
             <div class="flex-1" />
             <Button variant="outline" class="h-[41px] whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)" @click="playCut(heroSlides[selectedIndex])">예시 보기</Button>
           </div>
-          <p class="mt-1 text-[10px] text-(--x-text-3)">{{ heroSlides[selectedIndex].sub }}</p>
+          <p class="mt-1 text-[11px] text-(--x-text-3)">{{ heroSlides[selectedIndex].sub }}</p>
           <p class="mt-2 text-[11px] font-medium">이 컷의 설명</p>
           <p class="mt-2 text-[12px] leading-relaxed">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
           <Button @click="copyText(promptText)" variant="outline" class="h-[34px] mt-2 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">프롬프트 복사</Button>

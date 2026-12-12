@@ -296,7 +296,7 @@ watch(previewRole, (value) => {
       ? 'position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-bg);color:var(--x-text)'
       : device === 'ta'
         ? 'position:relative;width:768px;height:1024px;overflow:hidden;background:var(--x-bg);color:var(--x-text)'
-        : 'background:var(--x-bg);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden'"
+        : 'background:var(--x-bg);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden'"
   >
     <div class="flex h-full flex-col" :class="isMo ? 'mx-auto h-[844px] w-[390px] max-w-full' : ''">
       <!-- 상단 바 -->
@@ -310,7 +310,7 @@ watch(previewRole, (value) => {
         <a v-else :href="hrefs.home" class="flex min-h-[44px] shrink-0 items-center rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="Xconda 홈">
           <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] object-cover">
         </a>
-        <strong v-if="isMo" class="ml-1 whitespace-nowrap text-[15px]">워크스페이스</strong>
+        <strong v-if="isMo" class="ml-1 whitespace-nowrap text-[14px]">워크스페이스</strong>
         <nav v-if="isPc" class="ml-3 flex items-center gap-1" aria-label="주요 메뉴">
           <a :href="hrefs.home" class="ws-nav-link">스튜디오</a>
           <a :href="hrefs.image" class="ws-nav-link">이미지</a>
@@ -365,7 +365,7 @@ watch(previewRole, (value) => {
             v-if="notice"
             role="status"
             aria-live="polite"
-            class="mt-4 flex min-h-[44px] items-center gap-2 rounded-[10px] border px-3.5 py-2 text-[13px]"
+            class="mt-4 flex min-h-[44px] items-center gap-2 rounded-(--x-radius-md) border px-3.5 py-2 text-[13px]"
             :class="noticeKind === 'error'
               ? 'border-(--x-error-bg) bg-(--x-error-bg) text-(--x-error-soft)'
               : 'border-(--x-warning-bg) bg-(--x-warning-bg) text-(--x-warning-soft)'"
@@ -394,7 +394,7 @@ watch(previewRole, (value) => {
                 <h2 :id="id('overview-title')" class="m-0 flex items-center gap-2 x-h2">
                   <Users :size="17" class="text-(--x-brand)" aria-hidden="true" />조직 개요
                 </h2>
-                <p class="m-0 mt-1 text-[12.5px] text-(--x-text-2)">플랜을 바꿔 보면서 인원 한도가 어떻게 달라지는지 미리 확인할 수 있어요.</p>
+                <p class="m-0 mt-1 text-[12px] text-(--x-text-2)">플랜을 바꿔 보면서 인원 한도가 어떻게 달라지는지 미리 확인할 수 있어요.</p>
               </div>
               <span class="whitespace-nowrap rounded-full border border-(--x-warning-bg) bg-(--x-warning-bg) px-3 py-1.5 text-[12px] font-bold text-(--x-brand)">{{ plan.label }}</span>
             </div>
@@ -415,21 +415,21 @@ watch(previewRole, (value) => {
                 :aria-checked="planValue === p.value"
                 :aria-label="p.limit === null ? 'Enterprise 플랜, 인원 무제한' : p.value === 'none' ? '플랜 없음, 소유자 1명만' : `${p.label} 플랜, 멤버 ${p.limit}명까지`"
                 :tabindex="planValue === p.value ? 0 : -1"
-                class="flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-[10px] border px-1 py-1.5 outline-none transition focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+                class="flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-(--x-radius-md) border px-1 py-1.5 outline-none transition focus-visible:ring-2 focus-visible:ring-(--x-brand)"
                 :class="planValue === p.value
                   ? 'border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)'
                   : 'border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-chip)'"
                 @click="planValue = p.value"
               >
-                <span class="whitespace-nowrap text-[12.5px] font-bold">{{ p.label }}</span>
-                <span class="whitespace-nowrap text-[10.5px] opacity-75">{{ p.limitText }}</span>
+                <span class="whitespace-nowrap text-[12px] font-bold">{{ p.label }}</span>
+                <span class="whitespace-nowrap text-[11px] opacity-75">{{ p.limitText }}</span>
               </button>
             </div>
 
             <div class="mt-4 flex flex-wrap items-baseline justify-between gap-2">
               <p class="m-0 text-[13px] text-(--x-text-2)">
                 사용 중인 자리
-                <strong class="ml-1 text-[18px] text-(--x-text)">{{ usedSeats }}</strong>
+                <strong class="ml-1 text-[20px] text-(--x-text)">{{ usedSeats }}</strong>
                 <span v-if="seatLimit !== null"> / {{ seatLimit }}명</span>
                 <span v-else>명 · 인원 제한 없음</span>
               </p>
@@ -478,7 +478,7 @@ watch(previewRole, (value) => {
                 </h2>
                 <SelectMenu v-model="memberFilter" aria-label="역할로 거르기" :options="memberFilterOptions">
                   <template #default="{ selected }">
-                    <button type="button" class="flex h-11 items-center gap-1.5 whitespace-nowrap rounded-[10px] border border-(--x-border) bg-(--x-elevated) px-3 text-[13px] text-(--x-text) hover:bg-(--x-chip)">
+                    <button type="button" class="flex h-11 items-center gap-1.5 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 text-[13px] text-(--x-text) hover:bg-(--x-chip)">
                       {{ selected?.label }}<ChevronDown :size="14" class="text-(--x-text-2)" aria-hidden="true" />
                     </button>
                   </template>
@@ -496,7 +496,7 @@ watch(previewRole, (value) => {
                 >
               </div>
 
-              <p v-if="!isAdmin" :id="id('rename-denied')" class="m-0 mt-3 flex items-start gap-1.5 rounded-[10px] border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-[12.5px] leading-relaxed text-(--x-text-soft)">
+              <p v-if="!isAdmin" :id="id('rename-denied')" class="m-0 mt-3 flex items-start gap-1.5 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-[12px] leading-relaxed text-(--x-text-soft)">
                 <Lock :size="14" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
                 <span>일반 멤버는 구성원 이름을 바꿀 수 없어요. 소유자에게 요청하세요. 본인 이름은 직접 바꿀 수 없어요.</span>
               </p>
@@ -513,7 +513,7 @@ watch(previewRole, (value) => {
                     <div class="min-w-0 flex-1">
                       <p class="m-0 flex flex-wrap items-center gap-1.5 text-[14px] font-semibold">
                         <span>{{ member.name }}</span>
-                        <span v-if="member.me" class="rounded-full bg-(--x-brand) px-1.5 py-px text-[10.5px] font-bold text-black">나</span>
+                        <span v-if="member.me" class="rounded-full bg-(--x-brand) px-1.5 py-px text-[11px] font-bold text-black">나</span>
                         <span
                           class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-px text-[11px] font-semibold"
                           :class="member.role === 'owner'
@@ -586,8 +586,8 @@ watch(previewRole, (value) => {
                   </form>
 
                   <!-- 제거 확인 -->
-                  <div v-if="confirmRemoveId === member.id" class="mt-2.5 flex flex-wrap items-center gap-2 rounded-[10px] border border-(--x-error-bg) bg-(--x-error-bg) px-3 py-2.5 pl-3">
-                    <p class="m-0 min-w-0 flex-1 text-[12.5px] text-(--x-error-soft)">{{ member.name }}님을 조직에서 제거할까요? 프로젝트 접근 권한이 바로 사라져요.</p>
+                  <div v-if="confirmRemoveId === member.id" class="mt-2.5 flex flex-wrap items-center gap-2 rounded-(--x-radius-md) border border-(--x-error-bg) bg-(--x-error-bg) px-3 py-2.5 pl-3">
+                    <p class="m-0 min-w-0 flex-1 text-[12px] text-(--x-error-soft)">{{ member.name }}님을 조직에서 제거할까요? 프로젝트 접근 권한이 바로 사라져요.</p>
                     <button type="button" class="ws-danger-btn" :aria-label="`${member.name} 제거 확정`" @click="removeMember(member)">제거</button>
                     <button type="button" class="ws-outline-btn" @click="confirmRemoveId = ''">취소</button>
                   </div>
@@ -595,7 +595,7 @@ watch(previewRole, (value) => {
               </ul>
               <div v-else class="px-2 py-8 text-center">
                 <Search :size="22" class="mx-auto text-(--x-disabled)" aria-hidden="true" />
-                <p class="m-0 mt-2 text-[13.5px] font-semibold">검색 결과가 없어요</p>
+                <p class="m-0 mt-2 text-[13px] font-semibold">검색 결과가 없어요</p>
                 <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">검색어나 역할 필터를 바꿔 보세요.</p>
                 <button type="button" class="ws-outline-btn mt-3" @click="resetMemberFilter">필터 초기화</button>
               </div>
@@ -606,7 +606,7 @@ watch(previewRole, (value) => {
               <h2 :id="id('invite-title')" class="m-0 flex items-center gap-2 x-h2">
                 <UserPlus :size="17" class="text-(--x-brand)" aria-hidden="true" />멤버 초대
               </h2>
-              <p class="m-0 mt-1 text-[12.5px] leading-relaxed text-(--x-text-2)">초대할 때 적은 이름은 수락한 뒤에도 그대로 유지돼요.</p>
+              <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">초대할 때 적은 이름은 수락한 뒤에도 그대로 유지돼요.</p>
 
               <form class="mt-3.5" novalidate @submit.prevent="sendInvite">
                 <label :for="id('invite-name')" class="text-[12px] font-semibold text-(--x-text-soft)">초대할 이름</label>
@@ -641,11 +641,11 @@ watch(previewRole, (value) => {
                   @input="inviteErrors.email = ''; inviteErrors.form = ''"
                 >
                 <p v-if="inviteErrors.email" :id="id('invite-email-error')" role="alert" class="m-0 mt-1.5 text-[12px] text-(--x-error-soft)">{{ inviteErrors.email }}</p>
-                <p v-if="inviteErrors.form" role="alert" class="m-0 mt-2.5 flex items-start gap-1.5 rounded-[10px] border border-(--x-error-bg) bg-(--x-error-bg) px-3 py-2.5 text-[12.5px] leading-relaxed text-(--x-error-soft)">
+                <p v-if="inviteErrors.form" role="alert" class="m-0 mt-2.5 flex items-start gap-1.5 rounded-(--x-radius-md) border border-(--x-error-bg) bg-(--x-error-bg) px-3 py-2.5 text-[12px] leading-relaxed text-(--x-error-soft)">
                   <TriangleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" />
                   <span>{{ inviteErrors.form }}</span>
                 </p>
-                <p v-if="!isAdmin" class="m-0 mt-2.5 flex items-start gap-1.5 text-[12.5px] leading-relaxed text-(--x-text-soft)">
+                <p v-if="!isAdmin" class="m-0 mt-2.5 flex items-start gap-1.5 text-[12px] leading-relaxed text-(--x-text-soft)">
                   <Lock :size="14" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
                   <span>일반 멤버는 초대할 수 없어요. 소유자에게 요청하세요.</span>
                 </p>
@@ -664,7 +664,7 @@ watch(previewRole, (value) => {
 
               <h3 class="m-0 mt-4 x-h3">
                 대기 중인 초대
-                <span class="ml-1 text-[12.5px] font-semibold text-(--x-text-3)">{{ invites.length }}건</span>
+                <span class="ml-1 text-[12px] font-semibold text-(--x-text-3)">{{ invites.length }}건</span>
               </h3>
               <ul v-if="invites.length" class="m-0 mt-1 list-none p-0">
                 <li v-for="invite in invites" :key="invite.id" class="border-b border-(--x-chip) py-3 last:border-b-0 last:pb-1">
@@ -737,13 +737,13 @@ watch(previewRole, (value) => {
                     >
                       초대 취소
                     </button>
-                    <span v-if="invite.sends >= EMAIL_SEND_CAP" class="text-[11.5px] text-(--x-warning-soft)">오늘은 더 보낼 수 없어요</span>
+                    <span v-if="invite.sends >= EMAIL_SEND_CAP" class="text-[11px] text-(--x-warning-soft)">오늘은 더 보낼 수 없어요</span>
                   </div>
                 </li>
               </ul>
               <div v-else class="px-2 py-7 text-center">
                 <Mail :size="22" class="mx-auto text-(--x-disabled)" aria-hidden="true" />
-                <p class="m-0 mt-2 text-[13.5px] font-semibold">대기 중인 초대가 없어요</p>
+                <p class="m-0 mt-2 text-[13px] font-semibold">대기 중인 초대가 없어요</p>
                 <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">위에서 이름과 이메일을 적어 초대해 보세요.</p>
               </div>
             </section>
@@ -756,7 +756,7 @@ watch(previewRole, (value) => {
                 <h2 :id="id('budget-title')" class="m-0 flex items-center gap-2 x-h2">
                   <FolderKanban :size="17" class="text-(--x-brand)" aria-hidden="true" />프로젝트 예산
                 </h2>
-                <p class="m-0 mt-1 flex items-start gap-1.5 text-[12.5px] leading-relaxed text-(--x-text-2)">
+                <p class="m-0 mt-1 flex items-start gap-1.5 text-[12px] leading-relaxed text-(--x-text-2)">
                   <Sparkles :size="14" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
                   <span>Flex Board를 실행하면 프로젝트 예산에서 차감돼요. 개인 크레딧은 쓰지 않아요.</span>
                 </p>
@@ -765,16 +765,16 @@ watch(previewRole, (value) => {
             </div>
 
             <dl class="m-0 mt-4 grid grid-cols-3 gap-2">
-              <div class="rounded-[10px] border border-(--x-border) bg-(--x-elevated) px-3 py-2.5">
+              <div class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5">
                 <dt class="font-semibold x-aux">조직 잔액</dt>
                 <dd class="m-0 mt-0.5 x-h2">{{ fmt(orgBalance) }}<span class="ml-1 font-semibold x-aux">크레딧</span></dd>
               </div>
-              <div class="rounded-[10px] border border-(--x-border) bg-(--x-elevated) px-3 py-2.5">
+              <div class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5">
                 <dt class="font-semibold x-aux">배정 합계</dt>
                 <dd class="m-0 mt-0.5 x-h2">{{ fmt(totalAlloc) }}<span class="ml-1 font-semibold x-aux">크레딧</span></dd>
               </div>
               <div
-                class="rounded-[10px] border px-3 py-2.5"
+                class="rounded-(--x-radius-md) border px-3 py-2.5"
                 :class="overBudget ? 'border-(--x-error-bg) bg-(--x-error-bg)' : 'border-(--x-border) bg-(--x-elevated)'"
               >
                 <dt class="text-[11px] font-semibold" :class="overBudget ? 'text-(--x-error-soft)' : 'text-(--x-text-3)'">남은 예산</dt>
@@ -848,7 +848,7 @@ watch(previewRole, (value) => {
                 <Check :size="15" aria-hidden="true" />예산 저장
               </button>
               <button type="button" class="ws-outline-btn" :disabled="!isAdmin || !budgetDirty" @click="resetBudget">되돌리기</button>
-              <p class="m-0 min-w-0 flex-1 text-[12.5px] text-(--x-text-3)" role="status" aria-live="polite">
+              <p class="m-0 min-w-0 flex-1 text-[12px] text-(--x-text-3)" role="status" aria-live="polite">
                 <template v-if="!isAdmin">일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.</template>
                 <template v-else-if="overBudget">조직 잔액을 넘어서 저장할 수 없어요.</template>
                 <template v-else-if="budgetDirty">저장되지 않은 변경이 있어요.</template>
@@ -863,8 +863,8 @@ watch(previewRole, (value) => {
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="min-w-0">
                 <h2 :id="id('apply-title')" class="m-0 x-h2">조직 구독과 Enterprise</h2>
-                <p class="m-0 mt-1 text-[12.5px] leading-relaxed text-(--x-text-2)">연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급. 크레딧은 다음 주기로 넘어가고, 지급일부터 1년 동안 써요.</p>
-                <p class="m-0 mt-1 text-[12.5px] leading-relaxed text-(--x-text-2)">Enterprise는 신청 후 심사하며, 멤버 수와 생성 크레딧은 따로 정해져요.</p>
+                <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급. 크레딧은 다음 주기로 넘어가고, 지급일부터 1년 동안 써요.</p>
+                <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">Enterprise는 신청 후 심사하며, 멤버 수와 생성 크레딧은 따로 정해져요.</p>
               </div>
               <div class="flex shrink-0 flex-wrap gap-2">
                 <a :href="hrefs.pricing" class="ws-outline-btn">조직 플랜 보기</a>
@@ -902,7 +902,7 @@ watch(previewRole, (value) => {
 <style scoped>
 .ws-card {
   border: 1px solid var(--x-border);
-  border-radius: 16px;
+  border-radius: var(--x-radius-lg);
   background: var(--x-card);
   padding: 18px;
 }
@@ -911,7 +911,7 @@ watch(previewRole, (value) => {
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: var(--x-radius-md);
   font-size: 13px;
   color: var(--x-text);
   text-decoration: none;
@@ -922,10 +922,10 @@ watch(previewRole, (value) => {
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--x-border);
-  border-radius: 999px;
+  border-radius: var(--x-radius-pill);
   background: var(--x-card);
   color: var(--x-text);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -940,7 +940,7 @@ watch(previewRole, (value) => {
   gap: 6px;
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 12px;
+  border-radius: var(--x-radius-md);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
@@ -965,7 +965,7 @@ watch(previewRole, (value) => {
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  border-radius: 10px;
+  border-radius: var(--x-radius-md);
 }
 .ws-icon-btn {
   display: inline-flex;
@@ -975,7 +975,7 @@ watch(previewRole, (value) => {
   height: 44px;
   flex-shrink: 0;
   border: 1px solid var(--x-border);
-  border-radius: 12px;
+  border-radius: var(--x-radius-md);
   background: var(--x-elevated);
   color: var(--x-text);
   text-decoration: none;
@@ -988,7 +988,7 @@ watch(previewRole, (value) => {
   height: 48px;
   padding: 0 12px;
   border: 1px solid var(--x-border);
-  border-radius: 12px;
+  border-radius: var(--x-radius-md);
   background: var(--x-panel);
   color: var(--x-text);
   font-size: 14px;
@@ -1010,7 +1010,7 @@ watch(previewRole, (value) => {
   color: var(--x-text-2);
   text-decoration: none;
   white-space: nowrap;
-  border-radius: 10px;
+  border-radius: var(--x-radius-md);
 }
 .ws-bottom-link:hover { color: var(--x-text); }
 .ws-range {
@@ -1020,30 +1020,30 @@ watch(previewRole, (value) => {
   background: transparent;
   cursor: pointer;
 }
-.ws-range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: transparent; }
+.ws-range::-webkit-slider-runnable-track { height: 8px; border-radius: var(--x-radius-pill); background: transparent; }
 .ws-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 24px;
   height: 24px;
   margin-top: -8px;
-  border-radius: 999px;
+  border-radius: var(--x-radius-pill);
   border: 2px solid var(--x-brand);
   background: var(--x-bg);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
-.ws-range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--x-border); }
-.ws-range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--x-brand); }
+.ws-range::-moz-range-track { height: 8px; border-radius: var(--x-radius-pill); background: var(--x-border); }
+.ws-range::-moz-range-progress { height: 8px; border-radius: var(--x-radius-pill); background: var(--x-brand); }
 .ws-range::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  border-radius: 999px;
+  border-radius: var(--x-radius-pill);
   border: 2px solid var(--x-brand);
   background: var(--x-bg);
 }
 .ws-range:disabled { opacity: 0.45; cursor: not-allowed; }
 /* 슬라이더 트랙 배경은 인라인 그라데이션으로 칠한다 (webkit 트랙 투명) */
-input.ws-range { background-clip: content-box; padding: 18px 0; border-radius: 999px; }
+input.ws-range { background-clip: content-box; padding: 18px 0; border-radius: var(--x-radius-pill); }
 :focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--x-bg), 0 0 0 4px var(--x-brand);

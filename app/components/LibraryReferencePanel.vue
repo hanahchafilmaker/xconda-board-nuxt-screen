@@ -121,13 +121,13 @@ function onPickerKey(e) {
         <div class="relative aspect-video overflow-hidden bg-(--x-elevated)">
           <img :src="asset.thumb" :alt="asset.name" class="h-full w-full object-cover">
           <span v-if="asset.kind === 'video'" class="absolute inset-0 flex items-center justify-center text-white"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/55"><Play :size="13" /></span></span>
-          <span class="absolute bottom-1 left-1 rounded bg-black/70 px-1 py-px text-[10px] font-semibold text-white">{{ asset.type }}</span>
-          <span class="absolute left-1 top-1 rounded bg-(--x-brand) px-1 py-px text-[10px] font-bold text-black">{{ slotTags[i] }}</span>
+          <span class="absolute bottom-1 left-1 rounded bg-black/70 px-1 py-px text-[11px] font-semibold text-white">{{ asset.type }}</span>
+          <span class="absolute left-1 top-1 rounded bg-(--x-brand) px-1 py-px text-[11px] font-bold text-black">{{ slotTags[i] }}</span>
           <span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute bottom-1 right-1 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white"><GripVertical :size="13" /></span>
         </div>
         <div class="p-1.5">
           <p class="truncate text-[11px] font-semibold text-(--x-text)" :title="asset.name">{{ asset.name }}</p>
-          <p class="mt-0.5 flex items-center gap-1 whitespace-nowrap"><span class="shrink-0 text-[9px] text-(--x-text-3)">만든 도구</span><span class="truncate rounded bg-white/[0.06] px-1 py-px text-[9px] font-semibold text-(--x-text-soft)">{{ asset.origin }}</span></p>
+          <p class="mt-0.5 flex items-center gap-1 whitespace-nowrap"><span class="shrink-0 text-[11px] text-(--x-text-3)">만든 도구</span><span class="truncate rounded bg-white/[0.06] px-1 py-px text-[11px] font-semibold text-(--x-text-soft)">{{ asset.origin }}</span></p>
         </div>
         <button type="button" data-ref-nodrag :aria-label="`${asset.name} 빼기`" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="removeSlot(asset.id)"><X :size="12" /></button>
       </div>
@@ -149,7 +149,7 @@ function onPickerKey(e) {
       <div ref="pickerRef" role="dialog" aria-modal="true" aria-label="라이브러리에서 가져오기" class="x-modal flex max-h-[86dvh] w-full max-w-[680px] flex-col rounded-2xl border border-(--x-border) bg-(--x-card) shadow-2xl">
         <div class="flex items-center gap-2 px-4 pb-2 pt-4">
           <div class="min-w-0 flex-1">
-            <p class="text-[15px] font-bold text-(--x-text)">라이브러리에서 가져오기</p>
+            <p class="text-[14px] font-bold text-(--x-text)">라이브러리에서 가져오기</p>
             <p class="mt-0.5 text-[12px] text-(--x-text-3)">{{ limitText }}</p>
           </div>
           <button type="button" aria-label="닫기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false"><X :size="18" /></button>
@@ -183,11 +183,11 @@ function onPickerKey(e) {
               <span class="relative block aspect-video overflow-hidden bg-(--x-elevated)">
                 <img :src="item.thumb" :alt="item.name" class="h-full w-full object-cover" loading="lazy">
                 <span v-if="picked.has(item.id)" class="absolute left-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-brand) text-black"><Check :size="15" stroke-width="3" /></span>
-                <span class="absolute bottom-1.5 left-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-semibold text-white">{{ item.type }}</span>
+                <span class="absolute bottom-1.5 left-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold text-white">{{ item.type }}</span>
               </span>
               <span class="block p-2">
                 <span class="block truncate text-[12px] font-semibold text-(--x-text)">{{ item.name }}</span>
-                <span class="mt-0.5 block truncate text-[10px] text-(--x-text-3)"><span>{{ item.project }}</span><span> · </span><span>{{ item.origin }}</span></span>
+                <span class="mt-0.5 block truncate text-[11px] text-(--x-text-3)"><span>{{ item.project }}</span><span> · </span><span>{{ item.origin }}</span></span>
               </span>
             </button>
           </div>
@@ -206,10 +206,10 @@ function onPickerKey(e) {
 
 <style scoped>
 .picker-skeleton { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
-.picker-skeleton-card { overflow:hidden; border:1px solid var(--x-border); border-radius:12px; background:var(--x-card-muted); padding-bottom:10px; }
+.picker-skeleton-card { overflow:hidden; border:1px solid var(--x-border); border-radius:var(--x-radius-md); background:var(--x-card-muted); padding-bottom:10px; }
 .picker-skeleton-thumb,.picker-skeleton-line { background:linear-gradient(100deg,var(--x-elevated) 40%,var(--x-border) 50%,var(--x-elevated) 60%); background-size:200% 100%; animation:picker-skeleton-shimmer 1.2s ease-in-out infinite; }
 .picker-skeleton-thumb { aspect-ratio:16/9; }
-.picker-skeleton-line { height:11px; margin:12px 10px 0; border-radius:6px; width:70%; }
+.picker-skeleton-line { height:11px; margin:12px 10px 0; border-radius:var(--x-radius-sm); width:70%; }
 @keyframes picker-skeleton-shimmer { from { background-position:120% 0; } to { background-position:-80% 0; } }
 @media (prefers-reduced-motion: reduce) { .picker-skeleton-thumb,.picker-skeleton-line { animation:none; } }
 </style>

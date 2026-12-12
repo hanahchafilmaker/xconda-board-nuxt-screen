@@ -38,11 +38,11 @@ const openPay = (p) => { selected.value = p; showPay.value = true }
 const showPay = ref(true)
 </script>
 <template>
-<section id="mo-29" class="screen" data-title="29 모바일 · S-04 결제 확인 창 (PC 21 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px">
+<section id="mo-29" class="screen" data-title="29 모바일 · S-04 결제 확인 창 (PC 21 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md)">
 <div class="relative rounded-lg mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
-<strong class="ml-1 whitespace-nowrap text-[15px]">요금제</strong>
+<strong class="ml-1 whitespace-nowrap text-[14px]">요금제</strong>
 <span class="flex-1" />
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
 <a href="#mo-14" class="contents"><span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
@@ -63,7 +63,7 @@ const showPay = ref(true)
 </div>
 </details>
 <p class="mb-0 text-[12px] text-(--x-text-3)">요금제</p>
-<h1 class="mb-0 mt-1 text-[22px] font-extrabold leading-tight tracking-[-0.3px]">모든 기능을 하나의 구독으로</h1>
+<h1 class="mb-0 mt-1 text-[20px] font-extrabold leading-tight tracking-[-0.3px]">모든 기능을 하나의 구독으로</h1>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-3)">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
 <div class="mt-4 flex items-center gap-2">
 <span @click="planTab = 'sub'" :class="planTab === 'sub' ? 'rounded-md border border-(--x-border) bg-white/[0.03] px-3 py-1.5 text-[13px] font-medium' : 'rounded-md px-3 py-1.5 text-[13px] text-(--x-text-3)'">구독</span>
@@ -77,7 +77,7 @@ const showPay = ref(true)
 <div v-show="planTab === 'sub'" class="mt-4 flex flex-col gap-3">
 <Card v-for="p in plans" :key="p.name" class="relative gap-0 rounded-2xl bg-(--x-card) p-4 text-(--x-text) shadow-none" :class="[p.popular ? 'border-(--x-brand)/60' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
 <span v-if="p.popular" class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-(--x-brand) px-3 py-1 text-[12px] font-semibold text-black">가장 많이 고름</span>
-<CardTitle class="text-[18px] text-(--x-text)">{{ p.name }}</CardTitle>
+<CardTitle class="text-[20px] text-(--x-text)">{{ p.name }}</CardTitle>
 <p class="mb-0 mt-1 text-[20px] font-bold">₩{{ fmt(billing === 'yearly' ? p.price * 12 : p.price) }} <span class="text-[13px] font-normal text-(--x-text-3)">{{ billing === 'yearly' ? '/년' : '/월' }}</span></p>
 <p class="mb-0 mt-1 text-[12px] text-(--x-text-3)">부가세 포함</p>
 <p class="mb-0 mt-3 text-[13px]">매달 {{ fmt(p.credits) }} 크레딧</p>
@@ -91,7 +91,7 @@ const showPay = ref(true)
 </div>
 <div v-show="planTab === 'pack'" class="mt-4 flex flex-col gap-3">
 <Card v-for="p in packs" :key="p.name" class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card) p-4 text-(--x-text) shadow-none">
-<CardTitle class="text-[18px] text-(--x-text)">{{ p.name }}</CardTitle>
+<CardTitle class="text-[20px] text-(--x-text)">{{ p.name }}</CardTitle>
 <p class="mb-0 mt-1 text-[20px] font-bold">₩{{ fmt(p.price) }}</p>
 <p class="mb-0 mt-1 text-[12px] text-(--x-text-3)">부가세 포함</p>
 <p class="mb-0 mt-3 text-[13px]">{{ fmt(p.credits) }} 크레딧</p>
@@ -196,7 +196,7 @@ const showPay = ref(true)
 <div v-show="showPay" @click.self="showPay = false" class="x-scrim absolute inset-0 bg-black/60">
 <div role="dialog" aria-modal="true" aria-label="구독 결제" class="x-modal sticky top-4 w-full rounded-t-(--x-radius-lg) bg-(--x-card-muted) px-4 pb-6 pt-4">
 <div class="flex items-center justify-between gap-2">
-<strong class="whitespace-nowrap text-[18px]">{{ selected.name }} 구독</strong>
+<strong class="whitespace-nowrap text-[20px]">{{ selected.name }} 구독</strong>
 <button type="button" @click="showPay = false" class="min-h-[41px] shrink-0 cursor-pointer px-2 text-[13px] text-(--x-text-3)">닫기</button>
 </div>
 <div class="mt-4 space-y-3 text-[13px]">

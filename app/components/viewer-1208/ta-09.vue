@@ -20,33 +20,33 @@ const direction = ref('front')
   </div>
 
   <nav v-show="showNav" class="flex h-[48px] shrink-0 items-center gap-1.5 overflow-x-auto border-b border-(--x-border) px-[32px] py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">메뉴 찾기</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">메뉴 찾기</p>
     <a href="#screen-ta-03" class="contents"><div class="flex shrink-0 items-center rounded-md border border-(--x-border) bg-(--x-card) px-2 py-1.5">
       <span class="px-2 text-[13px]">홈</span>
     </div></a>
     <Button as="a" href="#screen-ta-18" variant="ghost" class="h-[39px] justify-between whitespace-nowrap text-[12px] text-(--x-text)">프로젝트 <span>29</span></Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">스튜디오</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">스튜디오</p>
     <Button as="a" href="#screen-ta-06" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">어떻게 시작할까요?</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">인물·공간 준비</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">인물·공간 준비</p>
     <Button as="a" href="#screen-ta-07" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">캐릭터 시트</Button>
     <Button as="a" href="#screen-ta-08" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">배경 시트</Button>
     <Button as="a" href="#screen-ta-09" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[13px] text-(--x-text)">Turn</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</p>
     <Button as="a" href="#screen-ta-41" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">Flex Board</Button>
     <Button as="a" href="#screen-ta-42" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[13px] text-(--x-text)">Blocking Board</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">이미지</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">이미지</p>
     <Button as="a" href="#screen-ta-10" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 생성</Button>
     <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 업스케일</Button>
     <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">배경 지우기</Button>
     <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[11px] text-(--x-text)">옷 바꾸기</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">영상</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">영상</p>
     <Button as="a" href="#screen-ta-13" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[11px] text-(--x-text)">영상 생성</Button>
     <Button as="a" href="#screen-ta-16" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">립싱크</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">오디오 · 커뮤니티</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">오디오 · 커뮤니티</p>
     <Button as="a" href="#screen-ta-17" variant="ghost" class="h-[32px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-ta-22" variant="ghost" class="h-[32px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">커뮤니티</Button>
     <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[34px] justify-start whitespace-nowrap text-[11px] text-(--x-text)">전체 도구 보기</Button>
-    <Button @click="showNav = !showNav" variant="ghost" class="h-[34px] justify-start whitespace-nowrap text-[10px] text-(--x-text-3)">« 메뉴 접기</Button>
+    <Button @click="showNav = !showNav" variant="ghost" class="h-[34px] justify-start whitespace-nowrap text-[11px] text-(--x-text-3)">« 메뉴 접기</Button>
   <span aria-hidden="true" class="w-4 shrink-0" /></nav>
 
   <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-[32px] py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -54,8 +54,8 @@ const direction = ref('front')
     <main class="min-w-0 flex-1">
       <p class="text-[12px] text-(--x-text-3)">스튜디오 / 이미지 생성 / Turn</p>
       <div class="mt-2 flex items-center gap-3">
-        <h1 class="text-[21px] font-semibold">Turn</h1>
-        <Button as="a" href="#screen-ta-24" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▶ 사용법 따라 하기</Button>
+        <h1 class="text-[20px] font-semibold">Turn</h1>
+        <Button as="a" href="#screen-ta-24" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">▶ 사용법 따라 하기</Button>
       </div>
       <p class="mt-2 max-w-[720px] text-[12px] leading-relaxed text-(--x-text-3)">사진 1장(방향별 최대 4장)으로 360° 공간을 만들고, 원하는 시점을 프레임으로 저장합니다.</p>
       <FreeToolNotice />
@@ -70,10 +70,10 @@ const direction = ref('front')
           <CardContent class="space-y-3 p-4">
             <p class="text-[11px] text-(--x-text-3)">방향별 사진 1장이면 충분</p>
             <div class="grid grid-cols-2 gap-2">
-              <div class="flex h-[84px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-[12px] font-medium">앞</p><p class="mt-1 text-[10px] text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
-              <div class="flex h-[84px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-[12px] font-medium">왼쪽</p><p class="mt-1 text-[10px] text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
-              <div class="flex h-[84px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-[12px] font-medium">오른쪽</p><p class="mt-1 text-[10px] text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
-              <div class="flex h-[84px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-[12px] font-medium">뒤</p><p class="mt-1 text-[10px] text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
+              <div class="flex h-[84px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-[12px] font-medium">앞</p><p class="mt-1 text-[11px] text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
+              <div class="flex h-[84px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-[12px] font-medium">왼쪽</p><p class="mt-1 text-[11px] text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
+              <div class="flex h-[84px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-[12px] font-medium">오른쪽</p><p class="mt-1 text-[11px] text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
+              <div class="flex h-[84px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-[12px] font-medium">뒤</p><p class="mt-1 text-[11px] text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
             </div>
             <div><p class="text-[12px]">또는 글로 설명</p><p class="mt-2 rounded-md border border-(--x-border) bg-[rgba(255,255,255,0.03)] p-3 text-[12px]">현대식 2층 주택 앞마당과 차고, 맑은 여름 아침</p></div>
             <div class="flex items-center gap-3"><p class="shrink-0 whitespace-nowrap text-[12px]">저장 위치</p><p class="min-w-0 flex-1 truncate text-[11px] text-(--x-text-3)">안3 가족 SUV 광고 › 집 앞 → 차 안</p><Button as="a" href="#screen-ta-09" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap rounded-lg border-(--x-border) bg-transparent px-4 text-[11px] text-(--x-text)">바꾸기</Button></div>
@@ -91,15 +91,15 @@ const direction = ref('front')
           <CardContent class="space-y-3 p-4">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
               <div class="flex gap-0.5 rounded-lg border border-(--x-border) bg-(--x-chip) p-0.5" role="group" aria-label="카메라 각도">
-                <Button @click="camAngle = 'high'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': camAngle === 'high' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11.5px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">부감</Button>
-                <Button @click="camAngle = 'front'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': camAngle === 'front' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11.5px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">정면</Button>
-                <Button @click="camAngle = 'low'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': camAngle === 'low' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11.5px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">앙각</Button>
+                <Button @click="camAngle = 'high'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': camAngle === 'high' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">부감</Button>
+                <Button @click="camAngle = 'front'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': camAngle === 'front' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">정면</Button>
+                <Button @click="camAngle = 'low'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': camAngle === 'low' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">앙각</Button>
               </div>
               <div class="flex gap-0.5 rounded-lg border border-(--x-border) bg-(--x-chip) p-0.5" role="group" aria-label="시점 방향">
-                <Button @click="direction = 'front'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': direction === 'front' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11.5px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">앞</Button>
-                <Button @click="direction = 'right'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': direction === 'right' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11.5px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">오른쪽</Button>
-                <Button @click="direction = 'back'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': direction === 'back' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11.5px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">뒤</Button>
-                <Button @click="direction = 'left'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': direction === 'left' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11.5px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">왼쪽</Button>
+                <Button @click="direction = 'front'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': direction === 'front' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">앞</Button>
+                <Button @click="direction = 'right'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': direction === 'right' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">오른쪽</Button>
+                <Button @click="direction = 'back'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': direction === 'back' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">뒤</Button>
+                <Button @click="direction = 'left'" :class="{ 'bg-(--x-elevated) font-semibold text-(--x-text)': direction === 'left' }" variant="ghost" class="h-9 whitespace-nowrap rounded-md px-3.5 text-[11px] text-(--x-text-3) hover:bg-(--x-border) hover:text-(--x-text)">왼쪽</Button>
               </div>
             </div>
             <div class="grid grid-cols-3 gap-2">

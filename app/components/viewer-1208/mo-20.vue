@@ -4,7 +4,7 @@ import GuideScreen from '~/components/GuideScreen.vue'
 </script>
 
 <template>
-<section id="mo-20" class="screen relative" data-title="20 모바일 · 튜토리얼 · 스튜디오" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-20" class="screen relative" data-title="20 모바일 · 튜토리얼 · 스튜디오" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <GuideScreen device="mo" initial-tool="turn" />
 </section>
 </template>

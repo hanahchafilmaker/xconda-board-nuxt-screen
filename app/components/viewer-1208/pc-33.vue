@@ -32,26 +32,26 @@ import { Compass, Globe } from '@lucide/vue'
   </header>
   <div class="flex h-[830px]">
 <aside class="flex w-[206px] shrink-0 flex-col gap-0.5 overflow-hidden border-r border-(--x-border) bg-(--x-panel) px-2.5 py-2.5">
-    <span class="px-2 pt-1.5 text-[10px] text-(--x-text-3)">메뉴 찾기</span>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">홈</span>
+    <span class="px-2 pt-1.5 text-[11px] text-(--x-text-3)">메뉴 찾기</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">홈</span>
     <Button as="a" href="#screen-03" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">홈</Button>
     <Button as="a" href="#screen-18" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-(--x-border) bg-white/[0.03]">프로젝트<span class="ml-auto text-xs text-(--x-text-3)">29</span></Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">스튜디오</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">스튜디오</span>
     <Button as="a" href="#screen-06" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">어떻게 시작할까요?</Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">인물·공간 준비</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">인물·공간 준비</span>
     <Button as="a" href="#screen-09" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">Turn</Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</span>
     <Button as="a" href="#screen-41" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">Flex Board</Button>
     <Button as="a" href="#screen-42" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">Blocking Board</Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">이미지</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">이미지</span>
     <Button as="a" href="#screen-10" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">이미지 생성</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">이미지 업스케일</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">배경 지우기</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">옷 바꾸기</Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">영상</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">영상</span>
     <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">영상 생성</Button>
     <Button as="a" href="#screen-16" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">립싱크</Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">오디오 · 커뮤니티</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">오디오 · 커뮤니티</span>
     <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">오디오</Button>
     <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">커뮤니티</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">전체 도구 보기</Button>
@@ -61,10 +61,10 @@ import { Compass, Globe } from '@lucide/vue'
   </aside>
     <main class="flex min-w-0 flex-1 flex-col px-7 pt-6">
       <div class="flex items-center gap-3">
-        <span class="whitespace-nowrap text-[10px] text-(--x-text-3)">홈 / 프로젝트</span>
-        <Button as="a" href="#screen-24" variant="outline" class="h-[29px] border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-2.5 text-[10px]">▶ 사용법 따라 하기</Button>
+        <span class="whitespace-nowrap text-[11px] text-(--x-text-3)">홈 / 프로젝트</span>
+        <Button as="a" href="#screen-24" variant="outline" class="h-[29px] border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-2.5 text-[11px]">▶ 사용법 따라 하기</Button>
       </div>
-      <h1 class="mt-[8px] text-[21px] font-medium text-(--x-text)">프로젝트</h1>
+      <h1 class="mt-[8px] text-[20px] font-medium text-(--x-text)">프로젝트</h1>
       <p class="mt-1 text-[12px] text-(--x-text-3)">만든 결과가 날짜별로 모여요. 다시 로그인해도 그대로 있어요.</p>
 <div class="mt-4 flex flex-wrap items-center gap-1.5">
       <Button as="a" href="#screen-33" variant="outline" class="h-[37px] border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-4 text-xs">생성 기록 –</Button>
@@ -79,8 +79,8 @@ import { Compass, Globe } from '@lucide/vue'
       <div class="mt-[32px] flex h-[334px] flex-col items-center justify-center text-center">
         <!-- Figma 상태 아이콘 44×44 자리 (알림 에셋 없음) -->
         <div class="h-11 w-11 shrink-0"></div>
-        <p class="mt-4 text-[21px] text-(--x-text)">생성 기록을 불러오지 못했어요</p>
-        <p class="mt-[8px] text-[15px] text-(--x-text-3)">연결 상태를 확인한 뒤 다시 시도해 주세요.</p>
+        <p class="mt-4 text-[20px] text-(--x-text)">생성 기록을 불러오지 못했어요</p>
+        <p class="mt-[8px] text-[14px] text-(--x-text-3)">연결 상태를 확인한 뒤 다시 시도해 주세요.</p>
         <Button as="a" href="#screen-18" class="bg-(--x-brand) text-black hover:bg-(--x-brand)/90 border-transparent mt-4 h-[38px] whitespace-nowrap">다시 불러오기</Button>
       </div>
     </main>

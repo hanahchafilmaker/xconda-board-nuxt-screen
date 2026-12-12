@@ -99,31 +99,31 @@ function onDownload() { toast.success('다운로드를 시작했어요') }
 .dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .dl-grid.compact { grid-template-columns: 1fr; gap: 12px; }
 @media (max-width: 720px) { .dl-grid { grid-template-columns: 1fr; } }
-.dl-card { background: var(--x-card-muted); border: 1px solid var(--x-border); border-radius: 18px; padding: 20px; }
+.dl-card { background: var(--x-card-muted); border: 1px solid var(--x-border); border-radius: var(--x-radius-lg); padding: 20px; }
 .dl-card:hover { border-color: var(--x-border-strong); }
 .dl-head { display: flex; align-items: center; gap: 14px; }
 .dl-icon {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-  width: 48px; height: 48px; border-radius: 14px;
+  width: 48px; height: 48px; border-radius: var(--x-radius-md);
   background: rgba(253,203,29,0.12); color: var(--x-brand);
 }
-.dl-title h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; font-weight: 900; color: var(--x-text); }
+.dl-title h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; font-weight: 900; color: var(--x-text); }
 .dl-beta {
-  padding: 2px 8px; border-radius: 999px; background: var(--x-brand); color: var(--x-on-brand);
+  padding: 2px 8px; border-radius: var(--x-radius-pill); background: var(--x-brand); color: var(--x-on-brand);
   font-size: 11px; font-weight: 800;
 }
-.dl-meta { margin: 4px 0 0; color: var(--x-text-dim); font-size: 12.5px; }
-.dl-desc { margin: 14px 0 0; color: var(--x-text-2); font-size: 13.5px; line-height: 1.65; }
+.dl-meta { margin: 4px 0 0; color: var(--x-text-dim); font-size: 12px; }
+.dl-desc { margin: 14px 0 0; color: var(--x-text-2); font-size: 13px; line-height: 1.65; }
 .dl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .dl-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 48px; padding: 0 20px; border-radius: 13px;
-  background: var(--x-brand); color: var(--x-on-brand); font-size: 14.5px; font-weight: 800; text-decoration: none;
+  min-height: 48px; padding: 0 20px; border-radius: var(--x-radius-md);
+  background: var(--x-brand); color: var(--x-on-brand); font-size: 14px; font-weight: 800; text-decoration: none;
 }
 .dl-btn:hover { background: var(--x-brand-hover); }
 .dl-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 48px; padding: 0 16px; border-radius: 13px; cursor: pointer;
+  min-height: 48px; padding: 0 16px; border-radius: var(--x-radius-md); cursor: pointer;
   background: var(--x-card); border: 1px solid var(--x-border); color: var(--x-text);
   font-size: 14px; font-weight: 700;
 }
@@ -133,12 +133,12 @@ function onDownload() { toast.success('다운로드를 시작했어요') }
 .dl-chevron.open { transform: rotate(180deg); }
 .dl-steps { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--x-border); }
 .dl-steps ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.dl-steps li { display: flex; gap: 10px; color: var(--x-text-soft); font-size: 13.5px; line-height: 1.6; }
+.dl-steps li { display: flex; gap: 10px; color: var(--x-text-soft); font-size: 13px; line-height: 1.6; }
 .dl-step-num {
   flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   width: 22px; height: 22px; border-radius: 50%; margin-top: 1px;
   background: rgba(253,203,29,0.14); color: var(--x-brand); font-size: 12px; font-weight: 900;
 }
-.dl-note { margin: 14px 0 0; color: var(--x-text-dim); font-size: 12.5px; line-height: 1.6; }
+.dl-note { margin: 14px 0 0; color: var(--x-text-dim); font-size: 12px; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .dl-chevron { transition: none; } }
 </style>

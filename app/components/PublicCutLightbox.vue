@@ -96,7 +96,7 @@ onBeforeUnmount(() => {
       <div class="w-full max-w-[960px]">
         <div class="mb-3 flex items-start gap-3">
           <div class="min-w-0 flex-1">
-            <p class="m-0 truncate text-[17px] font-bold">{{ modelValue.title }}</p>
+            <p class="m-0 truncate text-[16px] font-bold">{{ modelValue.title }}</p>
             <p v-if="modelValue.sub" class="m-0 mt-0.5 truncate text-[13px] text-(--x-text-3)">{{ modelValue.sub }}</p>
           </div>
           <button

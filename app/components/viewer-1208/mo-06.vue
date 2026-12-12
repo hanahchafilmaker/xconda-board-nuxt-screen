@@ -266,21 +266,21 @@ const examples = [
 </script>
 
 <template>
-<section id="mo-06" class="screen" data-title="06 모바일 · S-16 영상 생성(길이 선택 전)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-06" class="screen" data-title="06 모바일 · S-16 영상 생성(길이 선택 전)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="bg-(--x-bg) font-['Noto_Sans_KR',sans-serif]">
 <header class="flex h-[69px] items-center gap-2 border-b border-(--x-border) px-3.5">
-<Button as="a" href="#mo-03" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[22px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)">‹</Button>
-<span class="ml-2 min-w-0 flex-1 whitespace-nowrap text-[15px] font-extrabold text-(--x-text-strong)">영상 만들기</span>
+<Button as="a" href="#mo-03" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[20px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)">‹</Button>
+<span class="ml-2 min-w-0 flex-1 whitespace-nowrap text-[14px] font-extrabold text-(--x-text-strong)">영상 만들기</span>
 <Button as="a" href="#mo-15" variant="outline" aria-label="사용법" class="h-10 w-10 shrink-0 rounded-xl border-(--x-border) bg-transparent px-0 text-lg text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)"><GraduationCap :size="18" /></Button>
-<Button as="a" href="#mo-11" variant="ghost" class="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-[13.5px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)"><Clock :size="18" :stroke-width="2" class="size-[18px] shrink-0" />최근 작업</Button>
+<Button as="a" href="#mo-11" variant="ghost" class="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-[13px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)"><Clock :size="18" :stroke-width="2" class="size-[18px] shrink-0" />최근 작업</Button>
 </header>
 <div class="px-4 pt-5">
 <p class="mb-2.5 text-sm font-bold text-(--x-text-strong)">모델</p>
 <SelectMenu v-model="model" searchable aria-label="모델" :options="modelOptions" content-class="min-w-[300px]"><template #default="{ selected }"><Button variant="ghost" class="block h-auto min-h-12 w-full whitespace-normal rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) px-[16px] py-2 text-left text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">
-<span class="flex items-center gap-2"><span class="whitespace-nowrap text-[15px] font-bold">{{ selected.label }}</span><span v-if="selected.badge" class="whitespace-nowrap rounded-full border border-(--x-border) px-2 py-0.5 text-[11px] text-(--x-text-2)">{{ selected.badge }}</span><span class="flex-1" /><span class="faq-chevron text-lg text-(--x-text-2)">›</span></span>
+<span class="flex items-center gap-2"><span class="whitespace-nowrap text-[14px] font-bold">{{ selected.label }}</span><span v-if="selected.badge" class="whitespace-nowrap rounded-full border border-(--x-border) px-2 py-0.5 text-[11px] text-(--x-text-2)">{{ selected.badge }}</span><span class="flex-1" /><span class="faq-chevron text-lg text-(--x-text-2)">›</span></span>
 <span class="mt-1 block text-xs leading-4 text-(--x-text-2)">{{ spec.desc || selected.desc }}</span>
 </Button></template></SelectMenu>
-<div v-if="notice" class="mt-2.5 flex items-start gap-2 rounded-xl border border-(--x-brand)/40 bg-(--x-brand)/10 px-3 py-2 text-[12.5px] leading-5 text-(--x-text-strong)">
+<div v-if="notice" class="mt-2.5 flex items-start gap-2 rounded-xl border border-(--x-brand)/40 bg-(--x-brand)/10 px-3 py-2 text-[12px] leading-5 text-(--x-text-strong)">
 <span class="min-w-0 flex-1">{{ notice }}</span>
 <button type="button" aria-label="안내 닫기" class="shrink-0 text-(--x-text-2)" @click="notice = ''"><X :size="14" /></button>
 </div>
@@ -294,7 +294,7 @@ const examples = [
 </button>
 </div>
 <p class="mt-[4px] text-sm font-bold text-(--x-text-strong)">{{ methodTitles[method] }}</p>
-<p class="mt-0 text-[12.5px] text-(--x-text-2)">{{ methodDescs[method] }}</p>
+<p class="mt-0 text-[12px] text-(--x-text-2)">{{ methodDescs[method] }}</p>
 <div v-if="frameSlots.length" class="pt-4">
 <div class="mb-2 flex items-baseline">
 <span class="whitespace-nowrap text-sm font-bold text-(--x-text-strong)">프레임</span>
@@ -319,7 +319,7 @@ const examples = [
 <span class="flex-1" />
 <span class="whitespace-nowrap text-xs text-(--x-text-2)">{{ refs.length }}개 넣음</span>
 </div>
-<p v-if="refLimits && spec.refNote" class="mb-2 text-[12.5px] leading-5 text-(--x-text-2)">{{ spec.refNote }}</p>
+<p v-if="refLimits && spec.refNote" class="mb-2 text-[12px] leading-5 text-(--x-text-2)">{{ spec.refNote }}</p>
 <div v-if="chipStates.length" class="mb-2 flex flex-wrap gap-[8px]">
 <div v-for="(chip, i) in chipStates" :key="chip.id" v-bind="reorder.bind(chip, i)" class="relative h-[76px] w-[76px] shrink-0 rounded-xl" :class="chip.excess ? 'opacity-40 grayscale' : ''">
 <button type="button" :aria-label="`${chip.tag} ${chipLabel(chip)}, 전체 ${chipStates.length}개 중 ${i + 1}번째. 크게 보기, 방향키로 순서 바꾸기`" data-ref-focus class="relative flex h-[76px] w-[76px] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-(--x-border) bg-(--x-elevated) text-[12px] text-(--x-text-strong)" @click="lightboxIndex = i">
@@ -330,15 +330,15 @@ const examples = [
 <AudioLines v-else :size="20" />
 <span>{{ chipLabel(chip) }}</span>
 </template>
-<span v-if="chip.src" class="absolute bottom-1 left-8 max-w-[44px] truncate rounded-full bg-black/85 px-1.5 py-px text-[11px]">{{ chipLabel(chip) }}</span><span v-if="chip.origin" class="absolute right-1 top-8 max-w-[68px] truncate rounded bg-black/85 px-1 py-px text-[9px]">{{ chip.origin }}</span>
-<span class="absolute left-1 top-1 rounded bg-(--x-brand) px-0.5 py-px text-[9px] font-bold text-black">{{ chip.tag }}</span><span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute bottom-1 left-1 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white"><GripVertical :size="13" /></span>
+<span v-if="chip.src" class="absolute bottom-1 left-8 max-w-[44px] truncate rounded-full bg-black/85 px-1.5 py-px text-[11px]">{{ chipLabel(chip) }}</span><span v-if="chip.origin" class="absolute right-1 top-8 max-w-[68px] truncate rounded bg-black/85 px-1 py-px text-[11px]">{{ chip.origin }}</span>
+<span class="absolute left-1 top-1 rounded bg-(--x-brand) px-0.5 py-px text-[11px] font-bold text-black">{{ chip.tag }}</span><span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute bottom-1 left-1 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white"><GripVertical :size="13" /></span>
 </button>
 <button type="button" data-ref-nodrag :aria-label="`${chipLabel(chip)} 빼기`" class="absolute right-[3px] top-[3px] flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text-strong)" @click="removeRef(chip.id)"><X :size="13" /></button>
 </div>
 </div>
 <p v-if="chipStates.length > 1" class="mb-2 text-[11px] leading-relaxed text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트 순서: <span class="font-semibold text-(--x-text)">{{ refOrderText }}</span></p>
 <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
-<p v-if="excessCount" class="mb-2 text-[12.5px] font-semibold text-(--x-error-soft)">{{ excessCount }}개가 한도를 넘어요. 빼거나 모델을 바꿔주세요</p>
+<p v-if="excessCount" class="mb-2 text-[12px] font-semibold text-(--x-error-soft)">{{ excessCount }}개가 한도를 넘어요. 빼거나 모델을 바꿔주세요</p>
 <div v-if="refLimits" class="mb-2"><LibraryReferencePanel target="video" external :accept="[...(refLimits.image ? ['image','character','background'] : []), ...(refLimits.video ? ['video'] : []), ...(refLimits.audio ? ['audio'] : [])]" :current-count="refs.length" :limit="(refLimits?.total ?? 0)" @add="addLibraryAssets" /></div>
 <div class="flex flex-wrap gap-2">
 <button v-for="kind in ['image', 'video', 'audio'].filter((k) => refLimits && refLimits[k] > 0)" :key="kind" type="button" :disabled="!canAdd(kind)"
@@ -350,8 +350,8 @@ const examples = [
 </button>
 </div>
 <div v-if="refLimits" class="mt-2.5 flex gap-2">
-<Button as="a" href="#mo-11" variant="outline" class="h-10 min-w-0 flex-1 justify-center whitespace-nowrap px-2 rounded-xl border-(--x-border) bg-(--x-elevated) px-0 text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)"><Folder :size="18" :stroke-width="2" class="size-[18px] shrink-0" />에셋 관리 · 묶음</Button>
-<Button as="a" href="#mo-06" variant="outline" class="h-10 w-[122px] shrink-0 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) px-0 text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)"><Upload :size="18" :stroke-width="2" class="size-[18px] shrink-0" />파일 올리기</Button>
+<Button as="a" href="#mo-11" variant="outline" class="h-10 min-w-0 flex-1 justify-center whitespace-nowrap px-2 rounded-xl border-(--x-border) bg-(--x-elevated) px-0 text-[13px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)"><Folder :size="18" :stroke-width="2" class="size-[18px] shrink-0" />에셋 관리 · 묶음</Button>
+<Button as="a" href="#mo-06" variant="outline" class="h-10 w-[122px] shrink-0 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) px-0 text-[13px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)"><Upload :size="18" :stroke-width="2" class="size-[18px] shrink-0" />파일 올리기</Button>
 </div>
 <div class="mb-2 mt-0 flex items-baseline pt-4">
 <span class="whitespace-nowrap text-sm font-bold text-(--x-text-strong)">장면 설명</span>
@@ -360,21 +360,21 @@ const examples = [
 </div>
 <div class="mb-2.5 flex flex-wrap items-center gap-1.5">
 <span class="whitespace-nowrap text-xs text-(--x-text-2)">예시로 채우기</span>
-<button v-for="ex in examples" :key="ex.label" type="button" class="h-8 shrink-0 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-[12px] text-[12.5px] text-(--x-text-strong) hover:bg-(--x-hover)" @click="prompt = ex.text">{{ ex.label }}</button>
+<button v-for="ex in examples" :key="ex.label" type="button" class="h-8 shrink-0 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-[12px] text-[12px] text-(--x-text-strong) hover:bg-(--x-hover)" @click="prompt = ex.text">{{ ex.label }}</button>
 </div>
 <textarea v-model="prompt" aria-label="장면 설명" rows="4" :placeholder="spec.placeholder || '예) 어두운 벽 앞, 남자가 손을 내밀자 불씨가 커진다. 카메라는 고정.'"
-  class="w-full resize-y rounded-xl border bg-(--x-elevated) p-3 text-[13.5px] leading-6 text-(--x-text-strong) placeholder:text-(--x-text-2)"
+  class="w-full resize-y rounded-xl border bg-(--x-elevated) p-3 text-[13px] leading-6 text-(--x-text-strong) placeholder:text-(--x-text-2)"
   :class="promptTooLong ? 'border-(--x-error-soft)' : 'border-(--x-border)'" />
 <div class="mt-1.5 flex justify-end"><MicButton @transcript="(t: string) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div>
-<p v-if="promptTooLong" class="mt-1.5 text-[12.5px] font-semibold text-(--x-error-soft)">상한을 {{ (prompt.length - spec.promptMax).toLocaleString() }}자 넘었어요. 줄여 주세요</p>
-<p v-else-if="spec.guide" class="mt-1.5 text-[12.5px] leading-5 text-(--x-text-2)">{{ spec.guide }}</p>
+<p v-if="promptTooLong" class="mt-1.5 text-[12px] font-semibold text-(--x-error-soft)">상한을 {{ (prompt.length - spec.promptMax).toLocaleString() }}자 넘었어요. 줄여 주세요</p>
+<p v-else-if="spec.guide" class="mt-1.5 text-[12px] leading-5 text-(--x-text-2)">{{ spec.guide }}</p>
 <template v-if="spec.negativePrompt">
 <div class="mb-2 mt-0 flex items-baseline pt-4">
 <span class="whitespace-nowrap text-sm font-bold text-(--x-text-strong)">빼고 싶은 것</span>
 <span class="flex-1" />
 <span class="whitespace-nowrap text-xs text-(--x-text-2)">선택 · Negative prompt</span>
 </div>
-<textarea v-model="negative" aria-label="빼고 싶은 것" rows="2" placeholder="예) 흔들리는 카메라, 자막" class="w-full resize-y rounded-xl border border-(--x-border) bg-(--x-elevated) p-3 text-[13.5px] leading-6 text-(--x-text-strong) placeholder:text-(--x-text-2)" />
+<textarea v-model="negative" aria-label="빼고 싶은 것" rows="2" placeholder="예) 흔들리는 카메라, 자막" class="w-full resize-y rounded-xl border border-(--x-border) bg-(--x-elevated) p-3 text-[13px] leading-6 text-(--x-text-strong) placeholder:text-(--x-text-2)" />
 </template>
 <hr class="mb-0 mt-3.5 border-0 border-t border-(--x-border)">
 <div class="mb-0 mt-0 flex items-baseline pt-4">
@@ -383,24 +383,24 @@ const examples = [
 <span class="whitespace-nowrap text-xs text-(--x-text-2)">눌러서 바꾸기</span>
 </div>
 <div class="grid grid-cols-2 gap-[8px] pt-2">
-<SelectMenu v-model="ratio" aria-label="비율" :options="ratioOptions"><template #default="{ selected }"><Button variant="outline" class="flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">비율 <strong>{{ selected.label }}</strong> <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button></template></SelectMenu>
-<SelectMenu v-model="resolution" aria-label="품질" :options="resolutionOptions"><template #default="{ selected }"><Button variant="outline" class="flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">품질 <strong>{{ selected.label }}</strong> <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button></template></SelectMenu>
-<SelectMenu v-model="duration" aria-label="길이" :options="durationOptions"><template #default><Button variant="outline" class="flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">길이 <strong>{{ duration ? `${duration}초` : '선택' }}</strong> <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button></template></SelectMenu>
-<div class="flex h-10 items-center gap-2"><span class="whitespace-nowrap text-[13.5px] text-(--x-text-strong)">소리</span><SegmentControl v-model="soundStr" aria-label="소리" size="sm" :options="soundOptions" :disabled="spec.audio !== 'toggle'" :disabled-reason="spec.audio === 'always' ? '이 모델은 소리가 항상 함께 생성돼요' : '이 모델은 소리를 만들지 않아요'" class="min-w-0 flex-1" /></div>
+<SelectMenu v-model="ratio" aria-label="비율" :options="ratioOptions"><template #default="{ selected }"><Button variant="outline" class="flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) text-[13px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">비율 <strong>{{ selected.label }}</strong> <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button></template></SelectMenu>
+<SelectMenu v-model="resolution" aria-label="품질" :options="resolutionOptions"><template #default="{ selected }"><Button variant="outline" class="flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) text-[13px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">품질 <strong>{{ selected.label }}</strong> <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button></template></SelectMenu>
+<SelectMenu v-model="duration" aria-label="길이" :options="durationOptions"><template #default><Button variant="outline" class="flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) text-[13px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">길이 <strong>{{ duration ? `${duration}초` : '선택' }}</strong> <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button></template></SelectMenu>
+<div class="flex h-10 items-center gap-2"><span class="whitespace-nowrap text-[13px] text-(--x-text-strong)">소리</span><SegmentControl v-model="soundStr" aria-label="소리" size="sm" :options="soundOptions" :disabled="spec.audio !== 'toggle'" :disabled-reason="spec.audio === 'always' ? '이 모델은 소리가 항상 함께 생성돼요' : '이 모델은 소리를 만들지 않아요'" class="min-w-0 flex-1" /></div>
 <p v-if="spec.audio !== 'toggle'" class="col-span-2 -mt-1 text-[11px] leading-relaxed text-(--x-text-3)">{{ spec.audio === 'always' ? '이 모델은 소리가 항상 함께 생성돼요' : '이 모델은 소리를 만들지 않아요' }}</p>
 </div>
 <div v-if="spec.draft || spec.highQuality || spec.qualityToggle || spec.shotMode" class="mt-2.5 flex flex-col gap-2">
 <button v-if="spec.draft" type="button" :aria-pressed="draft" class="flex h-10 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-[13px] text-(--x-text-strong)" @click="draft = !draft">
 <span class="min-w-0 flex-1 text-left">Draft 초안 <span class="text-(--x-text-2)">480p로 먼저 확인</span></span>
-<span class="rounded-full px-2 py-0.5 text-[11.5px] font-bold" :class="draft ? 'bg-(--x-brand) text-(--x-on-brand)' : 'bg-(--x-border) text-(--x-text-2)'">{{ draft ? '켬' : '끔' }}</span>
+<span class="rounded-full px-2 py-0.5 text-[11px] font-bold" :class="draft ? 'bg-(--x-brand) text-(--x-on-brand)' : 'bg-(--x-border) text-(--x-text-2)'">{{ draft ? '켬' : '끔' }}</span>
 </button>
 <button v-if="spec.highQuality" type="button" :aria-pressed="highQuality" class="flex h-10 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-[13px] text-(--x-text-strong)" @click="highQuality = !highQuality">
 <span class="min-w-0 flex-1 text-left">High Quality</span>
-<span class="rounded-full px-2 py-0.5 text-[11.5px] font-bold" :class="highQuality ? 'bg-(--x-brand) text-(--x-on-brand)' : 'bg-(--x-border) text-(--x-text-2)'">{{ highQuality ? '켬' : '끔' }}</span>
+<span class="rounded-full px-2 py-0.5 text-[11px] font-bold" :class="highQuality ? 'bg-(--x-brand) text-(--x-on-brand)' : 'bg-(--x-border) text-(--x-text-2)'">{{ highQuality ? '켬' : '끔' }}</span>
 </button>
 <button v-if="spec.qualityToggle" type="button" :aria-pressed="qualityToggle" class="flex h-10 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-[13px] text-(--x-text-strong)" @click="qualityToggle = !qualityToggle">
 <span class="min-w-0 flex-1 text-left">Quality</span>
-<span class="rounded-full px-2 py-0.5 text-[11.5px] font-bold" :class="qualityToggle ? 'bg-(--x-brand) text-(--x-on-brand)' : 'bg-(--x-border) text-(--x-text-2)'">{{ qualityToggle ? '켬' : '끔' }}</span>
+<span class="rounded-full px-2 py-0.5 text-[11px] font-bold" :class="qualityToggle ? 'bg-(--x-brand) text-(--x-on-brand)' : 'bg-(--x-border) text-(--x-text-2)'">{{ qualityToggle ? '켬' : '끔' }}</span>
 </button>
 <div v-if="spec.shotMode" class="flex items-center gap-2">
 <span class="whitespace-nowrap text-[13px] text-(--x-text-strong)">샷 모드</span>
@@ -409,8 +409,8 @@ const examples = [
 </div>
 </div>
 <div class="mt-5 border-t border-(--x-border) bg-(--x-bg) px-4 pb-3 pt-[12px]">
-<Button as="a" v-if="!blockReason" href="#mo-36" class="flex h-14 w-full flex-col gap-0.5 rounded-(--x-radius-lg) bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"><span class="block text-[15px] font-bold">생성하기</span><span class="block text-center text-[12.5px] font-normal opacity-75">{{ ctaSummary }}</span></Button>
-<Button v-else disabled class="flex h-14 w-full flex-col gap-0.5 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) text-(--x-text-dim) hover:bg-(--x-elevated)"><span class="block text-[15px] font-bold">{{ blockReason }}</span><span class="block text-center text-[12.5px] opacity-80">{{ ctaSummary }}</span></Button>
+<Button as="a" v-if="!blockReason" href="#mo-36" class="flex h-14 w-full flex-col gap-0.5 rounded-(--x-radius-lg) bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"><span class="block text-[14px] font-bold">생성하기</span><span class="block text-center text-[12px] font-normal opacity-75">{{ ctaSummary }}</span></Button>
+<Button v-else disabled class="flex h-14 w-full flex-col gap-0.5 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) text-(--x-text-dim) hover:bg-(--x-elevated)"><span class="block text-[14px] font-bold">{{ blockReason }}</span><span class="block text-center text-[12px] opacity-80">{{ ctaSummary }}</span></Button>
 <div class="mt-1.5 flex items-baseline gap-2">
 <span class="whitespace-nowrap text-xs text-(--x-text-2)">잔액 ✦ 52,587</span>
 <span class="flex-1" />

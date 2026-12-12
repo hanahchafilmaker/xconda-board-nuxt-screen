@@ -32,41 +32,41 @@ const sidebarOpen = ref(true)
 
   <div class="flex" style="height:calc(890px - 60px)">
     <aside class="flex w-[206px] shrink-0 flex-col gap-0 overflow-hidden border-r border-(--x-border) px-2.5 py-3" v-show="sidebarOpen">
-      <p class="px-2 pt-[8px] pb-[8px] text-[10px] text-(--x-text-3)">메뉴 찾기</p>
+      <p class="px-2 pt-[8px] pb-[8px] text-[11px] text-(--x-text-3)">메뉴 찾기</p>
       <Button as="a" href="#screen-03" variant="ghost" class="h-[31px] justify-start whitespace-nowrap px-3 text-[13px] text-(--x-text)">홈</Button>
       <div class="flex h-[37px] items-center rounded-md border border-(--x-border) bg-(--x-card) px-2">
         <span class="px-2 text-[13px]">홈</span>
       </div>
       <Button as="a" href="#screen-18" variant="ghost" class="h-[37px] px-3 justify-between whitespace-nowrap text-[12px] text-(--x-text)">프로젝트 <span>29</span></Button>
-      <p class="px-2 pt-3 pb-1 text-[10px] text-(--x-text-3)">스튜디오</p>
+      <p class="px-2 pt-3 pb-1 text-[11px] text-(--x-text-3)">스튜디오</p>
       <Button as="a" href="#screen-06" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">어떻게 시작할까요?</Button>
-      <p class="px-2 pt-3 pb-1 text-[10px] text-(--x-text-3)">인물·공간 준비</p>
+      <p class="px-2 pt-3 pb-1 text-[11px] text-(--x-text-3)">인물·공간 준비</p>
       <Button as="a" href="#screen-07" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">캐릭터 시트</Button>
       <Button as="a" href="#screen-08" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">배경 시트</Button>
       <Button as="a" href="#screen-09" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[13px] text-(--x-text)">Turn</Button>
-      <p class="px-2 pt-3 pb-1 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</p>
+      <p class="px-2 pt-3 pb-1 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</p>
       <Button as="a" href="#screen-41" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">Flex Board</Button>
       <Button as="a" href="#screen-42" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[13px] text-(--x-text)">Blocking Board</Button>
-      <p class="px-2 pt-3 pb-1 text-[10px] text-(--x-text-3)">이미지</p>
+      <p class="px-2 pt-3 pb-1 text-[11px] text-(--x-text-3)">이미지</p>
       <Button as="a" href="#screen-10" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 생성</Button>
       <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 업스케일</Button>
       <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">배경 지우기</Button>
       <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[11px] text-(--x-text)">옷 바꾸기</Button>
-      <p class="px-2 pt-3 pb-1 text-[10px] text-(--x-text-3)">영상</p>
+      <p class="px-2 pt-3 pb-1 text-[11px] text-(--x-text-3)">영상</p>
       <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[11px] text-(--x-text)">영상 생성</Button>
       <Button as="a" href="#screen-16" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">립싱크</Button>
-      <p class="px-2 pt-3 pb-1 text-[10px] text-(--x-text-3)">오디오 · 커뮤니티</p>
+      <p class="px-2 pt-3 pb-1 text-[11px] text-(--x-text-3)">오디오 · 커뮤니티</p>
       <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">오디오</Button>
       <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">커뮤니티</Button>
       <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[11px] text-(--x-text)">전체 도구 보기</Button>
       <div class="flex-1" />
-      <Button variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[10px] text-(--x-text-3)" @click="sidebarOpen = false">« 메뉴 접기</Button>
+      <Button variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[11px] text-(--x-text-3)" @click="sidebarOpen = false">« 메뉴 접기</Button>
     </aside>
 
     <main class="min-w-0 flex-1 overflow-y-auto px-[28px] py-6">
       <p class="text-[12px] text-(--x-text-3)">스튜디오 / 이미지 생성 / 캐릭터 시트</p>
       <div class="mt-0 flex items-center gap-2 pt-[8px]">
-        <h1 class="text-[21px] font-semibold">캐릭터 시트</h1>
+        <h1 class="text-[20px] font-semibold">캐릭터 시트</h1>
         <span class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">차기</span>
       </div>
       <p class="mt-0 max-w-[885px] text-[12px] leading-relaxed text-(--x-text-3)">얼굴·의상·소품 사진으로 앞·옆·뒤 모습이 한 장에 담긴 캐릭터 시트를 만들어요. 만든 시트는 프로젝트 인물로 저장돼 모든 도구에서 같은 모습으로 나와요.</p>
@@ -91,7 +91,7 @@ const sidebarOpen = ref(true)
       <div class="min-w-0 flex-1 pt-[16px]">
       <h2 class="mt-0 text-[14px] font-semibold">만든 시트 · 4장</h2>
       <div class="mt-0 flex gap-[8px] pb-4">
-        <Card class="gap-0 py-0 w-[135px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="px-[12px] pt-[8px] pb-[12px]"><p class="text-[14px] font-medium">아빠</p><p class="mt-0 text-[10px] text-(--x-text-3)">프로젝트 인물에 저장됨</p><div class="mt-[8px] flex flex-col items-start gap-[8px]"><Button as="a" href="#screen-41" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">영상 @Image1로</Button></div></CardContent></Card><Card class="gap-0 py-0 w-[135px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="px-[12px] pt-[8px] pb-[12px]"><p class="text-[14px] font-medium">엄마</p><p class="mt-0 text-[10px] text-(--x-text-3)">프로젝트 인물에 저장됨</p><div class="mt-[8px] flex flex-col items-start gap-[8px]"><Button as="a" href="#screen-41" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">영상 @Image1로</Button></div></CardContent></Card><Card class="gap-0 py-0 w-[135px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="px-[12px] pt-[8px] pb-[12px]"><p class="text-[14px] font-medium">아들</p><p class="mt-0 text-[10px] text-(--x-text-3)">프로젝트 인물에 저장됨</p><div class="mt-[8px] flex flex-col items-start gap-[8px]"><Button as="a" href="#screen-41" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">영상 @Image1로</Button></div></CardContent></Card><Card class="gap-0 py-0 w-[135px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="px-[12px] pt-[8px] pb-[12px]"><p class="text-[14px] font-medium">아기</p><p class="mt-0 text-[10px] text-(--x-text-3)">프로젝트 인물에 저장됨</p><div class="mt-[8px] flex flex-col items-start gap-[8px]"><Button as="a" href="#screen-41" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">영상 @Image1로</Button></div></CardContent></Card>
+        <Card class="gap-0 py-0 w-[135px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="px-[12px] pt-[8px] pb-[12px]"><p class="text-[14px] font-medium">아빠</p><p class="mt-0 text-[11px] text-(--x-text-3)">프로젝트 인물에 저장됨</p><div class="mt-[8px] flex flex-col items-start gap-[8px]"><Button as="a" href="#screen-41" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 @Image1로</Button></div></CardContent></Card><Card class="gap-0 py-0 w-[135px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="px-[12px] pt-[8px] pb-[12px]"><p class="text-[14px] font-medium">엄마</p><p class="mt-0 text-[11px] text-(--x-text-3)">프로젝트 인물에 저장됨</p><div class="mt-[8px] flex flex-col items-start gap-[8px]"><Button as="a" href="#screen-41" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 @Image1로</Button></div></CardContent></Card><Card class="gap-0 py-0 w-[135px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="px-[12px] pt-[8px] pb-[12px]"><p class="text-[14px] font-medium">아들</p><p class="mt-0 text-[11px] text-(--x-text-3)">프로젝트 인물에 저장됨</p><div class="mt-[8px] flex flex-col items-start gap-[8px]"><Button as="a" href="#screen-41" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 @Image1로</Button></div></CardContent></Card><Card class="gap-0 py-0 w-[135px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="px-[12px] pt-[8px] pb-[12px]"><p class="text-[14px] font-medium">아기</p><p class="mt-0 text-[11px] text-(--x-text-3)">프로젝트 인물에 저장됨</p><div class="mt-[8px] flex flex-col items-start gap-[8px]"><Button as="a" href="#screen-41" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 @Image1로</Button></div></CardContent></Card>
       </div>
       </div>
       </div>

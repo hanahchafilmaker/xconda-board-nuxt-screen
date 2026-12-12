@@ -31,26 +31,26 @@ import { Globe } from '@lucide/vue'
   </header>
   <div class="flex h-[830px]">
 <aside class="flex w-[206px] shrink-0 flex-col gap-0.5 overflow-hidden border-r border-(--x-border) bg-(--x-panel) px-2.5 py-2.5">
-    <span class="px-2 pt-1.5 text-[10px] text-(--x-text-3)">메뉴 찾기</span>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">홈</span>
+    <span class="px-2 pt-1.5 text-[11px] text-(--x-text-3)">메뉴 찾기</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">홈</span>
     <Button as="a" href="#screen-03" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">홈</Button>
     <Button as="a" href="#screen-18" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">프로젝트<span class="ml-auto text-xs text-(--x-text-3)">29</span></Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">스튜디오</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">스튜디오</span>
     <Button as="a" href="#screen-06" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">어떻게 시작할까요?</Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">인물·공간 준비</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">인물·공간 준비</span>
     <Button as="a" href="#screen-09" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">Turn</Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</span>
     <Button as="a" href="#screen-41" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">Flex Board</Button>
     <Button as="a" href="#screen-42" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">Blocking Board</Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">이미지</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">이미지</span>
     <Button as="a" href="#screen-10" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">이미지 생성</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">이미지 업스케일</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">배경 지우기</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">옷 바꾸기</Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">영상</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">영상</span>
     <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-(--x-border) bg-white/[0.03]">영상 생성</Button>
     <Button as="a" href="#screen-16" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">립싱크</Button>
-    <span class="px-2 pt-2 text-[10px] text-(--x-text-3)">오디오 · 커뮤니티</span>
+    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">오디오 · 커뮤니티</span>
     <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">오디오</Button>
     <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">커뮤니티</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">전체 도구 보기</Button>
@@ -59,7 +59,7 @@ import { Globe } from '@lucide/vue'
     </div>
   </aside>
     <main class="flex min-w-0 flex-1 flex-col overflow-hidden px-7 pt-6">
-      <p class="text-[10px] text-(--x-text-3)">영상 / 영상 생성</p>
+      <p class="text-[11px] text-(--x-text-3)">영상 / 영상 생성</p>
       <h1 class="mt-2 text-xl font-medium text-(--x-text)">영상 생성</h1>
       <div class="mt-4 flex gap-5">
 <div class="flex w-[520px] shrink-0 flex-col overflow-hidden px-[20px] pt-[20px]">
@@ -80,18 +80,18 @@ import { Globe } from '@lucide/vue'
       <div class="mt-[8px] rounded-lg border border-(--x-border) bg-(--x-card) p-[12px]">
         <p class="text-[13px] leading-relaxed text-(--x-text)">화창한 아침, 가족이 집을 나와 SUV로 걸어간다. @Image1의 집과 @Image2의 차 실내를 이어서 보여 준다. 자연광을 유지하고 카메라는 고정한다.</p>
       </div>
-      <p class="mt-[8px] text-[10px] text-(--x-text-3)">작성한 프롬프트와 참조는 자동으로 저장돼요.</p>
+      <p class="mt-[8px] text-[11px] text-(--x-text-3)">작성한 프롬프트와 참조는 자동으로 저장돼요.</p>
       <div class="mt-[16px] flex flex-wrap gap-1.5">
         <span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1 text-[11px] text-(--x-text)">Draft</span>
         <span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1 text-[13px] text-(--x-text)">480p</span>
         <span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1 text-[13px] text-(--x-text)">16:9</span>
         <span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1 text-xs text-(--x-text)">5초</span>
-        <span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1 text-[10px] text-(--x-text)">소리 켬</span>
+        <span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1 text-[11px] text-(--x-text)">소리 켬</span>
       </div>
       <p class="mt-[16px] pl-3 text-[11px] text-(--x-text)">생성 전 점검</p>
       <p class="mt-1 pl-3 text-sm text-(--x-text)">필수 참조 이미지와 영상 길이가 설정됐어요.</p>
       <div class="mt-[16px] border-t border-(--x-border)"></div>
-      <p class="mt-[16px] text-[10px] text-(--x-text-3)">저장 위치 · 안3 가족 SUV 광고</p>
+      <p class="mt-[16px] text-[11px] text-(--x-text-3)">저장 위치 · 안3 가족 SUV 광고</p>
       <div class="mt-[16px]"><Button as="a" href="#screen-35" variant="outline" class="border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) h-[40px] w-full whitespace-nowrap">초안 만들기</Button></div>
     </div>
       <div class="flex min-w-0 flex-1 flex-col overflow-hidden pt-4">
@@ -106,7 +106,7 @@ import { Globe } from '@lucide/vue'
         <div class="h-[72px] w-[128px] shrink-0 rounded-lg border border-(--x-border) bg-(--x-card)"></div>
         <div class="min-w-0 flex-1">
           <p class="text-xs text-(--x-text)">G1 파트1 — SUV 앞 장면</p>
-          <p class="mt-1 text-[15px] text-(--x-text)">480p 초안 · 5초 · 16:9</p>
+          <p class="mt-1 text-[14px] text-(--x-text)">480p 초안 · 5초 · 16:9</p>
         </div>
         <span class="inline-flex h-[30px] shrink-0 items-center whitespace-nowrap rounded-full border border-(--x-brand) bg-(--x-brand) px-2 text-[11px] text-black">생성 완료</span>
       </div>

@@ -15,11 +15,11 @@ const layerRows = ref([
 ].map((name) => ({ name, visible: true })))
 </script>
 <template>
-<section id="mo-26" class="screen" data-title="26 모바일 · S-15 이미지 결과 편집 탭 (PC 11 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px">
+<section id="mo-26" class="screen" data-title="26 모바일 · S-15 이미지 결과 편집 탭 (PC 11 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md)">
 <div class="rounded-lg mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
-<strong class="ml-1 whitespace-nowrap text-[15px]">이미지 생성</strong>
+<strong class="ml-1 whitespace-nowrap text-[14px]">이미지 생성</strong>
 <span class="flex-1" />
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
 <a href="#mo-14" class="contents"><span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
@@ -42,8 +42,8 @@ const layerRows = ref([
 <Button as="a" href="#mo-15" variant="outline" class="mb-3 h-[32px] whitespace-nowrap border-(--x-border) bg-(--x-chip) text-[12px] text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">▶ 사용법 따라 하기</Button>
 <p class="mb-0 text-[12px] leading-relaxed text-(--x-text-3)">만들기 / 이미지 생성</p>
 <p class="mb-3 mt-1 text-[12px] leading-relaxed text-(--x-text-3)">thank-you-poster.png · 1K · 최대 출력 15장 · 텍스트 인식 켜짐 · 프롬프트 없음 · [입력 설정으로]</p>
-<h1 class="mb-0 text-[21px] font-extrabold tracking-[-0.3px]">이미지 생성</h1>
-<h2 class="mb-0 mt-1 text-[19px] font-extrabold tracking-[-0.3px]">레이어 분해 완료</h2>
+<h1 class="mb-0 text-[20px] font-extrabold tracking-[-0.3px]">이미지 생성</h1>
+<h2 class="mb-0 mt-1 text-[20px] font-extrabold tracking-[-0.3px]">레이어 분해 완료</h2>
 <p class="mb-0 mt-4 text-[13px]">모델</p>
 <p class="mb-0 mt-1 text-[12px] text-(--x-text-3)">전체 합성 · 선택 레이어 · 원본 · ✓ 선택 영역</p>
 <Button as="a" href="#mo-26" variant="outline" class="mt-2 h-[41px] w-full justify-start whitespace-normal border-(--x-border) bg-(--x-chip) text-[12px] text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">Seedream 5.5 · 4K UHD까지 · 참조 이미지 10장 · 레이어 분리 · New</Button>
@@ -114,14 +114,14 @@ const layerRows = ref([
 <h2 class="mb-3 mt-7 text-base font-bold">생성 기록 · 7개</h2>
 <div class="flex flex-col gap-3">
 <Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
-<div class="flex items-center gap-2"><strong class="text-[15px]">카드와 폰 1인칭</strong><span class="flex-1" /><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">정보</Button><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">편집</Button></div>
+<div class="flex items-center gap-2"><strong class="text-[14px]">카드와 폰 1인칭</strong><span class="flex-1" /><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">정보</Button><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">편집</Button></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">바로 적용 · 크레딧 없음</p>
 </Card>
 <Card class="gap-0 overflow-hidden rounded-2xl border-(--x-border) bg-(--x-card-muted) p-0 text-(--x-text) shadow-none">
 <img src="~/assets/img/1208/06ff73056ba8fc50521c60223ba914608b0dacf9.jpg" alt="회색 카드와 폰" class="h-[190px] w-full object-cover" loading="lazy">
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex items-center gap-2"><p class="m-0 text-[11px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">정보</Button><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">편집</Button></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">회색 카드와 폰</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">회색 카드와 폰</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedream 5.5 · 31자 · 오늘 10:05 시작 · 12초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진</p>
 <Button as="a" href="#mo-26" variant="outline" class="mt-2 h-[32px] whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">▼ 전체 프롬프트 보기</Button>
@@ -141,7 +141,7 @@ const layerRows = ref([
 <img src="~/assets/img/1208/90b3f03be8b6f7c762910752f3560c0e6dc3ace0.jpg" alt="집 앞 정면 2K" class="h-[190px] w-full object-cover" loading="lazy">
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex items-center gap-2"><p class="m-0 text-[11px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">정보</Button><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">편집</Button></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">집 앞 정면 2K</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Check :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">집 앞 정면 2K</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Check :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">GPT Image 2.5 Flare · 397자 · 11월 11일 10:41 시작 · 10초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Photorealistic exterior photograph, 16:9, eye leve</p>
 <Button as="a" href="#mo-26" variant="outline" class="mt-2 h-[32px] whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">▼ 전체 프롬프트 보기</Button>
@@ -161,7 +161,7 @@ const layerRows = ref([
 <img src="~/assets/img/1208/b0a045cd6383480c526572f4c3ed36598c50ac4d.jpg" alt="차 실내 전체" class="h-[190px] w-full object-cover" loading="lazy">
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex items-center gap-2"><p class="m-0 text-[11px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">정보</Button><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">편집</Button></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">차 실내 전체</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Check :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">차 실내 전체</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Check :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Nano Banana Pro · 445자 · 11월 11일 10:42 시작 · 11초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Photorealistic car interior, 16:9, 24 mm lens, see</p>
 <p class="mb-0 mt-1 text-[13px] leading-relaxed">. Beige leather seats, black dashboard, steering w</p>
@@ -182,7 +182,7 @@ const layerRows = ref([
 <img src="~/assets/img/1208/fc44887f3f7f72a7e5000ec52a9d48ee639ef132.jpg" alt="아기 카시트·쪽쪽이" class="h-[190px] w-full object-cover" loading="lazy">
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex items-center gap-2"><p class="m-0 text-[11px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">정보</Button><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">편집</Button></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">아기 카시트·쪽쪽이</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Check :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">아기 카시트·쪽쪽이</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Check :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedream 5.5 · 331자 · 11월 10일 10:43 시작 · 12초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Photorealistic close-up, 4:3, 50 mm lens. The grey</p>
 <p class="mb-0 mt-1 text-[13px] leading-relaxed">, shot from the open rear door. A light-blue pacif</p>
@@ -203,7 +203,7 @@ const layerRows = ref([
 <img src="~/assets/img/1208/f060d766a83cfa2d69749870a50667608bb4fdb3.jpg" alt="배너 배경(가로)" class="h-[190px] w-full object-cover" loading="lazy">
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex items-center gap-2"><p class="m-0 text-[11px] text-(--x-text-3)">2K · 2장</p><span class="flex-1" /><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">정보</Button><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">편집</Button></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">배너 배경(가로)</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">배너 배경(가로)</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedream 5.5 · 695자 · 11월 11일 10:41 시작 · 8초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p>
 <Button as="a" href="#mo-26" variant="outline" class="mt-2 h-[32px] whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">▼ 전체 프롬프트 보기</Button>
@@ -223,7 +223,7 @@ const layerRows = ref([
 <img src="~/assets/img/1208/eee1cab2182107935c4b3071fdbb618aa7a7c7f1.jpg" alt="배너 배경(세로)" class="h-[190px] w-full object-cover" loading="lazy">
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex items-center gap-2"><p class="m-0 text-[11px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">정보</Button><Button as="a" href="#mo-26" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">편집</Button></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">배너 배경(세로)</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">배너 배경(세로)</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedream 5.5 · 363자 · 11월 11일 10:42 시작 · 9초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Same scene as</p>
 <p class="mb-0 mt-1 text-[13px] leading-relaxed">, recomposed as a vertical 9:16 mobile banner. Kee</p>

@@ -4,11 +4,11 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Menu, Play } from '@lucide
 </script>
 
 <template>
-<section id="mo-24" class="screen" data-title="24 모바일 · S-36 캐릭터 시트(차기) (PC 07 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-24" class="screen" data-title="24 모바일 · S-36 캐릭터 시트(차기) (PC 07 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
-<strong class="ml-1 whitespace-nowrap text-[15px]">캐릭터 시트</strong>
+<strong class="ml-1 whitespace-nowrap text-[14px]">캐릭터 시트</strong>
 <span class="flex-1" />
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
 <a href="#mo-14" class="contents"><span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
@@ -30,7 +30,7 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Menu, Play } from '@lucide
 </details>
 <p class="mb-0 text-[12px] text-(--x-text-3)">스튜디오 / 이미지 생성 / 캐릭터 시트</p>
 <div class="mb-2 mt-2 flex items-center gap-2">
-<h1 class="text-[21px] font-extrabold tracking-[-0.3px]">캐릭터 시트</h1>
+<h1 class="text-[20px] font-extrabold tracking-[-0.3px]">캐릭터 시트</h1>
 <span class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">차기</span>
 </div>
 <p class="mb-0 mt-0 text-[13px] leading-relaxed text-(--x-text-3)">얼굴·의상·소품 사진으로 앞·옆·뒤 모습이 한 장에 담긴 캐릭터 시트를 만들어요. 만든 시</p>

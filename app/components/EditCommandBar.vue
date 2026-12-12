@@ -51,15 +51,15 @@ function run() {
 }
 .edit-command-input {
   flex: 1; min-width: 0; height: 40px; padding: 0 12px;
-  background: var(--x-card); border: 1px solid var(--x-border); border-radius: 10px;
+  background: var(--x-card); border: 1px solid var(--x-border); border-radius: var(--x-radius-md);
   color: var(--x-text); font-size: 13px; outline: none;
 }
 .edit-command-input::placeholder { color: var(--x-text-3); }
 .edit-command-input:focus-visible { border-color: var(--x-brand); box-shadow: 0 0 0 2px rgba(253, 203, 29, .25); }
 .edit-command-run {
-  flex: none; height: 40px; padding: 0 14px; border-radius: 10px; cursor: pointer;
+  flex: none; height: 40px; padding: 0 14px; border-radius: var(--x-radius-md); cursor: pointer;
   background: var(--x-elevated); border: 1px solid var(--x-border);
-  color: var(--x-text); font-size: 12.5px; font-weight: 700;
+  color: var(--x-text); font-size: 12px; font-weight: 700;
 }
 .edit-command-run:hover:not(:disabled) { border-color: var(--x-brand); color: var(--x-brand); }
 .edit-command-run:disabled { opacity: .45; cursor: not-allowed; }

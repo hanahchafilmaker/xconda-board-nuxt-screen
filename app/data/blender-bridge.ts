@@ -74,7 +74,7 @@ export interface BridgeScene {
 /** 프로토타입 42번 무대(도면 SVG)와 같은 배치의 목업 씬. 도면 40px = 1m, 방 7.5×5m. */
 export function buildPrototypeScene(): BridgeScene {
   const objects: BridgeObject[] = [
-    { id: 'person-a', name: '주인공 A', kind: 'person', position: [1.13, 4.13, 0.85], yawDeg: -50, size: [0.45, 0.3, 1.7], color: '#FDCB1D' },
+    { id: 'person-a', name: '주인공 A', kind: 'person', position: [1.13, 4.13, 0.85], yawDeg: -50, size: [0.45, 0.3, 1.7], color: '#fdcb1d' },
     { id: 'person-b', name: '상대 B', kind: 'person', position: [3.38, 2.45, 0.85], yawDeg: 130, size: [0.45, 0.3, 1.7], color: '#ececee' },
     { id: 'table', name: '테이블', kind: 'furniture', position: [3.75, 2.3, 0.38], yawDeg: 0, size: [2.5, 1.1, 0.75], color: '#3a3a42' },
     { id: 'sofa', name: '소파', kind: 'furniture', position: [1.38, 4.13, 0.4], yawDeg: 0, size: [1.75, 0.75, 0.8], color: '#3a3a42' },
