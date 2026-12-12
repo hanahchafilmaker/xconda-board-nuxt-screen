@@ -4,11 +4,11 @@ import { Clapperboard, Ellipsis, Folder, GraduationCap, House, Image as ImageIco
 </script>
 
 <template>
-<section id="mo-11" class="screen x-polish" data-title="11 모바일 · S-17 프로젝트(생성 기록)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-11" class="screen x-polish" data-title="11 모바일 · S-17 프로젝트(생성 기록)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex h-[69px] items-center gap-2 border-b border-(--x-elevated) px-3.5">
-<Button as="a" href="#mo-03" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[22px] text-(--x-text) hover:bg-transparent hover:text-(--x-text)">‹</Button>
-<strong class="ml-2 whitespace-nowrap text-[17px] font-bold tracking-[-0.2px]">프로젝트</strong>
+<Button as="a" href="#mo-03" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[20px] text-(--x-text) hover:bg-transparent hover:text-(--x-text)">‹</Button>
+<strong class="ml-2 whitespace-nowrap text-[16px] font-bold tracking-[-0.2px]">프로젝트</strong>
 <span class="flex-1" />
 <Button as="a" href="#mo-15" variant="ghost" aria-label="사용법" class="h-11 w-11 shrink-0 rounded-xl px-0 text-lg text-(--x-text) hover:bg-transparent hover:text-(--x-text)"><GraduationCap :size="18" /></Button>
 <span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-3 py-1.5 text-[13px]">✦ 52,587</span>

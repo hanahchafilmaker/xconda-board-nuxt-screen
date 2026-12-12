@@ -4,7 +4,7 @@ import BlockingBoardWorkbench from '~/components/blocking/BlockingBoardWorkbench
 </script>
 
 <template>
-<section id="mo-42" class="screen" data-title="42 모바일 · Blocking Board" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-42" class="screen" data-title="42 모바일 · Blocking Board" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
   <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-panel)">
     <BlockingBoardWorkbench device="mo" />
   </div>

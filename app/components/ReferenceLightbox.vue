@@ -311,14 +311,14 @@ function onPointerCancel(e) {
             :src="current.src"
             :alt="current.label"
             draggable="false"
-            class="max-h-[calc(100dvh-180px)] max-w-full select-none rounded-[10px] object-contain shadow-2xl"
+            class="max-h-[calc(100dvh-180px)] max-w-full select-none rounded-(--x-radius-md) object-contain shadow-2xl"
           >
           <div
             v-else
-            class="flex h-[min(480px,62dvh)] w-[min(680px,88vw)] flex-col items-center justify-center gap-4 rounded-[16px] border border-(--x-border) bg-(--x-card-muted) px-6 text-center shadow-2xl"
+            class="flex h-[min(480px,62dvh)] w-[min(680px,88vw)] flex-col items-center justify-center gap-4 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) px-6 text-center shadow-2xl"
           >
             <component :is="kindIcon" :size="72" :stroke-width="1.2" class="text-(--x-brand)" />
-            <p class="m-0 max-w-full break-words text-[22px] font-bold leading-snug">{{ current.label }}</p>
+            <p class="m-0 max-w-full break-words text-[20px] font-bold leading-snug">{{ current.label }}</p>
             <p class="m-0 text-[13px] text-(--x-text-3)">{{ current.kind }}</p>
           </div>
         </div>

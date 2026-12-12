@@ -76,21 +76,21 @@ async function copy() {
 <style scoped>
 .mcp-copy-row {
   display: flex; align-items: stretch; gap: 8px;
-  background: var(--x-bg); border: 1px solid var(--x-border); border-radius: 14px; padding: 6px;
+  background: var(--x-bg); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 6px;
 }
 .mcp-copy-input {
   flex: 1; min-width: 0; min-height: 44px; padding: 0 12px;
   background: transparent; border: 0; color: var(--x-brand);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
 }
-.mcp-copy-input:focus-visible { outline: 2px solid var(--x-brand); outline-offset: -2px; border-radius: 10px; }
+.mcp-copy-input:focus-visible { outline: 2px solid var(--x-brand); outline-offset: -2px; border-radius: var(--x-radius-md); }
 .mcp-copy-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; min-width: 88px; padding: 0 16px; border: 0; border-radius: 10px;
-  background: var(--x-brand); color: var(--x-on-brand); font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  min-height: 44px; min-width: 88px; padding: 0 16px; border: 0; border-radius: var(--x-radius-md);
+  background: var(--x-brand); color: var(--x-on-brand); font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
 .mcp-copy-btn:hover { background: var(--x-brand-hover); }
 .mcp-copy-btn:active { transform: translateY(1px); }
 .mcp-copy-btn:focus-visible { outline: 2px solid var(--x-white); outline-offset: 2px; }
-.mcp-copy-status { min-height: 20px; margin: 6px 2px 0; font-size: 12.5px; color: var(--x-text-2); }
+.mcp-copy-status { min-height: 20px; margin: 6px 2px 0; font-size: 12px; color: var(--x-text-2); }
 </style>

@@ -5,11 +5,11 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Menu, Play } from '@lucide
 const filter = ref('all')
 </script>
 <template>
-<section id="mo-27" class="screen" data-title="27 모바일 · 이미지 도구 (PC 12 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-27" class="screen" data-title="27 모바일 · 이미지 도구 (PC 12 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
-<strong class="ml-1 whitespace-nowrap text-[15px]">전체 도구</strong>
+<strong class="ml-1 whitespace-nowrap text-[14px]">전체 도구</strong>
 <span class="flex-1" />
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
 <a href="#mo-14" class="contents"><span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
@@ -30,7 +30,7 @@ const filter = ref('all')
 </div>
 </details>
 <p class="mb-0 text-[12px] text-(--x-text-3)">전체 도구</p>
-<h1 class="mb-0 mt-1 text-[21px] font-extrabold tracking-[-0.3px]">전체 도구</h1>
+<h1 class="mb-0 mt-1 text-[20px] font-extrabold tracking-[-0.3px]">전체 도구</h1>
 <p class="mb-0 mt-2 text-[13px] text-(--x-text-3)">22개 · 하고 싶은 일로 찾으세요</p>
 <Input type="search" placeholder="예: 얼굴, 4K, 각도, 립싱크" aria-label="예: 얼굴, 4K, 각도, 립싱크" class="mb-3 mt-4 h-11 rounded-xl border-(--x-border) bg-(--x-elevated) text-sm text-(--x-text) placeholder:text-(--x-text-3)" />
 <div class="mb-4 flex gap-1.5 overflow-x-auto pb-1">
@@ -42,38 +42,38 @@ const filter = ref('all')
 </div>
 <h2 class="mb-2 mt-7 text-base font-bold">스튜디오</h2>
 <div class="flex flex-col gap-2">
-<a href="#mo-41" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Flex Board" /><p class="mb-0 mt-1 text-[15px] font-bold">Flex Board</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">같은 인물·공간으로 컷마다 스토리보드</p></Card></a>
-<a href="#mo-42" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Blocking Board" /><p class="mb-0 mt-1 text-[15px] font-bold">Blocking Board</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">프롬프트로 3D 동선·카메라, Seedance로 바로</p></Card></a>
-<a href="#mo-04" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Turn" /><p class="mb-0 mt-1 text-[15px] font-bold">Turn</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">사진 1장으로 360° 가상 세트</p></Card></a>
+<a href="#mo-41" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Flex Board" /><p class="mb-0 mt-1 text-[14px] font-bold">Flex Board</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">같은 인물·공간으로 컷마다 스토리보드</p></Card></a>
+<a href="#mo-42" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Blocking Board" /><p class="mb-0 mt-1 text-[14px] font-bold">Blocking Board</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">프롬프트로 3D 동선·카메라, Seedance로 바로</p></Card></a>
+<a href="#mo-04" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Turn" /><p class="mb-0 mt-1 text-[14px] font-bold">Turn</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">사진 1장으로 360° 가상 세트</p></Card></a>
 </div>
 <h2 class="mb-2 mt-7 text-base font-bold">이미지</h2>
 <div class="flex flex-col gap-2">
-<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="이미지 생성" /><p class="mb-0 mt-1 text-[15px] font-bold">이미지 생성</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">Seedream 5.5 · GPT Image 2 · Nano Banana 등</p></Card></a>
-<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Director's Cut" /><p class="mb-0 mt-1 text-[15px] font-bold">Director's Cut</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">그림체 + 대본 → 9컷 스토리보드</p></Card></a>
-<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Art Director Pro" /><p class="mb-0 mt-1 text-[15px] font-bold">Art Director Pro</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">이미지 1장에서 키프레임 6장</p></Card></a>
-<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="SceneSnap" /><p class="mb-0 mt-1 text-[15px] font-bold">SceneSnap</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">모든 컷에서 같은 인물</p></Card></a>
-<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="YouTube Ref" /><p class="mb-0 mt-1 text-[15px] font-bold">YouTube Ref</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">유튜브 영상의 느낌으로 스토리보드</p></Card></a>
-<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Director's Sequence" /><p class="mb-0 mt-1 text-[15px] font-bold">Director's Sequence</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">키프레임 + 줄거리 → 8장면</p></Card></a>
-<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Face Swap" /><p class="mb-0 mt-1 text-[15px] font-bold">Face Swap</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">원래 얼굴을 다른 얼굴로 정확히</p></Card></a>
-<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Expression Transformer" /><p class="mb-0 mt-1 text-[15px] font-bold">Expression Transformer</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">표정·시점·크기를 바꿔요</p></Card></a>
-<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="ClothSwap" /><p class="mb-0 mt-1 text-[15px] font-bold">ClothSwap</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">옷 부분을 칠하면 참고 옷으로</p></Card></a>
-<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="이미지 업스케일" /><p class="mb-0 mt-1 text-[15px] font-bold">이미지 업스케일</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">저화질 사진 → 4K (Topaz)</p></Card></a>
-<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="배경 지우기" /><p class="mb-0 mt-1 text-[15px] font-bold">배경 지우기</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">인물만 남기고 배경은 투명하게</p></Card></a>
-<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="CineGrade · AI 색보정" /><p class="mb-0 mt-1 text-[15px] font-bold">CineGrade · AI 색보정</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">영화 장면의 색을 AI가 그대로</p></Card></a>
-<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Cinematic Image Blender" /><p class="mb-0 mt-1 text-[15px] font-bold">Cinematic Image Blender</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">인물 + 배경 합치기</p></Card></a>
-<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Auto Angle Generator" /><p class="mb-0 mt-1 text-[15px] font-bold">Auto Angle Generator</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">이미지 1장에서 최대 34각도</p></Card></a>
-<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="SpinAngle" /><p class="mb-0 mt-1 text-[15px] font-bold">SpinAngle</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">원 위에서 카메라 자리 고르기</p></Card></a>
-<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Arrow View" /><p class="mb-0 mt-1 text-[15px] font-bold">Arrow View</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">화살표를 그리면 그 시점으로</p></Card></a>
+<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="이미지 생성" /><p class="mb-0 mt-1 text-[14px] font-bold">이미지 생성</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">Seedream 5.5 · GPT Image 2 · Nano Banana 등</p></Card></a>
+<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Director's Cut" /><p class="mb-0 mt-1 text-[14px] font-bold">Director's Cut</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">그림체 + 대본 → 9컷 스토리보드</p></Card></a>
+<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Art Director Pro" /><p class="mb-0 mt-1 text-[14px] font-bold">Art Director Pro</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">이미지 1장에서 키프레임 6장</p></Card></a>
+<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="SceneSnap" /><p class="mb-0 mt-1 text-[14px] font-bold">SceneSnap</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">모든 컷에서 같은 인물</p></Card></a>
+<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="YouTube Ref" /><p class="mb-0 mt-1 text-[14px] font-bold">YouTube Ref</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">유튜브 영상의 느낌으로 스토리보드</p></Card></a>
+<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Director's Sequence" /><p class="mb-0 mt-1 text-[14px] font-bold">Director's Sequence</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">키프레임 + 줄거리 → 8장면</p></Card></a>
+<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Face Swap" /><p class="mb-0 mt-1 text-[14px] font-bold">Face Swap</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">원래 얼굴을 다른 얼굴로 정확히</p></Card></a>
+<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Expression Transformer" /><p class="mb-0 mt-1 text-[14px] font-bold">Expression Transformer</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">표정·시점·크기를 바꿔요</p></Card></a>
+<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="ClothSwap" /><p class="mb-0 mt-1 text-[14px] font-bold">ClothSwap</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">옷 부분을 칠하면 참고 옷으로</p></Card></a>
+<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="이미지 업스케일" /><p class="mb-0 mt-1 text-[14px] font-bold">이미지 업스케일</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">저화질 사진 → 4K (Topaz)</p></Card></a>
+<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="배경 지우기" /><p class="mb-0 mt-1 text-[14px] font-bold">배경 지우기</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">인물만 남기고 배경은 투명하게</p></Card></a>
+<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="CineGrade · AI 색보정" /><p class="mb-0 mt-1 text-[14px] font-bold">CineGrade · AI 색보정</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">영화 장면의 색을 AI가 그대로</p></Card></a>
+<a href="#mo-05" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Cinematic Image Blender" /><p class="mb-0 mt-1 text-[14px] font-bold">Cinematic Image Blender</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">인물 + 배경 합치기</p></Card></a>
+<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Auto Angle Generator" /><p class="mb-0 mt-1 text-[14px] font-bold">Auto Angle Generator</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">이미지 1장에서 최대 34각도</p></Card></a>
+<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="SpinAngle" /><p class="mb-0 mt-1 text-[14px] font-bold">SpinAngle</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">원 위에서 카메라 자리 고르기</p></Card></a>
+<a href="#mo-26" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Arrow View" /><p class="mb-0 mt-1 text-[14px] font-bold">Arrow View</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">화살표를 그리면 그 시점으로</p></Card></a>
 </div>
 <h2 class="mb-2 mt-7 text-base font-bold">영상</h2>
 <div class="flex flex-col gap-2">
-<a href="#mo-06" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="영상 생성" /><p class="mb-0 mt-1 text-[15px] font-bold">영상 생성</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">Seedance 2.5 · Kling 4.0 · Veo 3.1 등</p></Card></a>
-<a href="#mo-09" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Lip Sync" /><p class="mb-0 mt-1 text-[15px] font-bold">Lip Sync</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">어떤 목소리에도 입 모양 맞추기</p></Card></a>
+<a href="#mo-06" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="영상 생성" /><p class="mb-0 mt-1 text-[14px] font-bold">영상 생성</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">Seedance 2.5 · Kling 4.0 · Veo 3.1 등</p></Card></a>
+<a href="#mo-09" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="Lip Sync" /><p class="mb-0 mt-1 text-[14px] font-bold">Lip Sync</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">어떤 목소리에도 입 모양 맞추기</p></Card></a>
 
 </div>
 <h2 class="mb-2 mt-7 text-base font-bold">오디오</h2>
 <div class="flex flex-col gap-2">
-<a href="#mo-10" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="SeedAudio" /><p class="mb-0 mt-1 text-[15px] font-bold">SeedAudio</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">스튜디오 · 보이스 · 드라마 · 템플릿</p></Card></a>
+<a href="#mo-10" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none"><ToolIcon tool="SeedAudio" /><p class="mb-0 mt-1 text-[14px] font-bold">SeedAudio</p><p class="mb-0 mt-1 text-[13px] text-(--x-text-3)">스튜디오 · 보이스 · 드라마 · 템플릿</p></Card></a>
 </div>
 </main>
 <nav class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 pb-2 pt-[8px]">

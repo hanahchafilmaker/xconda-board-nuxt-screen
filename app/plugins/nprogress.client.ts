@@ -1,4 +1,4 @@
-// 화면 전환 진행 바(NProgress) — 노랑 #fdcb1d.
+// 화면 전환 진행 바(NProgress) — 노랑 var(--x-brand).
 // /service는 쿼리(s·device·lang)만 바뀌는 전환이라 라우터 가드로 잡는다.
 // 전환이 즉시 끝나는 프로토타입에서도 바가 눈에 보이게 최소 표시 시간을 둔다.
 import NProgress from 'nprogress'
@@ -17,12 +17,12 @@ export default defineNuxtPlugin(() => {
   style.textContent = `
     #nprogress { pointer-events: none; }
     #nprogress .bar {
-      background: #fdcb1d !important;
+      background: var(--x-brand) !important;
       height: 3px !important;
       z-index: 9999 !important;
     }
     #nprogress .peg {
-      box-shadow: 0 0 10px #fdcb1d, 0 0 5px #fdcb1d !important;
+      box-shadow: 0 0 10px var(--x-brand), 0 0 5px var(--x-brand) !important;
     }
     @media (prefers-reduced-motion: reduce) {
       #nprogress .bar { transition: none !important; }

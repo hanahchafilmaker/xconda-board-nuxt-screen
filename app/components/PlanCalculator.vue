@@ -67,11 +67,11 @@ watch(plan, (p) => { recommended.value = p ? p.name : 'Enterprise' }, { immediat
           block
           :color="resolution === r.value ? 'primary' : 'neutral'"
           :variant="resolution === r.value ? 'solid' : 'outline'"
-          class="h-11 min-w-0 flex-1 flex-col gap-0 whitespace-nowrap rounded-[10px] px-1 text-[13px] leading-tight"
+          class="h-11 min-w-0 flex-1 flex-col gap-0 whitespace-nowrap rounded-(--x-radius-md) px-1 text-[13px] leading-tight"
           :class="resolution === r.value ? 'font-bold text-black hover:bg-(--x-brand) active:bg-(--x-brand)' : 'bg-(--x-elevated) text-(--x-text-2) ring-(--x-border) hover:bg-(--x-chip) hover:text-(--x-text)'"
           @click="resolution = r.value"
         >
-          {{ r.label }} <span class="text-[10px] font-medium">초당 {{ r.rate }}cr</span>
+          {{ r.label }} <span class="text-[11px] font-medium">초당 {{ r.rate }}cr</span>
         </UButton>
       </div>
     </div>

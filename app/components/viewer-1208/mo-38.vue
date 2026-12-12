@@ -24,11 +24,11 @@ const planTab = ref('sub')
 const showFail = ref(true)
 </script>
 <template>
-<section id="mo-38" class="screen" data-title="38 모바일 · S-04 결제 — 승인 실패 (PC 37 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px">
+<section id="mo-38" class="screen" data-title="38 모바일 · S-04 결제 — 승인 실패 (PC 37 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md)">
 <div class="relative rounded-lg mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
-<Button as="a" href="#mo-12" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[22px] text-(--x-text) hover:bg-transparent hover:text-(--x-text)">‹</Button>
-<strong class="whitespace-nowrap text-[15px]">요금제</strong>
+<Button as="a" href="#mo-12" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[20px] text-(--x-text) hover:bg-transparent hover:text-(--x-text)">‹</Button>
+<strong class="whitespace-nowrap text-[14px]">요금제</strong>
 <span class="flex-1" />
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-3 py-1.5 text-[13px]"><strong>개인 ✦ 52,587</strong> <span class="text-(--x-text-2)">크레딧</span></span></a>
@@ -48,14 +48,14 @@ const showFail = ref(true)
 <p class="m-0 text-[12px] leading-6 text-(--x-text-3)">전체 도구 보기 · « 메뉴 접기</p>
 </div>
 </details>
-<h1 class="text-[22px] font-extrabold tracking-[-0.3px]">요금제</h1>
-<p class="mb-1.5 mt-1 text-[15px] font-medium">모든 기능을 하나의 구독으로</p>
+<h1 class="text-[20px] font-extrabold tracking-[-0.3px]">요금제</h1>
+<p class="mb-1.5 mt-1 text-[14px] font-medium">모든 기능을 하나의 구독으로</p>
 <p class="mb-4 text-[13px] leading-relaxed text-(--x-text-3)">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
 <div role="tablist" aria-label="결제 주기" class="mb-2 flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
 <Button @click="billing = 'monthly'" role="tab" :aria-selected="billing === 'monthly'" :class="billing === 'monthly' ? 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-0 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90' : 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-transparent px-0 text-[13px] text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text-2)'">월간 결제</Button>
 <Button @click="billing = 'yearly'" variant="ghost" role="tab" :aria-selected="billing === 'yearly'" :class="billing === 'yearly' ? 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-0 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90' : 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-transparent px-0 text-[13px] text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text-2)'">연간 결제</Button>
 </div>
-<p class="mb-4 text-[12.5px] text-(--x-text-3)">연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)</p>
+<p class="mb-4 text-[12px] text-(--x-text-3)">연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)</p>
 <div role="tablist" aria-label="요금제 종류" class="mb-4 flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
 <Button @click="planTab = 'sub'" role="tab" :aria-selected="planTab === 'sub'" :class="planTab === 'sub' ? 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-0 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90' : 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-transparent px-0 text-[13px] text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text-2)'">구독</Button>
 <Button @click="planTab = 'pack'" variant="ghost" role="tab" :aria-selected="planTab === 'pack'" :class="planTab === 'pack' ? 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-0 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90' : 'h-10 flex-1 whitespace-nowrap rounded-(--x-radius-md) bg-transparent px-0 text-[13px] text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text-2)'">크레딧 팩</Button>
@@ -63,11 +63,11 @@ const showFail = ref(true)
 <div v-show="planTab === 'sub'">
 <Card v-for="p in plans" :key="p.name" class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-4 text-(--x-text) shadow-none" :class="[p.popular ? 'border-(--x-brand)' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
 <div class="flex items-center justify-between">
-<strong class="text-[15px]">{{ p.name }}</strong>
+<strong class="text-[14px]">{{ p.name }}</strong>
 <span v-if="p.popular" class="whitespace-nowrap rounded-full bg-(--x-brand) px-2.5 py-1 text-[11px] font-bold text-black">가장 많이 고름</span>
 </div>
 <p class="mb-0.5 mt-2 text-[20px] font-extrabold">₩{{ fmt(billing === 'yearly' ? p.price * 12 : p.price) }} <span class="text-[13px] font-normal text-(--x-text-3)">{{ billing === 'yearly' ? '/년' : '/월' }}</span></p>
-<p class="m-0 text-[12.5px] text-(--x-text-3)">부가세 포함</p>
+<p class="m-0 text-[12px] text-(--x-text-3)">부가세 포함</p>
 <p class="mb-3 mt-2 text-sm font-medium">매달 {{ fmt(p.credits) }} 크레딧</p>
 <div class="space-y-2 border-t border-(--x-border) pt-3 text-[13px] text-(--x-text-3)">
 <p class="m-0 flex justify-between"><span>Seedance 2.5 · 480p</span><strong class="text-(--x-text)">약 {{ fmt(secs(p.credits, 41)) }}초</strong></p>
@@ -79,25 +79,25 @@ const showFail = ref(true)
 </div>
 <div v-show="planTab === 'pack'">
 <Card v-for="p in packs" :key="p.name" class="mb-3 gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
-<strong class="text-[15px]">{{ p.name }}</strong>
+<strong class="text-[14px]">{{ p.name }}</strong>
 <p class="mb-0.5 mt-2 text-[20px] font-extrabold">₩{{ fmt(p.price) }}</p>
-<p class="m-0 text-[12.5px] text-(--x-text-3)">부가세 포함</p>
+<p class="m-0 text-[12px] text-(--x-text-3)">부가세 포함</p>
 <p class="mb-3 mt-2 text-sm font-medium">{{ fmt(p.credits) }} 크레딧</p>
 <div class="space-y-2 border-t border-(--x-border) pt-3 text-[13px] text-(--x-text-3)">
 <p class="m-0 flex justify-between"><span>Seedance 2.5 · 1080p</span><strong class="text-(--x-text)">약 {{ fmt(secs(p.credits, 226)) }}초</strong></p>
 </div>
 <Button as="a" href="#mo-29" class="mt-4 h-[41px] w-full justify-center whitespace-nowrap bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90">구매하기</Button>
 </Card>
-<p class="mb-6 text-[12.5px] leading-relaxed text-(--x-text-3)">크레딧 팩은 구매일로부터 1년 동안 쓸 수 있어요. 오래된 크레딧부터 차감돼요. 조직은 크레딧 팩을 직접 구매할 수 없고, 개인이 구매해 조직 워크스페이스로 할당하는 방식으로만 쓸 수 있어요.</p>
+<p class="mb-6 text-[12px] leading-relaxed text-(--x-text-3)">크레딧 팩은 구매일로부터 1년 동안 쓸 수 있어요. 오래된 크레딧부터 차감돼요. 조직은 크레딧 팩을 직접 구매할 수 없고, 개인이 구매해 조직 워크스페이스로 할당하는 방식으로만 쓸 수 있어요.</p>
 </div>
-<p class="mb-1 text-[12.5px] leading-relaxed text-(--x-text-3)">카드의 양은 크레딧을 그 기능에만 다 썼을 때의 예상치예요(Seedance는 1080p 기준). 실제 차감은 생성 화면에 표시돼요.</p>
-<p class="mb-6 text-[12.5px] leading-relaxed text-(--x-text-3)">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
+<p class="mb-1 text-[12px] leading-relaxed text-(--x-text-3)">카드의 양은 크레딧을 그 기능에만 다 썼을 때의 예상치예요(Seedance는 1080p 기준). 실제 차감은 생성 화면에 표시돼요.</p>
+<p class="mb-6 text-[12px] leading-relaxed text-(--x-text-3)">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
 <PlanCalculator v-model:recommended="recommended" class="mb-6" />
-<p class="mb-6 text-[12.5px] leading-relaxed text-(--x-text-3)">위 카드에 「내 사용량에 맞음」이 표시돼요. 480p 초안으로 먼저 확인하면 1080p를 아낄 수 있어요.</p>
-<h2 class="mb-1.5 text-[17px] font-bold">워크스페이스</h2>
+<p class="mb-6 text-[12px] leading-relaxed text-(--x-text-3)">위 카드에 「내 사용량에 맞음」이 표시돼요. 480p 초안으로 먼저 확인하면 1080p를 아낄 수 있어요.</p>
+<h2 class="mb-1.5 text-[16px] font-bold">워크스페이스</h2>
 <p class="mb-4 text-[13px] leading-relaxed text-(--x-text-3)">팀과 함께 쓰는 작업 공간이에요. 조직 구독(연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급)과 Enterprise에서 쓸 수 있어요.</p>
 <Card class="mb-3 gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
-<strong class="text-[15px]">개인 구독</strong>
+<strong class="text-[14px]">개인 구독</strong>
 <p class="mb-3 mt-1 text-[13px] text-(--x-text-3)">Lite · 워크스페이스 없음</p>
 <div class="space-y-2 text-[13px]">
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">워크스페이스 인원(본인 포함)</span><strong>1</strong></p>
@@ -112,7 +112,7 @@ const showFail = ref(true)
 </div>
 </Card>
 <Card class="mb-3 gap-0 rounded-2xl border-(--x-brand)/40 bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
-<strong class="text-[15px]">조직 구독</strong>
+<strong class="text-[14px]">조직 구독</strong>
 <p class="mb-3 mt-1 text-[13px] text-(--x-text-3)">Plus · 연간 계약 · 연 1회 일시불</p>
 <div class="space-y-2 text-[13px]">
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">워크스페이스 인원(본인 포함)</span><strong class="text-right">Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</strong></p>
@@ -127,7 +127,7 @@ const showFail = ref(true)
 </div>
 </Card>
 <Card class="mb-3 gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
-<strong class="text-[15px]">Enterprise</strong>
+<strong class="text-[14px]">Enterprise</strong>
 <p class="mb-3 mt-1 text-[13px] text-(--x-text-3)">신청 후 심사</p>
 <div class="space-y-2 text-[13px]">
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">워크스페이스 인원(본인 포함)</span><strong>무제한</strong></p>
@@ -142,12 +142,12 @@ const showFail = ref(true)
 </div>
 <Button as="a" href="#mo-46" variant="outline" class="mt-4 h-[32px] w-full justify-center whitespace-nowrap border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">이용 신청</Button>
 </Card>
-<p class="mb-6 text-[12.5px] leading-relaxed text-(--x-text-3)">Enterprise는 멤버 수와 생성 크레딧을 따로 정해요. 신청하면 심사 후 안내해 드려요.</p>
-<h2 class="mb-1.5 text-[17px] font-bold">기능별 단가</h2>
+<p class="mb-6 text-[12px] leading-relaxed text-(--x-text-3)">Enterprise는 멤버 수와 생성 크레딧을 따로 정해요. 신청하면 심사 후 안내해 드려요.</p>
+<h2 class="mb-1.5 text-[16px] font-bold">기능별 단가</h2>
 <p class="mb-4 text-[13px] leading-relaxed text-(--x-text-3)">Seedance 영상 길이별 차감 크레딧이에요.</p>
 <p class="mb-2 text-[12px] text-(--x-text-3)">해상도</p>
 <Card class="mb-2 gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
-<strong class="text-[15px]">480p</strong>
+<strong class="text-[14px]">480p</strong>
 <div class="mt-2 space-y-2 text-[13px]">
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">1초</span><strong>41</strong></p>
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">5초</span><strong>205</strong></p>
@@ -157,7 +157,7 @@ const showFail = ref(true)
 </div>
 </Card>
 <Card class="mb-2 gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
-<strong class="text-[15px]">720p</strong>
+<strong class="text-[14px]">720p</strong>
 <div class="mt-2 space-y-2 text-[13px]">
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">1초</span><strong>92</strong></p>
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">5초</span><strong>460</strong></p>
@@ -167,7 +167,7 @@ const showFail = ref(true)
 </div>
 </Card>
 <Card class="mb-3 gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
-<strong class="text-[15px]">1080p</strong>
+<strong class="text-[14px]">1080p</strong>
 <div class="mt-2 space-y-2 text-[13px]">
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">1초</span><strong>226</strong></p>
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">5초</span><strong>1,130</strong></p>
@@ -176,8 +176,8 @@ const showFail = ref(true)
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">영상 레퍼런스 입력 시 1초</span><strong>135</strong></p>
 </div>
 </Card>
-<p class="mb-6 text-[12.5px] leading-relaxed text-(--x-text-3)">영상 레퍼런스를 넣으면 할인 단가가 출력 영상 길이에 적용돼요. 가격이 바뀌면 적용일 전에 미리 알려 드려요.</p>
-<h2 class="mb-3 text-[17px] font-bold">자주 묻는 것</h2>
+<p class="mb-6 text-[12px] leading-relaxed text-(--x-text-3)">영상 레퍼런스를 넣으면 할인 단가가 출력 영상 길이에 적용돼요. 가격이 바뀌면 적용일 전에 미리 알려 드려요.</p>
+<h2 class="mb-3 text-[16px] font-bold">자주 묻는 것</h2>
 <details class="border-b border-(--x-border) py-3" open>
 <summary class="tree-summary cursor-pointer text-sm font-bold leading-relaxed">남은 크레딧은 다음 달로 넘어가나요?</summary>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-3)">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩은 구매일로부터 1년 동안 쓸 수 있고, 조직 구독 크레딧은 지급일부터 1년 동안 이월돼요.</p>
@@ -210,7 +210,7 @@ const showFail = ref(true)
 <Card role="dialog" aria-modal="true" aria-label="결제를 승인하지 못했어요" class="x-modal sticky top-4 w-full gap-0 rounded-b-none rounded-t-(--x-radius-lg) border-(--x-border) bg-(--x-card) p-5 text-(--x-text) shadow-none">
 <CardHeader class="p-0">
 <div class="flex items-start justify-between gap-3">
-<CardTitle class="text-[19px] leading-snug text-(--x-text)">결제를 승인하지 못했어요</CardTitle>
+<CardTitle class="text-[20px] leading-snug text-(--x-text)">결제를 승인하지 못했어요</CardTitle>
 <Button @click="showFail = false" variant="outline" aria-label="닫기" class="h-[41px] w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">닫기</Button>
 </div>
 <CardDescription class="mt-2 text-[14px] text-(--x-text-3)"><span class="font-bold text-(--x-error)">카드 승인 거절</span><br>카드 정보나 결제 한도를 확인한 뒤 다시 결제해 주세요.</CardDescription>

@@ -36,29 +36,29 @@ const sidebarCollapsed = ref(false)
   <div class="flex" style="height:830px">
   <aside v-show="!sidebarCollapsed" class="flex w-[206px] shrink-0 flex-col gap-0 overflow-y-auto px-2.5 py-3">
     <Input placeholder="메뉴 찾기" aria-label="메뉴 찾기" class="h-[33px] shrink-0 border-(--x-border) bg-white/[0.03] text-[11px] text-(--x-text) placeholder:text-(--x-text-3)" />
-    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">홈</p>
+    <p class="shrink-0 px-2 text-[11px] text-(--x-text-3)">홈</p>
     <Button as="a" href="#screen-03" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">홈</Button>
     <Button as="a" href="#screen-18" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">프로젝트<span class="ml-auto text-[12px] text-(--x-text-3)">29</span></Button>
-    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">스튜디오</p>
+    <p class="shrink-0 px-2 text-[11px] text-(--x-text-3)">스튜디오</p>
     <Button as="a" href="#screen-06" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">어떻게 시작할까요?</Button>
-    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">인물·공간 준비</p>
+    <p class="shrink-0 px-2 text-[11px] text-(--x-text-3)">인물·공간 준비</p>
     <Button as="a" href="#screen-09" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Turn</Button>
-    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</p>
+    <p class="shrink-0 px-2 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</p>
     <Button as="a" href="#screen-41" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Flex Board</Button>
     <Button as="a" href="#screen-42" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Blocking Board</Button>
-    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">이미지</p>
+    <p class="shrink-0 px-2 text-[11px] text-(--x-text-3)">이미지</p>
     <Button as="a" href="#screen-10" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">이미지 생성</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">이미지 업스케일</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">배경 지우기</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">옷 바꾸기</Button>
-    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">영상</p>
+    <p class="shrink-0 px-2 text-[11px] text-(--x-text-3)">영상</p>
     <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">영상 생성</Button>
     <Button as="a" href="#screen-16" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">립싱크</Button>
-    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">오디오 · 커뮤니티</p>
+    <p class="shrink-0 px-2 text-[11px] text-(--x-text-3)">오디오 · 커뮤니티</p>
     <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">커뮤니티</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">전체 도구 보기</Button>
-    <Button variant="ghost" class="mt-auto h-[37px] w-full shrink-0 justify-start px-3 text-[10px] font-normal text-(--x-text)" @click="sidebarCollapsed = !sidebarCollapsed">« 메뉴 접기</Button>
+    <Button variant="ghost" class="mt-auto h-[37px] w-full shrink-0 justify-start px-3 text-[11px] font-normal text-(--x-text)" @click="sidebarCollapsed = !sidebarCollapsed">« 메뉴 접기</Button>
   </aside>
   <button v-show="sidebarCollapsed" @click="sidebarCollapsed = false" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-[14px] text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
   <div class="min-w-0 flex-1 overflow-y-auto px-[56px] pt-[24px] pb-4">
@@ -83,7 +83,7 @@ const sidebarCollapsed = ref(false)
         <AudioWavePlayer />
       </Card>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <Button as="a" href="#screen-16" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">영상 › 립싱크로 가기 →</Button>
+        <Button as="a" href="#screen-16" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">영상 › 립싱크로 가기 →</Button>
       </div>
     </div>
   </div>

@@ -20,7 +20,7 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Play } from '@lucide/vue'
 }
 .mcp-bottomnav a {
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 52px; border-radius: 10px; color: var(--x-text-2); font-size: 11.5px; font-weight: 600; text-decoration: none;
+  min-height: 52px; border-radius: var(--x-radius-md); color: var(--x-text-2); font-size: 11px; font-weight: 600; text-decoration: none;
 }
 .mcp-bottomnav a.on { color: var(--x-brand); }
 .mcp-bottomnav a:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }

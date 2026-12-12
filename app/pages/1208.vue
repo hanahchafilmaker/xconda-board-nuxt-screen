@@ -498,7 +498,7 @@ function onPanelKey(e: KeyboardEvent) {
 .handoff .screen-wrap { width: 100%; overflow-x: auto; padding: 24px 0 32px; border-top: 1px solid var(--x-border); }
 .handoff .screen-label-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; cursor: pointer; }
 .handoff .screen-label { font-size: 13px; color: var(--x-text-3); margin: 0; flex: 1; min-width: 0; }
-.handoff .zoom-btn { flex-shrink: 0; background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border); border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.handoff .zoom-btn { flex-shrink: 0; background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border); border-radius: var(--x-radius-sm); padding: 4px 10px; font-size: 12px; cursor: pointer; }
 .handoff .zoom-btn:hover { border-color: var(--x-brand); color: var(--x-brand); }
 /* Panzoom "크게 보기" 오버레이 */
 .zoom-overlay { position: fixed; inset: 0; background: var(--x-black); z-index: 120; display: flex; flex-direction: column; cursor: pointer; }
@@ -506,7 +506,7 @@ function onPanelKey(e: KeyboardEvent) {
 .zoom-title { font-size: 14px; font-weight: 600; color: var(--x-text); margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .zoom-scale { font-size: 13px; color: var(--x-brand); margin: 0; flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .zoom-head-btns { display: flex; gap: 6px; flex-shrink: 0; }
-.zoom-mini { background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border); border-radius: 6px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
+.zoom-mini { background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border); border-radius: var(--x-radius-sm); padding: 5px 9px; font-size: 12px; cursor: pointer; }
 .zoom-mini:hover { border-color: var(--x-brand); color: var(--x-brand); }
 .zoom-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
 .zoom-frame { flex-shrink: 0; background: var(--x-panel); }
@@ -518,7 +518,7 @@ function onPanelKey(e: KeyboardEvent) {
 /* 레이지 렌더링 플레이스홀더: 뷰포트 밖 화면은 높이를 확보한 빈 박스로만 둔다.
    높이는 첫 렌더 후 측정한 래퍼 높이를 캐시해서 재사용하고, 측정 전에는
    프레임 높이 × zoom 스케일 + 래퍼 크롬으로 추정한다 (JS placeholderHeight). */
-.handoff .screen-placeholder { background: var(--x-card-muted); border: 1px dashed var(--x-border); border-radius: 8px; }
+.handoff .screen-placeholder { background: var(--x-card-muted); border: 1px dashed var(--x-border); border-radius: var(--x-radius-md); }
 /* 480px 이하(폰): .handoff 좌우 패딩을 0으로 줄여서 390px 모바일 프레임이
    뷰포트에 딱 맞게 scale 1로 들어가게 한다. 제목·라벨만 좌우 여백을 둔다. */
 @media (max-width: 480px) {

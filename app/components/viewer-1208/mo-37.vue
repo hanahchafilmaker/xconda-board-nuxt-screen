@@ -4,11 +4,11 @@ import { Clapperboard, Ellipsis, Folder, House, Image as ImageIcon, Menu } from 
 </script>
 
 <template>
-<section id="mo-37" class="screen" data-title="37 모바일 · S-16 영상 생성 — 최종 생성 크레딧 부족 (PC 36 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-37" class="screen" data-title="37 모바일 · S-16 영상 생성 — 최종 생성 크레딧 부족 (PC 36 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
-<Button as="a" href="#mo-06" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[22px] text-(--x-text) hover:bg-transparent hover:text-(--x-text)">‹</Button>
-<strong class="whitespace-nowrap text-[15px]">영상 생성</strong>
+<Button as="a" href="#mo-06" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[20px] text-(--x-text) hover:bg-transparent hover:text-(--x-text)">‹</Button>
+<strong class="whitespace-nowrap text-[14px]">영상 생성</strong>
 <span class="flex-1" />
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-3 py-1.5 text-[13px]"><strong>✦ 1,200</strong> <span class="text-(--x-text-2)">크레딧</span></span></a>
@@ -43,9 +43,9 @@ import { Clapperboard, Ellipsis, Folder, House, Image as ImageIcon, Menu } from 
 </div>
 <strong class="text-sm">프롬프트</strong>
 <Card class="mt-2 gap-0 rounded-xl border-(--x-border) bg-(--x-card-muted) p-3.5 text-(--x-text) shadow-none">
-<p class="m-0 text-[13.5px] leading-relaxed">화창한 아침, 가족이 집을 나와 SUV로 걸어간다. @Image1의 집과 @Image2의 차 실내를 이어서 보여 준다. 자연광을 유지하고 카메라는 고정한다.</p>
+<p class="m-0 text-[13px] leading-relaxed">화창한 아침, 가족이 집을 나와 SUV로 걸어간다. @Image1의 집과 @Image2의 차 실내를 이어서 보여 준다. 자연광을 유지하고 카메라는 고정한다.</p>
 </Card>
-<p class="mb-4 mt-2 text-[12.5px] text-(--x-text-3)">작성한 프롬프트와 참조는 자동으로 저장돼요.</p>
+<p class="mb-4 mt-2 text-[12px] text-(--x-text-3)">작성한 프롬프트와 참조는 자동으로 저장돼요.</p>
 <div class="mb-4 flex flex-wrap gap-1.5">
 <span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[13px]">Draft</span>
 <span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[13px]">480p</span>
@@ -58,7 +58,7 @@ import { Clapperboard, Ellipsis, Folder, House, Image as ImageIcon, Menu } from 
 <p class="mt-3 text-[11px] text-(--x-text-3)">저장 위치 · 안3 가족 SUV 광고</p>
 <Button as="a" href="#mo-36" class="mb-6 mt-4 h-[46.5px] w-full justify-center whitespace-nowrap bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90">초안 만들기</Button>
 <div class="mb-3 flex items-center justify-between">
-<strong class="text-[15px]">생성 기록</strong>
+<strong class="text-[14px]">생성 기록</strong>
 <span class="text-[12px] text-(--x-text-3)">최신 작업</span>
 </div>
 <Card class="mb-3 gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
@@ -66,12 +66,12 @@ import { Clapperboard, Ellipsis, Folder, House, Image as ImageIcon, Menu } from 
 <strong class="text-sm">G1 파트1 4차 — 잘못 탄 가족</strong>
 <span class="shrink-0 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-2.5 py-1 text-[11px] text-(--x-text)">480p 초안</span>
 </div>
-<p class="mb-1 mt-3 text-[15px] font-medium">초안은 계속 볼 수 있어요</p>
+<p class="mb-1 mt-3 text-[14px] font-medium">초안은 계속 볼 수 있어요</p>
 <p class="m-0 text-[13px] text-(--x-text-3)">Seedance 2.5 · 8초 · 16:9</p>
 <Button as="a" href="#mo-11" variant="outline" class="mt-3 h-[32px] w-full justify-center whitespace-nowrap border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)">초안 보기</Button>
 </Card>
 <Card class="gap-0 rounded-2xl border-(--x-brand)/40 bg-(--x-brand)/10 p-4 text-(--x-text) shadow-none">
-<p class="text-[15px] font-bold text-(--x-brand)">최종 생성에 크레딧이 부족해요</p>
+<p class="text-[14px] font-bold text-(--x-brand)">최종 생성에 크레딧이 부족해요</p>
 <p class="mb-4 mt-1.5 text-[13px] leading-relaxed text-(--x-text-3)">1080p 최종을 만들려면 608 크레딧이 더 필요해요.</p>
 <div class="flex items-center justify-between border-b border-(--x-border) py-2 text-sm"><span class="text-(--x-text-3)">필요 크레딧</span><strong>1,808</strong></div>
 <div class="flex items-center justify-between border-b border-(--x-border) py-2 text-sm"><span class="text-(--x-text-3)">현재 잔액</span><strong>1,200</strong></div>

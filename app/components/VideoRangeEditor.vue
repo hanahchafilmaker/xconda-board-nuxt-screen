@@ -301,7 +301,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
     <div class="px-3.5 pb-3 pt-3">
       <div class="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
         <span class="text-[13px] font-bold text-(--x-text-strong)"><span v-if="isFull">전체 영상</span><span v-else>선택 구간</span></span>
-        <span class="text-[12.5px] tabular-nums text-(--x-text-2)">{{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }} · {{ rangeLength.toFixed(1) }}<span>초</span></span>
+        <span class="text-[12px] tabular-nums text-(--x-text-2)">{{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }} · {{ rangeLength.toFixed(1) }}<span>초</span></span>
         <span class="ml-auto flex items-center gap-1.5">
           <button
             v-if="!isFull"
@@ -325,7 +325,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
 
       <div
         ref="trackEl"
-        class="relative touch-none select-none overflow-visible rounded-[10px] bg-(--x-card-muted)"
+        class="relative touch-none select-none overflow-visible rounded-(--x-radius-md) bg-(--x-card-muted)"
         :class="compact ? 'h-16' : 'h-14'"
         @pointerdown="onTrackPointerDown"
         @pointermove="onTrackPointerMove"
@@ -333,7 +333,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
         @pointercancel="onTrackPointerUp"
       >
         <!-- 썸네일 스트립 -->
-        <div class="absolute inset-0 flex overflow-hidden rounded-[10px]">
+        <div class="absolute inset-0 flex overflow-hidden rounded-(--x-radius-md)">
           <img v-for="i in 10" :key="i" :src="poster" alt="" draggable="false" class="h-full min-w-0 flex-1 object-cover opacity-70">
         </div>
         <!-- 구간 밖 어둡게 -->
@@ -398,7 +398,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
           :class="mode === 'edit' ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated)'"
           @click="setMode('edit')"
         >
-          <span class="flex items-center gap-1.5 whitespace-nowrap font-bold" :class="compact ? 'text-[12.5px]' : 'text-[13.5px]'"><Scissors :size="15" />일부 고치기 · 영상 편집</span>
+          <span class="flex items-center gap-1.5 whitespace-nowrap font-bold" :class="compact ? 'text-[12px]' : 'text-[13px]'"><Scissors :size="15" />일부 고치기 · 영상 편집</span>
           <span class="text-[11px]" :class="mode === 'edit' ? 'text-black/70' : 'text-(--x-text-2)'">Video Edit</span>
         </button>
         <button
@@ -408,20 +408,20 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
           :class="mode === 'extend' ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated)'"
           @click="setMode('extend')"
         >
-          <span class="flex items-center gap-1.5 whitespace-nowrap font-bold" :class="compact ? 'text-[12.5px]' : 'text-[13.5px]'"><StretchHorizontal :size="15" />영상 늘리기</span>
+          <span class="flex items-center gap-1.5 whitespace-nowrap font-bold" :class="compact ? 'text-[12px]' : 'text-[13px]'"><StretchHorizontal :size="15" />영상 늘리기</span>
           <span class="text-[11px]" :class="mode === 'extend' ? 'text-black/70' : 'text-(--x-text-2)'">Extend</span>
         </button>
       </div>
 
       <!-- 모드 패널 -->
-      <div v-if="mode" class="mt-3 rounded-[16px] border border-(--x-border) bg-(--x-card-muted) p-3.5">
+      <div v-if="mode" class="mt-3 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3.5">
         <div class="flex items-start gap-2">
           <div class="min-w-0 flex-1">
             <p class="m-0 text-[14px] font-bold text-(--x-text-strong)">
               <span v-if="mode === 'edit'">일부 고치기 · 영상 편집</span>
               <span v-else>영상 늘리기</span>
             </p>
-            <p class="mb-0 mt-1 text-[12.5px] leading-5 text-(--x-text-2)">
+            <p class="mb-0 mt-1 text-[12px] leading-5 text-(--x-text-2)">
               <span v-if="mode === 'edit'">선택한 구간만 다시 만들어요. 나머지 구간은 그대로 남아요.</span>
               <span v-else>선택한 구간의 끝에 새 장면을 이어 붙여요.</span>
             </p>
@@ -449,7 +449,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
 
         <!-- Extend 방향·길이 -->
         <template v-if="mode === 'extend'">
-          <p class="mb-1.5 mt-3.5 text-[12.5px] font-bold text-(--x-text-strong)">어느 쪽으로 늘릴까요?</p>
+          <p class="mb-1.5 mt-3.5 text-[12px] font-bold text-(--x-text-strong)">어느 쪽으로 늘릴까요?</p>
           <SegmentControl
             v-model="extendDir"
             aria-label="늘리는 방향"
@@ -458,7 +458,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
               { value: 'front', label: '앞으로 늘리기' },
             ]"
           />
-          <p class="mb-1.5 mt-3.5 text-[12.5px] font-bold text-(--x-text-strong)">이어 붙일 길이</p>
+          <p class="mb-1.5 mt-3.5 text-[12px] font-bold text-(--x-text-strong)">이어 붙일 길이</p>
           <SegmentControl
             v-model="extendLength"
             variant="chips"
@@ -472,7 +472,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
           />
         </template>
 
-        <label class="mb-1.5 mt-3.5 block text-[12.5px] font-bold text-(--x-text-strong)" :for="mode === 'edit' ? 'range-edit-prompt' : 'range-extend-prompt'">
+        <label class="mb-1.5 mt-3.5 block text-[12px] font-bold text-(--x-text-strong)" :for="mode === 'edit' ? 'range-edit-prompt' : 'range-extend-prompt'">
           <span v-if="mode === 'edit'">이 구간을 어떻게 바꿀까요?</span>
           <span v-else>이어질 장면을 설명해 주세요</span>
         </label>
@@ -480,7 +480,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
           :id="mode === 'edit' ? 'range-edit-prompt' : 'range-extend-prompt'"
           v-model="prompt"
           rows="2"
-          class="w-full resize-none rounded-xl border border-(--x-border) bg-(--x-panel) p-3 text-[13.5px] leading-6 text-(--x-text-strong) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          class="w-full resize-none rounded-xl border border-(--x-border) bg-(--x-panel) p-3 text-[13px] leading-6 text-(--x-text-strong) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
           :placeholder="mode === 'edit' ? '예: 손바닥 위 불씨를 더 크게, 카메라는 천천히 다가가요' : '예: 불씨가 커지면서 남자가 고개를 들어 카메라를 봐요'"
         />
 
@@ -493,7 +493,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
           <span v-else>선택 구간 늘리기 시작</span>
         </button>
         <p class="mb-0 mt-2 text-center text-[12px] leading-5 text-(--x-text-3)">크레딧은 시작 전에 확인해요.</p>
-        <p v-if="submitted" role="status" class="mb-0 mt-2 rounded-[10px] border border-(--x-brand)/50 bg-(--x-brand)/10 p-2.5 text-center text-[12.5px] leading-5 text-(--x-text-strong)">
+        <p v-if="submitted" role="status" class="mb-0 mt-2 rounded-(--x-radius-md) border border-(--x-brand)/50 bg-(--x-brand)/10 p-2.5 text-center text-[12px] leading-5 text-(--x-text-strong)">
           <span v-if="mode === 'edit'">선택 구간으로 편집을 시작할 준비가 됐어요.</span>
           <span v-else>선택 구간으로 늘리기를 시작할 준비가 됐어요.</span>
           {{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }}

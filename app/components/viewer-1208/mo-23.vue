@@ -4,11 +4,11 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Menu, Play, Pencil } from 
 </script>
 
 <template>
-<section id="mo-23" class="screen x-polish" data-title="23 모바일 · 로그인 후 홈 (PC 03 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px">
+<section id="mo-23" class="screen x-polish" data-title="23 모바일 · 로그인 후 홈 (PC 03 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md)">
 <div class="rounded-lg mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
-<strong class="ml-1 whitespace-nowrap text-[15px]">홈</strong>
+<strong class="ml-1 whitespace-nowrap text-[14px]">홈</strong>
 <span class="flex-1" />
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
 <a href="#mo-14" class="contents"><span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
@@ -34,9 +34,9 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Menu, Play, Pencil } from 
 </div>
 <p class="x-subtitle mb-6 mt-2">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
 <div class="flex flex-col gap-3">
-<a href="#mo-41" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Flex Board" /><p class="x-eyebrow m-0 mt-3">01 · 스토리보드</p><CardTitle class="mt-1.5 text-[19px] font-bold tracking-[-0.3px] text-(--x-text-strong)">Flex Board</CardTitle><p class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-2)">시나리오를 컷으로 나누고 컷마다 고칩니다.</p></Card></a>
-<a href="#mo-42" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Blocking Board" /><p class="x-eyebrow m-0 mt-3">02 · 3D 리허설</p><CardTitle class="mt-1.5 text-[19px] font-bold tracking-[-0.3px] text-(--x-text-strong)">Blocking Board</CardTitle><p class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-2)">GPU·블렌더 없이 동선과 카메라를 미리 봅니다.</p></Card></a>
-<a href="#mo-04" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Turn" /><p class="x-eyebrow m-0 mt-3">03 · 가상 세트</p><CardTitle class="mt-1.5 text-[19px] font-bold tracking-[-0.3px] text-(--x-text-strong)">Turn</CardTitle><p class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-2)">사진 한 장으로 360° 세트를 만듭니다.</p></Card></a>
+<a href="#mo-41" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Flex Board" /><p class="x-eyebrow m-0 mt-3">01 · 스토리보드</p><CardTitle class="mt-1.5 text-[20px] font-bold tracking-[-0.3px] text-(--x-text-strong)">Flex Board</CardTitle><p class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-2)">시나리오를 컷으로 나누고 컷마다 고칩니다.</p></Card></a>
+<a href="#mo-42" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Blocking Board" /><p class="x-eyebrow m-0 mt-3">02 · 3D 리허설</p><CardTitle class="mt-1.5 text-[20px] font-bold tracking-[-0.3px] text-(--x-text-strong)">Blocking Board</CardTitle><p class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-2)">GPU·블렌더 없이 동선과 카메라를 미리 봅니다.</p></Card></a>
+<a href="#mo-04" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Turn" /><p class="x-eyebrow m-0 mt-3">03 · 가상 세트</p><CardTitle class="mt-1.5 text-[20px] font-bold tracking-[-0.3px] text-(--x-text-strong)">Turn</CardTitle><p class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-2)">사진 한 장으로 360° 세트를 만듭니다.</p></Card></a>
 </div>
 <div class="x-section-head mb-4 mt-10">
 <h2 class="x-h2">프로젝트 · 최근 에셋</h2>
@@ -57,9 +57,9 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Menu, Play, Pencil } from 
 <h2 class="x-h2 mb-4 mt-10">모든 컷을 연출하세요</h2>
 <p class="mb-3 mt-0 text-[13px] text-(--x-text-3)">컷을 나누고, 동선을 리허설하고, 세트를 만든 뒤 영상으로 보냅니다.</p>
 <div class="flex flex-col gap-3">
-<a href="#mo-41" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Flex Board" /><div class="flex items-center gap-2"><CardTitle class="text-[15px] text-(--x-text)">Flex Board</CardTitle><span class="flex-1" /><span class="text-[12px]">열기 →</span></div><p class="mb-0 mt-2 text-[13px] italic text-(--x-text-3)">시나리오 → 6~36컷 스토리보드</p></Card></a>
-<a href="#mo-42" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Blocking Board" /><div class="flex items-center gap-2"><CardTitle class="text-[15px] text-(--x-text)">Blocking Board</CardTitle><span class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">BETA</span><span class="flex-1" /><span class="text-[12px]">열기 →</span></div><p class="mb-0 mt-2 text-[13px] italic text-(--x-text-3)">동선을 그리고 3D로 미리 보기</p></Card></a>
-<a href="#mo-04" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Turn" /><div class="flex items-center gap-2"><CardTitle class="text-[15px] text-(--x-text)">Turn</CardTitle><span class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">신규</span><span class="flex-1" /><span class="text-[12px]">열기 →</span></div><p class="mb-0 mt-2 text-[13px] italic text-(--x-text-3)">사진 한 장 → 360° 세트</p></Card></a>
+<a href="#mo-41" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Flex Board" /><div class="flex items-center gap-2"><CardTitle class="text-[14px] text-(--x-text)">Flex Board</CardTitle><span class="flex-1" /><span class="text-[12px]">열기 →</span></div><p class="mb-0 mt-2 text-[13px] italic text-(--x-text-3)">시나리오 → 6~36컷 스토리보드</p></Card></a>
+<a href="#mo-42" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Blocking Board" /><div class="flex items-center gap-2"><CardTitle class="text-[14px] text-(--x-text)">Blocking Board</CardTitle><span class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">BETA</span><span class="flex-1" /><span class="text-[12px]">열기 →</span></div><p class="mb-0 mt-2 text-[13px] italic text-(--x-text-3)">동선을 그리고 3D로 미리 보기</p></Card></a>
+<a href="#mo-04" class="contents"><Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-5 text-(--x-text) shadow-none"><ToolIcon tool="Turn" /><div class="flex items-center gap-2"><CardTitle class="text-[14px] text-(--x-text)">Turn</CardTitle><span class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">신규</span><span class="flex-1" /><span class="text-[12px]">열기 →</span></div><p class="mb-0 mt-2 text-[13px] italic text-(--x-text-3)">사진 한 장 → 360° 세트</p></Card></a>
 </div>
 <div class="mb-3 mt-7 flex items-start justify-between gap-3">
 <div class="min-w-0">

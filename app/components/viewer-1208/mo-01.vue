@@ -23,7 +23,7 @@ const playCut = (slide) => { playingCut.value = { title: slide.title, sub: slide
 </script>
 
 <template>
-<section id="mo-01" class="screen" data-title="01 모바일 · S-00 홈(로그인 전)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-01" class="screen" data-title="01 모바일 · S-00 홈(로그인 전)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex h-[69px] items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-4">
 <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-[22px] w-[100px] shrink-0 object-contain object-left">
@@ -33,10 +33,10 @@ const playCut = (slide) => { playingCut.value = { title: slide.title, sub: slide
 </header>
 <main class="px-4 pb-6 pt-4">
 <p class="mb-0 text-[13px] text-(--x-text-3)">AI로 영상 한 컷부터 작품까지</p>
-<h1 class="mb-0 mt-1 text-[22px] font-extrabold tracking-[-0.3px]">무엇부터 만들까요?</h1>
-<Button as="a" href="#mo-22" class="mb-2.5 mt-4 flex h-auto min-h-16 w-full items-center justify-start gap-3 whitespace-normal rounded-md bg-(--x-brand) px-4 py-3 text-left font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"><span aria-hidden="true" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/10"><Play :size="18" /></span><span><strong class="text-[15px]">영상 한 컷 만들기</strong><br><span class="text-[13px] font-normal opacity-75">참조 이미지와 설명으로 바로 생성</span></span></Button>
-<Button as="a" href="#mo-22" variant="outline" class="mb-2.5 flex h-auto min-h-16 w-full items-center justify-start gap-3 whitespace-normal rounded-md border-(--x-border) bg-(--x-chip) px-4 py-3 text-left text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><span aria-hidden="true" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--x-hover)"><Pencil :size="18" /></span><span><strong class="text-[15px]">작품 시작하기</strong><br><span class="text-[13px] font-normal text-(--x-text-3)">시나리오부터 컷까지, 스튜디오에서</span></span></Button>
-<Button as="a" href="#mo-05" variant="outline" class="flex h-12 w-full items-center justify-start gap-3 whitespace-normal rounded-md border-(--x-border) bg-(--x-chip) px-4 text-left text-[15px] text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><span aria-hidden="true" class="flex h-9 w-9 shrink-0 items-center justify-center"><ImageIcon :size="18" /></span><span>이미지 만들기</span></Button>
+<h1 class="mb-0 mt-1 text-[20px] font-extrabold tracking-[-0.3px]">무엇부터 만들까요?</h1>
+<Button as="a" href="#mo-22" class="mb-2.5 mt-4 flex h-auto min-h-16 w-full items-center justify-start gap-3 whitespace-normal rounded-md bg-(--x-brand) px-4 py-3 text-left font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"><span aria-hidden="true" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/10"><Play :size="18" /></span><span><strong class="text-[14px]">영상 한 컷 만들기</strong><br><span class="text-[13px] font-normal opacity-75">참조 이미지와 설명으로 바로 생성</span></span></Button>
+<Button as="a" href="#mo-22" variant="outline" class="mb-2.5 flex h-auto min-h-16 w-full items-center justify-start gap-3 whitespace-normal rounded-md border-(--x-border) bg-(--x-chip) px-4 py-3 text-left text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><span aria-hidden="true" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--x-hover)"><Pencil :size="18" /></span><span><strong class="text-[14px]">작품 시작하기</strong><br><span class="text-[13px] font-normal text-(--x-text-3)">시나리오부터 컷까지, 스튜디오에서</span></span></Button>
+<Button as="a" href="#mo-05" variant="outline" class="flex h-12 w-full items-center justify-start gap-3 whitespace-normal rounded-md border-(--x-border) bg-(--x-chip) px-4 text-left text-[14px] text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><span aria-hidden="true" class="flex h-9 w-9 shrink-0 items-center justify-center"><ImageIcon :size="18" /></span><span>이미지 만들기</span></Button>
 <div class="mb-0 mt-[16px] flex items-baseline justify-between">
 <h2 class="text-base font-bold">Xconda로 만든 웹드라마</h2>
 <span class="whitespace-nowrap text-[13px] text-(--x-text-3)">공개 컷</span>
@@ -44,7 +44,7 @@ const playCut = (slide) => { playingCut.value = { title: slide.title, sub: slide
 <Card class="mt-2.5 gap-0 overflow-hidden rounded-lg border-(--x-border) bg-(--x-card-muted) p-0 text-(--x-text) shadow-none">
 <div class="relative h-[206px] overflow-hidden rounded-none border-0"><button type="button" aria-label="Division 0 영상 재생" class="block h-full w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><img :src="hero0" alt="Division 0 장면" class="h-full w-full object-cover" draggable="false"></button><span class="pointer-events-none absolute left-2.5 top-2.5 rounded-full border border-(--x-border) bg-(--x-chip) px-2 py-0.5 text-xs text-(--x-text)">방송급 웹드라마</span><button type="button" aria-label="Division 0 영상 재생" class="absolute left-1/2 top-1/2 flex h-[52px] w-[52px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><Play :size="20" /></button></div>
 <CardContent class="px-[16px] pb-3 pt-3">
-<strong class="text-[15px]">Division 0</strong>
+<strong class="text-[14px]">Division 0</strong>
 <p class="mb-2.5 mt-0 text-[13px] text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
 <Button variant="outline" class="h-12 w-full justify-center whitespace-nowrap border-(--x-border) bg-(--x-chip) text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)" @click="playingCut = heroCut">▶&nbsp; 예시 보기</Button>
 </CardContent>

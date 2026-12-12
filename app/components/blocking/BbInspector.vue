@@ -49,7 +49,7 @@ function confirmBlocking() {
     <p class="m-0 text-[11px] font-bold tracking-[0.12em] text-(--x-text-3)">INSPECTOR</p>
 
     <!-- Flex 연동 -->
-    <section class="rounded-[10px] border border-(--x-brand)/40 bg-(--x-brand)/5 p-2.5" aria-label="Flex 연동">
+    <section class="rounded-(--x-radius-md) border border-(--x-brand)/40 bg-(--x-brand)/5 p-2.5" aria-label="Flex 연동">
       <p class="m-0 flex flex-wrap items-center gap-1.5">
         <span class="flex items-center gap-1 rounded-full border border-(--x-brand) bg-(--x-brand)/10 px-2 py-0.5 text-[11px] font-bold text-(--x-brand)"><Link2 :size="11" />Flex CUT {{ link.cutNumber }} 연동됨</span>
         <span class="text-[11px] text-(--x-text-3)">{{ link.sync }}</span>

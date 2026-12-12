@@ -57,15 +57,15 @@ function onClick() {
   min-width: 44px; min-height: 44px;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   background: var(--x-elevated); border: 1px solid var(--x-border);
-  color: var(--x-text-soft); border-radius: 999px; padding: 6px 10px;
+  color: var(--x-text-soft); border-radius: var(--x-radius-pill); padding: 6px 10px;
   font-size: 12px; font-weight: 700; cursor: pointer;
   transition: border-color .15s ease, color .15s ease, background .15s ease;
 }
 .mic-btn:hover { border-color: var(--x-brand); color: var(--x-brand); }
 .mic-btn:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
 .mic-btn.listening {
-  background: rgba(255, 90, 79, .14); border-color: var(--x-error, #ff5a4f);
-  color: var(--x-error, #ff5a4f);
+  background: rgba(255, 90, 79, .14); border-color: var(--x-error, var(--x-error));
+  color: var(--x-error, var(--x-error));
   animation: mic-pulse 1.2s ease-in-out infinite;
 }
 .mic-live { font-size: 12px; font-weight: 700; white-space: nowrap; }

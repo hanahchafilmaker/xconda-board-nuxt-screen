@@ -3,19 +3,19 @@
   background: var(--x-elevated);
   color: var(--x-text);
   border: 1px solid var(--x-border-strong);
-  border-radius: 16px;
+  border-radius: var(--x-radius-lg);
   box-shadow: 0 20px 56px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   max-width: min(340px, calc(100vw - 32px));
   font-family: inherit;
 }
 .driver-popover.xconda-tour-popover .driver-popover-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--x-text);
   line-height: 1.4;
 }
 .driver-popover.xconda-tour-popover .driver-popover-description {
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--x-text-soft);
 }
@@ -26,7 +26,7 @@
 .driver-popover.xconda-tour-popover .driver-popover-footer button {
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 10px;
+  border-radius: var(--x-radius-md);
   border: 1px solid var(--x-border);
   background: var(--x-hover);
   color: var(--x-text);
@@ -49,7 +49,7 @@
   width: 44px;
   height: 44px;
   color: var(--x-text-3);
-  font-size: 18px;
+  font-size: 20px;
 }
 .driver-popover.xconda-tour-popover .driver-popover-close-btn:hover {
   color: var(--x-text);

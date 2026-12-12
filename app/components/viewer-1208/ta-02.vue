@@ -43,7 +43,7 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
         </Card></a>
         <a href="#screen-ta-13" class="block min-w-0 flex-1 cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) p-4 text-(--x-text)">
           <p class="text-[13px] font-medium">영상 한 컷 만들기</p>
-          <p class="mt-1 text-[10px] text-(--x-text-3)">참조 이미지와 설명으로 바로 생성</p>
+          <p class="mt-1 text-[11px] text-(--x-text-3)">참조 이미지와 설명으로 바로 생성</p>
         </Card></a>
       </div>
       <a href="#screen-ta-06" class="mt-3 block cursor-pointer"><Card class="gap-2 w-full border-(--x-border) bg-(--x-card) p-4 text-(--x-text)">
@@ -53,15 +53,15 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
       <a href="#screen-ta-10" class="mt-3 block cursor-pointer"><Card class="gap-2 border-(--x-border) bg-(--x-card) p-4 text-(--x-text)">
         <p class="text-[12px]">이미지 만들기</p>
       </Card></a>
-      <p class="mt-3 text-[10px] text-(--x-text-3)">만들기는 가입 후 바로 이어져요.</p>
+      <p class="mt-3 text-[11px] text-(--x-text-3)">만들기는 가입 후 바로 이어져요.</p>
     </div>
 
     <div class="min-w-0 flex-1">
       <Card class="gap-2 overflow-hidden border-(--x-border) bg-(--x-card) text-(--x-text) py-0">
         <div class="relative">
           <button type="button" aria-label="Division 0 영상 재생" class="block w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><img :src="hero0" alt="Division 0 장면" class="h-[300px] w-full object-cover" draggable="false"></button>
-          <span class="pointer-events-none absolute top-3 left-3 rounded bg-black/60 px-2 py-1 text-[10px]">방송급 웹드라마</span>
-          <button type="button" aria-label="Division 0 영상 재생" class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-[22px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><Play :size="22" /></button>
+          <span class="pointer-events-none absolute top-3 left-3 rounded bg-black/60 px-2 py-1 text-[11px]">방송급 웹드라마</span>
+          <button type="button" aria-label="Division 0 영상 재생" class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-[20px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><Play :size="22" /></button>
         </div>
         <CardContent class="p-4">
           <div class="flex items-center gap-3">
@@ -69,7 +69,7 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
             <div class="flex-1" />
             <Button variant="outline" class="h-[41px] whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)" @click="playingCut = heroCut">예시 보기</Button>
           </div>
-          <p class="mt-1 text-[10px] text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
+          <p class="mt-1 text-[11px] text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
           <p class="mt-2 text-[11px] font-medium">이 컷의 설명</p>
           <p class="mt-2 text-[12px] leading-relaxed">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
         </CardContent>
@@ -99,7 +99,7 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
         <Button as="a" href="#screen-ta-03" class="h-[34px] flex-1 whitespace-nowrap bg-(--x-brand) text-[12px] font-semibold text-black hover:bg-(--x-brand)/90">가입하고 계속</Button>
         <Button as="a" href="#screen-ta-02" variant="outline" class="h-[34px] flex-1 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">이미 계정이 있어요</Button>
       </div>
-      <p class="mt-2 text-center text-[10px] text-(--x-text-3)">이용약관 · 개인정보 처리방침</p>
+      <p class="mt-2 text-center text-[11px] text-(--x-text-3)">이용약관 · 개인정보 처리방침</p>
     </Card>
   </div>
   <PublicCutLightbox v-model="playingCut" />

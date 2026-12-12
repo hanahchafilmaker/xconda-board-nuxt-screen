@@ -13,12 +13,12 @@ function openMode(m) {
 </script>
 
 <template>
-<section id="mo-09" class="screen" data-title="09 모바일 · 영상 편집" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-09" class="screen" data-title="09 모바일 · 영상 편집" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="bg-(--x-bg) font-['Noto_Sans_KR',sans-serif]">
 <header class="flex h-[69px] items-center gap-2 border-b border-(--x-border) px-3.5">
-<Button as="a" href="#mo-06" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[22px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)">‹</Button>
-<span class="ml-2 min-w-0 flex-1 whitespace-nowrap text-[15px] font-extrabold text-(--x-text-strong)">영상 편집</span>
-<span class="flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-border) bg-(--x-elevated) px-[12px] text-[13.5px] text-(--x-text-strong)">✦ 52,587</span>
+<Button as="a" href="#mo-06" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[20px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)">‹</Button>
+<span class="ml-2 min-w-0 flex-1 whitespace-nowrap text-[14px] font-extrabold text-(--x-text-strong)">영상 편집</span>
+<span class="flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-border) bg-(--x-elevated) px-[12px] text-[13px] text-(--x-text-strong)">✦ 52,587</span>
 </header>
 <div class="px-4 pb-5 pt-4">
 <div ref="editorWrap" class="overflow-hidden rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated)">
@@ -28,15 +28,15 @@ function openMode(m) {
 <div class="mt-[8px] flex flex-col gap-2">
 <Button as="a" href="#mo-09" variant="ghost" class="flex h-auto min-h-[90px] w-full items-center gap-3 whitespace-normal rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3 text-left text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">
 <img src="~/assets/img/1208/dd2564ca46659b79241cad80e13f180dbd120107.jpg" alt="립싱크 일러스트" class="h-[54px] w-[72px] shrink-0 object-cover" loading="lazy">
-<span class="min-w-0 flex-1"><strong class="block text-[15px]">립싱크</strong><span class="mt-[4px] block text-[12.5px] leading-6 text-(--x-text-2)">오디오에 입 모양 맞추기 · 크레딧 확인 중 × 오디오 초(최대 30초)</span></span>
+<span class="min-w-0 flex-1"><strong class="block text-[14px]">립싱크</strong><span class="mt-[4px] block text-[12px] leading-6 text-(--x-text-2)">오디오에 입 모양 맞추기 · 크레딧 확인 중 × 오디오 초(최대 30초)</span></span>
 <span class="shrink-0 text-lg text-(--x-text-2)">›</span>
 </Button>
 <Button variant="ghost" class="flex h-auto min-h-[67px] w-full items-center gap-3 whitespace-normal rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3 text-left text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)" @click="openMode('edit')">
-<span class="min-w-0 flex-1"><strong class="block text-[15px]">일부 고치기 · 영상 편집</strong><span class="mt-[4px] block text-[12.5px] leading-6 text-(--x-text-2)">원본 영상의 일부만 다시 만들기</span></span>
+<span class="min-w-0 flex-1"><strong class="block text-[14px]">일부 고치기 · 영상 편집</strong><span class="mt-[4px] block text-[12px] leading-6 text-(--x-text-2)">원본 영상의 일부만 다시 만들기</span></span>
 <span class="shrink-0 text-lg text-(--x-text-2)">›</span>
 </Button>
 <Button variant="ghost" class="flex h-auto min-h-[67px] w-full items-center gap-3 whitespace-normal rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3 text-left text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)" @click="openMode('extend')">
-<span class="min-w-0 flex-1"><strong class="block text-[15px]">뒤로 늘리기 · 영상 늘리기</strong><span class="mt-[4px] block text-[12.5px] leading-6 text-(--x-text-2)">원본 영상 뒤를 이어서 만들기</span></span>
+<span class="min-w-0 flex-1"><strong class="block text-[14px]">뒤로 늘리기 · 영상 늘리기</strong><span class="mt-[4px] block text-[12px] leading-6 text-(--x-text-2)">원본 영상 뒤를 이어서 만들기</span></span>
 <span class="shrink-0 text-lg text-(--x-text-2)">›</span>
 </Button>
 </div>

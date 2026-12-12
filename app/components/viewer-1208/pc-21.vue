@@ -74,26 +74,26 @@ const faqOpen = ref(0)
   </header>
   <div class="flex">
     <aside class="flex w-[206px] shrink-0 flex-col overflow-hidden border-r border-(--x-border) px-2.5 py-3 text-[13px]" v-show="sidebarOpen">
-      <div class="px-2 py-1 text-[10px] text-(--x-text-3)">메뉴 찾기</div>
-      <div class="px-2 pb-0.5 pt-2 text-[10px] text-(--x-text-3)">홈</div>
+      <div class="px-2 py-1 text-[11px] text-(--x-text-3)">메뉴 찾기</div>
+      <div class="px-2 pb-0.5 pt-2 text-[11px] text-(--x-text-3)">홈</div>
       <a href="#screen-03" class="contents"><div class="rounded-md px-2.5 py-1.5">홈</div></a>
       <a href="#screen-18" class="contents"><div class="flex items-center justify-between rounded-md px-2.5 py-1.5"><span>프로젝트</span><span class="text-[12px]">29</span></div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[10px] text-(--x-text-3)">스튜디오</div>
+      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">스튜디오</div>
       <a href="#screen-06" class="contents"><div class="rounded-md px-2.5 py-1.5">어떻게 시작할까요?</div></a>
-      <div class="px-2 pb-0.5 pt-2 text-[10px] text-(--x-text-3)">인물·공간 준비</div>
+      <div class="px-2 pb-0.5 pt-2 text-[11px] text-(--x-text-3)">인물·공간 준비</div>
       <a href="#screen-09" class="contents"><div class="rounded-md px-2.5 py-1.5">Turn</div></a>
-      <div class="px-2 pb-0.5 pt-2 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</div>
+      <div class="px-2 pb-0.5 pt-2 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</div>
       <a href="#screen-41" class="contents"><div class="rounded-md px-2.5 py-1.5">Flex Board</div></a>
       <a href="#screen-42" class="contents"><div class="rounded-md px-2.5 py-1.5">Blocking Board</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[10px] text-(--x-text-3)">이미지</div>
+      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">이미지</div>
       <a href="#screen-10" class="contents"><div class="rounded-md px-2.5 py-1.5">이미지 생성</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">이미지 업스케일</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">배경 지우기</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">옷 바꾸기</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[10px] text-(--x-text-3)">영상</div>
+      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">영상</div>
       <a href="#screen-13" class="contents"><div class="rounded-md px-2.5 py-1.5">영상 생성</div></a>
       <a href="#screen-16" class="contents"><div class="rounded-md px-2.5 py-1.5">립싱크</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[10px] text-(--x-text-3)">오디오 · 커뮤니티</div>
+      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">오디오 · 커뮤니티</div>
       <a href="#screen-17" class="contents"><div class="rounded-md px-2.5 py-1.5">오디오</div></a>
       <a href="#screen-22" class="contents"><div class="rounded-md px-2.5 py-1.5">커뮤니티</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">전체 도구 보기</div></a>
@@ -124,7 +124,7 @@ const faqOpen = ref(0)
         <Card v-for="p in plans" :key="p.name" class="relative gap-[8px] bg-(--x-card) px-[20px] py-[20px] text-(--x-text)" :class="[p.popular ? 'border-(--x-brand)/60' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
           <span v-if="p.popular" class="absolute -top-[9px] left-1/2 flex h-[23px] -translate-x-1/2 items-center whitespace-nowrap rounded-full bg-(--x-brand) px-[8px] text-[12px] font-semibold text-black">가장 많이 고름</span>
           <CardHeader class="gap-[8px] px-0">
-            <CardTitle class="text-[18px] leading-[30px]">{{ p.name }}</CardTitle>
+            <CardTitle class="text-[20px] leading-[30px]">{{ p.name }}</CardTitle>
             <p class="text-[20px] font-semibold leading-[42px]">₩{{ fmt(billingPeriod === 'yearly' ? p.price * 12 : p.price) }} <span class="text-[13px] font-normal text-(--x-text-3)">{{ billingPeriod === 'yearly' ? '/년' : '/월' }}</span></p>
             <CardDescription class="text-(--x-text-3) leading-[24px]">부가세 포함</CardDescription>
           </CardHeader>
@@ -142,7 +142,7 @@ const faqOpen = ref(0)
       <div v-show="planTab === 'pack'" class="mt-[24px] grid grid-cols-2 gap-[16px]">
         <Card v-for="p in packs" :key="p.name" class="gap-[8px] border-(--x-border) bg-(--x-card) px-[20px] py-[20px] text-(--x-text)">
           <CardHeader class="gap-[8px] px-0">
-            <CardTitle class="text-[18px] leading-[30px]">{{ p.name }}</CardTitle>
+            <CardTitle class="text-[20px] leading-[30px]">{{ p.name }}</CardTitle>
             <p class="text-[20px] font-semibold leading-[42px]">₩{{ fmt(p.price) }}</p>
             <CardDescription class="text-(--x-text-3) leading-[24px]">부가세 포함</CardDescription>
           </CardHeader>
@@ -158,7 +158,7 @@ const faqOpen = ref(0)
       <p class="w-full break-keep text-[12px] text-(--x-text-3)">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
       <PlanCalculator v-model:recommended="recommended" class="mt-[24px]" />
       <p class="mt-2 text-[12px] text-(--x-text-3)">위 카드에 「내 사용량에 맞음」이 표시돼요. 480p 초안으로 먼저 확인하면 1080p를 아낄 수 있어요.</p>
-      <h2 class="pt-[24px] text-[15px] font-medium leading-[26px] text-(--x-text)">워크스페이스</h2>
+      <h2 class="pt-[24px] text-[14px] font-medium leading-[26px] text-(--x-text)">워크스페이스</h2>
       <p class="text-[11px] text-(--x-text-3)">팀과 함께 쓰는 작업 공간이에요. 조직 구독(연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급)과 Enterprise에서 쓸 수 있어요.</p>
       <Card class="gap-0 border-(--x-border) bg-(--x-card) px-[8px] py-[4px] text-(--x-text)">
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) pb-[20px] pt-[16px]">
@@ -166,16 +166,16 @@ const faqOpen = ref(0)
           <div>
             <p class="px-3 text-[13px] text-(--x-text)">개인 구독</p>
             <p class="mt-1 px-3 text-xs text-(--x-text)">Lite</p>
-            <p class="mt-1 px-3 text-[10px] text-(--x-text-3)">워크스페이스 없음</p>
+            <p class="mt-1 px-3 text-[11px] text-(--x-text-3)">워크스페이스 없음</p>
           </div>
           <div>
             <p class="px-3 text-[13px] text-(--x-text)">조직 구독</p>
             <p class="mt-1 px-3 text-[13px] text-(--x-text)">Plus</p>
-            <p class="mt-1 px-3 text-[10px] text-(--x-text-3)">연간 계약 · 연 1회 일시불</p>
+            <p class="mt-1 px-3 text-[11px] text-(--x-text-3)">연간 계약 · 연 1회 일시불</p>
           </div>
           <div>
             <p class="px-3 text-[13px] text-(--x-text)">Enterprise</p>
-            <p class="mt-1 px-3 text-[10px] text-(--x-text-3)">신청 후 심사</p>
+            <p class="mt-1 px-3 text-[11px] text-(--x-text-3)">신청 후 심사</p>
             <div class="mt-2 px-3">
               <Button as="a" href="#screen-46" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-[16px] text-[11px] text-(--x-text)">이용 신청</Button>
             </div>
@@ -236,8 +236,8 @@ const faqOpen = ref(0)
           <p class="px-[16px] text-[11px] text-(--x-text)">별도 협의</p>
         </div>
       </Card>
-      <p class="w-full break-keep text-[10px] text-(--x-text-3)">Enterprise는 멤버 수와 생성 크레딧을 따로 정해요. 신청하면 심사 후 안내해 드려요.</p>
-      <h2 class="pt-[24px] text-[15px] font-medium leading-[26px] text-(--x-text)">기능별 단가</h2>
+      <p class="w-full break-keep text-[11px] text-(--x-text-3)">Enterprise는 멤버 수와 생성 크레딧을 따로 정해요. 신청하면 심사 후 안내해 드려요.</p>
+      <h2 class="pt-[24px] text-[14px] font-medium leading-[26px] text-(--x-text)">기능별 단가</h2>
       <p class="text-xs text-(--x-text-3)">Seedance 영상 길이별 차감 크레딧이에요.</p>
       <Card class="gap-0 border-(--x-border) bg-(--x-card) px-[1px] py-[1px] text-(--x-text)">
 <div class="grid grid-cols-[165.1px_132.9px_132.9px_134.8px_134.8px_417.4px] border-b border-(--x-border) pb-[12px] pt-[8px]">
@@ -290,7 +290,7 @@ const faqOpen = ref(0)
   <div v-show="showPay" class="x-scrim absolute inset-0 z-10 bg-black/60" @click.self="showPay = false">
   <Card role="dialog" aria-modal="true" aria-label="구독 결제" class="x-modal sticky top-6 z-20 mx-auto w-[420px] gap-0 border-(--x-border) bg-(--x-card) px-[20px] py-[20px] text-(--x-text) shadow-xl">
     <CardHeader class="flex h-[41px] flex-row items-center justify-between gap-2 px-0">
-      <CardTitle class="text-[18px] leading-[27px]">{{ selected.name }} 구독</CardTitle>
+      <CardTitle class="text-[20px] leading-[27px]">{{ selected.name }} 구독</CardTitle>
       <button type="button" class="flex h-[41px] w-[55px] shrink-0 cursor-pointer items-center justify-center text-[13px] text-(--x-text-3)" @click="showPay = false">닫기</button>
     </CardHeader>
     <CardContent class="space-y-2 px-0 pt-[16px] text-[13px]">

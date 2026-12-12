@@ -77,7 +77,7 @@ const secs = (credits, rate) => Math.floor(credits / rate)
     <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">커뮤니티</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">전체 도구 보기</Button>
-    <Button variant="ghost" class="mt-auto h-[37px] w-full shrink-0 justify-start px-3 text-[10px] font-normal text-(--x-text)" @click="sidebarCollapsed = !sidebarCollapsed">« 메뉴 접기</Button>
+    <Button variant="ghost" class="mt-auto h-[37px] w-full shrink-0 justify-start px-3 text-[11px] font-normal text-(--x-text)" @click="sidebarCollapsed = !sidebarCollapsed">« 메뉴 접기</Button>
   </aside>
   <button v-show="sidebarCollapsed" @click="sidebarCollapsed = false" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-[14px] text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
   <div class="min-w-0 flex-1 overflow-y-auto x-page-pc pt-10 pb-16">
@@ -90,17 +90,17 @@ const secs = (credits, rate) => Math.floor(credits / rate)
       </div>
       <p class="x-subtitle w-full max-w-[720px]">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)" @click="billingCycle = 'monthly'" :class="{ 'toggle-active': billingCycle === 'monthly' }">월간 결제</Button>
-        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)" @click="billingCycle = 'yearly'" :class="{ 'toggle-active': billingCycle === 'yearly' }">연간 결제</Button>
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)" @click="billingCycle = 'monthly'" :class="{ 'toggle-active': billingCycle === 'monthly' }">월간 결제</Button>
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)" @click="billingCycle = 'yearly'" :class="{ 'toggle-active': billingCycle === 'yearly' }">연간 결제</Button>
       </div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 leading-relaxed x-aux">연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)</p></div>
       <PlanCalculator v-model:recommended="recommended" />
       <div v-show="planTab === 'sub'" class="mt-4 grid shrink-0 grid-cols-3 gap-5">
 <Card v-for="p in plans" :key="p.name" class="flex flex-col gap-3 rounded-2xl bg-(--x-card) p-6 text-(--x-text)" :class="[p.popular ? 'border-(--x-brand)/60' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
-<div class="flex flex-wrap items-center gap-1.5"><span class="text-[18px] font-bold tracking-[-0.2px] text-(--x-text-strong)">{{ p.name }}</span><span v-if="p.popular" class="x-eyebrow ml-auto">가장 많이 고름</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="text-[20px] font-bold tracking-[-0.2px] text-(--x-text-strong)">{{ p.name }}</span><span v-if="p.popular" class="x-eyebrow ml-auto">가장 많이 고름</span></div>
 <div class="flex flex-wrap items-baseline gap-1.5"><span class="text-[32px] font-extrabold leading-none tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(billingCycle === 'yearly' ? p.price * 12 : p.price) }}</span><span class="leading-relaxed x-aux">{{ billingCycle === 'yearly' ? '/년' : '/월' }}</span></div>
 <div class="flex flex-wrap items-center gap-1.5"><span class="leading-relaxed x-aux">부가세 포함</span></div>
-<div class="flex flex-wrap items-center gap-1.5"><span class="text-[15px] font-semibold text-(--x-text)">매달 {{ fmt(p.credits) }} 크레딧</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="text-[14px] font-semibold text-(--x-text)">매달 {{ fmt(p.credits) }} 크레딧</span></div>
 <div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-[11px] leading-relaxed">Seedance 2.5 · 480p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 41)) }}초</span></div>
 <div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-[11px] leading-relaxed">Seedance 2.5 · 720p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 92)) }}초</span></div>
 <div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-[11px] leading-relaxed">Seedance 2.5 · 1080p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
@@ -108,10 +108,10 @@ const secs = (credits, rate) => Math.floor(credits / rate)
 </Card></div>
 <div v-show="planTab === 'pack'" class="mt-4 grid shrink-0 grid-cols-2 gap-5">
 <Card v-for="p in packs" :key="p.name" class="flex flex-col gap-3 rounded-2xl border-(--x-border) bg-(--x-card) p-6 text-(--x-text)">
-<div class="flex flex-wrap items-center gap-1.5"><span class="text-[18px] font-bold tracking-[-0.2px] text-(--x-text-strong)">{{ p.name }}</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="text-[20px] font-bold tracking-[-0.2px] text-(--x-text-strong)">{{ p.name }}</span></div>
 <div class="flex flex-wrap items-baseline gap-1.5"><span class="text-[32px] font-extrabold leading-none tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(p.price) }}</span></div>
 <div class="flex flex-wrap items-center gap-1.5"><span class="leading-relaxed x-aux">부가세 포함</span></div>
-<div class="flex flex-wrap items-center gap-1.5"><span class="text-[15px] font-semibold text-(--x-text)">{{ fmt(p.credits) }} 크레딧</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="text-[14px] font-semibold text-(--x-text)">{{ fmt(p.credits) }} 크레딧</span></div>
 <div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-[11px] leading-relaxed">Seedance 2.5 · 1080p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
 <Button as="a" href="#screen-21" class="mt-2 h-12 w-full shrink-0 whitespace-nowrap border border-(--x-border-strong) bg-(--x-elevated) text-[14px] font-bold text-(--x-text) hover:bg-(--x-hover)">구매하기</Button>
 </Card>
@@ -133,15 +133,15 @@ const secs = (credits, rate) => Math.floor(credits / rate)
       <div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] leading-relaxed">1080p</span><span class="text-[11px] leading-relaxed">226</span><span class="text-[11px] leading-relaxed">1,130</span><span class="text-[11px] leading-relaxed">2,260</span><span class="text-[11px] leading-relaxed">3,390</span><span class="text-[11px] leading-relaxed">135</span></div></Card>
       <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">영상 레퍼런스를 넣으면 할인 단가가 출력 영상 길이에 적용돼요. 가격이 바뀌면 적용일 전에 미리 알려 드려요.</p>
       <div class="flex flex-wrap items-center gap-1.5"><h2 class="x-h2 mt-8 shrink-0">자주 묻는 것</h2></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[15px] font-semibold text-(--x-text-strong)">▼ 남은 크레딧은 다음 달로 넘어가나요?</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[14px] font-semibold text-(--x-text-strong)">▼ 남은 크레딧은 다음 달로 넘어가나요?</p></div>
       <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩은 구매일로부터 1년 동안 쓸 수 있고, 조직 구독 크레딧은 지급일부터 1년 동안 이월돼요.</p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[15px] font-semibold text-(--x-text-strong)">▶ 요금제마다 쓸 수 있는 모델이 다른가요?</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[14px] font-semibold text-(--x-text-strong)">▶ 요금제마다 쓸 수 있는 모델이 다른가요?</p></div>
       <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">아니요. 모든 요금제에서 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[15px] font-semibold text-(--x-text-strong)">▶ 생성이 실패하면 크레딧은요?</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[14px] font-semibold text-(--x-text-strong)">▶ 생성이 실패하면 크레딧은요?</p></div>
       <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">생성이 실패하면 쓴 크레딧은 자동으로 돌려받아요. 사용 내역에 + 로 남고 바로 다시 실행할 수 있어요.</p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[15px] font-semibold text-(--x-text-strong)">▶ 환불은 어떻게 하나요?</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[14px] font-semibold text-(--x-text-strong)">▶ 환불은 어떻게 하나요?</p></div>
       <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">결제 후 7일 이내라면, 사용하지 않은 크레딧만큼 부분 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[15px] font-semibold text-(--x-text-strong)">▶ 해지하면 어떻게 되나요?</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[14px] font-semibold text-(--x-text-strong)">▶ 해지하면 어떻게 되나요?</p></div>
       <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 연간 계약을 중도 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요. </p>
     </div>
   </div>

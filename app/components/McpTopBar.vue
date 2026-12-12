@@ -47,12 +47,12 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
   min-height: 64px; padding: 6px 24px;
   background: var(--x-bg); border-bottom: 1px solid var(--x-border); color: var(--x-text);
 }
-.mcp-logo { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; border-radius: 10px; }
+.mcp-logo { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; border-radius: var(--x-radius-md); }
 .mcp-logo img { height: 24px; width: 113px; object-fit: cover; }
 .mcp-nav { display: flex; align-items: center; gap: 4px; margin-left: 12px; }
 .mcp-nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px;
-  border-radius: 10px; color: var(--x-text-soft); font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  border-radius: var(--x-radius-md); color: var(--x-text-soft); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
 }
 .mcp-nav a:hover { background: var(--x-elevated); color: var(--x-white); }
 .mcp-nav a.on { color: var(--x-brand); background: rgba(253, 203, 29, 0.1); }
@@ -60,14 +60,14 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
 .mcp-spacer { flex: 1; }
 .mcp-credit {
   display: inline-flex; align-items: center; gap: 3px; min-height: 44px; padding: 0 12px;
-  border: 1px solid var(--x-border); border-radius: 999px; background: var(--x-card);
+  border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); background: var(--x-card);
   color: var(--x-text); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap;
 }
 .mcp-credit:hover { border-color: var(--x-border-strong); }
 .mcp-credit-num { color: var(--x-brand); }
 .mcp-avatar {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; margin-left: 6px; border-radius: 12px;
+  width: 44px; height: 44px; margin-left: 6px; border-radius: var(--x-radius-md);
   border: 1px solid var(--x-border); background: var(--x-elevated); color: var(--x-text);
   font-size: 14px; font-weight: 700; text-decoration: none;
 }

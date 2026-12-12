@@ -16,8 +16,8 @@
     <!-- 원본 로고(image-926a114b.png, 1487x315) 마크 실측 비율 83:100:
          굵은 노랑 슬래시(\) + 오른쪽 위·왼쪽 아래 흰 삼각(둥근 모서리).
          dark(노랑 버튼 위)에서는 슬래시만 검정, 삼각은 흰색으로 유지해 X로 읽히게 한다. -->
-    <path class="mark-tri mark-tri-top" d="M63 0h15q5 1 3.5 7L63.5 37q-2.5 4-6 .5L50 22q-2-5 2.5-10.5Z" fill="#f8f8fa" />
-    <path class="mark-tri mark-tri-bottom" d="M23.5 56.5 36 76.5q2.5 3.5-.5 7.5L25 98q-2 2-5.5 2H4.5q-4.5 0-3-4.5L18 61q2-5 5.5-4.5Z" fill="#f8f8fa" />
+    <path class="mark-tri mark-tri-top" d="M63 0h15q5 1 3.5 7L63.5 37q-2.5 4-6 .5L50 22q-2-5 2.5-10.5Z" fill="var(--x-text)" />
+    <path class="mark-tri mark-tri-bottom" d="M23.5 56.5 36 76.5q2.5 3.5-.5 7.5L25 98q-2 2-5.5 2H4.5q-4.5 0-3-4.5L18 61q2-5 5.5-4.5Z" fill="var(--x-text)" />
     <polygon class="mark-slash" :class="tone === 'dark' ? '' : 'fill-(--x-brand)'" :fill="tone === 'dark' ? '#141000' : undefined" points="3.5,0 24.5,0 80.5,100 56,100" />
   </svg>
 </template>

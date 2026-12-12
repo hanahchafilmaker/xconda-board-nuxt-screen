@@ -11,25 +11,25 @@ import { Menu, Compass, Globe } from '@lucide/vue'
       <summary class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-[14px] text-(--x-text)"><Menu :size="14" /></summary>
       <div class="absolute left-0 top-[40px] z-30 max-h-[560px] w-[340px] overflow-y-auto rounded-md border border-(--x-border) bg-(--x-card) p-2 shadow-xl">
         <Input placeholder="메뉴 찾기" aria-label="메뉴 찾기" class="mb-2 h-8 w-full shrink-0 border-(--x-border) bg-white/[0.03] text-[11px] text-(--x-text) placeholder:text-(--x-text-3)" />
-        <p class="mt-3 px-2 text-[10px] text-(--x-text-3) first:mt-0">홈</p>
+        <p class="mt-3 px-2 text-[11px] text-(--x-text-3) first:mt-0">홈</p>
         <Button as="a" href="#screen-ta-03" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">홈</Button>
         <Button as="a" href="#screen-ta-18" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">프로젝트<span class="ml-auto text-[12px] text-(--x-text-3)">29</span></Button>
-        <p class="mt-3 px-2 text-[10px] text-(--x-text-3) first:mt-0">스튜디오</p>
+        <p class="mt-3 px-2 text-[11px] text-(--x-text-3) first:mt-0">스튜디오</p>
         <Button as="a" href="#screen-ta-06" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">어떻게 시작할까요?</Button>
-        <p class="mt-3 px-2 text-[10px] text-(--x-text-3) first:mt-0">인물·공간 준비</p>
+        <p class="mt-3 px-2 text-[11px] text-(--x-text-3) first:mt-0">인물·공간 준비</p>
         <Button as="a" href="#screen-ta-09" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Turn</Button>
-        <p class="mt-3 px-2 text-[10px] text-(--x-text-3) first:mt-0">연출 — 둘 중 하나</p>
+        <p class="mt-3 px-2 text-[11px] text-(--x-text-3) first:mt-0">연출 — 둘 중 하나</p>
         <Button as="a" href="#screen-ta-41" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Flex Board</Button>
         <Button as="a" href="#screen-ta-42" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Blocking Board</Button>
-        <p class="mt-3 px-2 text-[10px] text-(--x-text-3) first:mt-0">이미지</p>
+        <p class="mt-3 px-2 text-[11px] text-(--x-text-3) first:mt-0">이미지</p>
         <Button as="a" href="#screen-ta-10" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">이미지 생성</Button>
         <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">이미지 업스케일</Button>
         <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">배경 지우기</Button>
         <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">옷 바꾸기</Button>
-        <p class="mt-3 px-2 text-[10px] text-(--x-text-3) first:mt-0">영상</p>
+        <p class="mt-3 px-2 text-[11px] text-(--x-text-3) first:mt-0">영상</p>
         <Button as="a" href="#screen-ta-13" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">영상 생성</Button>
         <Button as="a" href="#screen-ta-16" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">립싱크</Button>
-        <p class="mt-3 px-2 text-[10px] text-(--x-text-3) first:mt-0">오디오 · 커뮤니티</p>
+        <p class="mt-3 px-2 text-[11px] text-(--x-text-3) first:mt-0">오디오 · 커뮤니티</p>
         <Button as="a" href="#screen-ta-17" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">오디오</Button>
         <Button as="a" href="#screen-ta-22" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">커뮤니티</Button>
         <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">전체 도구 보기</Button>
@@ -79,7 +79,7 @@ import { Menu, Compass, Globe } from '@lucide/vue'
         <p class="m-0 text-sm font-semibold leading-relaxed">미리듣기</p>
         <AudioWavePlayer />
       </Card>
-      <Button as="a" href="#screen-ta-16" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">영상 › 립싱크로 가기 →</Button>
+      <Button as="a" href="#screen-ta-16" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">영상 › 립싱크로 가기 →</Button>
     </div>
   </div>
   </div>

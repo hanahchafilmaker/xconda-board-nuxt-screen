@@ -19,7 +19,7 @@ body {
 :root{--yellow:var(--x-brand);--ink:var(--x-text);--muted:var(--x-text-3);--bg:var(--x-bg);--panel:var(--x-panel);--card:var(--x-card);--border:var(--x-border);--border-soft:var(--x-border-strong);}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif;font-size:15px;line-height:1.55;}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif;font-size:14px;line-height:1.55;}
 @layer base{a{color:var(--x-link)}}
 button{font-family:inherit;cursor:pointer}
 .viewer-bar{position:sticky;top:0;z-index:50;background:var(--x-panel);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -29,7 +29,7 @@ button{font-family:inherit;cursor:pointer}
 .viewer-bar .spacer{flex:1}
 .viewer-bar .counter{font-size:13px;color:var(--muted)}
 .viewer-bar .counter b{color:var(--ink)}
-.mode-toggle{display:inline-flex;border:1px solid var(--border-soft);border-radius:6px;overflow:hidden;flex:none}
+.mode-toggle{display:inline-flex;border:1px solid var(--border-soft);border-radius:var(--x-radius-sm);overflow:hidden;flex:none}
 .mode-toggle button{background:transparent;border:0;color:var(--ink);padding:8px 14px;font-size:14px}
 .mode-toggle button.active{background:var(--yellow);color:var(--x-on-brand);font-weight:700}
 .layout{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 53px)}
@@ -37,7 +37,7 @@ button{font-family:inherit;cursor:pointer}
 #screen-nav .nav-head{font-size:12px;color:var(--muted);padding:4px 10px 10px}
 .nav-group{display:none}
 .nav-group.active{display:block}
-.nav-item{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--ink);padding:7px 10px;border-radius:6px;font-size:13px;line-height:1.4}
+.nav-item{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--ink);padding:7px 10px;border-radius:var(--x-radius-sm);font-size:13px;line-height:1.4}
 .nav-item:hover{background:var(--x-elevated)}
 .nav-item.active{background:var(--x-chip);border-color:var(--border-soft)}
 .nav-item.active .nav-num{color:var(--yellow)}
@@ -47,16 +47,16 @@ button{font-family:inherit;cursor:pointer}
 .screen.active{display:block}
 .screen[id^="mo-"]{max-width:430px;margin-left:auto;margin-right:auto}
 .screen h1,.screen h2,.screen h3{line-height:1.3}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:6px;border:1px solid var(--border-soft);background:var(--x-elevated);color:var(--ink);font-size:14px;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:var(--x-radius-sm);border:1px solid var(--border-soft);background:var(--x-elevated);color:var(--ink);font-size:14px;line-height:1.3}
 .btn-yellow{background:var(--yellow);border-color:var(--yellow);color:var(--x-on-brand);font-weight:700}
 .btn-dark{background:var(--x-chip);border-color:var(--border-soft);color:var(--ink)}
 .btn-outline{background:transparent;border-color:var(--border-soft);color:var(--ink)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px}
-.chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--x-chip);border:1px solid var(--border-soft);font-size:12px;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--x-radius-md);padding:16px}
+.chip{display:inline-block;padding:2px 8px;border-radius:var(--x-radius-pill);background:var(--x-chip);border:1px solid var(--border-soft);font-size:12px;color:var(--ink)}
 .muted{color:var(--muted)}
-.img-ph{display:flex;align-items:center;justify-content:center;background:var(--x-elevated);border:1px dashed var(--border-soft);color:var(--muted);border-radius:8px;min-height:120px;text-align:center;padding:12px;font-size:13px}
-input,textarea,select{background:var(--card);color:var(--ink);border:1px solid var(--border-soft);border-radius:6px;padding:8px 10px;font-family:inherit;font-size:14px}
+.img-ph{display:flex;align-items:center;justify-content:center;background:var(--x-elevated);border:1px dashed var(--border-soft);color:var(--muted);border-radius:var(--x-radius-md);min-height:120px;text-align:center;padding:12px;font-size:13px}
+input,textarea,select{background:var(--card);color:var(--ink);border:1px solid var(--border-soft);border-radius:var(--x-radius-sm);padding:8px 10px;font-family:inherit;font-size:14px}
 input::placeholder,textarea::placeholder{color:var(--muted)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
@@ -84,8 +84,8 @@ body{font-size:14px}
 .viewer-bar h1{font-size:14px}
 .viewer-bar .counter{font-size:12px}
 #stage{padding:12px 12px 40px}
-.screen h1:not(.x-h1){font-size:24px}
-.screen h2:not(.x-h2):not(.x-h3){font-size:19px}
+.screen h1:not(.x-h1){font-size:20px}
+.screen h2:not(.x-h2):not(.x-h3){font-size:20px}
 .screen [style*="display:flex"],.screen [style*="display: flex"]{flex-wrap:wrap!important}
 .screen [style*="1fr 1fr"]{grid-template-columns:1fr!important}
 .screen [style*="repeat(5,1fr)"],.screen [style*="repeat(4,1fr)"],.screen [style*="repeat(3,1fr)"]{grid-template-columns:1fr 1fr!important}
@@ -106,7 +106,7 @@ body{font-size:14px}
 .screen [style*="repeat(5,1fr)"],.screen [style*="repeat(4,1fr)"],.screen [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}
 .viewer-bar #screen-title{display:none}
 #prev,#next{flex:1}
-.screen h1:not(.x-h1){font-size:21px}
+.screen h1:not(.x-h1){font-size:20px}
 }
 
 /* ---- details/summary 마커 정리 (2026-12-12) ----
@@ -373,8 +373,8 @@ a.bg-x-brand:focus-visible{
 }
 
 /* ---- 모달/바텀시트 공통 (2026-12-12 Cha "모달로 해야지 모바일에서는 안 뜬 줄 알았음")
- * 원인: 다크온다크. 배경 --x-bg(#0a0a0b) 위에 검은 딤 60%를 깔아도 거의 안 어두워지고,
- * 시트 --x-card-muted(#141416)는 테두리·그림자·핸들·등장 애니메이션이 없어 배경 카드와
+ * 원인: 다크온다크. 배경 --x-bg(var(--x-bg)) 위에 검은 딤 60%를 깔아도 거의 안 어두워지고,
+ * 시트 --x-card-muted(var(--x-card-muted))는 테두리·그림자·핸들·등장 애니메이션이 없어 배경 카드와
  * 구분이 안 됐다. 그래서 딤만 진하게 하지 않고 네 가지를 함께 준다:
  * ① 딤 68% + 블러(배경이 흐려져 층이 분리됨) ② 시트/모달 면을 --x-elevated로 한 단계 밝게
  * ③ 상단 테두리(--x-border-strong) + 강한 그림자 + 안쪽 하이라이트 ④ 핸들 + 슬라이드업.
@@ -401,7 +401,7 @@ a.bg-x-brand:focus-visible{
   animation:x-sheet-in 280ms var(--x-ease-drawer);
 }
 @keyframes x-sheet-in{from{opacity:0.4;transform:translateY(56px)}}
-.x-sheet-handle{width:44px;height:5px;border-radius:999px;background:var(--x-text-dim);margin:0 auto 10px;flex:none}
+.x-sheet-handle{width:44px;height:5px;border-radius:var(--x-radius-pill);background:var(--x-text-dim);margin:0 auto 10px;flex:none}
 .x-modal{
   background-color:var(--x-elevated);
   border-color:var(--x-border-strong);
@@ -460,13 +460,13 @@ a.bg-x-brand:focus-visible{
  *    덮지 않도록 p-3·px/py 조합만 잡는다)
  * ④ 썸네일: 라운드 12 + 안쪽 1px 아웃라인 (로고·원형 아바타 제외)
  * ⑤ 사이드바 그룹 라벨: 굵게 + 자간으로 메뉴 항목과 단계 분리 */
-.screen.x-polish [class*="text-[9px]"],
-.screen.x-polish [class*="text-[10px]"],
 .screen.x-polish [class*="text-[11px]"],
-.screen.x-polish [class*="text-[11.5px]"]{font-size:12px}
+.screen.x-polish [class*="text-[11px]"],
+.screen.x-polish [class*="text-[11px]"],
+.screen.x-polish [class*="text-[11px]"]{font-size:12px}
 .screen.x-polish [data-slot="card"]:not([class*="border-(--x-brand)"]){
   border-color:color-mix(in srgb,var(--x-border) 55%,transparent);
-  border-radius:16px;
+  border-radius:var(--x-radius-lg);
   box-shadow:none;
 }
 .screen.x-polish [data-slot="card"] [data-slot="card"]{
@@ -478,7 +478,7 @@ a.bg-x-brand:focus-visible{
 .screen.x-polish [data-slot="card-content"][class*="px-[20px]"]{padding:24px}
 .screen.x-polish [data-slot="card-content"][class*="px-[16px]"]{padding:20px}
 .screen.x-polish img:not([alt="Xconda"]):not([class*="rounded-full"]){
-  border-radius:12px;
+  border-radius:var(--x-radius-md);
   outline:1px solid rgba(255,255,255,0.09);
   outline-offset:-1px;
 }
@@ -489,7 +489,7 @@ a.bg-x-brand:focus-visible{
 /* PC 상단 바는 1440 고정 폭에 메뉴가 꽉 차 있어 12px 하한을 적용하면
    오른쪽 크레딧 표시가 잘린다 — 상단 바(첫 자식)만 원래 크기 유지 */
 .screen.x-polish[id^="screen-"] > :first-child [class*="text-[11px]"]{font-size:11px}
-.screen.x-polish[id^="screen-"] > :first-child [class*="text-[10px]"]{font-size:10px}
+.screen.x-polish[id^="screen-"] > :first-child [class*="text-[11px]"]{font-size:11px}
 
 /* ---- 모션그래픽 (2026-12-12 Cha "모션그래픽도 없고") ----
  * .x-rise: 카드·행 스태거 등장 (--i 순서, 60ms 간격, 14px 상승+페이드)

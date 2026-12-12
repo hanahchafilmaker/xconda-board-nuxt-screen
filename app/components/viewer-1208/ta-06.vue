@@ -18,41 +18,41 @@ const showNav = ref(true)
   </div>
 
   <nav v-show="showNav" class="flex h-[48px] shrink-0 items-center gap-1.5 overflow-x-auto border-b border-(--x-border) px-[32px] py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">메뉴 찾기</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">메뉴 찾기</p>
     <a href="#screen-ta-03" class="contents"><div class="flex items-center rounded-md border border-(--x-border) bg-(--x-card) px-2 py-1.5">
       <span class="px-2 text-[13px]">홈</span>
     </div></a>
     <Button as="a" href="#screen-ta-18" variant="ghost" class="h-[39px] justify-between whitespace-nowrap text-[12px] text-(--x-text)">프로젝트 <span>29</span></Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">스튜디오</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">스튜디오</p>
     <Button as="a" href="#screen-ta-06" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">어떻게 시작할까요?</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">인물·공간 준비</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">인물·공간 준비</p>
     <Button as="a" href="#screen-ta-07" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">캐릭터 시트</Button>
     <Button as="a" href="#screen-ta-08" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">배경 시트</Button>
     <Button as="a" href="#screen-ta-09" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[13px] text-(--x-text)">Turn</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</p>
     <Button as="a" href="#screen-ta-41" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">Flex Board</Button>
     <Button as="a" href="#screen-ta-42" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[13px] text-(--x-text)">Blocking Board</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">이미지</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">이미지</p>
     <Button as="a" href="#screen-ta-10" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 생성</Button>
     <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 업스케일</Button>
     <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">배경 지우기</Button>
     <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[11px] text-(--x-text)">옷 바꾸기</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">영상</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">영상</p>
     <Button as="a" href="#screen-ta-13" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[11px] text-(--x-text)">영상 생성</Button>
     <Button as="a" href="#screen-ta-16" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">립싱크</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">오디오 · 커뮤니티</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">오디오 · 커뮤니티</p>
     <Button as="a" href="#screen-ta-17" variant="ghost" class="h-[32px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-ta-22" variant="ghost" class="h-[32px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">커뮤니티</Button>
     <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[34px] justify-start whitespace-nowrap text-[11px] text-(--x-text)">전체 도구 보기</Button>
-    <Button @click="showNav = !showNav" variant="ghost" class="h-[34px] justify-start whitespace-nowrap text-[10px] text-(--x-text-3)">« 메뉴 접기</Button>
+    <Button @click="showNav = !showNav" variant="ghost" class="h-[34px] justify-start whitespace-nowrap text-[11px] text-(--x-text-3)">« 메뉴 접기</Button>
   <span aria-hidden="true" class="w-4 shrink-0" /></nav>
 
   <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-[32px] py-4">
 
     <main class="min-w-0 flex-1">
       <div class="flex items-center gap-3">
-        <h1 class="x-rise text-[21px] font-semibold">스튜디오</h1>
-        <Button as="a" href="#screen-ta-24" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▶ 사용법 따라 하기</Button>
+        <h1 class="x-rise text-[20px] font-semibold">스튜디오</h1>
+        <Button as="a" href="#screen-ta-24" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">▶ 사용법 따라 하기</Button>
       </div>
       <h2 class="mt-2 text-[16px] font-semibold">어떻게 시작할까요?</h2>
       <p class="mt-1 text-[11px] text-(--x-text-3)">한 편을 만들 때 어디서부터 시작할지 고르세요. 한 컷만 빨리 만들 때는 위쪽 「영상」으로</p>
@@ -67,11 +67,11 @@ const showNav = ref(true)
         <span class="text-[13px]">영상으로 보내기</span>
       </div>
       <div class="mt-3 grid grid-cols-2 gap-3 pb-4">
-        <a href="#screen-ta-41" class="x-rise x-lift block cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) text-(--x-text) py-0" style="--i:1"><CardContent class="p-4"><ToolIcon tool="Flex Board" /><CardTitle class="text-[15px] text-(--x-text)">Flex Board</CardTitle><p class="mt-1 text-[12px] font-medium text-(--x-brand)">대본으로 시작</p><p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">대본을 컷으로 나누고 컷마다 그림을 고쳐요</p></CardContent></Card></a>
-        <a href="#screen-ta-42" class="x-rise x-lift block cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) text-(--x-text) py-0" style="--i:2"><CardContent class="p-4"><ToolIcon tool="Blocking Board" /><CardTitle class="text-[15px] text-(--x-text)">Blocking Board</CardTitle><p class="mt-1 text-[12px] font-medium text-(--x-brand)">동선·카메라부터</p><p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">인물 위치와 카메라를 3D로 먼저 잡아요</p></CardContent></Card></a>
-        <a href="#screen-ta-09" class="x-rise x-lift block cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) text-(--x-text) py-0" style="--i:3"><CardContent class="p-4"><ToolIcon tool="Turn" /><CardTitle class="text-[15px] text-(--x-text)">Turn</CardTitle><p class="mt-1 text-[12px] font-medium text-(--x-brand)">공간부터</p><p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">사진 한 장으로 360° 세트를 만들어요</p></CardContent></Card></a>
-        <a href="#screen-ta-07" class="x-rise x-lift block cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) text-(--x-text) py-0" style="--i:4"><CardContent class="p-4"><ToolIcon tool="캐릭터 시트" /><CardTitle class="text-[15px] text-(--x-text)">캐릭터 시트</CardTitle><p class="mt-1 text-[12px] font-medium text-(--x-brand)">인물부터</p><p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">얼굴·의상·소품을 시트로 정리해요</p></CardContent></Card></a>
-        <a href="#screen-ta-13" class="x-rise x-lift block cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) text-(--x-text) py-0" style="--i:5"><CardContent class="p-4"><ToolIcon tool="영상 생성" /><CardTitle class="text-[15px] text-(--x-text)">영상 생성</CardTitle><p class="mt-1 text-[12px] font-medium text-(--x-brand)">바로 한 컷</p><p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">설명과 참조 이미지로 영상 한 컷을 바로 만들어요</p></CardContent></Card></a>
+        <a href="#screen-ta-41" class="x-rise x-lift block cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) text-(--x-text) py-0" style="--i:1"><CardContent class="p-4"><ToolIcon tool="Flex Board" /><CardTitle class="text-[14px] text-(--x-text)">Flex Board</CardTitle><p class="mt-1 text-[12px] font-medium text-(--x-brand)">대본으로 시작</p><p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">대본을 컷으로 나누고 컷마다 그림을 고쳐요</p></CardContent></Card></a>
+        <a href="#screen-ta-42" class="x-rise x-lift block cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) text-(--x-text) py-0" style="--i:2"><CardContent class="p-4"><ToolIcon tool="Blocking Board" /><CardTitle class="text-[14px] text-(--x-text)">Blocking Board</CardTitle><p class="mt-1 text-[12px] font-medium text-(--x-brand)">동선·카메라부터</p><p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">인물 위치와 카메라를 3D로 먼저 잡아요</p></CardContent></Card></a>
+        <a href="#screen-ta-09" class="x-rise x-lift block cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) text-(--x-text) py-0" style="--i:3"><CardContent class="p-4"><ToolIcon tool="Turn" /><CardTitle class="text-[14px] text-(--x-text)">Turn</CardTitle><p class="mt-1 text-[12px] font-medium text-(--x-brand)">공간부터</p><p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">사진 한 장으로 360° 세트를 만들어요</p></CardContent></Card></a>
+        <a href="#screen-ta-07" class="x-rise x-lift block cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) text-(--x-text) py-0" style="--i:4"><CardContent class="p-4"><ToolIcon tool="캐릭터 시트" /><CardTitle class="text-[14px] text-(--x-text)">캐릭터 시트</CardTitle><p class="mt-1 text-[12px] font-medium text-(--x-brand)">인물부터</p><p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">얼굴·의상·소품을 시트로 정리해요</p></CardContent></Card></a>
+        <a href="#screen-ta-13" class="x-rise x-lift block cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) text-(--x-text) py-0" style="--i:5"><CardContent class="p-4"><ToolIcon tool="영상 생성" /><CardTitle class="text-[14px] text-(--x-text)">영상 생성</CardTitle><p class="mt-1 text-[12px] font-medium text-(--x-brand)">바로 한 컷</p><p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">설명과 참조 이미지로 영상 한 컷을 바로 만들어요</p></CardContent></Card></a>
       </div>
     </main>
   </div>

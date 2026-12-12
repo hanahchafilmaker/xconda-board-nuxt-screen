@@ -1,91 +1,13 @@
 <!-- 41 태블릿 · Flex Board — 운영레포 flexboard-v2 UI 구조·라벨 반영, 정적 목업 -->
 <script setup>
-import { computed, ref } from 'vue'
-import { buildScenePackage, saveFlexBlockingProjectLink, sendCutToBlocking, useFlexBlockingLink, useFlexBlockingProjectLink, validateScenePackage } from '~/composables/useFlexBlockingLink'
-import { toast } from 'vue-sonner'
-import { parseVoiceCommand } from '~/composables/useVoiceCommands'
+import { ref } from 'vue'
+import { useFlexBoard } from '~/composables/useFlexBoard'
+import FlexCutCard from '~/components/FlexCutCard.vue'
 import { Download, Expand, GripVertical, Pencil, Sparkles } from '@lucide/vue'
 import { VueDraggableNext } from 'vue-draggable-next'
-import { useReferenceReorder } from '~/composables/useReferenceReorder'
 import { vAutoAnimate } from '@formkit/auto-animate/vue'
-import cut1 from '~/assets/img/1208/dc6fd0a1d9c236caeea17caab072fe6226f9534f.jpg'
-import cut2 from '~/assets/img/1208/edc7b200596758c4c151c75b884ac739692ddaeb.jpg'
-import cut3 from '~/assets/img/1208/19ca7127574dc76bb1c12afd682b9a26eaff5cfc.jpg'
-import cut4 from '~/assets/img/1208/6b55265a06c091217ba1f4564caaecfe18f529a1.jpg'
-import cut5 from '~/assets/img/1208/ccf968fc78265488b2f8e98a173654ea8713604f.jpg'
-import cut6 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg'
-const cuts = ref([
-  { id: 1, img: cut1, durationSec: 5, desc: '창가에 앉은 주인공, 아침 빛이 얼굴에 닿는다', dialogue: '오늘은 꼭 말해야 해.', sound: '새소리, 찻잔 소리' },
-  { id: 2, img: cut2, durationSec: 4, desc: '문을 열고 들어오는 상대, 주인공이 고개를 든다', dialogue: '왔어? 앉아.', sound: '문 여는 소리' },
-  { id: 3, img: cut3, durationSec: 6, desc: '두 사람이 마주 앉은 미디엄 투샷, 침묵이 흐른다', dialogue: '…할 말이 있어.', sound: '시계 초침' },
-  { id: 4, img: cut4, durationSec: 4, desc: '주인공 클로즈업, 결심한 표정으로 입을 연다', dialogue: '나, 떠나기로 했어.', sound: '—' },
-  { id: 5, img: cut5, durationSec: 5, desc: '상대의 반응 클로즈업, 놀란 눈빛', dialogue: '뭐라고?', sound: '의자 끄는 소리' },
-  { id: 6, img: cut6, durationSec: 6, desc: '창밖으로 시선을 돌리는 두 사람, 와이드 샷', dialogue: '—', sound: '바람 소리' },
-])
-const selectedId = ref(1)
-// 편집 명령창: 음성 받아쓰기가 명령창으로 들어와 "3번 컷 선택", "컷 추가", "컷 삭제"로 처리된다.
-function onVoiceCommand(text) {
-  const cmd = parseVoiceCommand(text)
-  if (!cmd) { toast('컷 명령을 말해 주세요. 예: 3번 컷 선택, 컷 추가, 컷 삭제'); return }
-  if (cmd.type === 'select-cut') {
-    const cut = cuts.value[cmd.index]
-    if (cut) { selectedId.value = cut.id; toast(`${cmd.index + 1}번 컷을 선택했어요.`) }
-    else toast('그 번호의 컷이 없어요.')
-  } else if (cmd.type === 'add-cut') {
-    const id = Math.max(0, ...cuts.value.map((c) => c.id)) + 1
-    cuts.value.push({ id, img: cuts.value[cuts.value.length - 1]?.img, durationSec: 5, desc: '새 컷 설명을 적어 주세요', dialogue: '—', sound: '—' })
-    selectedId.value = id
-    toast('컷을 추가했어요.')
-  } else if (cmd.type === 'delete-cut') {
-    if (cuts.value.length <= 1) { toast('마지막 컷은 삭제할 수 없어요.'); return }
-    const i = cuts.value.findIndex((c) => c.id === selectedId.value)
-    if (i >= 0) { cuts.value.splice(i, 1); selectedId.value = cuts.value[Math.max(0, i - 1)].id; toast('선택한 컷을 삭제했어요.') }
-  } else {
-    toast('컷 명령을 말해 주세요. 예: 3번 컷 선택, 컷 추가, 컷 삭제')
-  }
-}
-
-// Blocking Board(42) 연동 상태 — 확정 뱃지·카메라·인물 위치 표시용
-const bbLink = useFlexBlockingLink()
-// 장면 패키지(FB-F04): 컷 길이 누적·총 길이. 보내기 검사(FB-F05·W2-UI04):
-// 길이 없음은 차단(빨강), 4~30초 밖은 경고(노랑) 후 진행.
-const scenePackage = computed(() => buildScenePackage(cuts.value))
-const projectLink = useFlexBlockingProjectLink()
-function sendToBlocking(event) {
-  const check = validateScenePackage(scenePackage.value, parseInt(shotLength.value, 10))
-  if (check.errors.length) {
-    event?.preventDefault()
-    check.errors.forEach((m) => toast.error(m))
-    return
-  }
-  check.warnings.forEach((m) => toast.warning(m))
-  const i = cuts.value.findIndex((c) => c.id === selectedId.value)
-  if (i >= 0) sendCutToBlocking(bbLink.value, cuts.value[i], i + 1)
-  // 프로젝트 1:1 연결 저장 (FB-B07)
-  projectLink.value = { flexProjectId: 'flex-cafe-scene', blockingProjectId: 'blocking-cafe-scene', linkedAt: new Date().toISOString() }
-  saveFlexBlockingProjectLink(projectLink.value)
-}
-// 라이트박스: 참조 칩(플레이스홀더 패널)과 CUT 썸네일(실이미지)을 크게 본다.
-const refLightboxIndex = ref(null)
-const refChips = ref([
-  { id: 1, text: '캐스트 · 주인공', label: '주인공', kind: '인물' },
-  { id: 2, text: '캐스트 · 상대', label: '상대', kind: '인물' },
-  { id: 3, text: '배경 · 카페', label: '카페', kind: '배경' },
-])
-const refItems = computed(() => refChips.value.map((c) => ({ label: c.label, kind: c.kind })))
-// 칩 순서 = 프롬프트 참조 순서(@Image1…). 끌어서/방향키로 바꾼다.
-const refReorder = useReferenceReorder({
-  items: () => refChips.value,
-  setItems: (list) => { refChips.value = list },
-  label: (chip, i) => `${chip.text} @Image${i + 1}`,
-})
-const cutLightboxIndex = ref(null)
-const cutItems = computed(() => cuts.value.map((cut, i) => ({
-  src: cut.img, label: `CUT ${i + 1}`, kind: '이미지', meta: cut.desc,
-})))
-
-const genre = ref('드라마')
-const genres = ['드라마', '멜로', '스릴러'].map((v) => ({ value: v, label: v }))
+const { cuts, selectedId, onVoiceCommand, bbLink, scenePackage, projectLink, sendToBlocking: sendToBlockingBase, refLightboxIndex, refChips, refItems, refReorder, cutLightboxIndex, cutItems } = useFlexBoard()
+const sendToBlocking = (event) => sendToBlockingBase(event, shotLength.value)
 const tone = ref('따뜻한')
 const tones = ['따뜻한', '긴장된', '서정적인'].map((v) => ({ value: v, label: v }))
 const panelCount = ref(6)
@@ -113,26 +35,26 @@ const viewModes = [
     <a href="#screen-ta-05" class="contents"><span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
   </div>
   <nav class="flex h-[48px] shrink-0 items-center gap-1.5 overflow-x-auto border-b border-(--x-border) px-[32px] py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">스튜디오</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">스튜디오</p>
     <Button as="a" href="#screen-ta-06" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">어떻게 시작할까요?</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">인물·공간 준비</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">인물·공간 준비</p>
     <Button as="a" href="#screen-ta-07" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">캐릭터 시트</Button>
     <Button as="a" href="#screen-ta-08" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">배경 시트</Button>
     <Button as="a" href="#screen-ta-09" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[13px] text-(--x-text)">Turn</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</p>
     <Button as="a" href="#screen-ta-41" variant="ghost" class="h-[39px] justify-start whitespace-nowrap rounded-md bg-(--x-chip) px-3 font-semibold text-(--x-brand) text-[12px]">Flex Board</Button>
     <Button as="a" href="#screen-ta-42" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[13px] text-(--x-text)">Blocking Board</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">이미지</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">이미지</p>
     <Button as="a" href="#screen-ta-10" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 생성</Button>
     <Button as="a" href="#screen-ta-12" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[11px] text-(--x-text)">전체 도구 보기</Button>
-    <p class="shrink-0 whitespace-nowrap px-1 text-[10px] text-(--x-text-3)">영상</p>
+    <p class="shrink-0 whitespace-nowrap px-1 text-[11px] text-(--x-text-3)">영상</p>
     <Button as="a" href="#screen-ta-13" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[11px] text-(--x-text)">영상 생성</Button>
     <Button as="a" href="#screen-ta-17" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-ta-22" variant="ghost" class="h-[39px] justify-start whitespace-nowrap text-[12px] text-(--x-text)">커뮤니티</Button>
   </nav>
   <main class="min-h-0 flex-1 overflow-y-auto px-[32px] py-5">
     <div class="flex items-center gap-2">
-      <h1 class="m-0 text-[19px] font-bold">Flex Board</h1>
+      <h1 class="m-0 text-[20px] font-bold">Flex Board</h1>
       <span class="rounded-full border border-(--x-border) bg-(--x-chip) px-2 py-0.5 text-[11px] text-(--x-text-3)">스토리보드 프로젝트</span>
       <span class="text-[11px] text-(--x-text-3)">저장됨</span>
     </div>
@@ -163,7 +85,7 @@ const viewModes = [
       </div>
       <div class="mt-3 border-t border-(--x-border) pt-3">
         <p class="m-0 text-[12px] font-semibold text-(--x-text-3)">참조 자산</p>
-        <div class="mt-2 flex flex-wrap gap-1.5"><button v-for="(chip, i) in refChips" :key="chip.id" v-bind="refReorder.bind(chip, i)" type="button" style="--ref-radius:999px" :aria-label="`${chip.text}, @Image${i + 1}, 전체 ${refChips.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-chip) px-2.5 py-1 text-[12px] text-(--x-text) cursor-pointer transition hover:border-(--x-border-strong) hover:bg-(--x-border) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="refLightboxIndex = i"><span data-ref-handle aria-hidden="true" class="ref-chip-handle -ml-1 flex items-center text-(--x-text-dim)"><GripVertical :size="12" /></span><span class="rounded-full bg-(--x-brand) px-1 py-px text-[10px] font-bold text-black">@Image{{ i + 1 }}</span>{{ chip.text }}</button></div><p class="m-0 mt-1.5 text-[11px] text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트에서는 @Image1부터 이 순서로 불러요</p><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span>
+        <div class="mt-2 flex flex-wrap gap-1.5"><button v-for="(chip, i) in refChips" :key="chip.id" v-bind="refReorder.bind(chip, i)" type="button" style="--ref-radius:999px" :aria-label="`${chip.text}, @Image${i + 1}, 전체 ${refChips.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-chip) px-2.5 py-1 text-[12px] text-(--x-text) cursor-pointer transition hover:border-(--x-border-strong) hover:bg-(--x-border) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="refLightboxIndex = i"><span data-ref-handle aria-hidden="true" class="ref-chip-handle -ml-1 flex items-center text-(--x-text-dim)"><GripVertical :size="12" /></span><span class="rounded-full bg-(--x-brand) px-1 py-px text-[11px] font-bold text-black">@Image{{ i + 1 }}</span>{{ chip.text }}</button></div><p class="m-0 mt-1.5 text-[11px] text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트에서는 @Image1부터 이 순서로 불러요</p><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span>
         <LibraryReferencePanel target="flex" compact :accept="['image','character','background','video','audio']" :limit="12" class="mt-2" />
       </div>
       <div class="mt-3 border-t border-(--x-border) pt-3">
@@ -183,17 +105,7 @@ const viewModes = [
       <p class="m-0 mt-1.5 text-[11px] text-(--x-text-3)">스토리보드 검토에는 크레딧이 들지 않습니다 · 편집할 CUT을 선택해 이미지 설정을 수정하세요</p>
     </div>
     <VueDraggableNext v-model="cuts" tag="div" class="mt-3 grid grid-cols-3 gap-3" handle=".cut-drag-handle" :animation="150" ghost-class="cut-drag-ghost" chosen-class="cut-drag-chosen" v-auto-animate>
-    <article v-for="(cut, i) in cuts" :key="cut.id" class="overflow-hidden rounded-(--x-radius-md) border bg-(--x-card-muted)" :class="cut.id === selectedId ? 'border-(--x-brand)' : 'border-(--x-border)'" @click="selectedId = cut.id">
-      <div class="relative"><img :src="cut.img" :alt="`CUT ${i + 1}`" class="block h-[110px] w-full object-cover" loading="lazy"><button type="button" aria-label="크게 보기" class="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-md bg-black/55 text-white/90 backdrop-blur transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click.stop="cutLightboxIndex = i"><Expand :size="13" /></button></div>
-      <div class="p-2.5">
-        <div class="flex items-center justify-between">
-          <span class="flex items-center gap-1.5"><span class="cut-drag-handle flex items-center text-(--x-text-dim)" role="button" aria-label="CUT 순서 바꾸기"><GripVertical :size="13" /></span><span class="rounded-full bg-(--x-chip) px-2 py-0.5 text-[11px] font-semibold">CUT {{ i + 1 }}</span><span v-if="bbLink.confirmed && bbLink.cutId === cut.id" class="rounded-full bg-(--x-brand) px-2 py-0.5 text-[11px] font-bold text-black">Blocking 확정</span></span>
-          <span class="flex gap-1 text-(--x-text-3)"><Pencil :size="13" /><Download :size="13" /></span>
-        </div>
-        <p class="m-0 mt-1.5 text-[12px] leading-snug text-(--x-text-soft)">{{ bbLink.confirmed && bbLink.cutId === cut.id ? bbLink.desc : cut.desc }}</p>
-        <p v-if="bbLink.confirmed && bbLink.cutId === cut.id" class="m-0 mt-1 text-[11px] leading-snug text-(--x-brand)">{{ bbLink.camera }} · {{ bbLink.people }}</p>
-      </div>
-    </article>
+    <FlexCutCard v-for="(cut, i) in cuts" :key="cut.id" :cut="cut" :index="i" :selected="cut.id === selectedId" :confirmed="bbLink.confirmed && bbLink.cutId === cut.id" :bb-desc="bbLink.desc" :bb-meta="`${bbLink.camera} · ${bbLink.people}`" variant="ta" @select="selectedId = cut.id" @expand="cutLightboxIndex = i" />
     </VueDraggableNext>
     <div class="mt-4 border-t border-(--x-border) pt-3">
       <div class="flex flex-wrap items-center gap-2">

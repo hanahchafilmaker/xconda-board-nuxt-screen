@@ -38,26 +38,26 @@ import HubExternalPanel from '~/components/HubExternalPanel.vue'
   </header>
   <div class="flex min-h-0 flex-1">
     <aside class="flex w-[206px] shrink-0 flex-col overflow-hidden border-r border-(--x-border) px-2.5 py-3 text-[13px]" v-show="sidebarOpen">
-      <div class="px-2 py-1 text-[10px] text-(--x-text-3)">메뉴 찾기</div>
-      <div class="px-2 pb-0.5 pt-2 text-[10px] text-(--x-text-3)">홈</div>
+      <div class="px-2 py-1 text-[11px] text-(--x-text-3)">메뉴 찾기</div>
+      <div class="px-2 pb-0.5 pt-2 text-[11px] text-(--x-text-3)">홈</div>
       <a href="#screen-03" class="contents"><div class="rounded-md px-2.5 py-1.5">홈</div></a>
       <a href="#screen-18" class="contents"><div class="flex items-center justify-between rounded-md px-2.5 py-1.5"><span>프로젝트</span><span class="text-[12px]">29</span></div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[10px] text-(--x-text-3)">스튜디오</div>
+      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">스튜디오</div>
       <a href="#screen-06" class="contents"><div class="rounded-md px-2.5 py-1.5">어떻게 시작할까요?</div></a>
-      <div class="px-2 pb-0.5 pt-2 text-[10px] text-(--x-text-3)">인물·공간 준비</div>
+      <div class="px-2 pb-0.5 pt-2 text-[11px] text-(--x-text-3)">인물·공간 준비</div>
       <a href="#screen-09" class="contents"><div class="rounded-md px-2.5 py-1.5">Turn</div></a>
-      <div class="px-2 pb-0.5 pt-2 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</div>
+      <div class="px-2 pb-0.5 pt-2 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</div>
       <a href="#screen-41" class="contents"><div class="rounded-md px-2.5 py-1.5">Flex Board</div></a>
       <a href="#screen-42" class="contents"><div class="rounded-md px-2.5 py-1.5">Blocking Board</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[10px] text-(--x-text-3)">이미지</div>
+      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">이미지</div>
       <a href="#screen-10" class="contents"><div class="rounded-md px-2.5 py-1.5">이미지 생성</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">이미지 업스케일</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">배경 지우기</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">옷 바꾸기</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[10px] text-(--x-text-3)">영상</div>
+      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">영상</div>
       <a href="#screen-13" class="contents"><div class="rounded-md px-2.5 py-1.5">영상 생성</div></a>
       <a href="#screen-16" class="contents"><div class="rounded-md px-2.5 py-1.5">립싱크</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[10px] text-(--x-text-3)">오디오 · 커뮤니티</div>
+      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">오디오 · 커뮤니티</div>
       <a href="#screen-17" class="contents"><div class="rounded-md px-2.5 py-1.5">오디오</div></a>
       <a href="#screen-22" class="contents"><div class="rounded-md px-2.5 py-1.5">커뮤니티</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">전체 도구 보기</div></a>

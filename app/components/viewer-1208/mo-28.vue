@@ -5,11 +5,11 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Maximize2, Menu, Pencil, P
 const copyText = (t) => { navigator.clipboard?.writeText(t) }
 </script>
 <template>
-<section id="mo-28" class="screen" data-title="28 모바일 · S-16 조직 결제 보류 (PC 15 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px">
+<section id="mo-28" class="screen" data-title="28 모바일 · S-16 조직 결제 보류 (PC 15 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md)">
 <div class="rounded-lg mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
-<strong class="ml-1 whitespace-nowrap text-[15px]">영상 생성</strong>
+<strong class="ml-1 whitespace-nowrap text-[14px]">영상 생성</strong>
 <span class="flex-1" />
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
 <a href="#mo-14" class="contents"><span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
@@ -31,7 +31,7 @@ const copyText = (t) => { navigator.clipboard?.writeText(t) }
 </details>
 <p class="mb-0 text-[12px] text-(--x-text-3)">만들기 / 영상 생성</p>
 <Button as="a" href="#mo-15" variant="outline" class="mt-2 h-[32px] whitespace-nowrap border-(--x-border) bg-(--x-chip) text-[12px] text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">▶ 사용법 따라 하기</Button>
-<h1 class="mb-0 mt-3 text-[21px] font-extrabold tracking-[-0.3px]">영상 생성</h1>
+<h1 class="mb-0 mt-3 text-[20px] font-extrabold tracking-[-0.3px]">영상 생성</h1>
 <p class="mb-0 mt-4 text-[13px]">모델</p>
 <Button as="a" href="#mo-28" variant="outline" class="mt-2 h-[41px] w-full justify-start whitespace-normal border-(--x-border) bg-(--x-chip) text-[12px] text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">Seedance 2.5 · 최대 30초 · 1080p</Button>
 <p class="mb-0 mt-2 text-[12px] leading-relaxed text-(--x-text-3)">글 · 첫/끝 프레임 · 레퍼런스 · 편집 · 늘리기 · 480p~1080p · 4~30초 · 초안 지원</p>
@@ -97,7 +97,7 @@ const copyText = (t) => { navigator.clipboard?.writeText(t) }
 <div class="img-ph relative h-[150px] rounded-none border-0">G1 파트1 4차 영상<span class="absolute inset-0 flex items-center justify-center text-xl text-white"><Play :size="20" /></span><span class="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-px text-[11px] text-white">0:08</span></div>
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex flex-wrap items-center gap-1.5"><span class="rounded-full border border-(--x-border) bg-(--x-elevated) px-2 py-0.5 text-[11px]">1080p 최종</span><span class="rounded-full border border-(--x-border) bg-(--x-elevated) px-2 py-0.5 text-[11px]">480p 초안</span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Maximize2 :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">G1 파트1 4차 — 잘못 탄 가족</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">G1 파트1 4차 — 잘못 탄 가족</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span></div>
 <p class="mb-0 mt-1 break-all text-[11px] text-(--x-text-3)">안3가족SUV광고_EP01_S01_C1_1080p.mp4</p>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedance 2.5 · 레퍼런스로 영상 만들기 · 10,214자 · 11월 10일 14:02 시작 · 1분 48초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Family commercial, wrong seats, 8 seconds, one har</p>
@@ -119,7 +119,7 @@ const copyText = (t) => { navigator.clipboard?.writeText(t) }
 <div class="img-ph relative h-[150px] rounded-none border-0">G2 파트2 바깥 4차 영상<span class="absolute inset-0 flex items-center justify-center text-xl text-white"><Play :size="20" /></span><span class="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-px text-[11px] text-white">0:10</span></div>
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex flex-wrap items-center gap-1.5"><span class="rounded-full border border-(--x-border) bg-(--x-elevated) px-2 py-0.5 text-[11px]">480p 초안</span><span class="rounded-full border border-(--x-border) bg-(--x-elevated) px-2 py-0.5 text-[11px]">1080p 최종</span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Maximize2 :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">G2 파트2 바깥 4차</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">G2 파트2 바깥 4차</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span></div>
 <p class="mb-0 mt-1 break-all text-[11px] text-(--x-text-3)">안3가족SUV광고_EP01_S01_C2_1080p_T1.mp4</p>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedance 2.5 · 레퍼런스로 영상 만들기 · 10,401자 · 11월 10일 13:51 시작 · 2분 05초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Family commercial, everyone in the right seat, 10</p>
@@ -141,7 +141,7 @@ const copyText = (t) => { navigator.clipboard?.writeText(t) }
 <div class="img-ph relative h-[150px] rounded-none border-0">G3 파트2 실내 1차 영상<span class="absolute inset-0 flex items-center justify-center text-xl text-white"><Play :size="20" /></span><span class="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-px text-[11px] text-white">0:05</span></div>
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex flex-wrap items-center gap-1.5"><span class="rounded-full border border-(--x-border) bg-(--x-elevated) px-2 py-0.5 text-[11px]">480p 초안</span><span class="flex-1" /><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span><span class="text-[13px]"><Maximize2 :size="13" /></span></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">G3 파트2 실내 1차</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">G3 파트2 실내 1차</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span></div>
 <p class="mb-0 mt-1 break-all text-[11px] text-(--x-text-3)">안3가족SUV광고_EP01_S01_C5_Draft_T1.mp4</p>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedance 2.5 · 레퍼런스로 영상 만들기 · 10,207자 · 11월 10일 14:11 시작 · 실패 · 12.5px</p>
 <p class="mb-0 mt-2 text-[12px]"><TriangleAlert :size="15" aria-hidden="true" class="shrink-0 mr-1 text-(--x-brand)" />생성 실패 · 서버 오류</p>
@@ -166,7 +166,7 @@ const copyText = (t) => { navigator.clipboard?.writeText(t) }
 <div class="img-ph relative h-[150px] rounded-none border-0">G3 파트2 실내 영상<span class="absolute inset-0 flex items-center justify-center text-xl text-white"><Play :size="20" /></span><span class="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-px text-[11px] text-white">0:05</span></div>
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex flex-wrap items-center gap-1.5"><span class="rounded-full border border-(--x-border) bg-(--x-elevated) px-2 py-0.5 text-[11px]">480p 초안</span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Maximize2 :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">G3 파트2 실내</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">G3 파트2 실내</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span></div>
 <p class="mb-0 mt-1 break-all text-[11px] text-(--x-text-3)">안3가족SUV광고_EP01_S01_C5_Draft_T2.mp4</p>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedance 2.5 · 레퍼런스로 영상 만들기 · 10,207자 · 11월 10일 14:20 시작 · 1분 12초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Family commercial, happy ending inside the car, 5</p>
@@ -191,7 +191,7 @@ const copyText = (t) => { navigator.clipboard?.writeText(t) }
 <div class="img-ph relative h-[150px] rounded-none border-0">G2 파트2 바깥 3차 영상<span class="absolute inset-0 flex items-center justify-center text-xl text-white"><Play :size="20" /></span><span class="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-px text-[11px] text-white">0:10</span></div>
 <CardContent class="px-3.5 pb-3.5 pt-3">
 <div class="flex flex-wrap items-center gap-1.5"><span class="rounded-full border border-(--x-border) bg-(--x-elevated) px-2 py-0.5 text-[11px]">480p 초안</span><span class="flex-1" /><span class="text-[13px]"><Maximize2 :size="13" /></span><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
-<div class="mt-2 flex items-center gap-2"><strong class="text-[15px]">G2 파트2 바깥 3차</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span></div>
+<div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">G2 파트2 바깥 3차</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span></div>
 <p class="mb-0 mt-1 break-all text-[11px] text-(--x-text-3)">안3가족SUV광고_EP01_S01_C2_Draft_T2.mp4</p>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedance 2.5 · 레퍼런스로 영상 만들기 · 10,401자 · 11월 9일 13:51 시작 · 2분 05초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Family commercial, everyone in the right seat, 10</p>

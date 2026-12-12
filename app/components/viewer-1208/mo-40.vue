@@ -4,11 +4,11 @@ import { Clapperboard, Ellipsis, Folder, House, Image as ImageIcon, Menu } from 
 </script>
 
 <template>
-<section id="mo-40" class="screen" data-title="40 모바일 · S-16 영상 생성 — 삭제 완료 (PC 40 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<section id="mo-40" class="screen" data-title="40 모바일 · S-16 영상 생성 — 삭제 완료 (PC 40 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
-<Button as="a" href="#mo-06" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[22px] text-(--x-text) hover:bg-transparent hover:text-(--x-text)">‹</Button>
-<strong class="whitespace-nowrap text-[15px]">영상 생성</strong>
+<Button as="a" href="#mo-06" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[20px] text-(--x-text) hover:bg-transparent hover:text-(--x-text)">‹</Button>
+<strong class="whitespace-nowrap text-[14px]">영상 생성</strong>
 <span class="flex-1" />
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
 <a href="#mo-12" class="contents"><span class="whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-3 py-1.5 text-[13px]"><strong>개인 ✦ 52,587</strong> <span class="text-(--x-text-2)">크레딧</span></span></a>
@@ -43,9 +43,9 @@ import { Clapperboard, Ellipsis, Folder, House, Image as ImageIcon, Menu } from 
 </div>
 <strong class="text-sm">프롬프트</strong>
 <Card class="mt-2 gap-0 rounded-xl border-(--x-border) bg-(--x-card-muted) p-3.5 text-(--x-text) shadow-none">
-<p class="m-0 text-[13.5px] leading-relaxed">화창한 아침, 가족이 집을 나와 SUV로 걸어간다. @Image1의 집과 @Image2의 차 실내를 이어서 보여 준다. 자연광을 유지하고 카메라는 고정한다.</p>
+<p class="m-0 text-[13px] leading-relaxed">화창한 아침, 가족이 집을 나와 SUV로 걸어간다. @Image1의 집과 @Image2의 차 실내를 이어서 보여 준다. 자연광을 유지하고 카메라는 고정한다.</p>
 </Card>
-<p class="mb-4 mt-2 text-[12.5px] text-(--x-text-3)">작성한 프롬프트와 참조는 자동으로 저장돼요.</p>
+<p class="mb-4 mt-2 text-[12px] text-(--x-text-3)">작성한 프롬프트와 참조는 자동으로 저장돼요.</p>
 <div class="mb-4 flex flex-wrap gap-1.5">
 <span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[13px]">Draft</span>
 <span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[13px]">480p</span>
@@ -58,12 +58,12 @@ import { Clapperboard, Ellipsis, Folder, House, Image as ImageIcon, Menu } from 
 <p class="mt-3 text-[11px] text-(--x-text-3)">저장 위치 · 안3 가족 SUV 광고</p>
 <Button as="a" href="#mo-06" class="mb-6 mt-4 h-[46.5px] w-full justify-center whitespace-nowrap bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90">새 영상 시작</Button>
 <div class="mb-3 flex items-center justify-between">
-<strong class="text-[15px]">생성 기록</strong>
+<strong class="text-[14px]">생성 기록</strong>
 <span class="text-[12px] text-(--x-text-3)">최신 작업</span>
 </div>
 <Card class="mb-3 gap-1 border-(--x-brand)/40 bg-(--x-brand)/10 p-5 text-(--x-text) shadow-none">
-<p class="text-[15px] text-(--x-text)">영상을 삭제했어요</p>
-<p class="text-[15px] text-(--x-text-3)">G1 파트1 4차 — 잘못 탄 가족</p>
+<p class="text-[14px] text-(--x-text)">영상을 삭제했어요</p>
+<p class="text-[14px] text-(--x-text-3)">G1 파트1 4차 — 잘못 탄 가족</p>
 </Card>
 <Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
 <div class="flex items-center justify-between gap-3">

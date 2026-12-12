@@ -11,7 +11,7 @@
      화면 파일 자체는 건드리지 않는다. API·백엔드·로직 없음 (정적 목업). -->
 <template>
   <div ref="rootRef" class="service" @click="onServiceClick">
-    <main ref="stageRef" class="service-stage" :class="'device-' + device">
+    <main ref="stageRef" class="service-stage" :class="['device-' + device, 'lang-' + lang]">
       <!-- 화면 전환 애니메이션(Motion): 컨테이너에만 fade/slide를 걸어
            화면 내부 스크롤·sticky 헤더/내비·CSS zoom 구조는 건드리지 않는다. -->
       <motion.div
@@ -98,7 +98,7 @@
       v-if="device !== 'mo' && !sidePanelOpen"
       type="button"
       class="service-ai-fab x-beam"
-      style="--x-beam-color:#141000;--x-beam-hot:#ffffff"
+      style="--x-beam-color:#141000;--x-beam-hot:var(--x-white)"
       aria-label="AI 제작하기 열기"
       @click="openSidePanel('create')"
     ><XcondaLogoMark :size="20" animated tone="dark" /><span>AI 제작하기</span></button>
@@ -111,7 +111,7 @@
       :duration="2200"
       :offset="{ bottom: 'calc(64px + var(--service-nav-h, 0px))', right: '12px' }"
       :mobile-offset="{ bottom: 'calc(64px + var(--service-nav-h, 0px))', right: '12px', left: '12px' }"
-      :toast-options="{ style: { background: '#222228', border: '1px solid #2e2e33', color: '#ececee' } }"
+      :toast-options="{ style: { background: '#222228', border: '1px solid #2e2e33', color: 'var(--x-text)' } }"
     />
   </div>
 </template>
@@ -404,7 +404,7 @@ function injectAiButton(screen: HTMLElement) {
   btn.type = 'button'
   btn.dataset.serviceAiBtn = '1'
   btn.textContent = 'AI 제작하기'
-  btn.style.cssText = 'flex-shrink:0;white-space:nowrap;height:36px;padding:0 12px;border:0;border-radius:8px;background:#fdcb1d;color:#000;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit'
+  btn.style.cssText = 'flex-shrink:0;white-space:nowrap;height:36px;padding:0 12px;border:0;border-radius:var(--x-radius-md);background:var(--x-brand);color:#000;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit'
   btn.setAttribute('aria-label', 'AI 제작하기 열기')
   btn.addEventListener('click', (e) => {
     e.preventDefault()
@@ -1555,24 +1555,31 @@ onUnmounted(() => {
 .service-stage.device-mo .screen header strong,
 .service-stage.device-mo .screen header span,
 .service-stage.device-mo .screen header button { overflow: hidden; text-overflow: ellipsis; }
-.service-stage.device-mo .screen header [data-service-ai-btn] { flex-shrink: 0; padding: 0 8px !important; font-size: 11px !important; }
-.service-stage.device-mo .screen header { gap: 6px !important; padding-left: 10px !important; padding-right: 10px !important; }
-/* PC 상단 바 EN 길이 대응: 간격·패딩을 줄여 우측 크레딧·아바타가 잘리지 않게 */
-.service-stage.device-pc .screen > :first-child { gap: 4px !important; padding-left: 14px !important; padding-right: 14px !important; }
+.service-stage.device-mo .screen header [data-service-ai-btn] { flex-shrink: 0; padding: 0 8px; font-size: 11px; }
+.service-stage.device-mo .screen header { gap: 6px; padding-left: 8px; padding-right: 8px; }
+/* PC 상단 바 간격 기준 (2026-12-12 Cha "간격도 이상하고"): 항목 간격 6px·좌우 20px.
+   랜딩·가입(px-[100px] 본문 정렬)은 화면 쪽 여백을 그대로 둔다.
+   EN 길이에서도 우측 크레딧·아바타가 잘리지 않는지 실측 기준. */
+.service-stage.device-pc .screen > :first-child:not([class*="px-[100px]"]) { gap: 6px; padding-left: 20px; padding-right: 20px; }
 .service-stage.device-pc .screen > :first-child button,
 .service-stage.device-pc .screen > :first-child nav a,
-.service-stage.device-pc .screen > :first-child nav span { padding-left: 7px !important; padding-right: 7px !important; }
-.service-stage.device-pc .screen > :first-child img { width: auto !important; height: 22px !important; object-fit: contain !important; }
-.service-stage.device-pc .screen > :first-child nav { font-size: 11.5px !important; gap: 0 !important; }
+.service-stage.device-pc .screen > :first-child nav span { padding-left: 8px; padding-right: 8px; }
+.service-stage.device-pc .screen > :first-child img { width: auto; height: 22px; object-fit: contain; }
+.service-stage.device-pc .screen > :first-child nav { font-size: 11px; gap: 0; }
+/* EN은 라벨이 길어 같은 헤더가 넘친다 — EN에서만 간격·글자를 줄여 아바타까지 보이게 */
+.service-stage.device-pc.lang-en .screen > :first-child:not([class*="px-[100px]"]) { gap: 2px; padding-left: 8px; padding-right: 8px; }
+.service-stage.device-pc.lang-en .screen > :first-child button,
+.service-stage.device-pc.lang-en .screen > :first-child nav a,
+.service-stage.device-pc.lang-en .screen > :first-child nav span { padding-left: 4px; padding-right: 4px; font-size: 11px; }
 /* PC 가이드 FAB는 좌측 사이드바(206px) 위에 겹치지 않게 본문 쪽에 둔다 */
 .service-stage.device-pc ~ .service-guide-fab, .service:has(.device-pc) .service-guide-fab { left: 222px; }
 /* 고정 높이 행은 EN 줄바꿈 시 텍스트가 넘쳐 겹치지 않게 최소 높이로 바꾼다 */
-.service .screen div[class*="h-[18px]"] { height:auto !important; min-height:18px; }
-.service .screen div[class*="h-[28px]"] { height:auto !important; min-height:28px; }
-.service .screen div[class*="h-[32px]"] { height:auto !important; min-height:32px; }
-.service .screen div[class*="h-[34px]"] { height:auto !important; min-height:34px; }
+.service .screen div[class*="h-[18px]"] { height:auto; min-height:18px; }
+.service .screen div[class*="h-[28px]"] { height:auto; min-height:28px; }
+.service .screen div[class*="h-[32px]"] { height:auto; min-height:32px; }
+.service .screen div[class*="h-[34px]"] { height:auto; min-height:34px; }
 /* flex-wrap 행의 shrink-0 문구가 옆 칩을 덮지 않게 줄어들 수 있게 */
-.service .screen .flex-wrap > p { flex-shrink:1 !important; min-width:0; }
+.service .screen .flex-wrap > p { flex-shrink:1; min-width:0; }
 
 /* 태블릿(768) 간격·배치 정리: 본문 좌우 32px, 섹션 간격 16px, 표 행 여백 확보.
    PC 축소판처럼 보이지 않게 태블릿 전용 리듬을 준다. */
@@ -1597,7 +1604,7 @@ onUnmounted(() => {
    containing block(뷰포트) 너비로 커지는 문제 — /1208과 같은 페이지 한정 덮어쓰기. */
 .service .screen input.absolute { width: auto; }
 /* 슬라이더 엄지 터치 영역 확대 (계산기 등 Nuxt UI USlider) */
-.service .screen [data-slot="slider-thumb"] { width: 26px !important; height: 26px !important; touch-action: none; }
+.service .screen [data-slot="slider-thumb"] { width: 26px; height: 26px; touch-action: none; }
 .service .screen [data-slot="slider"] { touch-action: pan-y; }
 /* 버튼 반응: 누르는 순간 밝아지고, 토글·탭·칩은 선택 링이 남는다. */
 .service .screen button:active { filter: brightness(1.3); }
@@ -1608,63 +1615,63 @@ onUnmounted(() => {
 .service .screen a[href^="#"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .service .screen a[href^="#"], .service .screen a[href^="#"] * { cursor: pointer; }
 .service .screen a:active > [data-slot="card"] { filter: brightness(1.25); }
-.service .screen button.service-selected, .service .screen a.service-selected { box-shadow: inset 0 0 0 1.5px var(--x-brand) !important; }
+.service .screen button.service-selected, .service .screen a.service-selected { box-shadow: inset 0 0 0 1.5px var(--x-brand); }
 /* 정적 토글(aria 고정 앵커) 선택 이동: 새로 고른 쪽은 브랜드 면으로, 이전 선택은 가라앉힌다.
-   원래 선택 스타일(노랑 면·노랑 글자)이 인라인 유틸리티라 !important로 덮는다. */
-.service .screen .service-selected-strong { background: var(--x-brand) !important; color: var(--x-on-brand) !important; border-color: var(--x-brand) !important; font-weight: 700; }
-.service .screen .service-deselected { background: var(--x-elevated) !important; color: var(--x-text-2) !important; border-color: var(--x-border) !important; }
+   원래 선택 스타일(노랑 면·노랑 글자)이 인라인 유틸리티라로 덮는다. */
+.service .screen .service-selected-strong { background: var(--x-brand); color: var(--x-on-brand); border-color: var(--x-brand); font-weight: 700; }
+.service .screen .service-deselected { background: var(--x-elevated); color: var(--x-text-2); border-color: var(--x-border); }
 /* 가이드 FAB는 콘텐츠를 가리지 않게 원형 아이콘 버튼으로 둔다(라벨은 title·aria). */
-.service-guide-fab { position:fixed; left:12px; bottom:calc(12px + var(--service-nav-h, 0px)); z-index:79; display:inline-flex; width:44px; height:44px; min-height:44px; align-items:center; justify-content:center; padding:0; border:1px solid var(--x-border-strong); border-radius:999px; background:rgba(28,28,31,.94); color:var(--x-text); font-size:12.5px; font-weight:750; box-shadow:0 8px 28px rgba(0,0,0,.45); }
-.service-guide-fab > span:first-child { display:flex; width:26px; height:26px; align-items:center; justify-content:center; border-radius:999px; background:var(--x-brand); color:var(--x-black); font-size:15px; font-weight:900; }
+.service-guide-fab { position:fixed; left:12px; bottom:calc(12px + var(--service-nav-h, 0px)); z-index:79; display:inline-flex; width:44px; height:44px; min-height:44px; align-items:center; justify-content:center; padding:0; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-pill); background:rgba(28,28,31,.94); color:var(--x-text); font-size:12px; font-weight:750; box-shadow:0 8px 28px rgba(0,0,0,.45); }
+.service-guide-fab > span:first-child { display:flex; width:26px; height:26px; align-items:center; justify-content:center; border-radius:var(--x-radius-pill); background:var(--x-brand); color:var(--x-black); font-size:14px; font-weight:900; }
 .service-guide-fab-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .service-guide-fab:hover { border-color:var(--x-brand); }
 .service-guide-fab:focus-visible { outline:2px solid var(--x-brand); outline-offset:3px; }
 /* 기기 전환: 하단 중앙 플로팅 알약 버튼. 패널(z 90/100)보다 아래에 둔다.
    평소에는 작은 원형 버튼 하나만 떠서 화면 내용을 가리지 않고, 누르면 알약이 열린다.
    고정된 하단 내비가 있으면 그 높이만큼 위로 올라가 가운데 항목을 가리지 않는다. */
-.service-ai-fab { position: fixed; right: 12px; bottom: calc(68px + var(--service-nav-h, 0px)); z-index: 79; display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--x-brand); color: var(--x-on-brand); font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 32px rgba(0,0,0,.5); }
+.service-ai-fab { position: fixed; right: 12px; bottom: calc(68px + var(--service-nav-h, 0px)); z-index: 79; display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 18px; border: 0; border-radius: var(--x-radius-pill); background: var(--x-brand); color: var(--x-on-brand); font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 32px rgba(0,0,0,.5); }
 .service-ai-fab:hover { background: var(--x-brand-hover); }
 .service-ai-fab:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 3px; }
-.device-switcher { position: fixed; left: 50%; bottom: calc(12px + var(--service-nav-h, 0px)); transform: translateX(-50%); z-index: 80; display: flex; gap: 4px; background: rgba(34, 34, 40, 0.92); border: 1px solid var(--x-border); border-radius: 999px; padding: 4px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5); }
-.device-switcher button { border: 0; background: transparent; color: var(--x-text-3); font-size: 12px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.device-switcher { position: fixed; left: 50%; bottom: calc(12px + var(--service-nav-h, 0px)); transform: translateX(-50%); z-index: 80; display: flex; gap: 4px; background: rgba(34, 34, 40, 0.92); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 4px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5); }
+.device-switcher button { border: 0; background: transparent; color: var(--x-text-3); font-size: 12px; padding: 6px 12px; border-radius: var(--x-radius-pill); white-space: nowrap; }
 .device-switcher button.active { background: var(--x-brand); color: var(--x-black); font-weight: 700; }
 .device-switcher .switcher-fab { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--x-text); }
 .device-switcher .switcher-close { padding: 6px 8px; }
 /* 언어 전환: 기기 전환과 같은 알약 패턴, 하단 오른쪽. 평소에는 현재 언어 코드
    버튼 하나만 떠 있고, 누르면 KO/EN/JA/ZH가 열린다. */
-.lang-switcher { position: fixed; right: 12px; bottom: calc(12px + var(--service-nav-h, 0px)); z-index: 80; display: flex; gap: 4px; background: rgba(34, 34, 40, 0.92); border: 1px solid var(--x-border); border-radius: 999px; padding: 4px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5); }
-.lang-switcher button { border: 0; background: transparent; color: var(--x-text-3); font-size: 12px; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.lang-switcher { position: fixed; right: 12px; bottom: calc(12px + var(--service-nav-h, 0px)); z-index: 80; display: flex; gap: 4px; background: rgba(34, 34, 40, 0.92); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 4px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5); }
+.lang-switcher button { border: 0; background: transparent; color: var(--x-text-3); font-size: 12px; padding: 6px 10px; border-radius: var(--x-radius-pill); white-space: nowrap; }
 .lang-switcher button.active { background: var(--x-brand); color: var(--x-black); font-weight: 700; }
 .lang-switcher .switcher-fab { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--x-text); font-weight: 700; }
 .lang-switcher .switcher-close { padding: 6px 8px; }
 
 /* 일괄 드롭다운 메뉴 (SelectMenu와 같은 다크+노랑) */
-.generic-menu { position: fixed; z-index: 85; width: max-content; min-width: 200px; max-width: min(340px, calc(100vw - 16px)); border-radius: 14px; border: 1px solid var(--x-border-strong); background: var(--x-elevated); padding: 6px; box-shadow: 0 20px 56px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.06); animation: generic-menu-in 0.16s cubic-bezier(0.32,0.72,0,1); }
-.generic-menu button { display: flex; width: 100%; min-height: 44px; align-items: center; gap: 8px; border-radius: 10px; padding: 8px 10px; text-align: left; font-size: 13.5px; color: var(--x-text); outline: none; }
+.generic-menu { position: fixed; z-index: 85; width: max-content; min-width: 200px; max-width: min(340px, calc(100vw - 16px)); border-radius: var(--x-radius-md); border: 1px solid var(--x-border-strong); background: var(--x-elevated); padding: 6px; box-shadow: 0 20px 56px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.06); animation: generic-menu-in 0.16s cubic-bezier(0.32,0.72,0,1); }
+.generic-menu button { display: flex; width: 100%; min-height: 44px; align-items: center; gap: 8px; border-radius: var(--x-radius-md); padding: 8px 10px; text-align: left; font-size: 13px; color: var(--x-text); outline: none; }
 .generic-menu button:hover, .generic-menu button:focus-visible { background: var(--x-hover); }
 .generic-menu button:active { background: var(--x-border); }
 .generic-menu button.current { font-weight: 700; color: var(--x-brand); }
 .generic-menu-check { width: 16px; flex-shrink: 0; text-align: center; color: var(--x-brand); }
 .generic-menu-label { white-space: nowrap; }
-.generic-menu-desc { margin-left: auto; white-space: nowrap; font-size: 11.5px; color: var(--x-text-3); }
+.generic-menu-desc { margin-left: auto; white-space: nowrap; font-size: 11px; color: var(--x-text-3); }
 @keyframes generic-menu-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .generic-menu { animation: none; } }
 
 /* 셸 액션: 확인 모달·카드 패널·메뉴 접기·프롬프트 펼침 */
 .shell-dialog-scrim { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.62); padding: 16px; }
-.shell-dialog { width: min(360px, 100%); border-radius: 16px; border: 1px solid var(--x-border-strong); background: var(--x-elevated); padding: 20px; box-shadow: 0 24px 64px rgba(0,0,0,.6); }
+.shell-dialog { width: min(360px, 100%); border-radius: var(--x-radius-lg); border: 1px solid var(--x-border-strong); background: var(--x-elevated); padding: 20px; box-shadow: 0 24px 64px rgba(0,0,0,.6); }
 .shell-dialog-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--x-text); }
 .shell-dialog-desc { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--x-text-2); }
-.shell-dialog-input { margin-top: 14px; width: 100%; height: 42px; border-radius: 10px; border: 1px solid var(--x-border); background: var(--x-bg); color: var(--x-text); padding: 0 12px; font-size: 14px; }
+.shell-dialog-input { margin-top: 14px; width: 100%; height: 42px; border-radius: var(--x-radius-md); border: 1px solid var(--x-border); background: var(--x-bg); color: var(--x-text); padding: 0 12px; font-size: 14px; }
 .shell-dialog-actions { display: flex; gap: 8px; margin-top: 18px; }
-.shell-dialog-actions button { flex: 1; min-height: 44px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.shell-dialog-actions button { flex: 1; min-height: 44px; border-radius: var(--x-radius-md); font-size: 13px; font-weight: 700; cursor: pointer; }
 .shell-dialog-cancel { border: 1px solid var(--x-border); background: transparent; color: var(--x-text); }
 .shell-dialog-confirm { border: 0; background: var(--x-brand); color: var(--x-on-brand); }
-.shell-dialog-confirm.danger { background: #e5484d; color: #fff; }
-.shell-card-panel { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 10px 12px; border: 1px solid var(--x-border); border-radius: 12px; background: var(--x-elevated); color: var(--x-text-2); font-size: 12px; line-height: 1.6; }
-.shell-card-panel button { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--x-border); background: transparent; color: var(--x-text); font-size: 12px; cursor: pointer; }
-.shell-added-row { padding: 8px 10px; border: 1px dashed var(--x-border-strong); border-radius: 10px; color: var(--x-text-2); font-size: 12px; margin: 4px 0; }
-.service .screen aside.service-aside-collapsed { width: 64px !important; min-width: 64px !important; overflow: hidden; }
+.shell-dialog-confirm.danger { background: var(--x-error); color: #fff; }
+.shell-card-panel { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 10px 12px; border: 1px solid var(--x-border); border-radius: var(--x-radius-md); background: var(--x-elevated); color: var(--x-text-2); font-size: 12px; line-height: 1.6; }
+.shell-card-panel button { min-height: 36px; padding: 0 12px; border-radius: var(--x-radius-md); border: 1px solid var(--x-border); background: transparent; color: var(--x-text); font-size: 12px; cursor: pointer; }
+.shell-added-row { padding: 8px 10px; border: 1px dashed var(--x-border-strong); border-radius: var(--x-radius-md); color: var(--x-text-2); font-size: 12px; margin: 4px 0; }
+.service .screen aside.service-aside-collapsed { width: 64px; min-width: 64px; overflow: hidden; }
 .service .screen aside.service-aside-collapsed a, .service .screen aside.service-aside-collapsed button { white-space: nowrap; }
-.service .screen p.service-prompt-expanded { max-height: none !important; -webkit-line-clamp: unset !important; display: block !important; overflow: visible !important; }
+.service .screen p.service-prompt-expanded { max-height: none; -webkit-line-clamp: unset; display: block; overflow: visible; }
 </style>
