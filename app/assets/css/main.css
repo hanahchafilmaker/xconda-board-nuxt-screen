@@ -8,21 +8,21 @@
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  color: #111;
-  background: #fff;
+  color: var(--x-on-brand);
+  background: var(--x-white);
 }
 
 /* ---- 1208 viewer additions (feature/1208-ui) ---- */
 /* ---- 1208 viewer (1208_대표공지_VIVE_AI) ----
  * PC 30 + 모바일 21화면 뷰어용 스타일. vive-ai-pc-30-screens/index.html의
  * <style>을 그대로 옮긴 것. /1208 페이지에서만 쓰이지만 전역 CSS로 둔다. */
-:root{--yellow:#FDCB1D;--ink:#ececee;--muted:#9a9aa2;--bg:#0b0b0d;--panel:#0e0e0f;--card:#161618;--border:#2a2a2e;--border-soft:#3a3a42;}
+:root{--yellow:var(--x-brand);--ink:var(--x-text);--muted:var(--x-text-3);--bg:var(--x-bg);--panel:var(--x-panel);--card:var(--x-card);--border:var(--x-border);--border-soft:var(--x-border-strong);}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif;font-size:15px;line-height:1.55;}
-a{color:#8ec5ff}
+@layer base{a{color:var(--x-link)}}
 button{font-family:inherit;cursor:pointer}
-.viewer-bar{position:sticky;top:0;z-index:50;background:#101013;border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.viewer-bar{position:sticky;top:0;z-index:50;background:var(--x-panel);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .viewer-bar h1{font-size:16px;margin:0}
 .viewer-bar h1 b{color:var(--yellow)}
 .viewer-bar .sub{color:var(--muted);font-size:12px}
@@ -31,15 +31,15 @@ button{font-family:inherit;cursor:pointer}
 .viewer-bar .counter b{color:var(--ink)}
 .mode-toggle{display:inline-flex;border:1px solid var(--border-soft);border-radius:6px;overflow:hidden;flex:none}
 .mode-toggle button{background:transparent;border:0;color:var(--ink);padding:8px 14px;font-size:14px}
-.mode-toggle button.active{background:var(--yellow);color:#111;font-weight:700}
+.mode-toggle button.active{background:var(--yellow);color:var(--x-on-brand);font-weight:700}
 .layout{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 53px)}
-#screen-nav{border-right:1px solid var(--border);padding:12px 8px;background:#0e0e10;position:sticky;top:53px;height:calc(100vh - 53px);overflow-y:auto}
+#screen-nav{border-right:1px solid var(--border);padding:12px 8px;background:var(--x-panel);position:sticky;top:53px;height:calc(100vh - 53px);overflow-y:auto}
 #screen-nav .nav-head{font-size:12px;color:var(--muted);padding:4px 10px 10px}
 .nav-group{display:none}
 .nav-group.active{display:block}
 .nav-item{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--ink);padding:7px 10px;border-radius:6px;font-size:13px;line-height:1.4}
-.nav-item:hover{background:#1a1a1e}
-.nav-item.active{background:#232326;border-color:var(--border-soft)}
+.nav-item:hover{background:var(--x-elevated)}
+.nav-item.active{background:var(--x-chip);border-color:var(--border-soft)}
 .nav-item.active .nav-num{color:var(--yellow)}
 .nav-num{display:inline-block;width:24px;color:var(--muted);font-weight:700}
 #stage{padding:20px 20px 60px;min-width:0;overflow-x:auto}
@@ -47,20 +47,20 @@ button{font-family:inherit;cursor:pointer}
 .screen.active{display:block}
 .screen[id^="mo-"]{max-width:430px;margin-left:auto;margin-right:auto}
 .screen h1,.screen h2,.screen h3{line-height:1.3}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:6px;border:1px solid var(--border-soft);background:#1a1a1e;color:var(--ink);font-size:14px;line-height:1.3}
-.btn-yellow{background:var(--yellow);border-color:var(--yellow);color:#111;font-weight:700}
-.btn-dark{background:#232326;border-color:var(--border-soft);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:6px;border:1px solid var(--border-soft);background:var(--x-elevated);color:var(--ink);font-size:14px;line-height:1.3}
+.btn-yellow{background:var(--yellow);border-color:var(--yellow);color:var(--x-on-brand);font-weight:700}
+.btn-dark{background:var(--x-chip);border-color:var(--border-soft);color:var(--ink)}
 .btn-outline{background:transparent;border-color:var(--border-soft);color:var(--ink)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px}
-.chip{display:inline-block;padding:2px 8px;border-radius:999px;background:#232326;border:1px solid var(--border-soft);font-size:12px;color:var(--ink)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--x-chip);border:1px solid var(--border-soft);font-size:12px;color:var(--ink)}
 .muted{color:var(--muted)}
-.img-ph{display:flex;align-items:center;justify-content:center;background:#1e1e22;border:1px dashed var(--border-soft);color:var(--muted);border-radius:8px;min-height:120px;text-align:center;padding:12px;font-size:13px}
+.img-ph{display:flex;align-items:center;justify-content:center;background:var(--x-elevated);border:1px dashed var(--border-soft);color:var(--muted);border-radius:8px;min-height:120px;text-align:center;padding:12px;font-size:13px}
 input,textarea,select{background:var(--card);color:var(--ink);border:1px solid var(--border-soft);border-radius:6px;padding:8px 10px;font-family:inherit;font-size:14px}
 input::placeholder,textarea::placeholder{color:var(--muted)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#1a1a1e}
+th{background:var(--x-elevated)}
 img{max-width:100%;height:auto}
 .screen{overflow-wrap:break-word}
 .screen *{min-width:0}
@@ -84,13 +84,19 @@ body{font-size:14px}
 .viewer-bar h1{font-size:14px}
 .viewer-bar .counter{font-size:12px}
 #stage{padding:12px 12px 40px}
-.screen h1{font-size:24px}
-.screen h2{font-size:19px}
+.screen h1:not(.x-h1){font-size:24px}
+.screen h2:not(.x-h2):not(.x-h3){font-size:19px}
 .screen [style*="display:flex"],.screen [style*="display: flex"]{flex-wrap:wrap!important}
 .screen [style*="1fr 1fr"]{grid-template-columns:1fr!important}
 .screen [style*="repeat(5,1fr)"],.screen [style*="repeat(4,1fr)"],.screen [style*="repeat(3,1fr)"]{grid-template-columns:1fr 1fr!important}
 .screen [style*="repeat(auto-"]{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important}
 .screen *{max-width:100%!important}
+/* mo 화면 390px 고정 컬럼 해제 (2026-12-12 Cha "센터도 안맞고 안예쁨"):
+   393·402·430px 폰에서 390 컬럼이 가운데 떠서 양옆 띠 + 하단 내비가
+   화면 끝에 붙지 않았다. 실제 폰 너비(≤768)에서는 화면을 꽉 채우고,
+   데스크톱 뷰어(>768)의 390 프레임은 그대로 둔다. */
+.screen[id^="mo-"]{width:100%!important;max-width:100%!important}
+.screen[id^="mo-"]>div[class*="w-[390px]"]{width:100%!important}
 .screen table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .screen input,.screen textarea,.screen select{width:100%}
 .btn{padding:10px 14px}
@@ -100,5 +106,408 @@ body{font-size:14px}
 .screen [style*="repeat(5,1fr)"],.screen [style*="repeat(4,1fr)"],.screen [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}
 .viewer-bar #screen-title{display:none}
 #prev,#next{flex:1}
-.screen h1{font-size:21px}
+.screen h1:not(.x-h1){font-size:21px}
+}
+
+/* ---- details/summary 마커 정리 (2026-12-12) ----
+ * summary 텍스트 글리프(▼/▶)와 브라우저 기본 disclosure 마커가 겹쳐 ▼▼로 보이던 문제.
+ * 기본 마커는 전역 제거하고, 트리 summary는 CSS 삼각형이 열림/닫힘을 따라 회전한다. */
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.tree-summary{display:flex;align-items:center;gap:6px}
+.tree-summary::before{content:"";flex:none;width:0;height:0;border-left:5px solid var(--x-text-2);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .18s ease}
+details[open]>summary.tree-summary::before{transform:rotate(90deg)}
+.faq-chevron{display:inline-block;transition:transform .18s ease}
+details[open]>summary .faq-chevron{transform:rotate(90deg)}
+
+/* ---- 로고 애니메이션 (2026-12-12 Cha "로고 애니메이션이 있음 좋겠어") ----
+ * 전 화면 헤더 img[alt="Xconda"] 공통.
+ * 등장: X 슬래시 각도(좌상→우하)로 그어지는 대각 와이프 드로잉 + 스케일 안착.
+ * 평소: 7초마다 빛 스윕(마스크 밴드 이동) + 노랑 글로우 펄스.
+ * 호버: 스윕 + wiggle + 글로우 강화. 클릭: 짧은 플래시 후 홈 이동.
+ * transform/filter/clip-path/mask만 써서 레이아웃 시프트 없음. */
+@keyframes logo-draw{
+  from{clip-path:polygon(-25% 0,-25% 0,-55% 100%,-55% 100%);transform:scale(.96)}
+  70%{transform:scale(1.025)}
+  to{clip-path:polygon(-25% 0,135% 0,105% 100%,-55% 100%);transform:scale(1)}
+}
+@keyframes logo-sweep{
+  0%,86%{-webkit-mask-position:130% 0;mask-position:130% 0;filter:drop-shadow(0 0 0 rgba(253,203,29,0))}
+  93%{filter:drop-shadow(0 0 12px rgba(253,203,29,.85))}
+  100%{-webkit-mask-position:-30% 0;mask-position:-30% 0;filter:drop-shadow(0 0 0 rgba(253,203,29,0))}
+}
+@keyframes logo-hover-sweep{
+  from{-webkit-mask-position:130% 0;mask-position:130% 0}
+  to{-webkit-mask-position:-30% 0;mask-position:-30% 0}
+}
+@keyframes logo-wiggle{0%{transform:rotate(0) scale(1)}25%{transform:rotate(-2deg) scale(1.05)}55%{transform:rotate(2deg) scale(1.05)}80%{transform:rotate(-1deg) scale(1.03)}100%{transform:rotate(0) scale(1.05)}}
+@keyframes logo-tap{0%{transform:scale(1)}40%{transform:scale(.94);filter:brightness(1.5) drop-shadow(0 0 10px rgba(253,203,29,.8))}100%{transform:scale(1.02)}}
+img[alt="Xconda"]{
+  transform-origin:left center;
+  -webkit-mask-image:linear-gradient(115deg,var(--x-black) 42%,rgba(0,0,0,.4) 50%,var(--x-black) 58%);
+  mask-image:linear-gradient(115deg,var(--x-black) 42%,rgba(0,0,0,.4) 50%,var(--x-black) 58%);
+  -webkit-mask-size:280% 100%;mask-size:280% 100%;
+  -webkit-mask-position:130% 0;mask-position:130% 0;
+  animation:logo-draw .9s cubic-bezier(.65,0,.25,1) both,logo-sweep 5s ease-in-out 1.6s infinite;
+}
+img[alt="Xconda"]:hover{
+  animation:logo-wiggle .5s cubic-bezier(.34,1.56,.64,1) both,logo-hover-sweep .8s ease-out both;
+  filter:drop-shadow(0 0 9px rgba(253,203,29,.65));
+}
+img[alt="Xconda"]:active{animation:logo-tap .28s ease-out both}
+@media (prefers-reduced-motion:reduce){
+img[alt="Xconda"],img[alt="Xconda"]:hover,img[alt="Xconda"]:active{animation:none;-webkit-mask-image:none;mask-image:none}
+.tree-summary::before,.faq-chevron{transition:none}
+}
+
+/* ---- 레퍼런스 칩 드래그 순서 변경 (useReferenceReorder) ----
+ * 본체는 pan-y(세로 스크롤 우선, 가로 끌기·길게 누르기로 들어 올림),
+ * 그립 핸들만 touch-action:none이라 세로 이동도 바로 된다. */
+.ref-chip{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;position:relative}
+.ref-chip img{-webkit-user-drag:none;pointer-events:none}
+.ref-chip-handle{touch-action:none;cursor:grab}
+.ref-chip-handle:active{cursor:grabbing}
+.ref-chip-pressing{transform:scale(.96);transition:transform .15s ease}
+.ref-chip-dragging{cursor:grabbing;opacity:.94;box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 2px var(--x-brand)}
+/* 삽입 위치 표시: 들어 올린 칩의 원래 슬롯 자리에 남는 점선 상자 */
+.ref-chip-dragging::after{content:"";position:absolute;inset:0;border:1.5px dashed var(--x-brand);border-radius:var(--ref-radius,12px);background:rgba(253,203,29,.08);pointer-events:none;transform:translate(calc(-1*var(--ref-dx,0px)),calc(-1*var(--ref-dy,0px)))}
+@media (prefers-reduced-motion:reduce){.ref-chip-pressing{transition:none}}
+
+/* ---- Lucide 아이콘 전역 기준 (2026-12-12 Cha "아이콘 폰트 통일성 없음") ----
+ * 아이콘은 이모지/글리프가 아니라 Lucide 컴포넌트로 통일한다.
+ * - 기본 크기: size 미지정(기본 24 attr)만 1.125rem(18px). 화면별 :size 명시는 존중
+ *   (CSS width가 width attr를 덮으므로 명시 크기까지 건드리면 안 됨).
+ *   의도한 24px는 size-6 같은 유틸리티 클래스를 붙이면 유틸리티 레이어가 이긴다.
+ * - 선 굵기: 기본 2 통일. stroke-width를 명시한 아이콘(굵은 체크 3, 큰 아이콘 1.2 등)은 존중.
+ * - 색: currentColor 상속(부모 텍스트 색을 따름). 활성/비활성은 부모 색으로 구분.
+ * - 정렬: 텍스트 옆 인라인 배치 시 베이스라인에 맞춤. flex/grid 안에서는 영향 없음.
+ * @layer base라 Tailwind 유틸리티(size-*, text-* 등)가 항상 우선한다. */
+@layer base{
+.lucide{display:inline-block;flex:none;vertical-align:-0.15em;color:currentColor}
+.lucide[width="24"][height="24"]{width:1.125rem;height:1.125rem}
+.lucide[stroke-width="2"]{stroke-width:2}
+}
+
+/* ---- 도구 카드 지배 색·에너지 글로우 (2026-12-12 Cha, 구글 AI 아이덴티티 원칙) ----
+ * 도구마다 대표 색 하나(--tool, ToolIcon이 --x-tool-* 토큰에서 주입).
+ * 평소: 대표 색→에너지 색(hue-shift) 옅은 그라데이션 틴트.
+ * 호버/포커스/선택(active): 에너지 글로우가 켜져 AI가 반응하는 느낌.
+ * 실루엣(Lucide 아이콘 모양)이 1차 구분, 색은 스캔 보조. */
+.tool-icon-box{
+  color:var(--tool);
+  border-color:color-mix(in srgb,var(--tool) 42%,transparent);
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--tool) 16%,transparent),
+    color-mix(in srgb,var(--tool-energy) 9%,transparent));
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease,background .18s ease;
+}
+.tool-icon-badge{
+  color:var(--tool);
+  border-color:color-mix(in srgb,var(--tool) 42%,transparent);
+  background:color-mix(in srgb,var(--tool) 12%,transparent);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+/* 카드(링크) 호버·키보드 포커스·누름 시 아이콘 에너지 글로우 */
+a:hover .tool-icon-box,
+a:focus-visible .tool-icon-box,
+a:active .tool-icon-box,
+[data-slot="card"]:hover .tool-icon-box{
+  border-color:var(--tool);
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--tool) 30%,transparent),
+    color-mix(in srgb,var(--tool-energy) 22%,transparent));
+  box-shadow:0 0 16px color-mix(in srgb,var(--tool) 45%,transparent),
+             0 0 34px color-mix(in srgb,var(--tool-energy) 26%,transparent);
+  transform:translateY(-1px);
+}
+a:hover .tool-icon-badge,
+a:focus-visible .tool-icon-badge{
+  border-color:var(--tool);
+  box-shadow:0 0 10px color-mix(in srgb,var(--tool) 35%,transparent);
+}
+@media (prefers-reduced-motion:reduce){
+  .tool-icon-box,.tool-icon-badge{transition:none}
+  a:hover .tool-icon-box,a:focus-visible .tool-icon-box,a:active .tool-icon-box,
+  [data-slot="card"]:hover .tool-icon-box{transform:none}
+}
+
+/* 카드 테두리 글로우: 카드 안 도구 대표 색으로 (CSS 변수는 자식→부모로 못 올라가 도구별 규칙) */
+[data-slot="card"]:has(.tool-icon[data-tool="Flex Board"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Flex Board"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Flex Board"]){border-color:color-mix(in srgb,var(--x-tool-flex) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-flex) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-flex-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Blocking Board"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Blocking Board"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Blocking Board"]){border-color:color-mix(in srgb,var(--x-tool-blocking) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-blocking) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-blocking-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Turn"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Turn"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Turn"]){border-color:color-mix(in srgb,var(--x-tool-turn) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-turn) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-turn-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="캐릭터 시트"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="캐릭터 시트"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="캐릭터 시트"]){border-color:color-mix(in srgb,var(--x-tool-character) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-character) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-character-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="이미지 생성"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="이미지 생성"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="이미지 생성"]){border-color:color-mix(in srgb,var(--x-tool-image-gen) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-image-gen) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-image-gen-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Director's Cut"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Director's Cut"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Director's Cut"]){border-color:color-mix(in srgb,var(--x-tool-directors-cut) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-directors-cut) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-directors-cut-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Art Director Pro"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Art Director Pro"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Art Director Pro"]){border-color:color-mix(in srgb,var(--x-tool-art-director) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-art-director) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-art-director-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="SceneSnap"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="SceneSnap"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="SceneSnap"]){border-color:color-mix(in srgb,var(--x-tool-scenesnap) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-scenesnap) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-scenesnap-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="YouTube Ref"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="YouTube Ref"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="YouTube Ref"]){border-color:color-mix(in srgb,var(--x-tool-youtube-ref) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-youtube-ref) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-youtube-ref-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Director's Sequence"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Director's Sequence"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Director's Sequence"]){border-color:color-mix(in srgb,var(--x-tool-directors-sequence) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-directors-sequence) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-directors-sequence-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Face Swap"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Face Swap"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Face Swap"]){border-color:color-mix(in srgb,var(--x-tool-face-swap) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-face-swap) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-face-swap-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Expression Transformer"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Expression Transformer"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Expression Transformer"]){border-color:color-mix(in srgb,var(--x-tool-expression) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-expression) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-expression-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="ClothSwap"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="ClothSwap"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="ClothSwap"]){border-color:color-mix(in srgb,var(--x-tool-clothswap) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-clothswap) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-clothswap-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="이미지 업스케일"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="이미지 업스케일"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="이미지 업스케일"]){border-color:color-mix(in srgb,var(--x-tool-upscale) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-upscale) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-upscale-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="배경 지우기"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="배경 지우기"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="배경 지우기"]){border-color:color-mix(in srgb,var(--x-tool-bg-remove) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-bg-remove) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-bg-remove-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="CineGrade · AI 색보정"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="CineGrade · AI 색보정"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="CineGrade · AI 색보정"]){border-color:color-mix(in srgb,var(--x-tool-cinegrade) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-cinegrade) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-cinegrade-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Cinematic Image Blender"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Cinematic Image Blender"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Cinematic Image Blender"]){border-color:color-mix(in srgb,var(--x-tool-blender) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-blender) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-blender-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Auto Angle Generator"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Auto Angle Generator"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Auto Angle Generator"]){border-color:color-mix(in srgb,var(--x-tool-auto-angle) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-auto-angle) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-auto-angle-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="SpinAngle"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="SpinAngle"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="SpinAngle"]){border-color:color-mix(in srgb,var(--x-tool-spinangle) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-spinangle) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-spinangle-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Arrow View"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Arrow View"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Arrow View"]){border-color:color-mix(in srgb,var(--x-tool-arrow-view) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-arrow-view) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-arrow-view-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="영상 생성"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="영상 생성"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="영상 생성"]){border-color:color-mix(in srgb,var(--x-tool-video-gen) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-video-gen) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-video-gen-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="Lip Sync"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="Lip Sync"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="Lip Sync"]){border-color:color-mix(in srgb,var(--x-tool-lip-sync) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-lip-sync) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-lip-sync-energy) 16%,transparent)}
+[data-slot="card"]:has(.tool-icon[data-tool="SeedAudio"]){transition:border-color .18s ease,box-shadow .18s ease}
+a:hover [data-slot="card"]:has(.tool-icon[data-tool="SeedAudio"]),a:focus-visible [data-slot="card"]:has(.tool-icon[data-tool="SeedAudio"]){border-color:color-mix(in srgb,var(--x-tool-seedaudio) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--x-tool-seedaudio) 35%,transparent),0 8px 28px color-mix(in srgb,var(--x-tool-seedaudio-energy) 16%,transparent)}
+@media (prefers-reduced-motion:reduce){[data-slot="card"]:has(.tool-icon){transition:none}}
+
+/* ---- 디자인 품질 베이스 규칙 (2026-12-12, Emil/Vercel/Impeccable/make-interfaces-feel-better)
+ * 토큰(모션 이징·지속시간, 동심 라운드·그림자 가이드)은 tailwind.css .dark 토큰 블록 참조.
+ * 대부분 @layer base라 Tailwind 유틸리티가 항상 우선한다. 예외(레이어 밖)는
+ * 유틸리티 링을 덮어야 하는 노랑 버튼 포커스, unlayered input 규칙을 덮어야 하는
+ * mo 입력 가드, reduced-motion 안전망뿐이다. */
+
+/* 타이포 베이스: 안티앨리어싱, 제목 균형 줄바꿈, 본문 pretty + 한국어 keep-all.
+   keep-all은 단어(어절) 단위로만 끊어 한국어 줄바꿈을 자연스럽게 하지만 긴 URL/코드가
+   넘칠 수 있어 링크는 anywhere로 풀고 코드류는 normal로 되돌린다. */
+@layer base{
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent}
+body{text-wrap:pretty;word-break:keep-all}
+h1,h2,h3,h4,h5,h6{text-wrap:balance}
+a{overflow-wrap:anywhere}
+code,pre,kbd,samp{word-break:normal;overflow-wrap:anywhere}
+time,table,.viewer-bar .counter{font-variant-numeric:tabular-nums}
+}
+
+/* 숫자 정렬 유틸리티: 크레딧·시간·카운터처럼 자릿수가 바뀌는 숫자에 붙인다.
+   (크레딧 표시는 화면 인라인 유틸리티라 CSS 클래스 훅이 없어 자동 적용은 못 함 —
+    해당 요소에 .x-tnum 또는 Tailwind tabular-nums를 직접 붙일 것) */
+@layer utilities{
+.x-tnum{font-variant-numeric:tabular-nums}
+.x-thumb-outline{box-shadow:inset 0 0 0 1px oklch(1 0 0 / 0.1)}
+}
+
+/* 프레스 피드백: 누를 수 있는 요소는 :active에서 살짝 눌린다(scale .97, 120ms ease-out).
+   기존 :active(로고 탭 애니메이션, ref-chip 핸들 커서, tool-icon 글로우)와 겹치지 않는
+   셀렉터만 잡았다. 카드형 링크(a 전체)는 제외 — 큰 면적 scale은 어지럽다.
+   transition-all 유틸리티가 있는 shadcn Button은 유틸리티가 이겨 transform이 그쪽
+   지속시간(150ms)으로 움직인다. 드래그 칩(.ref-chip)과 data-no-press는 옵트아웃. */
+@layer base{
+button:not(:disabled):not([aria-disabled="true"]):not(.disabled):not(.ref-chip):not([data-no-press]),
+[role="button"]:not([aria-disabled="true"]):not(.disabled):not(.ref-chip):not([data-no-press]),
+a[data-slot="button"]:not([aria-disabled="true"]):not([data-no-press]),
+.btn:not(:disabled):not([aria-disabled="true"]):not([data-no-press]){
+  transition:transform var(--x-dur-press) var(--x-ease-out);
+}
+button:not(:disabled):not([aria-disabled="true"]):not(.disabled):not(.ref-chip):not([data-no-press]):active,
+[role="button"]:not([aria-disabled="true"]):not(.disabled):not(.ref-chip):not([data-no-press]):active,
+a[data-slot="button"]:not([aria-disabled="true"]):not([data-no-press]):active,
+.btn:not(:disabled):not([aria-disabled="true"]):not([data-no-press]):active{
+  transform:scale(0.97);
+}
+/* 더블탭 줌 지연 제거. .ref-chip의 pan-y(unlayered)가 이 규칙보다 우선한다. */
+button,[role="button"],a,input,select,textarea,summary,label{touch-action:manipulation}
+}
+
+/* 포커스 링: 다크 배경에서 노랑 아웃라인 + 2px 오프셋(간격이 배경색이라 경계가 또렷).
+   shadcn Button은 outline-none + ring 유틸리티가 이 규칙을 덮고 자체 링을 쓴다.
+   노랑 버튼 위에서는 노랑 링이 묻히므로, 안쪽 다크 링 + 오프셋 바깥 링으로 교체한다
+   (유틸리티 ring을 덮어야 해서 레이어 밖). */
+@layer base{
+:focus-visible{outline:2px solid var(--x-brand);outline-offset:2px}
+}
+.btn-yellow:focus-visible,
+.mode-toggle button.active:focus-visible,
+[data-slot="button"].bg-primary:focus-visible,
+button.bg-x-brand:focus-visible,
+a.bg-x-brand:focus-visible{
+  outline:none;
+  box-shadow:inset 0 0 0 2px var(--x-on-brand),0 0 0 2px var(--x-bg),0 0 0 4px var(--x-brand);
+}
+
+/* 호버 전용 효과는 호버 가능한 기기에서만: 터치 기기에서 탭 후 :hover가 붙어
+   글로우/리프트가 남는 문제 방지. 위 tool-icon 글로우 규칙들의 터치 리셋. */
+@media (hover:none){
+  a:hover .tool-icon-box{
+    border-color:color-mix(in srgb,var(--tool) 42%,transparent);
+    background:linear-gradient(135deg,
+      color-mix(in srgb,var(--tool) 16%,transparent),
+      color-mix(in srgb,var(--tool-energy) 9%,transparent));
+    box-shadow:none;
+    transform:none;
+  }
+  a:hover .tool-icon-badge{
+    border-color:color-mix(in srgb,var(--tool) 42%,transparent);
+    box-shadow:none;
+  }
+  a:hover [data-slot="card"]:has(.tool-icon){border-color:var(--x-border);box-shadow:none}
+}
+
+/* 모바일 입력 확대 방지: iOS는 font-size 16px 미만 입력에 포커스하면 화면을 확대한다.
+   mo 화면 훅(.screen[id^="mo-"])이 있어 거기에만, 실제 터치 기기에서만 적용한다
+   (데스크톱에서 mo 목업을 볼 때 디자인 스케일이 바뀌지 않도록).
+   unlayered input{font-size:14px}를 덮어야 해서 레이어 밖에 둔다. */
+@media (hover:none) and (pointer:coarse){
+  .screen[id^="mo-"] input,
+  .screen[id^="mo-"] textarea,
+  .screen[id^="mo-"] select{font-size:16px}
+}
+
+/* ---- 모달/바텀시트 공통 (2026-12-12 Cha "모달로 해야지 모바일에서는 안 뜬 줄 알았음")
+ * 원인: 다크온다크. 배경 --x-bg(#0a0a0b) 위에 검은 딤 60%를 깔아도 거의 안 어두워지고,
+ * 시트 --x-card-muted(#141416)는 테두리·그림자·핸들·등장 애니메이션이 없어 배경 카드와
+ * 구분이 안 됐다. 그래서 딤만 진하게 하지 않고 네 가지를 함께 준다:
+ * ① 딤 68% + 블러(배경이 흐려져 층이 분리됨) ② 시트/모달 면을 --x-elevated로 한 단계 밝게
+ * ③ 상단 테두리(--x-border-strong) + 강한 그림자 + 안쪽 하이라이트 ④ 핸들 + 슬라이드업.
+ * 레이어 밖 규칙이라 Tailwind 유틸리티(bg-black/60, shadow-none 등)를 덮는다.
+ * bg-black/60 클래스는 /1208 클릭 판정 셀렉터가 참조하므로 지우지 않고 x-scrim을 얹는다. */
+.x-scrim{
+  background-color:rgba(0,0,0,0.68);
+  -webkit-backdrop-filter:blur(3px) saturate(0.8);
+  backdrop-filter:blur(3px) saturate(0.8);
+  animation:x-scrim-in 220ms var(--x-ease-out);
+}
+/* /service에서는 스크림을 뷰포트에 고정한다. 화면 안 absolute 스크림은 긴 화면의
+   맨 아래에 시트가 붙어 스크롤 위치에 따라 화면 밖에 열릴 수 있었다
+   (mo-39 삭제 시트가 뷰포트 아래에 열려 딤만 보이는 상태로 실측).
+   /1208 핸드오프는 전 화면이 한 페이지라 absolute를 유지한다. */
+/* z 45 = 모바일 sticky 헤더·하단 내비(z 40) 위, 블로킹 시트 본체(z 50)·
+   셸 FAB/전환기(z 79~80)·일괄 메뉴(z 85)·Vibe 패널(z 90~100) 아래. */
+.service .x-scrim{position:fixed;inset:0;z-index:45}
+@keyframes x-scrim-in{from{background-color:rgba(0,0,0,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+.x-sheet{
+  background-color:var(--x-elevated);
+  border-top:1px solid var(--x-border-strong);
+  box-shadow:0 -20px 56px rgba(0,0,0,0.68),inset 0 1px 0 rgba(255,255,255,0.07);
+  animation:x-sheet-in 280ms var(--x-ease-drawer);
+}
+@keyframes x-sheet-in{from{opacity:0.4;transform:translateY(56px)}}
+.x-sheet-handle{width:44px;height:5px;border-radius:999px;background:var(--x-text-dim);margin:0 auto 10px;flex:none}
+.x-modal{
+  background-color:var(--x-elevated);
+  border-color:var(--x-border-strong);
+  box-shadow:0 28px 72px rgba(0,0,0,0.68),inset 0 1px 0 rgba(255,255,255,0.06);
+  animation:x-modal-in 240ms var(--x-ease-out);
+}
+@keyframes x-modal-in{from{opacity:0;transform:translateY(10px) scale(0.98)}}
+/* 전체화면 라이트박스/줌 오버레이: 이미 불투명이라 딤 대신 페이드만 */
+.x-fade-in{animation:x-fade-in 220ms var(--x-ease-out)}
+@keyframes x-fade-in{from{opacity:0}}
+/* 딤 없는 플로팅 표면(메뉴·프로필/스튜디오 팝오버·튜토리얼 팁 카드):
+   모달과 같은 층 분리 기준 — 면 한 단계 밝게 + 강한 테두리 + 그림자 + 짧은 등장.
+   위치·크기·라운드·패딩은 각 화면 유틸리티가 정하고, 여기서는 층만 준다. */
+.x-popover{
+  background-color:var(--x-elevated);
+  border-color:var(--x-border-strong);
+  box-shadow:0 20px 56px rgba(0,0,0,0.62),inset 0 1px 0 rgba(255,255,255,0.06);
+  animation:x-popover-in 200ms var(--x-ease-out);
+}
+@keyframes x-popover-in{from{opacity:0;transform:translateY(6px) scale(0.99)}}
+@media (prefers-reduced-motion:reduce){
+  .x-scrim,.x-sheet,.x-modal,.x-fade-in,.x-popover{animation:none}
+}
+
+/* reduced-motion 전역 안전망: 공간 이동(transform/슬라이드/줌)은 제거하고
+   opacity·색상 피드백은 짧게 유지한다. 진행 표시(스피너·펄스·progressbar)는
+   상태 정보라 완전히 끄지 않고 느리게 유지한다. 개별 규칙(로고·tool-icon 등)의
+   reduced-motion 처리가 이미 있는 곳은 그쪽이 더 구체적이라 함께 동작한다. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    animation-duration:0.01ms!important;
+    animation-iteration-count:1!important;
+    transition-property:opacity,color,background-color,border-color,box-shadow,fill,stroke!important;
+    transition-duration:150ms!important;
+  }
+  .animate-spin,[role="progressbar"],[role="progressbar"] *{
+    animation-duration:1.6s!important;
+    animation-iteration-count:infinite!important;
+  }
+  .animate-pulse{
+    animation-duration:2s!important;
+    animation-iteration-count:infinite!important;
+  }
+  button:active,[role="button"]:active,a[data-slot="button"]:active,.btn:active{transform:none!important}
+}
+
+/* ---- 드라마틱 폴리시 스코프 (2026-12-12 Cha "드라마틱하게 좋아지면 좋겠어") ----
+ * 대표 화면(홈·스튜디오·라이브러리·요금·워크스페이스 pc/mo) 루트에 .x-polish를 붙여
+ * 그 안에서만 강하게 정리한다. 레이어 밖 규칙이라 Tailwind 유틸리티를 덮는다.
+ * ① 보조 텍스트 하한 12px: text-[9~11.5px] 유틸리티를 전부 12px로 끌어올림
+ *    (뱃지 .x-badge 11px는 클래스라 여기 안 걸림 — 의도된 예외 유지)
+ * ② 카드 평탄화: 테두리 옅게 + 라운드 16 + 그림자 제거, 카드 속 카드는 배경·테두리 제거
+ *    (인기 요금 카드처럼 브랜드 테두리를 명시한 카드는 제외)
+ * ③ 카드 내부 패딩 상향: p-3→16, 그 외 CardContent→20 (명시 p-5/p-6은 아래 규칙이
+ *    덮지 않도록 p-3·px/py 조합만 잡는다)
+ * ④ 썸네일: 라운드 12 + 안쪽 1px 아웃라인 (로고·원형 아바타 제외)
+ * ⑤ 사이드바 그룹 라벨: 굵게 + 자간으로 메뉴 항목과 단계 분리 */
+.screen.x-polish [class*="text-[9px]"],
+.screen.x-polish [class*="text-[10px]"],
+.screen.x-polish [class*="text-[11px]"],
+.screen.x-polish [class*="text-[11.5px]"]{font-size:12px}
+.screen.x-polish [data-slot="card"]:not([class*="border-(--x-brand)"]){
+  border-color:color-mix(in srgb,var(--x-border) 55%,transparent);
+  border-radius:16px;
+  box-shadow:none;
+}
+.screen.x-polish [data-slot="card"] [data-slot="card"]{
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+.screen.x-polish [data-slot="card-content"][class*="p-3"]{padding:16px}
+.screen.x-polish [data-slot="card-content"][class*="px-[20px]"]{padding:24px}
+.screen.x-polish [data-slot="card-content"][class*="px-[16px]"]{padding:20px}
+.screen.x-polish img:not([alt="Xconda"]):not([class*="rounded-full"]){
+  border-radius:12px;
+  outline:1px solid rgba(255,255,255,0.09);
+  outline-offset:-1px;
+}
+.screen.x-polish aside .x-aux{font-weight:700;letter-spacing:0.04em;color:var(--x-text-3)}
+/* 섹션 헤더 아래 첫 그리드/목록과의 간격은 화면 쪽 pt/mt가 정한다.
+   제목 자체는 왼쪽 정렬선(페이지 패딩)에 붙이고, 헤더 행 액션만 오른쪽 끝. */
+.screen.x-polish main h1,.screen.x-polish main h2{text-align:left}
+/* PC 상단 바는 1440 고정 폭에 메뉴가 꽉 차 있어 12px 하한을 적용하면
+   오른쪽 크레딧 표시가 잘린다 — 상단 바(첫 자식)만 원래 크기 유지 */
+.screen.x-polish[id^="screen-"] > :first-child [class*="text-[11px]"]{font-size:11px}
+.screen.x-polish[id^="screen-"] > :first-child [class*="text-[10px]"]{font-size:10px}
+
+/* ---- 모션그래픽 (2026-12-12 Cha "모션그래픽도 없고") ----
+ * .x-rise: 카드·행 스태거 등장 (--i 순서, 60ms 간격, 14px 상승+페이드)
+ * .x-lift: 호버 리프트 + 브랜드 테두리 + 그림자, 눌림 scale
+ * .x-kenburns: 히어로 이미지 느린 줌 (14s 왕복)
+ * .x-play-pulse: 재생 버튼 링 펄스
+ * 전부 transform/opacity만, reduced-motion에서 정지. */
+@keyframes x-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.x-rise{animation:x-rise .55s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*60ms)}
+.x-lift{transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .22s ease}
+a:hover>.x-lift,.x-lift:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--x-brand) 55%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+a:active>.x-lift,.x-lift:active{transform:translateY(-1px) scale(.99)}
+@keyframes x-kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+.x-kenburns{animation:x-kenburns 14s ease-in-out infinite alternate}
+@keyframes x-play-pulse{0%{box-shadow:0 0 0 0 rgba(253,203,29,.45)}70%{box-shadow:0 0 0 18px rgba(253,203,29,0)}100%{box-shadow:0 0 0 0 rgba(253,203,29,0)}}
+.x-play-pulse{animation:x-play-pulse 2.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .x-rise,.x-kenburns,.x-play-pulse{animation:none}
+  .x-lift{transition:none}
+  a:hover>.x-lift,.x-lift:hover{transform:none}
 }

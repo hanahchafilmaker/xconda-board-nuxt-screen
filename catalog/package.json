@@ -1,0 +1,16 @@
+{
+  "name": "xconda-component-catalog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static"
+  },
+  "devDependencies": {
+    "@storybook/vue3-vite": "^11.0.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "storybook": "^11.0.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

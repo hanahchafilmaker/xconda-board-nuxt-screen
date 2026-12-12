@@ -1,465 +1,345 @@
-<!-- 11 PC · S-15 이미지 결과 편집 탭 — Figma 1208_대표공지_VIVE_AI 1:4130 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. -->
+<!-- 11 PC · S-15 이미지 결과 편집 탭 — Figma 1208_대표공지_VIVE_AI 1:4130 · rebuilt as shadcn-vue + Tailwind flex/grid · static mock, no logic/API. Text kept exactly as designed. -->
+<script setup>
+import { ref } from 'vue'
+import { Check, Pencil, Plus, Star, Bell, Compass, Copy, Globe, Import, PenLine, RotateCcw, Trash2 } from '@lucide/vue'
+
+const studioOpen = ref(false)
+const imageOpen = ref(false)
+const videoOpen = ref(false)
+const sidebarCollapsed = ref(false)
+</script>
 <template>
-<section id="screen-11" class="screen" data-title="11 PC · S-15 이미지 결과 편집 탭" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
-<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" style="position:absolute;left:20px;top:17.8px;width:113.3px;height:24px;object-fit:cover;display:block">
-<div style="position:absolute;left:157.3px;top:13.6px;width:93.4px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:167.3px;top:16.6px;width:6px;height:21px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
-<div style="position:absolute;left:177.4px;top:16.6px;width:52px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">스튜디오</div>
-<div style="position:absolute;left:233.9px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:268.7px;top:16.6px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">이미지</div>
-<div style="position:absolute;left:312.8px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:335.6px;top:13.6px;width:60.5px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:347.6px;top:16.6px;width:28px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">영상</div>
-<div style="position:absolute;left:379.2px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:402.1px;top:13.2px;width:58px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:412.1px;top:19.2px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">오디오</div>
-<div style="position:absolute;left:466.1px;top:13.2px;width:70px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:476.1px;top:19.2px;width:52px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">커뮤니티</div>
-<div style="position:absolute;left:542.1px;top:12.8px;width:114px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:555.1px;top:19.8px;width:90px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">AI에게 물어보기</div>
-<div style="position:absolute;left:662.1px;top:12.8px;width:129px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:675.1px;top:19.8px;width:104px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">AI에게 제작 맡기기</div>
-<div style="position:absolute;left:799.6px;top:20.8px;width:73.5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">Workspace</div>
-<div style="position:absolute;left:875.1px;top:20.8px;width:29px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">Hub</div>
-<div style="position:absolute;left:914.1px;top:20.8px;width:26px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">요금</div>
-<div style="position:absolute;left:953.6px;top:20.8px;width:33px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">MCP</div>
-<div style="position:absolute;left:1001.1px;top:12.8px;width:141px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1014.1px;top:19.8px;width:115px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">🧭 페이지 네비게이션</div>
-<div style="position:absolute;left:1148.1px;top:12px;width:59.9px;height:35.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.1px;top:18px;width:37px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">🌐 KO</div>
-<div style="position:absolute;left:1222px;top:12.8px;width:108px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1236px;top:19.8px;width:52px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">프로젝트</div>
-<div style="position:absolute;left:1297px;top:21.2px;width:18px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">29</div>
-<div style="position:absolute;left:1336px;top:11.8px;width:73px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1336px;top:11.8px;width:65px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1349px;top:19.8px;width:41px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">새 소식</div>
-<div style="position:absolute;left:1429px;top:19.2px;width:71px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:nowrap;color:#ececee">✦ 52,587</div>
-<div style="position:absolute;left:1512px;top:12.8px;width:34px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1524.5px;top:19.2px;width:9px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">J</div>
-<div style="position:absolute;left:21px;top:79.4px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">메뉴 찾기</div>
-<div style="position:absolute;left:18px;top:119.2px;width:11px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
-<div style="position:absolute;left:10px;top:136.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:142.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:150.2px;width:13px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
-<div style="position:absolute;left:10px;top:179.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:187.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
-<div style="position:absolute;left:172px;top:189.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
-<div style="position:absolute;left:18px;top:230.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
-<div style="position:absolute;left:10px;top:247.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:253.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:261.2px;width:109px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어떻게 시작할까요?</div>
-<div style="position:absolute;left:22px;top:296.2px;width:70px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">인물·공간 준비</div>
-<div style="position:absolute;left:10px;top:313.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:321.2px;width:30px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn</div>
-<div style="position:absolute;left:22px;top:356.2px;width:81px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연출 — 둘 중 하나</div>
-<div style="position:absolute;left:10px;top:373.2px;width:185px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:375.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:383.2px;width:67px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board</div>
-<div style="position:absolute;left:10px;top:412.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:420.2px;width:96px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Blocking Board</div>
-<div style="position:absolute;left:18px;top:463.2px;width:32px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
-<div style="position:absolute;left:10px;top:480.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:486.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:494.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성</div>
-<div style="position:absolute;left:10px;top:523.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:531.2px;width:90px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 업스케일</div>
-<div style="position:absolute;left:10px;top:560.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:568.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배경 지우기</div>
-<div style="position:absolute;left:10px;top:597.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:605.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">옷 바꾸기</div>
-<div style="position:absolute;left:18px;top:648.2px;width:21px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
-<div style="position:absolute;left:10px;top:665.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:671.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:679.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성</div>
-<div style="position:absolute;left:10px;top:708.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:716.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">립싱크</div>
-<div style="position:absolute;left:18px;top:759.2px;width:89px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오 · 커뮤니티</div>
-<div style="position:absolute;left:10px;top:776.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:782.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:790.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
-<div style="position:absolute;left:10px;top:819.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:827.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
-<div style="position:absolute;left:10px;top:856.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:864.2px;width:81px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체 도구 보기</div>
-<div style="position:absolute;left:10px;top:893.2px;width:185px;height:44px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:903.2px;width:185px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:20px;top:911.2px;width:56px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">« 메뉴 접기</div>
-<div style="position:absolute;left:234px;top:86.5px;width:110px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">만들기 / 이미지 생성</div>
-<div style="position:absolute;left:357.4px;top:84.5px;width:129.5px;height:28.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:371.4px;top:87.5px;width:102px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▶ 사용법 따라 하기</div>
-<div style="position:absolute;left:234px;top:119.2px;width:114px;height:36px;overflow:hidden;font-size:20px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성</div>
-<div style="position:absolute;left:253px;top:190.2px;width:27px;height:22px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">모델</div>
-<div style="position:absolute;left:253px;top:218.2px;width:482px;height:40px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:268px;top:229.8px;width:267px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedream 5.5 · 최대 9장 · 2K · 기본 · New</div>
-<div style="position:absolute;left:261px;top:268.2px;width:106px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">참조 이미지 최대 10장</div>
-<div style="position:absolute;left:381px;top:268.2px;width:44px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">· 1K~2K</div>
-<div style="position:absolute;left:431px;top:268.2px;width:87px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">· 한 번에 최대 9장</div>
-<div style="position:absolute;left:524px;top:268.2px;width:50px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">· 비율 8종</div>
-<div style="position:absolute;left:580px;top:268.2px;width:54px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">· 투명 배경</div>
-<div style="position:absolute;left:266px;top:316.8px;width:71px;height:22px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">참조 이미지</div>
-<div style="position:absolute;left:345.8px;top:320.8px;width:43px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0 / 10장</div>
-<div style="position:absolute;left:287.8px;top:388.2px;width:60px;height:35px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image1 선택</div>
-<div style="position:absolute;left:399.2px;top:388.2px;width:60px;height:35px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image2 선택</div>
-<div style="position:absolute;left:510.8px;top:388.2px;width:60px;height:35px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image3 선택</div>
-<div style="position:absolute;left:622.2px;top:388.2px;width:60px;height:35px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image4 선택</div>
-<div style="position:absolute;left:266px;top:471.5px;width:351px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. 정적 PNG·JPE</div>
-<div style="position:absolute;left:712px;top:343.2px;width:22px;height:176.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:718px;top:414.9px;width:22px;height:33px;overflow:hidden;font-size:22px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">→</div>
-<div style="position:absolute;left:621.4px;top:315.2px;width:101px;height:31px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:652.4px;top:321.2px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">에셋 관리</div>
-<div style="position:absolute;left:706.4px;top:321.2px;width:5px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">›</div>
-<div style="position:absolute;left:253px;top:534.5px;width:126px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">컴퓨터에서 올린 그림은</div>
-<div style="position:absolute;left:392px;top:531.5px;width:78px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:403px;top:535.5px;width:56px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이번만 쓰기</div>
-<div style="position:absolute;left:472px;top:531.5px;width:110px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:483px;top:535.5px;width:88px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트에도 저장</div>
-<div style="position:absolute;left:253px;top:573.6px;width:54px;height:22px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프롬프트</div>
-<div style="position:absolute;left:317.2px;top:577.6px;width:147px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@를 치면 내 에셋을 불러와요</div>
-<div style="position:absolute;left:625px;top:574.5px;width:32px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:634px;top:578.5px;width:14px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:667px;top:578.5px;width:26px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">13px</div>
-<div style="position:absolute;left:703px;top:574.5px;width:32px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:712px;top:578.5px;width:14px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:264px;top:615.5px;width:462px;height:354px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Advertising banner photograph, 16:9, low angle, 35</div>
-<div style="position:absolute;left:253px;top:722.5px;width:350px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</div>
-<div style="position:absolute;left:671px;top:722.5px;width:64px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">695 / 32,000</div>
-<div style="position:absolute;left:253px;top:751.5px;width:86.4px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:292.3px;top:754.5px;width:24px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
-<div style="position:absolute;left:317.7px;top:754.5px;width:8px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:345.4px;top:751.5px;width:44px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:356.4px;top:756.5px;width:22px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K ▾</div>
-<div style="position:absolute;left:395.4px;top:751.5px;width:80px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:406.4px;top:756.5px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배경: 자동 ▾</div>
-<div style="position:absolute;left:481.4px;top:751.5px;width:47px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:492.4px;top:756.5px;width:25px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1장 ▾</div>
-<div style="position:absolute;left:291px;top:803.5px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">저장 위치</div>
-<div style="position:absolute;left:348px;top:803.6px;width:178px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">안3 가족 SUV 광고 › 집 앞 → 차 안</div>
-<div style="position:absolute;left:664px;top:798.5px;width:60px;height:29px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:675px;top:802.5px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">바꾸기</div>
-<div style="position:absolute;left:253px;top:836.5px;width:482px;height:56.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:253px;top:846.5px;width:482px;height:46.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:425.5px;top:858.2px;width:66px;height:23px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 · 1장</div>
-<div style="position:absolute;left:499.5px;top:860.2px;width:63px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○ 크레딧</div>
-<div style="position:absolute;left:253px;top:901px;width:95px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:264px;top:904px;width:73px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🔔 끝나면 알림</div>
-<div style="position:absolute;left:673px;top:904px;width:62px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">잔액 52,587</div>
-<div style="position:absolute;left:789px;top:191.8px;width:99px;height:23px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 · 7개</div>
-<div style="position:absolute;left:1202px;top:194.2px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스 크기</div>
-<img src="~/assets/img/1208/dc2a47acb66531c78e3400c39895132d33ea5a39.jpg" alt="Image" style="position:absolute;left:798px;top:239.2px;width:326.9px;height:520px;object-fit:cover;display:block">
-<div style="position:absolute;left:1152.9px;top:247.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1207.5px;top:254.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
-<div style="position:absolute;left:1269px;top:247.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1323.5px;top:254.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">편집</div>
-<div style="position:absolute;left:1148.9px;top:307.5px;width:99px;height:23px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">카드와 폰 1인칭</div>
-<div style="position:absolute;left:1148.9px;top:354px;width:44px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">바로 적용</div>
-<div style="position:absolute;left:1325px;top:354px;width:55px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">크레딧 없음</div>
-<div style="position:absolute;left:1148.9px;top:377px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:384px;width:68px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">자르기·회전</div>
-<div style="position:absolute;left:1351px;top:385.5px;width:21px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">무료</div>
-<div style="position:absolute;left:1148.9px;top:413px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:420px;width:70px;height:20px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">밝기·색 보정</div>
-<div style="position:absolute;left:1351px;top:421.5px;width:21px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">무료</div>
-<div style="position:absolute;left:1148.9px;top:449px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:456px;width:24px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">필터</div>
-<div style="position:absolute;left:1351px;top:457.5px;width:21px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">무료</div>
-<div style="position:absolute;left:1148.9px;top:495px;width:35px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI 편집</div>
-<div style="position:absolute;left:1248px;top:495px;width:132px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">크레딧은 옵션을 고르면 표시</div>
-<div style="position:absolute;left:1148.9px;top:518px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:525px;width:75px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레이어 나누기</div>
-<div style="position:absolute;left:1321px;top:526px;width:45px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">별도 개발</div>
-<div style="position:absolute;left:1148.9px;top:554px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:561px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">글자 고치기</div>
-<div style="position:absolute;left:1148.9px;top:590px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:597px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">바깥 늘리기</div>
-<div style="position:absolute;left:1148.9px;top:626px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:633px;width:48px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">업스케일</div>
-<div style="position:absolute;left:1148.9px;top:662px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:669px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배경 지우기</div>
-<div style="position:absolute;left:1148.9px;top:698px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:705px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">디테일 보정</div>
-<div style="position:absolute;left:1148.9px;top:734px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:741px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">조명 바꾸기</div>
-<div style="position:absolute;left:1148.9px;top:770px;width:231.1px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1180.9px;top:777px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">앵글 바꾸기</div>
-<img src="~/assets/img/1208/06ff73056ba8fc50521c60223ba914608b0dacf9.jpg" alt="Image" style="position:absolute;left:798px;top:789.2px;width:326.9px;height:520px;object-fit:cover;display:block">
-<div style="position:absolute;left:813px;top:799.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 1장</div>
-<div style="position:absolute;left:1152.9px;top:797.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1207.5px;top:804.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
-<div style="position:absolute;left:1269px;top:797.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1323.5px;top:804.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">편집</div>
-<div style="position:absolute;left:1149.9px;top:862.5px;width:119px;height:25px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">회색 카드와 폰</div>
-<div style="position:absolute;left:1288.9px;top:863.5px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1333.9px;top:861px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1371.9px;top:861px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1381.9px;top:866px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
-<div style="position:absolute;left:1417.9px;top:862px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1423.9px;top:863px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:902.5px;width:78px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedream 5.5</div>
-<div style="position:absolute;left:1251.9px;top:901.9px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1264.4px;top:901.9px;width:24px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">31자</div>
-<div style="position:absolute;left:1293.7px;top:901.9px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1306.2px;top:901.9px;width:112px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오늘 10:05 시작 · 12초</div>
-<div style="position:absolute;left:1313.3px;top:899.5px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1322.3px;top:902.5px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1350.3px;top:903px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1390.3px;top:899.5px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1399.3px;top:902.5px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:934.5px;width:235.1px;height:40px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진</div>
-<div style="position:absolute;left:1148.9px;top:962.5px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:967.5px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1148.9px;top:998.5px;width:152px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">참조 없이 글만으로 만들었어요</div>
-<div style="position:absolute;left:1157.9px;top:1027.5px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">9:16</div>
-<div style="position:absolute;left:1206.9px;top:1027.5px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K</div>
-<div style="position:absolute;left:1245.9px;top:1027.5px;width:18px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1장</div>
-<div style="position:absolute;left:1148.9px;top:1230.9px;width:57.4px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1141.7px;top:1239.5px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:1262.7px;width:120.9px;height:51px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1163.9px;top:1271.7px;width:90.9px;height:33px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트 다시 쓰기</div>
-<div style="position:absolute;left:1275.8px;top:1262.7px;width:108.2px;height:51px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1290.8px;top:1271.7px;width:78.2px;height:33px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1212.4px;top:1230.9px;width:57.4px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1218.1px;top:1239.5px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1275.8px;top:1230.9px;width:64.7px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1261.2px;top:1239.5px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1346.6px;top:1230.9px;width:37.4px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1344.3px;top:1239.5px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<img src="~/assets/img/1208/90b3f03be8b6f7c762910752f3560c0e6dc3ace0.jpg" alt="Image" style="position:absolute;left:798px;top:1339.2px;width:326.9px;height:337px;object-fit:cover;display:block">
-<div style="position:absolute;left:813px;top:1349.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 1장</div>
-<div style="position:absolute;left:1152.9px;top:1347.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1207.5px;top:1354.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
-<div style="position:absolute;left:1269px;top:1347.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1323.5px;top:1354.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">편집</div>
-<div style="position:absolute;left:1149.9px;top:1412.5px;width:112px;height:25px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">집 앞 정면 2K</div>
-<div style="position:absolute;left:1283.9px;top:1413.5px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1328.9px;top:1411px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1366.9px;top:1411px;width:29px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1376.9px;top:1416px;width:9px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:1409.9px;top:1412px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1415.9px;top:1413px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:1446.5px;width:112px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">GPT Image 2.5 Flare</div>
-<div style="position:absolute;left:1287.3px;top:1445.5px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1299.8px;top:1445.5px;width:30px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">397자</div>
-<div style="position:absolute;left:1335.5px;top:1445.5px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1348px;top:1445.5px;width:140px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 11일 10:41 시작 · 10초</div>
-<div style="position:absolute;left:1477.6px;top:1472.8px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1486.6px;top:1475.8px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1514.6px;top:1476.2px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1554.6px;top:1472.8px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1563.6px;top:1475.8px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:1507px;width:235.1px;height:260px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Photorealistic exterior photograph, 16:9, eye leve</div>
-<div style="position:absolute;left:1148.9px;top:1617.5px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:1622.5px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1148.9px;top:1653.5px;width:152px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">참조 없이 글만으로 만들었어요</div>
-<div style="position:absolute;left:1157.9px;top:1682.5px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
-<div style="position:absolute;left:1206.9px;top:1682.5px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K</div>
-<div style="position:absolute;left:1245.9px;top:1682.5px;width:18px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1장</div>
-<div style="position:absolute;left:1148.9px;top:1722.5px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1168.9px;top:1731.1px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:1762.7px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1202.3px;top:1771.3px;width:123px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트 다시 쓰기</div>
-<div style="position:absolute;left:1384.7px;top:1762.7px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1438.2px;top:1771.3px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1266.8px;top:1722.5px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1299.8px;top:1731.1px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1384.7px;top:1722.5px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1400.8px;top:1731.1px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1516.8px;top:1722.5px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1532.3px;top:1731.1px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<img src="~/assets/img/1208/b0a045cd6383480c526572f4c3ed36598c50ac4d.jpg" alt="Image" style="position:absolute;left:798px;top:1830.1px;width:326.9px;height:337px;object-fit:cover;display:block">
-<div style="position:absolute;left:813px;top:1840.1px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 1장</div>
-<div style="position:absolute;left:1152.9px;top:1838.1px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1207.5px;top:1845.8px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
-<div style="position:absolute;left:1269px;top:1838.1px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1323.5px;top:1845.8px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">편집</div>
-<div style="position:absolute;left:1149.9px;top:1903.4px;width:100px;height:25px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">차 실내 전체</div>
-<div style="position:absolute;left:1270.7px;top:1904.4px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1315.7px;top:1901.9px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1353.7px;top:1901.9px;width:29px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1363.7px;top:1906.9px;width:9px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:1396.7px;top:1902.9px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1402.7px;top:1903.9px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:1954.6px;width:98px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Nano Banana Pro</div>
-<div style="position:absolute;left:1271.9px;top:1954px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1284.4px;top:1954px;width:30px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">445자</div>
-<div style="position:absolute;left:1320.1px;top:1954px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1332.6px;top:1954px;width:140px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 11일 10:42 시작 · 11초</div>
-<div style="position:absolute;left:1483.4px;top:1951.6px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1492.4px;top:1954.6px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1520.4px;top:1955.1px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1560.4px;top:1951.6px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1569.4px;top:1954.6px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:1995.9px;width:440.8px;height:80px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Photorealistic car interior, 16:9, 24 mm lens, see</div>
-<div style="position:absolute;left:1151.9px;top:2075.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
-<div style="position:absolute;left:1148.9px;top:2075.9px;width:440.8px;height:80px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">. Beige leather seats, black dashboard, steering w</div>
-<div style="position:absolute;left:1151.9px;top:2155.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
-<div style="position:absolute;left:1209.7px;top:2155.9px;width:272px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">, in the same morning light. No people, no text.</div>
-<div style="position:absolute;left:1148.9px;top:2108.4px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:2113.4px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1157.9px;top:2251.4px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
-<div style="position:absolute;left:1206.9px;top:2251.4px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K</div>
-<div style="position:absolute;left:1245.9px;top:2251.4px;width:18px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1장</div>
-<div style="position:absolute;left:1148.9px;top:2291.4px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1168.9px;top:2300px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:2331.6px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1187.8px;top:2340.2px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
-<div style="position:absolute;left:1384.7px;top:2331.6px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1438.2px;top:2340.2px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1266.8px;top:2291.4px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1299.8px;top:2300px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1384.7px;top:2291.4px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1400.8px;top:2300px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1516.8px;top:2291.4px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1532.3px;top:2300px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<img src="~/assets/img/1208/fc44887f3f7f72a7e5000ec52a9d48ee639ef132.jpg" alt="Image" style="position:absolute;left:798px;top:2399px;width:326.9px;height:449.4px;object-fit:cover;display:block">
-<div style="position:absolute;left:813px;top:2409px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 1장</div>
-<div style="position:absolute;left:1152.9px;top:2407px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1207.5px;top:2414.6px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
-<div style="position:absolute;left:1269px;top:2407px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1323.5px;top:2414.6px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">편집</div>
-<div style="position:absolute;left:1149.9px;top:2472.2px;width:162px;height:25px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">아기 카시트·쪽쪽이</div>
-<div style="position:absolute;left:1331.9px;top:2473.2px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1376.9px;top:2470.8px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1414.9px;top:2470.8px;width:29px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1424.9px;top:2475.8px;width:9px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:1457.9px;top:2471.8px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1463.9px;top:2472.8px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:2512.2px;width:78px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedream 5.5</div>
-<div style="position:absolute;left:1251.9px;top:2511.6px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1264.4px;top:2511.6px;width:30px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">331자</div>
-<div style="position:absolute;left:1300.1px;top:2511.6px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1312.6px;top:2511.6px;width:140px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 10일 10:43 시작 · 12초</div>
-<div style="position:absolute;left:1348.4px;top:2509.2px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1357.4px;top:2512.2px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1385.4px;top:2512.8px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1425.4px;top:2509.2px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1434.4px;top:2512.2px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:2542.2px;width:353px;height:60px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Photorealistic close-up, 4:3, 50 mm lens. The grey</div>
-<div style="position:absolute;left:1516.8px;top:2582.2px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
-<div style="position:absolute;left:1148.9px;top:2582.2px;width:440.8px;height:100px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">, shot from the open rear door. A light-blue pacif</div>
-<div style="position:absolute;left:1148.9px;top:2654.8px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:2659.8px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1157.9px;top:2797.8px;width:18px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">4:3</div>
-<div style="position:absolute;left:1199.9px;top:2797.8px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K</div>
-<div style="position:absolute;left:1238.9px;top:2797.8px;width:18px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1장</div>
-<div style="position:absolute;left:1148.9px;top:2837.8px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1168.9px;top:2846.3px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:2877.9px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1187.8px;top:2886.5px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
-<div style="position:absolute;left:1384.7px;top:2877.9px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1438.2px;top:2886.5px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1266.8px;top:2837.8px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1299.8px;top:2846.3px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1384.7px;top:2837.8px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1400.8px;top:2846.3px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1516.8px;top:2837.8px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1532.3px;top:2846.3px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<img src="~/assets/img/1208/f060d766a83cfa2d69749870a50667608bb4fdb3.jpg" alt="Image" style="position:absolute;left:798px;top:2944.6px;width:326.9px;height:337px;object-fit:cover;display:block">
-<div style="position:absolute;left:813px;top:2954.6px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 2장</div>
-<div style="position:absolute;left:1152.9px;top:2952.6px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1207.5px;top:2960.2px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
-<div style="position:absolute;left:1269px;top:2952.6px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1323.5px;top:2960.2px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">편집</div>
-<div style="position:absolute;left:1149.9px;top:3017.9px;width:129px;height:25px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배너 배경(가로)</div>
-<div style="position:absolute;left:1299.2px;top:3018.9px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1344.2px;top:3016.4px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1382.2px;top:3016.4px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1392.2px;top:3021.4px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
-<div style="position:absolute;left:1428.2px;top:3017.4px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1434.2px;top:3018.4px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:3057.9px;width:78px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedream 5.5</div>
-<div style="position:absolute;left:1251.9px;top:3057.2px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1264.4px;top:3057.2px;width:30px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">695자</div>
-<div style="position:absolute;left:1300.1px;top:3057.2px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1312.6px;top:3057.2px;width:133px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 11일 10:41 시작 · 8초</div>
-<div style="position:absolute;left:1342.1px;top:3054.9px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1351.1px;top:3057.9px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1379.1px;top:3058.4px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1419.1px;top:3054.9px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1428.1px;top:3057.9px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:3089.9px;width:235.1px;height:420px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Advertising banner photograph, 16:9, low angle, 35</div>
-<div style="position:absolute;left:1148.9px;top:3200.4px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:3205.4px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1148.9px;top:3236.4px;width:152px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">참조 없이 글만으로 만들었어요</div>
-<div style="position:absolute;left:1157.9px;top:3265.4px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
-<div style="position:absolute;left:1206.9px;top:3265.4px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K</div>
-<div style="position:absolute;left:1245.9px;top:3265.4px;width:18px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2장</div>
-<div style="position:absolute;left:1148.9px;top:3305.4px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1168.9px;top:3314px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:3345.6px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1202.3px;top:3354.2px;width:123px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트 다시 쓰기</div>
-<div style="position:absolute;left:1384.7px;top:3345.6px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1438.2px;top:3354.2px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1266.8px;top:3305.4px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1299.8px;top:3314px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1384.7px;top:3305.4px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1400.8px;top:3314px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1516.8px;top:3305.4px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1532.3px;top:3314px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<img src="~/assets/img/1208/eee1cab2182107935c4b3071fdbb618aa7a7c7f1.jpg" alt="Image" style="position:absolute;left:798px;top:3412.2px;width:326.9px;height:520px;object-fit:cover;display:block">
-<div style="position:absolute;left:813px;top:3422.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K · 1장</div>
-<div style="position:absolute;left:1152.9px;top:3420.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1207.5px;top:3427.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">정보</div>
-<div style="position:absolute;left:1269px;top:3420.2px;width:113px;height:36.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1323.5px;top:3427.9px;width:25px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">편집</div>
-<div style="position:absolute;left:1149.9px;top:3485.5px;width:129px;height:25px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배너 배경(세로)</div>
-<div style="position:absolute;left:1299.2px;top:3486.5px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1344.2px;top:3484px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1382.2px;top:3484px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1392.2px;top:3489px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
-<div style="position:absolute;left:1428.2px;top:3485px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1434.2px;top:3486px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:3525.5px;width:78px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedream 5.5</div>
-<div style="position:absolute;left:1251.9px;top:3524.9px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1264.4px;top:3524.9px;width:30px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">363자</div>
-<div style="position:absolute;left:1300.1px;top:3524.9px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1312.6px;top:3524.9px;width:133px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 11일 10:42 시작 · 9초</div>
-<div style="position:absolute;left:1342.1px;top:3522.5px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1351.1px;top:3525.5px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1379.1px;top:3526px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1419.1px;top:3522.5px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1428.1px;top:3525.5px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:3555.5px;width:85px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Same scene as</div>
-<div style="position:absolute;left:1241.7px;top:3555.5px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
-<div style="position:absolute;left:1148.9px;top:3555.5px;width:444px;height:80px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">, recomposed as a vertical 9:16 mobile banner. Kee</div>
-<div style="position:absolute;left:1227.2px;top:3615.5px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
-<div style="position:absolute;left:1148.9px;top:3615.5px;width:440.8px;height:100px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">. The model is centred and fills the lower half; t</div>
-<div style="position:absolute;left:1148.9px;top:3668px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:3673px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1157.9px;top:3811px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">9:16</div>
-<div style="position:absolute;left:1206.9px;top:3811px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">2K</div>
-<div style="position:absolute;left:1245.9px;top:3811px;width:18px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1장</div>
-<div style="position:absolute;left:1148.9px;top:3853.9px;width:57.4px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1141.7px;top:3862.5px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:3885.7px;width:120.9px;height:51px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1163.9px;top:3894.7px;width:90.9px;height:33px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
-<div style="position:absolute;left:1275.8px;top:3885.7px;width:108.2px;height:51px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1290.8px;top:3894.7px;width:78.2px;height:33px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1212.4px;top:3853.9px;width:57.4px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1218.1px;top:3862.5px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1275.8px;top:3853.9px;width:64.7px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1261.2px;top:3862.5px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1346.6px;top:3853.9px;width:37.4px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1344.3px;top:3862.5px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div style="position:absolute;left:234px;top:88.5px;width:1178px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">thank-you-poster.png · 1K · 최대 출력 15장 · 텍스트 인식 켜짐 · 프롬프트 없음 · [입력 설정으로]</div>
-<div style="position:absolute;left:234px;top:129.5px;width:166px;height:29px;overflow:hidden;font-size:20px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레이어 분해 완료</div>
-<div style="position:absolute;left:992px;top:135.5px;width:420px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">베이스 1 + 레이어 12 · [텍스트 정보 다운로드] · [전체 PNG 다운로드 ↓]</div>
-<div style="position:absolute;left:253px;top:201.5px;width:764px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체 합성 · 선택 레이어 · 원본 · ✓ 선택 영역</div>
-<div style="position:absolute;left:253px;top:638.5px;width:764px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1366 × 768 · 전체 합성 · 13 / 13 표시 중</div>
-<div style="position:absolute;left:1071px;top:201.5px;width:322px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Layers 13 · [전체 표시]</div>
-<div style="position:absolute;left:1091.5px;top:230.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">웹사이트 · 레이어 12 · PNG · OCR</div>
-<div style="position:absolute;left:1091.5px;top:247.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전화번호 · 레이어 11 · PNG · OCR</div>
-<div style="position:absolute;left:1091.5px;top:264.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">소셜 미디어 · 레이어 10 · PNG · OCR</div>
-<div style="position:absolute;left:1091.5px;top:281.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이메일 주소 · 레이어 9 · PNG · OCR</div>
-<div style="position:absolute;left:1091.5px;top:298.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">화살표 · 레이어 8 · PNG</div>
-<div style="position:absolute;left:1091.5px;top:315.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">수신자 · 레이어 7 · PNG · OCR</div>
-<div style="position:absolute;left:1091.5px;top:332.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">발표자 · 레이어 6 · PNG · OCR</div>
-<div style="position:absolute;left:1091.5px;top:349.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">부제목 · 레이어 5 · PNG · OCR</div>
-<div style="position:absolute;left:1091.5px;top:366.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">시계탑 · 레이어 4 · PNG</div>
-<div style="position:absolute;left:1091.5px;top:383.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">메인 제목 · 레이어 3 · PNG · OCR</div>
-<div style="position:absolute;left:1091.5px;top:400.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">날짜 · 레이어 2 · PNG · OCR</div>
-<div style="position:absolute;left:1091.5px;top:417.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">브랜드 로고 · 레이어 1 · PNG</div>
-<div style="position:absolute;left:1091.5px;top:434.5px;width:301.5px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">베이스 배경 · 베이스 · PNG</div>
-<div style="position:absolute;left:1071px;top:463.5px;width:322px;height:34px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">위쪽 항목이 앞에 표시됩니다. 눈 아이콘으로 표시를 바꾸고 항목을 눌러 상세를 확인하세요.</div>
-<div style="position:absolute;left:234px;top:706px;width:212px;height:102px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">메인 제목 · 텍스트 · [선택 PNG ↓] 1467x715 px · PNG · 투명 배경 인식된 텍스트 [복사] THANK YOU Arial · #1B3A96 · 굵게 인식된 글꼴·스타일은 유사값입니다.</div>
+<section id="screen-11" class="screen x-polish" data-title="11 PC · S-15 이미지 결과 편집 탭" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
+  <div class="flex h-16 shrink-0 items-center gap-2 border-b border-(--x-border) px-6">
+    <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover">
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="studioOpen = !studioOpen">스튜디오 ▾</Button><div v-show="studioOpen" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-06" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">스튜디오</a><a href="#screen-06" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">어떻게 시작할까요?</a><a href="#screen-41" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Flex Board</a><a href="#screen-42" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Blocking Board</a><a href="#screen-09" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Turn</a></div></div>
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="imageOpen = !imageOpen">이미지 ▾</Button><div v-show="imageOpen" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-10" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">이미지 생성</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">이미지 업스케일</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">배경 지우기</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">옷 바꾸기</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">전체 도구 보기</a></div></div>
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="videoOpen = !videoOpen">영상 ▾</Button><div v-show="videoOpen" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-13" @click="videoOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">영상 생성</a><a href="#screen-16" @click="videoOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">립싱크</a></div></div>
+    <Button as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">오디오</Button>
+    <Button as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">커뮤니티</Button>
+    <Button as="a" href="#screen-23" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">AI에게 물어보기</Button>
+    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
+    <div class="flex-1" />
+    <Button as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</Button>
+    <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</Button>
+    <Button as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">요금</Button>
+    <Button as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">MCP</Button>
+    <Button as="a" href="#screen-46" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">이용 신청</Button>
+    <div class="flex-1" />
+    <Button as="a" href="#screen-04" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent w-9 px-0 justify-center text-[12px] text-(--x-text)" aria-label="페이지 네비게이션" title="페이지 네비게이션"><Compass :size="15" aria-hidden="true" class="shrink-0" /><span class="sr-only">페이지 네비게이션</span></Button>
+    <Button as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</Button>
+    <Button as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">프로젝트 29</Button>
+    <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">새 소식</Button>
+    <a href="#screen-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
+    <a href="#screen-05" class="contents"><div class="flex size-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-[13px] text-(--x-text)">J</div></a>
+  </div>
+  <div class="flex" style="height:830px">
+  <aside v-show="!sidebarCollapsed" class="flex w-[206px] shrink-0 flex-col gap-0 overflow-y-auto px-2.5 py-3">
+    <Input placeholder="메뉴 찾기" aria-label="메뉴 찾기" class="h-[33px] shrink-0 border-(--x-border) bg-white/[0.03] text-[11px] text-(--x-text) placeholder:text-(--x-text-3)" />
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">홈</p>
+    <Button as="a" href="#screen-03" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">홈</Button>
+    <Button as="a" href="#screen-18" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">프로젝트<span class="ml-auto text-[12px] text-(--x-text-3)">29</span></Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">스튜디오</p>
+    <Button as="a" href="#screen-06" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">어떻게 시작할까요?</Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">인물·공간 준비</p>
+    <Button as="a" href="#screen-09" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Turn</Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</p>
+    <Button as="a" href="#screen-41" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Flex Board</Button>
+    <Button as="a" href="#screen-42" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Blocking Board</Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">이미지</p>
+    <Button as="a" href="#screen-10" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">이미지 생성</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">이미지 업스케일</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">배경 지우기</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">옷 바꾸기</Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">영상</p>
+    <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">영상 생성</Button>
+    <Button as="a" href="#screen-16" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">립싱크</Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">오디오 · 커뮤니티</p>
+    <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">오디오</Button>
+    <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">커뮤니티</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">전체 도구 보기</Button>
+    <Button variant="ghost" class="mt-auto h-[37px] w-full shrink-0 justify-start px-3 text-[10px] font-normal text-(--x-text)" @click="sidebarCollapsed = !sidebarCollapsed">« 메뉴 접기</Button>
+  </aside>
+  <button v-show="sidebarCollapsed" @click="sidebarCollapsed = false" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-[14px] text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
+  <div class="flex min-h-0 flex-1 gap-[4px] px-[28px] pt-[24px] pb-4">
+    <div class="flex w-[520px] shrink-0 flex-col gap-0 overflow-y-auto pr-1">
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-24" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▶ 사용법 따라 하기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">만들기 / 이미지 생성</p><p class="shrink-0 text-xs leading-relaxed">thank-you-poster.png · 1K · 최대 출력 15장 · 텍스트 인식 켜짐 · 프롬프트 없음 · [입력 설정으로]</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><h2 class="text-[20px] font-semibold leading-tight">이미지 생성</h2></div>
+      <div class="flex flex-wrap items-center gap-1.5"><h2 class="text-[20px] font-semibold leading-tight">레이어 분해 완료</h2></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">모델</p></div>
+      <p class="w-full text-xs leading-relaxed">전체 합성 · 선택 레이어 · 원본 · ✓ 선택 영역</p>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">Seedream 5.5 · 4K UHD까지 · 참조 이미지 10장 · 레이어 분리 · New</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">참조 이미지 최대 10장</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3) italic">· 1K~4K UHD</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3) italic">· 레이어 분리</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-19" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">에셋 관리 ›</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">참조 이미지</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">0 / 10장</p></div>
+      <Card class="w-full shrink-0 gap-[8px] border-(--x-border) bg-(--x-card) p-[20px] text-(--x-text)"><div class="flex flex-wrap items-center gap-1.5"><span class="text-[20px] font-semibold leading-tight">→</span></div></Card>
+      <div class="flex flex-wrap items-center gap-1.5"><Button as="a" href="#screen-19" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">+ @Image1 선택</Button><Button as="a" href="#screen-19" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">+ @Image2 선택</Button><Button as="a" href="#screen-19" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">+ @Image3 선택</Button><Button as="a" href="#screen-19" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">+ @Image4 선택</Button></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. 정적 PNG·JPE</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이번만 쓰기</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">프로젝트에도 저장</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">컴퓨터에서 올린 그림은</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">프롬프트</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">@를 치면 내 에셋을 불러와요</p><p class="shrink-0 text-[13px] leading-relaxed">13px</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">A+</Button>
+      </div>
+      <p class="w-full text-sm leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p>
+      <p class="w-full text-xs leading-relaxed">1366 × 768 · 전체 합성 · 13 / 13 표시 중</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">메인 제목 · 텍스트 · [선택 PNG ↓] 1467x715 px · PNG · 투명 배경 인식된 텍스트 [복사] THANK YOU Arial · #1B3A96 · 굵게 인식된 글꼴·스타일은 유사값입니다.</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">695 / 32,000</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">16:9 ▾</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">2K ▾</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">배경: 자동 ▾</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">1장 ▾</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">바꾸기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3) font-semibold">안3 가족 SUV 광고 › 집 앞 → 차 안</p></div>
+      <Button as="a" href="#screen-35" class="h-[46.5px] w-full shrink-0 whitespace-nowrap bg-(--x-brand) text-[12px] font-semibold text-black hover:bg-(--x-brand)/90">생성 · 1장 크레딧 확인 중</Button>
+      <div class="flex shrink-0 flex-col items-center gap-1"><div class="rounded-lg border border-(--x-border) bg-white/[0.03]" style="width:482px;height:46px"></div><span class="w-[482px] text-center text-[10px] leading-relaxed text-(--x-text-3)"><Bell :size="14" aria-hidden="true" class="shrink-0 mr-1" />끝나면 알림</span></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">개인 지갑 잔액 52,587</p></div>
+    </div>
+    <div class="w-[10px] shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
+    <div class="flex w-[638px] shrink-0 flex-col gap-3 overflow-y-auto pr-1">
+      <p class="w-full text-[11px] leading-relaxed">베이스 1 + 레이어 12 · [텍스트 정보 다운로드] · [전체 PNG 다운로드 ↓]</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">생성 기록 · 7개</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">레퍼런스 크기</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Layers 13 · [전체 표시]</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">웹사이트 · 레이어 12 · PNG · OCR</p></div>
+      <img src="~/assets/img/1208/dc2a47acb66531c78e3400c39895132d33ea5a39.jpg" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:360px" loading="lazy">
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">정보</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">편집</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">전화번호 · 레이어 11 · PNG · OCR</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">소셜 미디어 · 레이어 10 · PNG · OCR</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">이메일 주소 · 레이어 9 · PNG · OCR</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">화살표 · 레이어 8 · PNG</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">수신자 · 레이어 7 · PNG · OCR</p><p class="shrink-0 text-[13px] leading-relaxed font-semibold">카드와 폰 1인칭</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">발표자 · 레이어 6 · PNG · OCR</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">부제목 · 레이어 5 · PNG · OCR</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">바로 적용</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">크레딧 없음</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">시계탑 · 레이어 4 · PNG</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-12" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">자르기·회전 무료</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">메인 제목 · 레이어 3 · PNG · OCR</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">날짜 · 레이어 2 · PNG · OCR</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-12" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">밝기 무료</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">브랜드 로고 · 레이어 1 · PNG</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">베이스 배경 · 베이스 · PNG</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-12" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">필터</Button>
+        <Button as="a" href="#screen-12" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">색 보정</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">필터·색 보정 크레딧은 옵션을 고르면 표시돼요</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">위쪽 항목이 앞에 표시됩니다. 눈 아이콘으로 표시를 바꾸고 항목을 눌러 상세를 확인하세요.</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">AI 편집</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">크레딧은 옵션을 고르면 표시</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">레이어 나누기 별도 개발</Button>
+        <Button as="a" href="#screen-12" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">글자 고치기</Button>
+        <Button as="a" href="#screen-12" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">바깥 늘리기</Button>
+        <Button as="a" href="#screen-12" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">업스케일</Button>
+        <Button as="a" href="#screen-12" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">배경 지우기</Button>
+        <Button as="a" href="#screen-12" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">디테일 보정</Button>
+        <Button as="a" href="#screen-12" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">조명 바꾸기</Button>
+        <Button as="a" href="#screen-12" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">앵글 바꾸기</Button>
+      </div>
+      <img src="~/assets/img/1208/06ff73056ba8fc50521c60223ba914608b0dacf9.jpg" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:360px" loading="lazy">
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">정보</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">편집</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">2K · 1장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Plus :size="12" /></Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[17px] font-semibold leading-snug">회색 카드와 폰</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedream 5.5</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">31자</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">오늘 10:05 시작 · 12초</p><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▼ 전체 프롬프트 보기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">참조 없이 글만으로 만들었어요</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">9:16</p><p class="shrink-0 text-[13px] leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">1장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed"><RotateCcw :size="15" aria-hidden="true" class="shrink-0 mr-1" />다시 실행</p><p class="shrink-0 text-[11px] leading-relaxed"><Copy :size="15" aria-hidden="true" class="shrink-0 mr-1" />프롬프트 복사</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-10" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">생성 기록 보기 →</Button>
+      </div>
+      <img src="~/assets/img/1208/90b3f03be8b6f7c762910752f3560c0e6dc3ace0.jpg" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:337px" loading="lazy">
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">정보</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">편집</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">2K · 1장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)"><Check :size="10" /></Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">집 앞 정면 2K</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">GPT Image 2.5 Flare</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">397자</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">11월 11일 10:41 시작 · 10초</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">Photorealistic exterior photograph, 16:9, eye leve</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▼ 전체 프롬프트 보기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">참조 없이 글만으로 만들었어요</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">16:9</p><p class="shrink-0 text-[13px] leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">1장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-10" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+        <Button as="a" href="#screen-10" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+      </div>
+      <img src="~/assets/img/1208/b0a045cd6383480c526572f4c3ed36598c50ac4d.jpg" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:337px" loading="lazy">
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">정보</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">편집</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">2K · 1장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)"><Check :size="10" /></Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">차 실내 전체</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Nano Banana Pro</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">445자</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">11월 11일 10:42 시작 · 11초</p><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <p class="w-full text-sm leading-relaxed">Photorealistic car interior, 16:9, 24 mm lens, see</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">. Beige leather seats, black dashboard, steering w</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▼ 전체 프롬프트 보기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-[11px] leading-relaxed">, in the same morning light. No people, no text.</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">16:9</p><p class="shrink-0 text-[13px] leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">1장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-10" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+        <Button as="a" href="#screen-10" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+      </div>
+      <img src="~/assets/img/1208/fc44887f3f7f72a7e5000ec52a9d48ee639ef132.jpg" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:360px" loading="lazy">
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">정보</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">편집</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">2K · 1장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)"><Check :size="10" /></Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[17px] font-semibold leading-snug">아기 카시트·쪽쪽이</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedream 5.5</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">331자</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">11월 10일 10:43 시작 · 12초</p><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">Photorealistic close-up, 4:3, 50 mm lens. The grey</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">, shot from the open rear door. A light-blue pacif</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▼ 전체 프롬프트 보기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">4:3</p><p class="shrink-0 text-[13px] leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">1장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-10" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+        <Button as="a" href="#screen-10" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+      </div>
+      <img src="~/assets/img/1208/f060d766a83cfa2d69749870a50667608bb4fdb3.jpg" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:337px" loading="lazy">
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">정보</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">편집</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">2K · 2장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Plus :size="12" /></Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[17px] font-semibold leading-snug">배너 배경(가로)</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedream 5.5</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">695자</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">11월 11일 10:41 시작 · 8초</p><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▼ 전체 프롬프트 보기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">참조 없이 글만으로 만들었어요</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">16:9</p><p class="shrink-0 text-[13px] leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">2장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-10" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+        <Button as="a" href="#screen-10" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+      </div>
+      <img src="~/assets/img/1208/eee1cab2182107935c4b3071fdbb618aa7a7c7f1.jpg" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:360px" loading="lazy">
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">정보</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">편집</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">2K · 1장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Plus :size="12" /></Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[17px] font-semibold leading-snug">배너 배경(세로)</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedream 5.5</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">363자</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">11월 11일 10:42 시작 · 9초</p><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Same scene as</p><p class="shrink-0 text-sm leading-relaxed">, recomposed as a vertical 9:16 mobile banner. Kee</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">. The model is centred and fills the lower half; t</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▼ 전체 프롬프트 보기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">9:16</p><p class="shrink-0 text-[13px] leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">1장</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-11" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed"><RotateCcw :size="15" aria-hidden="true" class="shrink-0 mr-1" />다시 실행</p><p class="shrink-0 text-[11px] leading-relaxed"><Copy :size="15" aria-hidden="true" class="shrink-0 mr-1" />프롬프트 복사</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-10" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">생성 기록 보기 →</Button>
+      </div>
+    </div>
+  </div>
+  </div>
 </section>
 </template>

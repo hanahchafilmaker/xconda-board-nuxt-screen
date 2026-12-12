@@ -1,120 +1,93 @@
-<!-- 06 PC · S-30 스튜디오 — Figma 1208_대표공지_VIVE_AI 1:2057 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. -->
+<script setup>
+import { ref } from 'vue'
+import { Compass, Globe } from '@lucide/vue'
+
+const sidebarOpen = ref(true)
+</script>
+
 <template>
-<section id="screen-06" class="screen" data-title="06 PC · S-30 스튜디오" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
-<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" style="position:absolute;left:20px;top:17.8px;width:113.3px;height:24px;object-fit:cover;display:block">
-<div style="position:absolute;left:167.3px;top:16.6px;width:6px;height:21px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
-<div style="position:absolute;left:177.4px;top:16.6px;width:52px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">스튜디오</div>
-<div style="position:absolute;left:233.9px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:256.7px;top:13.6px;width:72.9px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:268.7px;top:16.6px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">이미지</div>
-<div style="position:absolute;left:312.8px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:335.6px;top:13.6px;width:60.5px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:347.6px;top:16.6px;width:28px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">영상</div>
-<div style="position:absolute;left:379.2px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:402.1px;top:13.2px;width:58px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:412.1px;top:19.2px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">오디오</div>
-<div style="position:absolute;left:466.1px;top:13.2px;width:70px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:476.1px;top:19.2px;width:52px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">커뮤니티</div>
-<div style="position:absolute;left:542.1px;top:12.8px;width:114px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:555.1px;top:19.8px;width:90px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">AI에게 물어보기</div>
-<div style="position:absolute;left:662.1px;top:12.8px;width:129px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:675.1px;top:19.8px;width:104px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">AI에게 제작 맡기기</div>
-<div style="position:absolute;left:799.6px;top:20.8px;width:73.5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">Workspace</div>
-<div style="position:absolute;left:875.1px;top:20.8px;width:29px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">Hub</div>
-<div style="position:absolute;left:914.1px;top:20.8px;width:26px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">요금</div>
-<div style="position:absolute;left:953.6px;top:20.8px;width:33px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">MCP</div>
-<div style="position:absolute;left:1001.1px;top:12.8px;width:141px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1014.1px;top:19.8px;width:115px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">🧭 페이지 네비게이션</div>
-<div style="position:absolute;left:1148.1px;top:12px;width:59.9px;height:35.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.1px;top:18px;width:37px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">🌐 KO</div>
-<div style="position:absolute;left:1222px;top:12.8px;width:108px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1236px;top:19.8px;width:52px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">프로젝트</div>
-<div style="position:absolute;left:1297px;top:21.2px;width:18px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">29</div>
-<div style="position:absolute;left:1336px;top:11.8px;width:73px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1336px;top:11.8px;width:65px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1349px;top:19.8px;width:41px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">새 소식</div>
-<div style="position:absolute;left:1429px;top:19.2px;width:71px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:nowrap;color:#ececee">✦ 52,587</div>
-<div style="position:absolute;left:1512px;top:12.8px;width:34px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1524.5px;top:19.2px;width:9px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">J</div>
-<div style="position:absolute;left:21px;top:79.4px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">메뉴 찾기</div>
-<div style="position:absolute;left:18px;top:119.2px;width:11px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
-<div style="position:absolute;left:10px;top:136.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:142.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:150.2px;width:13px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
-<div style="position:absolute;left:10px;top:179.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:187.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
-<div style="position:absolute;left:172px;top:189.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
-<div style="position:absolute;left:18px;top:230.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
-<div style="position:absolute;left:10px;top:247.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:253.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:261.2px;width:110px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어떻게 시작할까요?</div>
-<div style="position:absolute;left:22px;top:296.2px;width:70px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">인물·공간 준비</div>
-<div style="position:absolute;left:10px;top:313.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:321.2px;width:30px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn</div>
-<div style="position:absolute;left:22px;top:356.2px;width:81px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연출 — 둘 중 하나</div>
-<div style="position:absolute;left:10px;top:373.2px;width:185px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:375.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:383.2px;width:67px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board</div>
-<div style="position:absolute;left:10px;top:412.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:420.2px;width:96px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Blocking Board</div>
-<div style="position:absolute;left:18px;top:463.2px;width:32px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
-<div style="position:absolute;left:10px;top:480.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:486.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:494.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성</div>
-<div style="position:absolute;left:10px;top:523.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:531.2px;width:90px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 업스케일</div>
-<div style="position:absolute;left:10px;top:560.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:568.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배경 지우기</div>
-<div style="position:absolute;left:10px;top:597.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:605.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">옷 바꾸기</div>
-<div style="position:absolute;left:18px;top:648.2px;width:21px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
-<div style="position:absolute;left:10px;top:665.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:671.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:679.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성</div>
-<div style="position:absolute;left:10px;top:708.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:716.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">립싱크</div>
-<div style="position:absolute;left:18px;top:759.2px;width:89px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오 · 커뮤니티</div>
-<div style="position:absolute;left:10px;top:776.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:782.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:790.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
-<div style="position:absolute;left:10px;top:819.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:827.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
-<div style="position:absolute;left:10px;top:856.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:864.2px;width:81px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체 도구 보기</div>
-<div style="position:absolute;left:10px;top:893.2px;width:185px;height:44px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:903.2px;width:185px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:20px;top:911.2px;width:56px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">« 메뉴 접기</div>
-<div style="position:absolute;left:234px;top:86.5px;width:48px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
-<div style="position:absolute;left:293.5px;top:84.5px;width:129.5px;height:28.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:307.5px;top:87.5px;width:102px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▶ 사용법 따라 하기</div>
-<div style="position:absolute;left:234px;top:119.2px;width:191px;height:36px;overflow:hidden;font-size:21px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어떻게 시작할까요?</div>
-<div style="position:absolute;left:234px;top:159.2px;width:602px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">한 편을 만들 때 어디서부터 시작할지 고르세요. 한 컷만 빨리 만들 때는 위쪽 「영상」으로</div>
-<div style="position:absolute;left:247px;top:203.2px;width:8px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">1</div>
-<div style="position:absolute;left:267px;top:202.2px;width:80px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">대본·아이디어</div>
-<div style="position:absolute;left:368px;top:201.8px;width:14px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">→</div>
-<div style="position:absolute;left:403px;top:203.2px;width:8px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">2</div>
-<div style="position:absolute;left:423px;top:202.2px;width:56px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">인물·공간</div>
-<div style="position:absolute;left:500px;top:201.8px;width:14px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">→</div>
-<div style="position:absolute;left:535px;top:203.2px;width:8px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">3</div>
-<div style="position:absolute;left:555px;top:202.2px;width:87px;height:20px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연출(둘 중 하나)</div>
-<div style="position:absolute;left:663px;top:201.8px;width:14px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">→</div>
-<div style="position:absolute;left:698px;top:203.2px;width:8px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">4</div>
-<div style="position:absolute;left:718px;top:202.2px;width:87px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상으로 보내기</div>
-<div style="position:absolute;left:234px;top:244.2px;width:224.4px;height:109px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:253px;top:253.2px;width:66px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board</div>
-<div style="position:absolute;left:253px;top:274.2px;width:104px;height:27px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">대본으로 시작</div>
-<div style="position:absolute;left:253px;top:305.2px;width:188.4px;height:39px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">대본을 컷으로 나누고 컷마다 그림을 고쳐요</div>
-<div style="position:absolute;left:472.4px;top:244.2px;width:224.4px;height:109px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:491.4px;top:253.2px;width:94px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Blocking Board</div>
-<div style="position:absolute;left:491.4px;top:274.2px;width:127px;height:27px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">동선·카메라부터</div>
-<div style="position:absolute;left:491.4px;top:305.2px;width:188.4px;height:39px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">인물 위치와 카메라를 3D로 먼저 잡아요</div>
-<div style="position:absolute;left:710.8px;top:244.2px;width:224.4px;height:109px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:729.8px;top:253.2px;width:28px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn</div>
-<div style="position:absolute;left:729.8px;top:274.2px;width:67px;height:27px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">공간부터</div>
-<div style="position:absolute;left:729.8px;top:305.2px;width:188.4px;height:39px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">사진 한 장으로 360° 세트를 만들어요</div>
-<div style="position:absolute;left:1187.6px;top:244.2px;width:224.4px;height:109px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1206.6px;top:253.2px;width:47px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성</div>
-<div style="position:absolute;left:1206.6px;top:274.2px;width:75px;height:27px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">바로 한 컷</div>
-<div style="position:absolute;left:1206.6px;top:305.2px;width:188.4px;height:39px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">설명과 참조 이미지로 영상 한 컷을 바로 만들어요</div>
+<section id="screen-06" class="screen x-polish" data-title="06 PC · S-30 스튜디오" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
+  <div class="flex h-16 items-center gap-2 px-6">
+    <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover"></a>
+    <Button as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">스튜디오 ▾</Button>
+    <Button as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">이미지 ▾</Button>
+    <Button as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">영상 ▾</Button>
+    <Button as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">오디오</Button>
+    <Button as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">커뮤니티</Button>
+    <Button as="a" href="#screen-23" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">AI에게 물어보기</Button>
+    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
+    <Button as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</Button>
+    <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</Button>
+    <Button as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">요금</Button>
+    <Button as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">MCP</Button>
+    <Button as="a" href="#screen-46" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">이용 신청</Button>
+    <div class="flex-1" />
+    <Button as="a" href="#screen-04" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent w-9 px-0 justify-center text-[12px] text-(--x-text)" aria-label="페이지 네비게이션" title="페이지 네비게이션"><Compass :size="15" aria-hidden="true" class="shrink-0" /><span class="sr-only">페이지 네비게이션</span></Button>
+    <Button as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</Button>
+    <Button as="a" href="#screen-18" variant="outline" class="h-9 w-[108px] shrink-0 justify-between whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">프로젝트 <span>29</span></Button>
+    <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">새 소식</Button>
+    <a href="#screen-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px]">개인 ✦ 52,587</span></a>
+    <a href="#screen-05" class="contents"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
+  </div>
+
+  <div class="flex" style="height:calc(890px - 60px)">
+    <aside class="flex w-[206px] shrink-0 flex-col gap-0 overflow-hidden border-r border-(--x-border) px-2.5 py-3" v-show="sidebarOpen">
+      <p class="px-2 pt-[8px] pb-[8px] x-aux">메뉴 찾기</p>
+      <Button as="a" href="#screen-03" variant="ghost" class="h-[31px] justify-start whitespace-nowrap px-3 text-[13px] text-(--x-text)">홈</Button>
+      <div class="flex h-[37px] items-center rounded-md border border-(--x-border) bg-(--x-card) px-2">
+        <span class="px-2 text-[13px]">홈</span>
+      </div>
+      <Button as="a" href="#screen-18" data-tour="studio-projects" variant="ghost" class="h-[37px] px-3 justify-between whitespace-nowrap text-[12px] text-(--x-text)">프로젝트 <span>29</span></Button>
+      <p class="px-2 pt-3 pb-1 x-aux">스튜디오</p>
+      <Button as="a" href="#screen-06" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">어떻게 시작할까요?</Button>
+      <p class="px-2 pt-3 pb-1 x-aux">인물·공간 준비</p>
+      <Button as="a" href="#screen-07" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">캐릭터 시트</Button>
+      <Button as="a" href="#screen-08" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">배경 시트</Button>
+      <Button as="a" href="#screen-09" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[13px] text-(--x-text)">Turn</Button>
+      <p class="px-2 pt-3 pb-1 x-aux">연출 — 둘 중 하나</p>
+      <Button as="a" href="#screen-41" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">Flex Board</Button>
+      <Button as="a" href="#screen-42" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[13px] text-(--x-text)">Blocking Board</Button>
+      <p class="px-2 pt-3 pb-1 x-aux">이미지</p>
+      <Button as="a" href="#screen-10" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 생성</Button>
+      <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 업스케일</Button>
+      <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">배경 지우기</Button>
+      <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[11px] text-(--x-text)">옷 바꾸기</Button>
+      <p class="px-2 pt-3 pb-1 x-aux">영상</p>
+      <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[11px] text-(--x-text)">영상 생성</Button>
+      <Button as="a" href="#screen-16" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">립싱크</Button>
+      <p class="px-2 pt-3 pb-1 x-aux">오디오 · 커뮤니티</p>
+      <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">오디오</Button>
+      <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">커뮤니티</Button>
+      <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[11px] text-(--x-text)">전체 도구 보기</Button>
+      <div class="flex-1" />
+      <Button variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap x-aux" @click="sidebarOpen = false">« 메뉴 접기</Button>
+    </aside>
+
+    <main class="min-w-0 flex-1 overflow-y-auto x-page-pc pt-10 pb-16">
+      <p class="x-eyebrow x-rise" style="--i:0">스튜디오</p>
+      <div class="mt-2 flex items-center gap-3">
+        <h1 data-tour="studio-start" class="x-h1 x-rise" style="--i:0">어떻게 시작할까요?</h1>
+        <span class="flex-1" />
+        <Button as="a" href="#screen-24" variant="outline" class="h-[29px] w-[130px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[10px] text-(--x-text)">▶ 사용법 따라 하기</Button><button type="button" data-studio-tour-replay class="flex h-11 shrink-0 items-center rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-[12px] font-semibold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">스튜디오 둘러보기</button>
+      </div>
+      <p class="x-subtitle mt-3 max-w-[720px]">한 편을 만들 때 어디서부터 시작할지 고르세요. 한 컷만 빨리 만들 때는 위쪽 「영상」으로 바로 가면 돼요.</p>
+      <div class="mt-8 flex items-center gap-3">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full border border-(--x-border-strong) bg-(--x-chip) text-[13px] font-bold text-(--x-text)">1</span>
+        <span class="text-[14px] font-medium text-(--x-text)">대본·아이디어</span><span class="text-(--x-text-3)">→</span>
+        <span class="flex h-8 w-8 items-center justify-center rounded-full border border-(--x-border-strong) bg-(--x-chip) text-[13px] font-bold text-(--x-text)">2</span>
+        <span class="text-[14px] font-medium text-(--x-text)">인물·공간</span><span class="text-(--x-text-3)">→</span>
+        <span class="flex h-8 w-8 items-center justify-center rounded-full border border-(--x-border-strong) bg-(--x-chip) text-[13px] font-bold text-(--x-text)">3</span>
+        <span class="text-[14px] font-medium text-(--x-text)">연출(둘 중 하나)</span><span class="text-(--x-text-3)">→</span>
+        <span class="flex h-8 w-8 items-center justify-center rounded-full border border-(--x-border-strong) bg-(--x-chip) text-[13px] font-bold text-(--x-text)">4</span>
+        <span class="text-[14px] font-medium text-(--x-text)">영상으로 보내기</span>
+      </div>
+      <div class="mt-8 grid grid-cols-4 gap-5 pb-4">
+        <a href="#screen-41" class="block cursor-pointer"><Card data-tour="studio-flex" class="x-rise x-lift gap-0 h-full py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:1"><CardContent class="p-6"><ToolIcon tool="Flex Board" /><CardTitle class="mt-4 text-[17px] font-bold tracking-[-0.2px] text-(--x-text-strong)">Flex Board</CardTitle><p class="x-eyebrow mt-2">대본으로 시작</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">대본을 컷으로 나누고 컷마다 그림을 고쳐요</p></CardContent></Card></a>
+        <a href="#screen-42" class="block cursor-pointer"><Card data-tour="studio-blocking" class="x-rise x-lift gap-0 h-full py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:2"><CardContent class="p-6"><ToolIcon tool="Blocking Board" /><CardTitle class="mt-4 text-[17px] font-bold tracking-[-0.2px] text-(--x-text-strong)">Blocking Board</CardTitle><p class="x-eyebrow mt-2">동선·카메라부터</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">인물 위치와 카메라를 3D로 먼저 잡아요</p></CardContent></Card></a>
+        <a href="#screen-09" class="block cursor-pointer"><Card class="x-rise x-lift gap-0 h-full py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:3"><CardContent class="p-6"><ToolIcon tool="Turn" /><CardTitle class="mt-4 text-[17px] font-bold tracking-[-0.2px] text-(--x-text-strong)">Turn</CardTitle><p class="x-eyebrow mt-2">공간부터</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">사진 한 장으로 360° 세트를 만들어요</p></CardContent></Card></a>
+        <a href="#screen-13" class="block cursor-pointer"><Card data-tour="studio-onecut" class="x-rise x-lift gap-0 h-full py-0 border-(--x-border) bg-(--x-card) text-(--x-text)" style="--i:4"><CardContent class="p-6"><ToolIcon tool="영상 생성" /><CardTitle class="mt-4 text-[17px] font-bold tracking-[-0.2px] text-(--x-text-strong)">영상 생성</CardTitle><p class="x-eyebrow mt-2">바로 한 컷</p><p class="mt-2 text-[13px] leading-relaxed text-(--x-text-2)">설명과 참조 이미지로 영상 한 컷을 바로 만들어요</p></CardContent></Card></a>
+      </div>
+    </main>
+  </div>
 </section>
 </template>

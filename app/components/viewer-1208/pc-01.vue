@@ -1,60 +1,119 @@
-<!-- 01 PC · S-00 랜딩(로그인 전) — Figma 1208_대표공지_VIVE_AI 1:3 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. -->
+<!-- 01 PC · S-00 랜딩(로그인 전) — Figma 1208_대표공지_VIVE_AI 1:3 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Hero prompt full text recovered from Figma screenshot (metadata truncates text names at 50 chars). Header 허브·워크스페이스·MCP 진입점 추가 (Cha 2026-12-12), 요금제 보기는 정책 제35조·별표2로 비노출 유지. Footer full text from Figma screenshot. -->
+<script setup>
+import { ref } from 'vue'
+import { Image as ImageIcon, Pencil, Play, Sparkles } from '@lucide/vue'
+import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg'
+import still1 from '~/assets/img/1208/99a350d1c061e6026e116f75e7c93a15164f651a.jpg'
+import still2 from '~/assets/img/1208/140dad1b386b40821d359c9c9b679dba6affb8eb.jpg'
+import still3 from '~/assets/img/1208/a9680085997f8026930f94718d00afd099f6d694.jpg'
+import still4 from '~/assets/img/1208/7dec9d088a5406337ee1a69fba473e1136c14b55.jpg'
+import still5 from '~/assets/img/1208/43de9df10f32eba9d32cb5e93c18b1f9b234f2b5.jpg'
+const heroSlides = [
+  { img: hero0, alt: 'Division 0 장면', title: 'Division 0', sub: '오컬트 스릴러 · 공식 공개 영상 중 한 컷' },
+  { img: still1, alt: '목구령 포도청 스틸', title: '목구령 포도청', sub: '조선 괴담 · 공식 공개 영상 중 한 컷' },
+  { img: still2, alt: 'COLD SIGHT 스틸', title: 'COLD SIGHT', sub: '설원 SF · 공식 공개 영상 중 한 컷' },
+  { img: still3, alt: 'Toy Farm 스틸', title: 'Toy Farm', sub: '펠트 스톱모션 · 공식 공개 영상 중 한 컷' },
+  { img: still4, alt: '수묵 조선 액션 스틸', title: '수묵 조선 액션', sub: '수묵 액션 · 공식 공개 영상 중 한 컷' },
+  { img: still5, alt: '이상한 나라의 이엘 스틸', title: '이상한 나라의 이엘', sub: '한강 야경 판타지 · 공식 공개 영상 중 한 컷' },
+]
+const { emblaRef, selectedIndex, scrollSnaps, scrollTo, onDragPointerDown, onDragClickCapture } = useCutCarousel()
+// 공개 컷 재생 라이트박스: 카드/중앙 재생/예시 보기 클릭 시 연다.
+const playingCut = ref(null)
+const playCut = (slide) => { playingCut.value = { title: slide.title, sub: slide.sub, poster: slide.img } }
+
+const copyText = (text) => { if (typeof navigator !== 'undefined' && navigator.clipboard) navigator.clipboard.writeText(text) }
+</script>
+
 <template>
-<section id="screen-01" class="screen" data-title="01 PC · S-00 랜딩(로그인 전)" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
-<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" style="position:absolute;left:20px;top:20.1px;width:113.3px;height:24px;object-fit:cover;display:block">
-<div style="position:absolute;left:157.3px;top:16px;width:93.4px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:167.3px;top:19px;width:6px;height:21px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
-<div style="position:absolute;left:177.4px;top:19px;width:52px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">스튜디오</div>
-<div style="position:absolute;left:233.9px;top:24px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:256.7px;top:16px;width:72.9px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:268.7px;top:19px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">이미지</div>
-<div style="position:absolute;left:312.8px;top:24px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:335.6px;top:16px;width:60.5px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:347.6px;top:19px;width:28px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">영상</div>
-<div style="position:absolute;left:379.2px;top:24px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:402.1px;top:15.6px;width:58px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:412.1px;top:21.6px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">오디오</div>
-<div style="position:absolute;left:466.1px;top:15.6px;width:70px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:476.1px;top:21.6px;width:52px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">커뮤니티</div>
-<div style="position:absolute;left:542.1px;top:11.6px;width:121px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:557.1px;top:21.6px;width:91px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">AI에게 물어보기</div>
-<div style="position:absolute;left:669.1px;top:11.6px;width:137px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:684.1px;top:21.6px;width:107px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">AI에게 제작 맡기기</div>
-<div style="position:absolute;left:814.6px;top:23.1px;width:73.5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">Workspace</div>
-<div style="position:absolute;left:890.1px;top:23.1px;width:29px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">Hub</div>
-<div style="position:absolute;left:929.1px;top:23.1px;width:26px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">요금</div>
-<div style="position:absolute;left:968.6px;top:23.1px;width:33px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">MCP</div>
-<div style="position:absolute;left:1215px;top:11.6px;width:68px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1230px;top:21.6px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">로그인</div>
-<div style="position:absolute;left:1289px;top:12.6px;width:131px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1303px;top:21.6px;width:104px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">가입하고 시작하기</div>
-<div style="position:absolute;left:100px;top:281px;width:167px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI로 영상 한 컷부터 작품까지</div>
-<div style="position:absolute;left:100px;top:310px;width:318px;height:48px;overflow:hidden;font-size:34px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">무엇부터 만들까요?</div>
-<div style="position:absolute;left:385.1px;top:376px;width:273.1px;height:78px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:435.1px;top:390.5px;width:114px;height:24px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 한 컷 만들기</div>
-<div style="position:absolute;left:435.1px;top:418.5px;width:173px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">참조 이미지와 설명으로 바로 생성</div>
-<div style="position:absolute;left:100px;top:376px;width:273.1px;height:78px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:150px;top:401px;width:117px;height:24px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Vibe AI 제작하기</div>
-<div style="position:absolute;left:100px;top:466px;width:273.1px;height:78px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:151px;top:480.5px;width:92px;height:24px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">작품 시작하기</div>
-<div style="position:absolute;left:151px;top:508.5px;width:182px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">시나리오부터 컷까지, 스튜디오에서</div>
-<div style="position:absolute;left:100px;top:556px;width:558.1px;height:42px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:143px;top:566.5px;width:78px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 만들기</div>
-<div style="position:absolute;left:100px;top:612px;width:165px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">만들기는 가입 후 바로 이어져요.</div>
-<img src="~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg" alt="Division 0 장면" style="position:absolute;left:699.1px;top:118.2px;width:639.9px;height:359.9px;object-fit:cover;display:block">
-<div style="position:absolute;left:721.1px;top:133.2px;width:80px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">방송급 웹드라마</div>
-<div style="position:absolute;left:715.1px;top:490.2px;width:67px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Division 0</div>
-<div style="position:absolute;left:715.1px;top:515.2px;width:202px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오컬트 스릴러 · 공식 공개 영상 중 한 컷</div>
-<div style="position:absolute;left:1212px;top:492.2px;width:111px;height:42px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1255px;top:502.7px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">예시 보기</div>
-<div style="position:absolute;left:715.1px;top:546.2px;width:66px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이 컷의 설명</div>
-<div style="position:absolute;left:728.1px;top:584.7px;width:539px;height:42px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</div>
-<div style="position:absolute;left:715.1px;top:647.2px;width:108px;height:42px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:730.1px;top:657.7px;width:78px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프롬프트 복사</div>
-<div style="position:absolute;left:100px;top:744.5px;width:137px;height:40.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:115px;top:754.1px;width:107px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티 갤러리 →</div>
-<div style="position:absolute;left:1189px;top:755.1px;width:46px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이용약관</div>
-<div style="position:absolute;left:1245px;top:755.1px;width:95px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">개인정보 처리방침</div>
-<div style="position:absolute;left:100px;top:829.8px;width:659px;height:65px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Cubeberry Co., Ltd. (주식회사 큐브베리) · 대표 Jin Seo Lee ·</div>
+<section id="screen-01" class="screen x-polish" data-title="01 PC · S-00 랜딩(로그인 전)" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
+  <div class="flex h-16 items-center gap-2 px-[100px]">
+    <a href="#screen-01" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="mr-4 h-6 w-[113px] shrink-0 object-cover"></a>
+    <Button as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">스튜디오 ▾</Button>
+    <Button as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">이미지 ▾</Button>
+    <Button as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">영상 ▾</Button>
+    <Button as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">오디오</Button>
+    <Button as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">커뮤니티</Button>
+    <Button as="a" href="#screen-23" variant="outline" class="ml-2 h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3.5 text-[13px] text-(--x-text)">AI에게 물어보기</Button>
+    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3.5 text-[13px] font-semibold text-(--x-brand) hover:bg-(--x-brand)/10">AI에게 제작 맡기기</Button>
+    <div class="flex-1" />
+    <Button as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">Workspace</Button>
+    <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">Hub</Button>
+    <Button as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">MCP</Button>
+    <Button as="a" href="#screen-02" variant="outline" class="ml-2 h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3.5 text-[13px] text-(--x-text)">로그인</Button>
+    <Button as="a" href="#screen-02" class="h-9 shrink-0 whitespace-nowrap bg-(--x-brand) px-4 text-[13px] font-semibold text-black hover:bg-(--x-brand)/90">가입하고 시작하기</Button>
+  </div>
+
+  <div class="flex items-start gap-12 px-[100px] pt-14">
+    <div class="flex w-[558px] shrink-0 flex-col pt-2">
+      <p class="x-eyebrow x-rise" style="--i:0">AI로 영상 한 컷부터 작품까지</p>
+      <h1 class="x-rise mt-3 text-[42px] leading-[1.15] font-bold tracking-[-1px] text-(--x-text-strong)" style="--i:1">무엇부터 만들까요?</h1>
+      <div class="mt-7 grid grid-cols-2 gap-3">
+        <a href="#screen-13" class="block cursor-pointer"><Card class="x-rise x-lift flex h-[88px] flex-row items-center justify-start gap-3 border-(--x-border) bg-(--x-card) px-5 py-0 text-left text-(--x-text)" style="--i:2">
+          <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><Sparkles :size="22" /></span>
+          <p class="text-[15px] font-medium">AI 제작하기</p>
+        </Card></a>
+        <a href="#screen-13" class="block cursor-pointer"><Card class="x-rise x-lift flex h-[88px] flex-row items-center justify-start gap-3 border-(--x-border) bg-(--x-card) px-5 py-0 text-left text-(--x-text)" style="--i:3">
+          <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><Play :size="22" /></span>
+          <div>
+            <p class="text-[15px] font-medium">영상 한 컷 만들기</p>
+            <p class="mt-0.5 text-[12px] text-(--x-text-3)">참조 이미지와 설명으로 바로 생성</p>
+          </div>
+        </Card></a>
+        <a href="#screen-06" class="block cursor-pointer"><Card class="x-rise x-lift flex h-[88px] flex-row items-center justify-start gap-3 border-(--x-border) bg-(--x-card) px-5 py-0 text-left text-(--x-text)" style="--i:4">
+          <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><Pencil :size="22" /></span>
+          <div>
+            <p class="text-[15px] font-medium">작품 시작하기</p>
+            <p class="mt-0.5 text-[12px] text-(--x-text-3)">시나리오부터 컷까지, 스튜디오에서</p>
+          </div>
+        </Card></a>
+        <a href="#screen-10" class="block cursor-pointer"><Card class="x-rise x-lift flex h-[88px] flex-row items-center justify-start gap-3 border-(--x-border) bg-(--x-card) px-5 py-0 text-left text-(--x-text)" style="--i:5">
+          <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><ImageIcon :size="22" /></span>
+          <p class="text-[15px] font-medium">이미지 만들기</p>
+        </Card></a>
+      </div>
+      <p class="x-aux x-rise pt-4" style="--i:6">만들기는 가입 후 바로 이어져요.</p>
+    </div>
+
+    <div class="x-rise min-w-0 flex-1" style="--i:2">
+      <Card class="gap-0 py-0 overflow-hidden border-(--x-border) bg-(--x-card) text-(--x-text)">
+        <div class="relative">
+          <div ref="emblaRef" class="overflow-hidden" @pointerdown="onDragPointerDown" @click.capture="onDragClickCapture">
+            <div class="flex">
+              <div v-for="slide in heroSlides" :key="slide.alt" class="min-w-0 flex-[0_0_100%]">
+                <button type="button" :aria-label="`${slide.title} 영상 재생`" class="block w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playCut(slide)">
+                  <img :src="slide.img" :alt="slide.alt" class="x-kenburns h-[360px] w-full object-cover" draggable="false">
+                </button>
+              </div>
+            </div>
+          </div>
+          <span class="pointer-events-none absolute top-3 left-3 rounded bg-black/60 px-2 py-1 text-[10px]">방송급 웹드라마</span>
+          <button type="button" :aria-label="`${heroSlides[selectedIndex].title} 영상 재생`" class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center x-play-pulse rounded-full bg-black/60 text-[22px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playCut(heroSlides[selectedIndex])"><Play :size="22" /></button>
+          <div class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+            <button v-for="(_, i) in scrollSnaps" :key="i" type="button" aria-label="슬라이드로 이동" class="h-1.5 rounded-full border-0 p-0 transition-[width,background-color]" :class="i === selectedIndex ? 'w-4 bg-(--x-brand)' : 'w-1.5 bg-white/40'" @click="scrollTo(i)" />
+          </div>
+        </div>
+        <CardContent class="p-4">
+          <div class="flex items-center gap-3">
+            <p class="text-[13px] font-medium">{{ heroSlides[selectedIndex].title }}</p>
+            <div class="flex-1" />
+            <Button variant="outline" class="h-[42px] w-[111px] justify-center gap-[8px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)" @click="playCut(heroSlides[selectedIndex])"><span class="text-[22px] leading-none"><Play :size="22" /></span>예시 보기</Button>
+          </div>
+          <p class="mt-0 text-[10px] text-(--x-text-3)">{{ heroSlides[selectedIndex].sub }}</p>
+          <p class="mt-3 text-[11px] font-medium">이 컷의 설명</p>
+          <p class="mt-2 text-[12px] leading-relaxed">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서 불씨가 튀기 시작해 주황색 불덩이로 점점 커진다. 카메라는 손 높이에서 고정, 배경은 어둡고 불빛만 밝게.</p>
+          <Button variant="outline" class="mt-[8px] h-[42px] w-[108px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)" @click="copyText('어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서 불씨가 튀기 시작해 주황색 불덩이로 점점 커진다. 카메라는 손 높이에서 고정, 배경은 어둡고 불빛만 밝게.')">프롬프트 복사</Button>
+        </CardContent>
+      </Card>
+    </div>
+  </div>
+
+  <div class="mt-10 flex items-center gap-2 px-[100px]">
+    <Button as="a" href="#screen-22" variant="outline" class="h-[40px] w-[137px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">커뮤니티 갤러리 →</Button>
+    <div class="flex-1" />
+    <Button as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-[32px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">이용약관</Button>
+    <Button as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-[32px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">개인정보 처리방침</Button>
+  </div>
+  <p class="ml-[100px] max-w-[659px] pt-[36px] text-[12px] leading-relaxed text-(--x-text-3)">Cubeberry Co., Ltd. (주식회사 큐브베리) · 대표 Jin Seo Lee · 사업자등록번호 480-88-03079 · 통신판매업 2026-광주동구-0289<br>전남광주통합특별시 동구 충장로 69-12, 2층 (충장로3가) (61482) · +82-70-8095-2302 · cubeberry@cuberry.kr · 업무 시간 10:00~17:00(한국 시간)<br>Xconda는 주식회사 큐브베리가 개발·운영합니다.</p>
+  <PublicCutLightbox v-model="playingCut" />
 </section>
 </template>

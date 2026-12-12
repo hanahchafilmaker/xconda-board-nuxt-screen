@@ -1,473 +1,301 @@
-<!-- 15 PC · S-16 조직 결제 보류 — Figma 1208_대표공지_VIVE_AI 1:7478 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. -->
+<!-- 15 PC · S-16 조직 결제 보류 — Figma 1208_대표공지_VIVE_AI 1:7478 · rebuilt as shadcn-vue + Tailwind flex/grid · static mock, no logic/API. Text kept exactly as designed. -->
+<script setup>
+import { ref } from 'vue'
+import { Maximize2, Pencil, Plus, Star, Bell, Compass, Copy, Globe, Import, Lock, RotateCcw, Trash2, TriangleAlert, Volume2 } from '@lucide/vue'
+
+const studioOpen = ref(false)
+const imageOpen = ref(false)
+const videoOpen = ref(false)
+const sidebarCollapsed = ref(false)
+const mode = ref('text')
+</script>
 <template>
-<section id="screen-15" class="screen" data-title="15 PC · S-16 조직 결제 보류" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
-<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" style="position:absolute;left:20px;top:17.8px;width:113.3px;height:24px;object-fit:cover;display:block">
-<div style="position:absolute;left:157.3px;top:13.6px;width:93.4px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:167.3px;top:16.6px;width:6px;height:21px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
-<div style="position:absolute;left:177.4px;top:16.6px;width:52px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">스튜디오</div>
-<div style="position:absolute;left:233.9px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:256.7px;top:13.6px;width:72.9px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:268.7px;top:16.6px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">이미지</div>
-<div style="position:absolute;left:312.8px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:347.6px;top:16.6px;width:28px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">영상</div>
-<div style="position:absolute;left:379.2px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:402.1px;top:13.2px;width:58px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:412.1px;top:19.2px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">오디오</div>
-<div style="position:absolute;left:466.1px;top:13.2px;width:70px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:476.1px;top:19.2px;width:52px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">커뮤니티</div>
-<div style="position:absolute;left:542.1px;top:12.8px;width:141px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:555.1px;top:19.8px;width:115px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">🧭 페이지 네비게이션</div>
-<div style="position:absolute;left:689.1px;top:12.8px;width:129px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:702.1px;top:19.8px;width:104px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">AI에게 제작 맡기기</div>
-<div style="position:absolute;left:826.6px;top:20.8px;width:73.5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">Workspace</div>
-<div style="position:absolute;left:902.1px;top:20.8px;width:29px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">Hub</div>
-<div style="position:absolute;left:941.1px;top:20.8px;width:26px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">요금</div>
-<div style="position:absolute;left:980.6px;top:20.8px;width:33px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">MCP</div>
-<div style="position:absolute;left:1028.1px;top:12px;width:59.9px;height:35.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1041.1px;top:18px;width:37px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">🌐 KO</div>
-<div style="position:absolute;left:1102px;top:12.8px;width:108px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1116px;top:19.8px;width:52px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">프로젝트</div>
-<div style="position:absolute;left:1177px;top:21.2px;width:18px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">29</div>
-<div style="position:absolute;left:1216px;top:11.8px;width:73px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1216px;top:11.8px;width:65px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1229px;top:19.8px;width:41px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">새 소식</div>
-<div style="position:absolute;left:1309px;top:19.2px;width:71px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:nowrap;color:#ececee">✦ 52,587</div>
-<div style="position:absolute;left:1392px;top:12.8px;width:34px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1404.5px;top:19.2px;width:9px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">J</div>
-<div style="position:absolute;left:21px;top:79.4px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">메뉴 찾기</div>
-<div style="position:absolute;left:18px;top:119.2px;width:11px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
-<div style="position:absolute;left:10px;top:136.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:142.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:150.2px;width:13px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
-<div style="position:absolute;left:10px;top:179.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:187.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
-<div style="position:absolute;left:172px;top:189.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
-<div style="position:absolute;left:18px;top:230.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
-<div style="position:absolute;left:10px;top:247.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:253.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:261.2px;width:109px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어떻게 시작할까요?</div>
-<div style="position:absolute;left:22px;top:296.2px;width:70px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">인물·공간 준비</div>
-<div style="position:absolute;left:10px;top:313.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:321.2px;width:30px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn</div>
-<div style="position:absolute;left:22px;top:356.2px;width:81px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연출 — 둘 중 하나</div>
-<div style="position:absolute;left:10px;top:373.2px;width:185px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:375.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:383.2px;width:67px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board</div>
-<div style="position:absolute;left:10px;top:412.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:420.2px;width:96px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Blocking Board</div>
-<div style="position:absolute;left:18px;top:463.2px;width:32px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
-<div style="position:absolute;left:10px;top:480.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:486.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:494.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성</div>
-<div style="position:absolute;left:10px;top:523.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:531.2px;width:90px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 업스케일</div>
-<div style="position:absolute;left:10px;top:560.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:568.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배경 지우기</div>
-<div style="position:absolute;left:10px;top:597.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:605.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">옷 바꾸기</div>
-<div style="position:absolute;left:18px;top:648.2px;width:21px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
-<div style="position:absolute;left:10px;top:665.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:671.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:679.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성</div>
-<div style="position:absolute;left:10px;top:708.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:716.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">립싱크</div>
-<div style="position:absolute;left:18px;top:759.2px;width:89px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오 · 커뮤니티</div>
-<div style="position:absolute;left:10px;top:776.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:782.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:790.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
-<div style="position:absolute;left:10px;top:819.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:827.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
-<div style="position:absolute;left:10px;top:856.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:864.2px;width:81px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체 도구 보기</div>
-<div style="position:absolute;left:10px;top:893.2px;width:185px;height:44px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:903.2px;width:185px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:20px;top:911.2px;width:56px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">« 메뉴 접기</div>
-<div style="position:absolute;left:234px;top:-7.5px;width:98px;height:20px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">만들기 / 영상 생성</div>
-<div style="position:absolute;left:345.4px;top:-9.5px;width:129.5px;height:28.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:359.4px;top:-6.5px;width:102px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▶ 사용법 따라 하기</div>
-<div style="position:absolute;left:234px;top:25.2px;width:92px;height:36px;overflow:hidden;font-size:20px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성</div>
-<div style="position:absolute;left:789px;top:97.8px;width:99px;height:23px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 · 5개</div>
-<div style="position:absolute;left:1202px;top:100.2px;width:69px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스 크기</div>
-<div style="position:absolute;left:1359.2px;top:153.2px;width:30px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1368.2px;top:156.2px;width:12px;height:24px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤢</div>
-<div style="position:absolute;left:813px;top:155.2px;width:57px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종</div>
-<div style="position:absolute;left:1149.9px;top:154.2px;width:93.7px;height:25px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G1 파트1 4차 — 잘못 탄 가족</div>
-<div style="position:absolute;left:1262.7px;top:155.2px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1303.7px;top:153.8px;width:74px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1314.7px;top:157.8px;width:52px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
-<div style="position:absolute;left:1379.7px;top:153.8px;width:81px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1390.7px;top:157.8px;width:59px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종</div>
-<div style="position:absolute;left:1477.7px;top:152.8px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1515.7px;top:152.8px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1525.7px;top:157.8px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
-<div style="position:absolute;left:1561.7px;top:153.8px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1567.7px;top:154.8px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:192.2px;width:223px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C1_1080p.mp4</div>
-<div style="position:absolute;left:1167.9px;top:219.2px;width:75px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5</div>
-<div style="position:absolute;left:1248.9px;top:218.2px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1258.2px;top:218.2px;width:111px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
-<div style="position:absolute;left:1365px;top:218.2px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1377.4px;top:218.2px;width:46px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10,214자</div>
-<div style="position:absolute;left:1148.9px;top:247.4px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1161.4px;top:247.4px;width:159px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 10일 14:02 시작 · 1분 48초</div>
-<div style="position:absolute;left:1477.6px;top:245.4px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1486.6px;top:248.4px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1514.6px;top:248.9px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1554.6px;top:245.4px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1563.6px;top:248.4px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:277.7px;width:440.8px;height:100px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, wrong seats, 8 seconds, one har</div>
-<div style="position:absolute;left:1308.7px;top:357.7px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
-<div style="position:absolute;left:1366.5px;top:357.7px;width:157px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the house and driveway,</div>
-<div style="position:absolute;left:1151.9px;top:377.7px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image2</div>
-<div style="position:absolute;left:1209.7px;top:377.7px;width:277px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the car interior seen from the passenger seat,</div>
-<div style="position:absolute;left:1498.9px;top:377.7px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image3</div>
-<div style="position:absolute;left:1148.9px;top:377.7px;width:440.8px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the rear seat with the baby car seat,</div>
-<div style="position:absolute;left:1365.8px;top:397.7px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image4</div>
-<div style="position:absolute;left:1423.6px;top:397.7px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the dad,</div>
-<div style="position:absolute;left:1495.1px;top:397.7px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image5</div>
-<div style="position:absolute;left:1148.9px;top:397.7px;width:443px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the mom,</div>
-<div style="position:absolute;left:1189.7px;top:417.7px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image6</div>
-<div style="position:absolute;left:1247.4px;top:417.7px;width:62px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the son,</div>
-<div style="position:absolute;left:1317.5px;top:417.7px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image7</div>
-<div style="position:absolute;left:1375.3px;top:417.7px;width:69px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby,</div>
-<div style="position:absolute;left:1453px;top:417.7px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image8</div>
-<div style="position:absolute;left:1148.9px;top:417.7px;width:445px;height:3440px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby car seat and the pacifier. Characters.</div>
-<div style="position:absolute;left:1148.9px;top:390.2px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:395.2px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1157.9px;top:635.2px;width:35px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p</div>
-<div style="position:absolute;left:1216.9px;top:635.2px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0:08</div>
-<div style="position:absolute;left:1265.9px;top:635.2px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
-<div style="position:absolute;left:1148.9px;top:664.2px;width:408px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </div>
-<div style="position:absolute;left:1148.9px;top:719.2px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1168.9px;top:727.8px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:759.4px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1187.8px;top:768px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
-<div style="position:absolute;left:1384.7px;top:759.4px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1438.2px;top:768px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1266.8px;top:719.2px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1299.8px;top:727.8px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1384.7px;top:719.2px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1400.8px;top:727.8px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1516.8px;top:719.2px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1532.3px;top:727.8px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div style="position:absolute;left:1359.2px;top:834.8px;width:30px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1368.2px;top:837.8px;width:12px;height:24px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤢</div>
-<div style="position:absolute;left:813px;top:836.8px;width:50px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
-<div style="position:absolute;left:1149.9px;top:835.8px;width:93.7px;height:25px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G2 파트2 바깥 4차</div>
-<div style="position:absolute;left:1262.7px;top:836.8px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1303.7px;top:835.3px;width:74px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1314.7px;top:839.3px;width:52px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
-<div style="position:absolute;left:1379.7px;top:835.3px;width:81px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1390.7px;top:839.3px;width:59px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종</div>
-<div style="position:absolute;left:1477.7px;top:834.3px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1515.7px;top:834.3px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1525.7px;top:839.3px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
-<div style="position:absolute;left:1561.7px;top:835.3px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1567.7px;top:836.3px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:873.8px;width:243px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C2_1080p_T1.mp4</div>
-<div style="position:absolute;left:1167.9px;top:900.7px;width:75px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5</div>
-<div style="position:absolute;left:1248.9px;top:899.7px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1258.2px;top:899.7px;width:111px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
-<div style="position:absolute;left:1365px;top:899.7px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1377.4px;top:899.7px;width:46px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10,401자</div>
-<div style="position:absolute;left:1148.9px;top:929px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1161.4px;top:929px;width:159px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 10일 13:51 시작 · 2분 05초</div>
-<div style="position:absolute;left:1477.6px;top:927px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1486.6px;top:930px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1514.6px;top:930.5px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1554.6px;top:927px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1563.6px;top:930px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:959.2px;width:442px;height:100px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, everyone in the right seat, 10 </div>
-<div style="position:absolute;left:1253.7px;top:1039.2px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
-<div style="position:absolute;left:1148.9px;top:1039.2px;width:440.8px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the house, driveway and car seen from across th</div>
-<div style="position:absolute;left:1255.8px;top:1059.2px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image2</div>
-<div style="position:absolute;left:1313.6px;top:1059.2px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the dad,</div>
-<div style="position:absolute;left:1385.1px;top:1059.2px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image3</div>
-<div style="position:absolute;left:1442.9px;top:1059.2px;width:72px;height:20px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the mom,</div>
-<div style="position:absolute;left:1522.6px;top:1059.2px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image4</div>
-<div style="position:absolute;left:1148.9px;top:1059.2px;width:440.8px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the son,</div>
-<div style="position:absolute;left:1215.5px;top:1079.2px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image5</div>
-<div style="position:absolute;left:1273.3px;top:1079.2px;width:69px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby,</div>
-<div style="position:absolute;left:1351px;top:1079.2px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image6</div>
-<div style="position:absolute;left:1148.9px;top:1079.2px;width:445px;height:3500px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby car seat. Characters. The dad is a man</div>
-<div style="position:absolute;left:1148.9px;top:1071.7px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:1076.7px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1157.9px;top:1316.7px;width:28px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p</div>
-<div style="position:absolute;left:1209.9px;top:1316.7px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0:10</div>
-<div style="position:absolute;left:1258.9px;top:1316.7px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
-<div style="position:absolute;left:1148.9px;top:1345.7px;width:408px;height:36px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </div>
-<div style="position:absolute;left:1148.9px;top:1400.7px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1168.9px;top:1409.3px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:1440.9px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1187.8px;top:1449.5px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
-<div style="position:absolute;left:1384.7px;top:1440.9px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1438.2px;top:1449.5px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1266.8px;top:1400.7px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1299.8px;top:1409.3px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1384.7px;top:1400.7px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1400.8px;top:1409.3px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1516.8px;top:1400.7px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1532.3px;top:1409.3px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div style="position:absolute;left:1359.2px;top:1516.4px;width:30px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1368.2px;top:1519.4px;width:12px;height:24px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤢</div>
-<div style="position:absolute;left:813px;top:1518.4px;width:50px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
-<div style="position:absolute;left:1030.1px;top:1604.1px;width:132px;height:20px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⚠ 생성 실패 · 서버 오류</div>
-<div style="position:absolute;left:978.7px;top:1631.6px;width:23px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">실패</div>
-<div style="position:absolute;left:1005.7px;top:1629.6px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">→</div>
-<div style="position:absolute;left:1021.7px;top:1629.6px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">돌려주는 중</div>
-<div style="position:absolute;left:1084.2px;top:1629.6px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">→</div>
-<div style="position:absolute;left:1100.2px;top:1629.6px;width:117px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">돌려받음 · ○○ 크레딧</div>
-<div style="position:absolute;left:1037.6px;top:1657.6px;width:118px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">사용 내역에 + 로 남아요</div>
-<div style="position:absolute;left:1055.8px;top:1683.6px;width:84px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1065.8px;top:1688.6px;width:64px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1012.4px;top:1719.6px;width:168px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1023.4px;top:1725.6px;width:146px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">다른 모델로 시도 (Kling 4.0)</div>
-<div style="position:absolute;left:1149.9px;top:1517.4px;width:154px;height:25px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G3 파트2 실내 1차</div>
-<div style="position:absolute;left:1326.5px;top:1518.4px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1365.5px;top:1516.9px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1371.5px;top:1517.9px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:1555.4px;width:243px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C5_Draft_T1.mp4</div>
-<div style="position:absolute;left:1167.9px;top:1582.3px;width:75px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5</div>
-<div style="position:absolute;left:1248.9px;top:1581.3px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1258.2px;top:1581.3px;width:111px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
-<div style="position:absolute;left:1365px;top:1581.3px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1377.4px;top:1581.3px;width:46px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10,207자</div>
-<div style="position:absolute;left:1429.1px;top:1581.3px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1441.6px;top:1581.3px;width:138px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 10일 14:11 시작 · 실패</div>
-<div style="position:absolute;left:1477.6px;top:1608.6px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1486.6px;top:1611.6px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1514.6px;top:1612.1px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1554.6px;top:1608.6px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1563.6px;top:1611.6px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:1640.8px;width:440.8px;height:80px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, happy ending inside the car, 5 </div>
-<div style="position:absolute;left:1151.9px;top:1720.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
-<div style="position:absolute;left:1209.7px;top:1720.8px;width:352px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the full car interior seen from the dashboard l</div>
-<div style="position:absolute;left:1151.9px;top:1740.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image2</div>
-<div style="position:absolute;left:1209.7px;top:1740.8px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the dad,</div>
-<div style="position:absolute;left:1281.3px;top:1740.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image3</div>
-<div style="position:absolute;left:1339.1px;top:1740.8px;width:72px;height:20px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the mom,</div>
-<div style="position:absolute;left:1418.8px;top:1740.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image4</div>
-<div style="position:absolute;left:1476.6px;top:1740.8px;width:62px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the son,</div>
-<div style="position:absolute;left:1151.9px;top:1760.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image5</div>
-<div style="position:absolute;left:1209.7px;top:1760.8px;width:69px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby,</div>
-<div style="position:absolute;left:1287.4px;top:1760.8px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image6</div>
-<div style="position:absolute;left:1148.9px;top:1760.8px;width:445px;height:3480px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby car seat. Characters. The dad is a man</div>
-<div style="position:absolute;left:1148.9px;top:1753.3px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:1758.3px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1157.9px;top:1896.3px;width:28px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p</div>
-<div style="position:absolute;left:1209.9px;top:1896.3px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0:05</div>
-<div style="position:absolute;left:1258.9px;top:1896.3px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
-<div style="position:absolute;left:1148.9px;top:1936.3px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1168.9px;top:1944.9px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:1976.5px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1187.8px;top:1985.1px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
-<div style="position:absolute;left:1384.7px;top:1976.5px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1438.2px;top:1985.1px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1266.8px;top:1936.3px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1299.8px;top:1944.9px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1384.7px;top:1936.3px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1400.8px;top:1944.9px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1516.8px;top:1936.3px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1532.3px;top:1944.9px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div style="position:absolute;left:1359.2px;top:2051.9px;width:30px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1368.2px;top:2054.9px;width:12px;height:24px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤢</div>
-<div style="position:absolute;left:813px;top:2053.9px;width:50px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
-<div style="position:absolute;left:1149.9px;top:2052.9px;width:120px;height:25px;overflow:hidden;font-size:18px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G3 파트2 실내</div>
-<div style="position:absolute;left:1291px;top:2053.9px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1336px;top:2051.4px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1374px;top:2051.4px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1384px;top:2056.4px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
-<div style="position:absolute;left:1420px;top:2052.4px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1426px;top:2053.4px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:2090.9px;width:243px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C5_Draft_T2.mp4</div>
-<div style="position:absolute;left:1167.9px;top:2117.9px;width:75px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5</div>
-<div style="position:absolute;left:1248.9px;top:2116.9px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1258.2px;top:2116.9px;width:111px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
-<div style="position:absolute;left:1365px;top:2116.9px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1377.4px;top:2116.9px;width:46px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10,207자</div>
-<div style="position:absolute;left:1148.9px;top:2146.1px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1161.4px;top:2146.1px;width:159px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 10일 14:20 시작 · 1분 12초</div>
-<div style="position:absolute;left:1477.6px;top:2144.1px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1486.6px;top:2147.1px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1514.6px;top:2147.6px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1554.6px;top:2144.1px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1563.6px;top:2147.1px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:2176.4px;width:440.8px;height:80px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, happy ending inside the car, 5 </div>
-<div style="position:absolute;left:1151.9px;top:2256.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
-<div style="position:absolute;left:1209.7px;top:2256.4px;width:352px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the full car interior seen from the dashboard l</div>
-<div style="position:absolute;left:1151.9px;top:2276.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image2</div>
-<div style="position:absolute;left:1209.7px;top:2276.4px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the dad,</div>
-<div style="position:absolute;left:1281.3px;top:2276.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image3</div>
-<div style="position:absolute;left:1339.1px;top:2276.4px;width:72px;height:20px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the mom,</div>
-<div style="position:absolute;left:1418.8px;top:2276.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image4</div>
-<div style="position:absolute;left:1476.6px;top:2276.4px;width:62px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the son,</div>
-<div style="position:absolute;left:1151.9px;top:2296.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image5</div>
-<div style="position:absolute;left:1209.7px;top:2296.4px;width:69px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby,</div>
-<div style="position:absolute;left:1287.4px;top:2296.4px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image6</div>
-<div style="position:absolute;left:1148.9px;top:2296.4px;width:445px;height:3480px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby car seat. Characters. The dad is a man</div>
-<div style="position:absolute;left:1148.9px;top:2288.9px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:2293.9px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1157.9px;top:2533.9px;width:28px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p</div>
-<div style="position:absolute;left:1209.9px;top:2533.9px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0:05</div>
-<div style="position:absolute;left:1258.9px;top:2533.9px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
-<div style="position:absolute;left:1148.9px;top:2562.9px;width:201px;height:31px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1160.9px;top:2568.9px;width:177px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종 만들기 · ○○ 크레딧</div>
-<div style="position:absolute;left:1148.9px;top:2601.6px;width:375px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</div>
-<div style="position:absolute;left:1158.9px;top:2630.6px;width:122px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">1080p 전환 가능 · D-11</div>
-<div style="position:absolute;left:1148.9px;top:2663.6px;width:308px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</div>
-<div style="position:absolute;left:1148.9px;top:2699.9px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1168.9px;top:2708.5px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:2740.1px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1187.8px;top:2748.7px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
-<div style="position:absolute;left:1384.7px;top:2740.1px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1438.2px;top:2748.7px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1266.8px;top:2699.9px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1299.8px;top:2708.5px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1384.7px;top:2699.9px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1400.8px;top:2708.5px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1516.8px;top:2699.9px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1532.3px;top:2708.5px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div style="position:absolute;left:1359.2px;top:2815.5px;width:30px;height:30px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1368.2px;top:2818.5px;width:12px;height:24px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤢</div>
-<div style="position:absolute;left:813px;top:2817.5px;width:50px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 초안</div>
-<div style="position:absolute;left:1149.9px;top:2816.5px;width:154px;height:25px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">G2 파트2 바깥 3차</div>
-<div style="position:absolute;left:1326.5px;top:2817.5px;width:16px;height:23px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">✎</div>
-<div style="position:absolute;left:1371.5px;top:2815px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1409.5px;top:2815px;width:32px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1419.5px;top:2820px;width:12px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">＋</div>
-<div style="position:absolute;left:1455.5px;top:2816px;width:28px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1461.5px;top:2817px;width:16px;height:24px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">★</div>
-<div style="position:absolute;left:1167.9px;top:2854.5px;width:243px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">안3가족SUV광고_EP01_S01_C2_Draft_T2.mp4</div>
-<div style="position:absolute;left:1167.9px;top:2881.4px;width:75px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5</div>
-<div style="position:absolute;left:1248.9px;top:2880.4px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1258.2px;top:2880.4px;width:111px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
-<div style="position:absolute;left:1365px;top:2880.4px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1377.4px;top:2880.4px;width:46px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10,401자</div>
-<div style="position:absolute;left:1148.9px;top:2909.7px;width:7px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">·</div>
-<div style="position:absolute;left:1161.4px;top:2909.7px;width:153px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">11월 9일 13:51 시작 · 2분 05초</div>
-<div style="position:absolute;left:1477.6px;top:2907.7px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1486.6px;top:2910.7px;width:15px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:1514.6px;top:2911.2px;width:36px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">12.5px</div>
-<div style="position:absolute;left:1554.6px;top:2907.7px;width:33px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1563.6px;top:2910.7px;width:15px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:1148.9px;top:2939.9px;width:442px;height:100px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, everyone in the right seat, 10 </div>
-<div style="position:absolute;left:1253.7px;top:3019.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image1</div>
-<div style="position:absolute;left:1148.9px;top:3019.9px;width:440.8px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the house, driveway and car seen from across th</div>
-<div style="position:absolute;left:1255.8px;top:3039.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image2</div>
-<div style="position:absolute;left:1313.6px;top:3039.9px;width:63px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the dad,</div>
-<div style="position:absolute;left:1385.1px;top:3039.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image3</div>
-<div style="position:absolute;left:1442.9px;top:3039.9px;width:72px;height:20px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the mom,</div>
-<div style="position:absolute;left:1522.6px;top:3039.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image4</div>
-<div style="position:absolute;left:1148.9px;top:3039.9px;width:440.8px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the son,</div>
-<div style="position:absolute;left:1215.5px;top:3059.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image5</div>
-<div style="position:absolute;left:1273.3px;top:3059.9px;width:69px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby,</div>
-<div style="position:absolute;left:1351px;top:3059.9px;width:55px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@Image6</div>
-<div style="position:absolute;left:1148.9px;top:3059.9px;width:445px;height:3500px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">is the baby car seat. Characters. The dad is a man</div>
-<div style="position:absolute;left:1148.9px;top:3052.4px;width:135px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1161.9px;top:3057.4px;width:109px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 전체 프롬프트 보기</div>
-<div style="position:absolute;left:1157.9px;top:3297.4px;width:28px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p</div>
-<div style="position:absolute;left:1209.9px;top:3297.4px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0:10</div>
-<div style="position:absolute;left:1258.9px;top:3297.4px;width:25px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9</div>
-<div style="position:absolute;left:1148.9px;top:3326.4px;width:201px;height:31px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1160.9px;top:3332.4px;width:177px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종 만들기 · ○○ 크레딧</div>
-<div style="position:absolute;left:1148.9px;top:3365.2px;width:375px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</div>
-<div style="position:absolute;left:1158.9px;top:3394.2px;width:122px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">1080p 전환 가능 · D-10</div>
-<div style="position:absolute;left:1148.9px;top:3427.2px;width:308px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</div>
-<div style="position:absolute;left:1148.9px;top:3463.4px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1168.9px;top:3472px;width:72px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">↻ 다시 실행</div>
-<div style="position:absolute;left:1148.9px;top:3503.6px;width:229.8px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1187.8px;top:3512.2px;width:152px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⤴ 프롬프트·참조 가져오기</div>
-<div style="position:absolute;left:1384.7px;top:3503.6px;width:205px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1438.2px;top:3512.2px;width:98px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성 기록 보기 →</div>
-<div style="position:absolute;left:1266.8px;top:3463.4px;width:111.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1299.8px;top:3472px;width:46px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이어서 ▾</div>
-<div style="position:absolute;left:1384.7px;top:3463.4px;width:126.1px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1400.8px;top:3472px;width:94px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">⧉ 프롬프트 복사</div>
-<div style="position:absolute;left:1516.8px;top:3463.4px;width:72.9px;height:34.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1532.3px;top:3472px;width:42px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🗑 삭제</div>
-<div style="position:absolute;left:253px;top:-205.5px;width:27px;height:22px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">모델</div>
-<div style="position:absolute;left:253px;top:-177.5px;width:482px;height:40px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:268px;top:-166px;width:212px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5 · 최대 30초 · 1080p</div>
-<div style="position:absolute;left:261px;top:-127.5px;width:11px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">글</div>
-<div style="position:absolute;left:293.6px;top:-127.5px;width:60px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">첫/끝 프레임</div>
-<div style="position:absolute;left:376.2px;top:-127.5px;width:43px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스</div>
-<div style="position:absolute;left:440.6px;top:-127.5px;width:22px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">편집</div>
-<div style="position:absolute;left:483.7px;top:-127.5px;width:32px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">늘리기</div>
-<div style="position:absolute;left:529.5px;top:-127.5px;width:75px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">· 480p~1080p</div>
-<div style="position:absolute;left:607.3px;top:-127.5px;width:46px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">· 4~30초</div>
-<div style="position:absolute;left:658.4px;top:-127.5px;width:54px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">· 초안 지원</div>
-<div style="position:absolute;left:253px;top:-103.2px;width:239px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">참조: 이미지 30 · 영상 10 · 오디오 10 (최대 50개)</div>
-<div style="position:absolute;left:253px;top:-72px;width:27px;height:22px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">모드</div>
-<div style="position:absolute;left:258px;top:-39px;width:91.2px;height:66.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:253.1px;top:-2.1px;width:101px;height:15px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">텍스트로 영상 만들기</div>
-<div style="position:absolute;left:353.2px;top:-39px;width:91.2px;height:66.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:348.3px;top:-2.1px;width:101px;height:15px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지로 영상 만들기</div>
-<div style="position:absolute;left:448.4px;top:-39px;width:91.2px;height:66.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:438px;top:-2.1px;width:112px;height:15px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스로 영상 만들기</div>
-<div style="position:absolute;left:543.6px;top:-39px;width:91.2px;height:66.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:566.7px;top:-2.1px;width:45px;height:15px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 편집</div>
-<div style="position:absolute;left:638.8px;top:-39px;width:91.2px;height:66.8px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:656.4px;top:-2.1px;width:56px;height:15px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 늘리기</div>
-<div style="position:absolute;left:266px;top:61.2px;width:85px;height:22px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">레퍼런스 입력</div>
-<div style="position:absolute;left:445.8px;top:65.2px;width:43px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">0 / 30장</div>
-<div style="position:absolute;left:287.8px;top:107.4px;width:60px;height:35px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image1</div>
-<div style="position:absolute;left:306.8px;top:167px;width:22px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">필수</div>
-<div style="position:absolute;left:399.2px;top:132.8px;width:60px;height:35px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image2 선택</div>
-<div style="position:absolute;left:510.8px;top:132.8px;width:60px;height:35px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image3 선택</div>
-<div style="position:absolute;left:622.2px;top:132.8px;width:60px;height:35px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">+ @Image4 선택</div>
-<div style="position:absolute;left:266px;top:216px;width:326px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다.</div>
-<div style="position:absolute;left:712px;top:87.8px;width:22px;height:158.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:718px;top:150.4px;width:22px;height:33px;overflow:hidden;font-size:22px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">→</div>
-<div style="position:absolute;left:621.4px;top:59.8px;width:101px;height:31px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:652.4px;top:65.8px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">에셋 관리</div>
-<div style="position:absolute;left:706.4px;top:65.8px;width:5px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">›</div>
-<div style="position:absolute;left:253px;top:260.1px;width:54px;height:22px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프롬프트</div>
-<div style="position:absolute;left:317.2px;top:264.1px;width:147px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">@를 치면 내 에셋을 불러와요</div>
-<div style="position:absolute;left:625px;top:261px;width:32px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:634px;top:265px;width:14px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A−</div>
-<div style="position:absolute;left:667px;top:265px;width:26px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">13px</div>
-<div style="position:absolute;left:703px;top:261px;width:32px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:712px;top:265px;width:14px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">A+</div>
-<div style="position:absolute;left:264px;top:302px;width:464px;height:3744px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Family commercial, everyone in the right seat, 10 </div>
-<div style="position:absolute;left:253px;top:409px;width:350px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</div>
-<div style="position:absolute;left:252px;top:437px;width:82px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:291px;top:442px;width:31px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Draft</div>
-<div style="position:absolute;left:340px;top:437px;width:65px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:351px;top:442px;width:43px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p 🔒</div>
-<div style="position:absolute;left:411px;top:437px;width:53px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:422px;top:442px;width:31px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">16:9 ▾</div>
-<div style="position:absolute;left:470px;top:437px;width:47px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:481px;top:442px;width:25px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">5초 ▾</div>
-<div style="position:absolute;left:523px;top:437px;width:73px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:534px;top:442px;width:51px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🔊 소리 켬</div>
-<div style="position:absolute;left:263px;top:482px;width:61px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">생성 전 점검</div>
-<div style="position:absolute;left:263px;top:501px;width:342px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕ 조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요</div>
-<div style="position:absolute;left:269px;top:521px;width:105px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:279px;top:524px;width:84px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">결제 수정하기 →</div>
-<div style="position:absolute;left:263px;top:555px;width:282px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕ 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</div>
-<div style="position:absolute;left:555.8px;top:552px;width:105px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:565.8px;top:555px;width:84px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">추가하러 가기 →</div>
-<div style="position:absolute;left:263px;top:583px;width:430px;height:32px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕ 프롬프트가 가리키는 레퍼런스 칸이 비어 있어요 @Image1, @Image2, @Ima</div>
-<div style="position:absolute;left:263px;top:618px;width:323px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓ Draft 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</div>
-<div style="position:absolute;left:263px;top:639px;width:425px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성이 꺼진 이유 · 조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요</div>
-<div style="position:absolute;left:263px;top:657px;width:199px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">초안 · 1일 간격 3회 재시도 후 15일 보류</div>
-<div style="position:absolute;left:263px;top:675px;width:164px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">초안 · 소유자만 수정할 수 있어요</div>
-<div style="position:absolute;left:290px;top:690px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">저장 위치</div>
-<div style="position:absolute;left:347px;top:690.1px;width:178px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">안3 가족 SUV 광고 › 집 앞 → 차 안</div>
-<div style="position:absolute;left:663px;top:685px;width:60px;height:29px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:674px;top:689px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">바꾸기</div>
-<div style="position:absolute;left:252px;top:729px;width:163px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Draft · 5초 · 480p · 예상 차감</div>
-<div style="position:absolute;left:418.9px;top:731px;width:25px;height:19px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:453.9px;top:729px;width:35px;height:19px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">크레딧</div>
-<div style="position:absolute;left:252px;top:753.8px;width:245px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p 최종은 결과 카드에서 따로 · 1,130 크레딧</div>
-<div style="position:absolute;left:252px;top:771.8px;width:482px;height:56.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:252px;top:781.8px;width:482px;height:46.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:439.5px;top:793.5px;width:107px;height:23px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">조직 결제 보류 중</div>
-<div style="position:absolute;left:252px;top:828.2px;width:482px;height:56.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:252px;top:838.2px;width:482px;height:46.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:434px;top:850px;width:118px;height:23px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">AI에게 제작 맡기기</div>
-<div style="position:absolute;left:252px;top:892.8px;width:95px;height:24px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:263px;top:895.8px;width:73px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">🔔 끝나면 알림</div>
-<div style="position:absolute;left:672px;top:895.8px;width:62px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">잔액 52,587</div>
+<section id="screen-15" class="screen x-polish" data-title="15 PC · S-16 조직 결제 보류" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
+  <div class="flex h-16 shrink-0 items-center gap-2 border-b border-(--x-border) px-6">
+    <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover">
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="studioOpen = !studioOpen">스튜디오 ▾</Button><div v-show="studioOpen" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-06" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">스튜디오</a><a href="#screen-06" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">어떻게 시작할까요?</a><a href="#screen-41" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Flex Board</a><a href="#screen-42" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Blocking Board</a><a href="#screen-09" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Turn</a></div></div>
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="imageOpen = !imageOpen">이미지 ▾</Button><div v-show="imageOpen" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-10" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">이미지 생성</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">이미지 업스케일</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">배경 지우기</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">옷 바꾸기</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">전체 도구 보기</a></div></div>
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="videoOpen = !videoOpen">영상 ▾</Button><div v-show="videoOpen" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-13" @click="videoOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">영상 생성</a><a href="#screen-16" @click="videoOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">립싱크</a></div></div>
+    <Button as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">오디오</Button>
+    <Button as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">커뮤니티</Button>
+    <Button as="a" href="#screen-04" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent w-9 px-0 justify-center text-[12px] text-(--x-text)" aria-label="페이지 네비게이션" title="페이지 네비게이션"><Compass :size="15" aria-hidden="true" class="shrink-0" /><span class="sr-only">페이지 네비게이션</span></Button>
+    <Button as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">AI에게 제작 맡기기</Button>
+    <div class="flex-1" />
+    <Button as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</Button>
+    <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</Button>
+    <Button as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">요금</Button>
+    <Button as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">MCP</Button>
+    <Button as="a" href="#screen-46" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">이용 신청</Button>
+    <div class="flex-1" />
+    <Button as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</Button>
+    <Button as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">프로젝트 29</Button>
+    <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">새 소식</Button>
+    <a href="#screen-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
+    <a href="#screen-05" class="contents"><div class="flex size-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-[13px] text-(--x-text)">J</div></a>
+  </div>
+  <div class="flex" style="height:830px">
+  <aside v-show="!sidebarCollapsed" class="flex w-[206px] shrink-0 flex-col gap-0 overflow-y-auto px-2.5 py-3">
+    <Input placeholder="메뉴 찾기" aria-label="메뉴 찾기" class="h-[33px] shrink-0 border-(--x-border) bg-white/[0.03] text-[11px] text-(--x-text) placeholder:text-(--x-text-3)" />
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">홈</p>
+    <Button as="a" href="#screen-03" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">홈</Button>
+    <Button as="a" href="#screen-18" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">프로젝트<span class="ml-auto text-[12px] text-(--x-text-3)">29</span></Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">스튜디오</p>
+    <Button as="a" href="#screen-06" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">어떻게 시작할까요?</Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">인물·공간 준비</p>
+    <Button as="a" href="#screen-09" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Turn</Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">연출 — 둘 중 하나</p>
+    <Button as="a" href="#screen-41" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Flex Board</Button>
+    <Button as="a" href="#screen-42" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Blocking Board</Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">이미지</p>
+    <Button as="a" href="#screen-10" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">이미지 생성</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">이미지 업스케일</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">배경 지우기</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">옷 바꾸기</Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">영상</p>
+    <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">영상 생성</Button>
+    <Button as="a" href="#screen-16" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">립싱크</Button>
+    <p class="shrink-0 px-2 text-[10px] text-(--x-text-3)">오디오 · 커뮤니티</p>
+    <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">오디오</Button>
+    <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">커뮤니티</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">전체 도구 보기</Button>
+    <Button variant="ghost" class="mt-auto h-[37px] w-full shrink-0 justify-start px-3 text-[10px] font-normal text-(--x-text)" @click="sidebarCollapsed = !sidebarCollapsed">« 메뉴 접기</Button>
+  </aside>
+  <button v-show="sidebarCollapsed" @click="sidebarCollapsed = false" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-[14px] text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
+  <div class="flex min-h-0 flex-1 gap-[4px] px-[28px] pt-[24px] pb-4">
+    <div class="flex w-[520px] shrink-0 flex-col gap-0 overflow-y-auto pr-1">
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">모델</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">Seedance 2.5 · 최대 30초 · 1080p</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">글</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">첫/끝 프레임</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">레퍼런스</p><p class="shrink-0 text-[11px] leading-relaxed">편집</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">늘리기</p><p class="shrink-0 text-[11px] leading-relaxed">· 480p~1080p</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">· 4~30초</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">· 초안 지원</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">참조: 이미지 30 · 영상 10 · 오디오 10 (최대 50개)</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">모드</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)" @click="mode = 'text'" :class="{ 'toggle-active': mode === 'text' }">텍스트로 영상 만들기</Button>
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)" @click="mode = 'image'" :class="{ 'toggle-active': mode === 'image' }">이미지로 영상 만들기</Button>
+      </div>
+      <div class="flex shrink-0 cursor-pointer flex-col items-center gap-1" @click="mode = 'reference'"><div class="rounded-lg border border-(--x-border) bg-white/[0.03]" style="width:91px;height:66px"></div><span class="w-[91px] text-center text-[10px] leading-relaxed text-(--x-text-3)">레퍼런스로 영상 만들기</span></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)" @click="mode = 'edit'" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</Button>
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)" @click="mode = 'extend'" :class="{ 'toggle-active': mode === 'extend' }">영상 늘리기</Button>
+        <Button as="a" href="#screen-24" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▶ 사용법 따라 하기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">만들기 / 영상 생성</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><h2 class="text-[20px] font-semibold leading-tight">영상 생성</h2></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-19" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">에셋 관리 ›</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">레퍼런스 입력</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">0 / 30장</p></div>
+      <Card class="w-full shrink-0 gap-[8px] border-(--x-border) bg-(--x-card) p-[20px] text-(--x-text)"><div class="flex flex-wrap items-center gap-1.5"><span class="text-[20px] font-semibold leading-tight">→</span></div></Card>
+      <div class="flex flex-wrap items-center gap-1.5"><Button as="a" href="#screen-19" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">+ @Image1</Button></div>
+      <div class="flex flex-wrap items-center gap-1.5"><Button as="a" href="#screen-19" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">+ @Image2 선택</Button><Button as="a" href="#screen-19" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">+ @Image3 선택</Button><Button as="a" href="#screen-19" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">+ @Image4 선택</Button></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed font-semibold">필수</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다.</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">프롬프트</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">@를 치면 내 에셋을 불러와요</p><p class="shrink-0 text-[13px] leading-relaxed">13px</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">A+</Button>
+      </div>
+      <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">Draft</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">480p<Lock :size="13" aria-hidden="true" class="shrink-0" /></Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">16:9 ▾</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">5초 ▾</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)"><Volume2 :size="15" aria-hidden="true" class="shrink-0" />소리 켬</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3) font-semibold">생성 전 점검</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">✕ 조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-21" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">결제 수정하기 →</Button>
+        <Button as="a" href="#screen-19" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">추가하러 가기 →</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">✕ 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</p></div>
+      <p class="w-full text-[11px] leading-relaxed">✕ 프롬프트가 가리키는 레퍼런스 칸이 비어 있어요 @Image1, @Image2, @Ima</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">✓ Draft 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</p></div>
+      <p class="w-full text-[10px] leading-relaxed text-(--x-text-3)">생성이 꺼진 이유 · 조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">초안 · 1일 간격 3회 재시도 후 15일 보류</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">초안 · 소유자만 수정할 수 있어요</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">바꾸기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3) font-semibold">안3 가족 SUV 광고 › 집 앞 → 차 안</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">Draft · 5초 · 480p · 예상 차감</p><p class="shrink-0 text-xs leading-relaxed">205</p><p class="shrink-0 text-[11px] leading-relaxed">크레딧</p></div>
+      <Card class="w-full shrink-0 gap-[8px] border-(--x-border) bg-(--x-card) p-[20px] text-(--x-text)"><div class="flex flex-wrap items-center gap-1.5"><span class="text-xs leading-relaxed">조직 결제 보류 중</span></div></Card>
+      <div class="flex shrink-0 flex-col items-center gap-1"><div class="rounded-lg border border-(--x-border) bg-white/[0.03]" style="width:482px;height:46px"></div><span class="w-[482px] text-center text-[10px] leading-relaxed text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 1,130 크레딧</span></div>
+      <Button as="a" href="#screen-13" class="h-[46.5px] w-full shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
+      <div class="flex shrink-0 flex-col items-center gap-1"><div class="rounded-lg border border-(--x-border) bg-white/[0.03]" style="width:482px;height:46px"></div><span class="w-[482px] text-center text-[10px] leading-relaxed text-(--x-text-3)"><Bell :size="14" aria-hidden="true" class="shrink-0 mr-1" />끝나면 알림</span></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">개인 지갑 잔액 52,587</p></div>
+    </div>
+    <div class="w-[10px] shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
+    <div class="flex w-[638px] shrink-0 flex-col gap-3 overflow-y-auto pr-1">
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">생성 기록 · 5개</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">레퍼런스 크기</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Plus :size="12" /></Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Maximize2 :size="12" /></Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">480p 초안</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">1080p 최종</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">1080p 최종</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">G1 파트1 4차 — 잘못 탄 가족</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">안3가족SUV광고_EP01_S01_C1_1080p.mp4</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">레퍼런스로 영상 만들기</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[11px] leading-relaxed">10,214자</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">11월 10일 14:02 시작 · 1분 48초</p><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <p class="w-full text-sm leading-relaxed">Family commercial, wrong seats, 8 seconds, one har</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-xs leading-relaxed">is the house and driveway,</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the rear seat with the baby car seat,</p><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-[11px] leading-relaxed">is the car interior seen from the passenger seat,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">▼ 전체 프롬프트 보기</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p><p class="shrink-0 text-[11px] leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image5</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat and the pacifier. Characters.</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p><p class="shrink-0 text-[11px] leading-relaxed">is the son,</p><p class="shrink-0 text-sm leading-relaxed">@Image7</p><p class="shrink-0 text-[11px] leading-relaxed">is the baby,</p><p class="shrink-0 text-sm leading-relaxed">@Image8</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">1080p</p><p class="shrink-0 text-xs leading-relaxed">0:08</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
+      <p class="w-full text-[10px] leading-relaxed text-(--x-text-3)">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </p>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-13" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+        <Button as="a" href="#screen-16" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Plus :size="12" /></Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Maximize2 :size="12" /></Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">480p 초안</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">1080p 최종</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">480p 초안</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">G2 파트2 바깥 4차</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">안3가족SUV광고_EP01_S01_C2_1080p_T1.mp4</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">레퍼런스로 영상 만들기</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[11px] leading-relaxed">10,401자</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">11월 10일 13:51 시작 · 2분 05초</p><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the house, driveway and car seen from across th</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the son,</p><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-[11px] leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-[13px] leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">▼ 전체 프롬프트 보기 @Image5</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-[11px] leading-relaxed">is the baby,</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:10</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
+      <p class="w-full text-[10px] leading-relaxed text-(--x-text-3)">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </p>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-13" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+        <Button as="a" href="#screen-16" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /> <Maximize2 :size="12" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">480p 초안</p><p class="shrink-0 text-[17px] font-semibold leading-snug">G3 파트2 실내 1차</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">안3가족SUV광고_EP01_S01_C5_Draft_T1.mp4</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">레퍼런스로 영상 만들기</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[11px] leading-relaxed">10,207자</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">11월 10일 14:11 시작 · 실패</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)"><TriangleAlert :size="15" aria-hidden="true" class="shrink-0 mr-1 text-(--x-brand)" />생성 실패 · 서버 오류</p><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed italic">실패</p><p class="shrink-0 text-xs leading-relaxed italic">→</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3) italic">돌려주는 중</p><p class="shrink-0 text-xs leading-relaxed italic">→</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3) italic">돌려받음 · 205 크레딧</p></div>
+      <p class="w-full text-sm leading-relaxed">Family commercial, happy ending inside the car, 5 </p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">사용 내역에 + 로 남아요</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-13" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+        <Button as="a" href="#screen-13" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">다른 모델로 시도 (Kling 4.0)</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-sm leading-relaxed">is the full car interior seen from the dashboard l</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-[11px] leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-[13px] leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p><p class="shrink-0 text-[11px] leading-relaxed">is the son,</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">▼ 전체 프롬프트 보기 @Image5 is the baby,</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:05</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-13" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+        <Button as="a" href="#screen-16" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Maximize2 :size="12" /> <Plus :size="12" /></Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">480p 초안</p><p class="shrink-0 text-[17px] font-semibold leading-snug">G3 파트2 실내</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">안3가족SUV광고_EP01_S01_C5_Draft_T2.mp4</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">레퍼런스로 영상 만들기</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[11px] leading-relaxed">10,207자</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">11월 10일 14:20 시작 · 1분 12초</p><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <p class="w-full text-sm leading-relaxed">Family commercial, happy ending inside the car, 5 </p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-sm leading-relaxed">is the full car interior seen from the dashboard l</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-[11px] leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-[13px] leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p><p class="shrink-0 text-[11px] leading-relaxed">is the son,</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">▼ 전체 프롬프트 보기 @Image5 is the baby,</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:05</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-35" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">1080p 최종 만들기 · 1,130 크레딧</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3) italic">1080p 전환 가능 · D-11</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-13" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+        <Button as="a" href="#screen-16" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Maximize2 :size="12" /></Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Plus :size="12" /></Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Star :size="12" fill="currentColor" /></Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">480p 초안</p><p class="shrink-0 text-[17px] font-semibold leading-snug">G2 파트2 바깥 3차</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[11px] leading-relaxed">안3가족SUV광고_EP01_S01_C2_Draft_T2.mp4</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">레퍼런스로 영상 만들기</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[11px] leading-relaxed">10,401자</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">A−</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">A+</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">11월 9일 13:51 시작 · 2분 05초</p><p class="shrink-0 text-xs leading-relaxed font-semibold">12.5px</p></div>
+      <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the house, driveway and car seen from across th</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the son,</p><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-[11px] leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-[13px] leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">▼ 전체 프롬프트 보기 @Image5</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-[11px] leading-relaxed">is the baby,</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:10</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-35" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">1080p 최종 만들기 · 2,260 크레딧</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3) italic">1080p 전환 가능 · D-10</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[10px] leading-relaxed text-(--x-text-3)">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button as="a" href="#screen-13" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+        <Button as="a" href="#screen-16" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)">이어서 ▾</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</Button>
+        <Button as="a" href="#screen-38" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</Button>
+        <Button as="a" href="#screen-15" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</Button>
+        <Button as="a" href="#screen-18" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)">생성 기록 보기 →</Button>
+      </div>
+    </div>
+  </div>
+  </div>
 </section>
 </template>
+
+<style scoped>
+.toggle-active { background-color: rgba(255,255,255,0.14) !important; border-color: var(--x-brand) !important; }
+</style>

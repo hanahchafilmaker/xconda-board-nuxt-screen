@@ -1,302 +1,154 @@
-<!-- 20 PC · S-04 요금제 — Figma 1208_대표공지_VIVE_AI 1:11029 · rebuilt from current Figma metadata 2026-12-10 · static mock, no logic/API. Text kept exactly as designed. [NOTE: frame is hidden="true" in Figma — content included anyway; likely accidental toggle] -->
+<!-- 20 PC · S-04 요금제 — Figma 1208_대표공지_VIVE_AI 1:11029 · rebuilt as shadcn-vue + Tailwind flex/grid · static mock, no logic/API. Text kept exactly as designed. -->
+<script setup>
+import { Compass, Globe } from '@lucide/vue'
+import { ref } from 'vue'
+
+const studioOpen = ref(false)
+const imageOpen = ref(false)
+const videoOpen = ref(false)
+const sidebarCollapsed = ref(false)
+const planTab = ref('sub')
+const recommended = ref('Pro')
+const billingCycle = ref('monthly')
+const plans = [
+  { name: 'Lite', price: 9900, credits: 2000 },
+  { name: 'Plus', price: 24900, credits: 5100, popular: true },
+  { name: 'Pro', price: 49900, credits: 10500 },
+  { name: 'Studio', price: 99900, credits: 22500 },
+  { name: 'Max', price: 199000, credits: 46800 },
+]
+const packs = [
+  { name: 'Starter V1', credits: 2020, price: 10450 },
+  { name: 'Starter V2', credits: 6200, price: 31350 },
+  { name: 'Pro V1', credits: 10500, price: 52250 },
+  { name: 'Pro V2', credits: 21500, price: 99000 },
+]
+const fmt = (n) => n.toLocaleString('ko-KR')
+const secs = (credits, rate) => Math.floor(credits / rate)
+
+</script>
 <template>
-<section id="screen-20" class="screen" data-title="20 PC · S-04 요금제" style="position:relative;width:1440px;height:890px;overflow:hidden;background:#0e0e0f;color:#ececee">
-<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" style="position:absolute;left:20px;top:17.8px;width:113.3px;height:24px;object-fit:cover;display:block">
-<div style="position:absolute;left:157.3px;top:13.6px;width:93.4px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:167.3px;top:16.6px;width:6px;height:21px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">•</div>
-<div style="position:absolute;left:177.4px;top:16.6px;width:52px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">스튜디오</div>
-<div style="position:absolute;left:233.9px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:256.7px;top:13.6px;width:72.9px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:268.7px;top:16.6px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">이미지</div>
-<div style="position:absolute;left:312.8px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:335.6px;top:13.6px;width:60.5px;height:32.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:347.6px;top:16.6px;width:28px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">영상</div>
-<div style="position:absolute;left:379.2px;top:21.6px;width:5px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▾</div>
-<div style="position:absolute;left:402.1px;top:13.2px;width:58px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:412.1px;top:19.2px;width:40px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">오디오</div>
-<div style="position:absolute;left:466.1px;top:13.2px;width:70px;height:33px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:476.1px;top:19.2px;width:52px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">커뮤니티</div>
-<div style="position:absolute;left:542.1px;top:19.8px;width:90px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">AI에게 물어보기</div>
-<div style="position:absolute;left:636.1px;top:19.8px;width:104px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">AI에게 제작 맡기기</div>
-<div style="position:absolute;left:747.6px;top:20.8px;width:73.5px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">Workspace</div>
-<div style="position:absolute;left:823.1px;top:20.8px;width:29px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">Hub</div>
-<div style="position:absolute;left:862.1px;top:20.8px;width:26px;height:18px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">요금</div>
-<div style="position:absolute;left:901.6px;top:20.8px;width:33px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:nowrap;color:#ececee">MCP</div>
-<div style="position:absolute;left:949.1px;top:12.8px;width:141px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:962.1px;top:19.8px;width:115px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">🧭 페이지 네비게이션</div>
-<div style="position:absolute;left:1096.1px;top:12px;width:59.9px;height:35.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1109.1px;top:18px;width:37px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">🌐 KO</div>
-<div style="position:absolute;left:1170px;top:12.8px;width:108px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1184px;top:19.8px;width:52px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">프로젝트</div>
-<div style="position:absolute;left:1245px;top:21.2px;width:18px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:nowrap;color:#ececee">29</div>
-<div style="position:absolute;left:1284px;top:11.8px;width:73px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1284px;top:11.8px;width:65px;height:36px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1297px;top:19.8px;width:41px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:nowrap;color:#ececee">새 소식</div>
-<div style="position:absolute;left:1377px;top:19.2px;width:71px;height:21px;overflow:hidden;font-size:14px;line-height:1.4;white-space:nowrap;color:#ececee">✦ 52,587</div>
-<div style="position:absolute;left:1460px;top:12.8px;width:34px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1472.5px;top:19.2px;width:9px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">J</div>
-<div style="position:absolute;left:21px;top:79.4px;width:49px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">메뉴 찾기</div>
-<div style="position:absolute;left:18px;top:119.2px;width:11px;height:17px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
-<div style="position:absolute;left:10px;top:136.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:142.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:150.2px;width:13px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">홈</div>
-<div style="position:absolute;left:10px;top:179.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:187.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">프로젝트</div>
-<div style="position:absolute;left:172px;top:189.2px;width:13px;height:17px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">29</div>
-<div style="position:absolute;left:18px;top:230.2px;width:43px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">스튜디오</div>
-<div style="position:absolute;left:10px;top:247.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:253.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:261.2px;width:109px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어떻게 시작할까요?</div>
-<div style="position:absolute;left:22px;top:296.2px;width:70px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">인물·공간 준비</div>
-<div style="position:absolute;left:10px;top:313.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:321.2px;width:30px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn</div>
-<div style="position:absolute;left:22px;top:356.2px;width:81px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연출 — 둘 중 하나</div>
-<div style="position:absolute;left:10px;top:373.2px;width:185px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:375.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:383.2px;width:67px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board</div>
-<div style="position:absolute;left:10px;top:412.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:420.2px;width:96px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Blocking Board</div>
-<div style="position:absolute;left:18px;top:463.2px;width:32px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지</div>
-<div style="position:absolute;left:10px;top:480.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:486.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:494.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 생성</div>
-<div style="position:absolute;left:10px;top:523.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:531.2px;width:90px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이미지 업스케일</div>
-<div style="position:absolute;left:10px;top:560.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:568.2px;width:66px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">배경 지우기</div>
-<div style="position:absolute;left:10px;top:597.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:605.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">옷 바꾸기</div>
-<div style="position:absolute;left:18px;top:648.2px;width:21px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상</div>
-<div style="position:absolute;left:10px;top:665.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:671.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:679.2px;width:53px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 생성</div>
-<div style="position:absolute;left:10px;top:708.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:716.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">립싱크</div>
-<div style="position:absolute;left:18px;top:759.2px;width:89px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오 · 커뮤니티</div>
-<div style="position:absolute;left:10px;top:776.2px;width:185px;height:43px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:782.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:790.2px;width:38px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">오디오</div>
-<div style="position:absolute;left:10px;top:819.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:827.2px;width:50px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">커뮤니티</div>
-<div style="position:absolute;left:10px;top:856.2px;width:185px;height:37px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:48px;top:864.2px;width:81px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">전체 도구 보기</div>
-<div style="position:absolute;left:10px;top:893.2px;width:185px;height:44px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:10px;top:903.2px;width:185px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:20px;top:911.2px;width:56px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">« 메뉴 접기</div>
-<div style="position:absolute;left:263px;top:84.5px;width:36px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">요금제</div>
-<div style="position:absolute;left:263px;top:110.5px;width:275px;height:36px;overflow:hidden;font-size:20px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">모든 기능을 하나의 구독으로</div>
-<div style="position:absolute;left:263px;top:150.5px;width:439px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</div>
-<div style="position:absolute;left:1247px;top:134.5px;width:52px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1261px;top:141.5px;width:24px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">구독</div>
-<div style="position:absolute;left:1301px;top:134.5px;width:79px;height:34px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1315px;top:141.5px;width:51px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">크레딧 팩</div>
-<div style="position:absolute;left:1034px;top:192.5px;width:67px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1045px;top:196.5px;width:45px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">월간 결제</div>
-<div style="position:absolute;left:1103px;top:192.5px;width:67px;height:26px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1114px;top:196.5px;width:45px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연간 결제</div>
-<div style="position:absolute;left:1185px;top:196px;width:198px;height:19px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연간 결제도 할인 없이 같은 금액이에요</div>
-<div style="position:absolute;left:284px;top:268.5px;width:38px;height:30px;overflow:hidden;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Lite</div>
-<div style="position:absolute;left:284px;top:308.5px;width:89px;height:42px;overflow:hidden;font-size:25px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">₩9,900</div>
-<div style="position:absolute;left:366.8px;top:327.5px;width:16px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">/월</div>
-<div style="position:absolute;left:284px;top:358.5px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">부가세 포함</div>
-<div style="position:absolute;left:284px;top:394.5px;width:109px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">매달 2,000 크레딧</div>
-<div style="position:absolute;left:284px;top:434.5px;width:103px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board 이미지</div>
-<div style="position:absolute;left:568px;top:434.5px;width:38px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">○○장</div>
-<div style="position:absolute;left:284px;top:476px;width:76px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">GPT Image 2</div>
-<div style="position:absolute;left:568px;top:476px;width:38px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">○○장</div>
-<div style="position:absolute;left:284px;top:517.5px;width:58px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn 360°</div>
-<div style="position:absolute;left:568px;top:517.5px;width:38px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">○○회</div>
-<div style="position:absolute;left:284px;top:559px;width:130px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5 · 1080p</div>
-<div style="position:absolute;left:553px;top:559px;width:53px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">약 ○○초</div>
-<div style="position:absolute;left:284px;top:595.5px;width:322px;height:40.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:284px;top:594.8px;width:322px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:406px;top:604.8px;width:78px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Lite 시작하기</div>
-<div style="position:absolute;left:662px;top:268.5px;width:43px;height:30px;overflow:hidden;font-size:20px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Plus</div>
-<div style="position:absolute;left:662px;top:308.5px;width:105px;height:42px;overflow:hidden;font-size:26px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">₩24,900</div>
-<div style="position:absolute;left:744.8px;top:327.5px;width:16px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">/월</div>
-<div style="position:absolute;left:662px;top:358.5px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">부가세 포함</div>
-<div style="position:absolute;left:662px;top:394.5px;width:109px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">매달 5,100 크레딧</div>
-<div style="position:absolute;left:662px;top:434.5px;width:103px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board 이미지</div>
-<div style="position:absolute;left:946px;top:434.5px;width:38px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">○○장</div>
-<div style="position:absolute;left:662px;top:476px;width:76px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">GPT Image 2</div>
-<div style="position:absolute;left:946px;top:476px;width:38px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">○○장</div>
-<div style="position:absolute;left:662px;top:517.5px;width:58px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn 360°</div>
-<div style="position:absolute;left:946px;top:517.5px;width:38px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">○○회</div>
-<div style="position:absolute;left:662px;top:559px;width:130px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5 · 1080p</div>
-<div style="position:absolute;left:931px;top:559px;width:53px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">약 ○○초</div>
-<div style="position:absolute;left:662px;top:595.5px;width:322px;height:40.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:662px;top:596.8px;width:322px;height:39px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:782px;top:605.8px;width:82px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Plus 시작하기</div>
-<div style="position:absolute;left:1073.1px;top:241.5px;width:66px;height:17px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">가장 많이 고름</div>
-<div style="position:absolute;left:1040px;top:268.5px;width:35px;height:30px;overflow:hidden;font-size:21px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Pro</div>
-<div style="position:absolute;left:1040px;top:308.5px;width:105px;height:42px;overflow:hidden;font-size:26px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">₩49,900</div>
-<div style="position:absolute;left:1122.8px;top:327.5px;width:16px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">/월</div>
-<div style="position:absolute;left:1040px;top:358.5px;width:58px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">부가세 포함</div>
-<div style="position:absolute;left:1040px;top:394.5px;width:117px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">매달 10,500 크레딧</div>
-<div style="position:absolute;left:1040px;top:434.5px;width:103px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board 이미지</div>
-<div style="position:absolute;left:1324px;top:434.5px;width:38px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">○○장</div>
-<div style="position:absolute;left:1040px;top:476px;width:76px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">GPT Image 2</div>
-<div style="position:absolute;left:1324px;top:476px;width:38px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">○○장</div>
-<div style="position:absolute;left:1040px;top:517.5px;width:58px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn 360°</div>
-<div style="position:absolute;left:1324px;top:517.5px;width:38px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">○○회</div>
-<div style="position:absolute;left:1040px;top:559px;width:130px;height:20px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5 · 1080p</div>
-<div style="position:absolute;left:1309px;top:559px;width:53px;height:20px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">약 ○○초</div>
-<div style="position:absolute;left:1040px;top:595.5px;width:322px;height:40.2px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1040px;top:594.8px;width:322px;height:41px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1163px;top:604.8px;width:76px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Pro 시작하기</div>
-<div style="position:absolute;left:524.5px;top:664.8px;width:597px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">카드의 양은 크레딧을 그 기능에만 다 썼을 때의 예상치예요(Seedance는 1080p 기</div>
-<div style="position:absolute;left:263px;top:690.8px;width:1120px;height:36px;overflow:hidden;font-size:26px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해</div>
-<div style="position:absolute;left:282px;top:765.8px;width:366px;height:23px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-weight:700">어느 요금제가 맞을지 모르겠다면 — 이번 달에 뭘 만들까요?</div>
-<div style="position:absolute;left:282px;top:809.8px;width:200px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 2.5 · 1080p 영상</div>
-<div style="position:absolute;left:1094px;top:810px;width:28px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">30초</div>
-<div style="position:absolute;left:282px;top:853.8px;width:200px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Flex Board 이미지</div>
-<div style="position:absolute;left:1094px;top:854px;width:28px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">40장</div>
-<div style="position:absolute;left:282px;top:897.8px;width:200px;height:20px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Turn 360° 공간</div>
-<div style="position:absolute;left:1102px;top:898px;width:20px;height:20px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee;font-style:italic">1회</div>
-<div style="position:absolute;left:1213.5px;top:765.8px;width:150px;height:27px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">필요한 크레딧 약 ○○</div>
-<div style="position:absolute;left:282px;top:942.8px;width:528px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">위 카드에 「내 사용량에 맞음」이 표시돼요. 480p 초안으로 먼저 확인하면 1080p를 </div>
-<div style="position:absolute;left:263px;top:1003.8px;width:94px;height:26px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">워크스페이스</div>
-<div style="position:absolute;left:263px;top:1041.8px;width:725px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">팀과 함께 쓰는 작업 공간이에요. 조직 구독(연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급)과 Enterprise에서 쓸 수 있어요.</div>
-<div style="position:absolute;left:270px;top:1065.8px;width:1106px;height:454px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:672.4px;top:1079.8px;width:59px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">개인 구독</div>
-<div style="position:absolute;left:672.4px;top:1097.8px;width:27px;height:18px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Lite</div>
-<div style="position:absolute;left:672.4px;top:1117.8px;width:92px;height:14px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">워크스페이스 없음</div>
-<div style="position:absolute;left:928px;top:1079.8px;width:59px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">조직 구독</div>
-<div style="position:absolute;left:928px;top:1097.8px;width:31px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Plus</div>
-<div style="position:absolute;left:928px;top:1117.8px;width:127px;height:14px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">연간 계약 · 연 1회 일시불</div>
-<div style="position:absolute;left:1199.4px;top:1080.8px;width:75px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Enterprise</div>
-<div style="position:absolute;left:1199.4px;top:1103.8px;width:61px;height:14px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">신청 후 심사</div>
-<div style="position:absolute;left:1199.4px;top:1130.8px;width:81px;height:28px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1213.4px;top:1136.8px;width:53px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">이용 신청</div>
-<div style="position:absolute;left:270px;top:1177.2px;width:390.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:284px;top:1187.8px;width:159px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">워크스페이스 인원(본인 포함)</div>
-<div style="position:absolute;left:660.4px;top:1177.2px;width:255.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:674.4px;top:1187.8px;width:8px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1</div>
-<div style="position:absolute;left:916px;top:1177.2px;width:271.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:930px;top:1187.8px;width:8px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">3</div>
-<div style="position:absolute;left:1187.4px;top:1177.2px;width:188.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1201.4px;top:1187.8px;width:36px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">무제한</div>
-<div style="position:absolute;left:270px;top:1215.2px;width:390.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:284px;top:1225.8px;width:51px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">멤버 초대</div>
-<div style="position:absolute;left:660.4px;top:1215.2px;width:255.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:674.4px;top:1225.8px;width:12px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕</div>
-<div style="position:absolute;left:916px;top:1215.2px;width:271.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:930px;top:1225.8px;width:53px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Plus 이상</div>
-<div style="position:absolute;left:1187.4px;top:1215.2px;width:188.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1201.4px;top:1225.8px;width:10px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:270px;top:1253.2px;width:390.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:284px;top:1263.8px;width:184px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">조직 프로젝트별 크레딧 배분·회수</div>
-<div style="position:absolute;left:660.4px;top:1253.2px;width:255.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:674.4px;top:1263.8px;width:12px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕</div>
-<div style="position:absolute;left:916px;top:1253.2px;width:271.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:930px;top:1263.8px;width:10px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:1187.4px;top:1253.2px;width:188.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1201.4px;top:1263.8px;width:10px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:270px;top:1291.2px;width:390.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:284px;top:1301.8px;width:160px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">조직 프로젝트 예산 요청·승인</div>
-<div style="position:absolute;left:660.4px;top:1291.2px;width:255.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:674.4px;top:1301.8px;width:12px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕</div>
-<div style="position:absolute;left:916px;top:1291.2px;width:271.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:930px;top:1301.8px;width:10px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:1187.4px;top:1291.2px;width:188.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1201.4px;top:1301.8px;width:10px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:270px;top:1329.2px;width:390.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:284px;top:1339.8px;width:189px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">내 크레딧을 워크스페이스로 옮기기</div>
-<div style="position:absolute;left:660.4px;top:1329.2px;width:255.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:674.4px;top:1339.8px;width:12px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕</div>
-<div style="position:absolute;left:916px;top:1329.2px;width:271.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:930px;top:1339.8px;width:10px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:1187.4px;top:1329.2px;width:188.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1201.4px;top:1339.8px;width:10px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:270px;top:1367.2px;width:390.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:284px;top:1377.8px;width:185px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">만료 예정 크레딧 확인·7일 전 알림</div>
-<div style="position:absolute;left:660.4px;top:1367.2px;width:255.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:674.4px;top:1377.8px;width:12px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕</div>
-<div style="position:absolute;left:916px;top:1367.2px;width:271.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:930px;top:1377.8px;width:10px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:1187.4px;top:1367.2px;width:188.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1201.4px;top:1377.8px;width:10px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:270px;top:1405.2px;width:390.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:284px;top:1415.8px;width:90px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">크레딧 추가 요청</div>
-<div style="position:absolute;left:660.4px;top:1405.2px;width:255.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:674.4px;top:1415.8px;width:12px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕</div>
-<div style="position:absolute;left:916px;top:1405.2px;width:271.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:930px;top:1415.8px;width:12px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✕</div>
-<div style="position:absolute;left:1187.4px;top:1405.2px;width:188.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1201.4px;top:1415.8px;width:10px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">✓</div>
-<div style="position:absolute;left:270px;top:1443.2px;width:390.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:284px;top:1453.8px;width:63px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">크레딧 기한</div>
-<div style="position:absolute;left:660.4px;top:1443.2px;width:255.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:674.4px;top:1453.8px;width:114px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">다음 결제일에 사라짐</div>
-<div style="position:absolute;left:1187.4px;top:1443.2px;width:188.6px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1201.4px;top:1453.8px;width:51px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">별도 협의</div>
-<div style="position:absolute;left:916px;top:1443.2px;width:271.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:930px;top:1453.8px;width:82px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">지급일부터 1년</div>
-<div style="position:absolute;left:270px;top:1481.2px;width:390.4px;height:37.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:284px;top:1492px;width:24px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">가격</div>
-<div style="position:absolute;left:660.4px;top:1481.2px;width:255.6px;height:37.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:674.4px;top:1492px;width:63px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">₩9,900 / 월</div>
-<div style="position:absolute;left:916px;top:1481.2px;width:271.4px;height:37.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:930px;top:1492px;width:159px;height:16px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">₩298,800 / 년(연 1회 일시불)</div>
-<div style="position:absolute;left:1187.4px;top:1481.2px;width:188.6px;height:37.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1201.4px;top:1492px;width:51px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">별도 협의</div>
-<div style="position:absolute;left:263px;top:1530.8px;width:414px;height:18px;overflow:hidden;font-size:10px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Enterprise는 멤버 수와 생성 크레딧을 따로 정해요. 신청하면 심사 후 안내해 드려</div>
-<div style="position:absolute;left:263px;top:1574.8px;width:83px;height:26px;overflow:hidden;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">기능별 단가</div>
-<div style="position:absolute;left:263px;top:1612.8px;width:248px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">Seedance 영상 길이별 차감 크레딧이에요.</div>
-<div style="position:absolute;left:264px;top:1634.8px;width:1118px;height:151px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:278px;top:1645px;width:36px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">해상도</div>
-<div style="position:absolute;left:528px;top:1645px;width:20px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1초</div>
-<div style="position:absolute;left:660.9px;top:1645px;width:20px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">5초</div>
-<div style="position:absolute;left:788.7px;top:1645px;width:27px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">10초</div>
-<div style="position:absolute;left:923.6px;top:1645px;width:27px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">15초</div>
-<div style="position:absolute;left:1229px;top:1645px;width:139px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 레퍼런스 입력 시 1초</div>
-<div style="position:absolute;left:264px;top:1672.2px;width:165.1px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:278px;top:1682.8px;width:32px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">480p</div>
-<div style="position:absolute;left:429.1px;top:1672.2px;width:132.9px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:522px;top:1682.8px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:562px;top:1672.2px;width:132.9px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:654.9px;top:1682.8px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:694.9px;top:1672.2px;width:134.8px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:789.7px;top:1682.8px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:829.7px;top:1672.2px;width:134.8px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:924.6px;top:1682.8px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:964.6px;top:1672.2px;width:417.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1342px;top:1682.8px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:264px;top:1710.2px;width:165.1px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:278px;top:1720.8px;width:32px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">720p</div>
-<div style="position:absolute;left:429.1px;top:1710.2px;width:132.9px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:522px;top:1720.8px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:562px;top:1710.2px;width:132.9px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:654.9px;top:1720.8px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:694.9px;top:1710.2px;width:134.8px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:789.7px;top:1720.8px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:829.7px;top:1710.2px;width:134.8px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:924.6px;top:1720.8px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:964.6px;top:1710.2px;width:417.4px;height:38px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1342px;top:1720.8px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:264px;top:1748.2px;width:165.1px;height:37.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:278px;top:1759px;width:40px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">1080p</div>
-<div style="position:absolute;left:429.1px;top:1748.2px;width:132.9px;height:37.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:522px;top:1759px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:562px;top:1748.2px;width:132.9px;height:37.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:654.9px;top:1759px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:694.9px;top:1748.2px;width:134.8px;height:37.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:789.7px;top:1759px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:829.7px;top:1748.2px;width:134.8px;height:37.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:924.6px;top:1759px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:964.6px;top:1748.2px;width:417.4px;height:37.5px;border:1px solid #2e2e33;background:rgba(255,255,255,0.03);border-radius:8px"></div>
-<div style="position:absolute;left:1342px;top:1759px;width:26px;height:16px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">○○</div>
-<div style="position:absolute;left:263px;top:1794.8px;width:630px;height:18px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">영상 레퍼런스 입력은 입력 영상 길이 + 출력 영상 길이를 합쳐서 계산해요. 가격이 바뀌면</div>
-<div style="position:absolute;left:263px;top:1838.8px;width:86px;height:26px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">자주 묻는 것</div>
-<div style="position:absolute;left:278px;top:1889.8px;width:231px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▼ 남은 크레딧은 다음 달로 넘어가나요?</div>
-<div style="position:absolute;left:278px;top:1918.8px;width:730px;height:84px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩</div>
-<div style="position:absolute;left:278px;top:1994.8px;width:247px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▶ 요금제마다 쓸 수 있는 모델이 다른가요?</div>
-<div style="position:absolute;left:278px;top:2023.8px;width:497px;height:21px;overflow:hidden;font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">아니요. 모든 요금제에서 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</div>
-<div style="position:absolute;left:278px;top:2049.8px;width:186px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▶ 생성이 실패하면 크레딧은요?</div>
-<div style="position:absolute;left:278px;top:2078.8px;width:578px;height:21px;overflow:hidden;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">생성이 실패하면 쓴 크레딧은 자동으로 돌려받아요. 사용 내역에 + 로 남고 바로 다시 실행</div>
-<div style="position:absolute;left:278px;top:2104.8px;width:147px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▶ 환불은 어떻게 하나요?</div>
-<div style="position:absolute;left:278px;top:2133.8px;width:463px;height:63px;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">결제 후 7일 이내라면, 사용하지 않은 크레딧만큼 부분 환불돼요. 수수료는 없어요.</div>
-<div style="position:absolute;left:278px;top:2159.8px;width:160px;height:21px;overflow:hidden;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">▶ 해지하면 어떻게 되나요?</div>
-<div style="position:absolute;left:278px;top:2188.8px;width:680px;height:42px;overflow:hidden;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;color:#ececee">개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 연간 계약을 </div>
+<section id="screen-20" class="screen x-polish" data-title="20 PC · S-04 요금제" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
+  <div class="flex h-16 shrink-0 items-center gap-2 border-b border-(--x-border) px-6">
+    <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover">
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="studioOpen = !studioOpen">스튜디오 ▾</Button><div v-show="studioOpen" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-06" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">스튜디오</a><a href="#screen-06" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">어떻게 시작할까요?</a><a href="#screen-41" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Flex Board</a><a href="#screen-42" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Blocking Board</a><a href="#screen-09" @click="studioOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Turn</a></div></div>
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="imageOpen = !imageOpen">이미지 ▾</Button><div v-show="imageOpen" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-10" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">이미지 생성</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">이미지 업스케일</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">배경 지우기</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">옷 바꾸기</a><a href="#screen-12" @click="imageOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">전체 도구 보기</a></div></div>
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="videoOpen = !videoOpen">영상 ▾</Button><div v-show="videoOpen" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-13" @click="videoOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">영상 생성</a><a href="#screen-16" @click="videoOpen = false" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">립싱크</a></div></div>
+    <Button as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">오디오</Button>
+    <Button as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">커뮤니티</Button>
+    <Button as="a" href="#screen-23" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">AI에게 물어보기</Button>
+    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
+    <div class="flex-1" />
+    <Button as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</Button>
+    <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</Button>
+    <Button as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">요금</Button>
+    <Button as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">MCP</Button>
+    <Button as="a" href="#screen-46" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">이용 신청</Button>
+    <div class="flex-1" />
+    <Button as="a" href="#screen-04" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent w-9 px-0 justify-center text-[12px] text-(--x-text)" aria-label="페이지 네비게이션" title="페이지 네비게이션"><Compass :size="15" aria-hidden="true" class="shrink-0" /><span class="sr-only">페이지 네비게이션</span></Button>
+    <Button as="a" href="#screen-20" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</Button>
+    <Button as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">프로젝트 29</Button>
+    <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">새 소식</Button>
+    <a href="#screen-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
+    <a href="#screen-05" class="contents"><div class="flex size-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-[13px] text-(--x-text)">J</div></a>
+  </div>
+  <div class="flex" style="height:830px">
+  <aside v-show="!sidebarCollapsed" class="flex w-[206px] shrink-0 flex-col gap-0 overflow-y-auto px-2.5 py-3">
+    <Input placeholder="메뉴 찾기" aria-label="메뉴 찾기" class="h-[33px] shrink-0 border-(--x-border) bg-white/[0.03] text-[11px] text-(--x-text) placeholder:text-(--x-text-3)" />
+    <p class="shrink-0 px-2 x-aux">홈</p>
+    <Button as="a" href="#screen-03" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">홈</Button>
+    <Button as="a" href="#screen-18" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">프로젝트<span class="ml-auto text-[12px] text-(--x-text-3)">29</span></Button>
+    <p class="shrink-0 px-2 x-aux">스튜디오</p>
+    <Button as="a" href="#screen-06" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">어떻게 시작할까요?</Button>
+    <p class="shrink-0 px-2 x-aux">인물·공간 준비</p>
+    <Button as="a" href="#screen-09" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Turn</Button>
+    <p class="shrink-0 px-2 x-aux">연출 — 둘 중 하나</p>
+    <Button as="a" href="#screen-41" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Flex Board</Button>
+    <Button as="a" href="#screen-42" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">Blocking Board</Button>
+    <p class="shrink-0 px-2 x-aux">이미지</p>
+    <Button as="a" href="#screen-10" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">이미지 생성</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">이미지 업스케일</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">배경 지우기</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">옷 바꾸기</Button>
+    <p class="shrink-0 px-2 x-aux">영상</p>
+    <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">영상 생성</Button>
+    <Button as="a" href="#screen-16" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">립싱크</Button>
+    <p class="shrink-0 px-2 x-aux">오디오 · 커뮤니티</p>
+    <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">오디오</Button>
+    <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">커뮤니티</Button>
+    <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">전체 도구 보기</Button>
+    <Button variant="ghost" class="mt-auto h-[37px] w-full shrink-0 justify-start px-3 text-[10px] font-normal text-(--x-text)" @click="sidebarCollapsed = !sidebarCollapsed">« 메뉴 접기</Button>
+  </aside>
+  <button v-show="sidebarCollapsed" @click="sidebarCollapsed = false" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-[14px] text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
+  <div class="min-w-0 flex-1 overflow-y-auto x-page-pc pt-10 pb-16">
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-center gap-1.5"><p class="x-eyebrow shrink-0">요금제</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><h1 class="x-h1">모든 기능을 하나의 구독으로</h1></div>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" @click="planTab = 'sub'" :class="{ 'toggle-active': planTab === 'sub' }">구독</Button>
+        <Button variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[11px] text-(--x-text)" @click="planTab = 'pack'" :class="{ 'toggle-active': planTab === 'pack' }">크레딧 팩</Button>
+      </div>
+      <p class="x-subtitle w-full max-w-[720px]">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
+      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)" @click="billingCycle = 'monthly'" :class="{ 'toggle-active': billingCycle === 'monthly' }">월간 결제</Button>
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[10px] text-(--x-text)" @click="billingCycle = 'yearly'" :class="{ 'toggle-active': billingCycle === 'yearly' }">연간 결제</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 leading-relaxed x-aux">연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)</p></div>
+      <PlanCalculator v-model:recommended="recommended" />
+      <div v-show="planTab === 'sub'" class="mt-4 grid shrink-0 grid-cols-3 gap-5">
+<Card v-for="p in plans" :key="p.name" class="flex flex-col gap-3 rounded-2xl bg-(--x-card) p-6 text-(--x-text)" :class="[p.popular ? 'border-(--x-brand)/60' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
+<div class="flex flex-wrap items-center gap-1.5"><span class="text-[18px] font-bold tracking-[-0.2px] text-(--x-text-strong)">{{ p.name }}</span><span v-if="p.popular" class="x-eyebrow ml-auto">가장 많이 고름</span></div>
+<div class="flex flex-wrap items-baseline gap-1.5"><span class="text-[32px] font-extrabold leading-none tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(billingCycle === 'yearly' ? p.price * 12 : p.price) }}</span><span class="leading-relaxed x-aux">{{ billingCycle === 'yearly' ? '/년' : '/월' }}</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="leading-relaxed x-aux">부가세 포함</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="text-[15px] font-semibold text-(--x-text)">매달 {{ fmt(p.credits) }} 크레딧</span></div>
+<div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-[11px] leading-relaxed">Seedance 2.5 · 480p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 41)) }}초</span></div>
+<div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-[11px] leading-relaxed">Seedance 2.5 · 720p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 92)) }}초</span></div>
+<div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-[11px] leading-relaxed">Seedance 2.5 · 1080p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
+<Button as="a" href="#screen-21" class="mt-2 h-12 w-full shrink-0 whitespace-nowrap text-[14px] font-bold" :class="p.popular ? 'bg-(--x-brand) text-black hover:bg-(--x-brand)/90' : 'border border-(--x-border-strong) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover)'">{{ p.name }} 시작하기</Button>
+</Card></div>
+<div v-show="planTab === 'pack'" class="mt-4 grid shrink-0 grid-cols-2 gap-5">
+<Card v-for="p in packs" :key="p.name" class="flex flex-col gap-3 rounded-2xl border-(--x-border) bg-(--x-card) p-6 text-(--x-text)">
+<div class="flex flex-wrap items-center gap-1.5"><span class="text-[18px] font-bold tracking-[-0.2px] text-(--x-text-strong)">{{ p.name }}</span></div>
+<div class="flex flex-wrap items-baseline gap-1.5"><span class="text-[32px] font-extrabold leading-none tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(p.price) }}</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="leading-relaxed x-aux">부가세 포함</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="text-[15px] font-semibold text-(--x-text)">{{ fmt(p.credits) }} 크레딧</span></div>
+<div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-[11px] leading-relaxed">Seedance 2.5 · 1080p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
+<Button as="a" href="#screen-21" class="mt-2 h-12 w-full shrink-0 whitespace-nowrap border border-(--x-border-strong) bg-(--x-elevated) text-[14px] font-bold text-(--x-text) hover:bg-(--x-hover)">구매하기</Button>
+</Card>
+<p class="col-span-2 w-full leading-relaxed x-aux">크레딧 팩은 구매일로부터 1년 동안 쓸 수 있어요. 오래된 크레딧부터 차감돼요. 조직은 크레딧 팩을 직접 구매할 수 없고, 개인이 구매해 조직 워크스페이스로 할당하는 방식으로만 쓸 수 있어요.</p>
+</div>
+<p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">카드의 양은 크레딧을 그 기능에만 다 썼을 때의 예상치예요(Seedance는 1080p 기준). 실제 차감은 생성 화면에 표시돼요.</p>
+      <h2 class="x-h2">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</h2>
+      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">위 카드에 「내 사용량에 맞음」이 표시돼요. 480p 초안으로 먼저 확인하면 1080p를 아낄 수 있어요. </p>
+      <div class="flex flex-wrap items-center gap-1.5"><h2 class="x-h2 mt-8 shrink-0">워크스페이스</h2></div>
+      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">팀과 함께 쓰는 작업 공간이에요. 조직 구독(연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급)과 Enterprise에서 쓸 수 있어요.</p>
+      <div class="w-full shrink-0 rounded-xl border border-(--x-border) bg-(--x-card) px-4 py-3 text-[12px] leading-relaxed text-(--x-text)"><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) pb-2"><span></span><span>개인 구독<br><span class="text-(--x-text-3)">워크스페이스 없음</span></span><span>조직 구독<br><span class="text-(--x-text-3)">연간 계약 · 연 1회 일시불</span></span><span>Enterprise<br><span class="text-(--x-text-3)">신청 후 심사</span></span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>워크스페이스 인원(본인 포함)</span><span>—</span><span>Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</span><span>무제한</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>멤버 초대</span><span>✕</span><span>Plus 이상</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>조직 프로젝트별 크레딧 배분·회수</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>조직 프로젝트 예산 요청·승인</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>내 크레딧을 워크스페이스로 옮기기</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>만료 예정 크레딧 확인·7일 전 알림</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>크레딧 추가 요청</span><span>✕</span><span>✕</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>크레딧 기한</span><span>다음 결제일에 사라짐</span><span>지급일부터 1년</span><span>별도 협의</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>가격</span><span>₩9,900 / 월부터</span><span>플랜별 월 요금 × 12 / 년(연 1회 일시불)</span><span>별도 협의</span></div></div>
+      <p class="w-full leading-relaxed x-aux">Enterprise는 멤버 수와 생성 크레딧을 따로 정해요. 신청하면 심사 후 안내해 드려요.</p>
+      <Button as="a" href="#screen-46" class="h-11 shrink-0 whitespace-nowrap rounded-xl bg-(--x-brand) px-5 text-[13px] font-bold text-black hover:bg-(--x-brand)/90">이용 신청</Button>
+      <div class="flex flex-wrap items-center gap-1.5"><h2 class="x-h2 mt-8 shrink-0">기능별 단가</h2></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 영상 길이별 차감 크레딧이에요.</p></div>
+      <Card class="w-full shrink-0 gap-[8px] border-(--x-border) bg-(--x-card) p-[20px] text-(--x-text)"><div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] leading-relaxed">해상도</span><span class="text-[11px] leading-relaxed">1초</span><span class="text-[11px] leading-relaxed">5초</span><span class="text-[11px] leading-relaxed">10초</span><span class="text-[11px] leading-relaxed">15초</span><span class="text-[11px] leading-relaxed">영상 레퍼런스 입력 시 1초</span></div>
+      <div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] leading-relaxed">480p</span><span class="text-[11px] leading-relaxed">41</span><span class="text-[11px] leading-relaxed">205</span><span class="text-[11px] leading-relaxed">410</span><span class="text-[11px] leading-relaxed">615</span><span class="text-[11px] leading-relaxed">24</span></div>
+      <div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] leading-relaxed">720p</span><span class="text-[11px] leading-relaxed">92</span><span class="text-[11px] leading-relaxed">460</span><span class="text-[11px] leading-relaxed">920</span><span class="text-[11px] leading-relaxed">1,380</span><span class="text-[11px] leading-relaxed">55</span></div>
+      <div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] leading-relaxed">1080p</span><span class="text-[11px] leading-relaxed">226</span><span class="text-[11px] leading-relaxed">1,130</span><span class="text-[11px] leading-relaxed">2,260</span><span class="text-[11px] leading-relaxed">3,390</span><span class="text-[11px] leading-relaxed">135</span></div></Card>
+      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">영상 레퍼런스를 넣으면 할인 단가가 출력 영상 길이에 적용돼요. 가격이 바뀌면 적용일 전에 미리 알려 드려요.</p>
+      <div class="flex flex-wrap items-center gap-1.5"><h2 class="x-h2 mt-8 shrink-0">자주 묻는 것</h2></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[15px] font-semibold text-(--x-text-strong)">▼ 남은 크레딧은 다음 달로 넘어가나요?</p></div>
+      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩은 구매일로부터 1년 동안 쓸 수 있고, 조직 구독 크레딧은 지급일부터 1년 동안 이월돼요.</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[15px] font-semibold text-(--x-text-strong)">▶ 요금제마다 쓸 수 있는 모델이 다른가요?</p></div>
+      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">아니요. 모든 요금제에서 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[15px] font-semibold text-(--x-text-strong)">▶ 생성이 실패하면 크레딧은요?</p></div>
+      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">생성이 실패하면 쓴 크레딧은 자동으로 돌려받아요. 사용 내역에 + 로 남고 바로 다시 실행할 수 있어요.</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[15px] font-semibold text-(--x-text-strong)">▶ 환불은 어떻게 하나요?</p></div>
+      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">결제 후 7일 이내라면, 사용하지 않은 크레딧만큼 부분 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[15px] font-semibold text-(--x-text-strong)">▶ 해지하면 어떻게 되나요?</p></div>
+      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 연간 계약을 중도 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요. </p>
+    </div>
+  </div>
+  </div>
 </section>
 </template>
+
+<style scoped>
+.toggle-active { background-color: rgba(255,255,255,0.14) !important; border-color: var(--x-brand) !important; }
+</style>

@@ -1,0 +1,64 @@
+/* Driver.js 온보딩 투어 — Xconda 다크 테마 */
+.driver-popover.xconda-tour-popover {
+  background: var(--x-elevated);
+  color: var(--x-text);
+  border: 1px solid var(--x-border-strong);
+  border-radius: 16px;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  max-width: min(340px, calc(100vw - 32px));
+  font-family: inherit;
+}
+.driver-popover.xconda-tour-popover .driver-popover-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--x-text);
+  line-height: 1.4;
+}
+.driver-popover.xconda-tour-popover .driver-popover-description {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--x-text-soft);
+}
+.driver-popover.xconda-tour-popover .driver-popover-progress-text {
+  font-size: 12px;
+  color: var(--x-text-3);
+}
+.driver-popover.xconda-tour-popover .driver-popover-footer button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--x-border);
+  background: var(--x-hover);
+  color: var(--x-text);
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: none;
+}
+.driver-popover.xconda-tour-popover .driver-popover-footer button:hover {
+  background: var(--x-border);
+}
+.driver-popover.xconda-tour-popover .driver-popover-next-btn {
+  background: var(--x-brand) !important;
+  border-color: var(--x-brand) !important;
+  color: var(--x-on-brand) !important;
+}
+.driver-popover.xconda-tour-popover .driver-popover-next-btn:hover {
+  background: var(--x-brand-hover) !important;
+}
+.driver-popover.xconda-tour-popover .driver-popover-close-btn {
+  width: 44px;
+  height: 44px;
+  color: var(--x-text-3);
+  font-size: 18px;
+}
+.driver-popover.xconda-tour-popover .driver-popover-close-btn:hover {
+  color: var(--x-text);
+}
+.driver-popover.xconda-tour-popover .driver-popover-arrow-side-left { border-left-color: var(--x-elevated); }
+.driver-popover.xconda-tour-popover .driver-popover-arrow-side-right { border-right-color: var(--x-elevated); }
+.driver-popover.xconda-tour-popover .driver-popover-arrow-side-top { border-top-color: var(--x-elevated); }
+.driver-popover.xconda-tour-popover .driver-popover-arrow-side-bottom { border-bottom-color: var(--x-elevated); }
+@media (prefers-reduced-motion: reduce) {
+  .driver-fade .driver-overlay,
+  .driver-fade .driver-popover { animation: none !important; transition: none !important; }
+}

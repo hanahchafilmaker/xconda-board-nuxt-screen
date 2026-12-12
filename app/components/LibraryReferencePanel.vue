@@ -1,0 +1,215 @@
+<!-- 라이브러리 레퍼런스 슬롯 + 가져오기 피커.
+     라이브러리에서 "레퍼런스로 쓰기"로 넘어온 에셋(Pinia)을 소비해 슬롯에 꽂고,
+     반대 방향으로 피커(검색·종류 필터·그리드)에서 골라 가져올 수 있다.
+     external=true면 슬롯 표시는 부모 화면의 기존 칩이 맡고, 이 컴포넌트는
+     가져오기 버튼·피커·전달 수신만 담당한다(@add로 부모에 넘김). -->
+<script setup>
+import { computed, nextTick, onMounted, ref } from 'vue'
+import { Check, FolderOpen, GripVertical, Play, Search, X } from '@lucide/vue'
+import { toast } from 'vue-sonner'
+import { createLibraryCatalog } from '~/data/library-assets'
+import { useReferenceTransferStore } from '~/stores/reference-transfer'
+import { referenceTags, useReferenceReorder } from '~/composables/useReferenceReorder'
+
+const props = defineProps({
+  target: { type: String, required: true }, // image | video | flex
+  limit: { type: Number, default: 0 }, // 0이면 한도 없음
+  accept: { type: Array, default: () => ['image', 'character', 'background', 'video', 'audio'] },
+  external: { type: Boolean, default: false },
+  currentCount: { type: Number, default: 0 },
+  compact: { type: Boolean, default: false },
+})
+const emit = defineEmits(['add'])
+
+const store = useReferenceTransferStore()
+const slots = ref([]) // external=false일 때 이 패널이 직접 표시하는 슬롯
+const pickerOpen = ref(false)
+const pickerLoading = ref(false)
+const query = ref('')
+const kindFilter = ref('all')
+const picked = ref(new Set())
+
+const catalog = createLibraryCatalog().assets
+const kindChips = computed(() => [
+  { id: 'all', label: '전체' },
+  { id: 'image', label: '이미지' },
+  { id: 'character', label: '캐릭터' },
+  { id: 'background', label: '배경' },
+  { id: 'video', label: '영상' },
+  { id: 'audio', label: '오디오' },
+].filter(c => c.id === 'all' || props.accept.includes(c.id)))
+const pickerItems = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  return catalog.filter(a =>
+    props.accept.includes(a.kind)
+    && (kindFilter.value === 'all' || a.kind === kindFilter.value)
+    && (!q || `${a.name} ${a.project} ${a.type} ${a.origin}`.toLowerCase().includes(q)))
+})
+const totalCount = computed(() => (props.external ? props.currentCount : slots.value.length))
+const overLimit = computed(() => props.limit > 0 && totalCount.value > props.limit)
+const limitText = computed(() => props.limit > 0 ? `이 모델은 ${props.limit}개까지 쓸 수 있어요` : '쓸 에셋을 골라주세요')
+const confirmText = computed(() => `${picked.value.size}개 가져오기`)
+
+function deliver(list, { silent = false } = {}) {
+  if (!list.length) return
+  if (props.external) {
+    emit('add', list)
+  } else {
+    const seen = new Set(slots.value.map(a => a.id))
+    slots.value = [...slots.value, ...list.filter(a => !seen.has(a.id))]
+  }
+  if (!silent) {
+    if (props.limit > 0 && totalCount.value + (props.external ? list.length : 0) > props.limit) {
+      toast('모델 한도를 넘어요. 넘은 레퍼런스는 비활성으로 남아요')
+    } else {
+      toast.success('라이브러리 에셋을 레퍼런스에 넣었어요')
+    }
+  }
+}
+
+onMounted(() => {
+  // 라이브러리에서 넘어온 에셋을 슬롯에 꽂는다.
+  const pending = store.consume(props.target)
+  if (pending.length) deliver(pending)
+})
+
+const pickerRef = ref(null)
+function openPicker() {
+  pickerOpen.value = true
+  nextTick(() => pickerRef.value?.querySelector('input[type="search"]')?.focus())
+  picked.value = new Set()
+  query.value = ''
+  kindFilter.value = 'all'
+  pickerLoading.value = true
+  setTimeout(() => { pickerLoading.value = false }, 550)
+}
+function togglePick(item) {
+  const next = new Set(picked.value)
+  next.has(item.id) ? next.delete(item.id) : next.add(item.id)
+  picked.value = next
+}
+function confirmPick() {
+  const list = catalog.filter(a => picked.value.has(a.id))
+  pickerOpen.value = false
+  deliver(list)
+}
+function removeSlot(id) {
+  slots.value = slots.value.filter(a => a.id !== id)
+}
+// 슬롯 순서 = 프롬프트 참조 순서(@Image1·@Video1…). 끌어서/방향키로 바꾼다.
+const slotTags = computed(() => referenceTags(slots.value, a => a.kind))
+const slotOrderText = computed(() => slots.value.map((a, i) => `${slotTags.value[i]} ${a.name}`).join(' · '))
+const reorder = useReferenceReorder({
+  items: () => slots.value,
+  setItems: list => { slots.value = list },
+  label: (asset, i, list) => `${asset.name} ${referenceTags(list, a => a.kind)[i]}`,
+})
+function onPickerKey(e) {
+  if (e.key === 'Escape') pickerOpen.value = false
+}
+</script>
+
+<template>
+  <div class="library-ref-panel">
+    <div v-if="!external && slots.length" class="mb-2 flex flex-wrap gap-2">
+      <div
+        v-for="(asset, i) in slots" :key="asset.id" v-bind="reorder.bind(asset, i)"
+        tabindex="0" :aria-label="`${slotTags[i]} ${asset.name}, 전체 ${slots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`"
+        class="relative w-[124px] shrink-0 rounded-xl border border-(--x-border) bg-(--x-card-muted) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        :class="limit > 0 && i >= limit ? 'opacity-40 grayscale' : ''"
+      >
+        <div class="relative aspect-video overflow-hidden bg-(--x-elevated)">
+          <img :src="asset.thumb" :alt="asset.name" class="h-full w-full object-cover">
+          <span v-if="asset.kind === 'video'" class="absolute inset-0 flex items-center justify-center text-white"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/55"><Play :size="13" /></span></span>
+          <span class="absolute bottom-1 left-1 rounded bg-black/70 px-1 py-px text-[10px] font-semibold text-white">{{ asset.type }}</span>
+          <span class="absolute left-1 top-1 rounded bg-(--x-brand) px-1 py-px text-[10px] font-bold text-black">{{ slotTags[i] }}</span>
+          <span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute bottom-1 right-1 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white"><GripVertical :size="13" /></span>
+        </div>
+        <div class="p-1.5">
+          <p class="truncate text-[11px] font-semibold text-(--x-text)" :title="asset.name">{{ asset.name }}</p>
+          <p class="mt-0.5 flex items-center gap-1 whitespace-nowrap"><span class="shrink-0 text-[9px] text-(--x-text-3)">만든 도구</span><span class="truncate rounded bg-white/[0.06] px-1 py-px text-[9px] font-semibold text-(--x-text-soft)">{{ asset.origin }}</span></p>
+        </div>
+        <button type="button" data-ref-nodrag :aria-label="`${asset.name} 빼기`" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="removeSlot(asset.id)"><X :size="12" /></button>
+      </div>
+    </div>
+    <p v-if="!external && slots.length > 1" class="mb-2 text-[11px] leading-relaxed text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트 순서: <span class="font-semibold text-(--x-text)">{{ slotOrderText }}</span></p>
+    <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
+    <p v-if="overLimit" class="mb-2 text-[12px] font-semibold text-(--x-error-soft)">모델 한도를 넘어요. 넘은 레퍼런스는 비활성으로 남아요</p>
+    <button
+      type="button"
+      class="flex h-11 items-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-brand)/50 bg-(--x-brand)/10 px-3.5 text-[13px] font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+      :class="compact ? 'w-full justify-center' : ''"
+      @click="openPicker"
+    >
+      <FolderOpen :size="15" />라이브러리에서 가져오기
+    </button>
+
+    <!-- 가져오기 피커: 라이브러리와 같은 검색·종류 필터·그리드 -->
+    <div v-if="pickerOpen" class="x-scrim fixed inset-0 z-[90] flex items-end justify-center bg-black/65 p-3 sm:items-center" @click.self="pickerOpen = false" @keydown="onPickerKey">
+      <div ref="pickerRef" role="dialog" aria-modal="true" aria-label="라이브러리에서 가져오기" class="x-modal flex max-h-[86dvh] w-full max-w-[680px] flex-col rounded-2xl border border-(--x-border) bg-(--x-card) shadow-2xl">
+        <div class="flex items-center gap-2 px-4 pb-2 pt-4">
+          <div class="min-w-0 flex-1">
+            <p class="text-[15px] font-bold text-(--x-text)">라이브러리에서 가져오기</p>
+            <p class="mt-0.5 text-[12px] text-(--x-text-3)">{{ limitText }}</p>
+          </div>
+          <button type="button" aria-label="닫기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false"><X :size="18" /></button>
+        </div>
+        <div class="px-4">
+          <label class="relative block">
+            <Search :size="16" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-(--x-text-3)" />
+            <input v-model="query" type="search" placeholder="이름·프로젝트로 찾기" aria-label="이름·프로젝트로 찾기" style="padding-left:40px" class="h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) pr-4 text-sm text-(--x-text) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
+          </label>
+          <div class="mt-2.5 flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="종류 필터">
+            <button
+              v-for="chip in kindChips" :key="chip.id" type="button" :aria-pressed="kindFilter === chip.id"
+              class="flex h-11 shrink-0 items-center rounded-full border px-3.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+              :class="kindFilter === chip.id ? 'border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand)' : 'border-(--x-border) bg-(--x-elevated) text-(--x-text-soft) hover:bg-(--x-hover)'"
+              @click="kindFilter = chip.id"
+            >{{ chip.label }}</button>
+          </div>
+        </div>
+        <div class="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+          <div v-if="pickerLoading" class="picker-skeleton" role="status" aria-label="라이브러리 불러오는 중">
+            <span class="sr-only">라이브러리 불러오는 중</span>
+            <div v-for="n in 8" :key="n" class="picker-skeleton-card"><div class="picker-skeleton-thumb" /><div class="picker-skeleton-line" /></div>
+          </div>
+          <div v-else-if="pickerItems.length" class="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+            <button
+              v-for="item in pickerItems" :key="item.id" type="button" :aria-pressed="picked.has(item.id)"
+              class="overflow-hidden rounded-xl border bg-(--x-card-muted) text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+              :class="picked.has(item.id) ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border) hover:border-(--x-border-strong)'"
+              @click="togglePick(item)"
+            >
+              <span class="relative block aspect-video overflow-hidden bg-(--x-elevated)">
+                <img :src="item.thumb" :alt="item.name" class="h-full w-full object-cover" loading="lazy">
+                <span v-if="picked.has(item.id)" class="absolute left-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-brand) text-black"><Check :size="15" stroke-width="3" /></span>
+                <span class="absolute bottom-1.5 left-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-semibold text-white">{{ item.type }}</span>
+              </span>
+              <span class="block p-2">
+                <span class="block truncate text-[12px] font-semibold text-(--x-text)">{{ item.name }}</span>
+                <span class="mt-0.5 block truncate text-[10px] text-(--x-text-3)"><span>{{ item.project }}</span><span> · </span><span>{{ item.origin }}</span></span>
+              </span>
+            </button>
+          </div>
+          <p v-else class="py-14 text-center text-[13px] text-(--x-text-3)">검색 결과가 없어요</p>
+        </div>
+        <div class="flex items-center gap-2 border-t border-(--x-chip) p-3">
+          <span class="px-1 text-[13px] font-bold text-(--x-text)"><span>{{ picked.size }}</span><span>개 선택됨</span></span>
+          <span class="flex-1" />
+          <button type="button" class="flex h-11 items-center rounded-xl border border-(--x-border) px-4 text-[13px] font-semibold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false">취소</button>
+          <button type="button" :disabled="!picked.size" class="flex h-11 items-center rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40" @click="confirmPick">{{ confirmText }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.picker-skeleton { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
+.picker-skeleton-card { overflow:hidden; border:1px solid var(--x-border); border-radius:12px; background:var(--x-card-muted); padding-bottom:10px; }
+.picker-skeleton-thumb,.picker-skeleton-line { background:linear-gradient(100deg,var(--x-elevated) 40%,var(--x-border) 50%,var(--x-elevated) 60%); background-size:200% 100%; animation:picker-skeleton-shimmer 1.2s ease-in-out infinite; }
+.picker-skeleton-thumb { aspect-ratio:16/9; }
+.picker-skeleton-line { height:11px; margin:12px 10px 0; border-radius:6px; width:70%; }
+@keyframes picker-skeleton-shimmer { from { background-position:120% 0; } to { background-position:-80% 0; } }
+@media (prefers-reduced-motion: reduce) { .picker-skeleton-thumb,.picker-skeleton-line { animation:none; } }
+</style>

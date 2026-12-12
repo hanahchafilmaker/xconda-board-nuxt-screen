@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@nuxt/ui";
 @import "tw-animate-css";
 @import "shadcn-vue/tailwind.css";
 
@@ -115,6 +116,12 @@
 }
 
 @layer base {
+  /* 다크 고정 앱: 스크롤바·폼 컨트롤·자동완성 등 UA 위젯도 다크로.
+     theme-color 메타(nuxt.config head, #0a0a0b)와 쌍으로 모바일 브라우저 크롬 색 통일. */
+  html {
+    color-scheme: dark;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
@@ -129,4 +136,291 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* ---- Xconda 디자인 토큰 정본 (2026-12-12 Cha "통일해") ----
+ * 색·라운드·그림자·타이포의 단일 정본. 화면 코드는 하드코딩 hex 대신
+ * 이 변수(bg-(--x-card) / var(--x-border) 등)를 쓴다.
+ * 감사·교체: ~/workspace/ui-preview-rebuild/design-token-unify.py
+ * 규칙: 간격 4px 배수, 라운드 6/10/16/999, 아이콘 Lucide 18px·stroke 2(main.css),
+ * 버튼 위계 = 주요 노랑(--x-brand)+--x-on-brand / 보조 --x-elevated+--x-border-strong
+ * 테두리 / 텍스트 버튼 투명+--x-text-2. */
+.dark {
+  --x-brand: #fdcb1d;
+  --x-brand-hover: #ffd83d;
+  --x-on-brand: #111111;
+  --x-bg: #0a0a0b;
+  --x-panel: #0e0e0f;
+  --x-card: #161618;
+  --x-card-muted: #141416;
+  --x-elevated: #1c1c1f;
+  --x-chip: #232326;
+  --x-hover: #26262a;
+  --x-border: #2a2a2e;
+  --x-border-strong: #3a3a42;
+  --x-text: #ececee;
+  --x-text-strong: #f3f3f1;
+  --x-text-soft: #d8d8dc;
+  --x-text-2: #a3a3a9;
+  --x-text-3: #9a9aa2;
+  --x-text-dim: #77777d;
+  --x-disabled: #55555c;
+  --x-error: #ff5a4f;
+  --x-error-soft: #ff8a7a;
+  --x-error-bg: #2a1616;
+  --x-success: #4ade80;
+  --x-warning: #f5a623;
+  --x-warning-soft: #f5c66b;
+  --x-warning-bg: #3a3416;
+  --x-link: #8ec5ff;
+  /* 블로킹 타임라인 트랙 색 (구 하드코딩 #4f6b57/#3f7fc1 편입) */
+  --x-track-camera: #4f6b57;
+  --x-track-actor: #3f7fc1;
+  /* 도구별 지배 색 (dominant hue) + 에너지 색 — 구글 AI 아이덴티티 원칙:
+     도구마다 대표 색 하나, 밝아질수록 이웃 색조로 이동(hue-shift)한 에너지 색과 쌍.
+     카드 호버/포커스 글로우는 main.css .tool-icon 규칙 참조. */
+  --x-tool-flex: #fdcb1d;        --x-tool-flex-energy: #edf556;
+  --x-tool-blocking: #fb9e60;    --x-tool-blocking-energy: #f8da96;
+  --x-tool-turn: #32cef5;        --x-tool-turn-energy: #6aadf1;
+  --x-tool-character: #f8aad4;   --x-tool-character-energy: #f8c9d4;
+  --x-tool-image-gen: #d0b9f8;   --x-tool-image-gen-energy: #e8c9f7;
+  --x-tool-directors-cut: #fc738e;      --x-tool-directors-cut-energy: #f9b1a9;
+  --x-tool-art-director: #f185f4;       --x-tool-art-director-energy: #f5b7e5;
+  --x-tool-scenesnap: #6febd3;          --x-tool-scenesnap-energy: #a1e5ed;
+  --x-tool-youtube-ref: #ff756b;        --x-tool-youtube-ref-energy: #fbc3a2;
+  --x-tool-directors-sequence: #afb9fe; --x-tool-directors-sequence-energy: #cec5fc;
+  --x-tool-face-swap: #fec686;   --x-tool-face-swap-energy: #fbf1bb;
+  --x-tool-expression: #c8f47b;  --x-tool-expression-energy: #c5f4ae;
+  --x-tool-clothswap: #7ec9fb;   --x-tool-clothswap-energy: #b3c8f9;
+  --x-tool-upscale: #86e9bb;     --x-tool-upscale-energy: #b5ede4;
+  --x-tool-bg-remove: #c6cfdd;   --x-tool-bg-remove-energy: #dadce7;
+  --x-tool-cinegrade: #fbba37;   --x-tool-cinegrade-energy: #f6f16f;
+  --x-tool-blender: #d189fa;     --x-tool-blender-energy: #f5bdf9;
+  --x-tool-auto-angle: #62e9f8;  --x-tool-auto-angle-energy: #98d0f6;
+  --x-tool-spinangle: #68e38d;   --x-tool-spinangle-energy: #98e6c7;
+  --x-tool-arrow-view: #f1f65a;  --x-tool-arrow-view-energy: #d3f490;
+  --x-tool-video-gen: #759dfa;   --x-tool-video-gen-energy: #aaaaf8;
+  --x-tool-lip-sync: #f490e0;    --x-tool-lip-sync-energy: #f6c1db;
+  --x-tool-seedaudio: #74dc78;   --x-tool-seedaudio-energy: #a2e2b7;
+  --x-white: #ffffff;
+  --x-black: #000000;
+  --x-radius-sm: 6px;
+  --x-radius-md: 10px;
+  --x-radius-lg: 16px;
+  --x-radius-pill: 999px;
+  --x-shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.55);
+  /* 모션 토큰 (Emil Kowalski / Vercel Geist / Impeccable 기준, 2026-12-12)
+   * - ease-out: 등장·호버·프레스 등 "반응" 모션 기본값. 빠르게 시작해 부드럽게 안착.
+   * - ease-in-out: 화면 안에서 위치가 바뀌는 이동(탭 인디케이터, 레이아웃 이동).
+   * - ease-drawer: 드로어/시트 전용(iOS풍 감속). 모달·팝오버 등장에도 사용 가능.
+   * - ease-in(느리게 시작)은 UI에서 쓰지 않는다 — 반응이 굼떠 보인다.
+   * 지속시간: press 120ms(누름 피드백) / popover 180ms(툴팁·메뉴·팝오버) /
+   * modal 260ms(모달·드로어). UI 모션은 300ms를 넘기지 않는 것을 원칙으로 한다.
+   * Tailwind 유틸리티로도 노출: ease-x-out / ease-x-in-out / ease-x-drawer (아래 @theme).
+   * 사용 예: transition: transform var(--x-dur-press) var(--x-ease-out);
+   *
+   * 형태 가이드 (토큰 주석, 일괄 리팩터 아님):
+   * - 동심 라운드(concentric radius): 안쪽 요소 라운드 = 바깥 라운드 - 패딩.
+   *   예) 카드 radius 16px + 패딩 8px → 안쪽 썸네일/버튼 radius 8px.
+   *   안팎 라운드가 같으면 모서리 간격이 불균일해 보인다.
+   * - 테두리보다 그림자(shadow-over-border): 떠 있는 표면(카드·팝오버·모달)은
+   *   1px border 대신 겹친 box-shadow(옅은 링 + 확산 그림자)로 경계를 만든다.
+   *   다크에서는 inset 0 0 0 1px oklch(1 0 0 / 0.08) 링이 border보다 자연스럽다.
+   *   단, 입력 필드·구분선처럼 경계 자체가 정보인 곳은 border 유지. */
+  --x-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --x-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --x-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --x-dur-press: 120ms;
+  --x-dur-popover: 180ms;
+  --x-dur-modal: 260ms;
+  --x-font: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --x-text-xs: 12px;
+  --x-text-sm: 13px;
+  --x-text-base: 15px;
+  --x-text-lg: 18px;
+  --x-text-xl: 22px;
+  --x-text-2xl: 30px;
+
+  /* shadcn 변수 -> 정본 매핑 */
+  --background: var(--x-bg);
+  --foreground: var(--x-text);
+  --card: var(--x-card);
+  --card-foreground: var(--x-text);
+  --popover: var(--x-elevated);
+  --popover-foreground: var(--x-text);
+  --primary: var(--x-brand);
+  --primary-foreground: var(--x-on-brand);
+  --secondary: var(--x-chip);
+  --secondary-foreground: var(--x-text);
+  --muted: var(--x-card-muted);
+  --muted-foreground: var(--x-text-2);
+  --accent: var(--x-hover);
+  --accent-foreground: var(--x-text);
+  --destructive: var(--x-error);
+  --border: var(--x-border);
+  --input: var(--x-border-strong);
+  --ring: var(--x-brand);
+  --sidebar: var(--x-panel);
+  --sidebar-foreground: var(--x-text);
+  --sidebar-primary: var(--x-brand);
+  --sidebar-primary-foreground: var(--x-on-brand);
+  --sidebar-accent: var(--x-hover);
+  --sidebar-accent-foreground: var(--x-text);
+  --sidebar-border: var(--x-border);
+  --sidebar-ring: var(--x-brand);
+
+  /* Nuxt UI 변수 -> 정본 매핑 */
+  --ui-primary: var(--x-brand);
+  --ui-bg: var(--x-bg);
+  --ui-bg-muted: var(--x-card-muted);
+  --ui-bg-elevated: var(--x-elevated);
+  --ui-bg-accented: var(--x-hover);
+  --ui-border: var(--x-border);
+  --ui-border-muted: var(--x-chip);
+  --ui-border-accented: var(--x-border-strong);
+  --ui-text: var(--x-text);
+  --ui-text-muted: var(--x-text-2);
+  --ui-text-dimmed: var(--x-text-3);
+  --ui-radius: var(--x-radius-md);
+}
+
+/* 정본 토큰을 Tailwind 유틸리티로도 노출 (bg-x-card, text-x-text-2, border-x-border 등) */
+@theme inline {
+  --color-x-brand: var(--x-brand);
+  --color-x-brand-hover: var(--x-brand-hover);
+  --color-x-on-brand: var(--x-on-brand);
+  --color-x-bg: var(--x-bg);
+  --color-x-panel: var(--x-panel);
+  --color-x-card: var(--x-card);
+  --color-x-card-muted: var(--x-card-muted);
+  --color-x-elevated: var(--x-elevated);
+  --color-x-chip: var(--x-chip);
+  --color-x-hover: var(--x-hover);
+  --color-x-border: var(--x-border);
+  --color-x-border-strong: var(--x-border-strong);
+  --color-x-text: var(--x-text);
+  --color-x-text-strong: var(--x-text-strong);
+  --color-x-text-soft: var(--x-text-soft);
+  --color-x-text-2: var(--x-text-2);
+  --color-x-text-3: var(--x-text-3);
+  --color-x-text-dim: var(--x-text-dim);
+  --color-x-disabled: var(--x-disabled);
+  --color-x-error: var(--x-error);
+  --color-x-error-soft: var(--x-error-soft);
+  --color-x-error-bg: var(--x-error-bg);
+  --color-x-success: var(--x-success);
+  --color-x-warning: var(--x-warning);
+  --color-x-warning-soft: var(--x-warning-soft);
+  --color-x-warning-bg: var(--x-warning-bg);
+  --color-x-link: var(--x-link);
+}
+
+/* shadcn --color-primary(var(--primary), 다크에서 흰색)와 Nuxt UI primary가
+   같은 Tailwind 테마 변수명을 두고 충돌해 UButton/USlider가 흰색으로 나옴.
+   기본 variant 버튼 실사용이 2건뿐(둘 다 bg 직접 지정)이라 primary를 브랜드 노랑으로 통일. */
+@theme inline {
+  --color-primary: var(--ui-primary);
+}
+
+/* 모션 이징 토큰을 Tailwind 유틸리티로 노출 (ease-x-out 등) */
+@theme inline {
+  --ease-x-out: var(--x-ease-out);
+  --ease-x-in-out: var(--x-ease-in-out);
+  --ease-x-drawer: var(--x-ease-drawer);
+}
+
+/* ---- 정보 위계·정렬 통일 (2026-12-12 Cha "전체적으로 정렬 안맞고 정보 위계도 안맞음") ----
+ * 타입 스케일 (토큰 --x-text-* 12/13/15/18/22/30 위에 역할 고정):
+ *   .x-display 36/800 히어로·랜딩 전용 (일반 화면 제목에 쓰지 않음)
+ *   .x-h1      28/700 화면 제목 (기기 공통, 한 화면 1개)
+ *   .x-h2      20/700 큰 섹션 제목
+ *   .x-h3      16/700 섹션·카드 제목
+ *   .x-eyebrow 12/700 브랜드 눈썹 라벨 (제목 위 섹션 표시)
+ *   .x-subtitle 15/400 text-2 제목 아래 설명 한 줄
+ *   .x-body    15/400 본문 / .x-body-sm 13/400 조밀한 본문·목록
+ *   .x-label   12/600 text-2 폼·그룹 라벨
+ *   .x-aux     12/400 text-3 보조 설명·메타 — 본문성 텍스트 하한 12px
+ *   .x-badge   11/600 뱃지·칩 전용 하한 (11px는 여기만 허용)
+ * 색 단계: 제목 text-strong > 본문 text > 부제 text-2 > 보조 text-3.
+ *   text-dim/disabled는 비활성·장식 전용, 읽어야 하는 보조 텍스트에 쓰지 않음.
+ * 간격 리듬 (4px 그리드):
+ *   페이지 좌우 여백 PC 40 / 태블릿 28 / 모바일 20 (.x-page-*)
+ *   섹션 간격 48 (.x-section), 작은 섹션 32 (.x-section-sm)
+ *   카드 패딩 20 (.x-card-pad) / 큰 카드 24 (.x-card-pad-lg)
+ *   제목→부제 8, 제목 블록→본문 24~32, 카드 내부 요소 8/12
+ * 액션 위계: 노랑 primary는 화면 영역당 1개 (.x-btn-primary).
+ *   나머지는 .x-btn-secondary(elevated+테두리) / .x-btn-ghost(투명+text-2).
+ *   선택 상태(탭·토글·단계 표시)의 노랑은 primary가 아니라 상태 표시로 구분.
+ *   주의: shadcn Button은 variant 유틸리티(bg-primary 등)가 components 레이어의
+ *   .x-btn-*를 덮으므로, Button에는 variant 지정 + bg 유틸리티를 함께 써야 한다.
+ * 적용: 대표 화면(홈·스튜디오·이미지·영상·프로젝트·요금·Flex·워크스페이스·모바일)
+ *   제목/부제/보조/페이지 여백부터 이 클래스로 교체. 전 화면 일괄 교체는 별도 결정. */
+.dark {
+  /* 드라마틱 폴리시 (2026-12-12 Cha "드라마틱하게 좋아지면 좋겠어"):
+     섹션 48·페이지 PC40/TA28/MO20·카드 20/24로 여백 리듬을 크게 벌림 */
+  --x-space-section: 48px;
+  --x-space-section-sm: 32px;
+  --x-page-pad-pc: 40px;
+  --x-page-pad-ta: 28px;
+  --x-page-pad-mo: 20px;
+  --x-card-pad: 20px;
+  --x-card-pad-lg: 24px;
+}
+
+@layer components {
+  /* nextlevelbuilder/ui-ux-pro-max-skill(MIT) 규칙 중 현재 위계 체계에 맞는 것만
+   * 의역해 반영 (2026-12-12, 스킬 자체는 설치하지 않음):
+   * - visual-hierarchy/weight-hierarchy: 크기·간격·대비·굵기로 위계, 색만으로 구분 금지
+   *   (위 타입 스케일·색 단계·primary 1개 규칙이 이미 이 원칙 — 유지)
+   * - heading-line-balance: 짧은 제목은 균형 줄바꿈으로 고아 단어 방지.
+   *   h 태그 기본값(main.css)과 별개로 클래스 자체에 붙여 div/p 제목도 동일하게.
+   * - compact-label-overflow: 뱃지·칩 라벨은 줄바꿈/잘림 없이 한 줄 유지,
+   *   모음은 라벨을 줄이기 전에 행을 접는다(flex-wrap은 화면 쪽 책임).
+   * - long-token-wrapping: 보조 텍스트의 긴 모델명·경로·URL은 넘칠 때만 끊는다
+   *   (한국어 산문 word-break: keep-all은 main.css body 규칙 유지).
+   * - whitespace-balance: 첫 섹션 위 고아 간격 제거(아래 :first-child).
+   * 채택 안 함: 본문 16px 일괄(15px 한국어 조밀 앱 스케일과 충돌),
+   *   터치 44px 전역 강제(버튼 감사와 중복·조밀 툴바 파괴), 디자인 시스템
+   *   생성기 팔레트/폰트 교체(브랜드 #fdcb1d·Noto Sans KR 정본 유지). */
+  .x-display { font-size: 36px; line-height: 1.2; font-weight: 800; letter-spacing: -0.8px; color: var(--x-text-strong); text-wrap: balance; }
+  .x-h1 { font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -0.6px; color: var(--x-text-strong); text-wrap: balance; }
+  .x-h2 { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.4px; color: var(--x-text-strong); text-wrap: balance; }
+  .x-h3 { font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: -0.2px; color: var(--x-text-strong); text-wrap: balance; }
+  .x-subtitle { font-size: var(--x-text-base); line-height: 1.6; font-weight: 400; color: var(--x-text-2); text-wrap: pretty; }
+  .x-body { font-size: var(--x-text-base); line-height: 1.6; font-weight: 400; color: var(--x-text); text-wrap: pretty; }
+  .x-body-sm { font-size: var(--x-text-sm); line-height: 1.5; font-weight: 400; color: var(--x-text); text-wrap: pretty; }
+  .x-label { display: block; font-size: var(--x-text-xs); line-height: 1.4; font-weight: 700; letter-spacing: 0.02em; color: var(--x-text-2); }
+  .x-aux { font-size: var(--x-text-xs); line-height: 1.55; font-weight: 400; color: color-mix(in srgb, var(--x-text-2) 55%, var(--x-text-3)); overflow-wrap: anywhere; }
+  .x-badge { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 11px; line-height: 1.35; font-weight: 600; }
+
+  /* 섹션 눈썹 라벨: 제목 위 작은 브랜드 라벨로 섹션 시작을 또렷하게 */
+  .x-eyebrow { font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; color: var(--x-brand); }
+  /* 섹션 헤더 행: 제목 왼쪽 정렬선 고정, 액션은 오른쪽 끝으로 */
+  .x-section-head { display: flex; align-items: baseline; gap: 12px; }
+  .x-section-head > :last-child:not(:first-child) { margin-left: auto; }
+
+  .x-page-pc { padding-left: var(--x-page-pad-pc); padding-right: var(--x-page-pad-pc); }
+  .x-page-ta { padding-left: var(--x-page-pad-ta); padding-right: var(--x-page-pad-ta); }
+  .x-page-mo { padding-left: var(--x-page-pad-mo); padding-right: var(--x-page-pad-mo); }
+  .x-section { margin-top: var(--x-space-section); }
+  .x-section-sm { margin-top: var(--x-space-section-sm); }
+  .x-section:first-child, .x-section-sm:first-child { margin-top: 0; }
+  .x-card-pad { padding: var(--x-card-pad); }
+  .x-card-pad-lg { padding: var(--x-card-pad-lg); }
+
+  .x-btn-primary { background: var(--x-brand); color: var(--x-on-brand); font-weight: 600; }
+  .x-btn-primary:hover { background: var(--x-brand-hover); }
+  .x-btn-secondary { background: var(--x-elevated); border: 1px solid var(--x-border-strong); color: var(--x-text); font-weight: 500; }
+  .x-btn-secondary:hover { background: var(--x-hover); }
+  .x-btn-ghost { background: transparent; color: var(--x-text-2); font-weight: 500; }
+  .x-btn-ghost:hover { background: var(--x-hover); color: var(--x-text); }
+}
+
+/* 제목 기본값: 클래스 없는 h1/h2/h3도 위계 스케일을 따르게 한다.
+ * @layer base라 화면의 Tailwind 유틸리티(text-[Npx] 등)가 항상 우선 —
+ * 명시 크기를 지운 곳부터 기본값이 적용되는 점진 정규화. */
+@layer base {
+  .screen h1 { font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -0.6px; color: var(--x-text-strong); }
+  .screen h2 { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.4px; color: var(--x-text-strong); }
+  .screen h3 { font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: -0.2px; color: var(--x-text-strong); }
 }

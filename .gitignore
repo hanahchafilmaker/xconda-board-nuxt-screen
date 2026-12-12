@@ -1,5 +1,8 @@
 node_modules
 .nuxt
 .output
+dist
 .env
 .DS_Store
+verify-shots/
+catalog/storybook-static/

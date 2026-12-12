@@ -1,99 +1,111 @@
 <!-- 08 모바일 · S-16 결과 카드 — source: parts/screens-mo-06-10.html — Figma 1208_대표공지_VIVE_AI, static mock UI (no logic, no API). Text kept exactly as designed. -->
+<script setup>
+import { ChevronDown, Folder, GraduationCap, House, Image as ImageIcon, Pencil, Play, Star, Clock, Download, Ellipsis, RotateCcw } from '@lucide/vue'
+import resultPoster from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg'
+// 프롬프트 복사: 파일 안에 보이는 프롬프트 문구를 클립보드에 복사.
+const promptText = "어두운 콘크리트 벽 앞, 남자가 오른손을 내밀고 손바닥 위에 작은 불씨가 피어오르는 첫 프"
+function copyPrompt() { navigator.clipboard?.writeText(promptText) }
+</script>
+
 <template>
-<section id="mo-08" class="screen" data-title="08 모바일 · S-16 결과 카드" style="background:#0e0e0f;color:#ececee;max-width:430px;margin:0 auto 32px;border:1px solid #2a2a2e;border-radius:8px;overflow:hidden">
-  <div style="background:#0a0a0b;font-family:'Noto Sans KR',sans-serif">
-    <header style="display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #2a2a2e">
-      <button type="button" aria-label="뒤로" style="flex:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#f3f3f1;font-size:22px;cursor:pointer">‹</button>
-      <span style="flex:1;font-size:15px;font-weight:800;color:#f3f3f1">최근 작업</span>
-      <button type="button" aria-label="사용법" style="flex:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#f3f3f1;font-size:18px;cursor:pointer">🎓</button>
-      <button type="button" style="flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:12px;background:#1c1c1f;color:#f3f3f1;font-size:13.5px;cursor:pointer"><strong>3,000</strong> 크레딧</button>
-    </header>
-    <div style="padding:10px 16px 16px">
-      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px" role="group" aria-label="필터">
-        <button type="button" aria-pressed="true" style="flex:none;height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:20px;background:#1c1c1f;color:#ffc629;font-size:13.5px;font-weight:700;cursor:pointer">전체</button>
-        <button type="button" aria-pressed="false" style="flex:none;height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:20px;background:#1c1c1f;color:#f3f3f1;font-size:13.5px;cursor:pointer">영상</button>
-        <button type="button" aria-pressed="false" style="flex:none;height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:20px;background:#1c1c1f;color:#f3f3f1;font-size:13.5px;cursor:pointer">이미지</button>
-        <button type="button" aria-pressed="false" style="flex:none;height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:20px;background:#1c1c1f;color:#f3f3f1;font-size:13.5px;cursor:pointer">Flex</button>
-        <button type="button" aria-pressed="false" style="flex:none;height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:20px;background:#1c1c1f;color:#f3f3f1;font-size:13.5px;cursor:pointer">Blocking</button>
-        <button type="button" aria-pressed="false" style="flex:none;height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:20px;background:#1c1c1f;color:#f3f3f1;font-size:13.5px;cursor:pointer">★ 즐겨찾기</button>
-      </div>
-      <article style="margin-top:12px;border:1px solid #2a2a2e;border-radius:14px;background:#1c1c1f;overflow:hidden">
-        <div class="img-ph" style="width:100%;height:200px;border-radius:0">영상 썸네일 · 16:9 · 5초 · Draft 480p</div>
-        <div style="padding:12px 14px 14px">
-          <div style="display:flex;align-items:center;gap:4px">
-            <strong style="flex:1;font-size:15px;color:#f3f3f1">영상_손_불덩이</strong>
-            <button type="button" aria-label="이름 바꾸기" style="width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#f3f3f1;font-size:17px;cursor:pointer">✎</button>
-            <button type="button" aria-label="즐겨찾기" style="width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#f3f3f1;font-size:17px;cursor:pointer">☆</button>
-            <button type="button" aria-label="더보기" style="width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#f3f3f1;font-size:17px;cursor:pointer">⋯</button>
-          </div>
-          <p style="margin:8px 0 0;font-size:12px;color:#a3a3a9">Seedance 2.5 · 레퍼런스 · 16:9 · 5초 · 소리</p>
-          <p style="margin:4px 0 0;font-size:12px;color:#a3a3a9">Draft 480p · 1080p 전환 D-12</p>
-          <p style="margin:4px 0 0;font-size:12px;color:#a3a3a9">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p>
-          <div style="display:flex;gap:8px;margin-top:12px">
-            <button type="button" style="flex:1;height:48px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:14px;cursor:pointer">⬇ 다운로드</button>
-            <button type="button" style="flex:1;height:48px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;cursor:pointer"><span style="display:block;font-size:13.5px;font-weight:700">1080p 만들기</span><span style="display:block;margin-top:1px;font-size:11px;color:#a3a3a9">○○ 크레딧</span></button>
-          </div>
-          <button type="button" style="width:100%;height:48px;margin-top:8px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:14px;cursor:pointer">이 설정으로 다시 만들기 <span style="color:#a3a3a9">▾</span></button>
-          <button type="button" style="width:100%;height:48px;margin-top:8px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:14px;cursor:pointer">◷ 생성 기록 보기</button>
-          <details style="margin-top:8px">
-            <summary style="height:32px;line-height:32px;font-size:13.5px;color:#f3f3f1;cursor:pointer">생성 정보 보기</summary>
-            <p style="margin:6px 0 0;font-size:12.5px;line-height:1.6;color:#a3a3a9">Seedance 2.5 · 레퍼런스 · 16:9 · 480p · 5초 · 소리 켜짐 · ○</p>
-            <p style="margin:10px 0 0;padding:10px 12px;border:1px solid #2a2a2e;border-radius:10px;background:#141416;font-size:12.5px;line-height:1.6;color:#d8d8dc">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
-            <div class="img-ph" style="width:52px;height:52px;margin-top:10px">참조 이미지</div>
-          </details>
-        </div>
-      </article>
-      <article style="margin-top:12px;border:1px solid #2a2a2e;border-radius:14px;background:#1c1c1f;overflow:hidden">
-        <div class="img-ph" style="width:100%;height:200px;border-radius:0">이미지 썸네일 · 2K · 1장</div>
-        <div style="padding:12px 14px 14px">
-          <div style="display:flex;align-items:baseline">
-            <strong style="flex:1;font-size:15px;color:#f3f3f1">이미지_손_첫프레임</strong>
-            <span style="font-size:12px;color:#a3a3a9">2K · 1장</span>
-          </div>
-          <div style="display:flex;gap:8px;margin-top:10px">
-            <button type="button" style="flex:1;height:40px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">정보</button>
-            <button type="button" style="flex:1;height:40px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">편집</button>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
-            <span style="padding:5px 12px;border:1px solid #2a2a2e;border-radius:8px;background:#141416;font-size:12px;color:#f3f3f1">Seedream 5.5</span>
-            <span style="padding:5px 12px;border:1px solid #2a2a2e;border-radius:8px;background:#141416;font-size:12px;color:#f3f3f1">16:9</span>
-            <span style="padding:5px 12px;border:1px solid #2a2a2e;border-radius:8px;background:#141416;font-size:12px;color:#f3f3f1">2K</span>
-            <span style="padding:5px 12px;border:1px solid #2a2a2e;border-radius:8px;background:#141416;font-size:12px;color:#f3f3f1">1장</span>
-          </div>
-          <p style="margin:12px 0 0;font-size:12.5px;line-height:1.6;color:#d8d8dc">어두운 콘크리트 벽 앞, 남자가 오른손을 내밀고 손바닥 위에 작은 불씨가 피어오르는 첫 프</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
-            <button type="button" style="height:40px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">▶ 이 이미지로 영상</button>
-            <button type="button" style="height:40px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">이어서 ▾</button>
-            <button type="button" style="height:40px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">다운로드</button>
-            <button type="button" style="height:40px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">에셋으로 저장</button>
-            <button type="button" style="height:40px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">↻ 다시 실행</button>
-            <button type="button" style="height:40px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">프롬프트 복사</button>
-          </div>
-          <button type="button" style="width:100%;height:40px;margin-top:8px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">생성 기록 보기 →</button>
-        </div>
-      </article>
-      <div style="display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 15px;border:1px solid #2a2a2e;border-radius:14px;background:#1c1c1f">
-        <div style="flex:1;min-width:0">
-          <p style="margin:0;font-size:14px;font-weight:700;color:#f3f3f1">Flex Board · Xconda 광고 S#01</p>
-          <p style="margin:4px 0 0;font-size:12.5px;color:#a3a3a9">작업물 열기 → 기존 화면</p>
-        </div>
-        <button type="button" style="flex:none;width:51px;height:40px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">열기</button>
-      </div>
-      <div style="display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 15px;border:1px solid #2a2a2e;border-radius:14px;background:#1c1c1f">
-        <div style="flex:1;min-width:0">
-          <p style="margin:0;font-size:14px;font-weight:700;color:#f3f3f1">Blocking Board · S07 동선</p>
-          <p style="margin:4px 0 0;font-size:12.5px;color:#a3a3a9">작업물 열기 → 기존 화면</p>
-        </div>
-        <button type="button" style="flex:none;width:51px;height:40px;border:1px solid #2a2a2e;border-radius:12px;background:#141416;color:#f3f3f1;font-size:13.5px;cursor:pointer">열기</button>
-      </div>
-    </div>
-    <nav aria-label="하단 메뉴" style="display:flex;border-top:1px solid #2a2a2e;padding:7px 2px">
-      <button type="button" style="flex:1;height:48px;border:0;background:transparent;color:#a3a3a9;font-size:12px;cursor:pointer"><span style="display:block;font-size:18px;line-height:1.3">▦</span>스튜디오</button>
-      <button type="button" style="flex:1;height:48px;border:0;background:transparent;color:#a3a3a9;font-size:12px;cursor:pointer"><span style="display:block;font-size:18px;line-height:1.3">▣</span>이미지</button>
-      <button type="button" style="flex:1;height:48px;border:0;background:transparent;color:#a3a3a9;font-size:12px;cursor:pointer"><span style="display:block;font-size:18px;line-height:1.3">▶</span>영상</button>
-      <button type="button" aria-current="page" style="flex:1;height:48px;border:0;background:transparent;color:#ffc629;font-size:12px;font-weight:700;cursor:pointer"><span style="display:block;font-size:18px;line-height:1.3">▤</span>프로젝트</button>
-      <button type="button" style="flex:1;height:48px;border:0;background:transparent;color:#a3a3a9;font-size:12px;cursor:pointer"><span style="display:block;font-size:18px;line-height:1.3">⋯</span>더보기</button>
-    </nav>
-  </div>
+<section id="mo-08" class="screen" data-title="08 모바일 · S-16 결과 카드" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<div class="bg-(--x-bg) font-['Noto_Sans_KR',sans-serif]">
+<header class="flex h-[69px] items-center gap-2 border-b border-(--x-border) px-3.5">
+<Button as="a" href="#mo-06" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[22px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)">‹</Button>
+<span class="ml-2 min-w-0 flex-1 whitespace-nowrap text-[15px] font-extrabold text-(--x-text-strong)">최근 작업</span>
+<Button as="a" href="#mo-15" variant="ghost" aria-label="사용법" class="h-11 w-11 shrink-0 rounded-xl px-0 text-lg text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)"><GraduationCap :size="18" /></Button>
+<Button as="a" href="#mo-12" variant="outline" class="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) px-[12px] text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">✦ 52,587</Button>
+</header>
+<div class="px-4 pb-4 pt-2.5">
+<div role="group" aria-label="필터" class="flex gap-1.5 overflow-x-auto pb-0.5">
+<Button as="a" href="#mo-08" variant="outline" aria-pressed="true" class="h-9 shrink-0 whitespace-nowrap rounded-full border-(--x-border) bg-(--x-elevated) px-[12px] text-[13.5px] font-bold text-(--x-brand) hover:bg-(--x-hover) hover:text-(--x-brand)">전체</Button>
+<Button as="a" href="#mo-08" variant="outline" aria-pressed="false" class="h-9 shrink-0 whitespace-nowrap rounded-full border-(--x-border) bg-(--x-elevated) px-[12px] text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">영상</Button>
+<Button as="a" href="#mo-08" variant="outline" aria-pressed="false" class="h-9 shrink-0 whitespace-nowrap rounded-full border-(--x-border) bg-(--x-elevated) px-[12px] text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">이미지</Button>
+<Button as="a" href="#mo-41" variant="outline" aria-pressed="false" class="h-9 shrink-0 whitespace-nowrap rounded-full border-(--x-border) bg-(--x-elevated) px-[12px] text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">Flex</Button>
+<Button as="a" href="#mo-42" variant="outline" aria-pressed="false" class="h-9 shrink-0 whitespace-nowrap rounded-full border-(--x-border) bg-(--x-elevated) px-[12px] text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">Blocking</Button>
+<Button as="a" href="#mo-08" variant="outline" aria-pressed="false" class="h-9 shrink-0 whitespace-nowrap rounded-full border-(--x-border) bg-(--x-elevated) px-[12px] text-[13.5px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)"><Star :size="15" aria-hidden="true" class="shrink-0" />즐겨찾기</Button>
+</div>
+<Card class="mt-3 gap-0 overflow-hidden rounded-(--x-radius-lg) border-(--x-border) bg-(--x-elevated) p-0 text-(--x-text) shadow-none">
+<VideoRangeEditor :poster="resultPoster" compact class="w-full" />
+<CardContent class="px-[16px] pb-3.5 pt-3">
+<div class="flex items-center gap-2">
+<CardTitle class="min-w-0 flex-1 whitespace-nowrap text-[15px] font-bold text-(--x-text-strong)">영상_손_불덩이</CardTitle>
+<Button as="a" href="#mo-08" variant="ghost" aria-label="이름 바꾸기" class="h-10 w-10 shrink-0 rounded-xl px-0 text-[17px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)"><Pencil :size="17" /></Button>
+<Button as="a" href="#mo-08" variant="ghost" aria-label="즐겨찾기" class="h-10 w-10 shrink-0 rounded-xl px-0 text-[17px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)"><Star :size="17" /></Button>
+<Button as="a" href="#mo-08" variant="ghost" aria-label="더보기" class="h-10 w-10 shrink-0 rounded-xl px-0 text-[17px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)"><Ellipsis :size="18" aria-hidden="true" class="mx-auto shrink-0" /></Button>
+</div>
+<p class="mb-0 mt-0 text-xs text-(--x-text-2)">Seedance 2.5 · 레퍼런스 · 16:9 · 5초 · 소리</p>
+<p class="mb-0 mt-0.5 text-xs text-(--x-text-2)">Draft 480p · 1080p 전환 D-12</p>
+<p class="mb-0 mt-0 text-xs text-(--x-text-2)">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p>
+<div class="mt-2.5 flex gap-2">
+<Button as="a" href="#mo-11" variant="outline" class="h-12 flex-1 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-sm text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)"><Download :size="16" aria-hidden="true" class="shrink-0" />다운로드</Button>
+<Button as="a" href="#mo-36" variant="outline" class="flex h-12 flex-1 flex-col gap-px whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)"><span class="block text-[13.5px] font-bold">1080p 만들기</span><span class="block text-[11px] text-(--x-text-2)">1,130 크레딧</span></Button>
+</div>
+<Button as="a" href="#mo-06" variant="outline" class="mt-2 h-12 w-full justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-sm text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">이 설정으로 다시 만들기 <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button>
+<Button as="a" href="#mo-11" variant="outline" class="mt-2 h-12 w-full justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-sm text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)"><Clock :size="16" aria-hidden="true" class="shrink-0" />생성 기록 보기</Button>
+<details class="mt-4">
+<summary class="h-8 cursor-pointer text-[13.5px] leading-8 text-(--x-text-strong)">생성 정보 보기</summary>
+<p class="mb-0 mt-0 text-[12.5px] leading-6 text-(--x-text-2)">Seedance 2.5 · 레퍼런스 · 16:9 · 480p · 5초 · 소리 켜짐</p>
+<p class="mb-0 mt-2.5 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) p-2.5 text-[12.5px] leading-6 text-(--x-text-soft)">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
+<img src="~/assets/img/1208/d7628ff5843fbaed2367b9511f610979c88ab072.jpg" alt="참조 이미지" class="mt-2.5 h-[52px] w-[52px] object-cover" loading="lazy">
+</details>
+</CardContent>
+</Card>
+<Card class="mt-3 gap-0 overflow-hidden rounded-(--x-radius-lg) border-(--x-border) bg-(--x-elevated) p-0 text-(--x-text) shadow-none">
+<img src="~/assets/img/1208/d7628ff5843fbaed2367b9511f610979c88ab072.jpg" alt="이미지 썸네일 · 2K · 1장" class="block h-[200px] w-full rounded-none object-cover" loading="lazy">
+<CardContent class="px-[16px] pb-3.5 pt-3">
+<div class="flex items-baseline">
+<CardTitle class="min-w-0 flex-1 whitespace-nowrap text-[15px] font-bold text-(--x-text-strong)">이미지_손_첫프레임</CardTitle>
+<span class="whitespace-nowrap text-xs text-(--x-text-2)">2K · 1장</span>
+</div>
+<div class="mt-[16px] flex gap-1 px-[4px]">
+<Button as="a" href="#mo-08" variant="outline" class="h-10 flex-1 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">정보</Button>
+<Button as="a" href="#mo-26" variant="outline" class="h-10 flex-1 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">편집</Button>
+</div>
+<div class="mt-5 flex flex-wrap gap-1.5">
+<span class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-3 py-[4px] text-xs text-(--x-text-strong)">Seedream 5.5</span>
+<span class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-3 py-[4px] text-xs text-(--x-text-strong)">16:9</span>
+<span class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-3 py-[4px] text-xs text-(--x-text-strong)">2K</span>
+<span class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-3 py-[4px] text-xs text-(--x-text-strong)">1장</span>
+</div>
+<p class="mb-0 mt-[4px] text-[12.5px] leading-6 text-(--x-text-soft)">어두운 콘크리트 벽 앞, 남자가 오른손을 내밀고 손바닥 위에 작은 불씨가 피어오르는 첫 프</p>
+<div class="mt-2.5 grid grid-cols-2 gap-2">
+<Button as="a" href="#mo-06" variant="outline" class="h-10 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">▶ 이 이미지로 영상</Button>
+<Button as="a" href="#mo-08" variant="outline" class="h-10 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">이어서 ▾</Button>
+<Button as="a" href="#mo-11" variant="outline" class="h-10 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">다운로드</Button>
+<Button as="a" href="#mo-11" variant="outline" class="h-10 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">에셋으로 저장</Button>
+<Button as="a" href="#mo-06" variant="outline" class="h-10 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</Button>
+<Button variant="outline" class="h-10 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)" @click="copyPrompt">프롬프트 복사</Button>
+</div>
+<Button as="a" href="#mo-11" variant="outline" class="mt-2 h-10 w-full justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">생성 기록 보기 →</Button>
+</CardContent>
+</Card>
+<Card class="mt-3 gap-0 rounded-(--x-radius-lg) border-(--x-border) bg-(--x-elevated) p-0 text-(--x-text) shadow-none">
+<CardContent class="flex items-center gap-3 px-[16px] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 whitespace-nowrap text-sm font-bold text-(--x-text-strong)">Flex Board · Xconda 광고 S#01</p>
+<p class="mb-0 mt-0 text-[12.5px] text-(--x-text-2)">작업물 열기 → 기존 화면</p>
+</div>
+<Button as="a" href="#mo-03" variant="outline" class="h-10 w-[51px] shrink-0 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) px-0 text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">열기</Button>
+</CardContent>
+</Card>
+<Card class="mt-3 gap-0 rounded-(--x-radius-lg) border-(--x-border) bg-(--x-elevated) p-0 text-(--x-text) shadow-none">
+<CardContent class="flex items-center gap-3 px-[16px] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 whitespace-nowrap text-sm font-bold text-(--x-text-strong)">Blocking Board · S07 동선</p>
+<p class="mb-0 mt-0 text-[12.5px] text-(--x-text-2)">작업물 열기 → 기존 화면</p>
+</div>
+<Button as="a" href="#mo-03" variant="outline" class="h-10 w-[51px] shrink-0 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) px-0 text-[13.5px] text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">열기</Button>
+</CardContent>
+</Card>
+</div>
+<nav aria-label="하단 메뉴" class="flex border-t border-(--x-border) px-0.5 py-[8px]">
+<Button as="a" href="#mo-03" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><House :size="18" /></span>스튜디오</Button>
+<Button as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><ImageIcon :size="18" /></span>이미지</Button>
+<Button as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><Play :size="18" /></span>영상</Button>
+<Button as="a" href="#mo-11" variant="ghost" aria-current="page" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-bold text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><span class="block text-lg leading-[1.3]"><Folder :size="18" /></span>프로젝트</Button>
+<Button as="a" href="#mo-14" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><Ellipsis :size="18" aria-hidden="true" class="mx-auto shrink-0" /></span>더보기</Button>
+</nav>
+</div>
 </section>
 </template>

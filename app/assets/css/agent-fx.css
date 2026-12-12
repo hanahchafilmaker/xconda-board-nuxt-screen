@@ -1,0 +1,68 @@
+/* 에이전트 상태·전환 효과 — UI 컴포넌트 사이트 검토(2026-12-12) 채택분.
+   - Border Beam(libraries.dev/beam, MIT): 개념만 가져와 CSS로 재구현.
+     테두리를 따라 빛이 도는 conic-gradient + @property 애니메이션.
+   - transitions.dev(무료 코어, 상업 사용 허용): number-pop / error-shake /
+     success-check 레시피 개념을 토큰 기준으로 재작성.
+   전부 transform/opacity만 움직이고, reduced-motion에서는 정지한다. */
+
+@property --x-beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* 동작 중인 요소 1~2개에만 쓸 것 (상시 남발 금지 — 시각 소음·repaint). */
+.x-beam { position: relative; isolation: isolate; }
+.x-beam::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--x-beam-angle),
+    transparent 0deg,
+    transparent 250deg,
+    color-mix(in srgb, var(--x-beam-color, var(--x-brand)) 35%, transparent) 300deg,
+    var(--x-beam-color, var(--x-brand)) 335deg,
+    var(--x-beam-hot, #fff7d6) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+  animation: x-beam-rotate 3.2s linear infinite;
+}
+@keyframes x-beam-rotate { to { --x-beam-angle: 360deg; } }
+
+/* 숫자 변경 팝 — 이벤트성 변경에만 (슬라이더 연속 변경에는 쓰지 않음). */
+.x-number-pop { display: inline-block; animation: x-number-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes x-number-pop {
+  0% { transform: translateY(4px) scale(0.96); opacity: 0.4; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* 오류 흔들림 — 제출 실패 요약에만. */
+.x-error-shake { animation: x-error-shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes x-error-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+/* 성공 체크 그리기 — SVG path에 적용. */
+.x-success-check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: x-success-draw 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+}
+@keyframes x-success-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .x-beam::before { animation: none; }
+  .x-number-pop, .x-error-shake { animation: none; }
+  .x-success-check path { animation: none; stroke-dashoffset: 0; }
+}

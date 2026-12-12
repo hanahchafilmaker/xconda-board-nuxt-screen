@@ -1,39 +1,53 @@
 <!-- 10 모바일 · 오디오 — source: parts/screens-mo-06-10.html — Figma 1208_대표공지_VIVE_AI, static mock UI (no logic, no API). Text kept exactly as designed. -->
+<script setup>
+import { ref } from 'vue'
+import { Folder, House, Image as ImageIcon, Play, Ellipsis } from '@lucide/vue'
+
+const audioKindOptions = [
+  { value: 'studio', label: '스튜디오' },
+  { value: 'voice', label: '보이스' },
+  { value: 'drama', label: '드라마' },
+  { value: 'template', label: '템플릿' },
+]
+const audioKind = ref('voice')
+const voiceOptions = [
+  { value: 'calm-male', label: '차분한 남성' },
+  { value: 'bright-female', label: '밝은 여성' },
+  { value: 'low-narration', label: '낮은 내레이션' },
+  { value: 'child', label: '아이' },
+]
+const voice = ref('calm-male')
+</script>
+
 <template>
-<section id="mo-10" class="screen" data-title="10 모바일 · 오디오" style="background:#0e0e0f;color:#ececee;max-width:430px;margin:0 auto 32px;border:1px solid #2a2a2e;border-radius:8px;overflow:hidden">
-  <div style="background:#0a0a0b;font-family:'Noto Sans KR',sans-serif">
-    <header style="display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #2a2a2e">
-      <button type="button" aria-label="뒤로" style="flex:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#f3f3f1;font-size:22px;cursor:pointer">‹</button>
-      <span style="flex:1;font-size:15px;font-weight:800;color:#f3f3f1">오디오</span>
-      <span style="flex:none;display:flex;align-items:center;gap:6px;height:32px;padding:0 13px;border:1px solid #2a2a2e;border-radius:12px;background:#1c1c1f;font-size:13.5px;color:#f3f3f1"><strong>3,000</strong> 크레딧</span>
-    </header>
-    <div style="padding:16px 16px 20px">
-      <p style="margin:0;font-size:16px;font-weight:700;color:#f3f3f1">SeedAudio</p>
-      <div role="tablist" aria-label="오디오 종류" style="display:flex;gap:4px;margin-top:12px;padding:5px;border:1px solid #2a2a2e;border-radius:12px;background:#18181b">
-        <button type="button" role="tab" aria-selected="false" style="flex:1;height:40px;border:0;border-radius:9px;background:transparent;color:#a9a9b0;font-size:12.5px;font-weight:700;cursor:pointer">스튜디오</button>
-        <button type="button" role="tab" aria-selected="true" style="flex:1;height:40px;border:0;border-radius:9px;background:#ffc629;color:#111;font-size:12.5px;font-weight:700;cursor:pointer">보이스</button>
-        <button type="button" role="tab" aria-selected="false" style="flex:1;height:40px;border:0;border-radius:9px;background:transparent;color:#a9a9b0;font-size:12.5px;font-weight:700;cursor:pointer">드라마</button>
-        <button type="button" role="tab" aria-selected="false" style="flex:1;height:40px;border:0;border-radius:9px;background:transparent;color:#a9a9b0;font-size:12.5px;font-weight:700;cursor:pointer">템플릿</button>
-      </div>
-      <p style="margin:20px 0 8px;font-size:14px;font-weight:700;color:#f3f3f1">읽을 글</p>
-      <textarea aria-label="읽을 글" rows="4" style="width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #2a2a2e;border-radius:12px;background:#1c1c1f;color:#f3f3f1;font-family:inherit;font-size:13.5px;line-height:1.5;resize:vertical">비가 그친 새벽, 경비실의 불은 아직 꺼지지 않았다.</textarea>
-      <p style="margin:20px 0 8px;font-size:14px;font-weight:700;color:#f3f3f1">목소리</p>
-      <div style="display:flex;gap:6px;flex-wrap:wrap" role="group" aria-label="목소리">
-        <button type="button" aria-pressed="true" style="height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:20px;background:#1c1c1f;color:#ffc629;font-size:13.5px;font-weight:700;cursor:pointer">차분한 남성</button>
-        <button type="button" aria-pressed="false" style="height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:20px;background:#1c1c1f;color:#f3f3f1;font-size:13.5px;cursor:pointer">밝은 여성</button>
-        <button type="button" aria-pressed="false" style="height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:20px;background:#1c1c1f;color:#f3f3f1;font-size:13.5px;cursor:pointer">낮은 내레이션</button>
-        <button type="button" aria-pressed="false" style="height:36px;padding:0 13px;border:1px solid #2a2a2e;border-radius:20px;background:#1c1c1f;color:#f3f3f1;font-size:13.5px;cursor:pointer">아이</button>
-      </div>
-      <button type="button" style="width:100%;height:48px;margin-top:20px;border:0;border-radius:14px;background:#ffc629;color:#111;font-size:15px;font-weight:700;cursor:pointer">만들기</button>
-      <button type="button" style="width:100%;height:48px;margin-top:10px;border:1px solid #2a2a2e;border-radius:14px;background:#1c1c1f;color:#f3f3f1;font-size:15px;cursor:pointer">영상 › 립싱크로 가기 →</button>
-    </div>
-    <nav aria-label="하단 메뉴" style="display:flex;border-top:1px solid #2a2a2e;padding:7px 2px">
-      <button type="button" style="flex:1;height:48px;border:0;background:transparent;color:#a3a3a9;font-size:12px;cursor:pointer"><span style="display:block;font-size:18px;line-height:1.3">▦</span>스튜디오</button>
-      <button type="button" style="flex:1;height:48px;border:0;background:transparent;color:#a3a3a9;font-size:12px;cursor:pointer"><span style="display:block;font-size:18px;line-height:1.3">▣</span>이미지</button>
-      <button type="button" style="flex:1;height:48px;border:0;background:transparent;color:#a3a3a9;font-size:12px;cursor:pointer"><span style="display:block;font-size:18px;line-height:1.3">▶</span>영상</button>
-      <button type="button" style="flex:1;height:48px;border:0;background:transparent;color:#a3a3a9;font-size:12px;cursor:pointer"><span style="display:block;font-size:18px;line-height:1.3">▤</span>프로젝트</button>
-      <button type="button" aria-current="page" style="flex:1;height:48px;border:0;background:transparent;color:#ffc629;font-size:12px;font-weight:700;cursor:pointer"><span style="display:block;font-size:18px;line-height:1.3">⋯</span>더보기</button>
-    </nav>
-  </div>
+<section id="mo-10" class="screen" data-title="10 모바일 · 오디오" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:8px;overflow:hidden">
+<div class="bg-(--x-bg) font-['Noto_Sans_KR',sans-serif]">
+<header class="flex h-[69px] items-center gap-2 border-b border-(--x-border) px-3.5">
+<Button as="a" href="#mo-10" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 rounded-xl px-0 text-[22px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)">‹</Button>
+<span class="ml-2 min-w-0 flex-1 whitespace-nowrap text-[15px] font-extrabold text-(--x-text-strong)">오디오</span>
+<span class="flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-border) bg-(--x-elevated) px-[12px] text-[13.5px] text-(--x-text-strong)">✦ 52,587</span>
+</header>
+<div class="px-4 pb-5 pt-4">
+<p class="m-0 text-base font-bold text-(--x-text-strong)">SeedAudio</p>
+<SegmentControl v-model="audioKind" aria-label="오디오 종류" :options="audioKindOptions" class="mt-2" />
+<p class="mb-2.5 mt-0 pt-3.5 text-sm font-bold text-(--x-text-strong)">읽을 글</p>
+<textarea aria-label="읽을 글" rows="4" class="w-full resize-y rounded-xl border border-(--x-border) bg-(--x-elevated) p-3 text-[13.5px] leading-6 text-(--x-text-strong) placeholder:text-(--x-text-2)">비가 그친 새벽, 경비실의 불은 아직 꺼지지 않았다.</textarea>
+<p class="mb-2 mt-0 pt-3.5 text-sm font-bold text-(--x-text-strong)">목소리</p>
+<SegmentControl v-model="voice" variant="chips" aria-label="목소리" :options="voiceOptions" />
+<Button as="a" href="#mo-36" class="mt-4 h-12 w-full justify-center whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) text-[15px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90">만들기</Button>
+<div class="mt-4 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) p-4">
+<p class="m-0 mb-3 text-sm font-bold text-(--x-text-strong)">미리듣기</p>
+<AudioWavePlayer />
+</div>
+<Button as="a" href="#mo-09" variant="outline" class="mt-2.5 h-12 w-full justify-center whitespace-nowrap rounded-(--x-radius-lg) border-(--x-border) bg-(--x-elevated) text-[15px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">영상 › 립싱크로 가기 →</Button>
+</div>
+<nav aria-label="하단 메뉴" class="flex border-t border-(--x-border) px-0.5 py-[8px]">
+<Button as="a" href="#mo-03" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><House :size="18" /></span>스튜디오</Button>
+<Button as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><ImageIcon :size="18" /></span>이미지</Button>
+<Button as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><Play :size="18" /></span>영상</Button>
+<Button as="a" href="#mo-11" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><Folder :size="18" /></span>프로젝트</Button>
+<Button as="a" href="#mo-14" variant="ghost" aria-current="page" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-bold text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><span class="block text-lg leading-[1.3]"><Ellipsis :size="18" aria-hidden="true" class="mx-auto shrink-0" /></span>더보기</Button>
+</nav>
+</div>
 </section>
 </template>
