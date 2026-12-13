@@ -1,6 +1,7 @@
 <!-- Vibe AI 에이전트 패널 ('AI 제작 맡기기' 진입점이 여는 실행 패널).
      /1208 핸드오프 뷰어와 /service 프로토타입이 공유한다.
-     에이전트 흐름: 요청 → 계획(도구 호출 로그) → 견적(유효 10분) → 승인 시 차감 →
+     에이전트 흐름: 요청 → 레퍼런스 첨부·생성·확정 → 프롬프트 작성 → 견적(유효 10분) → 승인 시 차감 →
+     레퍼런스 없이 프롬프트만으로 영상 생성에 들어가지 않는다(인물·의상·배경 고정 기준이 먼저 필요).
      생성 중(중지·방향 수정 가능) → 완료(라이브러리 저장) / 실패 시 환불 후 재시도 (결정 68). 중지하면 남은 작업만 취소되고 환불은 약속하지 않는다.
      질문 입력은 답변만 하고 견적 카드를 띄우지 않는다.
      실제 MCP 연동이 아니라 목업 시뮬레이션이다. 부모는 open/context만 넘기고,
@@ -59,10 +60,10 @@
             <div class="vibe-context">
               <p class="vibe-context-label">지금 보고 있는 화면</p>
               <p class="vibe-context-title">{{ context }}</p>
-              <div class="vibe-chips"><span>선택 컷 1개</span><span v-if="attachedRefs.length"><span>레퍼런스</span> <span>{{ attachedRefs.length }}</span><span>개</span></span><span v-else>레퍼런스 없음</span><span>16:9 · 8초</span></div>
+              <div class="vibe-chips"><span>선택 컷 1개</span><span v-if="attachedRefs.length"><span>레퍼런스</span> <span>{{ attachedRefs.length }}</span><span>개</span></span><span v-else>레퍼런스 필요</span><span>16:9 · 8초</span></div>
             </div>
 
-            <!-- 진행 단계 스테퍼: 계획 → 프롬프트 → 견적 → 승인 → 생성 중 → 완료 -->
+            <!-- 진행 단계 스테퍼: 레퍼런스 → 프롬프트 → 견적 → 승인 → 생성 중 → 완료 -->
             <ol v-if="stage !== 'idle'" class="vibe-stepper" aria-label="에이전트 진행 단계">
               <li
                 v-for="(s, i) in stepDefs"
@@ -72,7 +73,7 @@
               >
                 <span class="vibe-step-dot">
                   <Check v-if="stepIndex > i" :size="11" />
-                  <LoaderCircle v-else-if="stepIndex === i && (stage === 'planning' || stage === 'running')" :size="11" class="vibe-spin" />
+                  <LoaderCircle v-else-if="stepIndex === i && (stage === 'planning' || stage === 'running' || refGenerating)" :size="11" class="vibe-spin" />
                   <span v-else>{{ i + 1 }}</span>
                 </span>
                 <span class="vibe-step-label">{{ s.label }}</span>
@@ -109,7 +110,7 @@
               <p class="vibe-examples-label">제작 요청 예시</p>
               <div class="vibe-suggest">
                 <button type="button" class="vibe-sug" @click="submitRequest(CREATE_EXAMPLES[0])">
-                  <strong>8초 영상 만들기</strong><span>계획과 견적을 먼저 확인하고 승인하면 생성해요</span>
+                  <strong>8초 영상 만들기</strong><span>레퍼런스부터 정하고 프롬프트와 견적을 확인해요</span>
                 </button>
                 <button type="button" class="vibe-sug" @click="submitRequest(CREATE_EXAMPLES[1])">
                   <strong>컷 3개로 나눠 스토리보드 만들기</strong><span>현재 장면을 기준으로 구도를 먼저 잡아요</span>
@@ -177,6 +178,47 @@
               </template>
             </section>
 
+
+
+            <!-- 레퍼런스 단계: 첨부·생성·확정 전에는 프롬프트·견적·영상 생성으로 넘어가지 않는다 -->
+            <section v-if="stage === 'reference'" class="vibe-card vibe-reference-card" aria-label="레퍼런스 정하기" @click="onReferenceCardClick">
+              <div class="vibe-card-head">
+                <p class="vibe-card-title">먼저 레퍼런스를 정해요</p>
+                <span class="vibe-approval-badge">1단계</span>
+              </div>
+              <p class="vibe-card-desc">레퍼런스 없이 프롬프트만으로는 인물·의상·배경을 고정할 수 없어요. 기준 이미지를 첨부하거나 먼저 생성한 뒤, 그 레퍼런스를 @Image1로 참조해 프롬프트를 써요.</p>
+              <div v-if="refGenerating" class="vibe-ref-generating" role="status">
+                <LoaderCircle :size="16" class="vibe-spin" />
+                <span>첫 프레임 레퍼런스 생성 중</span>
+                <span class="vibe-ref-gen-model">Seedream 5.5</span>
+              </div>
+              <template v-else-if="attachedRefs.length">
+                <div class="vibe-ref-preview-list">
+                  <div v-for="(r, i) in attachedRefs" :key="r.id" class="vibe-ref-preview">
+                    <img v-if="r.thumb" :src="r.thumb" :alt="r.name" />
+                    <span v-else class="vibe-ref-preview-noimg"><Play :size="16" /></span>
+                    <span class="vibe-ref-preview-meta">
+                      <span class="vibe-quote-ref-tag">{{ refTag(r, i) }}</span>
+                      <span class="vibe-ref-preview-name">{{ r.name }}</span>
+                    </span>
+                  </div>
+                </div>
+                <p class="vibe-note">이 레퍼런스를 기준으로 프롬프트를 쓰고, 견적에서 다시 확인할 수 있어요.</p>
+                <div class="vibe-actions">
+                  <button type="button" class="vibe-btn ghost" data-ref-action="generate">다시 생성</button>
+                  <button type="button" class="vibe-btn ghost" data-ref-action="library">다른 레퍼런스 첨부</button>
+                  <button type="button" class="vibe-btn primary" data-ref-action="confirm">이 레퍼런스로 프롬프트 쓰기</button>
+                </div>
+              </template>
+              <div v-else class="vibe-ref-choices">
+                <button type="button" class="vibe-btn primary" data-ref-action="generate">레퍼런스 이미지 생성하기</button>
+                <div class="vibe-actions">
+                  <button type="button" class="vibe-btn ghost" data-ref-action="library">라이브러리에서 가져오기</button>
+                  <button type="button" class="vibe-btn ghost" data-ref-action="upload">파일 올리기</button>
+                </div>
+                <p class="vibe-note">생성하면 Seedream 5.5 레퍼런스 1장(✦ 13)이 견적에 더해져요. 직접 첨부하면 추가 비용이 없어요.</p>
+              </div>
+            </section>
 
             <!-- 프롬프트 작성: 스킬 규칙 적용 + 생성 프롬프트 미리보기 -->
             <section v-if="showPromptCard" class="vibe-card vibe-prompt-card" aria-label="생성 프롬프트">
@@ -246,10 +288,11 @@
                     </span>
                     <span class="vibe-quote-ref-count"><span>{{ attachedRefs.length }}</span><span>개 첨부 · 견적 조건에 반영됨</span></span>
                   </template>
-                  <span v-else class="vibe-quote-ref-none">레퍼런스 없음</span>
+                  <span v-else class="vibe-quote-ref-none">레퍼런스 필요</span>
                 </dd></div>
                 <div><dt>단가</dt><dd>초당 ✦ 92</dd></div>
-                <div class="vibe-rows-total"><dt>예상 크레딧</dt><dd>✦ {{ QUOTE_CREDIT.toLocaleString() }}</dd></div>
+                <div v-if="refGenCredit"><dt>레퍼런스 이미지 생성</dt><dd>✦ {{ refGenCredit.toLocaleString() }}</dd></div>
+                <div class="vibe-rows-total"><dt>예상 크레딧</dt><dd>✦ {{ totalQuoteCredit.toLocaleString() }}</dd></div>
               </dl>
               <p class="vibe-note">승인하는 순간에만 차감돼요. 생성에 실패하면 전액 환불됩니다.</p>
               <div class="vibe-actions">
@@ -287,7 +330,7 @@
               <p class="vibe-card-desc">
                 {{ stage === 'failed' ? '생성 중 문제가 생겨 작업을 마치지 못했어요.' : '요청하신 대로 생성을 멈췄고, 남은 작업은 취소됐어요.' }}
               </p>
-              <p v-if="stage === 'failed'" class="vibe-refund"><RotateCcw :size="14" /><span>✦ {{ QUOTE_CREDIT.toLocaleString() }} 전액 환불됐어요</span></p>
+              <p v-if="stage === 'failed'" class="vibe-refund"><RotateCcw :size="14" /><span>✦ {{ totalQuoteCredit.toLocaleString() }} 전액 환불됐어요</span></p>
               <div class="vibe-actions">
                 <button type="button" class="vibe-btn ghost" @click="resetPanel">새 작업</button>
                 <button type="button" class="vibe-btn primary" @click="retryGeneration">같은 조건으로 다시 시도</button>
@@ -441,7 +484,7 @@ function onOpenChange(next: boolean) {
 }
 
 // ---- 에이전트 상태 ----
-type Stage = 'idle' | 'planning' | 'quote' | 'expired' | 'running' | 'done' | 'failed' | 'stopped'
+type Stage = 'idle' | 'reference' | 'planning' | 'quote' | 'expired' | 'running' | 'done' | 'failed' | 'stopped'
 type ToolStatus = 'wait' | 'running' | 'done' | 'failed'
 interface ToolEntry { id: string; title: string; detail: string; status: ToolStatus; credit?: number; expanded: boolean }
 interface Message { role: 'user' | 'agent'; text: string; streaming?: boolean }
@@ -514,7 +557,7 @@ const bodyRef = ref<HTMLElement | null>(null)
 const inputRef = ref<HTMLInputElement | null>(null)
 
 const stepDefs = [
-  { key: 'plan', label: '계획' },
+  { key: 'reference', label: '레퍼런스' },
   { key: 'prompt', label: '프롬프트' },
   { key: 'quote', label: '견적' },
   { key: 'approve', label: '승인' },
@@ -523,6 +566,7 @@ const stepDefs = [
 ]
 const stepIndex = computed(() => {
   switch (stage.value) {
+    case 'reference': return 0
     case 'planning': return promptTool.value && promptTool.value.status !== 'wait' ? 1 : 0
     case 'quote': case 'expired': return 2
     case 'running': case 'failed': case 'stopped': return 4
@@ -545,7 +589,7 @@ const promptLines = computed(() => {
   if (promptOverride.value) return promptOverride.value.split('\n').filter(Boolean).map(text => ({ label: '', text }))
   const refs = attachedRefs.value.length
     ? attachedRefs.value.map((r, i) => `${refTag(r, i)} ${r.name}`).join(', ')
-    : '레퍼런스 없음'
+    : '레퍼런스 확정 후 @Image1로 참조'
   return [
     { label: '씬', text: requestText.value || '요청 장면' },
     { label: '레퍼런스', text: refs },
@@ -583,6 +627,7 @@ const quoteClock = computed(() => {
 })
 
 const inputPlaceholder = computed(() => {
+  if (stage.value === 'reference') return '레퍼런스를 첨부하거나 생성해 주세요'
   if (stage.value === 'running') return '방향 수정 내용을 적어주세요'
   if (stage.value === 'quote') return '수정할 내용을 적어주세요'
   return mode.value === 'question' ? '궁금한 점을 물어보세요' : '무엇을 만들지 적어주세요'
@@ -651,6 +696,8 @@ function resetPanel() {
   promptOverride.value = ''
   thinkingOpen.value = true
   elapsedMs.value = 0
+  refGenerating.value = false
+  refGenCredit.value = 0
 }
 
 // 열릴 때: 맥락 버튼이 지정한 모드로 열고, 대화 맥락은 닫았다 열어도 유지한다.
@@ -709,7 +756,9 @@ function submitRequest(text: string) {
 
   mode.value = 'create'
   requestText.value = trimmed
-  startPlanning()
+  // 레퍼런스 게이트: 기준 이미지 없이 프롬프트·영상 생성으로 바로 가지 않는다.
+  if (!attachedRefs.value.length) startReferenceStep()
+  else startPlanning()
   scrollToBottom()
 }
 
@@ -758,8 +807,11 @@ function sendPanelMessage() {
 }
 
 // ---- 레퍼런스 첨부 (라이브러리 / 파일 올리기) ----
-interface AttachedRef { id: string; name: string; thumb: string; kind: string; source: 'library' | 'upload' }
+interface AttachedRef { id: string; name: string; thumb: string; kind: string; source: 'library' | 'upload' | 'generated' }
 const attachedRefs = ref<AttachedRef[]>([])
+const refGenerating = ref(false)
+const refGenCredit = ref(0) // 생성한 레퍼런스 1장 = Seedream 5.5 ✦13 (직접 첨부 시 0)
+const totalQuoteCredit = computed(() => QUOTE_CREDIT + refGenCredit.value)
 const fileInputRef = ref<HTMLInputElement | null>(null)
 
 function refTag(r: AttachedRef, i: number): string {
@@ -775,6 +827,16 @@ function attachRefs(list: AttachedRef[]) {
 function removeRef(i: number) {
   const [gone] = attachedRefs.value.splice(i, 1)
   if (gone?.source === 'upload' && gone.thumb.startsWith('blob:')) URL.revokeObjectURL(gone.thumb)
+  if (gone?.source === 'generated' && !attachedRefs.value.some(r => r.source === 'generated')) refGenCredit.value = 0
+  // 생성 전에 마지막 레퍼런스를 지우면 프롬프트·견적을 무효로 하고 레퍼런스 단계로 돌아간다.
+  if (!attachedRefs.value.length && ['planning', 'quote', 'expired'].includes(stage.value)) {
+    clearTimers()
+    tools.value = []
+    stepTimes.value = {}
+    messages.value.push({ role: 'agent', text: '레퍼런스가 없어져서 프롬프트와 견적을 멈췄어요. 기준 이미지를 다시 정해 주세요.' })
+    stage.value = 'reference'
+    scrollToBottom()
+  }
 }
 
 function moveRef(i: number, dir: -1 | 1) {
@@ -844,12 +906,59 @@ function confirmLibraryPick() {
 // ---- 계획 → 견적 ----
 function planTools(): ToolEntry[] {
   return [
-    { id: 'context', title: '화면 맥락 확인', detail: attachedRefs.value.length ? `현재 화면의 선택 컷 1개와 첨부한 레퍼런스 ${attachedRefs.value.length}개를 읽었어요.` : '현재 화면의 선택 컷 1개를 읽었어요. 첨부한 레퍼런스는 없어요.', status: 'wait', expanded: false },
+    { id: 'context', title: '화면 맥락 확인', detail: `현재 화면의 선택 컷 1개와 확정된 레퍼런스 ${attachedRefs.value.length}개를 읽었어요.`, status: 'wait', expanded: false },
+    { id: 'reference', title: '레퍼런스 확정', detail: attachedRefs.value.map((r, i) => `${refTag(r, i)} ${r.name}`).join(' · ') + ' 순서로 고정했어요. 인물·의상·배경은 이 기준을 따라요.', status: 'wait', expanded: false },
     { id: 'model', title: '모델 선택 · Seedance 2.5', detail: '8초 · 16:9 · 720p 조건에 맞는 모델을 골랐어요. 레퍼런스 유지가 가능해요.', status: 'wait', expanded: false },
-    { id: 'reference', title: '레퍼런스 연결', detail: attachedRefs.value.length ? attachedRefs.value.map((r, i) => `${refTag(r, i)} ${r.name}`).join(' · ') + ' 순서로 작업에 연결했어요.' : '첨부된 레퍼런스가 없어 프롬프트만으로 생성해요. 아래 첨부 버튼으로 넣을 수 있어요.', status: 'wait', expanded: false },
     { id: 'prompt', title: '프롬프트 작성', detail: '스킬 규칙(블록 구조·참조 태그·화각·상태 유지)에 맞춰 생성 프롬프트로 정리했어요. 아래 카드에서 확인할 수 있어요.', status: 'wait', expanded: false },
-    { id: 'estimate', title: '견적 계산', detail: '초당 92크레딧 × 8초로 계산했어요. 승인 전에는 차감되지 않아요.', status: 'wait', expanded: true },
+    { id: 'estimate', title: '견적 계산', detail: refGenCredit.value ? `영상 초당 92크레딧 × 8초에 레퍼런스 생성 ${refGenCredit.value}크레딧을 더했어요. 승인 전에는 차감되지 않아요.` : '초당 92크레딧 × 8초로 계산했어요. 승인 전에는 차감되지 않아요.', status: 'wait', expanded: true },
   ]
+}
+
+
+// ---- 레퍼런스 단계 (첨부·생성·확정) ----
+function startReferenceStep() {
+  stage.value = 'reference'
+  tools.value = []
+  stepTimes.value = {}
+  stamp('reference')
+  messages.value.push({ role: 'agent', text: '영상부터 만들지는 않을게요. 먼저 인물·의상·배경의 기준이 될 레퍼런스를 정해 주세요. 첨부하거나, 첫 프레임 이미지를 생성할 수 있어요.' })
+  scrollToBottom()
+}
+
+function generateReference() {
+  if (refGenerating.value) return
+  refGenerating.value = true
+  scrollToBottom()
+  later(() => {
+    refGenerating.value = false
+    // 목업: 라이브러리 카탈로그 이미지 1장을 생성 결과로 쓴다. 실연동 시 Seedream 5.5 결과로 교체.
+    const sample = libraryCatalog.find(a => a.kind === 'image') ?? libraryCatalog[0]
+    attachedRefs.value = [
+      ...attachedRefs.value.filter(r => r.source !== 'generated'),
+      { id: `generated-ref-${Date.now()}`, name: '생성한 레퍼런스 — 첫 프레임', thumb: sample?.thumb ?? '', kind: 'image', source: 'generated' as const },
+    ]
+    refGenCredit.value = 13
+    messages.value.push({ role: 'agent', text: '첫 프레임 레퍼런스를 만들었어요. 마음에 들면 이 레퍼런스로 프롬프트를 써요.' })
+    scrollToBottom()
+  }, 1400)
+}
+
+function onReferenceCardClick(e: Event) {
+  const action = (e.target as HTMLElement).closest<HTMLElement>('[data-ref-action]')?.dataset.refAction
+  if (action === 'generate') generateReference()
+  else if (action === 'library') openLibrarySheet()
+  else if (action === 'upload') fileInputRef.value?.click()
+  else if (action === 'confirm') confirmReference()
+}
+
+function confirmReference() {
+  if (!attachedRefs.value.length) {
+    toast('먼저 레퍼런스를 첨부하거나 생성해 주세요.')
+    return
+  }
+  messages.value.push({ role: 'agent', text: `레퍼런스 ${attachedRefs.value.length}개를 확정했어요. 이 기준으로 프롬프트를 쓰고 견적을 계산할게요.` })
+  startPlanning()
+  scrollToBottom()
 }
 
 function startPlanning() {
@@ -859,7 +968,7 @@ function startPlanning() {
   stage.value = 'planning'
   charged.value = 0
   stepTimes.value = {}
-  stamp('plan')
+  stamp('reference')
   tools.value = planTools()
   messages.value.push({ role: 'agent', text: '계획을 세우고 견적을 계산할게요. 승인하기 전에는 크레딧이 차감되지 않아요.' })
   tools.value.forEach((t, i) => {
@@ -905,6 +1014,7 @@ function restartQuote() {
 }
 
 function requote() {
+  if (!attachedRefs.value.length) { startReferenceStep(); return }
   messages.value.push({ role: 'agent', text: '같은 조건으로 견적을 다시 냈어요.' })
   stage.value = 'quote'
   stamp('quote')
@@ -927,10 +1037,11 @@ function requestRevision() {
 
 // ---- 승인 → 생성 ----
 function approveQuote() {
+  if (!attachedRefs.value.length) { startReferenceStep(); return }
   startElapsed()
   if (quoteTimer) { clearInterval(quoteTimer); quoteTimer = null }
   stage.value = 'running'
-  charged.value = QUOTE_CREDIT
+  charged.value = totalQuoteCredit.value
   stamp('approve')
   stamp('generate')
   genProgress.value = 0
@@ -940,7 +1051,7 @@ function approveQuote() {
     title: '영상 생성 실행 · Seedance 2.5',
     detail: '승인되어 크레딧이 차감됐고 생성 작업을 등록했어요. 실패하면 전액 환불됩니다.',
     status: 'running',
-    credit: QUOTE_CREDIT,
+    credit: totalQuoteCredit.value,
     expanded: true,
   })
   messages.value.push({ role: 'agent', text: '승인 감사해요. 생성을 시작했어요.' })
@@ -1006,6 +1117,7 @@ function failGeneration() {
 }
 
 function retryGeneration() {
+  if (!attachedRefs.value.length) { startReferenceStep(); return }
   // 재시도는 새 견적 없이 같은 조건으로 다시 승인 흐름을 탄다.
   tools.value = tools.value.filter((t) => t.id !== 'generate' && t.id !== 'save')
   messages.value.push({ role: 'agent', text: '같은 조건으로 다시 시도할게요. 견적을 확인해주세요.' })
@@ -1028,6 +1140,7 @@ function goResult(kind: 'library' | 'edit' | 'reference') {
 }
 
 function anotherVersion() {
+  if (!attachedRefs.value.length) { startReferenceStep(); return }
   tools.value = tools.value.filter((t) => t.id !== 'generate' && t.id !== 'save')
   charged.value = 0
   messages.value.push({ role: 'agent', text: '다른 버전을 만들게요. 견적을 확인해주세요.' })

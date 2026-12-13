@@ -268,3 +268,17 @@
 .vibe-prompt-edit { width: 100%; box-sizing: border-box; background: var(--x-panel); border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-md); color: var(--x-text); font-size: 12px; line-height: 1.6; padding: 10px 12px; resize: vertical; }
 .vibe-skill-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: 0; color: var(--x-text-soft); font-size: 12px; font-weight: 700; padding: 10px 0 2px; cursor: pointer; }
 .vibe-skill-rules { margin: 6px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.7; color: var(--x-text-soft); }
+
+/* 레퍼런스 단계 카드: 첨부·생성·확정 전에는 다음 단계로 못 넘어간다 */
+.vibe-reference-card { border-color: var(--x-brand); }
+.vibe-ref-choices { display: flex; flex-direction: column; gap: 8px; }
+.vibe-ref-choices > .vibe-btn { width: 100%; }
+.vibe-ref-choices .vibe-actions { margin-top: 0; }
+.vibe-ref-generating { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--x-text-soft); background: var(--x-panel); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 14px 12px; }
+.vibe-ref-gen-model { margin-left: auto; font-size: 11px; color: var(--x-text-3); }
+.vibe-ref-preview-list { display: flex; flex-direction: column; gap: 8px; }
+.vibe-ref-preview { display: flex; align-items: center; gap: 10px; background: var(--x-panel); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 8px; }
+.vibe-ref-preview img, .vibe-ref-preview-noimg { width: 64px; height: 48px; border-radius: var(--x-radius-sm); object-fit: cover; flex-shrink: 0; }
+.vibe-ref-preview-noimg { background: var(--x-hover); color: var(--x-text-3); display: inline-flex; align-items: center; justify-content: center; }
+.vibe-ref-preview-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vibe-ref-preview-name { font-size: 12px; font-weight: 700; color: var(--x-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

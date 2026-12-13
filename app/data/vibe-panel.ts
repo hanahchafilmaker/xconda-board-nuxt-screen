@@ -3,9 +3,9 @@ export const QUOTE_CREDIT = 736 // Seedance 2.5 720p 초당 92cr × 8초 (정책
 export const QUOTE_TTL = 600 // 견적 유효 10분 (결정 68)
 export const MODEL_OPTIONS = ['Seedance 2.5', 'Kling 4.0', 'Veo 3.1']
 export const COMMANDS = [
-  { id: 'video', label: '영상 만들기', desc: '8초 영상 계획과 견적을 받아요' },
+  { id: 'video', label: '영상 만들기', desc: '레퍼런스부터 정하고 프롬프트와 견적을 받아요' },
   { id: 'storyboard', label: '스토리보드 만들기', desc: '컷 3개로 나눠 구도를 잡아요' },
-  { id: 'prompt', label: '프롬프트 쓰기', desc: '스킬 규칙대로 생성 프롬프트를 써요' },
+  { id: 'prompt', label: '프롬프트 쓰기', desc: '레퍼런스를 확정하고 스킬 규칙대로 써요' },
   { id: 'question', label: '질문하기', desc: '크레딧 차감 없이 답해요' },
   { id: 'reference', label: '레퍼런스 첨부', desc: '라이브러리에서 에셋을 가져와요' },
 ]
