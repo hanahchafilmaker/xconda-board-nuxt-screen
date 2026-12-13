@@ -47,7 +47,7 @@ button{font-family:inherit;cursor:pointer}
 .screen.active{display:block}
 .screen[id^="mo-"]{max-width:430px;margin-left:auto;margin-right:auto}
 .screen h1,.screen h2,.screen h3{line-height:1.3}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:var(--x-radius-sm);border:1px solid var(--border-soft);background:var(--x-elevated);color:var(--ink);font-size:14px;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 13px;border-radius:var(--x-radius-sm);border:1px solid var(--border-soft);background:var(--x-elevated);color:var(--ink);font-size:13px;line-height:1.3}
 .btn-yellow{background:var(--yellow);border-color:var(--yellow);color:var(--x-on-brand);font-weight:700}
 .btn-dark{background:var(--x-chip);border-color:var(--border-soft);color:var(--ink)}
 .btn-outline{background:transparent;border-color:var(--border-soft);color:var(--ink)}
@@ -143,6 +143,10 @@ details[open]>summary .faq-chevron{transform:rotate(90deg)}
 @keyframes logo-wiggle{0%{transform:rotate(0) scale(1)}25%{transform:rotate(-2deg) scale(1.05)}55%{transform:rotate(2deg) scale(1.05)}80%{transform:rotate(-1deg) scale(1.03)}100%{transform:rotate(0) scale(1.05)}}
 @keyframes logo-tap{0%{transform:scale(1)}40%{transform:scale(.94);filter:brightness(1.5) drop-shadow(0 0 10px rgba(253,203,29,.8))}100%{transform:scale(1.02)}}
 img[alt="Xconda"]{
+  /* 원본 비율(1487:315) 유지: 고정 w/h + object-cover면 마지막 'a'가 잘린다.
+     w-auto면 원본 1487px로 커져 헤더를 덮으므로(2026-12-13 Cha IMG_6098·6099)
+     어떤 화면에서도 헤더 로고 상한을 넘지 않게 막는다. */
+  object-fit:contain;flex:none;max-width:132px;max-height:28px;
   transform-origin:left center;
   -webkit-mask-image:linear-gradient(115deg,var(--x-black) 42%,rgba(0,0,0,.4) 50%,var(--x-black) 58%);
   mask-image:linear-gradient(115deg,var(--x-black) 42%,rgba(0,0,0,.4) 50%,var(--x-black) 58%);
@@ -460,10 +464,10 @@ a.bg-x-brand:focus-visible{
  *    덮지 않도록 p-3·px/py 조합만 잡는다)
  * ④ 썸네일: 라운드 12 + 안쪽 1px 아웃라인 (로고·원형 아바타 제외)
  * ⑤ 사이드바 그룹 라벨: 굵게 + 자간으로 메뉴 항목과 단계 분리 */
+.screen.x-polish [class*="text-[9px]"],
+.screen.x-polish [class*="text-[10px]"],
 .screen.x-polish [class*="text-[11px]"],
-.screen.x-polish [class*="text-[11px]"],
-.screen.x-polish [class*="text-[11px]"],
-.screen.x-polish [class*="text-[11px]"]{font-size:12px}
+.screen.x-polish [class*="text-[11.5px]"]{font-size:12px}
 .screen.x-polish [data-slot="card"]:not([class*="border-(--x-brand)"]){
   border-color:color-mix(in srgb,var(--x-border) 55%,transparent);
   border-radius:var(--x-radius-lg);
@@ -494,24 +498,25 @@ a.bg-x-brand:focus-visible{
 /* ---- 모션그래픽 (2026-12-12 Cha "모션그래픽도 없고", 12-13 "모션도 없고" 재강화) ----
  * 등장 0.55초·14px는 눈에 안 띄어 0.9초·30px+블러로 키우고, 등장 후에도
  * 히어로 줌·팬, 재생 링, 카드 글로우가 계속 움직이게 한다.
- * .x-rise: 카드·행 스태거 등장 (--i 순서, 100ms 간격)
+ * .x-rise: 카드·행 스태거 등장 (--i 순서, 45ms 간격·최대 4단계 — 지연 과다로
+ * 카드가 흐릿하게 깨져 보이지 않게 총 등장 시간을 0.63초 안으로 묶는다)
  * .x-lift: 호버 리프트(-6px)+브랜드 글로우, 아이콘 동반 이동, 눌림 scale
  * .x-kenburns: 히어로 이미지 줌+팬 (9s 왕복, scale 1.02→1.15)
  * .x-play-pulse: 재생 버튼 링 확산 + 호흡
  * .x-glow-card: 히어로 카드 브랜드 글로우 호흡
  * reduced-motion에서 전부 정지. */
-@keyframes x-rise{from{opacity:0;transform:translateY(30px) scale(.98);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-.x-rise{animation:x-rise .9s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*100ms)}
+@keyframes x-rise{from{opacity:0;transform:translateY(14px) scale(.995);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.x-rise{animation:x-rise .45s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(min(var(--i,0),4)*45ms)}
 .x-lift{transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease,background-color .28s ease}
-a:hover>.x-lift,.x-lift:hover{transform:translateY(-6px) scale(1.012);border-color:color-mix(in srgb,var(--x-brand) 70%,transparent);box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 0 1px color-mix(in srgb,var(--x-brand) 35%,transparent),0 8px 32px color-mix(in srgb,var(--x-brand) 18%,transparent)}
+a:hover>.x-lift,.x-lift:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--x-text) 28%,transparent);box-shadow:0 8px 24px rgba(0,0,0,.35)}
 a:active>.x-lift,.x-lift:active{transform:translateY(-2px) scale(.985)}
 .x-lift svg{transition:transform .28s cubic-bezier(.22,1,.36,1)}
-a:hover>.x-lift svg,.x-lift:hover svg{transform:translateY(-2px) scale(1.12)}
+a:hover>.x-lift svg,.x-lift:hover svg{transform:none}
 @keyframes x-kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.15) translate(-2.2%,1.6%)}}
 .x-kenburns{animation:x-kenburns 9s ease-in-out infinite alternate;will-change:transform}
-@keyframes x-play-pulse{0%{box-shadow:0 0 0 0 rgba(253,203,29,.55)}70%{box-shadow:0 0 0 34px rgba(253,203,29,0)}100%{box-shadow:0 0 0 0 rgba(253,203,29,0)}}
+@keyframes x-play-pulse{0%{box-shadow:0 0 0 0 rgba(253,203,29,.55)}70%{box-shadow:0 0 0 18px rgba(253,203,29,0)}100%{box-shadow:0 0 0 0 rgba(253,203,29,0)}}
 .x-play-pulse{animation:x-play-pulse 2s ease-out infinite}
-@keyframes x-glow-card{0%,100%{box-shadow:0 18px 48px rgba(0,0,0,.5),0 0 0 1px rgba(253,203,29,.10)}50%{box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 42px rgba(253,203,29,.22),0 0 0 1px rgba(253,203,29,.32)}}
+@keyframes x-glow-card{0%,100%{box-shadow:0 12px 32px rgba(0,0,0,.35)}50%{box-shadow:0 12px 32px rgba(0,0,0,.35)}}
 .x-glow-card{animation:x-glow-card 4.5s ease-in-out infinite}
 /* 버튼 피드백: 화면 안 모든 버튼·링크가 눌림에 반응한다 */
 .screen button:not([class*="transition-"]),.screen a{transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}

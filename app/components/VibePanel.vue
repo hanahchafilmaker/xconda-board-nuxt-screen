@@ -1,4 +1,4 @@
-<!-- Vibe AI 에이전트 패널 ('AI에게 제작 맡기기' 진입점이 여는 실행 패널).
+<!-- Vibe AI 에이전트 패널 ('AI 제작하기' 진입점이 여는 실행 패널).
      /1208 핸드오프 뷰어와 /service 프로토타입이 공유한다.
      에이전트 흐름: 요청 → 계획(도구 호출 로그) → 견적(유효 10분) → 승인 시 차감 →
      생성 중(중지·방향 수정 가능) → 완료(라이브러리 저장) / 실패 시 환불 후 재시도 (결정 68). 중지하면 남은 작업만 취소되고 환불은 약속하지 않는다.
@@ -52,14 +52,13 @@
                 @click="setMode('create')"
               >제작</button>
             </div>
-            <p class="vibe-mode-note">{{ mode === 'question' ? '궁금한 점을 물어보세요. 크레딧은 차감되지 않아요.' : '만들고 싶은 장면을 적어보세요. 계획과 견적을 먼저 보여드려요.' }}</p>
+            <p class="vibe-mode-note">{{ mode === 'question' ? '크레딧 차감 없음' : '계획·견적 먼저 확인' }}</p>
           </div>
 
           <div ref="bodyRef" class="vibe-body">
             <div class="vibe-context">
               <p class="vibe-context-label">지금 보고 있는 화면</p>
               <p class="vibe-context-title">{{ context }}</p>
-              <p class="vibe-context-note">질문에는 바로 답하고, 제작 요청은 계획과 견적을 먼저 보여드려요. 승인하기 전에는 크레딧이 차감되지 않아요.</p>
               <div class="vibe-chips"><span>선택 컷 1개</span><span v-if="attachedRefs.length"><span>레퍼런스</span> <span>{{ attachedRefs.length }}</span><span>개</span></span><span v-else>레퍼런스 없음</span><span>16:9 · 8초</span></div>
             </div>
 
@@ -297,7 +296,6 @@
                 </span>
               </div>
             </div>
-            <p v-else class="vibe-ref-empty">아직 첨부한 레퍼런스가 없어요. 인물·배경 이미지를 넣으면 그 분위기를 유지해서 만들어요.</p>
             <div class="vibe-promptbar">
               <button type="button" class="vibe-prompt-btn" aria-label="라이브러리 소스 첨부" @click="openLibrarySheet"><AtSign :size="15" /><span>소스</span></button>
               <button type="button" class="vibe-prompt-btn" aria-label="명령 열기" :aria-expanded="commandOpen" @click="commandOpen = !commandOpen"><Slash :size="15" /><span>명령</span></button>
@@ -325,7 +323,8 @@
               <MicButton @transcript="appendVoiceText" />
               <button type="button" class="vibe-send" :disabled="!panelInput.trim()" aria-label="보내기" @click="sendPanelMessage"><ArrowUp :size="16" /></button>
             </div>
-            <p class="vibe-hint">{{ composerHint }}</p>
+            <p class="vibe-hint">{{ composerHint }} <button type="button" class="vibe-hint-toggle" :aria-expanded="hintOpen" @click="hintOpen = !hintOpen">도움말</button></p>
+            <p v-if="hintOpen" class="vibe-hint vibe-hint-full">{{ composerHintFull }}</p>
           </div>
 
           <!-- 라이브러리 시트: 패널 안에서 열림(기존 카탈로그 재사용).
@@ -387,6 +386,7 @@ import { createLibraryCatalog, type LibraryAsset } from '~/data/library-assets'
 import ResultVideoPlayer from '~/components/ResultVideoPlayer.vue'
 import { parseVoiceCommand, VOICE_COMMAND_HELP } from '~/composables/useVoiceCommands'
 import { toast } from 'vue-sonner'
+import { COMMANDS, CREATE_EXAMPLES, MODEL_OPTIONS, QUESTION_EXAMPLES, QUOTE_CREDIT, QUOTE_TTL } from '~/data/vibe-panel'
 
 const props = defineProps<{ open: boolean; context: string; initialMode?: 'question' | 'create'; openNonce?: number }>()
 const emit = defineEmits<{ close: []; navigate: [screen: number] }>()
@@ -408,8 +408,6 @@ type ToolStatus = 'wait' | 'running' | 'done' | 'failed'
 interface ToolEntry { id: string; title: string; detail: string; status: ToolStatus; credit?: number; expanded: boolean }
 interface Message { role: 'user' | 'agent'; text: string; streaming?: boolean }
 
-const QUOTE_CREDIT = 736 // Seedance 2.5 720p 초당 92cr × 8초 (정책 단가)
-const QUOTE_TTL = 600 // 견적 유효 10분 (결정 68)
 
 const stage = ref<Stage>('idle')
 // 하나의 입구에서 질문(챗봇)/제작(에이전트) 모드를 오간다. 전환해도 대화는 유지된다.
@@ -428,14 +426,8 @@ const thinkingOpen = ref(true)
 const followUps = ref<string[]>([])
 const streamingAnswer = ref(false)
 const selectedModel = ref('Seedance 2.5')
-const MODEL_OPTIONS = ['Seedance 2.5', 'Kling 4.0', 'Veo 3.1']
 const commandOpen = ref(false)
-const COMMANDS = [
-  { id: 'video', label: '영상 만들기', desc: '8초 영상 계획과 견적을 받아요' },
-  { id: 'storyboard', label: '스토리보드 만들기', desc: '컷 3개로 나눠 구도를 잡아요' },
-  { id: 'question', label: '질문하기', desc: '크레딧 차감 없이 답해요' },
-  { id: 'reference', label: '레퍼런스 첨부', desc: '라이브러리에서 에셋을 가져와요' },
-]
+const hintOpen = ref(false)
 const elapsedMs = ref(0)
 let elapsedTimer: ReturnType<typeof setInterval> | null = null
 let elapsedStart = 0
@@ -511,14 +503,13 @@ const inputPlaceholder = computed(() => {
   return mode.value === 'question' ? '궁금한 점을 물어보세요' : '무엇을 만들지 적어주세요'
 })
 
-const composerHint = computed(() => {
-  if (stage.value === 'quote') return '첨부를 바꾸면 견적 카드의 레퍼런스 조건도 함께 바뀌어요. 수정 내용은 아래에 적어주세요.'
-  if (mode.value === 'question') return '질문은 바로 답해요. 크레딧은 차감되지 않아요. Enter 전송'
-  return '프롬프트를 적어주세요. 위 예시를 눌러 시작해도 돼요. 레퍼런스는 @Image1 순서로 참조돼요. Enter 전송 · ' + VOICE_COMMAND_HELP
+const composerHint = computed(() => 'Enter 전송 · 말로 명령 가능')
+const composerHintFull = computed(() => {
+  if (stage.value === 'quote') return '첨부를 바꾸면 견적 카드의 레퍼런스 조건도 함께 바뀌어요.'
+  if (mode.value === 'question') return '질문은 바로 답해요. 크레딧은 차감되지 않아요.'
+  return '레퍼런스는 @Image1 순서로 참조돼요. ' + VOICE_COMMAND_HELP
 })
 
-const CREATE_EXAMPLES = ['이 장면으로 8초 영상 만들어줘', '컷 3개로 나눠 스토리보드 만들어줘']
-const QUESTION_EXAMPLES = ['Seedance 2.5로 10초 만들면 크레딧 얼마예요?', '실패하면 크레딧은 어떻게 돼요?']
 
 function toolStatusLabel(s: ToolStatus): string {
   return { wait: '대기', running: '진행 중', done: '완료', failed: '실패' }[s]
@@ -958,258 +949,4 @@ function anotherVersion() {
 }
 </script>
 
-<style>
-/* Vibe AI 에이전트 패널: Reka UI Drawer 기반 — 스와이프 이동량은
-   --drawer-swipe-movement-* 변수로 받아 transform에 얹는다. */
-.vibe-portal-host { display: contents; }
-.vibe-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.68); -webkit-backdrop-filter: blur(3px) saturate(0.8); backdrop-filter: blur(3px) saturate(0.8); z-index: 90; cursor: pointer; }
-.vibe-backdrop[data-state='open'] { animation: vibe-fade-in 0.25s ease; }
-.vibe-backdrop[data-state='closed'] { animation: vibe-fade-out 0.2s ease forwards; }
-@keyframes vibe-fade-in { from { opacity: 0; } }
-@keyframes vibe-fade-out { to { opacity: 0; } }
-.vibe-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 391px; max-width: 100vw; background: var(--x-panel); color: var(--x-text); z-index: 100; display: flex; flex-direction: column; border-left: 1px solid var(--x-border-strong); box-shadow: -20px 0 56px rgba(0,0,0,0.68); outline: none; transform: translate(var(--drawer-swipe-movement-x, 0px), var(--drawer-swipe-movement-y, 0px)); transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1); touch-action: pan-y; }
-.vibe-panel[data-swiping] { transition: none; }
-.vibe-panel[data-state='open'] { animation: vibe-slide-in-right 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
-.vibe-panel[data-state='closed'] { transform: translateX(100%); }
-@keyframes vibe-slide-in-right { from { transform: translateX(100%); } }
-.vibe-panel-sheet { top: auto; left: 0; right: 0; bottom: 0; width: 100vw; max-width: 100vw; max-height: 88dvh; border-left: 0; border-top: 1px solid var(--x-border-strong); border-radius: var(--x-radius-lg) 16px 0 0; background: var(--x-elevated); box-shadow: 0 -20px 56px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.07); touch-action: pan-x; }
-.vibe-panel-sheet[data-state='open'] { animation: vibe-slide-in-up 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
-.vibe-panel-sheet[data-state='closed'] { transform: translateY(100%); }
-@keyframes vibe-slide-in-up { from { transform: translateY(100%); } }
-/* 핸들: 보이는 바는 다른 시트와 같은 44x5, 끌기 히트 영역은 패딩 포함 72x24 */
-.vibe-handle { width: 72px; height: 24px; padding: 9.5px 14px; box-sizing: border-box; border: 0; border-radius: var(--x-radius-pill); background-color: var(--x-text-dim); background-clip: content-box; margin: 6px auto 0; flex-shrink: 0; cursor: grab; touch-action: none; }
-.vibe-inner { display: flex; flex-direction: column; flex: 1; min-height: 0; position: relative; }
-.vibe-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--x-border); }
-.vibe-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
-.vibe-title-icon { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: var(--x-radius-md); background: var(--x-elevated); border: 1px solid var(--x-border); }
-.vibe-conn { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 400; color: var(--x-text-3); }
-.vibe-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--x-success); display: inline-block; }
-.vibe-head-btns { display: flex; gap: 6px; flex-shrink: 0; }
-.vibe-mini { min-height: 44px; background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 5px 12px; font-size: 12px; cursor: pointer; }
-.vibe-mini-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; }
-.vibe-modebar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--x-border); }
-.vibe-mode { display: inline-flex; flex-shrink: 0; background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 3px; }
-.vibe-mode button { min-height: 44px; min-width: 64px; border: 0; border-radius: var(--x-radius-pill); background: transparent; color: var(--x-text-3); font-size: 13px; font-weight: 600; cursor: pointer; padding: 0 16px; }
-.vibe-mode button.active { background: var(--x-brand); color: var(--x-on-brand); }
-.vibe-mode-note { margin: 0; font-size: 11px; color: var(--x-text-3); line-height: 1.45; }
-.vibe-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-.vibe-context { background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 12px; }
-.vibe-context-label { font-size: 11px; color: var(--x-text-3); margin: 0 0 4px; }
-.vibe-context-title { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
-.vibe-context-note { font-size: 12px; color: var(--x-text-soft); margin: 0 0 8px; line-height: 1.55; }
-.vibe-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.vibe-chips span { background: var(--x-panel); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 3px 8px; font-size: 11px; color: var(--x-text-soft); }
-
-/* 스테퍼 */
-.vibe-stepper { display: flex; list-style: none; margin: 0; padding: 4px 0 0; gap: 2px; }
-.vibe-stepper li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative; font-size: 11px; color: var(--x-text-dim); text-align: center; }
-.vibe-stepper li::before { content: ''; position: absolute; top: 10px; left: -50%; width: 100%; height: 2px; background: var(--x-border); z-index: 0; }
-.vibe-stepper li:first-child::before { display: none; }
-.vibe-stepper li.done::before, .vibe-stepper li.current::before { background: var(--x-brand); }
-.vibe-step-dot { position: relative; z-index: 1; width: 21px; height: 21px; border-radius: 50%; border: 2px solid var(--x-border); background: var(--x-panel); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
-.vibe-stepper li.done { color: var(--x-text); }
-.vibe-stepper li.done .vibe-step-dot { border-color: var(--x-success); color: var(--x-success); }
-.vibe-stepper li.current { color: var(--x-brand); font-weight: 700; }
-.vibe-stepper li.current .vibe-step-dot { border-color: var(--x-brand); color: var(--x-brand); }
-.vibe-stepper li.failed { color: var(--x-error); }
-.vibe-stepper li.failed .vibe-step-dot { border-color: var(--x-error); color: var(--x-error); }
-.vibe-step-time { font-size: 11px; color: var(--x-text-dim); font-weight: 400; }
-.vibe-spin { animation: vibe-rotate 0.9s linear infinite; }
-@keyframes vibe-rotate { to { transform: rotate(360deg); } }
-
-/* 대화 */
-.vibe-chat { display: flex; flex-direction: column; gap: 8px; }
-.vibe-msg { display: flex; gap: 8px; align-items: flex-start; max-width: 92%; }
-.vibe-msg p { margin: 0; font-size: 13px; line-height: 1.55; padding: 9px 12px; border-radius: var(--x-radius-md); }
-.vibe-msg.user { align-self: flex-end; }
-.vibe-msg.user p { background: var(--x-brand); color: var(--x-on-brand); border-bottom-right-radius: 4px; font-weight: 500; }
-.vibe-msg.agent p { background: var(--x-elevated); border: 1px solid var(--x-border); border-bottom-left-radius: 4px; color: var(--x-text); }
-.vibe-msg-avatar { flex-shrink: 0; width: 22px; height: 22px; border-radius: var(--x-radius-sm); background: var(--x-border); color: var(--x-brand); display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
-
-/* 예시 */
-.vibe-examples { display: flex; flex-direction: column; gap: 8px; }
-.vibe-examples-label { font-size: 11px; font-weight: 700; color: var(--x-text-3); margin: 4px 0 0; letter-spacing: 0.02em; }
-.vibe-suggest { display: flex; flex-direction: column; gap: 8px; }
-.vibe-sug { text-align: left; min-height: 44px; background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 10px 12px; cursor: pointer; color: var(--x-text); }
-.vibe-sug:hover { border-color: var(--x-brand); }
-.vibe-sug strong { display: block; font-size: 13px; margin-bottom: 2px; }
-.vibe-sug span { font-size: 11px; color: var(--x-text-3); line-height: 1.45; }
-.vibe-sug-q { background: transparent; }
-
-/* 작업 로그 */
-.vibe-tools { border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 6px 12px; background: var(--x-elevated); }
-.vibe-tools-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; padding: 8px 0 4px; }
-.vibe-charged { font-size: 11px; color: var(--x-brand); font-weight: 600; }
-.vibe-tool { border-top: 1px solid var(--x-hover); }
-.vibe-tool-head { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 8px; background: none; border: 0; color: var(--x-text); cursor: pointer; padding: 6px 0; text-align: left; font-size: 13px; }
-.vibe-tool-icon { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--x-hover); color: var(--x-text-dim); }
-.vibe-tool.done .vibe-tool-icon { color: var(--x-success); }
-.vibe-tool.running .vibe-tool-icon { color: var(--x-brand); }
-.vibe-tool.failed .vibe-tool-icon { color: var(--x-error); }
-.vibe-tool-title { flex: 1; min-width: 0; font-weight: 500; }
-.vibe-tool.wait .vibe-tool-title { color: var(--x-text-dim); }
-.vibe-tool-credit { font-size: 11px; color: var(--x-brand); font-weight: 600; flex-shrink: 0; }
-.vibe-tool-status { font-size: 11px; color: var(--x-text-3); flex-shrink: 0; }
-.vibe-tool.running .vibe-tool-status { color: var(--x-brand); }
-.vibe-tool.failed .vibe-tool-status { color: var(--x-error); }
-.vibe-tool-chevron { flex-shrink: 0; color: var(--x-text-dim); transition: transform 0.2s; }
-.vibe-tool-chevron.open { transform: rotate(180deg); }
-.vibe-tool-detail { padding: 0 0 12px 32px; }
-.vibe-tool-detail p { margin: 0; font-size: 12px; color: var(--x-text-2); line-height: 1.55; }
-.vibe-progress { height: 8px; background: var(--x-border); border-radius: var(--x-radius-pill); overflow: hidden; margin-top: 10px; }
-.vibe-bar { height: 100%; background: var(--x-brand); border-radius: var(--x-radius-pill); transition: width 0.45s; }
-.vibe-progress-label { display: flex; gap: 5px; font-size: 12px; color: var(--x-text-soft); margin: 8px 0 0; }
-
-/* 카드 공통 */
-.vibe-card { border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 14px; background: var(--x-elevated); }
-.vibe-quote { border-color: var(--x-brand); }
-.vibe-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-.vibe-card-title { font-size: 14px; font-weight: 700; margin: 0 0 6px; }
-.vibe-running-title { display: flex; align-items: center; gap: 8px; }
-.vibe-card-head .vibe-card-title { margin: 0; }
-.vibe-card-desc { font-size: 12px; color: var(--x-text-soft); margin: 0 0 10px; line-height: 1.55; }
-.vibe-countdown { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--x-text-3); background: var(--x-panel); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 4px 9px; flex-shrink: 0; }
-.vibe-countdown strong { color: var(--x-brand); font-variant-numeric: tabular-nums; }
-.vibe-countdown.urgent strong { color: var(--x-error); }
-.vibe-rows { margin: 0; }
-.vibe-rows div { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 5px 0; }
-.vibe-rows dt { color: var(--x-text-3); flex-shrink: 0; }
-.vibe-rows dd { margin: 0; text-align: right; }
-.vibe-rows-total { border-top: 1px solid var(--x-border); margin-top: 4px; padding-top: 9px !important; }
-.vibe-rows-total dt { color: var(--x-text); font-weight: 700; }
-.vibe-rows-total dd { color: var(--x-brand); font-weight: 800; font-size: 14px; }
-.vibe-note { font-size: 11px; color: var(--x-text-3); margin: 10px 0 0; line-height: 1.55; }
-.vibe-actions { display: flex; gap: 8px; margin-top: 12px; }
-.vibe-btn { flex: 1; min-height: 44px; border-radius: var(--x-radius-md); padding: 9px 10px; font-size: 13px; cursor: pointer; border: 1px solid var(--x-border); }
-.vibe-btn.primary { background: var(--x-brand); color: var(--x-on-brand); border-color: var(--x-brand); font-weight: 700; }
-.vibe-btn.primary:hover { background: var(--x-brand-hover); }
-.vibe-btn.ghost { background: transparent; color: var(--x-text); }
-.vibe-btn.ghost:hover { background: var(--x-hover); }
-.vibe-btn.danger { background: transparent; color: var(--x-error); border-color: var(--x-error-bg); }
-.vibe-btn.danger:hover { background: rgba(255,90,79,0.08); }
-.vibe-sim-link { display: block; margin: 10px auto 0; min-height: 44px; background: none; border: 0; color: var(--x-text-dim); font-size: 11px; text-decoration: underline; cursor: pointer; padding: 4px 8px; }
-.vibe-failed { border-color: var(--x-error-bg); }
-.vibe-refund { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--x-success); margin: 0; }
-.vibe-result-chips { margin-top: 10px; }
-.vibe-saved { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 600; color: var(--x-success); margin: 12px 0 0; }
-.vibe-saved-sub { font-size: 11px; font-weight: 400; color: var(--x-text-3); }
-.vibe-result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-
-/* 입력 */
-.vibe-composer { border-top: 1px solid var(--x-border); padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--x-panel); }
-.vibe-input-row { display: flex; gap: 8px; align-items: center; }
-.vibe-input { flex: 1; height: 44px; background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); color: var(--x-text); padding: 0 12px; font-size: 13px; min-width: 0; }
-.vibe-input::placeholder { color: var(--x-text-dim); }
-.vibe-send { width: 44px; height: 44px; flex-shrink: 0; border-radius: var(--x-radius-md); border: none; background: var(--x-brand); color: var(--x-on-brand); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.vibe-send:disabled { background: var(--x-border); color: var(--x-text-dim); cursor: default; }
-.vibe-hint { font-size: 11px; color: var(--x-text-dim); margin: 8px 0 0; }
-
-
-/* 레퍼런스 첨부 */
-.vibe-attach-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-.vibe-attach-label { font-size: 11px; font-weight: 700; color: var(--x-text-3); margin-right: 2px; }
-.vibe-attach-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; background: rgba(253,203,29,0.08); border: 1px solid rgba(253,203,29,0.45); color: var(--x-brand); border-radius: var(--x-radius-md); padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
-.vibe-attach-btn:hover { background: rgba(253,203,29,0.16); }
-.vibe-file-input { display: none; }
-.vibe-ref-empty { font-size: 11px; color: var(--x-text-dim); margin: 0 0 8px; line-height: 1.5; }
-.vibe-ref-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
-.vibe-ref-chip { display: flex; align-items: center; gap: 8px; flex-shrink: 0; max-width: 230px; background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 6px 8px 6px 6px; }
-.vibe-ref-thumb { width: 44px; height: 44px; border-radius: var(--x-radius-md); object-fit: cover; flex-shrink: 0; background: var(--x-panel); }
-.vibe-ref-noimg { display: inline-flex; align-items: center; justify-content: center; color: var(--x-text-3); }
-.vibe-ref-meta { display: flex; flex-direction: column; min-width: 0; }
-.vibe-ref-tag { font-size: 11px; font-weight: 800; color: var(--x-brand); }
-.vibe-ref-name { font-size: 11px; color: var(--x-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
-.vibe-ref-btns { display: inline-flex; gap: 2px; flex-shrink: 0; }
-.vibe-ref-btn { width: 28px; height: 44px; border: 0; border-radius: var(--x-radius-md); background: transparent; color: var(--x-text-3); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.vibe-ref-btn:hover:not(:disabled) { background: var(--x-border); color: var(--x-text); }
-.vibe-ref-btn:disabled { opacity: 0.3; cursor: default; }
-.vibe-ref-del:hover { color: var(--x-error); }
-
-/* 견적 카드 레퍼런스 썸네일 */
-.vibe-rows .vibe-quote-refs { align-items: flex-start; }
-.vibe-quote-ref-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-.vibe-quote-ref { display: inline-flex; align-items: center; gap: 6px; background: var(--x-panel); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 4px 8px 4px 4px; max-width: 200px; }
-.vibe-quote-ref img { width: 36px; height: 36px; border-radius: var(--x-radius-sm); object-fit: cover; }
-.vibe-quote-ref-noimg { width: 36px; height: 36px; border-radius: var(--x-radius-sm); background: var(--x-hover); color: var(--x-text-3); display: inline-flex; align-items: center; justify-content: center; }
-.vibe-quote-ref-tag { font-size: 11px; font-weight: 800; color: var(--x-brand); flex-shrink: 0; }
-.vibe-quote-ref-name { font-size: 11px; color: var(--x-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vibe-quote-ref-count { display: block; margin-top: 6px; font-size: 11px; color: var(--x-text-3); }
-.vibe-quote-ref-none { color: var(--x-text-3); }
-
-/* 라이브러리 시트 (패널 내부) */
-.vibe-lib-sheet { position: absolute; inset: 0; z-index: 20; background: var(--x-elevated); display: flex; flex-direction: column; padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)); animation: x-sheet-in 280ms var(--x-ease-drawer); }
-.vibe-lib-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.vibe-lib-title { font-size: 14px; font-weight: 700; margin: 0; }
-.vibe-lib-sub { font-size: 12px; color: var(--x-text-3); margin: 3px 0 0; }
-.vibe-lib-search { display: flex; align-items: center; gap: 8px; margin-top: 12px; background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 0 12px; color: var(--x-text-3); }
-.vibe-lib-search input { flex: 1; height: 44px; background: transparent; border: 0; color: var(--x-text); font-size: 13px; min-width: 0; outline: none; }
-.vibe-lib-search input::placeholder { color: var(--x-text-dim); }
-.vibe-lib-kinds { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 2px; }
-.vibe-lib-kinds button { min-height: 44px; flex-shrink: 0; border-radius: var(--x-radius-pill); border: 1px solid var(--x-border); background: var(--x-elevated); color: var(--x-text-soft); font-size: 12px; font-weight: 600; padding: 0 14px; cursor: pointer; }
-.vibe-lib-kinds button.active { border-color: var(--x-brand); background: rgba(253,203,29,0.12); color: var(--x-brand); }
-.vibe-lib-grid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 0; align-content: start; }
-.vibe-lib-item { text-align: left; background: var(--x-card-muted); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 0 0 8px; cursor: pointer; color: var(--x-text); overflow: hidden; }
-.vibe-lib-item.picked { border-color: var(--x-brand); box-shadow: 0 0 0 1px var(--x-brand); }
-.vibe-lib-thumb { position: relative; display: block; aspect-ratio: 16/9; background: var(--x-elevated); }
-.vibe-lib-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.vibe-lib-check { position: absolute; left: 6px; top: 6px; width: 22px; height: 22px; border-radius: var(--x-radius-sm); background: var(--x-brand); color: var(--x-on-brand); display: inline-flex; align-items: center; justify-content: center; }
-.vibe-lib-type { position: absolute; left: 6px; bottom: 6px; background: rgba(0,0,0,0.7); color: var(--x-white); font-size: 11px; font-weight: 600; border-radius: 5px; padding: 1px 5px; }
-.vibe-lib-name { display: block; font-size: 12px; font-weight: 600; padding: 7px 8px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vibe-lib-proj { display: block; font-size: 11px; color: var(--x-text-3); padding: 2px 8px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vibe-lib-none { grid-column: 1 / -1; text-align: center; font-size: 13px; color: var(--x-text-3); padding: 40px 0; margin: 0; }
-.vibe-lib-foot { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--x-border); padding-top: 12px; }
-.vibe-lib-count { font-size: 13px; font-weight: 700; margin-right: auto; }
-.vibe-lib-foot .vibe-btn { flex: 0 0 auto; padding: 9px 16px; }
-.vibe-lib-foot .vibe-btn:disabled { opacity: 0.4; cursor: default; }
-
-/* Beautiful UI 패턴: Thinking / Tool Chips / Approval / Prompt Bar / Loading / Streaming */
-.vibe-thinking-head { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 7px; background: none; border: 0; color: var(--x-text); cursor: pointer; padding: 8px 0 4px; text-align: left; font-size: 12px; font-weight: 700; }
-.vibe-thinking-icon { color: var(--x-brand); flex-shrink: 0; }
-.vibe-thinking-title { flex-shrink: 0; }
-.vibe-thinking-meta { display: inline-flex; gap: 3px; font-size: 11px; font-weight: 500; color: var(--x-text-3); font-variant-numeric: tabular-nums; margin-right: auto; }
-.vibe-tool-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px 0 8px; }
-.vibe-tool-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--x-text-dim); background: var(--x-panel); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 3px 8px; }
-.vibe-tool-chip.running { color: var(--x-brand); border-color: var(--x-brand); }
-.vibe-tool-chip.done { color: var(--x-success); }
-.vibe-tool-chip.failed { color: var(--x-error); border-color: var(--x-error-bg); }
-.vibe-tool.running { background: rgba(253,203,29,0.06); border-radius: var(--x-radius-md); }
-.vibe-approval-badge { font-size: 11px; font-weight: 800; color: var(--x-on-brand); background: var(--x-brand); border-radius: var(--x-radius-pill); padding: 3px 9px; flex-shrink: 0; }
-.vibe-approval-chips { margin-bottom: 8px; }
-.vibe-expiry { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--x-text-3); margin-bottom: 8px; }
-.vibe-expiry-track { flex: 1; height: 6px; background: var(--x-border); border-radius: var(--x-radius-pill); overflow: hidden; }
-.vibe-expiry-bar { display: block; height: 100%; background: var(--x-brand); border-radius: var(--x-radius-pill); transition: width 1s linear; }
-.vibe-expiry-bar.urgent { background: var(--x-error); }
-.vibe-expiry strong { color: var(--x-brand); font-variant-numeric: tabular-nums; }
-.vibe-ai-pointer{display:flex;align-items:center;gap:6px;margin:0;padding:6px 10px;border:1px solid var(--x-border);border-radius:var(--x-radius-pill);color:var(--x-text-2);font-size:12px;width:fit-content}
-.vibe-pixel-loader { display: flex; align-items: center; gap: 10px; background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 10px 12px; }
-.vibe-pixel-grid { display: grid; grid-template-columns: repeat(4, 6px); gap: 2px; flex-shrink: 0; }
-.vibe-pixel-grid i { width: 6px; height: 6px; border-radius: 1px; background: var(--x-brand); opacity: 0.15; animation: vibe-pixel 1.1s ease-in-out infinite; }
-@keyframes vibe-pixel { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
-.vibe-pixel-label { font-size: 12px; font-weight: 600; color: var(--x-text-soft); }
-.vibe-pixel-elapsed { margin-left: auto; font-size: 12px; color: var(--x-brand); font-variant-numeric: tabular-nums; font-weight: 700; }
-.vibe-stream-cursor { display: inline-block; width: 7px; height: 13px; margin-left: 3px; vertical-align: -2px; background: var(--x-brand); animation: vibe-cursor 0.8s steps(1) infinite; }
-@keyframes vibe-cursor { 50% { opacity: 0; } }
-.vibe-followups { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.vibe-followups-label { font-size: 11px; font-weight: 700; color: var(--x-text-3); }
-.vibe-followup-chip { min-height: 44px; font-size: 12px; font-weight: 600; color: var(--x-text); background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 6px 12px; cursor: pointer; text-align: left; }
-.vibe-followup-chip:hover { border-color: var(--x-brand); color: var(--x-brand); }
-.vibe-promptbar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
-.vibe-prompt-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 5px; background: var(--x-elevated); border: 1px solid var(--x-border); color: var(--x-text-soft); border-radius: var(--x-radius-pill); padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
-.vibe-prompt-btn:hover { border-color: var(--x-brand); color: var(--x-brand); }
-.vibe-model-picker { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--x-text-3); }
-.vibe-model-picker select { min-height: 44px; background: var(--x-elevated); border: 1px solid var(--x-border); color: var(--x-text); border-radius: var(--x-radius-pill); padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
-.vibe-command-menu { display: flex; flex-direction: column; gap: 4px; background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 6px; margin-bottom: 8px; }
-.vibe-command-item { min-height: 44px; display: flex; align-items: baseline; gap: 8px; text-align: left; background: none; border: 0; border-radius: var(--x-radius-md); color: var(--x-text); cursor: pointer; padding: 8px 10px; }
-.vibe-command-item:hover { background: var(--x-hover); }
-.vibe-command-item strong { font-size: 13px; flex-shrink: 0; white-space: nowrap; word-break: keep-all; }
-.vibe-command-item span { font-size: 11px; color: var(--x-text-3); }
-
-/* 포커스 링 */
-.vibe-panel button:focus-visible, .vibe-panel input:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .vibe-panel, .vibe-backdrop, .vibe-bar, .vibe-tool-chevron { animation: none !important; transition: none !important; }
-  .vibe-spin { animation-duration: 2.4s; }
-  .vibe-pixel-grid i, .vibe-stream-cursor { animation: none; opacity: 0.8; }
-}
-</style>
+<style src="~/assets/css/vibe-panel.css"></style>

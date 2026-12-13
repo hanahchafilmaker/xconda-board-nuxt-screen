@@ -41,12 +41,16 @@ const openPay = (p) => { selected.value = p; showPay.value = true }
 
 const planTab = ref('sub')
 const faqOpen = ref(0)
+function onFaqClick(e) {
+  const el = e.target.closest('[data-faq]')
+  if (el) faqOpen.value = Number(el.dataset.faq)
+}
 </script>
 
 <template>
 <section id="screen-21" class="screen x-polish flex flex-col" data-title="21 PC · S-04 결제 확인 창" style="position:relative;width:1440px;height:auto;background:var(--x-panel);color:var(--x-text)">
   <header class="flex h-16 shrink-0 items-center gap-2 border-b border-(--x-border) px-6" style="white-space:nowrap">
-    <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover"></a>
+    <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover" loading="eager" decoding="async"></a>
     <nav class="flex items-center gap-1 text-[12px]">
       <a href="#screen-06" class="contents"><span class="rounded-md px-2 py-1.5">스튜디오 ▾</span></a>
       <a href="#screen-10" class="contents"><span class="rounded-md px-2 py-1.5">이미지 ▾</span></a>
@@ -73,26 +77,26 @@ const faqOpen = ref(0)
   </header>
   <div class="flex">
     <aside class="flex w-[206px] shrink-0 flex-col overflow-hidden border-r border-(--x-border) px-2.5 py-3 text-[13px]" v-show="sidebarOpen">
-      <div class="px-2 py-1 text-[11px] text-(--x-text-3)">메뉴 찾기</div>
-      <div class="px-2 pb-0.5 pt-2 text-[11px] text-(--x-text-3)">홈</div>
+      <div class="px-2 py-1 text-[12px] text-(--x-text-3)">메뉴 찾기</div>
+      <div class="px-2 pb-0.5 pt-2 text-[12px] text-(--x-text-3)">홈</div>
       <a href="#screen-03" class="contents"><div class="rounded-md px-2.5 py-1.5">홈</div></a>
       <a href="#screen-18" class="contents"><div class="flex items-center justify-between rounded-md px-2.5 py-1.5"><span>프로젝트</span><span class="text-[12px]">29</span></div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">스튜디오</div>
+      <div class="px-2 pb-0.5 pt-3 text-[12px] text-(--x-text-3)">스튜디오</div>
       <a href="#screen-06" class="contents"><div class="rounded-md px-2.5 py-1.5">어떻게 시작할까요?</div></a>
-      <div class="px-2 pb-0.5 pt-2 text-[11px] text-(--x-text-3)">인물·공간 준비</div>
+      <div class="px-2 pb-0.5 pt-2 text-[12px] text-(--x-text-3)">인물·공간 준비</div>
       <a href="#screen-09" class="contents"><div class="rounded-md px-2.5 py-1.5">Turn</div></a>
-      <div class="px-2 pb-0.5 pt-2 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</div>
+      <div class="px-2 pb-0.5 pt-2 text-[12px] text-(--x-text-3)">연출 — 둘 중 하나</div>
       <a href="#screen-41" class="contents"><div class="rounded-md px-2.5 py-1.5">Flex Board</div></a>
       <a href="#screen-42" class="contents"><div class="rounded-md px-2.5 py-1.5">Blocking Board</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">이미지</div>
+      <div class="px-2 pb-0.5 pt-3 text-[12px] text-(--x-text-3)">이미지</div>
       <a href="#screen-10" class="contents"><div class="rounded-md px-2.5 py-1.5">이미지 생성</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">이미지 업스케일</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">배경 지우기</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">옷 바꾸기</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">영상</div>
+      <div class="px-2 pb-0.5 pt-3 text-[12px] text-(--x-text-3)">영상</div>
       <a href="#screen-13" class="contents"><div class="rounded-md px-2.5 py-1.5">영상 생성</div></a>
       <a href="#screen-16" class="contents"><div class="rounded-md px-2.5 py-1.5">립싱크</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-[11px] text-(--x-text-3)">오디오 · 커뮤니티</div>
+      <div class="px-2 pb-0.5 pt-3 text-[12px] text-(--x-text-3)">오디오 · 커뮤니티</div>
       <a href="#screen-17" class="contents"><div class="rounded-md px-2.5 py-1.5">오디오</div></a>
       <a href="#screen-22" class="contents"><div class="rounded-md px-2.5 py-1.5">커뮤니티</div></a>
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">전체 도구 보기</div></a>
@@ -149,138 +153,138 @@ const faqOpen = ref(0)
             <p class="leading-[21px]">{{ fmt(p.credits) }} 크레딧</p>
             <div class="flex h-[34.5px] items-center justify-between border-t border-(--x-border) pt-2"><span>Seedance 2.5 · 1080p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
           </CardContent>
-          <CardFooter class="px-0"><Button class="h-[41px] w-full bg-(--x-brand) font-semibold text-black hover:bg-(--x-brand)/90" @click="showPay = true">구매하기</Button></CardFooter>
+          <CardFooter class="px-0"><Button class="h-[41px] w-full border border-(--x-border) bg-(--x-elevated) font-bold text-(--x-text) hover:bg-(--x-hover)" @click="showPay = true">구매하기</Button></CardFooter>
         </Card>
         <p class="col-span-2 text-[12px] leading-relaxed text-(--x-text-3)">크레딧 팩은 구매일로부터 1년 동안 쓸 수 있어요. 오래된 크레딧부터 차감돼요. 조직은 크레딧 팩을 직접 구매할 수 없고, 개인이 구매해 조직 워크스페이스로 할당하는 방식으로만 쓸 수 있어요.</p>
       </div>
-      <p class="w-full break-keep text-center text-[12px] text-(--x-text-3)">카드의 양은 크레딧을 그 기능에만 다 썼을 때의 예상치예요(Seedance는 1080p 기준). 실제 차감은 생성 화면에 표시돼요.</p>
+      <p class="w-full break-keep text-center text-[12px] text-(--x-text-3)">예상치예요. 실제 차감은 생성 화면에 표시돼요.</p>
       <p class="w-full break-keep text-[12px] text-(--x-text-3)">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
       <PlanCalculator v-model:recommended="recommended" class="mt-[24px]" />
-      <p class="mt-2 text-[12px] text-(--x-text-3)">위 카드에 「내 사용량에 맞음」이 표시돼요. 480p 초안으로 먼저 확인하면 1080p를 아낄 수 있어요.</p>
+      <p class="mt-2 text-[12px] text-(--x-text-3)">480p 초안으로 먼저 확인하세요.</p>
       <h2 class="pt-[24px] text-[14px] font-medium leading-[26px] text-(--x-text)">워크스페이스</h2>
-      <p class="text-[11px] text-(--x-text-3)">팀과 함께 쓰는 작업 공간이에요. 조직 구독(연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급)과 Enterprise에서 쓸 수 있어요.</p>
+      <p class="text-[12px] text-(--x-text-3)">조직 구독·Enterprise 전용이에요.</p>
       <Card class="gap-0 border-(--x-border) bg-(--x-card) px-[8px] py-[4px] text-(--x-text)">
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) pb-[20px] pt-[16px]">
           <div></div>
           <div>
             <p class="px-3 text-[13px] text-(--x-text)">개인 구독</p>
             <p class="mt-1 px-3 text-xs text-(--x-text)">Lite</p>
-            <p class="mt-1 px-3 text-[11px] text-(--x-text-3)">워크스페이스 없음</p>
+            <p class="mt-1 px-3 text-[12px] text-(--x-text-3)">워크스페이스 없음</p>
           </div>
           <div>
             <p class="px-3 text-[13px] text-(--x-text)">조직 구독</p>
             <p class="mt-1 px-3 text-[13px] text-(--x-text)">Plus</p>
-            <p class="mt-1 px-3 text-[11px] text-(--x-text-3)">연간 계약 · 연 1회 일시불</p>
+            <p class="mt-1 px-3 text-[12px] text-(--x-text-3)">연간 계약 · 연 1회 일시불</p>
           </div>
           <div>
             <p class="px-3 text-[13px] text-(--x-text)">Enterprise</p>
-            <p class="mt-1 px-3 text-[11px] text-(--x-text-3)">신청 후 심사</p>
+            <p class="mt-1 px-3 text-[12px] text-(--x-text-3)">신청 후 심사</p>
             <div class="mt-2 px-3">
-              <Button as="a" href="#screen-46" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-[16px] text-[11px] text-(--x-text)">이용 신청</Button>
+              <Button as="a" href="#screen-46" variant="outline" class="h-[28px] whitespace-nowrap border-(--x-border) bg-transparent px-[16px] text-[12px] text-(--x-text)">이용 신청</Button>
             </div>
           </div>
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">워크스페이스 인원(본인 포함)</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">—</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">무제한</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">워크스페이스 인원(본인 포함)</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">—</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">무제한</p>
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">멤버 초대</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✕</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">Plus 이상</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✓</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">멤버 초대</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✕</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">Plus 이상</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✓</p>
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">조직 프로젝트별 크레딧 배분·회수</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✕</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✓</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✓</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">조직 프로젝트별 크레딧 배분·회수</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✕</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✓</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✓</p>
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">조직 프로젝트 예산 요청·승인</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✕</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✓</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✓</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">조직 프로젝트 예산 요청·승인</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✕</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✓</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✓</p>
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">내 크레딧을 워크스페이스로 옮기기</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✕</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✓</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✓</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">내 크레딧을 워크스페이스로 옮기기</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✕</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✓</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✓</p>
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">만료 예정 크레딧 확인·7일 전 알림</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✕</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✓</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✓</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">만료 예정 크레딧 확인·7일 전 알림</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✕</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✓</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✓</p>
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">크레딧 추가 요청</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✕</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✕</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">✓</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">크레딧 추가 요청</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✕</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✕</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">✓</p>
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">크레딧 기한</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">다음 결제일에 사라짐</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">지급일부터 1년</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">별도 협의</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">크레딧 기한</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">다음 결제일에 사라짐</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">지급일부터 1년</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">별도 협의</p>
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">가격</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">₩9,900 / 월부터</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">플랜별 월 요금 × 12 / 년(연 1회 일시불)</p>
-          <p class="px-[16px] text-[11px] text-(--x-text)">별도 협의</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">가격</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">₩9,900 / 월부터</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">플랜별 월 요금 × 12 / 년(연 1회 일시불)</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">별도 협의</p>
         </div>
       </Card>
-      <p class="w-full break-keep text-[11px] text-(--x-text-3)">Enterprise는 멤버 수와 생성 크레딧을 따로 정해요. 신청하면 심사 후 안내해 드려요.</p>
+      <p class="w-full break-keep text-[12px] text-(--x-text-3)">신청 후 심사해 안내해요.</p>
       <h2 class="pt-[24px] text-[14px] font-medium leading-[26px] text-(--x-text)">기능별 단가</h2>
       <p class="text-xs text-(--x-text-3)">Seedance 영상 길이별 차감 크레딧이에요.</p>
       <Card class="gap-0 border-(--x-border) bg-(--x-card) px-[1px] py-[1px] text-(--x-text)">
 <div class="grid grid-cols-[165.1px_132.9px_132.9px_134.8px_134.8px_417.4px] border-b border-(--x-border) pb-[12px] pt-[8px]">
-          <p class="pl-[16px] text-[11px] text-(--x-text-3)">해상도</p>
-          <p class="pr-[16px] text-right text-[11px] text-(--x-text-3)">1초</p>
-          <p class="pr-[16px] text-right text-[11px] text-(--x-text-3)">5초</p>
-          <p class="pr-[16px] text-right text-[11px] text-(--x-text-3)">10초</p>
-          <p class="pr-[16px] text-right text-[11px] text-(--x-text-3)">15초</p>
-          <p class="pr-[16px] text-right text-[11px] text-(--x-text-3)">영상 레퍼런스 입력 시 1초</p>
+          <p class="pl-[16px] text-[12px] text-(--x-text-3)">해상도</p>
+          <p class="pr-[16px] text-right text-[12px] text-(--x-text-3)">1초</p>
+          <p class="pr-[16px] text-right text-[12px] text-(--x-text-3)">5초</p>
+          <p class="pr-[16px] text-right text-[12px] text-(--x-text-3)">10초</p>
+          <p class="pr-[16px] text-right text-[12px] text-(--x-text-3)">15초</p>
+          <p class="pr-[16px] text-right text-[12px] text-(--x-text-3)">영상 레퍼런스 입력 시 1초</p>
         </div>
 <div class="grid grid-cols-[165.1px_132.9px_132.9px_134.8px_134.8px_417.4px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">480p</p>
-          <p class="pr-[16px] text-right text-[11px] text-(--x-text)">41</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">205</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">410</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">615</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">24</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">480p</p>
+          <p class="pr-[16px] text-right text-[12px] text-(--x-text)">41</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">205</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">410</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">615</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">24</p>
         </div>
 <div class="grid grid-cols-[165.1px_132.9px_132.9px_134.8px_134.8px_417.4px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">720p</p>
-          <p class="pr-[16px] text-right text-[11px] text-(--x-text)">92</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">460</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">920</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">1,380</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">55</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">720p</p>
+          <p class="pr-[16px] text-right text-[12px] text-(--x-text)">92</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">460</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">920</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">1,380</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">55</p>
         </div>
 <div class="grid grid-cols-[165.1px_132.9px_132.9px_134.8px_134.8px_417.4px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-[16px] text-[11px] text-(--x-text)">1080p</p>
-          <p class="pr-[16px] text-right text-[11px] text-(--x-text)">226</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">1,130</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">2,260</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">3,390</p><p class="pr-[16px] text-right text-[11px] text-(--x-text)">135</p>
+          <p class="px-[16px] text-[12px] text-(--x-text)">1080p</p>
+          <p class="pr-[16px] text-right text-[12px] text-(--x-text)">226</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">1,130</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">2,260</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">3,390</p><p class="pr-[16px] text-right text-[12px] text-(--x-text)">135</p>
         </div>
       </Card>
-      <p class="w-full break-keep text-[13px] text-(--x-text-3)">영상 레퍼런스를 넣으면 할인 단가가 출력 영상 길이에 적용돼요. 가격이 바뀌면 적용일 전에 미리 알려 드려요.</p>
+      <p class="w-full break-keep text-[13px] text-(--x-text-3)">영상 레퍼런스 할인 단가 적용</p>
       <h2 class="pt-[24px] text-sm font-medium leading-[26px] text-(--x-text)">자주 묻는 것</h2>
-      <div class="flex w-[760px] flex-col gap-[8px] pb-4 pt-[12px]">
+      <div class="flex w-[760px] flex-col gap-[8px] pb-4 pt-[12px]" @click="onFaqClick">
 <div class="pb-[12px] pt-[12px]">
-          <p class="cursor-pointer text-xs font-medium text-(--x-text)" @click="faqOpen = 0">▼ 남은 크레딧은 다음 달로 넘어가나요?</p>
+          <p class="cursor-pointer text-xs font-medium text-(--x-text)" data-faq="0">▼ 남은 크레딧은 다음 달로 넘어가나요?</p>
           <p v-show="faqOpen === 0" class="mt-2 text-sm leading-relaxed text-(--x-text-3)">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩은 구매일로부터 1년 동안 쓸 수 있고, 조직 구독 크레딧은 지급일부터 1년 동안 이월돼요.</p>
         </div>
 <div class="pb-[12px] pt-[12px]">
-          <p class="cursor-pointer text-xs font-medium text-(--x-text)" @click="faqOpen = 1">▶ 요금제마다 쓸 수 있는 모델이 다른가요?</p>
+          <p class="cursor-pointer text-xs font-medium text-(--x-text)" data-faq="1">▶ 요금제마다 쓸 수 있는 모델이 다른가요?</p>
           <p v-show="faqOpen === 1" class="mt-2 text-sm leading-relaxed text-(--x-text-3)">아니요. 모든 요금제에서 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
         </div>
 <div class="pb-[12px] pt-[12px]">
-          <p class="cursor-pointer text-xs font-medium text-(--x-text)" @click="faqOpen = 2">▶ 생성이 실패하면 크레딧은요?</p>
+          <p class="cursor-pointer text-xs font-medium text-(--x-text)" data-faq="2">▶ 생성이 실패하면 크레딧은요?</p>
           <p v-show="faqOpen === 2" class="mt-2 text-sm leading-relaxed text-(--x-text-3)">생성이 실패하면 쓴 크레딧은 자동으로 돌려받아요. 사용 내역에 + 로 남고 바로 다시 실행할 수 있어요.</p>
         </div>
 <div class="pb-[12px] pt-[12px]">
-          <p class="cursor-pointer text-xs font-medium text-(--x-text)" @click="faqOpen = 3">▶ 환불은 어떻게 하나요?</p>
+          <p class="cursor-pointer text-xs font-medium text-(--x-text)" data-faq="3">▶ 환불은 어떻게 하나요?</p>
           <p v-show="faqOpen === 3" class="mt-2 text-sm leading-relaxed text-(--x-text-3)">결제 후 7일 이내라면, 사용하지 않은 크레딧만큼 부분 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</p>
         </div>
 <div class="pb-[12px] pt-[12px]">
-          <p class="cursor-pointer text-xs font-medium text-(--x-text)" @click="faqOpen = 4">▶ 해지하면 어떻게 되나요?</p>
+          <p class="cursor-pointer text-xs font-medium text-(--x-text)" data-faq="4">▶ 해지하면 어떻게 되나요?</p>
           <p v-show="faqOpen === 4" class="mt-2 text-sm leading-relaxed text-(--x-text-3)">개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 연간 계약을 중도 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요.</p>
         </div>
       </div>

@@ -15,6 +15,8 @@ export default defineNuxtConfig({
     public: {
       posthogKey: '',
       posthogHost: 'https://us.i.posthog.com',
+      // Sentry: DSN이 없으면 오류 수집은 완전히 비활성(전송 없음).
+      sentryDsn: '',
     },
   },
   // Nuxt UI 시험 도입: 다크는 기존 html.dark 고정이라 color-mode·fonts 모듈은 끔.

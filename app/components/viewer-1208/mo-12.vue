@@ -38,8 +38,8 @@ const secs = (credits, rate) => Math.floor(credits / rate)
 <h1 class="x-h1 mb-2 mt-2">모든 기능을 하나의 구독으로</h1>
 <p class="x-subtitle mb-6">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
 <div role="tablist" aria-label="요금제 종류" class="mb-3.5 flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
-<Button role="tab" :aria-selected="planTab === 'sub'" @click="planTab = 'sub'" class="h-11 flex-1 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="planTab === 'sub' ? 'border-(--x-brand) bg-(--x-brand) font-bold text-black hover:bg-(--x-brand)/90' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">구독</Button>
-<Button role="tab" :aria-selected="planTab === 'pack'" @click="planTab = 'pack'" class="h-11 flex-1 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="planTab === 'pack' ? 'border-(--x-brand) bg-(--x-brand) font-bold text-black hover:bg-(--x-brand)/90' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">크레딧 팩</Button>
+<Button role="tab" :aria-selected="planTab === 'sub'" @click="planTab = 'sub'" class="h-11 flex-1 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="planTab === 'sub' ? 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">구독</Button>
+<Button role="tab" :aria-selected="planTab === 'pack'" @click="planTab = 'pack'" class="h-11 flex-1 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="planTab === 'pack' ? 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">크레딧 팩</Button>
 </div>
 <div role="tablist" aria-label="결제 주기" class="mb-4 flex w-full gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
 <Button role="tab" :aria-selected="billing === 'monthly'" @click="billing = 'monthly'" class="h-11 flex-1 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="billing === 'monthly' ? 'border border-(--x-border-strong) bg-(--x-chip) font-bold text-(--x-text-strong)' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">월간 결제</Button>
@@ -59,7 +59,7 @@ const secs = (credits, rate) => Math.floor(credits / rate)
 <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-[13px] text-(--x-text-soft)">Seedance 2.5 · 480p</span><strong class="whitespace-nowrap text-[13px]">약 {{ fmt(secs(p.credits, 41)) }}초</strong></div>
 <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-[13px] text-(--x-text-soft)">Seedance 2.5 · 720p</span><strong class="whitespace-nowrap text-[13px]">약 {{ fmt(secs(p.credits, 92)) }}초</strong></div>
 <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-[13px] text-(--x-text-soft)">Seedance 2.5 · 1080p</span><strong class="whitespace-nowrap text-[13px]">약 {{ fmt(secs(p.credits, 226)) }}초</strong></div>
-<a href="#mo-29" class="contents"><UButton block :color="p.popular ? 'primary' : 'neutral'" class="mt-5 h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) text-[14px] font-bold" :class="p.popular ? 'text-black hover:bg-(--x-brand)/90' : 'text-(--x-text)'">{{ p.name }} 시작하기</UButton></a>
+<UButton href="#mo-29" block :color="p.popular ? 'primary' : 'neutral'" class="mt-5 h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) text-[14px] font-bold" :class="p.popular ? 'bg-(--x-brand) text-black [&_*]:text-black hover:bg-(--x-brand)/90' : 'bg-(--x-elevated) text-(--x-text) [&_*]:text-(--x-text)'">{{ p.name }} 시작하기</UButton>
 </CardContent>
 </Card>
 </div>
@@ -71,21 +71,21 @@ const secs = (credits, rate) => Math.floor(credits / rate)
 <p class="mt-0 text-[12px] text-(--x-text-3)">부가세 포함</p>
 <p class="mb-[16px] mt-2 text-[14px]"><strong>{{ fmt(p.credits) }} 크레딧</strong></p>
 <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-[13px] text-(--x-text-soft)">Seedance 2.5 · 1080p</span><strong class="whitespace-nowrap text-[13px]">약 {{ fmt(secs(p.credits, 226)) }}초</strong></div>
-<a href="#mo-29" class="contents"><UButton block color="neutral" class="mt-5 h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) text-[14px] font-bold text-(--x-text)">구매하기</UButton></a>
+<UButton href="#mo-29" block color="neutral" class="mt-5 h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) text-[14px] font-bold text-(--x-text)">구매하기</UButton>
 </CardContent>
 </Card>
 <p class="mb-[24px] text-[13px] leading-[1.6] text-(--x-text-2)">크레딧 팩은 구매일로부터 1년 동안 쓸 수 있어요. 오래된 크레딧부터 차감돼요. 조직은 크레딧 팩을 직접 구매할 수 없고, 개인이 구매해 조직 워크스페이스로 할당하는 방식으로만 쓸 수 있어요.</p>
 </div>
 
-<p class="mb-1 text-[13px] leading-[1.6] text-(--x-text-2)">카드의 양은 크레딧을 그 기능에만 다 썼을 때의 예상치예요(Seedance는 1080p 기준). 실제 차감은 생성 화면에 표시돼요.</p>
+<p class="mb-1 text-[13px] leading-[1.6] text-(--x-text-2)">예상치예요. 실제 차감은 생성 화면에 표시돼요.</p>
 <p class="mb-[24px] text-[13px]">개인 구독은 매월 자동 결제돼요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요</p>
 
 <h2 class="x-h2 mb-1">워크스페이스</h2>
 <p class="mb-2.5 text-[13px] text-(--x-text-soft)">팀과 함께 쓰는 작업 공간이에요. 조직 구독과 Enterprise에서 써요.</p>
 <div role="tablist" aria-label="워크스페이스 종류" class="mb-3 flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
-<Button role="tab" :aria-selected="wsTab === 'personal'" @click="wsTab = 'personal'" class="h-10 w-[100px] shrink-0 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="wsTab === 'personal' ? 'border-(--x-brand) bg-(--x-brand) font-bold text-black hover:bg-(--x-brand)/90' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">개인</Button>
-<Button role="tab" :aria-selected="wsTab === 'org'" @click="wsTab = 'org'" class="h-10 w-[100px] shrink-0 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="wsTab === 'org' ? 'border-(--x-brand) bg-(--x-brand) font-bold text-black hover:bg-(--x-brand)/90' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">조직</Button>
-<Button role="tab" :aria-selected="wsTab === 'ent'" @click="wsTab = 'ent'" class="h-10 w-[140px] shrink-0 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="wsTab === 'ent' ? 'border-(--x-brand) bg-(--x-brand) font-bold text-black hover:bg-(--x-brand)/90' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">Enterprise</Button>
+<Button role="tab" :aria-selected="wsTab === 'personal'" @click="wsTab = 'personal'" class="h-10 w-[100px] shrink-0 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="wsTab === 'personal' ? 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">개인</Button>
+<Button role="tab" :aria-selected="wsTab === 'org'" @click="wsTab = 'org'" class="h-10 w-[100px] shrink-0 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="wsTab === 'org' ? 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">조직</Button>
+<Button role="tab" :aria-selected="wsTab === 'ent'" @click="wsTab = 'ent'" class="h-10 w-[140px] shrink-0 whitespace-nowrap rounded-(--x-radius-md) px-0 text-[13px]" :class="wsTab === 'ent' ? 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">Enterprise</Button>
 </div>
 <Card v-show="wsTab === 'org'" class="mb-[24px] gap-0 border-(--x-border) bg-(--x-card) p-4 text-(--x-text) shadow-none">
 <CardContent class="p-0">

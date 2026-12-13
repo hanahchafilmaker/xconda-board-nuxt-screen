@@ -51,7 +51,7 @@ const showPay = ref(true)
 <details class="mb-4 rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
 <summary class="cursor-pointer py-1.5 text-sm font-bold"><Menu :size="16" aria-hidden="true" class="shrink-0 mr-1" />메뉴 찾기</summary>
 <div class="pb-2 pt-1">
-<Button as="a" href="#mo-06" class="mb-2 flex h-[46.5px] w-full items-center justify-center whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[14px] font-bold text-(--x-on-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작하기</Button>
+<Button as="a" href="#mo-06" class="mb-2 flex h-[46.5px] w-full items-center justify-center whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[14px] font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작하기</Button>
 <p class="mb-0 mt-2 text-[12px] leading-6 text-(--x-text-3)">홈 · 프로젝트 29</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">스튜디오 — 어떻게 시작할까요?</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">인물·공간 준비 — 캐릭터 시트 · 배경 시트 · Turn</p>
@@ -98,16 +98,16 @@ const showPay = ref(true)
 <div class="mt-3 space-y-2 border-t border-(--x-border) pt-3 text-[13px]">
 <div class="flex justify-between"><span>Seedance 2.5 · 1080p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
 </div>
-<Button @click="showPay = true" class="mt-4 h-[41px] w-full justify-center whitespace-nowrap bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90">구매하기</Button>
+<Button @click="showPay = true" class="mt-4 h-[41px] w-full justify-center whitespace-nowrap border border-(--x-border) bg-(--x-elevated) text-[14px] font-bold text-(--x-text) hover:bg-(--x-hover)">구매하기</Button>
 </Card>
 <p class="mb-0 text-[12px] leading-relaxed text-(--x-text-3)">크레딧 팩은 구매일로부터 1년 동안 쓸 수 있어요. 오래된 크레딧부터 차감돼요. 조직은 크레딧 팩을 직접 구매할 수 없고, 개인이 구매해 조직 워크스페이스로 할당하는 방식으로만 쓸 수 있어요.</p>
 </div>
-<p class="mb-0 mt-4 text-[12px] leading-relaxed text-(--x-text-3)">카드의 양은 크레딧을 그 기능에만 다 썼을 때의 예상치예요(Seedance는 1080p 기준). 실제 차감은 생성 화면에 표시돼요.</p>
+<p class="mb-0 mt-4 text-[12px] leading-relaxed text-(--x-text-3)">예상치예요. 실제 차감은 생성 화면에 표시돼요.</p>
 <p class="mb-0 mt-1 text-[12px] leading-relaxed text-(--x-text-3)">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
 <PlanCalculator v-model:recommended="recommended" class="mt-5" />
-<p class="mb-0 mt-3 text-[12px] leading-relaxed text-(--x-text-3)">위 카드에 「내 사용량에 맞음」이 표시돼요. 480p 초안으로 먼저 확인하면 1080p를 아낄 수 있어요.</p>
+<p class="mb-0 mt-3 text-[12px] leading-relaxed text-(--x-text-3)">480p 초안으로 먼저 확인하세요.</p>
 <h2 class="mb-1 mt-7 text-base font-bold">워크스페이스</h2>
-<p class="mb-0 mt-0 text-[13px] leading-relaxed text-(--x-text-3)">팀과 함께 쓰는 작업 공간이에요. 조직 구독(연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급)과 Enterprise에서 쓸 수 있어요.</p>
+<p class="mb-0 mt-0 text-[13px] leading-relaxed text-(--x-text-3)">조직 구독·Enterprise 전용이에요.</p>
 <div class="mt-3 flex flex-col gap-2">
 <Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
 <p class="m-0 text-[13px] font-bold">개인 구독 · Lite</p>
@@ -155,7 +155,7 @@ const showPay = ref(true)
 </div>
 </Card>
 </div>
-<p class="mb-0 mt-3 text-[12px] leading-relaxed text-(--x-text-3)">Enterprise는 멤버 수와 생성 크레딧을 따로 정해요. 신청하면 심사 후 안내해 드려요.</p>
+<p class="mb-0 mt-3 text-[12px] leading-relaxed text-(--x-text-3)">신청 후 심사해 안내해요.</p>
 <h2 class="mb-1 mt-7 text-base font-bold">기능별 단가</h2>
 <p class="mb-0 mt-0 text-[13px] text-(--x-text-3)">Seedance 영상 길이별 차감 크레딧이에요.</p>
 <div class="mt-3 overflow-x-auto rounded-xl border border-(--x-border)">
@@ -168,7 +168,7 @@ const showPay = ref(true)
 </tbody>
 </table>
 </div>
-<p class="mb-0 mt-2 text-[12px] leading-relaxed text-(--x-text-3)">영상 레퍼런스를 넣으면 할인 단가가 출력 영상 길이에 적용돼요. 가격이 바뀌면 적용일 전에 미리 알려 드려요.</p>
+<p class="mb-0 mt-2 text-[12px] leading-relaxed text-(--x-text-3)">영상 레퍼런스 할인 단가 적용</p>
 <h2 class="mb-3 mt-7 text-base font-bold">자주 묻는 것</h2>
 <div class="flex flex-col gap-2">
 <details open class="rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">

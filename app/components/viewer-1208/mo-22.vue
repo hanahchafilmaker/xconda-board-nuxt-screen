@@ -2,7 +2,7 @@
 <script setup>
 import { ref } from 'vue'
 import { Menu, Play, X } from '@lucide/vue'
-import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg'
+import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 const showSignup = ref(true)
 // 공개 컷 재생 라이트박스: 카드/중앙 재생/예시 보기 클릭 시 연다.
 const playingCut = ref(null)
@@ -12,7 +12,7 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
 <section id="mo-22" class="screen" data-title="22 모바일 · 가입 창(가입 후 영상 만들기로) (PC 02 기반)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="relative mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5 py-3">
-<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-[22px] w-[104px] shrink-0 object-cover">
+<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-[22px] w-[104px] shrink-0 object-cover" loading="eager" decoding="async">
 <span class="flex-1" />
 <Button as="a" href="#mo-22" variant="outline" class="h-10 shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-chip) text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">로그인</Button>
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>
@@ -29,7 +29,7 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
 <p class="mb-4 mt-3 text-[13px] text-(--x-text-3)">만들기는 가입 후 바로 이어져요.</p>
 <Card class="gap-0 overflow-hidden rounded-2xl border-(--x-border) bg-(--x-card-muted) p-0 text-(--x-text) shadow-none">
 <div class="relative">
-<button type="button" aria-label="Division 0 영상 재생" class="block w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><img :src="hero0" alt="Division 0 장면" class="h-[200px] w-full object-cover" draggable="false" loading="lazy"></button>
+<button type="button" aria-label="Division 0 영상 재생" class="block w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><img :src="hero0" alt="Division 0 장면" class="h-[200px] w-full object-cover" draggable="false" loading="lazy" decoding="async"></button>
 <span class="pointer-events-none absolute left-2.5 top-2.5 rounded bg-black/60 px-2 py-1 text-xs text-white">방송급 웹드라마</span>
 <button type="button" aria-label="Division 0 영상 재생" class="absolute left-1/2 top-1/2 flex h-[52px] w-[52px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><Play :size="20" /></button>
 </div>

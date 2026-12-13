@@ -1,6 +1,6 @@
 <!-- /service — 서비스처럼 동작하는 프로토타입: 한 번에 한 화면만, 전체 뷰포트, 핸드오프 크롬 없음.
      진입은 S-00 랜딩(기기별 01번 화면). 화면 안 링크는 같은 기기 안에서 화면 이동,
-     'AI에게 제작 맡기기' / 'AI 제작하기'는 같은 AI 패널을 연다.
+     'AI 제작하기' 버튼은 AI 패널을 연다.
      URL은 /service?s=12&device=pc 형태 — 새로고침·딥링크·뒤로가기가 화면을 복원한다.
      언어는 ?lang=en|ja|zh (없으면 한국어). 화면 원문은 그대로 두고
      app/locales/*.json 사전으로 DOM 텍스트만 갈아끼운다.
@@ -11,7 +11,8 @@
      화면 파일 자체는 건드리지 않는다. API·백엔드·로직 없음 (정적 목업). -->
 <template>
   <div ref="rootRef" class="service" @click="onServiceClick">
-    <main ref="stageRef" class="service-stage" :class="['device-' + device, 'lang-' + lang]">
+    <!-- stage는 main이 아니다: 화면 컴포넌트 안의 main이 유일한 main landmark -->
+    <div ref="stageRef" class="service-stage" :class="['device-' + device, 'lang-' + lang]">
       <!-- 화면 전환 애니메이션(Motion): 컨테이너에만 fade/slide를 걸어
            화면 내부 스크롤·sticky 헤더/내비·CSS zoom 구조는 건드리지 않는다. -->
       <motion.div
@@ -25,8 +26,9 @@
         <component :is="currentComp" />
       </motion.div>
       <div v-else class="service-loading" aria-hidden="true" />
-    </main>
-    <nav class="device-switcher" :class="{ open: switcherOpen }" aria-label="기기 전환">
+    </div>
+    <button type="button" class="service-tools-fab" aria-label="도구 메뉴" :aria-expanded="toolsOpen" @click="toolsOpen = !toolsOpen">⋯</button>
+    <nav v-if="toolsOpen" class="device-switcher" :class="{ open: switcherOpen }" aria-label="기기 전환">
       <button v-if="!switcherOpen" type="button" class="switcher-fab" aria-label="기기 전환 열기" @click="switcherOpen = true"><MonitorSmartphone :size="18" /></button>
       <template v-else>
         <button type="button" :class="{ active: device === 'pc' }" @click="switchDevice('pc')">PC</button>
@@ -35,7 +37,7 @@
         <button type="button" class="switcher-close" aria-label="기기 전환 닫기" @click="switcherOpen = false">✕</button>
       </template>
     </nav>
-    <nav class="lang-switcher" :class="{ open: langSwitcherOpen }" aria-label="Language">
+    <nav v-if="toolsOpen" class="lang-switcher" :class="{ open: langSwitcherOpen }" aria-label="Language">
       <button v-if="!langSwitcherOpen" type="button" class="switcher-fab" :aria-label="`${lang.toUpperCase()} Language`" @click="langSwitcherOpen = true">{{ lang.toUpperCase() }}</button>
       <template v-else>
         <button v-for="l in LANGS" :key="l" type="button" :class="{ active: lang === l }" @click="switchLang(l)">{{ l.toUpperCase() }}</button>
@@ -87,18 +89,18 @@
         </div>
       </div>
     </div>
-    <button v-if="guideSlug && !hasHelpButton" type="button" class="service-guide-fab" aria-label="관련 가이드 영상 보기" title="가이드 영상" @click="openGuide(guideSlug)">
+    <button v-if="toolsOpen && guideSlug && !hasHelpButton" type="button" class="service-guide-fab" aria-label="관련 가이드 영상 보기" title="가이드 영상" @click="openGuide(guideSlug)">
       <span aria-hidden="true"><GraduationCap :size="17" /></span><span class="service-guide-fab-label">가이드 영상</span>
     </button>
     <!-- AI 입구 하나로 통일: PC·태블릿은 우하단 플로팅 [AI 제작하기] 하나가 입구다.
          모바일은 헤더 노란 버튼이 같은 입구라 플로팅을 중복으로 띄우지 않는다
-         (하단 내비·콘텐츠를 가리지 않기 위해). 맥락 버튼(제작 맡기기/물어보기)도
+         (하단 내비·콘텐츠를 가리지 않기 위해). 맥락 버튼(AI 제작하기)도
          전부 같은 패널을 열고 시작 모드만 다르다. -->
     <button
       v-if="device !== 'mo' && !sidePanelOpen"
       type="button"
       class="service-ai-fab x-beam"
-      style="--x-beam-color:#141000;--x-beam-hot:var(--x-white)"
+      style="--x-beam-color:var(--x-brand);--x-beam-hot:var(--x-white)"
       aria-label="AI 제작하기 열기"
       @click="openSidePanel('create')"
     ><XcondaLogoMark :size="20" animated tone="dark" /><span>AI 제작하기</span></button>
@@ -111,7 +113,7 @@
       :duration="2200"
       :offset="{ bottom: 'calc(64px + var(--service-nav-h, 0px))', right: '12px' }"
       :mobile-offset="{ bottom: 'calc(64px + var(--service-nav-h, 0px))', right: '12px', left: '12px' }"
-      :toast-options="{ style: { background: '#222228', border: '1px solid #2e2e33', color: 'var(--x-text)' } }"
+      :toast-options="{ style: { background: 'var(--x-elevated)', border: '1px solid var(--x-border-strong)', color: 'var(--x-text)' } }"
     />
   </div>
 </template>
@@ -119,12 +121,17 @@
 <script setup lang="ts">
 import { FRAME_W, findScreenEntry, parseScreenId, screensFor } from '~/data/viewer-screens'
 import type { Device } from '~/data/viewer-screens'
-import VibePanel from '~/components/VibePanel.vue'
+// 큰 패널은 필요할 때만 불러온다 (고도화 ④ 동적 로드).
+const VibePanel = defineAsyncComponent(() => import('~/components/VibePanel.vue'))
 import { HUB_CONTEXT_BY_SCREEN, hubItemBySlug } from '~/data/hub-content'
 import { GraduationCap, MonitorSmartphone } from '@lucide/vue'
 import { motion } from 'motion-v'
 import { Toaster, toast } from 'vue-sonner'
 import 'vue-sonner/style.css'
+import { LANGS, useServiceI18n } from '~/composables/useServiceI18n'
+import type { Lang } from '~/composables/useServiceI18n'
+import { DEVICE_PICKED_KEY, detectDevice, resolveDevice } from '~/composables/useDeviceDetect'
+import { useGenericMenu } from '~/composables/useGenericMenu'
 
 const route = useRoute()
 const router = useRouter()
@@ -145,11 +152,10 @@ function openSidePanel(mode: 'question' | 'create') {
   sidePanelOpen.value = true
 }
 const switcherOpen = ref(false)
+const toolsOpen = ref(false)
 
 // 언어: 화면 컴포넌트(한국어 원문)는 건드리지 않고, app/locales/{en,ja,zh}.json
 // 사전(한국어 원문 키)으로 DOM 텍스트만 갈아끼운다. URL ?lang=en 으로 유지.
-type Lang = 'ko' | 'en' | 'ja' | 'zh'
-const LANGS: Lang[] = ['ko', 'en', 'ja', 'zh']
 const lang = ref<Lang>('ko')
 const langSwitcherOpen = ref(false)
 
@@ -174,37 +180,14 @@ if (typeof window !== 'undefined') {
 
 const rootRef = ref<HTMLElement | null>(null)
 const stageRef = ref<HTMLElement | null>(null)
+const { dicts, t, applyLang, stopLangObserver, normalizeKey } = useServiceI18n(lang, rootRef, () => enhanceScreen())
+const { genericMenu, labelsFor, matchGenericMenu, openGenericMenu, closeGenericMenu, pickGeneric, onGenericMenuKeydown } = useGenericMenu({ dicts, normalizeKey, rootRef, screenN, device })
 
 const currentComp = computed(() => findScreenEntry(device.value, screenN.value)?.comp)
 const currentTitle = computed(() => screensFor(device.value)[screenN.value - 1]?.title ?? '프로젝트 홈')
 const guideSlug = computed(() => HUB_CONTEXT_BY_SCREEN[device.value][screenN.value] ?? null)
 // 헤더 ? 버튼이 있는 화면에서는 가이드 FAB를 띄우지 않는다(역할 중복·본문 가림 해소).
 const hasHelpButton = ref(false)
-
-// Safari 페이지 줌(aA)은 innerWidth를 흔들 수 있어, 기기 화면 너비와 함께 본다.
-// 폰(screen.width ≤480)은 줌 상태와 무관하게 모바일로 잡힌다.
-function effectiveWidth(): number {
-  const screenW = window.screen?.width || window.innerWidth
-  return Math.min(window.innerWidth, screenW)
-}
-function detectDevice(): Device {
-  const w = effectiveWidth()
-  return w >= 1024 ? 'pc' : w >= 481 ? 'ta' : 'mo'
-}
-
-// 폰에서 ?device=pc 링크를 열면 PC 레이아웃이 축소돼 보인다. 기기 전환기로
-// 직접 고른 경우(sessionStorage 표시)가 아니면, 폰 너비에서는 모바일로 강제한다.
-const DEVICE_PICKED_KEY = 'xconda-device-picked'
-function resolveDevice(requested: Device): Device {
-  if (typeof window === 'undefined') return requested
-  if (effectiveWidth() <= 480 && requested !== 'mo') {
-    try {
-      if (sessionStorage.getItem(DEVICE_PICKED_KEY) === requested) return requested
-    } catch { /* 저장소 차단 시 모바일 우선 */ }
-    return 'mo'
-  }
-  return requested
-}
 
 function readQuery(): { device: Device; n: number; lang: Lang; article: string | null; valid: boolean } {
   const q = route.query
@@ -310,6 +293,14 @@ function applyScale() {
   if (!screen) return
   const avail = stage.clientWidth
   if (!avail) return
+  // 태블릿은 768px 고정이 아니다: 768 이상에서는 CSS 너비(min(100%,1024px))로
+  // 뷰포트를 채우고, 768 미만에서만 768 프레임 + zoom 축소로 맞춘다.
+  if (device.value === 'ta' && avail >= FRAME_W.ta) {
+    screen.style.removeProperty('width')
+    screen.style.setProperty('zoom', '1')
+    return
+  }
+  if (device.value === 'ta') screen.style.setProperty('width', `${FRAME_W.ta}px`, 'important')
   const scale = Math.min(1, avail / FRAME_W[device.value])
   screen.style.setProperty('zoom', scale.toFixed(4))
 }
@@ -321,8 +312,19 @@ function enhanceScreen() {
   const stage = stageRef.value
   const screen = stage?.querySelector<HTMLElement>('.screen')
   if (!stage || !screen) return
+  // 화면 루트의 인라인 height:890px·overflow:hidden을 인라인으로 덮는다
+  // (CSS !important 없이 셸 스크롤을 확보하기 위함).
+  screen.style.margin = '0 auto'
+  screen.style.height = '100%'
+  screen.style.overflowY = 'auto'
+  screen.style.overflowX = 'hidden'
   wrapFooter(screen)
   if (device.value === 'mo') injectAiButton(screen)
+  foldHeaderSecondary(screen)
+  dedupeSidebar(screen)
+  ensureSidebarSearch(screen)
+  ensureLandmarksAndTitle(screen)
+  applyMobileMotion(screen)
   updateNavOffset(screen)
   hasHelpButton.value = [...screen.querySelectorAll('button')].some((btn) => {
     const label = normalizeKey(btn.getAttribute('aria-label') || '')
@@ -360,13 +362,13 @@ function wrapFooter(screen: HTMLElement) {
   const containers: HTMLElement[] = []
   // 내부 스크롤 영역을 먼저 본다 — 화면 자체를 후보로 보면 스크롤 영역 전체를
   // 푸터로 오인할 수 있다.
-  screen.querySelectorAll<HTMLElement>(':scope > div[class*="overflow-y-auto"]').forEach((el) => containers.push(el))
+  screen.querySelectorAll<HTMLElement>(':scope > :is(div, main)[class*="overflow-y-auto"]').forEach((el) => containers.push(el))
   if (device.value === 'mo') {
     const first = screen.firstElementChild as HTMLElement | null
     if (first && first.tagName === 'DIV' && first.querySelector('header')) containers.push(first)
   }
   containers.push(screen)
-  screen.querySelectorAll<HTMLElement>(':scope > div[class*="overflow-y-auto"]').forEach((el) => containers.push(el))
+  screen.querySelectorAll<HTMLElement>(':scope > :is(div, main)[class*="overflow-y-auto"]').forEach((el) => containers.push(el))
   for (const container of containers) {
     if (tryWrapFooterTail(screen, container)) return
   }
@@ -395,8 +397,279 @@ function tryWrapFooterTail(screen: HTMLElement, container: HTMLElement): boolean
   return true
 }
 
+
+
+// 헤더 진입점 보장 (PC·태블릿): 가이드·허브·MCP가 항상 보인다.
+// Hub 영문 표기는 허브로 통일한다 (메뉴 패널 안 항목 포함 — 언어별 표기는
+// 번역 사전이 바꾼다). 허브가 없는 헤더(태블릿 등)에도 셋 다 넣는다.
+function ensureHeaderEntries(header: HTMLElement) {
+  header.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
+    if (normalizeKey(el.textContent || '') === 'Hub') el.textContent = t('허브')
+  })
+  const visible = [...header.querySelectorAll<HTMLElement>('a, button')].filter((el) => {
+    if (el.closest('details, .service-more-menu')) return false
+    const r = el.getBoundingClientRect()
+    return r.width > 0 && r.height > 0
+  })
+  const has = (key: string) => visible.find(el => labelsFor(key).includes(normalizeKey(el.textContent || '')))
+  const guide = has('가이드')
+  const hub = has('허브')
+  const mcp = has('MCP')
+  if (guide && hub && mcp) return
+  const prefix = device.value === 'ta' ? '#screen-ta-' : '#screen-'
+  const make = (label: string, href: string, like?: HTMLElement) => {
+    const a = document.createElement('a')
+    a.href = href
+    a.textContent = t(label)
+    a.className = like?.className || 'service-header-entry'
+    if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener' }
+    return a
+  }
+  const spacer = [...header.children].find(el => typeof el.className === 'string' && el.className.includes('flex-1')) as HTMLElement | undefined
+  const parent = hub?.parentElement || spacer?.parentElement || header
+  const insert = (node: HTMLElement, ref?: HTMLElement | null) =>
+    parent.insertBefore(node, ref && ref.parentElement === parent ? ref : null)
+  if (!guide && !hub && !mcp) {
+    insert(make('가이드', `${prefix}24`), spacer)
+    insert(make('허브', 'https://hub.xconda.ai'), spacer)
+    insert(make('MCP', `${prefix}43`), spacer)
+    return
+  }
+  if (!guide) insert(make('가이드', `${prefix}24`, hub || mcp), hub ?? mcp ?? spacer)
+  if (!hub) insert(make('허브', 'https://hub.xconda.ai', guide || mcp), mcp ?? spacer)
+  if (!mcp) {
+    const anchor = hub || guide
+    if (anchor?.parentElement) anchor.parentElement.insertBefore(make('MCP', `${prefix}43`, anchor), anchor.nextSibling)
+    else parent.insertBefore(make('MCP', `${prefix}43`), spacer ?? null)
+  }
+}
+
+// 사이드바 중복 정리: 그룹 라벨과 같은 이름의 항목, 선택 박스와 같은 이름의
+// 버튼(홈 두 번)을 숨긴다. "메뉴 찾기"는 ensureSidebarSearch가 입력으로 통일한다.
+function dedupeSidebar(screen: HTMLElement) {
+  screen.querySelectorAll('aside').forEach((aside) => {
+    const kids = [...aside.children] as HTMLElement[]
+    kids.forEach((el, i) => {
+      const text = normalizeKey(el.textContent || '')
+      if (!text) return
+      const next = kids[i + 1]
+      if (!next) return
+      const nextText = normalizeKey(next.textContent || '')
+      if ((el.tagName === 'P' || el.tagName === 'SPAN') && text === nextText) el.style.display = 'none'
+      if ((el.tagName === 'A' || el.tagName === 'BUTTON') && text === nextText && next.tagName === 'DIV') el.style.display = 'none'
+    })
+  })
+}
+
+// 사이드바 "메뉴 찾기" 통일: 입력이 있는 화면(pc-13·20 등)과 라벨만 있어
+// 숨겨지던 화면(pc-03 등)이 섞여 있었다. 라벨을 같은 입력으로 교체하고,
+// 입력이 아예 없는 사이드바에는 맨 위에 넣는다. 입력하면 항목이 걸러진다.
+// 태블릿 가로 스트립의 가짜 라벨은 제거한다 (검색은 메뉴 패널 입력 몫).
+function ensureSidebarSearch(screen: HTMLElement) {
+  if (device.value === 'ta') {
+    screen.querySelectorAll<HTMLElement>('nav[class*="h-[48px]"] > p').forEach((el) => {
+      if (normalizeKey(el.textContent || '') === '메뉴 찾기') el.style.display = 'none'
+    })
+  }
+  screen.querySelectorAll('aside').forEach((aside) => {
+    const existing = aside.querySelector<HTMLInputElement>('input[placeholder="메뉴 찾기"], input.service-sidebar-search')
+    if (existing) {
+      existing.classList.add('service-sidebar-search')
+      wireSidebarSearch(aside as HTMLElement, existing)
+      return
+    }
+    const label = [...aside.children].find(el => normalizeKey(el.textContent || '') === '메뉴 찾기') as HTMLElement | undefined
+    if (!label && aside.querySelectorAll('a, button').length < 3) return
+    const input = document.createElement('input')
+    input.type = 'text'
+    input.placeholder = t('메뉴 찾기')
+    input.setAttribute('aria-label', t('메뉴 찾기'))
+    input.className = 'service-sidebar-search'
+    if (label) label.replaceWith(input)
+    else aside.prepend(input)
+    wireSidebarSearch(aside as HTMLElement, input)
+  })
+}
+
+function wireSidebarSearch(aside: HTMLElement, input: HTMLInputElement) {
+  if (input.dataset.shellSearch) return
+  input.dataset.shellSearch = '1'
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase()
+    let groupLabel: HTMLElement | null = null
+    let groupHasVisible = false
+    const flushGroup = () => {
+      if (groupLabel) groupLabel.style.display = !q || groupHasVisible ? '' : 'none'
+    }
+    ;[...aside.children].forEach((node) => {
+      const el = node as HTMLElement
+      if (el === input) return
+      const text = normalizeKey(el.textContent || '')
+      const isGroupLabel = (el.tagName === 'P' || el.tagName === 'SPAN') && !el.querySelector('a, button')
+      if (isGroupLabel) {
+        flushGroup()
+        groupLabel = el
+        groupHasVisible = false
+        return
+      }
+      const match = !q || text.toLowerCase().includes(q) || text.includes('메뉴 접기')
+      el.style.display = match ? '' : 'none'
+      if (match) groupHasVisible = true
+    })
+    flushGroup()
+  })
+}
+
+// landmark·제목 구조 보강: 화면 안 main이 둘 이상이면 나머지는 landmark에서
+// 빼고, 이름 없는 nav/aside에 이름을 주고, h1이 없는 화면(pc-13 등)에는
+// 화면 제목을 시각적으로 숨긴 h1으로 넣는다.
+function ensureLandmarksAndTitle(screen: HTMLElement) {
+  const mains = [...screen.querySelectorAll('main')]
+  mains.slice(1).forEach(m => m.setAttribute('role', 'none'))
+  const navs = [...screen.querySelectorAll('nav:not([aria-label])')]
+  navs.forEach((nav, i) => nav.setAttribute('aria-label', navs.length > 1 ? `메뉴 ${i + 1}` : '메뉴'))
+  screen.querySelectorAll('aside:not([aria-label])').forEach(a => a.setAttribute('aria-label', '사이드바 메뉴'))
+  if (screen.querySelector('h1')) return
+  const h1 = document.createElement('h1')
+  h1.className = 'service-sr-only'
+  h1.textContent = currentTitle.value
+  const main = mains[0]
+  if (main) main.prepend(h1)
+  else screen.insertBefore(h1, screen.firstElementChild?.nextSibling ?? null)
+}
+
+// 헤더 보조 링크 접기 (Cha "버튼 개수 줄이기로 했는데 뭐가 줄었지?"):
+// 요금·Hub·MCP·이용 신청·커뮤니티·오디오·Workspace는 더보기 메뉴로 접어
+// 보이는 헤더 버튼을 줄인다. 링크 자체는 그대로 옮겨 기능은 유지한다.
+function foldHeaderSecondary(screen: HTMLElement) {
+  if (device.value === 'mo') return
+  const first = screen.firstElementChild as HTMLElement | null
+  if (!first) return
+  // 가이드·MCP·워크스페이스 화면은 스크롤 래퍼 안에 header가 들어 있다.
+  const header = (first.tagName === 'HEADER' ? first : first.querySelector<HTMLElement>('header')) || first
+  // 가이드·허브·MCP는 헤더에 항상 보인다 (Cha 2026-12-13 "Pc버전은 가이드 허브 mcp 헤더에서 빠짐")
+  ensureHeaderEntries(header)
+  if (header.querySelector('.service-more-wrap')) return
+  const keys = ['오디오', '커뮤니티', 'Workspace', '워크스페이스', '요금', '이용 신청', '새 소식']
+  // 사이드바가 있는 화면은 헤더 카테고리(스튜디오/이미지/영상)가 사이드바와
+  // 중복이라 더보기로 접는다 (중복 전수 조사 2026-12-13).
+  if (screen.querySelector('aside')) keys.push('스튜디오 ▾', '이미지 ▾', '영상 ▾')
+  const labelSet = new Set(keys.flatMap((k) => labelsFor(k)))
+  const candidates = [...header.querySelectorAll<HTMLElement>('a, button')].filter((el) => {
+    const label = normalizeKey(el.textContent || '')
+    const r = el.getBoundingClientRect()
+    return labelSet.has(label) && r.width > 0 && r.height > 0 && !el.closest('.service-more-menu')
+  })
+  if (candidates.length < 2) return
+  const wrap = document.createElement('span')
+  wrap.className = 'service-more-wrap'
+  const btn = document.createElement('button')
+  btn.type = 'button'
+  btn.className = 'service-more-btn'
+  btn.textContent = t('더보기')
+  btn.setAttribute('aria-haspopup', 'menu')
+  btn.setAttribute('aria-expanded', 'false')
+  const menu = document.createElement('span')
+  menu.className = 'service-more-menu'
+  menu.setAttribute('role', 'menu')
+  btn.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation()
+    const open = wrap.classList.toggle('open')
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false')
+  })
+  menu.addEventListener('click', () => { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false') })
+  wrap.append(btn, menu)
+  candidates[0].parentElement?.insertBefore(wrap, candidates[0])
+  candidates.forEach((el) => menu.appendChild(el))
+}
+
+// 모바일 모션 (Cha "모션안움직임"): 모바일 화면에는 x-rise/kenburns가 없어
+// 정적으로 보였다. 본문 블록에 스태거 등장, 큰 이미지에 줌·팬을 얹는다.
+// reduced-motion에서는 CSS가 애니메이션을 끄고 콘텐츠는 그대로 보인다.
+function applyMobileMotion(screen: HTMLElement) {
+  if (device.value !== 'mo' || screen.dataset.motionDone) return
+  screen.dataset.motionDone = '1'
+  const main = screen.querySelector('main') || screen
+  const blocks = [...main.querySelectorAll<HTMLElement>(':scope > *, :scope > * > *')]
+    .filter((el) => el.getBoundingClientRect().height > 40)
+    .slice(0, 8)
+  blocks.forEach((el, i) => {
+    if (!el.classList.contains('x-rise')) {
+      el.style.setProperty('--i', String(i))
+      el.classList.add('x-rise')
+    }
+  })
+  const imgs = [...screen.querySelectorAll<HTMLImageElement>('img')]
+    .filter((img) => img.getBoundingClientRect().width >= 200)
+  imgs.slice(0, 2).forEach((img) => img.classList.add('x-kenburns'))
+}
+
+// 유저플로우 연결 (Cha "연결해"): 랜딩→가입→복귀(생성)→비용 확인→생성→
+// 결과→편집/라이브러리, 요금→결제 확인→스튜디오를 실제 화면 이동으로 잇는다.
+function flowAction(el: HTMLElement): boolean {
+  const label = normalizeKey(el.textContent || '').replace(/^[▶✦·\s]+/, '').trim()
+  const mo = device.value === 'mo'
+  const S = {
+    signup: mo ? 22 : 2, gen: mo ? 6 : 13, imgGen: mo ? 5 : 10,
+    result: mo ? 8 : 14, imgResult: mo ? 26 : 11, library: mo ? 11 : 19,
+    pricing: mo ? 12 : 20, pay: mo ? 29 : 21, edit: mo ? 9 : 16, studio: mo ? 3 : 6,
+  }
+  const inChrome = !!el.closest('header, nav, aside')
+  if (labelIs(label, '가입하고 계속')) {
+    toast.success(t('가입했어요. 만들던 화면으로 돌아가요'))
+    goTo(S.gen); return true
+  }
+  if (labelIs(label, '가입하고 시작하기')) {
+    goTo(screenN.value === S.signup ? S.gen : S.signup); return true
+  }
+  const onGen = screenN.value === S.gen || screenN.value === S.imgGen
+  if (onGen && labelIs(label, '길이를 골라 주세요')) {
+    // 비용 확인 단계로 가려면 길이부터: 길이 선택 메뉴를 바로 연다.
+    const screen = stageRef.value?.querySelector<HTMLElement>('.screen')
+    const lenBtn = [...(screen?.querySelectorAll<HTMLElement>('a, button') || [])]
+      .find((b) => normalizeKey(b.textContent || '').startsWith('길이'))
+    if (lenBtn && lenBtn !== el) lenBtn.click()
+    else toast(t('먼저 길이를 골라 주세요'))
+    return true
+  }
+  if (onGen && /^(생성하기|생성 ·)/.test(label)) {
+    const credit = label.match(/✦\s*([\d,]+)/)?.[1] || label.match(/([\d,]+)\s*크레딧/)?.[1]
+    openShellDialog({
+      title: t('비용 확인'),
+      desc: (credit ? `${t('이번 생성에')} ✦ ${credit} ${t('크레딧이 차감돼요.')}` : t('생성 전에 크레딧이 차감돼요.')) + ' ' + t('생성 실패 시 차감된 크레딧은 자동 복구됩니다.'),
+      confirmLabel: t('생성하기'), danger: false, input: null,
+      onConfirm: () => {
+        if ((window as any).__xGenBusy) return
+        ;(window as any).__xGenBusy = true
+        setTimeout(() => { (window as any).__xGenBusy = false }, 1200)
+        generatingToast('생성하고 있어요', '생성이 완료됐어요')
+        setTimeout(() => goTo(screenN.value === S.imgGen ? S.imgResult : S.result), 1100)
+      },
+    })
+    return true
+  }
+  const onResult = screenN.value === S.result || screenN.value === S.imgResult
+  if (onResult && !inChrome) {
+    if (labelHas(label, '라이브러리')) { goTo(S.library); return true }
+    if (labelIs(label, '편집', '영상 편집')) { goTo(S.edit); return true }
+    if (labelHas(label, '다시 생성', '다시 만들기')) { goTo(S.gen); return true }
+  }
+  if (screenN.value === S.pricing && !inChrome && labelHas(label, '구독', '결제', '구매')) {
+    goTo(S.pay); return true
+  }
+  if (screenN.value === S.pay && !inChrome && labelHas(label, '결제하기', '결제 확인', '구독 시작')) {
+    openShellDialog({
+      title: t('결제 확인'), desc: t('프로토타입이라 실제 결제는 일어나지 않아요.'),
+      confirmLabel: t('확인'), danger: false, input: null,
+      onConfirm: () => { toast.success(t('구독이 시작됐어요')); goTo(S.studio) },
+    })
+    return true
+  }
+  return false
+}
+
 // 모바일 헤더에는 AI 제작 진입점이 없어서(본문·메뉴 안에만 있음) 항상 보이게 넣는다.
-// PC 상단 바의 노란 'AI에게 제작 맡기기'와 같은 역할 — 누르면 사이드패널이 열린다.
+// PC 상단 바의 노란 'AI 제작하기'와 같은 역할 — 누르면 사이드패널이 열린다.
 function injectAiButton(screen: HTMLElement) {
   const header = screen.querySelector('header')
   if (!header || header.querySelector('[data-service-ai-btn]')) return
@@ -404,7 +677,7 @@ function injectAiButton(screen: HTMLElement) {
   btn.type = 'button'
   btn.dataset.serviceAiBtn = '1'
   btn.textContent = 'AI 제작하기'
-  btn.style.cssText = 'flex-shrink:0;white-space:nowrap;height:36px;padding:0 12px;border:0;border-radius:var(--x-radius-md);background:var(--x-brand);color:#000;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit'
+  btn.style.cssText = 'flex-shrink:0;white-space:nowrap;height:36px;padding:0 12px;border:0;border-radius:var(--x-radius-md);background:var(--x-brand);color:var(--x-on-brand);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit'
   btn.setAttribute('aria-label', 'AI 제작하기 열기')
   btn.addEventListener('click', (e) => {
     e.preventDefault()
@@ -416,167 +689,9 @@ function injectAiButton(screen: HTMLElement) {
   else header.appendChild(btn)
 }
 
-// ---- 언어 JSON 적용 ----
-// 사전 키는 한국어 원문(공백 정규화). DOM 텍스트 노드와 aria-label/placeholder/
-// alt/title 속성을 원문 기준으로 찾아 번역으로 갈아끼우고, ko로 돌아오면 원문을
-// 복원한다. 사전에 없는 문자열은 한국어로 남는다. 화면 전환·패널 열림·Vue 재렌더
-// (MutationObserver) 때마다 재적용한다.
-const dicts: Partial<Record<Exclude<Lang, 'ko'>, Record<string, string>>> = {}
-const textOriginals = new WeakMap<Text, string>()
-const attrOriginals = new WeakMap<Element, Map<string, string>>()
-const TRANSLATABLE_ATTRS = ['aria-label', 'placeholder', 'alt', 'title']
-let langObserver: MutationObserver | null = null
-
-function normalizeKey(s: string): string {
-  return s.replace(/ /g, ' ').replace(/\s+/g, ' ').trim()
-}
-
-// 동적 문구 패턴 키: 사전 키에 {n}/{v} 자리표시자가 있으면 정규식으로 맞춘다.
-// 예) "{n}개가 한도를 넘어요" → "{n} over the limit"
-const patternCache = new WeakMap<Record<string, string>, { re: RegExp; tpl: string }[]>()
-function lookupDict(dict: Record<string, string>, key: string): string | undefined {
-  const exact = dict[key]
-  if (exact) return exact
-  let patterns = patternCache.get(dict)
-  if (!patterns) {
-    patterns = Object.entries(dict)
-      .filter(([k]) => k.includes('{'))
-      .sort((a, b) => b[0].length - a[0].length)
-      .map(([k, tpl]) => ({
-        re: new RegExp('^' + k.split(/(\{[nv]\})/).map((part) =>
-          part === '{n}' ? '([0-9][0-9,]*)' : part === '{v}' ? '(.+?)' : part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
-        ).join('') + '$'),
-        tpl,
-      }))
-    patternCache.set(dict, patterns)
-  }
-  for (const { re, tpl } of patterns) {
-    const m = key.match(re)
-    if (m) {
-      let idx = 0
-      return tpl.replace(/\{[nv]\}/g, () => m[++idx] ?? '')
-    }
-  }
-  return undefined
-}
-
-async function loadDict(l: Exclude<Lang, 'ko'>): Promise<Record<string, string>> {
-  if (!dicts[l]) {
-    const mod = l === 'en'
-      ? await import('~/locales/en.json')
-      : l === 'ja'
-        ? await import('~/locales/ja.json')
-        : await import('~/locales/zh.json')
-    dicts[l] = (mod.default ?? mod) as Record<string, string>
-  }
-  return dicts[l]!
-}
-
-// 셸이 직접 띄우는 문구(토스트 등)를 현재 언어로. 사전이 아직 안 실렸으면
-// 한국어로 띄우고 MutationObserver가 뒤이어 번역한다.
-function t(koKey: string): string {
-  if (lang.value === 'ko') return koKey
-  return dicts[lang.value]?.[koKey] ?? koKey
-}
-
-function translateTextNode(node: Text, dict: Record<string, string> | null) {
-  const current = node.nodeValue ?? ''
-  // 한국어가 보이면 (재)렌더된 원문으로 보고 원본을 갱신한다.
-  if (/[가-힣]/.test(current)) textOriginals.set(node, current)
-  const original = textOriginals.get(node)
-  if (original === undefined) return
-  if (!dict) {
-    if (current !== original) node.nodeValue = original
-    return
-  }
-  const key = normalizeKey(original)
-  const translated = lookupDict(dict, key)
-  if (!translated) return
-  const lead = original.match(/^\s*/)?.[0] ?? ''
-  const trail = original.match(/\s*$/)?.[0] ?? ''
-  const next = lead + translated + trail
-  if (current !== next) node.nodeValue = next
-}
-
-function translateAttrs(el: Element, dict: Record<string, string> | null) {
-  for (const attr of TRANSLATABLE_ATTRS) {
-    const current = el.getAttribute(attr)
-    if (current === null) continue
-    let originals = attrOriginals.get(el)
-    if (!originals) { originals = new Map(); attrOriginals.set(el, originals) }
-    if (/[가-힣]/.test(current)) originals.set(attr, current)
-    const original = originals.get(attr)
-    if (original === undefined) continue
-    if (!dict) {
-      if (current !== original) el.setAttribute(attr, original)
-      continue
-    }
-    const translated = lookupDict(dict, normalizeKey(original))
-    if (translated && current !== translated) el.setAttribute(attr, translated)
-  }
-}
-
-function translateSubtree(root: Node, dict: Record<string, string> | null) {
-  // Vue가 텍스트 노드 자체를 갈아끼우면 addedNodes로 그 노드가 오는데,
-  // TreeWalker는 루트 자신을 포함하지 않아 동적 라벨이 번역되지 않았다.
-  if (root.nodeType === Node.TEXT_NODE) translateTextNode(root as Text, dict)
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
-  let node: Node | null
-  while ((node = walker.nextNode())) translateTextNode(node as Text, dict)
-  if (root instanceof Element) {
-    translateAttrs(root, dict)
-    root.querySelectorAll('*').forEach((el) => translateAttrs(el, dict))
-  }
-}
-
-async function applyLang() {
-  const root = rootRef.value
-  if (!root) return
-  const l = lang.value
-  document.documentElement.lang = l
-  const dict = l === 'ko' ? null : await loadDict(l)
-  // 언어가 그새 또 바뀌었으면 최신 적용이 이긴다.
-  if (lang.value !== l) return
-  stopLangObserver()
-  translateSubtree(root, dict)
-  if (l !== 'ko') startLangObserver()
-}
-
-function startLangObserver() {
-  const root = rootRef.value
-  if (!root || langObserver) return
-  langObserver = new MutationObserver((mutations) => {
-    const l = lang.value
-    if (l === 'ko') return
-    const dict = dicts[l]
-    if (!dict) return
-    stopLangObserver()
-    // 새로 렌더된 화면은 푸터 감지·AI 버튼 주입이 한국어 기준이라 먼저 보강한다.
-    enhanceScreen()
-    for (const m of mutations) {
-      if (m.type === 'characterData') translateTextNode(m.target as Text, dict)
-      else if (m.type === 'attributes') translateAttrs(m.target as Element, dict)
-      else m.addedNodes.forEach((n) => translateSubtree(n, dict))
-    }
-    startLangObserver()
-  })
-  langObserver.observe(root, {
-    childList: true,
-    subtree: true,
-    characterData: true,
-    attributes: true,
-    attributeFilter: TRANSLATABLE_ATTRS,
-  })
-}
-
-function stopLangObserver() {
-  langObserver?.disconnect()
-  langObserver = null
-}
-
 // 맥락 버튼 라벨 → 시작 모드. 번역된 상태에서도 동작하게 전 언어 라벨을 모은다.
-// 'AI에게 물어보기'는 질문 모드, 'AI에게 제작 맡기기'/'AI 제작하기'는 제작 모드.
-// EN에서는 제작 맡기기와 AI 제작하기 번역이 같아 질문 라벨을 먼저 본다.
+// 'AI 제작하기'는 질문 모드, 'AI 제작하기'/'AI 제작하기'는 제작 모드.
+// EN에서는 AI 제작하기 번역이 같아 질문 라벨을 먼저 본다.
 function vibeModeForLabel(label: string): 'question' | 'create' | null {
   const groups: ['question' | 'create', string[]][] = [
     ['question', ['AI에게 물어보기']],
@@ -603,6 +718,11 @@ function onServiceClick(e: MouseEvent) {
   // 사이드패널 안 클릭은 패널이 처리한다.
   if (target?.closest?.('.vibe-panel, .vibe-backdrop')) return
   if (genericMenu.value && !target?.closest?.('.generic-menu')) closeGenericMenu()
+  const flowEl = target?.closest?.('a, button') as HTMLElement | null
+  if (flowEl && !flowEl.closest('.generic-menu, .shell-dialog, .service-more-menu') && flowAction(flowEl)) {
+    e.preventDefault()
+    return
+  }
   const a = target?.closest?.('a[href^="#"]') as HTMLAnchorElement | null
   if (!a) {
     // 순서 바꾸기 드래그 핸들은 끌어야 동작한다 — 클릭만으로는 힌트를 준다.
@@ -1279,162 +1399,6 @@ function markSelected(a: HTMLAnchorElement) {
 }
 
 
-// ---- 일괄 드롭다운 메뉴 ----
-// 주요 제작 화면은 SelectMenu 컴포넌트로 교체됐고, 나머지 화면에 남은 같은 모양의
-// 설정 버튼(비율·품질·길이·소리·화질·배경·장수·모델·이어서)은 셸이 패턴으로
-// 알아채 선택지를 띄운다. 선택하면 버튼 라벨의 값만 갈아끼운다(한국어 원문으로
-// 넣으면 언어 관찰자가 현재 언어로 번역한다).
-interface GenericOption { value: string; label: string; desc?: string }
-interface GenericMenuDef {
-  options: GenericOption[]
-  current: string
-  apply: (value: string) => void
-}
-const genericMenu = ref<(GenericMenuDef & { x: number; y: number }) | null>(null)
-
-const VIDEO_MODELS: GenericOption[] = [
-  { value: 'Seedance 2.5', label: 'Seedance 2.5', desc: '최대 30초 · ~1080p · 소리 · 참조 30장' },
-  { value: 'Kling 4.0', label: 'Kling 4.0' },
-  { value: 'Veo 3.1', label: 'Veo 3.1' },
-]
-const IMAGE_MODELS: GenericOption[] = [
-  { value: 'Seedream 5.5', label: 'Seedream 5.5', desc: '참조 10장까지 · 4K UHD까지 · 레이어 분리 · New' },
-  { value: 'GPT Image 2', label: 'GPT Image 2' },
-]
-const RATIO_OPTIONS: GenericOption[] = ['16:9', '9:16', '1:1', '4:3'].map((v) => ({ value: v, label: v }))
-const VIDEO_QUALITY: GenericOption[] = [
-  { value: 'Draft 480p', label: 'Draft 480p', desc: '초당 41크레딧' },
-  { value: '720p', label: '720p', desc: '초당 92크레딧' },
-  { value: '1080p', label: '1080p', desc: '초당 226크레딧' },
-]
-const IMAGE_QUALITY: GenericOption[] = ['1K', '1.5K', '2K'].map((v) => ({ value: v, label: v }))
-const LENGTH_OPTIONS: GenericOption[] = ['5초', '10초', '15초', '30초'].map((v) => ({ value: v, label: v }))
-const SOUND_OPTIONS: GenericOption[] = [
-  { value: '켬', label: '켬' },
-  { value: '끔', label: '끔' },
-]
-const BG_OPTIONS: GenericOption[] = ['자동', '투명', '흰색', '검정'].map((v) => ({ value: v, label: v }))
-const COUNT_OPTIONS: GenericOption[] = ['1장', '2장', '4장'].map((v) => ({ value: v, label: v }))
-const CONTINUE_OPTIONS: GenericOption[] = ['이어서 만들기', '일부 고치기', '뒤로 늘리기'].map((v) => ({ value: v, label: v }))
-
-// 사전 키의 전 언어 표기(한국어 + 로드된 사전). 번역된 라벨도 패턴에 걸리게 한다.
-function labelsFor(key: string): string[] {
-  const out = [key]
-  for (const dict of Object.values(dicts)) {
-    const t = dict?.[key]
-    if (t) out.push(t)
-  }
-  return out
-}
-function startsWithAny(label: string, keys: string[]): boolean {
-  return keys.some((k) => labelsFor(k).some((t) => label.startsWith(t)))
-}
-// 버튼 안 텍스트 노드에서 값 토큰(전 언어 표기)을 새 한국어 값으로 교체한다.
-function replaceToken(btn: HTMLElement, tokens: string[], next: string) {
-  const walker = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT)
-  let node: Node | null
-  while ((node = walker.nextNode())) {
-    const text = node.nodeValue ?? ''
-    for (const token of tokens) {
-      if (token && text.includes(token)) {
-        node.nodeValue = text.replace(token, next)
-        return
-      }
-    }
-  }
-}
-function optionTokens(options: GenericOption[]): string[] {
-  return options.flatMap((o) => labelsFor(o.label))
-}
-function currentOf(label: string, options: GenericOption[]): string {
-  const hit = options.find((o) => labelsFor(o.label).some((t) => label.includes(t)))
-  return hit?.value ?? ''
-}
-function tokenMenu(btn: HTMLElement, label: string, options: GenericOption[]): GenericMenuDef {
-  return {
-    options,
-    current: currentOf(label, options),
-    apply: (value) => {
-      const strong = btn.querySelector('strong')
-      if (strong) strong.textContent = value
-      else replaceToken(btn, optionTokens(options), value)
-    },
-  }
-}
-
-function matchGenericMenu(btn: HTMLElement): GenericMenuDef | null {
-  const label = normalizeKey(btn.textContent || '')
-  if (!label || label.length > 80) return null
-  if (/^(Seedance|Kling|Veo) /.test(label)) return tokenMenu(btn, label, VIDEO_MODELS)
-  if (/^(Seedream|GPT Image) /.test(label)) return tokenMenu(btn, label, IMAGE_MODELS)
-  if (startsWithAny(label, ['이어서'])) {
-    return { options: CONTINUE_OPTIONS, current: '', apply: () => {} }
-  }
-  if (startsWithAny(label, ['비율']) || /^(16:9|9:16|1:1|4:3)/.test(label)) return tokenMenu(btn, label, RATIO_OPTIONS)
-  if (startsWithAny(label, ['화질']) || /^(1K|1\.5K|2K|4K)/.test(label)) return tokenMenu(btn, label, IMAGE_QUALITY)
-  if (startsWithAny(label, ['품질']) || /^(Draft|480p|720p|1080p)/.test(label)) return tokenMenu(btn, label, VIDEO_QUALITY)
-  if (startsWithAny(label, ['길이']) || /^\d+(초|s|秒)/.test(label)) return tokenMenu(btn, label, LENGTH_OPTIONS)
-  if (startsWithAny(label, ['소리', '켬', '끔'])) return tokenMenu(btn, label, SOUND_OPTIONS)
-  if (startsWithAny(label, ['배경'])) return tokenMenu(btn, label, BG_OPTIONS)
-  if (/^\d+(장| images?|枚|张)/.test(label)) return tokenMenu(btn, label, COUNT_OPTIONS)
-  return null
-}
-
-let genericTrigger: HTMLElement | null = null
-function openGenericMenu(btn: HTMLElement, def: GenericMenuDef) {
-  const rect = btn.getBoundingClientRect()
-  const width = 340
-  const estHeight = def.options.length * 46 + 12
-  const x = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8))
-  // 화면 하단이면 위로 연다.
-  const y = rect.bottom + 6 + estHeight > window.innerHeight
-    ? Math.max(8, rect.top - estHeight - 6)
-    : rect.bottom + 6
-  genericTrigger = btn
-  btn.setAttribute('aria-haspopup', 'menu')
-  btn.setAttribute('aria-expanded', 'true')
-  genericMenu.value = { ...def, x, y }
-  // 키보드 조작: 현재 선택(없으면 첫 항목)에 포커스.
-  nextTick(() => {
-    const items = rootRef.value?.querySelectorAll<HTMLElement>('.generic-menu button')
-    if (!items?.length) return
-    const idx = Math.max(0, def.options.findIndex((o) => o.value === def.current))
-    items[idx]?.focus()
-  })
-}
-function closeGenericMenu(refocus = false) {
-  genericMenu.value = null
-  genericTrigger?.setAttribute('aria-expanded', 'false')
-  if (refocus) genericTrigger?.focus()
-  genericTrigger = null
-}
-function pickGeneric(value: string) {
-  genericMenu.value?.apply(value)
-  closeGenericMenu(true)
-}
-function onGenericMenuKeydown(e: KeyboardEvent) {
-  const items = [...(rootRef.value?.querySelectorAll<HTMLElement>('.generic-menu button') ?? [])]
-  if (!items.length) return
-  const idx = items.indexOf(document.activeElement as HTMLElement)
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-    e.preventDefault()
-    const dir = e.key === 'ArrowDown' ? 1 : -1
-    items[(idx + dir + items.length) % items.length]?.focus()
-  } else if (e.key === 'Home' || e.key === 'End') {
-    e.preventDefault()
-    items[e.key === 'Home' ? 0 : items.length - 1]?.focus()
-  } else if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault()
-    items[idx]?.click()
-  } else if (e.key === 'Tab') {
-    closeGenericMenu()
-  }
-}
-// 스크롤·리사이즈 시 메뉴를 닫아 위치 어긋남을 막는다.
-useEventListener('scroll', () => { if (genericMenu.value) closeGenericMenu() }, { capture: true, passive: true })
-useEventListener('resize', () => { if (genericMenu.value) closeGenericMenu() })
-watch([screenN, device], () => closeGenericMenu())
-
 function closeSidePanel() {
   sidePanelOpen.value = false
   // 닫으면 열었던 버튼으로 포커스를 돌려준다 (키보드 흐름 유지)
@@ -1499,200 +1463,4 @@ onUnmounted(() => {
 })
 </script>
 
-<style>
-/* 앱 셸: 페이지는 스크롤되지 않고 화면 안에서만 스크롤된다. */
-.service { background: var(--x-bg); color: var(--x-text); height: 100dvh; overflow: hidden; }
-.service-stage { height: 100%; display: flex; justify-content: center; align-items: flex-start; }
-/* Motion 화면 전환 컨테이너: 스테이지를 꽉 채우고 화면을 가운데 둔다.
-   애니메이션 transform은 이 래퍼에만 걸린다. */
-.service-screen-anim { height: 100%; width: 100%; display: flex; justify-content: center; }
-/* main.css의 .screen{display:none}은 구 뷰어(한 번에 한 화면)용이라 여기서도 전 화면 표시로 덮어쓴다.
-   화면이 뷰포트 높이를 꽉 채우고 내부 스크롤을 맡는다. 카드처럼 보이지 않게
-   테두리·둥근 모서리·하단 여백도 제거한다 (화면 컴포넌트 자체는 건드리지 않음).
-   flex-col이라 푸터 래퍼의 margin-top:auto가 짧은 콘텐츠에서도 푸터를
-   화면 하단에 붙인다 (긴 콘텐츠에서는 스크롤 끝에 위치). */
-.service .screen { display: flex; flex-direction: column; margin: 0 auto !important; height: 100% !important; overflow-y: auto !important; overflow-x: hidden !important; border: 0 !important; border-radius: 0 !important; scrollbar-width: none; }
-.service .screen::-webkit-scrollbar { width: 0; height: 0; }
-/* flex 자식이 컨테이너에 맞춰 찌그러지지 않게 — 넘치면 스크롤한다. */
-.service .screen > *,
-.service-stage.device-ta .screen > div[class*="overflow-y-auto"] > * { flex-shrink: 0; }
-/* 모바일 래퍼(헤더·본문·푸터를 담은 div)는 짧은 화면에서도 뷰포트 높이를 채워
-   푸터가 하단에 붙게 한다. */
-.service-stage.device-mo .screen > div:has(> header) { flex: 1 0 auto; }
-/* 태블릿 내부 스크롤 영역도 flex-col로 만들어 푸터 하단 붙임을 적용한다. */
-.service-stage.device-ta .screen > div[class*="overflow-y-auto"] { display: flex; flex-direction: column; }
-/* 헤더 고정: 스크롤해도 상단 바가 위에 붙어 있다. 배경을 화면 배경색으로 채워
-   아래 내용이 비쳐 보이지 않게 한다. PC·태블릿은 첫 자식이 상단 바, 모바일은 header 요소. */
-.service-stage.device-pc .screen > :first-child,
-.service-stage.device-ta .screen > :first-child,
-.service-stage.device-mo .screen header { position: sticky; top: 0; z-index: 40; }
-.service-stage.device-pc .screen > :first-child,
-.service-stage.device-ta .screen > :first-child { background: var(--x-panel); }
-.service-stage.device-mo .screen header { background: var(--x-bg); }
-/* 하단 내비(푸터) 고정: 모바일 앱처럼 스튜디오·이미지·영상·프로젝트·더보기 바가
-   스크롤해도 하단에 붙어 있다. */
-.service-stage.device-mo .screen nav[class*="border-t"] { position: sticky; bottom: 0; z-index: 40; background: var(--x-bg); }
-/* 푸터 하단 붙임: JS가 법적 푸터 블록을 감싼 요소. 항상 떠 있는 게 아니라
-   콘텐츠 끝에 위치하되, 콘텐츠가 짧으면 화면 하단에 붙는다. */
-.service-footer-wrap { margin-top: auto; }
-/* 겹침 방지: 상단 바·모바일 헤더는 EN처럼 라벨이 길어져도 화면 밖으로 나가지 않게
-   자식이 줄어들고 텍스트는 말줄임된다. 주입된 AI 제작하기 버튼은 줄어들지 않는다. */
-.service-stage.device-pc .screen > :first-child,
-.service-stage.device-ta .screen > :first-child,
-.service-stage.device-mo .screen header { overflow: hidden; }
-.service-stage.device-pc .screen > :first-child > *,
-.service-stage.device-ta .screen > :first-child > *,
-.service-stage.device-mo .screen header > * { min-width: 0; }
-.service-stage.device-pc .screen > :first-child nav,
-.service-stage.device-ta .screen > :first-child nav { overflow: hidden; }
-.service-stage.device-pc .screen > :first-child a,
-.service-stage.device-pc .screen > :first-child button,
-.service-stage.device-pc .screen > :first-child span,
-.service-stage.device-ta .screen > :first-child a,
-.service-stage.device-ta .screen > :first-child button,
-.service-stage.device-ta .screen > :first-child span,
-.service-stage.device-mo .screen header p,
-.service-stage.device-mo .screen header strong,
-.service-stage.device-mo .screen header span,
-.service-stage.device-mo .screen header button { overflow: hidden; text-overflow: ellipsis; }
-.service-stage.device-mo .screen header [data-service-ai-btn] { flex-shrink: 0; padding: 0 8px; font-size: 11px; }
-.service-stage.device-mo .screen header { gap: 6px; padding-left: 8px; padding-right: 8px; }
-/* PC 상단 바 간격 기준 (2026-12-12 Cha "간격도 이상하고"): 항목 간격 6px·좌우 20px.
-   랜딩·가입(px-[100px] 본문 정렬)은 화면 쪽 여백을 그대로 둔다.
-   EN 길이에서도 우측 크레딧·아바타가 잘리지 않는지 실측 기준. */
-.service-stage.device-pc .screen > :first-child:not([class*="px-[100px]"]) { gap: 6px; padding-left: 20px; padding-right: 20px; }
-.service-stage.device-pc .screen > :first-child button,
-.service-stage.device-pc .screen > :first-child nav a,
-.service-stage.device-pc .screen > :first-child nav span { padding-left: 8px; padding-right: 8px; }
-.service-stage.device-pc .screen > :first-child img { width: auto; height: 22px; object-fit: contain; }
-.service-stage.device-pc .screen > :first-child nav { font-size: 11px; gap: 0; }
-/* EN은 라벨이 길어 같은 헤더가 넘친다 — EN에서만 간격·글자를 줄여 아바타까지 보이게 */
-.service-stage.device-pc.lang-en .screen > :first-child:not([class*="px-[100px]"]) { gap: 2px; padding-left: 8px; padding-right: 8px; }
-.service-stage.device-pc.lang-en .screen > :first-child button,
-.service-stage.device-pc.lang-en .screen > :first-child nav a,
-.service-stage.device-pc.lang-en .screen > :first-child nav span { padding-left: 4px; padding-right: 4px; font-size: 11px; }
-/* PC 간격 재작업 (2026-12-13 Cha "PC 간격이 별로야"): 헤더 알약 테두리를 걷어
-   텍스트 내비로 바꾸고 간격을 넓힌다. 브랜드/노랑 버튼만 테두리·면을 유지. */
-.service-stage.device-pc .screen > :first-child { gap: 4px; padding-left: 24px; padding-right: 24px; }
-/* 랜딩은 본문 좌우 72px와 헤더 로고·CTA 정렬선을 맞춘다 (EN은 40px) */
-.service-stage.device-pc .screen#screen-01 > :first-child { padding-left: 72px; padding-right: 72px; }
-.service-stage.device-pc.lang-en .screen#screen-01 > :first-child { padding-left: 40px; padding-right: 40px; }
-.service-stage.device-pc .screen > :first-child a,
-.service-stage.device-pc .screen > :first-child button { font-size: 13px; padding-left: 8px; padding-right: 8px; }
-.service-stage.device-pc .screen > :first-child a:not([class*="text-(--x-brand)"]):not([class*="bg-(--x-brand)"]),
-.service-stage.device-pc .screen > :first-child button:not([class*="text-(--x-brand)"]):not([class*="bg-(--x-brand)"]) { border-color: transparent; background: transparent; }
-.service-stage.device-pc .screen > :first-child a:hover,
-.service-stage.device-pc .screen > :first-child button:hover { background: var(--x-hover); }
-/* 본문 리듬: 제목 위 여백·섹션 간격을 한 기준으로 */
-.service-stage.device-pc .screen main { padding-top: 40px; }
-.service-stage.device-pc .screen main h1 { letter-spacing: -0.02em; line-height: 1.25; }
-.service-stage.device-pc .screen main h2 { margin-top: 8px; letter-spacing: -0.01em; }
-/* 하단 플로팅이 콘텐츠를 가리지 않게 PC 스크롤 끝 여백 확대 */
-.service-stage.device-pc .screen::after { flex-basis: 72px; }
-/* PC 가이드 FAB는 좌측 사이드바(206px) 위에 겹치지 않게 본문 쪽에 둔다 */
-.service-stage.device-pc ~ .service-guide-fab, .service:has(.device-pc) .service-guide-fab { left: 20px; bottom: 76px; }
-.service:has(.device-pc) .device-switcher { left: 20px; transform: none; bottom: 20px; }
-.service:has(.device-pc) .service-ai-fab { right: 20px; bottom: 76px; }
-.service:has(.device-pc) .lang-switcher { right: 20px; bottom: 20px; }
-/* 고정 높이 행은 EN 줄바꿈 시 텍스트가 넘쳐 겹치지 않게 최소 높이로 바꾼다 */
-.service .screen div[class*="h-[18px]"] { height:auto; min-height:18px; }
-.service .screen div[class*="h-[28px]"] { height:auto; min-height:28px; }
-.service .screen div[class*="h-[32px]"] { height:auto; min-height:32px; }
-.service .screen div[class*="h-[34px]"] { height:auto; min-height:34px; }
-/* flex-wrap 행의 shrink-0 문구가 옆 칩을 덮지 않게 줄어들 수 있게 */
-.service .screen .flex-wrap > p { flex-shrink:1; min-width:0; }
-
-/* 태블릿(768) 간격·배치 정리: 본문 좌우 32px, 섹션 간격 16px, 표 행 여백 확보.
-   PC 축소판처럼 보이지 않게 태블릿 전용 리듬을 준다. */
-.service-stage.device-ta .screen > div[class*="overflow-y-auto"] { padding-left: 32px; padding-right: 32px; }
-.service-stage.device-ta .screen .flex.flex-col.gap-3 { gap: 16px; }
-.service-stage.device-ta .screen .grid { gap: 14px; }
-.service-stage.device-ta .screen h1 { letter-spacing: -0.02em; }
-.service-stage.device-ta .screen h2 { letter-spacing: -0.01em; line-height: 1.35; }
-/* 하단 FAB(가이드·기기·언어)가 마지막 콘텐츠를 영구히 가리지 않게 스크롤 끝 여백 확보 */
-.service .screen::after { content: ''; flex: 0 0 76px; }
-/* 튜토리얼 화면: 허브 관련 패널이 본문 열을 짓누르지 않게 고정 폭 열로 두고,
-   왼쪽 고정 폭 열은 줄어들 수 있게 한다. 모드 버튼 라벨은 EN에서 줄바꿈 허용. */
-.service .screen main:has(> .hub-related-links) > div:first-child { flex-shrink: 1; min-width: 0; }
-.service .screen main > .hub-related-links { flex: 0 0 320px; min-width: 0; margin-top: 0; }
-.service .screen main > .hub-related-links .hub-related-grid { grid-template-columns: 1fr; }
-.service .screen main [class*="w-[91.2px]"] span { white-space: normal; text-align: center; }
-.service-loading { min-height: 60vh; }
-.x-selected-pulse { animation: x-selected-pulse .45s ease-out; }
-@keyframes x-selected-pulse { 0% { box-shadow: 0 0 0 0 rgba(253,203,29,.55); } 100% { box-shadow: 0 0 0 8px rgba(253,203,29,0); } }
-@media (prefers-reduced-motion: reduce) { .x-selected-pulse { animation: none; outline: 2px solid var(--x-brand); outline-offset: 2px; } }
-/* mo-05의 absolute 라디오 input이 main.css의 .screen input{width:100%} 때문에
-   containing block(뷰포트) 너비로 커지는 문제 — /1208과 같은 페이지 한정 덮어쓰기. */
-.service .screen input.absolute { width: auto; }
-/* 슬라이더 엄지 터치 영역 확대 (계산기 등 Nuxt UI USlider) */
-.service .screen [data-slot="slider-thumb"] { width: 26px; height: 26px; touch-action: none; }
-.service .screen [data-slot="slider"] { touch-action: pan-y; }
-/* 버튼 반응: 누르는 순간 밝아지고, 토글·탭·칩은 선택 링이 남는다. */
-.service .screen button:active { filter: brightness(1.3); }
-/* 카드 링크 탭 보장: iOS Safari는 display:contents 앵커·cursor 없는 div를
-   클릭 가능한 요소로 보지 않아 탭이 click으로 합성되지 않을 수 있다.
-   홈·스튜디오 카드는 실제 박스 앵커로 바꿨고, 여기서는 남은 앵커까지
-   자식 포함 cursor:pointer + touch-action으로 탭 반응을 보장한다. */
-.service .screen a[href^="#"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.service .screen a[href^="#"], .service .screen a[href^="#"] * { cursor: pointer; }
-.service .screen a:active > [data-slot="card"] { filter: brightness(1.25); }
-.service .screen button.service-selected, .service .screen a.service-selected { box-shadow: inset 0 0 0 1.5px var(--x-brand); }
-/* 정적 토글(aria 고정 앵커) 선택 이동: 새로 고른 쪽은 브랜드 면으로, 이전 선택은 가라앉힌다.
-   원래 선택 스타일(노랑 면·노랑 글자)이 인라인 유틸리티라로 덮는다. */
-.service .screen .service-selected-strong { background: var(--x-brand); color: var(--x-on-brand); border-color: var(--x-brand); font-weight: 700; }
-.service .screen .service-deselected { background: var(--x-elevated); color: var(--x-text-2); border-color: var(--x-border); }
-/* 가이드 FAB는 콘텐츠를 가리지 않게 원형 아이콘 버튼으로 둔다(라벨은 title·aria). */
-.service-guide-fab { position:fixed; left:12px; bottom:calc(12px + var(--service-nav-h, 0px)); z-index:79; display:inline-flex; width:44px; height:44px; min-height:44px; align-items:center; justify-content:center; padding:0; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-pill); background:rgba(28,28,31,.94); color:var(--x-text); font-size:12px; font-weight:750; box-shadow:0 8px 28px rgba(0,0,0,.45); }
-.service-guide-fab > span:first-child { display:flex; width:26px; height:26px; align-items:center; justify-content:center; border-radius:var(--x-radius-pill); background:var(--x-brand); color:var(--x-black); font-size:14px; font-weight:900; }
-.service-guide-fab-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.service-guide-fab:hover { border-color:var(--x-brand); }
-.service-guide-fab:focus-visible { outline:2px solid var(--x-brand); outline-offset:3px; }
-/* 기기 전환: 하단 중앙 플로팅 알약 버튼. 패널(z 90/100)보다 아래에 둔다.
-   평소에는 작은 원형 버튼 하나만 떠서 화면 내용을 가리지 않고, 누르면 알약이 열린다.
-   고정된 하단 내비가 있으면 그 높이만큼 위로 올라가 가운데 항목을 가리지 않는다. */
-.service-ai-fab { position: fixed; right: 12px; bottom: calc(68px + var(--service-nav-h, 0px)); z-index: 79; display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 18px; border: 0; border-radius: var(--x-radius-pill); background: var(--x-brand); color: var(--x-on-brand); font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 32px rgba(0,0,0,.5); }
-.service-ai-fab:hover { background: var(--x-brand-hover); }
-.service-ai-fab:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 3px; }
-.device-switcher { position: fixed; left: 50%; bottom: calc(12px + var(--service-nav-h, 0px)); transform: translateX(-50%); z-index: 80; display: flex; gap: 4px; background: rgba(34, 34, 40, 0.92); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 4px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5); }
-.device-switcher button { border: 0; background: transparent; color: var(--x-text-3); font-size: 12px; padding: 6px 12px; border-radius: var(--x-radius-pill); white-space: nowrap; }
-.device-switcher button.active { background: var(--x-brand); color: var(--x-black); font-weight: 700; }
-.device-switcher .switcher-fab { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--x-text); }
-.device-switcher .switcher-close { padding: 6px 8px; }
-/* 언어 전환: 기기 전환과 같은 알약 패턴, 하단 오른쪽. 평소에는 현재 언어 코드
-   버튼 하나만 떠 있고, 누르면 KO/EN/JA/ZH가 열린다. */
-.lang-switcher { position: fixed; right: 12px; bottom: calc(12px + var(--service-nav-h, 0px)); z-index: 80; display: flex; gap: 4px; background: rgba(34, 34, 40, 0.92); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 4px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5); }
-.lang-switcher button { border: 0; background: transparent; color: var(--x-text-3); font-size: 12px; padding: 6px 10px; border-radius: var(--x-radius-pill); white-space: nowrap; }
-.lang-switcher button.active { background: var(--x-brand); color: var(--x-black); font-weight: 700; }
-.lang-switcher .switcher-fab { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--x-text); font-weight: 700; }
-.lang-switcher .switcher-close { padding: 6px 8px; }
-
-/* 일괄 드롭다운 메뉴 (SelectMenu와 같은 다크+노랑) */
-.generic-menu { position: fixed; z-index: 85; width: max-content; min-width: 200px; max-width: min(340px, calc(100vw - 16px)); border-radius: var(--x-radius-md); border: 1px solid var(--x-border-strong); background: var(--x-elevated); padding: 6px; box-shadow: 0 20px 56px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.06); animation: generic-menu-in 0.16s cubic-bezier(0.32,0.72,0,1); }
-.generic-menu button { display: flex; width: 100%; min-height: 44px; align-items: center; gap: 8px; border-radius: var(--x-radius-md); padding: 8px 10px; text-align: left; font-size: 13px; color: var(--x-text); outline: none; }
-.generic-menu button:hover, .generic-menu button:focus-visible { background: var(--x-hover); }
-.generic-menu button:active { background: var(--x-border); }
-.generic-menu button.current { font-weight: 700; color: var(--x-brand); }
-.generic-menu-check { width: 16px; flex-shrink: 0; text-align: center; color: var(--x-brand); }
-.generic-menu-label { white-space: nowrap; }
-.generic-menu-desc { margin-left: auto; white-space: nowrap; font-size: 11px; color: var(--x-text-3); }
-@keyframes generic-menu-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .generic-menu { animation: none; } }
-
-/* 셸 액션: 확인 모달·카드 패널·메뉴 접기·프롬프트 펼침 */
-.shell-dialog-scrim { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.62); padding: 16px; }
-.shell-dialog { width: min(360px, 100%); border-radius: var(--x-radius-lg); border: 1px solid var(--x-border-strong); background: var(--x-elevated); padding: 20px; box-shadow: 0 24px 64px rgba(0,0,0,.6); }
-.shell-dialog-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--x-text); }
-.shell-dialog-desc { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--x-text-2); }
-.shell-dialog-input { margin-top: 14px; width: 100%; height: 42px; border-radius: var(--x-radius-md); border: 1px solid var(--x-border); background: var(--x-bg); color: var(--x-text); padding: 0 12px; font-size: 14px; }
-.shell-dialog-actions { display: flex; gap: 8px; margin-top: 18px; }
-.shell-dialog-actions button { flex: 1; min-height: 44px; border-radius: var(--x-radius-md); font-size: 13px; font-weight: 700; cursor: pointer; }
-.shell-dialog-cancel { border: 1px solid var(--x-border); background: transparent; color: var(--x-text); }
-.shell-dialog-confirm { border: 0; background: var(--x-brand); color: var(--x-on-brand); }
-.shell-dialog-confirm.danger { background: var(--x-error); color: #fff; }
-.shell-card-panel { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 10px 12px; border: 1px solid var(--x-border); border-radius: var(--x-radius-md); background: var(--x-elevated); color: var(--x-text-2); font-size: 12px; line-height: 1.6; }
-.shell-card-panel button { min-height: 36px; padding: 0 12px; border-radius: var(--x-radius-md); border: 1px solid var(--x-border); background: transparent; color: var(--x-text); font-size: 12px; cursor: pointer; }
-.shell-added-row { padding: 8px 10px; border: 1px dashed var(--x-border-strong); border-radius: var(--x-radius-md); color: var(--x-text-2); font-size: 12px; margin: 4px 0; }
-.service .screen aside.service-aside-collapsed { width: 64px; min-width: 64px; overflow: hidden; }
-.service .screen aside.service-aside-collapsed a, .service .screen aside.service-aside-collapsed button { white-space: nowrap; }
-.service .screen p.service-prompt-expanded { max-height: none; -webkit-line-clamp: unset; display: block; overflow: visible; }
-</style>
+<style src="~/assets/css/service-shell.css"></style>

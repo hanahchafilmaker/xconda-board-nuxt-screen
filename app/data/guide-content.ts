@@ -39,7 +39,7 @@ export const GUIDE_TOOLS: GuideTool[] = [
     href: { mo: '#mo-04', pc: '#screen-09', ta: '#screen-ta-09' },
   },
   {
-    slug: 'flex-board', tab: 'FlexBoard', eyebrow: '핵심 스튜디오 · 02', heading: 'FlexBoard (플렉스보드)',
+    slug: 'flex-board', tab: 'Flex Board', eyebrow: '핵심 스튜디오 · 02', heading: 'Flex Board (플렉스보드)',
     subtitle: '장면을 컷으로 나누고 연속성을 유지하며 스토리보드를 완성하는 방법이에요.',
     description: '장면 설명을 컷 단위로 나누고 각 컷의 그림과 설명을 다듬습니다. 인물·의상·공간이 이어지도록 연속성 참조를 확인한 뒤 영상 생성으로 넘깁니다.',
     steps: [
@@ -47,7 +47,7 @@ export const GUIDE_TOOLS: GuideTool[] = [
       '인물·의상·공간이 이어지도록 연속성 참조를 확인한 뒤 영상 생성으로 넘깁니다.',
     ],
     tip: [],
-    useLabel: 'FlexBoard 바로 사용하기',
+    useLabel: 'Flex Board 바로 사용하기',
     href: { mo: '#mo-41', pc: '#screen-41', ta: '#screen-ta-41' },
   },
   {

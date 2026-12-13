@@ -1,0 +1,24 @@
+{
+  // npm run typecheck (vue-tsc 없을 때) 범위.
+  // Nuxt 자동 임포트·.vue SFC·이미지 import에 기대지 않는 순수 TS만 넣는다.
+  // 파일이 그 조건을 갖추면 include에 추가해 범위를 넓힌다.
+  // 전체 검사(.vue 포함)는 vue-tsc 설치 후 `nuxt typecheck`가 맡는다
+  // (scripts/typecheck.mjs가 자동으로 그쪽으로 전환한다).
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true
+  },
+  "include": [
+    "app/data/models.ts",
+    "app/data/wallet.ts",
+    "app/data/guide-content.ts",
+    "app/lib/utils.ts",
+    "app/composables/useVoiceCommands.ts"
+  ]
+}

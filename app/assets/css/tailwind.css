@@ -164,7 +164,7 @@
   --x-text-soft: #d8d8dc;
   --x-text-2: #a3a3a9;
   --x-text-3: #9a9aa2;
-  --x-text-dim: #77777d;
+  --x-text-dim: #8f8f96;
   --x-disabled: #55555c;
   --x-error: #ff5a4f;
   --x-error-soft: #ff8a7a;
@@ -206,8 +206,8 @@
   --x-white: #ffffff;
   --x-black: #000000;
   --x-radius-sm: 6px;
-  --x-radius-md: 10px;
-  --x-radius-lg: 16px;
+  --x-radius-md: 8px;
+  --x-radius-lg: 12px;
   --x-radius-pill: 999px;
   --x-shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.55);
   /* 모션 토큰 (Emil Kowalski / Vercel Geist / Impeccable 기준, 2026-12-12)
@@ -345,7 +345,7 @@
  * 색 단계: 제목 text-strong > 본문 text > 부제 text-2 > 보조 text-3.
  *   text-dim/disabled는 비활성·장식 전용, 읽어야 하는 보조 텍스트에 쓰지 않음.
  * 간격 리듬 (4px 그리드):
- *   페이지 좌우 여백 PC 40 / 태블릿 28 / 모바일 20 (.x-page-*)
+ *   페이지 좌우 여백 PC 24 / 태블릿 20 / 모바일 20 (.x-page-*)
  *   섹션 간격 48 (.x-section), 작은 섹션 32 (.x-section-sm)
  *   카드 패딩 20 (.x-card-pad) / 큰 카드 24 (.x-card-pad-lg)
  *   제목→부제 8, 제목 블록→본문 24~32, 카드 내부 요소 8/12
@@ -361,8 +361,8 @@
      섹션 48·페이지 PC40/TA28/MO20·카드 20/24로 여백 리듬을 크게 벌림 */
   --x-space-section: 48px;
   --x-space-section-sm: 32px;
-  --x-page-pad-pc: 40px;
-  --x-page-pad-ta: 28px;
+  --x-page-pad-pc: 24px;
+  --x-page-pad-ta: 20px;
   --x-page-pad-mo: 20px;
   --x-card-pad: 20px;
   --x-card-pad-lg: 24px;

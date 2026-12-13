@@ -238,7 +238,7 @@ const onLayerKeydown = (event, layer) => {
 <div v-if="chipStates.length" class="mb-2 flex flex-wrap gap-[8px]">
 <div v-for="(chip, i) in chipStates" :key="chip.id" v-bind="reorder.bind(chip, i)" class="relative h-[76px] w-[76px] shrink-0 rounded-xl" :class="chip.excess ? 'opacity-40 grayscale' : ''">
 <button type="button" :aria-label="`${chip.tag} ${chipLabel(chip)}, 전체 ${chipStates.length}개 중 ${i + 1}번째. 크게 보기, 방향키로 순서 바꾸기`" data-ref-focus class="relative flex h-[76px] w-[76px] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-(--x-border) bg-(--x-card-muted) text-[12px] text-(--x-text)" @click="lightboxIndex = i">
-<img v-if="chip.src" :src="chip.src" :alt="chipLabel(chip)" class="absolute inset-0 h-full w-full object-cover" loading="lazy"><ImageIcon v-else-if="chip.kind === 'image'" :size="20" />
+<img v-if="chip.src" :src="chip.src" :alt="chipLabel(chip)" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async"><ImageIcon v-else-if="chip.kind === 'image'" :size="20" />
 <Video v-else :size="20" />
 <span class="max-w-full truncate px-1">{{ chipLabel(chip) }}</span><span v-if="chip.origin" class="absolute bottom-1 right-1 max-w-[44px] truncate rounded bg-black/85 px-1 py-px text-[11px]">{{ chip.origin }}</span>
 <span class="absolute left-1 top-1 rounded bg-(--x-brand) px-0.5 py-px text-[11px] font-bold text-black">{{ chip.tag }}</span><span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute bottom-1 left-1 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white"><GripVertical :size="13" /></span>
@@ -246,18 +246,18 @@ const onLayerKeydown = (event, layer) => {
 <button type="button" data-ref-nodrag :aria-label="`${chipLabel(chip)} 빼기`" class="absolute right-[3px] top-[3px] flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text)" @click="removeRef(chip.id)"><X :size="13" /></button>
 </div>
 </div>
-<p v-if="chipStates.length > 1" class="mb-2 text-[11px] leading-relaxed text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트 순서: <span class="font-semibold text-(--x-text)">{{ refOrderText }}</span></p>
+<p v-if="chipStates.length > 1" class="mb-2 text-[12px] leading-relaxed text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트 순서: <span class="font-semibold text-(--x-text)">{{ refOrderText }}</span></p>
 <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
 <p v-if="excessCount" class="mb-2 text-[12px] font-semibold text-(--x-error-soft)">{{ excessCount }}개가 한도를 넘어요. 빼거나 모델을 바꿔주세요</p>
 <div v-if="refLimits.image || refLimits.video" class="mb-2"><LibraryReferencePanel target="image" external :accept="[...(refLimits.image ? ['image','character','background'] : []), ...(refLimits.video ? ['video'] : [])]" :current-count="refs.length" :limit="refLimits.image + refLimits.video" @add="addLibraryAssets" /></div>
 <div class="flex flex-wrap gap-2">
-<button v-if="refLimits.image > 0" type="button" :disabled="!canAdd('image')"
+<button v-if="refLimits.image > 0" type="button" :disabled="!canAdd('image')" :title="canAdd('image') ? undefined : '레퍼런스 한도에 도달했어요. 빼거나 모델을 바꿔주세요'"
   class="flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-border) px-3 text-[13px]"
   :class="canAdd('image') ? 'bg-(--x-card-muted) text-(--x-text) hover:bg-(--x-elevated)' : 'cursor-not-allowed bg-(--x-panel) text-(--x-disabled)'"
   @click="addRef('image')">
 <ImageIcon :size="15" /> + 이미지
 </button>
-<button v-if="refLimits.video > 0" type="button" :disabled="!canAdd('video')"
+<button v-if="refLimits.video > 0" type="button" :disabled="!canAdd('video')" :title="canAdd('video') ? undefined : '레퍼런스 한도에 도달했어요. 빼거나 모델을 바꿔주세요'"
   class="flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-border) px-3 text-[13px]"
   :class="canAdd('video') ? 'bg-(--x-card-muted) text-(--x-text) hover:bg-(--x-elevated)' : 'cursor-not-allowed bg-(--x-panel) text-(--x-disabled)'"
   @click="addRef('video')">
@@ -306,7 +306,7 @@ const onLayerKeydown = (event, layer) => {
 </main>
 <div class="mt-auto border-t border-(--x-border) px-4 pb-3 pt-[12px]">
 <Button as="a" v-if="!blockReason" href="#mo-26" class="flex h-14 w-full flex-col gap-0.5 rounded-(--x-radius-lg) bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"><strong class="text-[14px]">생성 · {{ count }}장</strong><span class="text-center text-[12px] font-normal opacity-80">{{ ctaSummary }}</span></Button>
-<Button v-else disabled class="flex h-14 w-full flex-col gap-0.5 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) text-(--x-text-dim) hover:bg-(--x-card-muted)"><strong class="text-[14px]">{{ blockReason }}</strong><span class="text-center text-[12px] font-normal opacity-80">{{ ctaSummary }}</span></Button>
+<Button v-else disabled :title="blockReason" class="flex h-14 w-full flex-col gap-0.5 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) text-(--x-text-dim) hover:bg-(--x-card-muted)"><strong class="text-[14px]">{{ blockReason }}</strong><span class="text-center text-[12px] font-normal opacity-80">{{ ctaSummary }}</span></Button>
 <p v-if="spec.priceNote" class="mb-0 mt-1.5 text-right text-xs text-(--x-text-3)">{{ spec.priceNote }}</p>
 </div>
 <!-- 레이어 분리는 Seedream 5.5 전용 — 다른 모델에서는 패널 자체를 노출하지 않는다 (Cha 지시) -->
@@ -316,7 +316,7 @@ const onLayerKeydown = (event, layer) => {
     <p class="text-sm font-bold">레이어 분리</p>
     <span v-if="layerEnabled" class="rounded-full border border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 text-[11px] font-semibold text-(--x-brand)">Seedream 5.5</span>
     <span class="flex-1" />
-    <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[11px] text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
+    <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[12px] text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
   </div>
   <p v-if="layerEnabled" class="mt-1.5 text-[12px] leading-5 text-(--x-text-3)">생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요.</p>
   <div>
@@ -337,8 +337,8 @@ const onLayerKeydown = (event, layer) => {
           <span class="min-w-0 flex-1 truncate text-[13px] font-semibold" :class="layer.visible ? 'text-(--x-text)' : 'text-(--x-text-3) line-through'">{{ layer.name }}</span>
         </button>
         <button type="button" :aria-pressed="layer.visible" :aria-label="layer.visible ? `${layer.name} 레이어 숨기기` : `${layer.name} 레이어 보이기`" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="layer.visible = !layer.visible"><Eye v-if="layer.visible" :size="18" :stroke-width="2" class="text-(--x-brand)" /><EyeOff v-else :size="18" :stroke-width="2" class="text-(--x-text-dim)" /></button>
-        <button type="button" :disabled="index === 0" :aria-label="`${layer.name} 레이어 앞으로`" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="moveLayer(index, -1)"><ChevronUp :size="16" /></button>
-        <button type="button" :disabled="index === layers.length - 1" :aria-label="`${layer.name} 레이어 뒤로`" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="moveLayer(index, 1)"><ChevronDown :size="16" /></button>
+        <button type="button" :disabled="index === 0" :title="index === 0 ? '이미 맨 앞 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 앞으로`" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="moveLayer(index, -1)"><ChevronUp :size="16" /></button>
+        <button type="button" :disabled="index === layers.length - 1" :title="index === layers.length - 1 ? '이미 맨 뒤 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 뒤로`" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="moveLayer(index, 1)"><ChevronDown :size="16" /></button>
         <button type="button" :aria-label="`${layer.name} 레이어 다운로드`" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="downloadLayer(layer)"><Download :size="16" /></button>
       </li>
     </ul>

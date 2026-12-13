@@ -8,7 +8,7 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
 </script>
 
 <template>
-  <header class="mcp-topbar">
+  <header class="mcp-topbar" :class="`mcp-${device}`">
     <a :href="href(3)" class="mcp-logo" aria-label="Xconda 홈">
       <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda">
     </a>
@@ -19,7 +19,8 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
       <a :href="href(17)">오디오</a>
       <a :href="href(22)">커뮤니티</a>
       <a :href="href(45)">Workspace</a>
-      <a href="https://hub.xconda.ai" target="_blank" rel="noopener">Hub</a>
+      <a :href="href(24)">가이드</a>
+      <a href="https://hub.xconda.ai" target="_blank" rel="noopener">허브</a>
       <a :href="href(20)">요금</a>
       <a :href="href(43)" :aria-current="current === 43 ? 'page' : undefined" :class="{ on: current === 43 }">MCP</a>
       <a :href="href(44)" :aria-current="current === 44 ? 'page' : undefined" :class="{ on: current === 44 }">연결 관리</a>
@@ -28,7 +29,8 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
       <a :href="href(6)">스튜디오</a>
       <a :href="href(13)">영상</a>
       <a :href="href(45)">Workspace</a>
-      <a href="https://hub.xconda.ai" target="_blank" rel="noopener">Hub</a>
+      <a :href="href(24)">가이드</a>
+      <a href="https://hub.xconda.ai" target="_blank" rel="noopener">허브</a>
       <a :href="href(43)" :aria-current="current === 43 ? 'page' : undefined" :class="{ on: current === 43 }">MCP</a>
       <a :href="href(44)" :aria-current="current === 44 ? 'page' : undefined" :class="{ on: current === 44 }">연결 관리</a>
     </nav>
@@ -48,8 +50,13 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
   background: var(--x-bg); border-bottom: 1px solid var(--x-border); color: var(--x-text);
 }
 .mcp-logo { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; border-radius: var(--x-radius-md); }
-.mcp-logo img { height: 24px; width: 113px; object-fit: cover; }
-.mcp-nav { display: flex; align-items: center; gap: 4px; margin-left: 12px; }
+.mcp-logo img { height: 24px; width: auto; object-fit: contain; }
+.mcp-nav { display: flex; align-items: center; gap: 4px; margin-left: 12px; overflow-x: auto; scrollbar-width: none; }
+.mcp-nav::-webkit-scrollbar { display: none; }
+/* 태블릿(768~1024)은 항목이 늘어 간격을 좁혀 크레딧·아바타가 잘리지 않게 */
+.mcp-ta { gap: 4px; padding: 6px 16px; }
+.mcp-ta .mcp-nav { margin-left: 4px; gap: 0; }
+.mcp-ta .mcp-nav a { padding: 0 7px; }
 .mcp-nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px;
   border-radius: var(--x-radius-md); color: var(--x-text-soft); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;

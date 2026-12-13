@@ -37,7 +37,7 @@ const voice = ref('calm-male')
 <Button as="a" href="#mo-36" class="mt-4 h-12 w-full justify-center whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90">만들기</Button>
 <div class="mt-4 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) p-4">
 <p class="m-0 mb-3 text-sm font-bold text-(--x-text-strong)">미리듣기</p>
-<AudioWavePlayer />
+<LazyAudioWavePlayer />
 </div>
 <Button as="a" href="#mo-09" variant="outline" class="mt-2.5 h-12 w-full justify-center whitespace-nowrap rounded-(--x-radius-lg) border-(--x-border) bg-(--x-elevated) text-[14px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">영상 › 립싱크로 가기 →</Button>
 </div>

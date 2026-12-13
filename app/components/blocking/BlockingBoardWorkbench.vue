@@ -300,7 +300,7 @@ const sheetTabs = [
         <span v-if="!isMo" class="max-w-[150px] shrink-0 truncate whitespace-nowrap text-[13px] text-(--x-text-3)">엑스콘다 블로킹 보드</span>
         <nav v-if="!isMo" class="flex shrink-0 items-center gap-1" aria-label="파일 메뉴">
           <div class="relative">
-            <button type="button" class="flex h-9 items-center gap-1.5 rounded-lg border border-(--x-border) bg-white/[0.035] px-3 text-[12px] text-(--x-text) hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-haspopup="menu" :aria-expanded="openMenu === 'file'" title="불러오기 · 저장 · 내보내기를 한 메뉴에 모았습니다" @click="openMenu = openMenu === 'file' ? null : 'file'"><span>📂 파일</span><span class="text-[11px] text-(--x-text-3)">▼</span></button>
+            <button type="button" class="flex h-9 items-center gap-1.5 rounded-lg border border-(--x-border) bg-white/[0.035] px-3 text-[12px] text-(--x-text) hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-haspopup="menu" :aria-expanded="openMenu === 'file'" title="불러오기 · 저장 · 내보내기를 한 메뉴에 모았습니다" @click="openMenu = openMenu === 'file' ? null : 'file'"><span>📂 파일</span><span class="text-[12px] text-(--x-text-3)">▼</span></button>
             <div v-if="openMenu === 'file'" role="menu" aria-label="파일" class="x-popover absolute left-0 top-full z-40 mt-1 max-h-[70vh] w-[280px] overflow-y-auto overflow-x-hidden rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) p-1 shadow-[0_12px_40px_rgba(0,0,0,0.55)]" @keydown="onMenuKeydown">
               <template v-for="item in menus.file.items" :key="item.label">
                 <a v-if="item.href" :href="item.href" role="menuitem" class="flex h-[38px] w-full items-center gap-2 whitespace-nowrap break-keep rounded-md px-2 text-left text-[13px] text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:bg-(--x-hover)">{{ item.label }}</a>
@@ -310,8 +310,8 @@ const sheetTabs = [
           </div>
           <button type="button" class="ml-1.5 flex h-9 items-center rounded-lg border border-(--x-border) bg-white/[0.035] px-3 text-[12px] text-(--x-text) hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" title="장면 만들기 — 대본·글콘티를 붙여넣는 첫 화면으로 돌아갑니다" aria-label="프롬프트로 돌아가기" @click="promptOpen = true">← 프롬프트</button>
           <span class="mx-1 h-5 w-px shrink-0 bg-(--x-border)" aria-hidden="true" />
-          <button type="button" class="flex h-9 items-center rounded-lg px-3 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="boardMode === 'stage' ? 'bg-(--x-brand) font-bold text-black' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)'" :aria-pressed="boardMode === 'stage'" title="배우 동선·대사·카메라 커버리지를 한 무대에서 편집합니다" @click="boardMode = 'stage'">🎭 3D 무대</button>
-          <button type="button" class="flex h-9 items-center rounded-lg px-3 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="boardMode === 'cut' ? 'bg-(--x-brand) font-bold text-black' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)'" :aria-pressed="boardMode === 'cut'" title="편집 컷만 남긴 감상 화면 — 카메라 시야콘·기즈모·조작 패널이 숨습니다" @click="boardMode = 'cut'">🎬 CUT</button>
+          <button type="button" class="flex h-9 items-center rounded-lg px-3 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="boardMode === 'stage' ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)'" :aria-pressed="boardMode === 'stage'" title="배우 동선·대사·카메라 커버리지를 한 무대에서 편집합니다" @click="boardMode = 'stage'">🎭 3D 무대</button>
+          <button type="button" class="flex h-9 items-center rounded-lg px-3 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="boardMode === 'cut' ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)'" :aria-pressed="boardMode === 'cut'" title="편집 컷만 남긴 감상 화면 — 카메라 시야콘·기즈모·조작 패널이 숨습니다" @click="boardMode = 'cut'">🎬 CUT</button>
           <span class="mx-1 h-5 w-px shrink-0 bg-(--x-border)" aria-hidden="true" />
           <button type="button" class="flex h-9 items-center rounded-lg px-3 text-[12px] text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" title="실제 사진 위에서 같은 동선을 세밀하게 조정합니다" @click="toast('사진 동선은 사진 위에서 같은 동선을 조정하는 화면이에요')">📷 사진 동선</button>
           <button type="button" class="flex h-9 items-center rounded-lg px-3 text-[12px] text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" title="같은 씬의 여러 연출안을 이름 붙여 저장하고 비교합니다" @click="toast('연출안은 같은 씬을 이름 붙여 저장하고 비교해요')">🅰 연출안</button>
@@ -322,14 +322,14 @@ const sheetTabs = [
           <a href="https://hub.xconda.ai" target="_blank" rel="noopener" class="rounded-md px-2 py-1 text-[12px] text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)">Hub</a>
           <a :href="href('43')" class="rounded-md px-2 py-1 text-[12px] text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)">MCP</a>
         </nav>
-        <span v-if="!isMo" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-(--x-border) bg-white/[0.025] px-2.5 py-1 text-[11px] text-(--x-text-3)"><i class="h-1.5 w-1.5 rounded-full bg-(--x-success)" aria-hidden="true" />자동 저장 · 폴더 미연결</span>
+        <span v-if="!isMo" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-(--x-border) bg-white/[0.025] px-2.5 py-1 text-[12px] text-(--x-text-3)"><i class="h-1.5 w-1.5 rounded-full bg-(--x-success)" aria-hidden="true" />자동 저장 · 폴더 미연결</span>
         <span v-if="!isMo && !isTa" class="max-w-[150px] shrink-0 truncate whitespace-nowrap text-[12px] text-(--x-text-3)">프로젝트 없음</span>
         <button v-if="!isMo" type="button" class="flex h-9 shrink-0 items-center gap-1 rounded-lg border border-(--x-border) bg-white/[0.035] px-2.5 text-[12px] text-(--x-text) hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" title="영어로 전환" aria-label="영어로 전환">🌐 <b>한국어</b></button>
         <div v-if="isMo" class="relative shrink-0">
           <button type="button" class="flex h-11 w-9 items-center justify-center rounded-md text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-haspopup="menu" :aria-expanded="openMenu === 'more'" aria-label="더보기 메뉴" @click="openMenu = openMenu === 'more' ? null : 'more'"><Menu :size="18" /></button>
           <div v-if="openMenu === 'more'" role="menu" aria-label="더보기 메뉴" class="x-popover absolute right-0 top-full z-40 mt-1 max-h-[70vh] w-[280px] overflow-y-auto overflow-x-hidden rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) p-1 shadow-[0_12px_40px_rgba(0,0,0,0.55)]" @keydown="onMenuKeydown">
             <template v-for="key in ['file', 'edit', 'view', 'add']" :key="key">
-              <p class="m-0 px-2 pb-0.5 pt-2 text-[11px] font-bold text-(--x-text-3)">{{ menus[key].label }}</p>
+              <p class="m-0 px-2 pb-0.5 pt-2 text-[12px] font-bold text-(--x-text-3)">{{ menus[key].label }}</p>
               <template v-for="item in menus[key].items" :key="item.label">
                 <a v-if="item.href" :href="item.href" role="menuitem" class="flex h-11 w-full items-center gap-2 whitespace-nowrap break-keep rounded-md px-2 text-left text-[13px] text-(--x-text) hover:bg-(--x-hover)">{{ item.label }}</a>
                 <button v-else type="button" role="menuitem" :disabled="item.disabled" class="flex h-11 w-full items-center gap-2 whitespace-nowrap break-keep rounded-md px-2 text-left text-[13px] hover:bg-(--x-hover) disabled:opacity-40" :class="item.check ? 'font-semibold text-(--x-brand)' : 'text-(--x-text)'" @click="pickItem(item)">{{ item.label }}</button>
@@ -391,7 +391,7 @@ const sheetTabs = [
       <main class="flex min-w-0 flex-1 flex-col bg-(--x-panel)" aria-label="무대">
         <div class="flex shrink-0 items-center gap-1.5 overflow-x-auto px-2.5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div class="flex shrink-0 rounded-full border border-(--x-border) bg-(--x-panel) p-0.5" role="radiogroup" aria-label="보기 전환">
-            <button v-for="opt in viewOptions" :key="opt.value" type="button" role="radio" :aria-checked="view === opt.value" class="rounded-full px-3 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-6', view === opt.value ? 'bg-(--x-brand) font-bold text-black' : 'text-(--x-text-3) hover:text-(--x-text)']" @click="view = opt.value">{{ opt.label }}</button>
+            <button v-for="opt in viewOptions" :key="opt.value" type="button" role="radio" :aria-checked="view === opt.value" class="rounded-full px-3 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-6', view === opt.value ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" @click="view = opt.value">{{ opt.label }}</button>
           </div>
           <div class="flex shrink-0 items-center gap-0.5 rounded-md border border-(--x-border) bg-(--x-panel) p-0.5" role="radiogroup" aria-label="플랜 도구">
             <button v-for="t in planTools" :key="t.label" type="button" role="radio" :aria-checked="planTool === t.label" class="flex items-center gap-1 rounded px-2 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctlH, planTool === t.label ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" @click="planTool = t.label"><component :is="t.icon" :size="13" />{{ t.label }}</button>
@@ -493,7 +493,7 @@ const sheetTabs = [
       <span v-if="!isMo" class="shrink-0 text-(--x-text-3)">{{ link.camera }}</span>
       <span v-if="!isMo && !isTa" class="shrink-0 text-(--x-text-3)">{{ link.people }}</span>
       <a :href="href('41')" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2.5 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH">Flex Board로 돌아가기</a>
-      <button type="button" class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card-muted) px-2 py-0.5 text-[11px] text-(--x-text-3) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : ''" @click="bridgeDialog = true">
+      <button type="button" class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card-muted) px-2 py-0.5 text-[12px] text-(--x-text-3) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : ''" @click="bridgeDialog = true">
         <Link2 :size="11" /><span>{{ bridgeStatus }}</span><span aria-hidden="true">·</span><span>{{ bridgeSummary }}</span>
       </button>
     </div>
@@ -523,22 +523,22 @@ const sheetTabs = [
       <!-- 컷 블록 + 세부 트랙 -->
       <div class="relative mt-1.5">
         <div class="ml-16 flex gap-1" role="listbox" aria-label="컷 목록">
-          <button v-for="cut in timelineCuts" :key="cut.n" type="button" role="option" :aria-selected="selectedCut === cut.n" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-md border px-1 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ width: cut.w + '%' }" :class="[isMo ? 'h-11' : 'h-8', selectedCut === cut.n ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" @click="pickCut(cut)">
+          <button v-for="cut in timelineCuts" :key="cut.n" type="button" role="option" :aria-selected="selectedCut === cut.n" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-md border px-1 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ width: cut.w + '%' }" :class="[isMo ? 'h-11' : 'h-8', selectedCut === cut.n ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" @click="pickCut(cut)">
             CUT {{ cut.n }}<Link2 v-if="cut.n === link.cutNumber" :size="11" aria-label="Flex 연동 컷" />
           </button>
         </div>
-        <div v-if="dockTab === 'cuts'" class="mt-1 flex flex-col gap-1 text-[11px]">
+        <div v-if="dockTab === 'cuts'" class="mt-1 flex flex-col gap-1 text-[12px]">
           <div class="flex items-center gap-2"><span class="w-14 shrink-0 text-(--x-text-3)">카메라</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-[30%] top-0 h-full w-[20%] rounded bg-(--x-track-camera)" /></div></div>
           <div class="flex items-center gap-2"><span class="w-14 shrink-0 text-(--x-text-3)">주인공 A</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-[8%] top-0 h-full w-[34%] rounded bg-(--x-track-actor)" /></div></div>
           <div class="flex items-center gap-2"><span class="w-14 shrink-0 text-(--x-text-3)">상대 B</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-[16%] top-0 h-full w-[30%] rounded bg-(--x-warning)" /></div></div>
         </div>
-        <div v-else class="mt-1 flex items-center gap-2 text-[11px]"><span class="w-14 shrink-0 text-(--x-text-3)">마스터</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-0 top-0 h-full w-full rounded bg-(--x-border)" /></div><span class="shrink-0 text-(--x-text-3)">30초</span></div>
+        <div v-else class="mt-1 flex items-center gap-2 text-[12px]"><span class="w-14 shrink-0 text-(--x-text-3)">마스터</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-0 top-0 h-full w-full rounded bg-(--x-border)" /></div><span class="shrink-0 text-(--x-text-3)">30초</span></div>
         <span aria-hidden="true" class="pointer-events-none absolute -top-0.5 bottom-0 w-0.5 bg-(--x-brand)" :style="{ left: `calc(64px + (100% - 64px) * ${playhead / 100})` }" />
       </div>
     </div>
 
     <!-- ===== 상태바 ===== -->
-    <div class="flex h-6 shrink-0 items-center gap-3 overflow-hidden whitespace-nowrap border-t border-(--x-border) bg-(--x-panel) px-3 text-[11px] text-(--x-text-3)">
+    <div class="flex h-6 shrink-0 items-center gap-3 overflow-hidden whitespace-nowrap border-t border-(--x-border) bg-(--x-panel) px-3 text-[12px] text-(--x-text-3)">
       <span class="flex items-center gap-1"><Check :size="11" class="text-(--x-success)" />자동 저장 · 폴더 미연결</span>
       <span v-if="!isMo">선택: {{ selected }}</span>
       <span v-if="!isMo">보기: {{ view === 'split' ? '분할' : view.toUpperCase() }}</span>
@@ -560,7 +560,7 @@ const sheetTabs = [
         <BbSidePanel v-else :device="device" v-model:camera="camera" />
       </div>
       <nav class="flex shrink-0 border-t border-(--x-border) bg-(--x-bg) px-1 py-1" aria-label="패널 탭">
-        <button v-for="tab in sheetTabs" :key="tab.value" type="button" :aria-expanded="sheet === tab.value" class="flex h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-md text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="sheet === tab.value ? 'font-bold text-(--x-brand)' : 'text-(--x-text)'" @click="sheet = sheet === tab.value ? null : tab.value">
+        <button v-for="tab in sheetTabs" :key="tab.value" type="button" :aria-expanded="sheet === tab.value" class="flex h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-md text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="sheet === tab.value ? 'font-bold text-(--x-brand)' : 'text-(--x-text)'" @click="sheet = sheet === tab.value ? null : tab.value">
           <component :is="tab.icon" :size="16" /><span>{{ tab.label }}</span>
         </button>
       </nav>

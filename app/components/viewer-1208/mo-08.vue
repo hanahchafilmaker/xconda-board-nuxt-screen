@@ -1,7 +1,7 @@
 <!-- 08 모바일 · S-16 결과 카드 — source: parts/screens-mo-06-10.html — Figma 1208_대표공지_VIVE_AI, static mock UI (no logic, no API). Text kept exactly as designed. -->
 <script setup>
 import { ChevronDown, Folder, GraduationCap, House, Image as ImageIcon, Pencil, Play, Star, Clock, Download, Ellipsis, RotateCcw } from '@lucide/vue'
-import resultPoster from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg'
+import resultPoster from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 // 프롬프트 복사: 파일 안에 보이는 프롬프트 문구를 클립보드에 복사.
 const promptText = "어두운 콘크리트 벽 앞, 남자가 오른손을 내밀고 손바닥 위에 작은 불씨가 피어오르는 첫 프"
 function copyPrompt() { navigator.clipboard?.writeText(promptText) }
@@ -26,7 +26,7 @@ function copyPrompt() { navigator.clipboard?.writeText(promptText) }
 <Button as="a" href="#mo-08" variant="outline" aria-pressed="false" class="h-9 shrink-0 whitespace-nowrap rounded-full border-(--x-border) bg-(--x-elevated) px-[12px] text-[13px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)"><Star :size="15" aria-hidden="true" class="shrink-0" />즐겨찾기</Button>
 </div>
 <Card class="mt-3 gap-0 overflow-hidden rounded-(--x-radius-lg) border-(--x-border) bg-(--x-elevated) p-0 text-(--x-text) shadow-none">
-<VideoRangeEditor :poster="resultPoster" compact class="w-full" />
+<LazyVideoRangeEditor :poster="resultPoster" compact class="w-full" />
 <CardContent class="px-[16px] pb-3.5 pt-3">
 <div class="flex items-center gap-2">
 <CardTitle class="min-w-0 flex-1 whitespace-nowrap text-[14px] font-bold text-(--x-text-strong)">영상_손_불덩이</CardTitle>
@@ -39,7 +39,7 @@ function copyPrompt() { navigator.clipboard?.writeText(promptText) }
 <p class="mb-0 mt-0 text-xs text-(--x-text-2)">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p>
 <div class="mt-2.5 flex gap-2">
 <Button as="a" href="#mo-11" variant="outline" class="h-12 flex-1 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-sm text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)"><Download :size="16" aria-hidden="true" class="shrink-0" />다운로드</Button>
-<Button as="a" href="#mo-36" variant="outline" class="flex h-12 flex-1 flex-col gap-px whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)"><span class="block text-[13px] font-bold">1080p 만들기</span><span class="block text-[11px] text-(--x-text-2)">1,130 크레딧</span></Button>
+<Button as="a" href="#mo-36" variant="outline" class="flex h-12 flex-1 flex-col gap-px whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)"><span class="block text-[13px] font-bold">1080p 만들기</span><span class="block text-[12px] text-(--x-text-2)">1,130 크레딧</span></Button>
 </div>
 <Button as="a" href="#mo-06" variant="outline" class="mt-2 h-12 w-full justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-sm text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">이 설정으로 다시 만들기 <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button>
 <Button as="a" href="#mo-11" variant="outline" class="mt-2 h-12 w-full justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-card-muted) text-sm text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)"><Clock :size="16" aria-hidden="true" class="shrink-0" />생성 기록 보기</Button>
@@ -47,12 +47,12 @@ function copyPrompt() { navigator.clipboard?.writeText(promptText) }
 <summary class="h-8 cursor-pointer text-[13px] leading-8 text-(--x-text-strong)">생성 정보 보기</summary>
 <p class="mb-0 mt-0 text-[12px] leading-6 text-(--x-text-2)">Seedance 2.5 · 레퍼런스 · 16:9 · 480p · 5초 · 소리 켜짐</p>
 <p class="mb-0 mt-2.5 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) p-2.5 text-[12px] leading-6 text-(--x-text-soft)">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
-<img src="~/assets/img/1208/d7628ff5843fbaed2367b9511f610979c88ab072.jpg" alt="참조 이미지" class="mt-2.5 h-[52px] w-[52px] object-cover" loading="lazy">
+<img src="~/assets/img/1208/d7628ff5843fbaed2367b9511f610979c88ab072.webp" alt="참조 이미지" class="mt-2.5 h-[52px] w-[52px] object-cover" loading="lazy" decoding="async">
 </details>
 </CardContent>
 </Card>
 <Card class="mt-3 gap-0 overflow-hidden rounded-(--x-radius-lg) border-(--x-border) bg-(--x-elevated) p-0 text-(--x-text) shadow-none">
-<img src="~/assets/img/1208/d7628ff5843fbaed2367b9511f610979c88ab072.jpg" alt="이미지 썸네일 · 2K · 1장" class="block h-[200px] w-full rounded-none object-cover" loading="lazy">
+<img src="~/assets/img/1208/d7628ff5843fbaed2367b9511f610979c88ab072.webp" alt="이미지 썸네일 · 2K · 1장" class="block h-[200px] w-full rounded-none object-cover" loading="lazy" decoding="async">
 <CardContent class="px-[16px] pb-3.5 pt-3">
 <div class="flex items-baseline">
 <CardTitle class="min-w-0 flex-1 whitespace-nowrap text-[14px] font-bold text-(--x-text-strong)">이미지_손_첫프레임</CardTitle>

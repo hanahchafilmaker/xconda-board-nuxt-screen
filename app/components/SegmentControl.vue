@@ -65,6 +65,7 @@ function onKeydown(e: KeyboardEvent) {
     role="radiogroup"
     :aria-label="ariaLabel"
     :aria-disabled="disabled || undefined"
+    :title="disabled ? disabledReason : undefined"
     class="relative flex rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) p-[4px]"
     :class="{ 'opacity-50': disabled, 'segment-shake': shaking }" @animationend="shaking = false"
     @keydown="onKeydown"
@@ -74,6 +75,7 @@ function onKeydown(e: KeyboardEvent) {
       class="absolute bottom-[3px] top-[3px] rounded-(--x-radius-md) transition-transform duration-200 ease-out"
       :class="tone === 'yellow' ? 'bg-(--x-brand)' : 'bg-(--x-border)'"
       :style="{
+        backgroundColor: tone === 'yellow' ? '#fdcb1d' : undefined,
         left: '3px',
         width: `calc((100% - 6px) / ${options.length})`,
         transform: `translateX(${activeIndex * 100}%)`,
@@ -87,12 +89,13 @@ function onKeydown(e: KeyboardEvent) {
       :aria-checked="opt.value === modelValue"
       :tabindex="!disabled && opt.value === modelValue ? 0 : -1"
       :aria-disabled="disabled || undefined"
+      :title="disabled ? disabledReason : undefined"
       class="relative z-[1] flex min-w-0 flex-1 flex-col items-center justify-center gap-0 whitespace-nowrap rounded-(--x-radius-md) px-1 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand) active:brightness-125"
       :class="[
         disabled ? 'cursor-not-allowed' : '',
         size === 'sm' ? 'h-11 text-[12px]' : 'h-11 text-[12px]',
         opt.value === modelValue
-          ? (tone === 'yellow' ? 'font-bold text-(--x-on-brand)' : 'font-semibold text-(--x-text)')
+          ? (tone === 'yellow' ? 'font-bold text-[#111111]' : 'font-semibold text-(--x-text)')
           : 'font-normal text-(--x-text-2) hover:text-(--x-text)',
       ]"
       @click="pick(opt.value)"
@@ -109,6 +112,7 @@ function onKeydown(e: KeyboardEvent) {
     role="radiogroup"
     :aria-label="ariaLabel"
     :aria-disabled="disabled || undefined"
+    :title="disabled ? disabledReason : undefined"
     class="flex flex-wrap items-center gap-1.5"
     :class="{ 'opacity-50': disabled, 'segment-shake': shaking }" @animationend="shaking = false"
     @keydown="onKeydown"
@@ -121,6 +125,7 @@ function onKeydown(e: KeyboardEvent) {
       :aria-checked="opt.value === modelValue"
       :tabindex="!disabled && opt.value === modelValue ? 0 : -1"
       :aria-disabled="disabled || undefined"
+      :title="disabled ? disabledReason : undefined"
       class="flex min-h-[40px] items-center whitespace-nowrap rounded-full border px-3 py-1.5 text-[12px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg) active:brightness-125"
       :class="[disabled ? 'cursor-not-allowed' : '', opt.value === modelValue
         ? 'border-(--x-brand) bg-(--x-brand)/10 font-semibold text-(--x-brand)'

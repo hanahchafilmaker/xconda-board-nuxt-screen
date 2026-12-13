@@ -48,6 +48,34 @@ const plans = [
 const planValue = ref('pro')
 const plan = computed(() => plans.find((p) => p.value === planValue.value))
 const planIndex = computed(() => plans.findIndex((p) => p.value === planValue.value))
+const planOptions = plans.map((p) => ({ value: p.value, label: p.label, desc: p.limitText }))
+const sectionJump = ref('overview')
+const sectionOptions = [
+  { value: 'overview', label: '조직 개요' },
+  { value: 'members', label: '구성원' },
+  { value: 'invite', label: '초대' },
+  { value: 'budget', label: '프로젝트 예산' },
+]
+const memberActionOptions = [
+  { value: 'rename', label: '이름 변경' },
+  { value: 'remove', label: '조직에서 제거' },
+]
+function onMemberAction(member, action, event) {
+  if (action === 'rename') startRename(`m-${member.id}`, member.name, event)
+  else if (action === 'remove') confirmRemoveId.value = member.id
+}
+function inviteActionOptions(invite) {
+  return [
+    { value: 'rename', label: '이름 변경' },
+    { value: 'resend', label: invite.sends >= EMAIL_SEND_CAP ? '재발송 (오늘 한도 도달)' : '재발송' },
+    { value: 'cancel', label: '초대 취소' },
+  ]
+}
+function onInviteAction(invite, action, event) {
+  if (action === 'rename') startRename(`i-${invite.id}`, invite.name, event)
+  else if (action === 'resend' && invite.sends < EMAIL_SEND_CAP) resendInvite(invite)
+  else if (action === 'cancel') cancelInvite(invite)
+}
 
 function onPlanKeydown(e) {
   const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1
@@ -317,7 +345,7 @@ watch(previewRole, (value) => {
           <a :href="hrefs.video" class="ws-nav-link">영상</a>
           <a :href="hrefs.projects" class="ws-nav-link">프로젝트</a>
           <a :href="hrefs.pricing" class="ws-nav-link">요금</a>
-          <a href="https://hub.xconda.ai" target="_blank" rel="noopener" class="ws-nav-link">Hub</a>
+          <a href="https://hub.xconda.ai" target="_blank" rel="noopener" class="ws-nav-link">허브</a>
           <a :href="hrefs.mcp" class="ws-nav-link">MCP</a>
         </nav>
         <span class="flex-1" />
@@ -336,7 +364,7 @@ watch(previewRole, (value) => {
         class="min-h-0 flex-1 overflow-y-auto"
         :class="isPc ? 'x-page-pc py-10' : isMo ? 'x-page-mo py-6' : 'x-page-ta py-8'"
       >
-        <div class="mx-auto w-full" :class="isPc ? 'max-w-[1120px]' : ''">
+        <div class="mx-auto w-full" :class="isPc ? 'max-w-[1360px]' : ''">
           <!-- 제목 + 권한 미리보기 -->
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="min-w-0">
@@ -380,12 +408,13 @@ watch(previewRole, (value) => {
           </div>
 
           <!-- 섹션 이동 -->
-          <nav class="mt-4 flex flex-wrap gap-1.5" aria-label="워크스페이스 섹션">
-            <button type="button" class="ws-chip" @click="scrollToSection('overview')">조직 개요</button>
-            <button type="button" class="ws-chip" @click="scrollToSection('members')">구성원</button>
-            <button type="button" class="ws-chip" @click="scrollToSection('invite')">초대</button>
-            <button type="button" class="ws-chip" @click="scrollToSection('budget')">프로젝트 예산</button>
-          </nav>
+          <div class="mt-4">
+            <SelectMenu v-model="sectionJump" aria-label="워크스페이스 섹션으로 이동" :options="sectionOptions" @update:model-value="scrollToSection">
+              <template #default="{ selected }">
+                <button type="button" class="ws-chip">{{ selected?.label }}<ChevronDown :size="14" aria-hidden="true" /></button>
+              </template>
+            </SelectMenu>
+          </div>
 
           <!-- 조직 개요 · 플랜 인원 한도 -->
           <section :ref="setSectionRef('overview')" class="ws-card mt-4" :aria-labelledby="id('overview-title')">
@@ -399,33 +428,15 @@ watch(previewRole, (value) => {
               <span class="whitespace-nowrap rounded-full border border-(--x-warning-bg) bg-(--x-warning-bg) px-3 py-1.5 text-[12px] font-bold text-(--x-brand)">{{ plan.label }}</span>
             </div>
 
-            <p :id="id('plan-label')" class="m-0 mt-4 text-[12px] font-semibold text-(--x-text-3)">플랜 미리보기</p>
-            <div
-              class="mt-2 grid gap-1.5"
-              :class="isPc ? 'grid-cols-7' : isMo ? 'grid-cols-3' : 'grid-cols-4'"
-              role="radiogroup"
-              aria-label="플랜 미리보기"
-              @keydown="onPlanKeydown"
-            >
-              <button
-                v-for="p in plans"
-                :key="p.value"
-                type="button"
-                role="radio"
-                :aria-checked="planValue === p.value"
-                :aria-label="p.limit === null ? 'Enterprise 플랜, 인원 무제한' : p.value === 'none' ? '플랜 없음, 소유자 1명만' : `${p.label} 플랜, 멤버 ${p.limit}명까지`"
-                :tabindex="planValue === p.value ? 0 : -1"
-                class="flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-(--x-radius-md) border px-1 py-1.5 outline-none transition focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-                :class="planValue === p.value
-                  ? 'border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)'
-                  : 'border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-chip)'"
-                @click="planValue = p.value"
-              >
-                <span class="whitespace-nowrap text-[12px] font-bold">{{ p.label }}</span>
-                <span class="whitespace-nowrap text-[11px] opacity-75">{{ p.limitText }}</span>
-              </button>
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <p :id="id('plan-label')" class="m-0 text-[12px] font-semibold text-(--x-text-3)">플랜 미리보기</p>
+              <SelectMenu v-model="planValue" aria-label="플랜 미리보기" :options="planOptions">
+                <template #default="{ selected }">
+                  <button type="button" class="ws-chip !border-(--x-brand) !text-(--x-brand)">{{ selected?.label }}<ChevronDown :size="14" aria-hidden="true" /></button>
+                </template>
+              </SelectMenu>
+              <span class="text-[12px] text-(--x-text-2)">{{ plan.limitText }}</span>
             </div>
-
             <div class="mt-4 flex flex-wrap items-baseline justify-between gap-2">
               <p class="m-0 text-[13px] text-(--x-text-2)">
                 사용 중인 자리
@@ -468,7 +479,7 @@ watch(previewRole, (value) => {
             </div>
           </section>
 
-          <div class="mt-4 grid gap-4" :class="isPc ? 'grid-cols-2 items-start' : 'grid-cols-1'">
+          <div class="mt-4 grid gap-3" :class="isPc ? 'grid-cols-2 items-start' : 'grid-cols-1'">
             <!-- 구성원 -->
             <section :ref="setSectionRef('members')" class="ws-card" :aria-labelledby="id('members-title')">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -526,36 +537,19 @@ watch(previewRole, (value) => {
                       </p>
                       <p class="m-0 mt-0.5 truncate text-[12px] text-(--x-text-3)">{{ member.email }} · {{ member.joined }} 가입</p>
                     </div>
-                    <button
-                      v-if="member.role === 'owner'"
-                      type="button"
-                      disabled
-                      class="ws-icon-btn opacity-50"
-                      :aria-label="`${member.name} 이름 변경 불가 (본인 이름은 직접 바꿀 수 없어요)`"
-                      title="본인 이름은 직접 바꿀 수 없어요"
+                    <SelectMenu
+                      v-if="member.role !== 'owner'"
+                      :model-value="''"
+                      align="end"
+                      :aria-label="`${member.name} 작업`"
+                      :options="memberActionOptions"
+                      @update:model-value="(v) => onMemberAction(member, v, $event)"
                     >
-                      <Lock :size="15" />
-                    </button>
-                    <button
-                      v-else
-                      type="button"
-                      class="ws-icon-btn"
-                      :disabled="!isAdmin"
-                      :aria-label="`${member.name} 이름 변경`"
-                      :aria-describedby="!isAdmin ? id('rename-denied') : undefined"
-                      @click="startRename(`m-${member.id}`, member.name, $event)"
-                    >
-                      <Pencil :size="15" />
-                    </button>
-                    <button
-                      v-if="isAdmin && member.role !== 'owner' && !member.me && confirmRemoveId !== member.id"
-                      type="button"
-                      class="ws-icon-btn hover:!bg-(--x-error-bg) hover:!text-(--x-error-soft)"
-                      :aria-label="`${member.name} 조직에서 제거`"
-                      @click="confirmRemoveId = member.id"
-                    >
-                      <Trash2 :size="15" />
-                    </button>
+                      <template #default>
+                        <button type="button" class="ws-icon-btn" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 구성원을 바꿀 수 없어요. 소유자에게 요청하세요.' : undefined" :aria-label="`${member.name} 작업 메뉴`"><Ellipsis :size="16" /></button>
+                      </template>
+                    </SelectMenu>
+                    <span v-else class="ws-icon-btn opacity-50" title="본인 이름은 직접 바꿀 수 없어요" aria-hidden="true"><Lock :size="15" /></span>
                   </div>
 
                   <!-- 이름 변경 편집 -->
@@ -579,7 +573,7 @@ watch(previewRole, (value) => {
                       >
                       <p v-if="renameError" :id="id('rename-error')" role="alert" class="m-0 mt-1.5 text-[12px] text-(--x-error-soft)">{{ renameError }}</p>
                     </div>
-                    <button type="submit" class="ws-primary-btn" :aria-label="`${member.name} 이름 저장`">
+                    <button type="submit" class="ws-outline-btn" :aria-label="`${member.name} 이름 저장`">
                       <Check :size="15" aria-hidden="true" />저장
                     </button>
                     <button type="button" class="ws-outline-btn" :aria-label="`${member.name} 이름 변경 취소`" @click="cancelRename">취소</button>
@@ -649,7 +643,7 @@ watch(previewRole, (value) => {
                   <Lock :size="14" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
                   <span>일반 멤버는 초대할 수 없어요. 소유자에게 요청하세요.</span>
                 </p>
-                <button type="submit" class="ws-primary-btn mt-3.5 w-full" :disabled="!isAdmin">
+                <button type="submit" class="ws-primary-btn mt-3.5 w-full" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 초대할 수 없어요. 소유자에게 요청하세요.' : undefined">
                   <Send :size="15" aria-hidden="true" />초대 보내기
                 </button>
               </form>
@@ -681,15 +675,17 @@ watch(previewRole, (value) => {
                         <span>오늘 {{ invite.sends }} / {{ EMAIL_SEND_CAP }}회 보냄</span>
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      class="ws-icon-btn"
-                      :disabled="!isAdmin"
-                      :aria-label="`${invite.name} 이름 변경`"
-                      @click="startRename(`i-${invite.id}`, invite.name, $event)"
+                    <SelectMenu
+                      :model-value="''"
+                      align="end"
+                      :aria-label="`${invite.name} 초대 작업`"
+                      :options="inviteActionOptions(invite)"
+                      @update:model-value="(v) => onInviteAction(invite, v, $event)"
                     >
-                      <Pencil :size="15" />
-                    </button>
+                      <template #default>
+                        <button type="button" class="ws-icon-btn" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 초대를 바꿀 수 없어요. 소유자에게 요청하세요.' : undefined" :aria-label="`${invite.name} 초대 작업 메뉴`"><Ellipsis :size="16" /></button>
+                      </template>
+                    </SelectMenu>
                   </div>
 
                   <form
@@ -712,33 +708,12 @@ watch(previewRole, (value) => {
                       >
                       <p v-if="renameError" :id="id('rename-error')" role="alert" class="m-0 mt-1.5 text-[12px] text-(--x-error-soft)">{{ renameError }}</p>
                     </div>
-                    <button type="submit" class="ws-primary-btn" :aria-label="`${invite.name} 이름 저장`">
+                    <button type="submit" class="ws-outline-btn" :aria-label="`${invite.name} 이름 저장`">
                       <Check :size="15" aria-hidden="true" />저장
                     </button>
                     <button type="button" class="ws-outline-btn" :aria-label="`${invite.name} 이름 변경 취소`" @click="cancelRename">취소</button>
                   </form>
 
-                  <div class="mt-2.5 flex flex-wrap items-center gap-2 pl-[56px]">
-                    <button
-                      type="button"
-                      class="ws-outline-btn"
-                      :disabled="!isAdmin || invite.sends >= EMAIL_SEND_CAP"
-                      :aria-label="`${invite.email} 초대 재발송`"
-                      @click="resendInvite(invite)"
-                    >
-                      <RotateCcw :size="14" aria-hidden="true" />재발송
-                    </button>
-                    <button
-                      type="button"
-                      class="ws-outline-btn hover:!border-(--x-error-bg) hover:!text-(--x-error-soft)"
-                      :disabled="!isAdmin"
-                      :aria-label="`${invite.email} 초대 취소`"
-                      @click="cancelInvite(invite)"
-                    >
-                      초대 취소
-                    </button>
-                    <span v-if="invite.sends >= EMAIL_SEND_CAP" class="text-[11px] text-(--x-warning-soft)">오늘은 더 보낼 수 없어요</span>
-                  </div>
                 </li>
               </ul>
               <div v-else class="px-2 py-7 text-center">
@@ -777,9 +752,9 @@ watch(previewRole, (value) => {
                 class="rounded-(--x-radius-md) border px-3 py-2.5"
                 :class="overBudget ? 'border-(--x-error-bg) bg-(--x-error-bg)' : 'border-(--x-border) bg-(--x-elevated)'"
               >
-                <dt class="text-[11px] font-semibold" :class="overBudget ? 'text-(--x-error-soft)' : 'text-(--x-text-3)'">남은 예산</dt>
+                <dt class="text-[12px] font-semibold" :class="overBudget ? 'text-(--x-error-soft)' : 'text-(--x-text-3)'">남은 예산</dt>
                 <dd class="m-0 mt-0.5 x-h2" :class="overBudget ? 'text-(--x-error-soft)' : 'text-(--x-brand)'">
-                  {{ fmt(remainingBudget) }}<span class="ml-1 text-[11px] font-semibold opacity-75">크레딧</span>
+                  {{ fmt(remainingBudget) }}<span class="ml-1 text-[12px] font-semibold opacity-75">크레딧</span>
                 </dd>
               </div>
             </dl>
@@ -841,13 +816,14 @@ watch(previewRole, (value) => {
             <div class="mt-2 flex flex-wrap items-center gap-2 border-t border-(--x-chip) pt-4">
               <button
                 type="button"
-                class="ws-primary-btn"
+                class="ws-outline-btn"
                 :disabled="!isAdmin || overBudget || !budgetDirty"
+                :title="!isAdmin ? '일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.' : overBudget ? '배정 합계가 조직 잔액을 넘어서 저장할 수 없어요. 어느 프로젝트든 줄여주세요.' : !budgetDirty ? '저장할 변경이 없어요. 예산을 바꾸면 저장할 수 있어요.' : undefined"
                 @click="saveBudget"
               >
                 <Check :size="15" aria-hidden="true" />예산 저장
               </button>
-              <button type="button" class="ws-outline-btn" :disabled="!isAdmin || !budgetDirty" @click="resetBudget">되돌리기</button>
+              <button type="button" class="ws-outline-btn" :disabled="!isAdmin || !budgetDirty" :title="!isAdmin ? '일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.' : !budgetDirty ? '되돌릴 변경이 없어요.' : undefined" @click="resetBudget">되돌리기</button>
               <p class="m-0 min-w-0 flex-1 text-[12px] text-(--x-text-3)" role="status" aria-live="polite">
                 <template v-if="!isAdmin">일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.</template>
                 <template v-else-if="overBudget">조직 잔액을 넘어서 저장할 수 없어요.</template>
@@ -868,7 +844,7 @@ watch(previewRole, (value) => {
               </div>
               <div class="flex shrink-0 flex-wrap gap-2">
                 <a :href="hrefs.pricing" class="ws-outline-btn">조직 플랜 보기</a>
-                <a :href="hrefs.apply" class="ws-primary-btn">이용 신청<ArrowRight :size="15" aria-hidden="true" /></a>
+                <a :href="hrefs.apply" class="ws-outline-btn">이용 신청<ArrowRight :size="15" aria-hidden="true" /></a>
               </div>
             </div>
           </section>
@@ -947,7 +923,7 @@ watch(previewRole, (value) => {
   text-decoration: none;
   cursor: pointer;
 }
-.ws-primary-btn { border: 1px solid var(--x-brand); background: var(--x-brand); color: var(--x-on-brand); }
+.ws-primary-btn { border: 1px solid #fdcb1d; background: #fdcb1d; color: #111111; }
 .ws-primary-btn:hover:not(:disabled) { background: var(--x-brand-hover); }
 .ws-outline-btn { border: 1px solid var(--x-border); background: var(--x-elevated); color: var(--x-text); }
 .ws-outline-btn:hover:not(:disabled) { background: var(--x-chip); }

@@ -25,7 +25,7 @@ const tools: ToolDownload[] = [
     name: 'Vibe 크롬 확장',
     desc: '어느 페이지에서든 우하단 플로팅 버튼으로 Vibe 에이전트 사이드패널을 열어요. 질문과 제작 요청을 한 패널에서 이어갈 수 있어요.',
     version: '0.1.0',
-    size: '26KB',
+    size: '61KB',
     file: '/downloads/vibe-chrome-extension.zip',
     icon: Puzzle,
     steps: [

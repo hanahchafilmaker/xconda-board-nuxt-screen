@@ -2,7 +2,7 @@
 <script setup>
 import { ref } from 'vue'
 import { Folder, House, Image as ImageIcon, Play, Ellipsis } from '@lucide/vue'
-import resultPoster from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg'
+import resultPoster from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 
 const rangeEditor = ref(null)
 const editorWrap = ref(null)
@@ -27,7 +27,7 @@ function openMode(m) {
 <p class="mb-0 mt-3 px-1 text-[13px] font-bold text-(--x-text-strong)">다른 편집 도구</p>
 <div class="mt-[8px] flex flex-col gap-2">
 <Button as="a" href="#mo-09" variant="ghost" class="flex h-auto min-h-[90px] w-full items-center gap-3 whitespace-normal rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3 text-left text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">
-<img src="~/assets/img/1208/dd2564ca46659b79241cad80e13f180dbd120107.jpg" alt="립싱크 일러스트" class="h-[54px] w-[72px] shrink-0 object-cover" loading="lazy">
+<img src="~/assets/img/1208/dd2564ca46659b79241cad80e13f180dbd120107.webp" alt="립싱크 일러스트" class="h-[54px] w-[72px] shrink-0 object-cover" loading="lazy" decoding="async">
 <span class="min-w-0 flex-1"><strong class="block text-[14px]">립싱크</strong><span class="mt-[4px] block text-[12px] leading-6 text-(--x-text-2)">오디오에 입 모양 맞추기 · 크레딧 확인 중 × 오디오 초(최대 30초)</span></span>
 <span class="shrink-0 text-lg text-(--x-text-2)">›</span>
 </Button>

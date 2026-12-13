@@ -5,12 +5,12 @@ import { toast } from 'vue-sonner'
 import { buildScenePackage, saveFlexBlockingProjectLink, sendCutToBlocking, useFlexBlockingLink, useFlexBlockingProjectLink, validateScenePackage } from '~/composables/useFlexBlockingLink'
 import { parseVoiceCommand } from '~/composables/useVoiceCommands'
 import { useReferenceReorder } from '~/composables/useReferenceReorder'
-import cut1 from '~/assets/img/1208/dc6fd0a1d9c236caeea17caab072fe6226f9534f.jpg'
-import cut2 from '~/assets/img/1208/edc7b200596758c4c151c75b884ac739692ddaeb.jpg'
-import cut3 from '~/assets/img/1208/19ca7127574dc76bb1c12afd682b9a26eaff5cfc.jpg'
-import cut4 from '~/assets/img/1208/6b55265a06c091217ba1f4564caaecfe18f529a1.jpg'
-import cut5 from '~/assets/img/1208/ccf968fc78265488b2f8e98a173654ea8713604f.jpg'
-import cut6 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg'
+import cut1 from '~/assets/img/1208/dc6fd0a1d9c236caeea17caab072fe6226f9534f.webp'
+import cut2 from '~/assets/img/1208/edc7b200596758c4c151c75b884ac739692ddaeb.webp'
+import cut3 from '~/assets/img/1208/19ca7127574dc76bb1c12afd682b9a26eaff5cfc.webp'
+import cut4 from '~/assets/img/1208/6b55265a06c091217ba1f4564caaecfe18f529a1.webp'
+import cut5 from '~/assets/img/1208/ccf968fc78265488b2f8e98a173654ea8713604f.webp'
+import cut6 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 
 export function useFlexBoard() {
   const cuts = ref([

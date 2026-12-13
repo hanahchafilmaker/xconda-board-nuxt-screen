@@ -2,7 +2,7 @@
 <script setup>
 import { ref } from 'vue'
 import { Image as ImageIcon, Pencil, Play, Sparkles } from '@lucide/vue'
-import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg'
+import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 
 // 가입 창 모달: 피그마 화면의 내용이라 로드 시 표시 (기본 true, 닫기 시 false 유지).
 const showSignup = ref(true)
@@ -14,7 +14,7 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
 <template>
 <section id="screen-02" class="screen x-polish" data-title="02 PC · 가입 창(가입 후 영상 만들기로)" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
   <div class="flex h-16 items-center gap-2 px-[100px]">
-    <a href="#screen-01" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="mr-4 h-6 w-[113px] shrink-0 object-cover"></a>
+    <a href="#screen-01" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="mr-4 h-6 w-[113px] shrink-0 object-cover" loading="eager" decoding="async"></a>
     <Button as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">스튜디오 ▾</Button>
     <Button as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">이미지 ▾</Button>
     <Button as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">영상 ▾</Button>
@@ -63,18 +63,18 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
     <div class="min-w-0 flex-1">
       <Card class="gap-0 py-0 overflow-hidden border-(--x-border) bg-(--x-card) text-(--x-text)">
         <div class="relative">
-          <button type="button" aria-label="Division 0 영상 재생" class="block w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><img :src="hero0" alt="Division 0 장면" class="h-[360px] w-full object-cover" draggable="false"></button>
-          <span class="pointer-events-none absolute top-3 left-3 rounded bg-black/60 px-2 py-1 text-[11px]">방송급 웹드라마</span>
+          <button type="button" aria-label="Division 0 영상 재생" class="block w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><img :src="hero0" alt="Division 0 장면" class="h-[360px] w-full object-cover" draggable="false" loading="eager" decoding="async"></button>
+          <span class="pointer-events-none absolute top-3 left-3 rounded bg-black/60 px-2 py-1 text-[12px]">방송급 웹드라마</span>
           <button type="button" aria-label="Division 0 영상 재생" class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-[20px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><Play :size="22" /></button>
         </div>
         <CardContent class="p-4">
           <div class="flex items-center gap-3">
             <p class="text-[13px] font-medium">Division 0</p>
             <div class="flex-1" />
-            <Button variant="outline" class="h-[42px] w-[111px] justify-center gap-[8px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)" @click="playingCut = heroCut"><span class="text-[20px] leading-none"><Play :size="22" /></span>예시 보기</Button>
+            <Button variant="outline" class="h-[42px] w-[111px] justify-center gap-[8px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)" @click="playingCut = heroCut"><span class="text-[20px] leading-none"><Play :size="22" /></span>예시 보기</Button>
           </div>
-          <p class="mt-0 text-[11px] text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
-          <p class="mt-3 text-[11px] font-medium">이 컷의 설명</p>
+          <p class="mt-0 text-[12px] text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
+          <p class="mt-3 text-[12px] font-medium">이 컷의 설명</p>
           <p class="mt-2 text-[12px] leading-relaxed">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서 불씨가 튀기 시작해 주황색 불덩이로 점점 커진다. 카메라는 손 높이에서 고정, 배경은 어둡고 불빛만 밝게.</p>
         </CardContent>
       </Card>
@@ -82,10 +82,10 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
   </div>
 
   <div class="mt-10 flex items-center gap-2 px-[100px]">
-    <Button as="a" href="#screen-22" variant="outline" class="h-[40px] w-[137px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">커뮤니티 갤러리 →</Button>
+    <Button as="a" href="#screen-22" variant="outline" class="h-[40px] w-[137px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">커뮤니티 갤러리 →</Button>
     <div class="flex-1" />
-    <Button as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-[32px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">이용약관</Button>
-    <Button as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-[32px] whitespace-nowrap px-3 text-[11px] text-(--x-text)">개인정보 처리방침</Button>
+    <Button as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-[32px] whitespace-nowrap px-3 text-[12px] text-(--x-text)">이용약관</Button>
+    <Button as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-[32px] whitespace-nowrap px-3 text-[12px] text-(--x-text)">개인정보 처리방침</Button>
   </div>
   <p class="ml-[100px] max-w-[659px] pt-[44px] text-[14px] text-(--x-text-3)">Cubeberry Co., Ltd. (주식회사 큐브베리) · 대표 Jin Seo Lee · 사업자등록번호 480-88-03079 · 통신판매업 2026-광주동구-0289<br>전남광주통합특별시 동구 충장로 69-12, 2층 (충장로3가) (61482) · +82-70-8095-2302 · cubeberry@cuberry.kr · 업무 시간 10:00~17:00(한국 시간)<br>Xconda는 주식회사 큐브베리가 개발·운영합니다.</p>
 
@@ -100,9 +100,9 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
       <p class="mt-1.5 text-[12px] text-(--x-text-3)">웰컴 크레딧 지급은 현재 중단됐어요. 재개되면 공지로 알려 드려요.</p>
       <div class="mt-[16px] flex gap-2">
         <Button as="a" href="#screen-03" class="h-[40px] w-[184px] whitespace-nowrap bg-(--x-brand) px-3 text-[12px] font-semibold text-black hover:bg-(--x-brand)/90">가입하고 계속</Button>
-        <Button variant="outline" class="h-[40px] w-[186px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)" @click="showSignup = false">이미 계정이 있어요</Button>
+        <Button variant="outline" class="h-[40px] w-[186px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)" @click="showSignup = false">이미 계정이 있어요</Button>
       </div>
-      <p class="mt-2 text-center text-[11px] text-(--x-text-3)">이용약관 · 개인정보 처리방침</p>
+      <p class="mt-2 text-center text-[12px] text-(--x-text-3)">이용약관 · 개인정보 처리방침</p>
     </Card>
   </div>
   <PublicCutLightbox v-model="playingCut" />

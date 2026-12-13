@@ -8,3 +8,7 @@ import BlockingBoardWorkbench from '~/components/blocking/BlockingBoardWorkbench
   <BlockingBoardWorkbench device="pc" />
 </section>
 </template>
+<style scoped>
+/* 툴바가 좁아져도 화면 밖으로 나가지 않게 줄바꿈 */
+:deep(main[aria-label="무대"] > div:first-child) { flex-wrap: wrap; row-gap: 6px; }
+</style>

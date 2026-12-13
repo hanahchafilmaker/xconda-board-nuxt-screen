@@ -2,12 +2,12 @@
 <script setup>
 import { ref } from 'vue'
 import { AudioLines, Blocks, Box, Building2, ChevronDown, ChevronRight, Clapperboard, CreditCard, Film, FolderOpen, Globe, House, Image as ImageIcon, LayoutGrid, Menu, Orbit, Pencil, Play, Sparkles, Users, X, Library } from '@lucide/vue'
-import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg'
-import still1 from '~/assets/img/1208/99a350d1c061e6026e116f75e7c93a15164f651a.jpg'
-import still2 from '~/assets/img/1208/140dad1b386b40821d359c9c9b679dba6affb8eb.jpg'
-import still3 from '~/assets/img/1208/a9680085997f8026930f94718d00afd099f6d694.jpg'
-import still4 from '~/assets/img/1208/7dec9d088a5406337ee1a69fba473e1136c14b55.jpg'
-import still5 from '~/assets/img/1208/43de9df10f32eba9d32cb5e93c18b1f9b234f2b5.jpg'
+import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
+import still1 from '~/assets/img/1208/99a350d1c061e6026e116f75e7c93a15164f651a.webp'
+import still2 from '~/assets/img/1208/140dad1b386b40821d359c9c9b679dba6affb8eb.webp'
+import still3 from '~/assets/img/1208/a9680085997f8026930f94718d00afd099f6d694.webp'
+import still4 from '~/assets/img/1208/7dec9d088a5406337ee1a69fba473e1136c14b55.webp'
+import still5 from '~/assets/img/1208/43de9df10f32eba9d32cb5e93c18b1f9b234f2b5.webp'
 const cutSlides = [
   { img: still1, alt: '목구령 포도청 스틸', title: '목구령 포도청', sub: '조선 괴담' },
   { img: still2, alt: 'COLD SIGHT 스틸', title: 'COLD SIGHT', sub: '설원 SF' },
@@ -33,7 +33,7 @@ function openLang() {
 <section id="mo-02" class="screen" data-title="02 모바일 · 메뉴" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="relative mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex h-[69px] items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5">
-<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-[22px] w-[104px] shrink-0 object-cover">
+<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-[22px] w-[104px] shrink-0 object-cover" loading="eager" decoding="async">
 <span class="flex-1" />
 <Button as="a" href="#mo-22" variant="outline" class="h-10 shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-chip) text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">로그인</Button>
 <Button variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)" @click="showMenu = true"><Menu :size="15" /></Button>
@@ -49,7 +49,7 @@ function openLang() {
 <span class="whitespace-nowrap text-[13px] text-(--x-text-3)">공개 컷</span>
 </div>
 <Card class="mt-2.5 gap-0 overflow-hidden rounded-lg border-(--x-border) bg-(--x-card-muted) p-0 text-(--x-text) shadow-none">
-<div class="relative h-[206px] overflow-hidden rounded-none border-0"><button type="button" aria-label="Division 0 영상 재생" class="block h-full w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><img :src="hero0" alt="Division 0 장면" class="h-full w-full object-cover" draggable="false"></button><span class="pointer-events-none absolute left-2.5 top-2.5 rounded-full border border-(--x-border) bg-(--x-chip) px-2 py-0.5 text-xs text-(--x-text)">방송급 웹드라마</span><button type="button" aria-label="Division 0 영상 재생" class="absolute left-1/2 top-1/2 flex h-[52px] w-[52px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><Play :size="20" /></button></div>
+<div class="relative h-[206px] overflow-hidden rounded-none border-0"><button type="button" aria-label="Division 0 영상 재생" class="block h-full w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><img :src="hero0" alt="Division 0 장면" class="h-full w-full object-cover" draggable="false" loading="eager" decoding="async"></button><span class="pointer-events-none absolute left-2.5 top-2.5 rounded-full border border-(--x-border) bg-(--x-chip) px-2 py-0.5 text-xs text-(--x-text)">방송급 웹드라마</span><button type="button" aria-label="Division 0 영상 재생" class="absolute left-1/2 top-1/2 flex h-[52px] w-[52px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><Play :size="20" /></button></div>
 <CardContent class="px-[16px] pb-3 pt-3">
 <strong class="text-[14px]">Division 0</strong>
 <p class="mb-2.5 mt-0 text-[13px] text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
@@ -58,7 +58,7 @@ function openLang() {
 </Card>
 <div class="mt-3 flex gap-2.5 overflow-x-auto pb-1" @pointerdown="onDragPointerDown" @click.capture="onDragClickCapture">
 <button v-for="slide in cutSlides" :key="slide.title" type="button" :aria-label="`${slide.title} 영상 재생`" class="w-[150px] shrink-0 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playCut(slide)">
-<img :src="slide.img" :alt="slide.alt" class="block h-[83px] w-full object-cover" draggable="false" loading="lazy">
+<img :src="slide.img" :alt="slide.alt" class="block h-[83px] w-full object-cover" draggable="false" loading="lazy" decoding="async">
 <p class="mb-0 mt-1.5 text-[13px] font-bold">{{ slide.title }}</p>
 <p class="mb-0 mt-0.5 text-xs text-(--x-text-3)">{{ slide.sub }}</p>
 </button>
@@ -74,9 +74,9 @@ function openLang() {
 </div>
 <div class="flex gap-2 pt-2">
 <Button as="a" href="#mo-22" variant="outline" class="h-11 flex-1 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-chip) text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">로그인</Button>
-<Button as="a" href="#mo-22" class="h-11 flex-1 justify-center whitespace-nowrap rounded-xl border border-(--x-border) bg-transparent font-bold text-(--x-on-brand) hover:border border-(--x-border) bg-transparent/90">가입하기</Button>
+<Button as="a" href="#mo-22" class="h-11 flex-1 justify-center whitespace-nowrap rounded-xl border border-(--x-brand)/60 bg-transparent font-bold text-(--x-brand)">가입하기</Button>
 </div>
-<Button as="a" href="#mo-06" class="mt-2 flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-brand)/60 bg-transparent font-bold text-(--x-on-brand) hover:border border-(--x-brand)/60 bg-transparent/90"><Sparkles :size="16" />AI 제작하기</Button>
+<Button as="a" href="#mo-06" class="mt-2 flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-brand)/60 bg-transparent font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90"><Sparkles :size="16" />AI 제작하기</Button>
 <nav class="mt-3">
 <details open>
 <summary class="flex min-h-[52px] cursor-pointer list-none items-center gap-3 rounded-xl px-2 text-[14px] font-semibold hover:bg-(--x-elevated)"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-(--x-radius-md) bg-(--x-chip) text-(--x-text-soft)"><House :size="18" /></span><span class="flex-1">스튜디오</span><ChevronDown :size="18" class="menu-chev shrink-0 text-(--x-text-dim)" /></summary>

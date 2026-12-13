@@ -18,7 +18,7 @@ const showDelete = ref(true)
 <details class="mb-4 rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
 <summary class="cursor-pointer py-1.5 text-sm font-bold"><Menu :size="16" aria-hidden="true" class="shrink-0 mr-1" />메뉴 찾기</summary>
 <div class="pb-2 pt-1">
-<Button as="a" href="#mo-06" class="mb-2 flex h-[46.5px] w-full items-center justify-center whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[14px] font-bold text-(--x-on-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작하기</Button>
+<Button as="a" href="#mo-06" class="mb-2 flex h-[46.5px] w-full items-center justify-center whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[14px] font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작하기</Button>
 <p class="mb-0 mt-2 text-[12px] leading-6 text-(--x-text-3)">홈 · 프로젝트 29</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">스튜디오 — 어떻게 시작할까요?</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">인물·공간 준비 — 캐릭터 시트 · 배경 시트 · Turn</p>
@@ -37,8 +37,8 @@ const showDelete = ref(true)
 <span class="text-[13px] text-(--x-text-3)">3 / 30장</span>
 </div>
 <div class="mb-3 flex gap-2">
-<img src="~/assets/img/1208/90b3f03be8b6f7c762910752f3560c0e6dc3ace0.jpg" alt="@Image1 · 집 앞 정면" class="h-[64px] w-[64px] shrink-0 !min-h-[64px] rounded-lg object-cover" loading="lazy">
-<img src="~/assets/img/1208/b0a045cd6383480c526572f4c3ed36598c50ac4d.jpg" alt="@Image2 · 차 실내 전체" class="h-[64px] w-[64px] shrink-0 !min-h-[64px] rounded-lg object-cover" loading="lazy">
+<img src="~/assets/img/1208/90b3f03be8b6f7c762910752f3560c0e6dc3ace0.webp" alt="@Image1 · 집 앞 정면" class="h-[64px] w-[64px] shrink-0 !min-h-[64px] rounded-lg object-cover" loading="lazy" decoding="async">
+<img src="~/assets/img/1208/b0a045cd6383480c526572f4c3ed36598c50ac4d.webp" alt="@Image2 · 차 실내 전체" class="h-[64px] w-[64px] shrink-0 !min-h-[64px] rounded-lg object-cover" loading="lazy" decoding="async">
 <span class="img-ph h-[64px] w-[64px] shrink-0 !min-h-[64px] p-1 text-xs">@Image3</span>
 <span class="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-(--x-card-muted) text-[13px] text-(--x-text-3)">+ @Image4</span>
 </div>
@@ -54,9 +54,9 @@ const showDelete = ref(true)
 <span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[13px]">5초</span>
 <span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[13px]">소리 켬</span>
 </div>
-<p class="text-[11px] text-(--x-text-3)">생성 전 점검</p>
+<p class="text-[12px] text-(--x-text-3)">생성 전 점검</p>
 <p class="mt-1 text-sm">필수 참조 이미지와 영상 길이가 설정됐어요.</p>
-<p class="mt-3 text-[11px] text-(--x-text-3)">저장 위치 · 안3 가족 SUV 광고</p>
+<p class="mt-3 text-[12px] text-(--x-text-3)">저장 위치 · 안3 가족 SUV 광고</p>
 <Button as="a" href="#mo-36" class="mb-6 mt-4 h-[46.5px] w-full justify-center whitespace-nowrap bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90">초안 만들기</Button>
 <div class="mb-3 flex items-center justify-between">
 <strong class="text-[14px]">생성 기록</strong>
@@ -65,14 +65,14 @@ const showDelete = ref(true)
 <Card class="mb-3 gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
 <div class="flex items-center justify-between gap-3">
 <strong class="text-sm">G1 파트1 — SUV 앞 장면</strong>
-<span class="shrink-0 whitespace-nowrap rounded-full border border-(--x-brand) bg-(--x-brand) px-2.5 py-1 text-[11px] font-medium text-black">생성 완료</span>
+<span class="shrink-0 whitespace-nowrap rounded-full border border-(--x-brand) bg-(--x-brand) px-2.5 py-1 text-[12px] font-medium text-black">생성 완료</span>
 </div>
 <p class="mb-0 mt-3 text-[13px] text-(--x-text-3)">480p 초안 · 5초 · 16:9</p>
 </Card>
 <Card class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-4 text-(--x-text) shadow-none">
 <div class="flex items-center justify-between gap-3">
 <strong class="text-sm">G1 파트1 4차 — 잘못 탄 가족</strong>
-<span class="shrink-0 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-2.5 py-1 text-[11px] text-(--x-text)">1080p 최종</span>
+<span class="shrink-0 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-elevated) px-2.5 py-1 text-[12px] text-(--x-text)">1080p 최종</span>
 </div>
 <p class="mb-1 mt-3 text-[14px] font-medium">최종 영상</p>
 <p class="m-0 text-[13px] text-(--x-text-3)">Seedance 2.5 · 8초 · 16:9</p>

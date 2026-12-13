@@ -87,9 +87,9 @@ async function copy() {
 .mcp-copy-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 44px; min-width: 88px; padding: 0 16px; border: 0; border-radius: var(--x-radius-md);
-  background: var(--x-brand); color: var(--x-on-brand); font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border-strong); font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
-.mcp-copy-btn:hover { background: var(--x-brand-hover); }
+.mcp-copy-btn:hover { background: var(--x-hover); }
 .mcp-copy-btn:active { transform: translateY(1px); }
 .mcp-copy-btn:focus-visible { outline: 2px solid var(--x-white); outline-offset: 2px; }
 .mcp-copy-status { min-height: 20px; margin: 6px 2px 0; font-size: 12px; color: var(--x-text-2); }

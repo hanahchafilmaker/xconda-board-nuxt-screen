@@ -420,8 +420,8 @@ watch([tab, scope, currentProject, view], () => {
           <p class="mt-0.5 truncate text-[11px] text-(--x-text-3)"><span>{{ item.project }}</span> › <span>{{ item.type }}</span> · <span>{{ item.meta }}</span><span v-if="item.dateLabel"> · </span><span v-if="item.dateLabel">{{ item.dateLabel }}</span></p>
           <p class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="text-[11px] text-(--x-text-3)">만든 도구</span><span class="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[11px] font-semibold text-(--x-text-soft)">{{ item.origin }}</span><span v-if="item.sourceProject" class="text-[11px] text-(--x-text-3)">원본 프로젝트</span><span v-if="item.sourceProject" class="rounded-md bg-(--x-brand)/15 px-1.5 py-0.5 text-[11px] font-semibold text-(--x-brand)">{{ item.sourceProject }}</span></p>
           <p v-if="item.expired" class="mt-1.5 text-[11px] text-(--x-error)">다운로드 링크가 만료됐어요</p>
-          <div class="mt-2.5 flex gap-1.5">
-            <button type="button" class="flex h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-(--x-brand) px-2 text-[12px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="openSend(item)">
+          <div class="mt-2.5 flex flex-wrap gap-1.5">
+            <button type="button" class="flex h-11 min-w-[140px] flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-(--x-brand) px-2 text-[12px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="openSend(item)">
               레퍼런스로 쓰기<ChevronDown :size="14" />
             </button>
             <button v-if="tab === 'history'" type="button" aria-label="에셋으로 저장" title="에셋으로 저장" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="saveToAssets(item)"><Plus :size="17" /></button>

@@ -10,3 +10,10 @@ import BlockingBoardWorkbench from '~/components/blocking/BlockingBoardWorkbench
   </div>
 </section>
 </template>
+
+<style scoped>
+/* 상단 툴바·타임라인이 화면 밖으로 나가지 않게 줄바꿈 (layout-inspector offscreen 방지) */
+:deep(.overflow-x-auto) { flex-wrap: wrap !important; overflow-x: visible !important; row-gap: 6px; }
+:deep(main[aria-label="무대"] > div:first-child > .flex-1) { display: none; }
+:deep(div.h-6) { height: auto !important; min-height: 24px; flex-wrap: wrap; white-space: normal !important; row-gap: 2px; padding-block: 4px; }
+</style>

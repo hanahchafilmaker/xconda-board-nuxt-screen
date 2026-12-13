@@ -246,16 +246,14 @@ const blockReason = computed(() => {
 })
 const ctaSummary = computed(() => {
   const parts = [spec.value.label, resolution.value, duration.value ? `${duration.value}초` : '길이 선택 전']
-  if (spec.value.audio === 'always') parts.push('소리 포함')
-  else if (spec.value.audio === 'toggle') parts.push(sound.value ? '소리 켬' : '소리 끔')
-  else parts.push('소리 없음')
+  parts.push(sound.value ? '소리 켬' : '소리 끔')
   parts.push(!duration.value ? '예상 크레딧은 길이를 고르면 나와요' : price.value != null ? `${price.value.toLocaleString()} 크레딧` : '단가 확인 중')
   return parts.filter(Boolean).join(' · ')
 })
 const soundOptions = [{ value: 'on', label: '켬' }, { value: 'off', label: '끔' }]
 const soundStr = computed({
-  get: () => (spec.value.audio === 'always' ? 'on' : spec.value.audio === 'none' ? 'off' : sound.value ? 'on' : 'off'),
-  set: (v) => { if (spec.value.audio === 'toggle') sound.value = v === 'on' },
+  get: () => (sound.value ? 'on' : 'off'),
+  set: (v) => { sound.value = v === 'on' },
 })
 
 const examples = [
@@ -287,7 +285,7 @@ const examples = [
 <p class="mb-[16px] mt-3.5 text-sm font-bold text-(--x-text-strong)">생성 방식</p>
 <div role="radiogroup" aria-label="생성 방식" class="relative flex rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) p-[4px]">
 <button v-for="opt in methodOptions.filter((o) => allowedModes.includes(o.value))" :key="opt.value" type="button" role="radio" :aria-checked="method === opt.value"
-  class="flex h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0 whitespace-nowrap rounded-(--x-radius-md) px-1 text-[11px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)"
+  class="flex h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0 whitespace-nowrap rounded-(--x-radius-md) px-1 text-[12px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)"
   :class="method === opt.value ? 'bg-(--x-brand) font-bold text-(--x-on-brand)' : 'text-(--x-text-2) hover:text-(--x-text)'"
   @click="method = opt.value">
 <component :is="opt.icon" :size="20" /><span>{{ opt.label }}</span>
@@ -323,7 +321,7 @@ const examples = [
 <div v-if="chipStates.length" class="mb-2 flex flex-wrap gap-[8px]">
 <div v-for="(chip, i) in chipStates" :key="chip.id" v-bind="reorder.bind(chip, i)" class="relative h-[76px] w-[76px] shrink-0 rounded-xl" :class="chip.excess ? 'opacity-40 grayscale' : ''">
 <button type="button" :aria-label="`${chip.tag} ${chipLabel(chip)}, 전체 ${chipStates.length}개 중 ${i + 1}번째. 크게 보기, 방향키로 순서 바꾸기`" data-ref-focus class="relative flex h-[76px] w-[76px] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-(--x-border) bg-(--x-elevated) text-[12px] text-(--x-text-strong)" @click="lightboxIndex = i">
-<img v-if="chip.src" :src="chip.src" :alt="chipLabel(chip)" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+<img v-if="chip.src" :src="chip.src" :alt="chipLabel(chip)" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">
 <template v-else>
 <ImageIcon v-if="chip.kind === 'image'" :size="20" />
 <Video v-else-if="chip.kind === 'video'" :size="20" />
@@ -336,12 +334,12 @@ const examples = [
 <button type="button" data-ref-nodrag :aria-label="`${chipLabel(chip)} 빼기`" class="absolute right-[3px] top-[3px] flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text-strong)" @click="removeRef(chip.id)"><X :size="13" /></button>
 </div>
 </div>
-<p v-if="chipStates.length > 1" class="mb-2 text-[11px] leading-relaxed text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트 순서: <span class="font-semibold text-(--x-text)">{{ refOrderText }}</span></p>
+<p v-if="chipStates.length > 1" class="mb-2 text-[12px] leading-relaxed text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트 순서: <span class="font-semibold text-(--x-text)">{{ refOrderText }}</span></p>
 <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
 <p v-if="excessCount" class="mb-2 text-[12px] font-semibold text-(--x-error-soft)">{{ excessCount }}개가 한도를 넘어요. 빼거나 모델을 바꿔주세요</p>
 <div v-if="refLimits" class="mb-2"><LibraryReferencePanel target="video" external :accept="[...(refLimits.image ? ['image','character','background'] : []), ...(refLimits.video ? ['video'] : []), ...(refLimits.audio ? ['audio'] : [])]" :current-count="refs.length" :limit="(refLimits?.total ?? 0)" @add="addLibraryAssets" /></div>
 <div class="flex flex-wrap gap-2">
-<button v-for="kind in ['image', 'video', 'audio'].filter((k) => refLimits && refLimits[k] > 0)" :key="kind" type="button" :disabled="!canAdd(kind)"
+<button v-for="kind in ['image', 'video', 'audio'].filter((k) => refLimits && refLimits[k] > 0)" :key="kind" type="button" :disabled="!canAdd(kind)" :title="canAdd(kind) ? undefined : '레퍼런스 한도에 도달했어요. 빼거나 모델을 바꿔주세요'"
   class="flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-border) px-3 text-[13px]"
   :class="canAdd(kind) ? 'bg-(--x-elevated) text-(--x-text-strong) hover:bg-(--x-hover)' : 'cursor-not-allowed bg-(--x-card-muted) text-(--x-disabled)'"
   @click="addRef(kind)">
@@ -386,8 +384,8 @@ const examples = [
 <SelectMenu v-model="ratio" aria-label="비율" :options="ratioOptions"><template #default="{ selected }"><Button variant="outline" class="flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) text-[13px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">비율 <strong>{{ selected.label }}</strong> <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button></template></SelectMenu>
 <SelectMenu v-model="resolution" aria-label="품질" :options="resolutionOptions"><template #default="{ selected }"><Button variant="outline" class="flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) text-[13px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">품질 <strong>{{ selected.label }}</strong> <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button></template></SelectMenu>
 <SelectMenu v-model="duration" aria-label="길이" :options="durationOptions"><template #default><Button variant="outline" class="flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-elevated) text-[13px] text-(--x-text-strong) hover:bg-(--x-hover) hover:text-(--x-text-strong)">길이 <strong>{{ duration ? `${duration}초` : '선택' }}</strong> <span class="text-(--x-text-2)"><ChevronDown :size="14" /></span></Button></template></SelectMenu>
-<div class="flex h-10 items-center gap-2"><span class="whitespace-nowrap text-[13px] text-(--x-text-strong)">소리</span><SegmentControl v-model="soundStr" aria-label="소리" size="sm" :options="soundOptions" :disabled="spec.audio !== 'toggle'" :disabled-reason="spec.audio === 'always' ? '이 모델은 소리가 항상 함께 생성돼요' : '이 모델은 소리를 만들지 않아요'" class="min-w-0 flex-1" /></div>
-<p v-if="spec.audio !== 'toggle'" class="col-span-2 -mt-1 text-[11px] leading-relaxed text-(--x-text-3)">{{ spec.audio === 'always' ? '이 모델은 소리가 항상 함께 생성돼요' : '이 모델은 소리를 만들지 않아요' }}</p>
+<div class="flex h-10 items-center gap-2"><span class="w-10 shrink-0 text-center whitespace-nowrap text-[13px] text-(--x-text-strong)">소리</span><SegmentControl v-model="soundStr" aria-label="소리" size="sm" :options="soundOptions" class="min-w-0 flex-1" /></div>
+<p v-if="spec.audio !== 'toggle'" class="col-span-2 -mt-1 text-[12px] leading-relaxed text-(--x-text-3)">{{ spec.audio === 'always' ? '이 모델은 소리가 항상 함께 생성돼요' : '이 모델은 소리를 만들지 않아요' }}</p>
 </div>
 <div v-if="spec.draft || spec.highQuality || spec.qualityToggle || spec.shotMode" class="mt-2.5 flex flex-col gap-2">
 <button v-if="spec.draft" type="button" :aria-pressed="draft" class="flex h-10 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-[13px] text-(--x-text-strong)" @click="draft = !draft">
@@ -410,7 +408,7 @@ const examples = [
 </div>
 <div class="mt-5 border-t border-(--x-border) bg-(--x-bg) px-4 pb-3 pt-[12px]">
 <Button as="a" v-if="!blockReason" href="#mo-36" class="flex h-14 w-full flex-col gap-0.5 rounded-(--x-radius-lg) bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"><span class="block text-[14px] font-bold">생성하기</span><span class="block text-center text-[12px] font-normal opacity-75">{{ ctaSummary }}</span></Button>
-<Button v-else disabled class="flex h-14 w-full flex-col gap-0.5 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) text-(--x-text-dim) hover:bg-(--x-elevated)"><span class="block text-[14px] font-bold">{{ blockReason }}</span><span class="block text-center text-[12px] opacity-80">{{ ctaSummary }}</span></Button>
+<Button v-else disabled :title="blockReason" class="flex h-14 w-full flex-col gap-0.5 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) text-(--x-text-dim) hover:bg-(--x-elevated)"><span class="block text-[14px] font-bold">{{ blockReason }}</span><span class="block text-center text-[12px] opacity-80">{{ ctaSummary }}</span></Button>
 <div class="mt-1.5 flex items-baseline gap-2">
 <span class="whitespace-nowrap text-xs text-(--x-text-2)">잔액 ✦ 52,587</span>
 <span class="flex-1" />

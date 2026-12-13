@@ -251,7 +251,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
     </header>
 
     <main class="min-h-0 flex-1 overflow-y-auto" :class="isPc ? 'px-10 py-10' : isTa ? 'px-6 py-8' : 'px-4 py-5'">
-      <div :class="isPc ? 'mx-auto grid w-full max-w-[1120px] grid-cols-[minmax(0,1fr)_340px] items-start gap-8' : 'mx-auto w-full max-w-[680px]'">
+      <div :class="isPc ? 'mx-auto grid w-full max-w-[1360px] grid-cols-[minmax(0,1fr)_340px] items-start gap-5' : 'mx-auto w-full max-w-[680px]'">
         <!-- 본문 열 -->
         <div class="min-w-0">
           <p class="m-0 flex items-center gap-1.5 text-[12px] font-semibold text-(--x-brand)">
@@ -319,8 +319,8 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
               </li>
             </ol>
             <div class="mt-6 flex flex-col gap-2" :class="{ 'sm:flex-row': !isMo }">
-              <a :href="workspaceHref" class="flex min-h-[52px] flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-[14px] font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card)">워크스페이스 보기</a>
-              <a :href="pricingHref" class="flex min-h-[52px] flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) px-4 text-[14px] font-semibold text-(--x-text) outline-none transition hover:bg-(--x-hover) focus-visible:ring-2 focus-visible:ring-(--x-brand)">요금제 보기</a>
+              <a :href="workspaceHref" class="flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-[14px] font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card)">워크스페이스 보기</a>
+              <a :href="pricingHref" class="flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) px-4 text-[14px] font-semibold text-(--x-text) outline-none transition hover:bg-(--x-hover) focus-visible:ring-2 focus-visible:ring-(--x-brand)">요금제 보기</a>
             </div>
             <button type="button" class="mt-2 flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-(--x-radius-md) px-4 text-[13px] font-medium text-(--x-text-soft) outline-none transition hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="resetForm">
               새 신청 작성하기
@@ -605,7 +605,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
 
             <button
               type="submit" :disabled="submitting" :aria-busy="submitting"
-              class="mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-[14px] font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card) disabled:cursor-not-allowed disabled:opacity-60"
+              class="mt-6 flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-[14px] font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card) disabled:cursor-not-allowed disabled:opacity-60"
             >
               <LoaderCircle v-if="submitting" :size="18" class="animate-spin" aria-hidden="true" />
               <Check v-else :size="18" aria-hidden="true" />

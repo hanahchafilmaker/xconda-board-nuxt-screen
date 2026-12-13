@@ -15,12 +15,12 @@ import McpCopyField from '~/components/McpCopyField.vue'
 import McpBottomNav from '~/components/McpBottomNav.vue'
 import SegmentControl from '~/components/SegmentControl.vue'
 import ToolDownloads from '~/components/ToolDownloads.vue'
-import imgCut1 from '~/assets/img/1208/dc6fd0a1d9c236caeea17caab072fe6226f9534f.jpg'
-import imgCut2 from '~/assets/img/1208/edc7b200596758c4c151c75b884ac739692ddaeb.jpg'
-import imgCut3 from '~/assets/img/1208/19ca7127574dc76bb1c12afd682b9a26eaff5cfc.jpg'
-import imgCut4 from '~/assets/img/1208/6b55265a06c091217ba1f4564caaecfe18f529a1.jpg'
-import imgCut5 from '~/assets/img/1208/ccf968fc78265488b2f8e98a173654ea8713604f.jpg'
-import imgCut6 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.jpg'
+import imgCut1 from '~/assets/img/1208/dc6fd0a1d9c236caeea17caab072fe6226f9534f.webp'
+import imgCut2 from '~/assets/img/1208/edc7b200596758c4c151c75b884ac739692ddaeb.webp'
+import imgCut3 from '~/assets/img/1208/19ca7127574dc76bb1c12afd682b9a26eaff5cfc.webp'
+import imgCut4 from '~/assets/img/1208/6b55265a06c091217ba1f4564caaecfe18f529a1.webp'
+import imgCut5 from '~/assets/img/1208/ccf968fc78265488b2f8e98a173654ea8713604f.webp'
+import imgCut6 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 
 const props = defineProps<{ device: 'pc' | 'ta' | 'mo' }>()
 const prefix = computed(() => (props.device === 'pc' ? '#screen-' : props.device === 'ta' ? '#screen-ta-' : '#mo-'))
@@ -199,7 +199,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
               <li class="highlight"><span>추가</span><ChevronDown :size="15" aria-hidden="true" /></li>
               <li class="highlight strong"><span>커스텀 커넥터 추가</span><ArrowRight :size="15" aria-hidden="true" /></li>
             </ul>
-            <button type="button" class="btn btn-yellow mock-next" @click="goStep(2)">
+            <button type="button" class="btn btn-outline mock-next" @click="goStep(2)">
               <span>다음 단계 보기</span><ArrowRight :size="16" aria-hidden="true" />
             </button>
           </template>
@@ -210,7 +210,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
             <input :id="`mcp-mock-url-${device}`" class="mock-input" type="text" readonly :value="SERVER_URL">
             <div class="mock-actions">
               <button type="button" class="btn btn-outline" @click="goStep(1)"><span>이전</span></button>
-              <button type="button" class="btn btn-yellow" @click="goStep(3)"><span>계속</span></button>
+              <button type="button" class="btn btn-outline" @click="goStep(3)"><span>계속</span></button>
             </div>
           </template>
           <template v-else-if="!connectDone">
@@ -220,7 +220,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
             <p class="mock-desc">서버에서 제공한 이름이에요. 추가하기 전에 확인하세요. 로그인 방식은 그대로 두면 돼요.</p>
             <div class="mock-actions">
               <button type="button" class="btn btn-outline" @click="goStep(2)"><span>이전</span></button>
-              <button type="button" class="btn btn-yellow" @click="connectDone = true"><span>추가하고 허용하기</span></button>
+              <button type="button" class="btn btn-outline" @click="connectDone = true"><span>추가하고 허용하기</span></button>
             </div>
           </template>
           <template v-else>
@@ -229,7 +229,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
               <p class="done-title">연결 완료</p>
               <p class="mock-desc">이제 Claude 대화창에서 바로 요청할 수 있어요. 연결 상태와 사용량은 연결 화면에서 확인하세요.</p>
               <div class="mock-actions center">
-                <a class="btn btn-yellow" :href="href(44)"><span>연결 상태 확인</span><ArrowRight :size="16" aria-hidden="true" /></a>
+                <a class="btn btn-outline" :href="href(44)"><span>연결 상태 확인</span><ArrowRight :size="16" aria-hidden="true" /></a>
                 <button type="button" class="btn btn-outline" @click="goStep(1)"><span>처음부터 다시 보기</span></button>
               </div>
             </div>
@@ -237,7 +237,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
         </div>
       </div>
       <div class="cta-row">
-        <a class="btn btn-yellow" href="https://claude.ai/settings" target="_blank" rel="noopener">
+        <a class="btn btn-outline" href="https://claude.ai/settings" target="_blank" rel="noopener">
           <span>Claude 설정 열기</span><ExternalLink :size="16" aria-hidden="true" />
         </a>
         <button type="button" class="btn btn-outline" @click="guideVideo">
@@ -344,7 +344,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
         </div>
         <div class="cta-row">
           <a class="btn btn-outline" :href="href(44)"><span>연결 상태 확인</span></a>
-          <a class="btn btn-yellow" href="https://hub.xconda.ai" target="_blank" rel="noopener">
+          <a class="btn btn-outline" href="https://hub.xconda.ai" target="_blank" rel="noopener">
             <span>문의하기</span><ArrowRight :size="16" aria-hidden="true" />
           </a>
         </div>
@@ -357,7 +357,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
       <h2 :id="`mcp-final-title-${device}`">지금 Claude에<br>Xconda를 연결하세요</h2>
       <div class="final-copy"><McpCopyField :value="SERVER_URL" /></div>
       <div class="cta-row center">
-        <a class="btn btn-yellow" href="https://claude.ai/settings" target="_blank" rel="noopener">
+        <a class="btn btn-outline" href="https://claude.ai/settings" target="_blank" rel="noopener">
           <span>Claude 설정 바로가기</span><ExternalLink :size="16" aria-hidden="true" />
         </a>
         <a class="btn btn-outline" :href="href(44)"><span>연결 화면으로</span><ArrowRight :size="16" aria-hidden="true" /></a>
@@ -386,7 +386,7 @@ h2 { font-size: 34px; font-weight: 900; letter-spacing: -0.015em; margin: 10px 0
 h3 { margin: 0; }
 .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--x-brand); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; }
 .eyebrow.center { justify-content: center; }
-.beta-badge { background: var(--x-brand); color: var(--x-on-brand); border-radius: var(--x-radius-pill); padding: 3px 10px; letter-spacing: 0; }
+.beta-badge { background: rgba(253,203,29,0.14); color: #fdcb1d; box-shadow: inset 0 0 0 1px rgba(253,203,29,0.55); border-radius: var(--x-radius-pill); padding: 3px 10px; letter-spacing: 0; }
 .soon-badge { display: inline-flex; align-items: center; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-pill); color: var(--x-text-2); font-size: 11px; font-weight: 700; vertical-align: middle; }
 .lead { margin: 18px 0 24px; color: var(--x-text-soft); font-size: 16px; line-height: 1.65; }
 .lead.small { font-size: 14px; margin-bottom: 18px; }
@@ -397,7 +397,7 @@ h3 { margin: 0; }
   min-height: 48px; padding: 0 20px; border-radius: var(--x-radius-md); border: 1px solid transparent;
   font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; white-space: nowrap;
 }
-.btn-yellow { background: var(--x-brand); color: var(--x-on-brand); }
+.btn-yellow { background: #fdcb1d; color: #111111; }
 .btn-yellow:hover { background: var(--x-brand-hover); }
 .btn-outline { background: var(--x-card); border-color: var(--x-border); color: var(--x-text); }
 .btn-outline:hover { border-color: var(--x-border-strong); background: var(--x-elevated); }

@@ -55,22 +55,22 @@ function onCamKeydown(e) {
         <ChevronDown :size="14" class="ml-auto text-(--x-text-3) transition-transform" :class="open.shoot ? '' : '-rotate-90'" />
       </button>
       <div v-show="open.shoot" class="px-3 pb-3">
-        <p class="m-0 text-[11px] text-(--x-text-3)">카메라 선택</p>
+        <p class="m-0 text-[12px] text-(--x-text-3)">카메라 선택</p>
         <div class="mt-1.5 grid grid-cols-4 gap-1" role="radiogroup" aria-label="카메라 선택" @keydown="onCamKeydown">
           <button v-for="n in 4" :key="n" type="button" role="radio" :aria-checked="camera === n" :tabindex="camera === n ? 0 : -1" class="flex items-center justify-center rounded-md border text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctlH, camera === n ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" @click="emit('update:camera', n)">{{ n }}</button>
         </div>
         <button type="button" class="mt-1.5 flex w-full items-center justify-center gap-1 rounded-md border border-(--x-border) bg-transparent text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH"><Plus :size="13" /> 카메라</button>
         <div class="mt-2.5 flex items-center justify-between gap-2">
-          <span class="text-[11px] text-(--x-text-3)">렌즈</span>
+          <span class="text-[12px] text-(--x-text-3)">렌즈</span>
           <SelectMenu v-model="lens" aria-label="렌즈" :options="lensOptions">
             <template #default><button type="button" class="flex items-center gap-1 rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-[12px] text-(--x-text)" :class="ctlH">{{ lens }} ▾</button></template>
           </SelectMenu>
         </div>
-        <p class="m-0 mt-2.5 text-[11px] text-(--x-text-3)">컷 무빙</p>
+        <p class="m-0 mt-2.5 text-[12px] text-(--x-text-3)">컷 무빙</p>
         <div class="mt-1.5 flex flex-wrap gap-1" role="radiogroup" aria-label="컷 무빙">
           <button v-for="m in moves" :key="m" type="button" role="radio" :aria-checked="move === m" class="rounded-md border px-2 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctlH, move === m ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" @click="move = m">{{ m }}</button>
         </div>
-        <p class="m-0 mt-2.5 text-[11px] text-(--x-text-3)">무빙 속도</p>
+        <p class="m-0 mt-2.5 text-[12px] text-(--x-text-3)">무빙 속도</p>
         <div class="mt-1.5 flex flex-wrap gap-1" role="radiogroup" aria-label="무빙 속도">
           <button v-for="s in speeds" :key="s.label" type="button" role="radio" :aria-checked="speed === s.label" class="flex items-center gap-1.5 rounded-md border px-2 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctlH, speed === s.label ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" @click="speed = s.label"><span class="h-2 w-2 rounded-full" :style="{ background: s.color }" />{{ s.label }}</button>
         </div>
@@ -98,7 +98,7 @@ function onCamKeydown(e) {
         <li v-for="c in checks" :key="c.label" class="flex gap-1.5">
           <Check v-if="c.ok" :size="14" class="mt-0.5 shrink-0 text-(--x-success)" />
           <TriangleAlert v-else :size="14" class="mt-0.5 shrink-0 text-(--x-warning)" />
-          <span class="min-w-0"><strong class="font-semibold text-(--x-text)">{{ c.label }}</strong><span class="block text-[11px] leading-snug text-(--x-text-3)">{{ c.desc }}</span></span>
+          <span class="min-w-0"><strong class="font-semibold text-(--x-text)">{{ c.label }}</strong><span class="block text-[12px] leading-snug text-(--x-text-3)">{{ c.desc }}</span></span>
         </li>
       </ul>
     </section>

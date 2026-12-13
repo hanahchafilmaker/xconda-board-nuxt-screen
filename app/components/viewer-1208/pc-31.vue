@@ -6,7 +6,7 @@ import { Compass, Globe } from '@lucide/vue'
 <template>
 <section id="screen-31" class="screen x-polish" data-title="31 PC · S-17 프로젝트 — 첫 생성 기록 없음" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
 <header class="flex h-16 shrink-0 items-center gap-2 border-b border-(--x-border) bg-(--x-panel) px-6">
-    <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover"></a>
+    <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover" loading="eager" decoding="async"></a>
     <Button as="a" href="#screen-06" variant="outline" class="h-9 border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-2.5 text-xs">스튜디오 ▾</Button>
     <Button as="a" href="#screen-10" variant="outline" class="h-9 border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-2.5 text-xs">이미지 ▾</Button>
     <Button as="a" href="#screen-13" variant="outline" class="h-9 border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-2.5 text-xs">영상 ▾</Button>
@@ -31,26 +31,26 @@ import { Compass, Globe } from '@lucide/vue'
   </header>
   <div class="flex h-[830px]">
 <aside class="flex w-[206px] shrink-0 flex-col gap-0.5 overflow-hidden border-r border-(--x-border) bg-(--x-panel) px-2.5 py-2.5">
-    <span class="px-2 pt-1.5 text-[11px] text-(--x-text-3)">메뉴 찾기</span>
-    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">홈</span>
+    <span class="px-2 pt-1.5 text-[12px] text-(--x-text-3)">메뉴 찾기</span>
+    <span class="px-2 pt-2 text-[12px] text-(--x-text-3)">홈</span>
     <Button as="a" href="#screen-03" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">홈</Button>
     <Button as="a" href="#screen-18" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-(--x-border) bg-white/[0.03]">프로젝트<span class="ml-auto text-xs text-(--x-text-3)">0</span></Button>
-    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">스튜디오</span>
+    <span class="px-2 pt-2 text-[12px] text-(--x-text-3)">스튜디오</span>
     <Button as="a" href="#screen-06" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">어떻게 시작할까요?</Button>
-    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">인물·공간 준비</span>
+    <span class="px-2 pt-2 text-[12px] text-(--x-text-3)">인물·공간 준비</span>
     <Button as="a" href="#screen-09" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">Turn</Button>
-    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">연출 — 둘 중 하나</span>
+    <span class="px-2 pt-2 text-[12px] text-(--x-text-3)">연출 — 둘 중 하나</span>
     <Button as="a" href="#screen-41" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">Flex Board</Button>
     <Button as="a" href="#screen-42" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">Blocking Board</Button>
-    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">이미지</span>
+    <span class="px-2 pt-2 text-[12px] text-(--x-text-3)">이미지</span>
     <Button as="a" href="#screen-10" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">이미지 생성</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">이미지 업스케일</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">배경 지우기</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">옷 바꾸기</Button>
-    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">영상</span>
+    <span class="px-2 pt-2 text-[12px] text-(--x-text-3)">영상</span>
     <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">영상 생성</Button>
     <Button as="a" href="#screen-16" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">립싱크</Button>
-    <span class="px-2 pt-2 text-[11px] text-(--x-text-3)">오디오 · 커뮤니티</span>
+    <span class="px-2 pt-2 text-[12px] text-(--x-text-3)">오디오 · 커뮤니티</span>
     <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">오디오</Button>
     <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">커뮤니티</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) w-full justify-start text-xs border border-transparent">전체 도구 보기</Button>
@@ -60,15 +60,15 @@ import { Compass, Globe } from '@lucide/vue'
   </aside>
     <main class="flex min-w-0 flex-1 flex-col px-7 pt-6">
       <div class="flex items-center gap-3">
-        <span class="whitespace-nowrap text-[11px] text-(--x-text-3)">홈 / 프로젝트</span>
-        <Button as="a" href="#screen-24" variant="outline" class="h-[29px] border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-2.5 text-[11px]">▶ 사용법 따라 하기</Button>
+        <span class="whitespace-nowrap text-[12px] text-(--x-text-3)">홈 / 프로젝트</span>
+        <Button as="a" href="#screen-24" variant="outline" class="h-[29px] border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-2.5 text-[12px]">▶ 사용법 따라 하기</Button>
       </div>
       <h1 class="mt-[8px] text-[20px] font-medium text-(--x-text)">프로젝트</h1>
       <p class="mt-1 text-[12px] text-(--x-text-3)">만든 결과가 날짜별로 모여요. 다시 로그인해도 그대로 있어요.</p>
 <div class="mt-4 flex flex-wrap items-center gap-1.5">
       <Button as="a" href="#screen-31" variant="outline" class="h-[37px] border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-4 text-xs">생성 기록 0</Button>
       <span class="h-[25px] w-px shrink-0 bg-(--x-border)"></span>
-      <span class="shrink-0 whitespace-nowrap text-[11px] text-(--x-text-3)">에셋</span>
+      <span class="shrink-0 whitespace-nowrap text-[12px] text-(--x-text-3)">에셋</span>
       <Button as="a" href="#screen-19" variant="outline" class="h-[37px] border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-4 text-xs">전체 0</Button>
       <Button as="a" href="#screen-19" variant="outline" class="h-[37px] border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-4 text-xs">인물 0</Button>
       <Button as="a" href="#screen-19" variant="outline" class="h-[37px] border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-4 text-xs">배경 0</Button>

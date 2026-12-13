@@ -11,7 +11,7 @@ import { toast } from 'vue-sonner'
 import McpTopBar from '~/components/McpTopBar.vue'
 import McpCopyField from '~/components/McpCopyField.vue'
 import McpBottomNav from '~/components/McpBottomNav.vue'
-import imgCut2 from '~/assets/img/1208/edc7b200596758c4c151c75b884ac739692ddaeb.jpg'
+import imgCut2 from '~/assets/img/1208/edc7b200596758c4c151c75b884ac739692ddaeb.webp'
 
 const props = defineProps<{ device: 'pc' | 'ta' | 'mo' }>()
 const prefix = computed(() => (props.device === 'pc' ? '#screen-' : props.device === 'ta' ? '#screen-ta-' : '#mo-'))
@@ -502,7 +502,7 @@ h2 { font-size: 20px; font-weight: 900; margin: 6px 0 0; }
 }
 .dev-mo .tab-btn { font-size: 13px; padding: 0 4px; }
 .tab-btn:hover { color: var(--x-text); }
-.tab-btn.on { background: var(--x-brand); color: var(--x-on-brand); }
+.tab-btn.on { background: color-mix(in srgb, var(--x-brand) 15%, transparent); color: var(--x-brand); }
 .tab-btn:focus-visible, .btn:focus-visible, .text-link:focus-visible, .mini-link:focus-visible, .intro-link:focus-visible, .modal-x:focus-visible {
   outline: 2px solid var(--x-brand); outline-offset: 2px;
 }

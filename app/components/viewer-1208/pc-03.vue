@@ -1,15 +1,53 @@
 <!-- 03 PC · 로그인 후 홈 — Figma 1208_대표공지_VIVE_AI 1:227 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed; sidebar items missing in the previous file (캐릭터 시트 / 배경 시트) restored from Figma. Full natural height: no internal scroll, all home content shown. -->
 <script setup>
 import { ref } from 'vue'
-import { Compass, Globe, Pencil } from '@lucide/vue'
+import { Compass, Globe } from '@lucide/vue'
+import BlocksAssetCardGrid from '~/components/blocks/AssetCardGrid.vue'
+import BlocksScreenSection from '~/components/blocks/ScreenSection.vue'
+import BlocksToolCardGrid from '~/components/blocks/ToolCardGrid.vue'
 
 const sidebarOpen = ref(true)
+
+// 공통 블록 데이터 (docs/common-blocks.md) — 마크업 대신 데이터만 둔다.
+const recentAssets = [
+  { kind: "인물", name: "아빠", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+  { kind: "인물", name: "엄마", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+  { kind: "인물", name: "아들", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+  { kind: "인물", name: "아기", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+  { kind: "배경", name: "집 앞 정면", nameClass: "mt-1 text-[12px] font-medium", meta: "안3 가족 SUV 광고 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+  { kind: "배경", name: "차 실내 전체", nameClass: "mt-1 text-[12px] font-medium", meta: "안3 가족 SUV 광고 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+  { kind: "배경", name: "차 실내 운전석", nameClass: "mt-1 text-[12px] font-medium", meta: "프로젝트 없음", actions: [{ label: "프로젝트로 옮기기", href: "#screen-18" }] },
+  { kind: "소품", name: "아기 카시트·쪽쪽이", nameClass: "mt-1 text-[12px] font-medium", meta: "안3 가족 SUV 광고 › 소품", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+  { kind: "배경", name: "소금 사막 · 흩날리는 사진⁠(가로)", nameClass: "mt-1 text-[12px] leading-snug font-medium", meta: "Seedream 배너 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+  { kind: "배경", name: "소금 사막 · 흩날리는 사진⁠(세로)", nameClass: "mt-1 text-[12px] leading-snug font-medium", meta: "Seedream 배너 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+]
+const moreTools = [
+  { tool: "이미지 생성", title: "이미지 생성", description: "Seedream 5.5 · GPT Image 2 · Nano Banana 등", href: "#screen-10" },
+  { tool: "Director's Cut", title: "Director's Cut", description: "그림체 + 대본 → 9컷 스토리보드", href: "#screen-12" },
+  { tool: "Art Director Pro", title: "Art Director Pro", description: "이미지 1장에서 키프레임 6장", href: "#screen-12" },
+  { tool: "SceneSnap", title: "SceneSnap", description: "모든 컷에서 같은 인물", href: "#screen-12" },
+  { tool: "YouTube Ref", title: "YouTube Ref", description: "유튜브 영상의 느낌으로 스토리보드", href: "#screen-12", titleClass: "text-[13px] font-bold" },
+  { tool: "Director's Sequence", title: "Director's Sequence", description: "키프레임 + 줄거리 → 8장면", href: "#screen-12", titleClass: "text-[13px] font-bold" },
+  { tool: "Face Swap", title: "Face Swap", description: "원래 얼굴을 다른 얼굴로 정확히", href: "#screen-12", titleClass: "text-[14px] font-bold" },
+  { tool: "Expression Transformer", title: "Expression Transformer", description: "표정·시점·크기를 바꿔요", href: "#screen-12", titleClass: "text-[13px] font-bold" },
+  { tool: "ClothSwap", title: "ClothSwap", description: "옷 부분을 칠하면 참고 옷으로", href: "#screen-12", titleClass: "text-[14px] font-bold" },
+  { tool: "이미지 업스케일", title: "이미지 업스케일", description: "저화질 사진 → 4K (Topaz)", href: "#screen-12" },
+  { tool: "배경 지우기", title: "배경 지우기", description: "인물만 남기고 배경은 투명하게", href: "#screen-12" },
+  { tool: "CineGrade · AI 색보정", title: "CineGrade · AI 색보정", description: "영화 장면의 색을 AI가 그대로", href: "#screen-12", titleClass: "text-[12px] font-bold" },
+  { tool: "Cinematic Image Blender", title: "Cinematic Image Blender", description: "인물 + 배경 합치기", href: "#screen-12", titleClass: "text-[13px] font-bold" },
+  { tool: "Auto Angle Generator", title: "Auto Angle Generator", description: "이미지 1장에서 최대 34각도", href: "#screen-12", titleClass: "text-[13px] font-bold" },
+  { tool: "SpinAngle", title: "SpinAngle", description: "원 위에서 카메라 자리 고르기", href: "#screen-12", titleClass: "text-[14px] font-bold" },
+  { tool: "Arrow View", title: "Arrow View", description: "화살표를 그리면 그 시점으로", href: "#screen-12", titleClass: "text-[14px] font-bold" },
+  { tool: "영상 생성", title: "영상 생성", description: "Seedance 2.5 · Kling 4.0 · Veo 3.1 등", href: "#screen-13" },
+  { tool: "Lip Sync", title: "Lip Sync", description: "어떤 목소리에도 입 모양 맞추기", href: "#screen-16", titleClass: "text-[13px] font-bold" },
+  { tool: "SeedAudio", title: "SeedAudio", description: "스튜디오 · 보이스 · 드라마 · 템플릿", href: "#screen-17", titleClass: "text-[14px] font-bold" },
+]
 </script>
 
 <template>
 <section id="screen-03" class="screen x-polish" data-title="03 PC · 로그인 후 홈" style="position:relative;width:1440px;height:auto;background:var(--x-panel);color:var(--x-text)">
   <div class="flex h-16 items-center gap-2 px-6">
-    <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover"></a>
+    <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover" loading="eager" decoding="async"></a>
     <Button as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">스튜디오 ▾</Button>
     <Button as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">이미지 ▾</Button>
     <Button as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">영상 ▾</Button>
@@ -51,14 +89,14 @@ const sidebarOpen = ref(true)
       <Button as="a" href="#screen-10" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 생성</Button>
       <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">이미지 업스케일</Button>
       <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">배경 지우기</Button>
-      <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[11px] text-(--x-text)">옷 바꾸기</Button>
+      <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">옷 바꾸기</Button>
       <p class="px-2 pt-3 pb-1 x-aux">영상</p>
-      <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[11px] text-(--x-text)">영상 생성</Button>
+      <Button as="a" href="#screen-13" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">영상 생성</Button>
       <Button as="a" href="#screen-16" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">립싱크</Button>
       <p class="px-2 pt-3 pb-1 x-aux">오디오 · 커뮤니티</p>
       <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">오디오</Button>
       <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">커뮤니티</Button>
-      <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[11px] text-(--x-text)">전체 도구 보기</Button>
+      <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap text-[12px] text-(--x-text)">전체 도구 보기</Button>
       <div class="flex-1" />
       <Button variant="ghost" class="h-[37px] px-3 justify-start whitespace-nowrap x-aux" @click="sidebarOpen = false">« 메뉴 접기</Button>
     </aside>
@@ -66,7 +104,7 @@ const sidebarOpen = ref(true)
     <main class="min-w-0 flex-1 x-page-pc pt-10 pb-16">
       <div class="flex items-center gap-[16px]">
         <h1 class="x-h1">무엇을 만들까요?</h1>
-        <Button as="a" href="#screen-24" variant="outline" class="h-[29px] w-[130px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">▶ 사용법 따라 하기</Button>
+        <Button as="a" href="#screen-24" variant="outline" class="h-[29px] w-[130px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">▶ 사용법 따라 하기</Button>
       </div>
       <p class="x-subtitle mt-2">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
 
@@ -94,75 +132,41 @@ const sidebarOpen = ref(true)
         </Card></a>
       </div>
 
-      <div class="x-section-head mt-12">
-        <h2 class="x-h2">프로젝트 · 최근 에셋</h2>
-        <Button as="a" href="#screen-18" variant="outline" class="h-9 whitespace-nowrap border-(--x-border) bg-transparent px-4 text-[13px] font-medium text-(--x-text)">모두 보기 →</Button>
-      </div>
-      <div class="mt-5 flex flex-wrap gap-5">
-        <Card class="gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><p class="x-aux">인물</p><p class="mt-1 text-[14px] font-medium">아빠 <Pencil :size="13" aria-hidden="true" class="ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)" /></p><p class="mt-1 x-aux">안3 가족 SUV 광고 › 인물</p><div class="mt-3 flex flex-row flex-wrap items-center gap-1.5"><Button as="a" href="#screen-41" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 만들기</Button></div></CardContent></Card>
-        <Card class="gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><p class="x-aux">인물</p><p class="mt-1 text-[14px] font-medium">엄마 <Pencil :size="13" aria-hidden="true" class="ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)" /></p><p class="mt-1 x-aux">안3 가족 SUV 광고 › 인물</p><div class="mt-3 flex flex-row flex-wrap items-center gap-1.5"><Button as="a" href="#screen-41" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 만들기</Button></div></CardContent></Card>
-        <Card class="gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><p class="x-aux">인물</p><p class="mt-1 text-[14px] font-medium">아들 <Pencil :size="13" aria-hidden="true" class="ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)" /></p><p class="mt-1 x-aux">안3 가족 SUV 광고 › 인물</p><div class="mt-3 flex flex-row flex-wrap items-center gap-1.5"><Button as="a" href="#screen-41" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 만들기</Button></div></CardContent></Card>
-        <Card class="gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><p class="x-aux">인물</p><p class="mt-1 text-[14px] font-medium">아기 <Pencil :size="13" aria-hidden="true" class="ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)" /></p><p class="mt-1 x-aux">안3 가족 SUV 광고 › 인물</p><div class="mt-3 flex flex-row flex-wrap items-center gap-1.5"><Button as="a" href="#screen-41" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 만들기</Button></div></CardContent></Card>
-        <Card class="gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><p class="x-aux">배경</p><p class="mt-1 text-[12px] font-medium">집 앞 정면 <Pencil :size="13" aria-hidden="true" class="ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)" /></p><p class="mt-1 x-aux">안3 가족 SUV 광고 › 배경</p><div class="mt-3 flex flex-row flex-wrap items-center gap-1.5"><Button as="a" href="#screen-41" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 만들기</Button></div></CardContent></Card>
-        <Card class="gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><p class="x-aux">배경</p><p class="mt-1 text-[12px] font-medium">차 실내 전체 <Pencil :size="13" aria-hidden="true" class="ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)" /></p><p class="mt-1 x-aux">안3 가족 SUV 광고 › 배경</p><div class="mt-3 flex flex-row flex-wrap items-center gap-1.5"><Button as="a" href="#screen-41" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 만들기</Button></div></CardContent></Card>
-        <Card class="gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><p class="x-aux">배경</p><p class="mt-1 text-[12px] font-medium">차 실내 운전석 <Pencil :size="13" aria-hidden="true" class="ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)" /></p><p class="mt-1 x-aux">프로젝트 없음</p><div class="mt-3 flex flex-row flex-wrap items-center gap-1.5"><Button as="a" href="#screen-18" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">프로젝트로 옮기기</Button><Button as="a" href="#screen-41" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 만들기</Button></div></CardContent></Card>
-        <Card class="gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><p class="x-aux">소품</p><p class="mt-1 text-[12px] font-medium">아기 카시트·쪽쪽이 <Pencil :size="13" aria-hidden="true" class="ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)" /></p><p class="mt-1 x-aux">안3 가족 SUV 광고 › 소품</p><div class="mt-3 flex flex-row flex-wrap items-center gap-1.5"><Button as="a" href="#screen-41" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 만들기</Button></div></CardContent></Card>
-        <Card class="gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><p class="x-aux">배경</p><p class="mt-1 text-[11px] leading-snug font-medium">소금 사막 · 흩날리는 사진⁠(가로) <Pencil :size="13" aria-hidden="true" class="ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)" /></p><p class="mt-1 x-aux">Seedream 배너 › 배경</p><div class="mt-3 flex flex-row flex-wrap items-center gap-1.5"><Button as="a" href="#screen-41" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 만들기</Button></div></CardContent></Card>
-        <Card class="gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><p class="x-aux">배경</p><p class="mt-1 text-[11px] leading-snug font-medium">소금 사막 · 흩날리는 사진⁠(세로) <Pencil :size="13" aria-hidden="true" class="ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)" /></p><p class="mt-1 x-aux">Seedream 배너 › 배경</p><div class="mt-3 flex flex-row flex-wrap items-center gap-1.5"><Button as="a" href="#screen-41" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">Flex Board에 쓰기</Button><Button as="a" href="#screen-13" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">영상 만들기</Button></div></CardContent></Card>
-      </div>
+      <BlocksScreenSection title="프로젝트 · 최근 에셋" head-class="x-section-head mt-12">
+        <template #action>
+          <Button as="a" href="#screen-18" variant="outline" class="h-9 whitespace-nowrap border-(--x-border) bg-transparent px-4 text-[13px] font-medium text-(--x-text)">모두 보기 →</Button>
+        </template>
+      </BlocksScreenSection>
+      <BlocksAssetCardGrid :items="recentAssets" grid-class="mt-5 grid grid-cols-5 gap-4" card-class="gap-0 py-0 h-full w-full border-(--x-border) bg-(--x-card) text-(--x-text)" content-class="flex h-full flex-col p-3" actions-class="mt-auto flex flex-row flex-wrap items-center gap-1.5 pt-3" />
 
-      <div class="x-section-head mt-12">
-        <h2 class="x-h2">모든 컷을 연출하세요</h2>
-        <p class="x-aux">컷을 나누고, 동선을 리허설하고, 세트를 만든 뒤 영상으로 보냅니다.</p>
-      </div>
+      <BlocksScreenSection title="모든 컷을 연출하세요" description="컷을 나누고, 동선을 리허설하고, 세트를 만든 뒤 영상으로 보냅니다." head-class="x-section-head mt-12" />
       <div class="mt-5 grid grid-cols-3 gap-5">
         <a href="#screen-41" class="contents"><Card class="gap-0 py-0 border-(--x-border) bg-(--x-card) text-(--x-text)">
           <CardContent class="px-[16px] pt-[16px] pb-[16px]">
-            <ToolIcon tool="Flex Board" /><div class="flex items-center gap-2"><CardTitle class="text-[14px] text-(--x-text)">Flex Board</CardTitle><div class="flex-1" /><span class="text-[11px]">열기 →</span></div>
+            <ToolIcon tool="Flex Board" /><div class="flex items-center gap-2"><CardTitle class="text-[14px] text-(--x-text)">Flex Board</CardTitle><div class="flex-1" /><span class="text-[12px]">열기 →</span></div>
             <p class="mt-[4px] italic x-aux">시나리오 → 6~36컷 스토리보드</p>
           </CardContent>
         </Card></a>
         <a href="#screen-42" class="contents"><Card class="gap-0 py-0 border-(--x-border) bg-(--x-card) text-(--x-text)">
           <CardContent class="px-[16px] pt-[16px] pb-[16px]">
-            <ToolIcon tool="Blocking Board" /><div class="flex items-center gap-2"><CardTitle class="">Blocking Board</CardTitle><span class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">BETA</span><div class="flex-1" /><span class="text-[11px]">열기 →</span></div>
+            <ToolIcon tool="Blocking Board" /><div class="flex items-center gap-2"><CardTitle class="">Blocking Board</CardTitle><span class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">BETA</span><div class="flex-1" /><span class="text-[12px]">열기 →</span></div>
             <p class="mt-[4px] italic x-aux">동선을 그리고 3D로 미리 보기</p>
           </CardContent>
         </Card></a>
         <a href="#screen-09" class="contents"><Card class="gap-0 py-0 border-(--x-border) bg-(--x-card) text-(--x-text)">
           <CardContent class="px-[16px] pt-[16px] pb-[16px]">
-            <ToolIcon tool="Turn" /><div class="flex items-center gap-2"><CardTitle class="">Turn</CardTitle><span class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">신규</span><div class="flex-1" /><span class="text-[11px]">열기 →</span></div>
+            <ToolIcon tool="Turn" /><div class="flex items-center gap-2"><CardTitle class="">Turn</CardTitle><span class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">신규</span><div class="flex-1" /><span class="text-[12px]">열기 →</span></div>
             <p class="mt-[4px] italic x-aux">사진 한 장 → 360° 세트</p>
           </CardContent>
         </Card></a>
       </div>
 
-      <div class="x-section-head mt-12">
-        <h2 class="x-h2">더 많은 도구</h2>
-        <p class="x-aux">이미지·영상·오디오 도구 19개</p>
-        <div class="flex-1" />
-        <Button as="a" href="#screen-12" variant="outline" class="h-[33px] w-[120px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)">전체 도구 보기 →</Button>
-      </div>
-      <div class="mt-5 flex flex-wrap gap-5 pb-4">
-        <a href="#screen-10" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="이미지 생성" /><p class="mt-3 text-[14px] font-bold text-(--x-text-strong)">이미지 생성</p><p class="mt-1 italic x-aux">Seedream 5.5 · GPT Image 2 · Nano Banana 등</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="Director's Cut" /><p class="mt-3 text-[14px] font-bold text-(--x-text-strong)">Director's Cut</p><p class="mt-1 italic x-aux">그림체 + 대본 → 9컷 스토리보드</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="Art Director Pro" /><p class="mt-3 text-[14px] font-bold text-(--x-text-strong)">Art Director Pro</p><p class="mt-1 italic x-aux">이미지 1장에서 키프레임 6장</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="SceneSnap" /><p class="mt-3 text-[14px] font-bold text-(--x-text-strong)">SceneSnap</p><p class="mt-1 italic x-aux">모든 컷에서 같은 인물</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="YouTube Ref" /><p class="text-[13px] font-bold">YouTube Ref</p><p class="mt-1 italic x-aux">유튜브 영상의 느낌으로 스토리보드</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="Director's Sequence" /><p class="text-[13px] font-bold">Director's Sequence</p><p class="mt-1 italic x-aux">키프레임 + 줄거리 → 8장면</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="Face Swap" /><p class="text-[14px] font-bold">Face Swap</p><p class="mt-1 italic x-aux">원래 얼굴을 다른 얼굴로 정확히</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="Expression Transformer" /><p class="text-[13px] font-bold">Expression Transformer</p><p class="mt-1 italic x-aux">표정·시점·크기를 바꿔요</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="ClothSwap" /><p class="text-[14px] font-bold">ClothSwap</p><p class="mt-1 italic x-aux">옷 부분을 칠하면 참고 옷으로</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="이미지 업스케일" /><p class="mt-3 text-[14px] font-bold text-(--x-text-strong)">이미지 업스케일</p><p class="mt-1 italic x-aux">저화질 사진 → 4K (Topaz)</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="배경 지우기" /><p class="mt-3 text-[14px] font-bold text-(--x-text-strong)">배경 지우기</p><p class="mt-1 italic x-aux">인물만 남기고 배경은 투명하게</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="CineGrade · AI 색보정" /><p class="text-[11px] font-bold">CineGrade · AI 색보정</p><p class="mt-1 italic x-aux">영화 장면의 색을 AI가 그대로</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="Cinematic Image Blender" /><p class="text-[13px] font-bold">Cinematic Image Blender</p><p class="mt-1 italic x-aux">인물 + 배경 합치기</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="Auto Angle Generator" /><p class="text-[13px] font-bold">Auto Angle Generator</p><p class="mt-1 italic x-aux">이미지 1장에서 최대 34각도</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="SpinAngle" /><p class="text-[14px] font-bold">SpinAngle</p><p class="mt-1 italic x-aux">원 위에서 카메라 자리 고르기</p></CardContent></Card></a>
-        <a href="#screen-12" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="Arrow View" /><p class="text-[14px] font-bold">Arrow View</p><p class="mt-1 italic x-aux">화살표를 그리면 그 시점으로</p></CardContent></Card></a>
-        <a href="#screen-13" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="영상 생성" /><p class="mt-3 text-[14px] font-bold text-(--x-text-strong)">영상 생성</p><p class="mt-1 italic x-aux">Seedance 2.5 · Kling 4.0 · Veo 3.1 등</p></CardContent></Card></a>
-        <a href="#screen-16" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="Lip Sync" /><p class="text-[13px] font-bold">Lip Sync</p><p class="mt-1 italic x-aux">어떤 목소리에도 입 모양 맞추기</p></CardContent></Card></a>
-        <a href="#screen-17" class="contents"><Card class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)"><CardContent class="p-3"><ToolIcon tool="SeedAudio" /><p class="text-[14px] font-bold">SeedAudio</p><p class="mt-1 italic x-aux">스튜디오 · 보이스 · 드라마 · 템플릿</p></CardContent></Card></a>
-      </div>
+      <BlocksScreenSection title="더 많은 도구" description="이미지·영상·오디오 도구 19개" head-class="x-section-head mt-12">
+        <template #action>
+          <Button as="a" href="#screen-12" variant="outline" class="h-[33px] w-[120px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">전체 도구 보기 →</Button>
+        </template>
+      </BlocksScreenSection>
+      <BlocksToolCardGrid :items="moreTools" grid-class="mt-5 flex flex-wrap gap-5 pb-4" card-class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)" />
     </main>
   </div>
 </section>
