@@ -9,7 +9,7 @@
 import { computed, nextTick, ref, useId, watch } from 'vue'
 import {
   ArrowLeft, ArrowRight, Building2, Check, ChevronDown, CircleCheck, Clapperboard,
-  Clock, Crown, Ellipsis, Folder, FolderKanban, House, Image as ImageIcon, Info,
+  Clock, Crown, Ellipsis, Folder, Globe, FolderKanban, House, Image as ImageIcon, Info,
   Link2, Lock, Mail, Pencil, RotateCcw, Search, Send, Sparkles,
   Trash2, TriangleAlert, UserPlus, Users, Wallet, X,
 } from '@lucide/vue'
@@ -349,6 +349,7 @@ watch(previewRole, (value) => {
           <a :href="hrefs.mcp" class="ws-nav-link">MCP</a>
         </nav>
         <span class="flex-1" />
+        <a v-if="isPc" :href="hrefs.workspace ?? '#screen-45'" class="flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-(--x-border) bg-transparent px-3 text-[12px] font-bold text-(--x-text)" aria-label="언어 선택"><Globe :size="15" aria-hidden="true" />KO</a>
         <span class="flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card) px-3 text-[13px]">
           <Wallet :size="15" class="text-(--x-brand)" aria-hidden="true" />
           <span v-if="!isMo" class="text-(--x-text-2)">조직 잔액</span>

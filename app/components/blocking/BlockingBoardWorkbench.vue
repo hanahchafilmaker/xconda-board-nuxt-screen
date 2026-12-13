@@ -3,7 +3,7 @@
      프로토타입 토큰(var(--x-panel)·var(--x-brand)·Lucide)과 운영 bb-ui 토큰(컨트롤 28px·라운드 6·켜짐=노란 테두리)을 통일. -->
 <script setup>
 import { computed, onUnmounted, ref } from 'vue'
-import { Camera, Check, Clapperboard, Copy, Expand, Hand, House, Keyboard, Layers, Link2, Lock, Maximize, Menu, MousePointer2, Move, PanelLeft, PanelRight, Pause, Play, Plus, RotateCw, Scaling, ShieldCheck, SkipBack, SkipForward, SlidersHorizontal, StepBack, StepForward, Tag, Timer, Trash2, GraduationCap } from '@lucide/vue'
+import { Camera, Check, Globe, Clapperboard, Copy, Expand, Hand, House, Keyboard, Layers, Link2, Lock, Maximize, Menu, MousePointer2, Move, PanelLeft, PanelRight, Pause, Play, Plus, RotateCw, Scaling, ShieldCheck, SkipBack, SkipForward, SlidersHorizontal, StepBack, StepForward, Tag, Timer, Trash2, GraduationCap } from '@lucide/vue'
 import BbSidePanel from './BbSidePanel.vue'
 import BbInspector from './BbInspector.vue'
 import { toast } from 'vue-sonner'
@@ -321,6 +321,7 @@ const sheetTabs = [
           <a :href="href('45')" class="rounded-md px-2 py-1 text-[12px] text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)">Workspace</a>
           <a href="https://hub.xconda.ai" target="_blank" rel="noopener" class="rounded-md px-2 py-1 text-[12px] text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)">Hub</a>
           <a :href="href('43')" class="rounded-md px-2 py-1 text-[12px] text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)">MCP</a>
+          <a v-if="!isMo" :href="href('42')" class="flex items-center gap-1 rounded-md border border-(--x-border) px-2 py-1 text-[12px] font-bold text-(--x-text) hover:bg-(--x-chip)" aria-label="언어 선택"><Globe :size="14" aria-hidden="true" />KO</a>
         </nav>
         <span v-if="!isMo" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-(--x-border) bg-white/[0.025] px-2.5 py-1 text-[12px] text-(--x-text-3)"><i class="h-1.5 w-1.5 rounded-full bg-(--x-success)" aria-hidden="true" />자동 저장 · 폴더 미연결</span>
         <span v-if="!isMo && !isTa" class="max-w-[150px] shrink-0 truncate whitespace-nowrap text-[12px] text-(--x-text-3)">프로젝트 없음</span>

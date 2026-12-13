@@ -1,7 +1,7 @@
 <!-- 01 PC · S-00 랜딩(로그인 전) — Figma 1208_대표공지_VIVE_AI 1:3 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Hero prompt full text recovered from Figma screenshot (metadata truncates text names at 50 chars). Header 허브·워크스페이스·MCP 진입점 추가 (Cha 2026-12-12), 요금제 보기는 정책 제35조·별표2로 비노출 유지. Footer full text from Figma screenshot. -->
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { Image as ImageIcon, Pencil, Play, Sparkles } from '@lucide/vue'
+import { Globe, Image as ImageIcon, Pencil, Play, Sparkles } from '@lucide/vue'
 import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 import still1 from '~/assets/img/1208/99a350d1c061e6026e116f75e7c93a15164f651a.webp'
 import still2 from '~/assets/img/1208/140dad1b386b40821d359c9c9b679dba6affb8eb.webp'
@@ -51,7 +51,8 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
     <Button as="a" href="#screen-24" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">가이드</Button>
     <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">허브</Button>
     <Button as="a" href="#screen-43" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">MCP</Button>
-    <Button as="a" href="#screen-02" variant="outline" class="ml-2 h-8 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">로그인</Button>
+    <Button as="a" href="#screen-01" variant="outline" class="ml-2 h-8 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)" aria-label="언어 선택"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</Button>
+    <Button as="a" href="#screen-02" variant="outline" class="h-8 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">로그인</Button>
     <Button as="a" href="#screen-02" class="h-8 shrink-0 whitespace-nowrap bg-(--x-brand) px-3.5 text-[13px] font-semibold text-black hover:bg-(--x-brand)/90">가입하고 시작하기</Button>
   </header>
 

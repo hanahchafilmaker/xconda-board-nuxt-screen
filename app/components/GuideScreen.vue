@@ -45,7 +45,7 @@ function selectTool(slug: string) {
       </nav>
       <span class="guide-top-spacer" />
       <a :href="menuHref" class="guide-icon-btn" aria-label="메뉴"><Menu :size="24" aria-hidden="true" /></a>
-      <a :href="hubHref" target="_blank" rel="noopener" class="guide-globe" aria-label="허브"><Globe :size="22" aria-hidden="true" /></a>
+      <a :href="guideHref" class="guide-globe" aria-label="언어 선택"><Globe :size="18" aria-hidden="true" />KO</a>
       <a :href="loginHref" class="guide-login">로그인</a>
     </header>
 
@@ -131,7 +131,7 @@ function selectTool(slug: string) {
 .guide-mo .guide-top { flex-wrap:wrap; }
 .guide-mo .guide-nav { order:5; width:100%; margin:4px 0 0; }
 .guide-icon-btn { display:flex; width:44px; height:44px; flex-shrink:0; align-items:center; justify-content:center; color:var(--x-text); }
-.guide-globe { display:flex; width:48px; height:48px; flex-shrink:0; align-items:center; justify-content:center; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); }
+.guide-globe { display:flex; gap:5px; padding:0 12px; height:48px; font-size:13px; font-weight:700; text-decoration:none; flex-shrink:0; align-items:center; justify-content:center; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); }
 .guide-login { display:flex; height:48px; flex-shrink:0; align-items:center; padding:0 16px; white-space:nowrap; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); font-size:16px; font-weight:650; text-decoration:none; }
 .guide-tabs { display:flex; gap:8px; overflow-x:auto; padding:12px 16px 14px; border-bottom:1px solid var(--x-border); scrollbar-width:none; }
 .guide-tabs::-webkit-scrollbar { display:none; }

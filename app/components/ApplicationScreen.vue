@@ -8,7 +8,7 @@ import { toTypedSchema } from '@vee-validate/zod'
 import { z } from 'zod'
 import {
   ArrowLeft, Building2, Check, ChevronDown, CircleAlert, CircleCheck, ClipboardCheck,
-  Ellipsis, Folder, House, Image as ImageIcon, LoaderCircle, Mail, Phone, Play,
+  Ellipsis, Folder, Globe, House, Image as ImageIcon, LoaderCircle, Mail, Phone, Play,
   ShieldCheck, Sparkles, User, Users,
 } from '@lucide/vue'
 
@@ -226,7 +226,8 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
       <a :href="pricingHref" :class="navBtn">요금</a>
       <a :href="href(43)" :class="navBtn">MCP</a>
       <a :href="href(46)" aria-current="page" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 px-3 text-[12px] font-semibold text-(--x-brand) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이용 신청</a>
-      <a :href="href(5)" class="ml-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) text-[13px] text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="프로필 메뉴">J</a>
+      <a :href="href(46)" class="ml-1 flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-[12px] font-bold text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="언어 선택"><Globe :size="15" aria-hidden="true" />KO</a>
+      <a :href="href(5)" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) text-[13px] text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="프로필 메뉴">J</a>
     </header>
 
     <!-- 상단 바 (태블릿) -->

@@ -1,7 +1,7 @@
 <!-- 02 PC · 가입 창(가입 후 영상 만들기로) — Figma 1208_대표공지_VIVE_AI 1:107 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Signup shown as a static Card overlay (no Dialog state). Header 허브·워크스페이스·MCP 진입점 추가 (Cha 2026-12-12), 요금은 정책 제35조·별표2로 비노출 유지. -->
 <script setup>
 import { ref } from 'vue'
-import { Image as ImageIcon, Pencil, Play, Sparkles } from '@lucide/vue'
+import { Globe, Image as ImageIcon, Pencil, Play, Sparkles } from '@lucide/vue'
 import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 
 // 가입 창 모달: 피그마 화면의 내용이라 로드 시 표시 (기본 true, 닫기 시 false 유지).
@@ -25,7 +25,8 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
     <Button as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">Workspace</Button>
     <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">Hub</Button>
     <Button as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">MCP</Button>
-    <Button as="a" href="#screen-02" variant="outline" class="ml-2 h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3.5 text-[13px] text-(--x-text)">로그인</Button>
+    <Button as="a" href="#screen-02" variant="outline" class="ml-2 h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)" aria-label="언어 선택"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</Button>
+    <Button as="a" href="#screen-02" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3.5 text-[13px] text-(--x-text)">로그인</Button>
     <Button class="h-9 shrink-0 whitespace-nowrap bg-(--x-brand) px-4 text-[13px] font-semibold text-black hover:bg-(--x-brand)/90" @click="showSignup = true">가입하고 시작하기</Button>
   </div>
 

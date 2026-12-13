@@ -1,6 +1,7 @@
 <!-- MCP 화면(43 소개 · 44 연결 관리) 공용 상단 바. 기기별 해시 링크 규칙을 따른다. -->
 <script setup lang="ts">
 import { computed } from 'vue'
+import { Globe } from '@lucide/vue'
 
 const props = withDefaults(defineProps<{ device: 'pc' | 'ta' | 'mo'; current: 43 | 44; credit?: number }>(), { credit: 387 })
 const prefix = computed(() => (props.device === 'pc' ? '#screen-' : props.device === 'ta' ? '#screen-ta-' : '#mo-'))
@@ -36,6 +37,7 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
     </nav>
     <span v-else class="mcp-mo-title">MCP</span>
     <span class="mcp-spacer" />
+    <a :href="href(current)" class="mcp-lang" aria-label="언어 선택"><Globe :size="15" aria-hidden="true" />KO</a>
     <a :href="href(20)" class="mcp-credit" :aria-label="`잔여 크레딧 ${credit}, 요금제 보기`">
       <span class="mcp-credit-num">{{ credit }}</span><span>cr</span>
     </a>
@@ -65,6 +67,12 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
 .mcp-nav a.on { color: var(--x-brand); background: rgba(253, 203, 29, 0.1); }
 .mcp-mo-title { font-size: 16px; font-weight: 800; margin-left: 4px; white-space: nowrap; }
 .mcp-spacer { flex: 1; }
+.mcp-lang {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--x-border); border-radius: var(--x-radius-md); background: transparent;
+  color: var(--x-text); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.mcp-lang:hover { border-color: var(--x-border-strong); }
 .mcp-credit {
   display: inline-flex; align-items: center; gap: 3px; min-height: 44px; padding: 0 12px;
   border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); background: var(--x-card);
