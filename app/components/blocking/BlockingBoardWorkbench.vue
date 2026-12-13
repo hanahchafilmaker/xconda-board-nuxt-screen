@@ -6,6 +6,7 @@ import { computed, onUnmounted, ref } from 'vue'
 import { Camera, Check, Globe, Clapperboard, Copy, Expand, Hand, House, Keyboard, Layers, Link2, Lock, Maximize, Menu, MousePointer2, Move, PanelLeft, PanelRight, Pause, Play, Plus, RotateCw, Scaling, ShieldCheck, MoveVertical, Square, Circle, Paintbrush, Ruler, Eraser, Undo2, Redo2, WandSparkles, SkipBack, SkipForward, SlidersHorizontal, StepBack, StepForward, Tag, Timer, Trash2, GraduationCap } from '@lucide/vue'
 import BbSidePanel from './BbSidePanel.vue'
 import BbInspector from './BbInspector.vue'
+import BbExportPanel from './BbExportPanel.vue'
 import { toast } from 'vue-sonner'
 import { useFlexBlockingLink } from '~/composables/useFlexBlockingLink'
 import { buildPrototypeScene, validateBridgeScene } from '~/data/blender-bridge'
@@ -20,7 +21,14 @@ const href = (n) => props.device === 'ta' ? `#screen-ta-${n}` : props.device ===
 // ---- 상단바 메뉴 ----
 const openMenu = ref(null)
 const boardMode = ref('stage') // stage(3D 무대) | cut(CUT 감상) — 레포 워크플로 탭
-const promptOpen = ref(false) // ← 프롬프트: 공간 준비·장면 프롬프트 패널
+const promptOpen = ref(false)
+const exportOpen = ref(false) // 레포 내보내기 화면 (영문 프롬프트·MP4·ZIP)
+const promptStep = ref(1) // stepNav: 1 공간 준비 → 2 장면 프롬프트
+const roomName = ref('사무실')
+const roomW = ref(8)
+const roomD = ref(6)
+const roomH = ref(2.7)
+const spaceJson = ref('') // ← 프롬프트: 공간 준비·장면 프롬프트 패널
 const spaceChoice = ref('그려서 만들기')
 const spaceChoices = [
   { title: '그려서 만들기', desc: '그림판처럼 판을 잡고 문·벽·가구·도형을 콕콕 찍어요' },
@@ -44,7 +52,7 @@ const menus = computed(() => ({
       { label: '💾 저장' },
       { label: '🧊 Blender JSON 내보내기', run: exportBlender },
       { label: '🏠 씬 공간으로 저장' },
-      { label: '📤 내보내기 화면', href: href('13') },
+      { label: '📤 내보내기 화면', run: () => { exportOpen.value = true } },
       { label: '🐞 오류 보고 복사' },
       { label: '📜 오픈소스 고지' },
       { label: 'Blender 애드온 다운로드 (.zip)', run: downloadAddon },
@@ -296,6 +304,23 @@ async function importBlender(e) {
   bridgeDialog.value = true
 }
 
+function onPromptAction(e) {
+  const a = e.target.closest('[data-pact]')?.dataset.pact
+  if (!a) return
+  if (a === 'step1') promptStep.value = 1
+  else if (a === 'step2') promptStep.value = 2
+  else if (a === 'close') promptOpen.value = false
+  else if (a === 'make') { promptOpen.value = false; boardMode.value = 'stage'; toast.success('장면을 만들었어요') }
+  else if (a === 'example3') scenePrompt.value = '카페 / 민수, 지현, 사장님이 있다 / 0~3초: 민수가 일어난다 / 3~6초: 지현이 문 쪽을 본다 / 카메라 1대: 정면에서 촬영'
+  else if (a === 'json-example') spaceJson.value = '{"room": {"w": 8, "d": 6, "h": 2.7}}'
+  else if (a === 'draw') spaceChoice.value = '그려서 만들기'
+  else if (a.startsWith('room:')) { roomName.value = a.slice(5); toast.success(`${a.slice(5)} 예시로 채웠어요`) }
+  else if (a.startsWith('toast:')) toast(a.slice(6))
+  else if (a.startsWith('ok:')) toast.success(a.slice(3))
+  else if (a === 'export') exportOpen.value = true
+  else if (a === 'play') togglePlay()
+  else if (a === 'stop') playing.value = false
+}
 // ---- 모바일 바텀시트 ----
 const sheet = ref(null) // shoot | add | check | inspector
 const sheetTabs = [
@@ -313,7 +338,7 @@ const sheetTabs = [
       <div class="flex items-center gap-3 px-3.5" :class="isMo ? 'h-12 gap-1.5 px-2.5' : 'h-[50px]'">
         <a :href="href('03')" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" width="113" height="24" class="h-6 w-[113px] shrink-0 object-cover" :class="isMo ? 'h-4 w-[76px]' : ''"></a>
         <span v-if="!isMo" class="max-w-[150px] shrink-0 truncate whitespace-nowrap text-[13px] text-(--x-text-3)">엑스콘다 블로킹 보드</span>
-        <nav v-if="!isMo" class="flex shrink-0 items-center gap-1" aria-label="파일 메뉴">
+        <nav v-if="!isMo" class="flex shrink-0 items-center gap-1" aria-label="파일 메뉴" @click="onPromptAction">
           <div class="relative">
             <button type="button" class="flex h-9 items-center gap-1.5 rounded-lg border border-(--x-border) bg-white/[0.035] px-3 text-[12px] text-(--x-text) hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-haspopup="menu" :aria-expanded="openMenu === 'file'" title="불러오기 · 저장 · 내보내기를 한 메뉴에 모았습니다" @click="openMenu = openMenu === 'file' ? null : 'file'"><span>📂 파일</span><span class="text-[12px] text-(--x-text-3)">▼</span></button>
             <div v-if="openMenu === 'file'" role="menu" aria-label="파일" class="x-popover absolute left-0 top-full z-40 mt-1 max-h-[70vh] w-[280px] overflow-y-auto overflow-x-hidden rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) p-1 shadow-[0_12px_40px_rgba(0,0,0,0.55)]" @keydown="onMenuKeydown">
@@ -330,6 +355,7 @@ const sheetTabs = [
           <span class="mx-1 h-5 w-px shrink-0 bg-(--x-border)" aria-hidden="true" />
           <button type="button" class="flex h-9 items-center rounded-lg px-3 text-[12px] text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" title="실제 사진 위에서 같은 동선을 세밀하게 조정합니다" @click="toast('사진 동선은 사진 위에서 같은 동선을 조정하는 화면이에요')">📷 사진 동선</button>
           <button type="button" class="flex h-9 items-center rounded-lg px-3 text-[12px] text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" title="같은 씬의 여러 연출안을 이름 붙여 저장하고 비교합니다" @click="toast('연출안은 같은 씬을 이름 붙여 저장하고 비교해요')">🅰 연출안</button>
+          <button type="button" class="flex h-9 items-center rounded-lg px-3 text-[12px] text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" title="영문 프롬프트·MP4 동선 가이드·ZIP 내보내기" data-pact="export">📤 내보내기</button>
         </nav>
         <div class="flex-1" />
         <nav v-if="!isMo && !isTa" class="flex shrink-0 items-center gap-0.5" aria-label="주요 메뉴">
@@ -357,33 +383,91 @@ const sheetTabs = [
     </div>
     <button v-if="openMenu" type="button" aria-hidden="true" tabindex="-1" class="fixed inset-0 z-20 cursor-default bg-transparent" @click="openMenu = null" />
 
-    <!-- ===== 프롬프트 패널 (레포: 공간 준비 → 장면 프롬프트) ===== -->
+    <!-- ===== 프롬프트 패널 (레포 stepNav: 공간 준비 → 장면 프롬프트) ===== -->
     <div v-if="promptOpen" class="x-scrim absolute inset-0 z-40 flex items-start justify-center overflow-y-auto bg-black/60 p-4" @click.self="promptOpen = false">
-      <div role="dialog" aria-modal="true" aria-label="공간 준비와 장면 프롬프트" class="x-modal my-auto w-full max-w-[720px] rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) p-5 shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h2 class="m-0 text-[20px] font-bold">📐 공간 준비</h2>
-            <p class="m-0 mt-1 text-[13px] text-(--x-text-3)">장면이 벌어질 방을 준비해요. 네 가지 중 편한 방법을 고르세요.</p>
+      <div role="dialog" aria-modal="true" aria-label="공간 준비와 장면 프롬프트" @click="onPromptAction" class="x-modal my-auto w-full max-w-[720px] rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) p-5 shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
+        <nav class="mb-4 flex items-center gap-2 text-[13px]" aria-label="단계">
+          <button type="button" class="rounded-full px-3 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', promptStep === 1 ? 'bg-(--x-brand) text-black' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="promptStep === 1 ? 'step' : undefined" data-pact="step1">1 · 공간 준비</button>
+          <span aria-hidden="true" class="text-(--x-text-3)">→</span>
+          <button type="button" class="rounded-full px-3 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', promptStep === 2 ? 'bg-(--x-brand) text-black' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="promptStep === 2 ? 'step' : undefined" data-pact="step2">2 · 장면 프롬프트</button>
+          <div class="flex-1" />
+          <button type="button" aria-label="닫기" class="flex shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-pact="close">✕</button>
+        </nav>
+        <template v-if="promptStep === 1">
+          <h2 class="m-0 text-[20px] font-bold">📐 공간 준비</h2>
+          <p class="m-0 mt-1 text-[13px] text-(--x-text-3)">장면이 벌어질 방을 준비해요. 네 가지 중 편한 방법을 고르세요.</p>
+          <div class="mt-4 grid gap-2" :class="isMo ? 'grid-cols-1' : 'grid-cols-2'">
+            <button v-for="c in spaceChoices" :key="c.title" type="button" class="rounded-(--x-radius-md) border p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="spaceChoice === c.title ? 'border-(--x-brand) bg-(--x-brand)/10' : 'border-(--x-border) bg-(--x-panel) hover:bg-(--x-chip)'" :aria-pressed="spaceChoice === c.title" @click="spaceChoice = c.title">
+              <strong class="block text-[14px]">{{ c.title }}</strong>
+              <span class="mt-1 block text-[12px] leading-relaxed text-(--x-text-3)">{{ c.desc }}</span>
+            </button>
           </div>
-          <button type="button" aria-label="닫기" class="flex shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" @click="promptOpen = false">✕</button>
-        </div>
-        <div class="mt-4 grid gap-2" :class="isMo ? 'grid-cols-1' : 'grid-cols-2'">
-          <button v-for="c in spaceChoices" :key="c.title" type="button" class="rounded-(--x-radius-md) border p-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="spaceChoice === c.title ? 'border-(--x-brand) bg-(--x-brand)/10' : 'border-(--x-border) bg-(--x-panel) hover:bg-(--x-chip)'" :aria-pressed="spaceChoice === c.title" @click="spaceChoice = c.title">
-            <strong class="block text-[14px]">{{ c.title }}</strong>
-            <span class="mt-1 block text-[12px] leading-relaxed text-(--x-text-3)">{{ c.desc }}</span>
-          </button>
-        </div>
-        <h2 class="m-0 mt-6 text-[20px] font-bold">🎬 장면 프롬프트</h2>
-        <p class="m-0 mt-1 text-[13px] text-(--x-text-3)">장소, 인물과 시간에 따른 행동을 입력해 장면을 만들어 보세요.</p>
-        <label class="mt-3 block text-[12px] font-semibold" for="bb-scene-prompt">장면 프롬프트</label>
-        <textarea id="bb-scene-prompt" v-model="scenePrompt" rows="4" class="mt-1.5 w-full resize-y rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3 text-[13px] leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)" placeholder="예: 카페 / 민수가 앉아 있다 / 0~3초: 민수가 일어난다 / 카메라 1대: 민수를 정면에서 촬영" />
-        <p class="m-0 mt-2 text-[12px] leading-relaxed text-(--x-text-3)">쉽게 시작하려면 한 번에 한 장면, 카메라 한 대로 만들어 보세요. 시간에 따른 행동을 적어 주세요.</p>
-        <div class="mt-4 flex flex-wrap items-center gap-2">
-          <button type="button" class="rounded-md bg-(--x-brand) px-4 text-[13px] font-bold text-black hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" @click="promptOpen = false; boardMode = 'stage'; toast.success('장면을 만들었어요')">장면 만들기</button>
-          <span class="text-[12px] text-(--x-text-3)">⚠ 다시 배치하면 현재 장면은 새로 분석됩니다.</span>
-        </div>
+          <div v-if="spaceChoice === '도면 이미지 넣기'" class="mt-4 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3.5">
+            <p class="m-0 text-[13px] font-semibold">① 도면 이미지 넣기</p>
+            <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">도면·현장 사진을 고르면 아래 판에 밑그림으로 깔려요.</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-pact="toast:그림 고르기 — 목업이라 파일은 열지 않아요">🖼 그림 고르기</button>
+              <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-pact="toast:밑그림을 지웠어요">밑그림 지우기</button>
+            </div>
+          </div>
+          <div v-if="spaceChoice === 'JSON 코드로 넣기'" class="mt-4 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3.5">
+            <p class="m-0 text-[12px] leading-relaxed text-(--x-text-3)">공간 JSON(room · openings · furniture)을 붙여넣고 적용을 누르세요. 모양이 궁금하면 예시 넣기를 눌러 보세요.</p>
+            <label class="mt-2 block text-[12px] font-semibold" for="bb-space-json">공간 JSON</label>
+            <textarea id="bb-space-json" v-model="spaceJson" rows="3" class="mt-1.5 w-full resize-y rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) p-3 font-mono text-[12px] text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)" placeholder='{"room": {"w": 8, "d": 6}}' />
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" class="rounded-md bg-(--x-brand) px-3 text-[12px] font-bold text-black hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-pact="ok:공간 JSON을 적용했어요">적용</button>
+              <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-pact="json-example">예시 넣기</button>
+              <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-pact="toast:파일에서 열기 — 목업이라 파일은 열지 않아요">🏠 파일에서 열기</button>
+              <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-pact="draw">✏️ 그림으로 열기</button>
+            </div>
+          </div>
+          <div v-if="spaceChoice !== '건너뛰기'" class="mt-4 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3.5">
+            <p class="m-0 text-[12px] text-(--x-text-3)">가구를 고른 뒤 판을 누르면 놓여요 · 방 크기는 오른쪽 아래 노란 점을 끌어요</p>
+            <div class="mt-2 flex flex-wrap items-end gap-2 text-[12px]">
+              <label class="flex flex-col gap-1 font-semibold">방 이름<input v-model="roomName" class="w-28 rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-[13px] text-(--x-text) outline-none focus:border-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'"></label>
+              <label class="flex flex-col gap-1 font-semibold">크기<input v-model.number="roomW" type="number" min="1" class="w-16 rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-[13px] text-(--x-text) outline-none focus:border-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'"></label>
+              <span class="pb-2 text-(--x-text-3)">×</span>
+              <label class="flex flex-col gap-1 font-semibold">깊이 (m)<input v-model.number="roomD" type="number" min="1" class="w-16 rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-[13px] text-(--x-text) outline-none focus:border-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'"></label>
+              <label class="flex flex-col gap-1 font-semibold">높이 (m)<input v-model.number="roomH" type="number" min="1" step="0.1" class="w-16 rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-[13px] text-(--x-text) outline-none focus:border-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'"></label>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-pact="toast:돌리기 (R)">⟳ 돌리기 (R)</button>
+              <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-pact="toast:지우기 (Del)">🗑 지우기 (Del)</button>
+              <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-pact="toast:전부 비웠어요">전부 비우기</button>
+              <span class="flex items-center gap-1.5 text-[12px] text-(--x-text-3)">예시로 채우기…
+                <button v-for="ex in ['사무실', '카페', '거실']" :key="ex" type="button" class="rounded-full border border-(--x-border) px-2.5 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-7'" :data-pact="`room:${ex}`">{{ ex }}</button>
+              </span>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" class="rounded-md bg-(--x-brand) px-4 text-[13px] font-bold text-black hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" data-pact="step2">다음 · 프롬프트 입력 →</button>
+            <button v-if="spaceChoice !== '건너뛰기'" type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" data-pact="ok:이 공간을 적용했어요">이 공간 적용</button>
+          </div>
+        </template>
+        <template v-else>
+          <h2 class="m-0 text-[20px] font-bold">🎬 장면 프롬프트</h2>
+          <p class="m-0 mt-1 text-[13px] text-(--x-text-3)">장소, 인물과 시간에 따른 행동을 입력해 장면을 만들어 보세요.</p>
+          <div class="mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3.5 text-[12px] leading-relaxed text-(--x-text-3)">
+            <p class="m-0 font-semibold text-(--x-text)">입력 도움말</p>
+            <p class="m-0 mt-1">쉽게 시작하려면 한 번에 한 장면, 카메라 한 대로 만들어 보세요. 장소와 인물, 시간에 따른 행동, 카메라가 보는 모습을 적어 주세요.</p>
+            <p class="m-0 mt-1">예: 카페 / 민수가 앉아 있다 / 0~3초: 민수가 일어난다 / 카메라 1대: 민수를 정면에서 촬영</p>
+            <p class="m-0 mt-1">장면이 여러 개라면 하나씩 나누어 작업하세요. 필요하면 카메라를 더 추가할 수 있습니다.</p>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button type="button" class="rounded-full border border-(--x-brand) bg-(--x-brand)/10 px-3 text-[12px] font-bold text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-pact="example3">✓ 3명 장면 프롬프트</button>
+          </div>
+          <label class="mt-3 block text-[12px] font-semibold" for="bb-scene-prompt">장면 프롬프트</label>
+          <textarea id="bb-scene-prompt" v-model="scenePrompt" rows="4" class="mt-1.5 w-full resize-y rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3 text-[13px] leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)" placeholder="예: 카페 / 민수가 앉아 있다 / 0~3초: 민수가 일어난다 / 카메라 1대: 민수를 정면에서 촬영" />
+          <p class="m-0 mt-2 text-[12px] leading-relaxed text-(--x-text-3)">시간에 따른 행동을 적어 주세요.</p>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" data-pact="step1">← 공간 준비로 돌아가기</button>
+            <button type="button" class="rounded-md bg-(--x-brand) px-4 text-[13px] font-bold text-black hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" data-pact="make">장면 만들기</button>
+            <span class="text-[12px] text-(--x-text-3)">⚠ 다시 배치하면 현재 장면은 새로 분석됩니다. 기존 장면에 이어 붙이지 않습니다.</span>
+          </div>
+        </template>
       </div>
     </div>
+    <BbExportPanel v-if="exportOpen" :device="device" @close="exportOpen = false" />
 
     <!-- ===== 워크벤치 그리드 ===== -->
     <div class="relative flex min-h-0 flex-1">
@@ -513,7 +597,7 @@ const sheetTabs = [
     </div>
 
     <!-- ===== 타임라인 도크 ===== -->
-    <div v-if="toggles.timeline" class="shrink-0 border-t border-(--x-border) bg-(--x-panel) px-3 pb-2 pt-1.5" aria-label="타임라인">
+    <div v-if="toggles.timeline" @click="onPromptAction" class="shrink-0 border-t border-(--x-border) bg-(--x-panel) px-3 pb-2 pt-1.5" aria-label="타임라인">
       <div class="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" :class="isMo || isTa ? 'flex-nowrap [&>*]:shrink-0' : 'flex-wrap'">
         <div class="flex shrink-0 rounded-md border border-(--x-border) bg-(--x-card-muted) p-0.5" role="tablist" aria-label="타임라인 탭">
           <button type="button" role="tab" :aria-selected="dockTab === 'cuts'" class="flex items-center gap-1 rounded px-2 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctlH, dockTab === 'cuts' ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text-3)']" @click="dockTab = 'cuts'"><Clapperboard :size="13" />컷·액션</button>
@@ -534,10 +618,10 @@ const sheetTabs = [
         <label v-if="!isMo" class="flex shrink-0 items-center gap-1 text-[12px] text-(--x-text-3)">무빙 곡선
           <select v-model="moveCurve" aria-label="무빙 곡선" class="rounded-md border border-(--x-border) bg-(--x-card-muted) px-1 text-[12px] text-(--x-text)" :class="ctlH"><option v-for="c in ['등속', '가감속', '감속 착지']" :key="c">{{ c }}</option></select>
         </label>
-        <button v-if="!isMo" type="button" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" @click="toast.success('빈 구간에 Gap 컷을 자동으로 맞췄어요')"><WandSparkles :size="13" />Gap 컷 자동 매핑</button>
+        <button v-if="!isMo" type="button" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" data-pact="ok:빈 구간에 Gap 컷을 자동으로 맞췄어요"><WandSparkles :size="13" />Gap 컷 자동 매핑</button>
         <div class="flex-1" />
         <button type="button" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" @click="addCut(false)"><Plus :size="13" />추가</button>
-        <button type="button" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" @click="toast.success('선택한 컷에 이벤트를 추가했어요')"><Plus :size="13" />이벤트</button>
+        <button type="button" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" data-pact="ok:선택한 컷에 이벤트를 추가했어요"><Plus :size="13" />이벤트</button>
         <button type="button" aria-label="컷 복사" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" @click="addCut(true)"><Copy :size="13" /><span v-if="!isMo">복사</span></button>
         <button type="button" aria-label="컷 삭제" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" @click="deleteCut"><Trash2 :size="13" /><span v-if="!isMo">삭제</span></button>
         <a v-if="!isMo" :href="href('13')" class="h-7 whitespace-nowrap rounded-md bg-(--x-brand) px-3 text-[12px] font-bold text-black hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">영상으로 보내기</a>
@@ -554,7 +638,16 @@ const sheetTabs = [
           <div class="flex items-center gap-2"><span class="w-14 shrink-0 text-(--x-text-3)">주인공 A</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-[8%] top-0 h-full w-[34%] rounded bg-(--x-track-actor)" /></div></div>
           <div class="flex items-center gap-2"><span class="w-14 shrink-0 text-(--x-text-3)">상대 B</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-[16%] top-0 h-full w-[30%] rounded bg-(--x-warning)" /></div></div>
         </div>
-        <div v-else class="mt-1 flex items-center gap-2 text-[12px]"><span class="w-14 shrink-0 text-(--x-text-3)">마스터</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-0 top-0 h-full w-full rounded bg-(--x-border)" /></div><span class="shrink-0 text-(--x-text-3)">30초</span></div>
+        <div v-else class="mt-1 flex flex-col gap-1 text-[12px]">
+          <div class="flex flex-wrap items-center gap-2" @click="onPromptAction"><span class="w-14 shrink-0 font-semibold">🎬 카메라 키</span>
+            <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" data-pact="ok:카메라 키를 추가했어요">◆ 키 추가</button>
+            <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" data-pact="play">▶ 시작</button>
+            <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" data-pact="stop">■ 멈춤</button>
+            <span class="text-(--x-text-3)">가감속 · {{ moveCurve }}</span>
+          </div>
+          <div class="flex items-center gap-2"><span class="w-14 shrink-0 text-(--x-text-3)">⏱ 타이밍</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-[10%] top-0 h-full w-[25%] rounded bg-(--x-track-camera)" /><span class="absolute left-[45%] top-0 h-full w-[20%] rounded bg-(--x-track-actor)" /></div><span class="shrink-0 text-(--x-text-3)">🎞 모션 클립</span></div>
+          <div class="flex items-center gap-2"><span class="w-14 shrink-0 text-(--x-text-3)">💬 대사</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-[18%] top-0 h-full w-[22%] rounded bg-(--x-warning)" /></div><span class="hidden shrink-0 text-(--x-text-3) min-[900px]:inline">더블클릭: 클립 시작점·대사 추가 · 드래그: 시간 조정 · 우클릭: 삭제</span></div>
+          <div class="flex items-center gap-2"><span class="w-14 shrink-0 text-(--x-text-3)">마스터</span><div class="relative h-3.5 flex-1 rounded bg-(--x-card-muted)"><span class="absolute left-0 top-0 h-full w-full rounded bg-(--x-border)" /></div><span class="shrink-0 text-(--x-text-3)">30초</span></div></div>
         <span aria-hidden="true" class="pointer-events-none absolute -top-0.5 bottom-0 w-0.5 bg-(--x-brand)" :style="{ left: `calc(64px + (100% - 64px) * ${playhead / 100})` }" />
       </div>
     </div>

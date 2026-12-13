@@ -110,12 +110,12 @@ const viewModes = [
     </VueDraggableNext>
     <div class="mt-4 border-t border-(--x-border) pt-3">
       <div class="flex flex-wrap items-center gap-2">
-        <Button as="a" href="#screen-ta-41" variant="outline" class="h-[36px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)"><Sparkles :size="13" /> 프롬프트 자동 보정</Button>
+        <Button as="a" href="#screen-ta-41" variant="outline" class="h-[36px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)"><Sparkles :size="13" /> 프롬프트 자동 보정</Button>
         <span class="flex items-center gap-1.5 text-[12px] text-(--x-text-soft)"><span class="flex h-5 w-9 items-center rounded-full bg-(--x-brand) px-0.5"><span class="ml-auto h-4 w-4 rounded-full bg-black" /></span>연속성 참조</span>
         <div class="flex-1" />
         <span class="text-[12px] text-(--x-text-3)">장면 패키지 총 {{ scenePackage.totalSec }}초 · 컷 {{ scenePackage.items.length }}개<span v-if="projectLink"> · 프로젝트 연결됨</span></span> <EditCommandBar @command="onVoiceCommand" />
-        <Button as="a" href="#screen-ta-42" @click="sendToBlocking" variant="outline" class="h-[36px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">Blocking Board로 보내기</Button>
-        <Button as="a" href="#screen-ta-13" class="h-[36px] whitespace-nowrap bg-(--x-brand) px-4 text-[12px] font-bold text-black hover:bg-(--x-brand)/90">영상으로 보내기</Button>
+        <Button as="a" href="#screen-ta-42" @click="sendToBlocking" variant="outline" class="h-[36px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">Blocking Board로 보내기</Button>
+        <Button as="a" href="#screen-ta-13" class="h-[36px] shrink-0 whitespace-nowrap bg-(--x-brand) px-4 text-[12px] font-bold text-black hover:bg-(--x-brand)/90">영상으로 보내기</Button>
       </div>
     </div>
   </main>

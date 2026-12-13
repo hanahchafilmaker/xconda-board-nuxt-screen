@@ -60,9 +60,10 @@ const continuity = ref(true)
 <button type="button" :aria-pressed="continuity" class="flex items-center gap-1.5 text-[12px] text-(--x-text-soft)" @click="continuity = !continuity"><span class="flex h-5 w-9 items-center rounded-full px-0.5 transition-colors" :class="continuity ? 'bg-(--x-brand)' : 'bg-(--x-border)'"><span class="h-4 w-4 rounded-full transition-transform" :class="continuity ? 'translate-x-4 bg-black' : 'translate-x-0 bg-(--x-text)'" /></span>연속성 참조</button>
 </div>
 <div class="mt-3 flex flex-wrap items-center gap-2">
-<span class="min-w-0 flex-1 basis-full text-[12px] text-(--x-text-3)">장면 패키지 총 {{ scenePackage.totalSec }}초 · 컷 {{ scenePackage.items.length }}개<span v-if="projectLink"> · 프로젝트 연결됨</span></span> <EditCommandBar @command="onVoiceCommand" />
-        <Button as="a" href="#mo-42" @click="sendToBlocking" variant="outline" class="h-[44px] flex-1 whitespace-nowrap border-(--x-border) bg-transparent text-[13px] text-(--x-text)">Blocking Board로 보내기</Button>
-<Button as="a" href="#mo-06" class="h-[44px] flex-1 whitespace-nowrap bg-(--x-brand) text-[13px] font-bold text-black hover:bg-(--x-brand)/90">영상으로 보내기</Button>
+<span class="min-w-0 flex-1 basis-full text-[12px] text-(--x-text-3)">장면 패키지 총 {{ scenePackage.totalSec }}초 · 컷 {{ scenePackage.items.length }}개<span v-if="projectLink"> · 프로젝트 연결됨</span></span>
+<div class="min-w-0 basis-full"><EditCommandBar @command="onVoiceCommand" /></div>
+        <Button as="a" href="#mo-42" @click="sendToBlocking" variant="outline" class="h-[44px] min-w-0 flex-1 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">Blocking Board로 보내기</Button>
+<Button as="a" href="#mo-06" class="h-[44px] min-w-0 flex-1 whitespace-nowrap bg-(--x-brand) px-2 text-[12px] font-bold text-black hover:bg-(--x-brand)/90">영상으로 보내기</Button>
 </div>
 </main>
 <nav class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 py-[8px]">
