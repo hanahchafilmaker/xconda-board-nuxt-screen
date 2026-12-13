@@ -254,3 +254,17 @@
   .vibe-spin { animation-duration: 2.4s; }
   .vibe-pixel-grid i, .vibe-stream-cursor { animation: none; opacity: 0.8; }
 }
+
+/* 프롬프트 작성 카드: 스킬 규칙 + 미리보기 */
+.vibe-prompt-card { border-color: var(--x-border-strong); }
+.vibe-skill-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--x-brand); border: 1px solid var(--x-brand); border-radius: var(--x-radius-pill); padding: 3px 8px; }
+.vibe-prompt-blocks { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 10px; padding: 0; }
+.vibe-prompt-blocks li { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--x-text-soft); background: var(--x-panel); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 3px 8px; }
+.vibe-prompt-blocks li svg { color: var(--x-brand); }
+.vibe-prompt-preview { background: var(--x-panel); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 10px 12px; }
+.vibe-prompt-preview p { margin: 0 0 6px; font-size: 12px; line-height: 1.55; color: var(--x-text-soft); }
+.vibe-prompt-preview p:last-child { margin-bottom: 0; }
+.vibe-prompt-preview strong { color: var(--x-text); margin-right: 8px; }
+.vibe-prompt-edit { width: 100%; box-sizing: border-box; background: var(--x-panel); border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-md); color: var(--x-text); font-size: 12px; line-height: 1.6; padding: 10px 12px; resize: vertical; }
+.vibe-skill-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: 0; color: var(--x-text-soft); font-size: 12px; font-weight: 700; padding: 10px 0 2px; cursor: pointer; }
+.vibe-skill-rules { margin: 6px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.7; color: var(--x-text-soft); }

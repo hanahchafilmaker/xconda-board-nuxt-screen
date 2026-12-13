@@ -1,4 +1,4 @@
-<!-- Vibe AI 에이전트 패널 ('AI 제작 맡기기' 진입점이 여는 실행 패널).
+<!-- Vibe AI 에이전트 패널 ('AI제작 맡기기' 진입점이 여는 실행 패널).
      /1208 핸드오프 뷰어와 /service 프로토타입이 공유한다.
      에이전트 흐름: 요청 → 계획(도구 호출 로그) → 견적(유효 10분) → 승인 시 차감 →
      생성 중(중지·방향 수정 가능) → 완료(라이브러리 저장) / 실패 시 환불 후 재시도 (결정 68). 중지하면 남은 작업만 취소되고 환불은 약속하지 않는다.
@@ -24,7 +24,7 @@
           <div class="vibe-head">
             <div class="vibe-title">
               <span class="vibe-title-icon"><XcondaLogoMark :size="17" animated :loading="stage === 'planning' || stage === 'running'" /></span>
-              <span>AI 제작 맡기기</span>
+              <span>AI제작 맡기기</span>
               <span class="vibe-conn"><i class="vibe-dot" />에이전트 연결됨</span>
             </div>
             <div class="vibe-head-btns">
@@ -62,12 +62,12 @@
               <div class="vibe-chips"><span>선택 컷 1개</span><span v-if="attachedRefs.length"><span>레퍼런스</span> <span>{{ attachedRefs.length }}</span><span>개</span></span><span v-else>레퍼런스 없음</span><span>16:9 · 8초</span></div>
             </div>
 
-            <!-- 진행 단계 스테퍼: 계획 → 견적 → 승인 → 생성 중 → 완료 -->
+            <!-- 진행 단계 스테퍼: 계획 → 프롬프트 → 견적 → 승인 → 생성 중 → 완료 -->
             <ol v-if="stage !== 'idle'" class="vibe-stepper" aria-label="에이전트 진행 단계">
               <li
                 v-for="(s, i) in stepDefs"
                 :key="s.key"
-                :class="{ done: stepIndex > i, current: stepIndex === i, failed: (stage === 'failed' || stage === 'stopped') && i === 3 }"
+                :class="{ done: stepIndex > i, current: stepIndex === i, failed: (stage === 'failed' || stage === 'stopped') && i === 4 }"
                 :aria-current="stepIndex === i ? 'step' : undefined"
               >
                 <span class="vibe-step-dot">
@@ -175,6 +175,44 @@
                 </div>
               </div>
               </template>
+            </section>
+
+
+            <!-- 프롬프트 작성: 스킬 규칙 적용 + 생성 프롬프트 미리보기 -->
+            <section v-if="showPromptCard" class="vibe-card vibe-prompt-card" aria-label="생성 프롬프트">
+              <div class="vibe-card-head">
+                <p class="vibe-card-title">생성 프롬프트</p>
+                <span class="vibe-skill-badge"><Sparkles :size="12" /><span>스킬 규칙 적용</span></span>
+              </div>
+              <p class="vibe-card-desc">요청을 스킬 규칙에 맞춰 생성 프롬프트로 정리했어요. 승인 전에 확인하고 고칠 수 있어요.</p>
+              <ul class="vibe-prompt-blocks" aria-label="프롬프트 블록 점검">
+                <li v-for="b in PROMPT_BLOCKS" :key="b"><Check :size="12" /><span>{{ b }}</span></li>
+              </ul>
+              <div v-if="!promptEditing" class="vibe-prompt-preview">
+                <p v-for="(line, i) in promptLines" :key="i"><strong>{{ line.label }}</strong><span>{{ line.text }}</span></p>
+              </div>
+              <textarea
+                v-else
+                v-model="promptDraft"
+                class="vibe-prompt-edit"
+                rows="7"
+                aria-label="생성 프롬프트 수정"
+              />
+              <button type="button" class="vibe-skill-toggle" :aria-expanded="skillOpen" @click="skillOpen = !skillOpen">
+                <span>적용된 스킬 규칙</span>
+                <ChevronDown :size="14" class="vibe-tool-chevron" :class="{ open: skillOpen }" />
+              </button>
+              <ul v-if="skillOpen" class="vibe-skill-rules">
+                <li v-for="r in SKILL_RULES" :key="r"><span>{{ r }}</span></li>
+              </ul>
+              <div class="vibe-actions">
+                <button type="button" class="vibe-btn ghost" @click="copyPrompt">프롬프트 복사</button>
+                <button v-if="!promptEditing" type="button" class="vibe-btn ghost" @click="startPromptEdit">직접 고치기</button>
+                <template v-else>
+                  <button type="button" class="vibe-btn ghost" @click="promptEditing = false">취소</button>
+                  <button type="button" class="vibe-btn primary" @click="applyPromptEdit">수정 반영</button>
+                </template>
+              </div>
             </section>
 
             <!-- 견적 카드 (Approval Card 패턴) -->
@@ -386,7 +424,7 @@ import { createLibraryCatalog, type LibraryAsset } from '~/data/library-assets'
 import ResultVideoPlayer from '~/components/ResultVideoPlayer.vue'
 import { parseVoiceCommand, VOICE_COMMAND_HELP } from '~/composables/useVoiceCommands'
 import { toast } from 'vue-sonner'
-import { COMMANDS, CREATE_EXAMPLES, MODEL_OPTIONS, QUESTION_EXAMPLES, QUOTE_CREDIT, QUOTE_TTL } from '~/data/vibe-panel'
+import { COMMANDS, CREATE_EXAMPLES, MODEL_OPTIONS, PROMPT_BLOCKS, QUESTION_EXAMPLES, QUOTE_CREDIT, QUOTE_TTL, SKILL_RULES } from '~/data/vibe-panel'
 
 const props = defineProps<{ open: boolean; context: string; initialMode?: 'question' | 'create'; openNonce?: number }>()
 const emit = defineEmits<{ close: []; navigate: [screen: number] }>()
@@ -476,6 +514,7 @@ const inputRef = ref<HTMLInputElement | null>(null)
 
 const stepDefs = [
   { key: 'plan', label: '계획' },
+  { key: 'prompt', label: '프롬프트' },
   { key: 'quote', label: '견적' },
   { key: 'approve', label: '승인' },
   { key: 'generate', label: '생성 중' },
@@ -483,13 +522,58 @@ const stepDefs = [
 ]
 const stepIndex = computed(() => {
   switch (stage.value) {
-    case 'planning': return 0
-    case 'quote': case 'expired': return 1
-    case 'running': case 'failed': case 'stopped': return 3
-    case 'done': return 4
+    case 'planning': return promptTool.value && promptTool.value.status !== 'wait' ? 1 : 0
+    case 'quote': case 'expired': return 2
+    case 'running': case 'failed': case 'stopped': return 4
+    case 'done': return 5
     default: return -1
   }
 })
+
+
+// ---- 프롬프트 작성 (스킬 규칙 적용 미리보기) ----
+const skillOpen = ref(false)
+const promptEditing = ref(false)
+const promptDraft = ref('')
+const promptOverride = ref('')
+const promptTool = computed(() => tools.value.find(t => t.id === 'prompt'))
+const showPromptCard = computed(() =>
+  (stage.value === 'planning' && !!promptTool.value && promptTool.value.status !== 'wait')
+  || ['quote', 'expired', 'running', 'done', 'failed', 'stopped'].includes(stage.value))
+const promptLines = computed(() => {
+  if (promptOverride.value) return promptOverride.value.split('\n').filter(Boolean).map(text => ({ label: '', text }))
+  const refs = attachedRefs.value.length
+    ? attachedRefs.value.map((r, i) => `${refTag(r, i)} ${r.name}`).join(', ')
+    : '레퍼런스 없음'
+  return [
+    { label: '씬', text: requestText.value || '요청 장면' },
+    { label: '레퍼런스', text: refs },
+    { label: '카메라', text: '미디엄샷, 천천히 줌인' },
+    { label: '움직임', text: '인물 동작은 자연스럽게 이어지고, 배경은 고정' },
+    { label: '상태 유지', text: '의상·소품·조명은 처음 상태 그대로 유지' },
+  ]
+})
+const promptText = computed(() => promptLines.value.map(l => (l.label ? `${l.label}: ${l.text}` : l.text)).join('\n'))
+function startPromptEdit() {
+  promptDraft.value = promptText.value
+  promptEditing.value = true
+}
+function applyPromptEdit() {
+  promptOverride.value = promptDraft.value.trim()
+  promptEditing.value = false
+  const t = promptTool.value
+  if (t) t.detail = '직접 고친 프롬프트를 반영했어요.'
+  toast('프롬프트 수정을 반영했어요.')
+  scrollToBottom()
+}
+async function copyPrompt() {
+  try {
+    await navigator.clipboard.writeText(promptText.value)
+    toast('프롬프트를 복사했어요.')
+  } catch {
+    toast('복사에 실패했어요. 직접 선택해 복사해 주세요.')
+  }
+}
 
 const quoteClock = computed(() => {
   const m = Math.floor(quoteLeft.value / 60)
@@ -560,6 +644,10 @@ function resetPanel() {
   followUps.value = []
   streamingAnswer.value = false
   commandOpen.value = false
+  skillOpen.value = false
+  promptEditing.value = false
+  promptDraft.value = ''
+  promptOverride.value = ''
   thinkingOpen.value = true
   elapsedMs.value = 0
 }
@@ -758,7 +846,7 @@ function planTools(): ToolEntry[] {
     { id: 'context', title: '화면 맥락 확인', detail: attachedRefs.value.length ? `현재 화면의 선택 컷 1개와 첨부한 레퍼런스 ${attachedRefs.value.length}개를 읽었어요.` : '현재 화면의 선택 컷 1개를 읽었어요. 첨부한 레퍼런스는 없어요.', status: 'wait', expanded: false },
     { id: 'model', title: '모델 선택 · Seedance 2.5', detail: '8초 · 16:9 · 720p 조건에 맞는 모델을 골랐어요. 레퍼런스 유지가 가능해요.', status: 'wait', expanded: false },
     { id: 'reference', title: '레퍼런스 연결', detail: attachedRefs.value.length ? attachedRefs.value.map((r, i) => `${refTag(r, i)} ${r.name}`).join(' · ') + ' 순서로 작업에 연결했어요.' : '첨부된 레퍼런스가 없어 프롬프트만으로 생성해요. 아래 첨부 버튼으로 넣을 수 있어요.', status: 'wait', expanded: false },
-    { id: 'prompt', title: '프롬프트 작성', detail: '장면 설명과 카메라 움직임(천천히 줌인)을 생성 프롬프트로 정리했어요.', status: 'wait', expanded: false },
+    { id: 'prompt', title: '프롬프트 작성', detail: '스킬 규칙(블록 구조·참조 태그·화각·상태 유지)에 맞춰 생성 프롬프트로 정리했어요. 아래 카드에서 확인할 수 있어요.', status: 'wait', expanded: false },
     { id: 'estimate', title: '견적 계산', detail: '초당 92크레딧 × 8초로 계산했어요. 승인 전에는 차감되지 않아요.', status: 'wait', expanded: true },
   ]
 }

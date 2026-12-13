@@ -10,3 +10,14 @@ export const COMMANDS = [
 ]
 export const CREATE_EXAMPLES = ['이 장면으로 8초 영상 만들어줘', '컷 3개로 나눠 스토리보드 만들어줘']
 export const QUESTION_EXAMPLES = ['Seedance 2.5로 10초 만들면 크레딧 얼마예요?', '실패하면 크레딧은 어떻게 돼요?']
+
+// 프롬프트 작성 스킬 규칙 (Blocking to Seedance 스킬 기준 표시용)
+export const PROMPT_BLOCKS = ['씬 컨텍스트', '인물·의상 고정', '카메라 화각', '움직임', '대사', '상태 유지']
+export const SKILL_RULES = [
+  '블록 구조로 나눠 작성해요',
+  '레퍼런스는 @Image·@Video 태그로 참조해요',
+  '카메라 화각을 단계로 지정해요',
+  '대사는 1초당 4음절로 맞춰요',
+  '클로즈업에서는 손동작을 넣지 않아요',
+  '의상·소품·조명은 상태 유지로 고정해요',
+]
