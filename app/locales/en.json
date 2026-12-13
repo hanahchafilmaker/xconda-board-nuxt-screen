@@ -3128,5 +3128,8 @@
   "프롬프트를 복사했어요.": "Prompt copied.",
   "복사에 실패했어요. 직접 선택해 복사해 주세요.": "Copy failed. Select and copy it manually.",
   "스킬 규칙(블록 구조·참조 태그·화각·상태 유지)에 맞춰 생성 프롬프트로 정리했어요. 아래 카드에서 확인할 수 있어요.": "Turned into a generation prompt using the skill rules (blocks, reference tags, camera angle, state lock). See the card below.",
-  "직접 고친 프롬프트를 반영했어요.": "Your edited prompt was applied."
+  "직접 고친 프롬프트를 반영했어요.": "Your edited prompt was applied.",
+  "프롬프트 쓰기": "Write prompt",
+  "스킬 규칙대로 생성 프롬프트를 써요": "Writes a generation prompt using the skill rules",
+  "이 장면으로 프롬프트 써줘": "Write a prompt for this scene"
 }

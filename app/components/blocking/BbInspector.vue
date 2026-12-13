@@ -4,6 +4,7 @@
 import { computed } from 'vue'
 import { ArrowLeft, Check, Link2, Sparkles } from '@lucide/vue'
 import { useFlexBlockingLink } from '~/composables/useFlexBlockingLink'
+import { toast } from 'vue-sonner'
 
 const props = defineProps({
   device: { type: String, default: 'pc' },
@@ -81,10 +82,10 @@ function confirmBlocking() {
     </section>
 
     <!-- AI 단가 -->
-    <section class="border-t border-(--x-border) pt-3" aria-label="AI로 장면 만들기">
-      <p class="m-0 flex items-center gap-1.5 text-[13px] font-bold text-(--x-text)"><Sparkles :size="13" class="text-(--x-brand)" />AI로 장면 만들기</p>
+    <section class="border-t border-(--x-border) pt-3" aria-label="AI 제작 맡기기">
+      <p class="m-0 flex items-center gap-1.5 text-[13px] font-bold text-(--x-text)"><Sparkles :size="13" class="text-(--x-brand)" />AI 제작 맡기기</p>
       <div class="mt-2 flex flex-col gap-1">
-        <button v-for="item in aiPrices" :key="item.label" type="button" class="flex items-center justify-between rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="touch ? 'h-11' : 'h-8'"><span>{{ item.label }}</span><span class="font-semibold text-(--x-brand)">{{ item.price }}</span></button>
+        <button v-for="item in aiPrices" :key="item.label" type="button" @click="toast(`${item.label} ${item.price} — AI 제작을 맡겼어요`)" class="flex items-center justify-between rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="touch ? 'h-11' : 'h-8'"><span>{{ item.label }}</span><span class="font-semibold text-(--x-brand)">{{ item.price }}</span></button>
       </div>
       <p class="m-0 mt-2 text-[12px] leading-snug text-(--x-text-3)">2027년 1월 31일부터 차감돼요. 그전까지는 무료예요</p>
       <p class="m-0 mt-1 text-[12px] leading-snug text-(--x-text-3)">실패하면 크레딧은 자동으로 돌아와요</p>

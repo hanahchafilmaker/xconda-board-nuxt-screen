@@ -483,6 +483,7 @@ function runCommand(id: string) {
   commandOpen.value = false
   if (id === 'video') submitRequest(CREATE_EXAMPLES[0])
   else if (id === 'storyboard') submitRequest(CREATE_EXAMPLES[1])
+  else if (id === 'prompt') submitRequest(CREATE_EXAMPLES[2])
   else if (id === 'question') { setMode('question'); inputRef.value?.focus() }
   else if (id === 'reference') openLibrarySheet()
 }

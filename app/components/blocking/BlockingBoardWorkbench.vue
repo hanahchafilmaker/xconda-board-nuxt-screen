@@ -3,7 +3,7 @@
      프로토타입 토큰(var(--x-panel)·var(--x-brand)·Lucide)과 운영 bb-ui 토큰(컨트롤 28px·라운드 6·켜짐=노란 테두리)을 통일. -->
 <script setup>
 import { computed, onUnmounted, ref } from 'vue'
-import { Camera, Check, Globe, Clapperboard, Copy, Expand, Hand, House, Keyboard, Layers, Link2, Lock, Maximize, Menu, MousePointer2, Move, PanelLeft, PanelRight, Pause, Play, Plus, RotateCw, Scaling, ShieldCheck, SkipBack, SkipForward, SlidersHorizontal, StepBack, StepForward, Tag, Timer, Trash2, GraduationCap } from '@lucide/vue'
+import { Camera, Check, Globe, Clapperboard, Copy, Expand, Hand, House, Keyboard, Layers, Link2, Lock, Maximize, Menu, MousePointer2, Move, PanelLeft, PanelRight, Pause, Play, Plus, RotateCw, Scaling, ShieldCheck, MoveVertical, Square, Circle, Paintbrush, Ruler, Eraser, Undo2, Redo2, WandSparkles, SkipBack, SkipForward, SlidersHorizontal, StepBack, StepForward, Tag, Timer, Trash2, GraduationCap } from '@lucide/vue'
 import BbSidePanel from './BbSidePanel.vue'
 import BbInspector from './BbInspector.vue'
 import { toast } from 'vue-sonner'
@@ -105,7 +105,8 @@ function onMenuKeydown(e) {
 }
 function pickItem(item) {
   if (item.disabled) return
-  item.run?.()
+  if (item.run) item.run()
+  else toast(`'${item.label}' — 목업 화면이라 실제 동작은 하지 않아요`)
   openMenu.value = null
 }
 
@@ -124,7 +125,21 @@ const transforms = [
   { label: '이동', icon: Move },
   { label: '회전', icon: RotateCw },
   { label: '크기', icon: Scaling },
+  { label: '밀당', icon: MoveVertical },
 ]
+// 레포 stage-tools 기타 도구 (사각형·원·페인트·줄자·지우개)
+const extraTool = ref('')
+const extraTools = [
+  { label: '사각형', icon: Square }, { label: '원', icon: Circle },
+  { label: '페인트', icon: Paintbrush }, { label: '줄자', icon: Ruler }, { label: '지우개', icon: Eraser },
+]
+const railTool = ref('선택 도구')
+const railTools = [
+  { label: '선택 도구', icon: MousePointer2 }, { label: '탐색 도구', icon: Hand },
+  { label: '태그 도구', icon: Tag }, { label: '전체 보기', icon: Maximize }, { label: '레이어', icon: Layers },
+]
+const fps = ref('24')
+const moveCurve = ref('등속')
 const viewOptions = [
   { value: '2d', label: '2D' },
   { value: '3d', label: '3D' },
@@ -403,9 +418,11 @@ const sheetTabs = [
           <div class="flex shrink-0 items-center gap-0.5 rounded-md border border-(--x-border) bg-(--x-panel) p-0.5" role="radiogroup" aria-label="변형">
             <button v-for="t in transforms" :key="t.label" type="button" role="radio" :aria-checked="transform === t.label" class="flex items-center gap-1 rounded px-2 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctlH, transform === t.label ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" @click="transform = t.label"><component :is="t.icon" :size="13" />{{ t.label }}</button>
           </div>
+          <div class="flex shrink-0 items-center gap-0.5 rounded-md border border-(--x-border) bg-(--x-panel) p-0.5" role="radiogroup" aria-label="기타 도구">
+            <button v-for="t in extraTools" :key="t.label" type="button" role="radio" :aria-checked="extraTool === t.label" :aria-label="t.label" :title="t.label" class="flex items-center gap-1 rounded px-2 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctlH, extraTool === t.label ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" @click="extraTool = extraTool === t.label ? '' : t.label"><component :is="t.icon" :size="13" /><span v-if="!isMo && !isTa">{{ t.label }}</span></button>
+          </div>
           <div class="flex-1" />
-          <button type="button" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2.5 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH">사진 동선</button>
-          <button type="button" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2.5 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH">연출안</button>
+          <button v-for="b in [{ label: '사진 동선', msg: '사진 동선은 사진 위에서 같은 동선을 조정하는 화면이에요' }, { label: '연출안', msg: '연출안은 같은 씬을 이름 붙여 저장하고 비교해요' }]" :key="b.label" type="button" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2.5 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" @click="toast(b.msg)">{{ b.label }}</button>
         </div>
 
         <div class="relative min-h-0 flex-1 px-2.5 pb-2.5" :class="isMo ? 'h-[260px] flex-none' : ''">
@@ -417,15 +434,15 @@ const sheetTabs = [
                   <defs><pattern id="bb-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--x-chip)" stroke-width="1" /></pattern></defs>
                   <rect width="400" height="260" fill="var(--x-panel)" />
                   <rect v-if="toggles.grid" width="400" height="260" fill="url(#bb-grid)" />
-                  <rect x="50" y="30" width="300" height="200" fill="none" stroke="#4a4a52" stroke-width="3" />
+                  <rect x="50" y="30" width="300" height="200" fill="none" stroke="var(--x-border-strong)" stroke-width="3" />
                   <rect x="50" y="30" width="90" height="8" fill="var(--x-panel)" />
                   <rect x="150" y="100" width="100" height="44" rx="4" fill="var(--x-chip)" stroke="var(--x-border-strong)" />
                   <rect x="70" y="180" width="70" height="30" rx="4" fill="var(--x-chip)" stroke="var(--x-border-strong)" />
                   <rect x="290" y="60" width="44" height="90" rx="4" fill="var(--x-chip)" stroke="var(--x-border-strong)" />
                   <line v-if="toggles.axis" x1="60" y1="225" x2="240" y2="95" stroke="var(--x-error)" stroke-width="1" stroke-dasharray="6 4" opacity="0.7" />
                   <path v-if="toggles.path" d="M95 195 Q160 150 185 128" fill="none" class="stroke-(--x-brand)" stroke-width="2" stroke-dasharray="5 4" />
-                  <circle cx="95" cy="195" r="11" class="fill-(--x-brand)" /><text x="95" y="199" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">A</text>
-                  <circle cx="185" cy="128" r="11" fill="var(--x-text)" /><text x="185" y="132" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">B</text>
+                  <circle cx="95" cy="195" r="11" class="fill-(--x-brand)" /><text x="95" y="199" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--x-on-brand)">A</text>
+                  <circle cx="185" cy="128" r="11" fill="var(--x-text)" /><text x="185" y="132" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--x-on-brand)">B</text>
                   <polygon points="320,215 255,120 300,105" class="fill-(--x-brand)" opacity="0.14" />
                   <rect x="308" y="205" width="24" height="16" rx="3" fill="var(--x-card-muted)" class="stroke-(--x-brand)" />
                   <text x="320" y="217" text-anchor="middle" font-size="10" class="fill-(--x-brand)">{{ camera }}</text>
@@ -436,7 +453,7 @@ const sheetTabs = [
                     <text x="200" y="125" text-anchor="middle">테이블</text>
                   </g>
                   <g v-if="toggles.problems">
-                    <circle cx="312" cy="70" r="8" fill="#d4831a" /><text x="312" y="74" text-anchor="middle" font-size="10" font-weight="bold" fill="#111">!</text>
+                    <circle cx="312" cy="70" r="8" fill="var(--x-warning)" /><text x="312" y="74" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--x-on-brand)">!</text>
                   </g>
                 </svg>
               </div>
@@ -446,17 +463,17 @@ const sheetTabs = [
               <div class="min-h-0 flex-1">
                 <svg viewBox="0 15 400 245" class="h-full w-full" role="img" aria-label="3D 무대" preserveAspectRatio="xMidYMid meet">
                   <rect width="400" height="260" fill="var(--x-panel)" />
-                  <polygon points="0,260 120,140 280,140 400,260" fill="#17171a" />
-                  <g v-if="toggles.grid" stroke="#26262c" stroke-width="1">
+                  <polygon points="0,260 120,140 280,140 400,260" fill="var(--x-bg)" />
+                  <g v-if="toggles.grid" stroke="var(--x-chip)" stroke-width="1">
                     <line x1="60" y1="260" x2="150" y2="140" /><line x1="140" y1="260" x2="180" y2="140" />
                     <line x1="220" y1="260" x2="215" y2="140" /><line x1="300" y1="260" x2="250" y2="140" />
                     <line x1="30" y1="215" x2="370" y2="215" /><line x1="75" y1="180" x2="325" y2="180" />
                   </g>
-                  <rect x="120" y="40" width="160" height="100" fill="#1c1c20" stroke="#2e2e33" />
-                  <rect x="140" y="58" width="52" height="64" fill="#232329" stroke="var(--x-border-strong)" />
-                  <g fill="#3f3f47"><circle cx="170" cy="128" r="10" /><rect x="158" y="138" width="24" height="58" rx="10" /></g>
-                  <g fill="#55555f"><circle cx="238" cy="120" r="11" /><rect x="225" y="131" width="26" height="66" rx="11" /></g>
-                  <rect x="185" y="168" width="70" height="10" rx="3" fill="#2a2a30" />
+                  <rect x="120" y="40" width="160" height="100" fill="var(--x-card-muted)" stroke="var(--x-border)" />
+                  <rect x="140" y="58" width="52" height="64" fill="var(--x-elevated)" stroke="var(--x-border-strong)" />
+                  <g fill="var(--x-text-3)"><circle cx="170" cy="128" r="10" /><rect x="158" y="138" width="24" height="58" rx="10" /></g>
+                  <g fill="var(--x-text-2)"><circle cx="238" cy="120" r="11" /><rect x="225" y="131" width="26" height="66" rx="11" /></g>
+                  <rect x="185" y="168" width="70" height="10" rx="3" fill="var(--x-chip)" />
                   <polygon points="330,235 250,130 300,118" class="fill-(--x-brand)" opacity="0.10" />
                   <rect x="318" y="226" width="26" height="17" rx="3" fill="var(--x-card-muted)" class="stroke-(--x-brand)" />
                   <text x="331" y="238" text-anchor="middle" font-size="10" class="fill-(--x-brand)">{{ camera }}</text>
@@ -470,11 +487,7 @@ const sheetTabs = [
           </div>
           <!-- 우측 도구 -->
           <div class="absolute right-4 top-12 flex flex-col gap-1 rounded-md border border-(--x-border) bg-(--x-panel)/90 p-1">
-            <button type="button" aria-label="선택 도구" class="flex items-center justify-center rounded bg-(--x-brand)/10 text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'"><MousePointer2 :size="14" /></button>
-            <button type="button" aria-label="탐색 도구" class="flex items-center justify-center rounded text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'"><Hand :size="14" /></button>
-            <button type="button" aria-label="태그 도구" class="flex items-center justify-center rounded text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'"><Tag :size="14" /></button>
-            <button type="button" aria-label="전체 보기" class="flex items-center justify-center rounded text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'"><Maximize :size="14" /></button>
-            <button type="button" aria-label="레이어" class="flex items-center justify-center rounded text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'"><Layers :size="14" /></button>
+            <button v-for="t in railTools" :key="t.label" type="button" :aria-label="t.label" :title="t.label" :aria-pressed="railTool === t.label" class="flex items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11 w-11' : 'h-7 w-7', railTool === t.label ? 'bg-(--x-brand)/10 text-(--x-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)']" @click="railTool = t.label"><component :is="t.icon" :size="14" /></button>
           </div>
         </div>
       </main>
@@ -514,6 +527,14 @@ const sheetTabs = [
           <button type="button" aria-label="끝으로" class="flex items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'" @click="seekPlayhead(100)"><SkipForward :size="14" /></button>
         </div>
         <span class="whitespace-nowrap text-[12px] tabular-nums text-(--x-text-3)">{{ fmtSec(playSec) }} / {{ fmtSec(TOTAL_SEC) }} · 컷 길이 <strong class="text-(--x-text)">5초</strong></span>
+        <button v-for="b in [{ label: '실행취소', icon: Undo2 }, { label: '다시실행', icon: Redo2 }]" :key="b.label" type="button" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" @click="toast(`${b.label}했어요`)"><component :is="b.icon" :size="13" /><span v-if="!isMo">{{ b.label }}</span></button>
+        <label class="flex shrink-0 items-center gap-1 text-[12px] text-(--x-text-3)">fps
+          <select v-model="fps" aria-label="fps" class="rounded-md border border-(--x-border) bg-(--x-card-muted) px-1 text-[12px] text-(--x-text)" :class="ctlH"><option v-for="f in ['24', '25', '30']" :key="f">{{ f }}</option></select>
+        </label>
+        <label v-if="!isMo" class="flex shrink-0 items-center gap-1 text-[12px] text-(--x-text-3)">무빙 곡선
+          <select v-model="moveCurve" aria-label="무빙 곡선" class="rounded-md border border-(--x-border) bg-(--x-card-muted) px-1 text-[12px] text-(--x-text)" :class="ctlH"><option v-for="c in ['등속', '가감속', '감속 착지']" :key="c">{{ c }}</option></select>
+        </label>
+        <button v-if="!isMo" type="button" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" @click="toast.success('빈 구간에 Gap 컷을 자동으로 맞췄어요')"><WandSparkles :size="13" />Gap 컷 자동 매핑</button>
         <div class="flex-1" />
         <button type="button" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" @click="addCut(false)"><Plus :size="13" />추가</button>
         <button type="button" class="flex items-center gap-1 whitespace-nowrap rounded-md border border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctlH" @click="toast.success('선택한 컷에 이벤트를 추가했어요')"><Plus :size="13" />이벤트</button>
