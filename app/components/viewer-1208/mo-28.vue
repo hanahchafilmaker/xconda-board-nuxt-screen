@@ -1,4 +1,4 @@
-<!-- 28 모바일 · S-16 조직 결제 보류 (PC 15 기반) — Figma 1:7478 · static mock UI (no logic, no API). Text kept exactly as designed; 잘린 프롬프트 원문은 그대로 둠. PC의 좌 폼 + 우 생성 기록 2단을 1단으로 쌓음(폼 → 생성 기록 5개). PC 상단 바의 다크 필 "AI에게 제작 맡기기"는 본문 노란 버튼으로 유지하고, 상단 바 자체는 모바일 메뉴 패턴으로 대체. -->
+<!-- 28 모바일 · S-16 조직 결제 보류 (PC 15 기반) — Figma 1:7478 · static mock UI (no logic, no API). Text kept exactly as designed; 잘린 프롬프트 원문은 그대로 둠. PC의 좌 폼 + 우 생성 기록 2단을 1단으로 쌓음(폼 → 생성 기록 5개). PC 상단 바의 다크 필 "AI 제작하기"는 본문 노란 버튼으로 유지하고, 상단 바 자체는 모바일 메뉴 패턴으로 대체. -->
 <script setup>
 import { ref } from 'vue'
 import { Ellipsis, Folder, House, Image as ImageIcon, Maximize2, Menu, Pencil, Play, Plus, Star, Bell, Copy, Import, Lock, RotateCcw, Trash2, TriangleAlert, Volume2 } from '@lucide/vue'

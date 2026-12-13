@@ -1,4 +1,4 @@
-<!-- 05 태블릿 · 프로필 메뉴 — PC pc-05.vue 기반 768×1024 세로 재배열 · Figma 1208_대표공지_VIVE_AI 1:1453 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Top bar: logo + AI 제작 맡기기 + 물어보기 버튼 + login/profile; other nav in menu panel (mo-02 pattern). Sidebar becomes a horizontal tab strip. -->
+<!-- 05 태블릿 · 프로필 메뉴 — PC pc-05.vue 기반 768×1024 세로 재배열 · Figma 1208_대표공지_VIVE_AI 1:1453 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Top bar: logo + AI 제작하기 버튼 + login/profile; other nav in menu panel (mo-02 pattern). Sidebar becomes a horizontal tab strip. -->
 <script setup>
 import { ref } from 'vue'
 import { Menu, Compass, Globe, Pencil } from '@lucide/vue'

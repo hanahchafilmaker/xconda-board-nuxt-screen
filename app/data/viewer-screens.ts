@@ -166,8 +166,13 @@ export function parseScreenId(id: string): number | null {
 
 export interface ScreenEntry { n: number; title: string; comp: Component }
 
-// 기준 목록 하나에서 기기별 목록을 파생한다. PC·태블릿 제목은 같고,
-// 모바일은 번호 체계가 달라 moTitle로 따로 둔다 (없으면 title 사용).
+// 기준 목록 하나에서 기기별 목록을 파생한다 (기기별 목록 통합 완료).
+// PC·태블릿은 01~46 번호·제목이 전부 같고, 41~46은 모바일도 제목이 같다.
+// 모바일 01~40은 피그마 모바일 원본 순서(홈→메뉴→스튜디오→도구→프로젝트→
+// 요금→워크스페이스→더보기)를 유지해 같은 번호가 다른 화면이라 moTitle로
+// 따로 둔다 — 제목 불일치는 의도된 차이이며, 대응 관계는
+// docs/screen-alignment-20261212.md 정렬표에 고정돼 있다. 번호를 PC에 맞추면
+// 모바일 원본 순서와 하단 내비 흐름이 깨진다.
 interface ScreenDef { n: number; title: string; moTitle?: string; pc: Component; ta: Component; mo: Component }
 
 const screenDefs: ScreenDef[] = [

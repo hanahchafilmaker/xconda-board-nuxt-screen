@@ -31,9 +31,7 @@
     <nav v-if="toolsOpen" class="device-switcher" :class="{ open: switcherOpen }" aria-label="기기 전환">
       <button v-if="!switcherOpen" type="button" class="switcher-fab" aria-label="기기 전환 열기" @click="switcherOpen = true"><MonitorSmartphone :size="18" /></button>
       <template v-else>
-        <button type="button" :class="{ active: device === 'pc' }" @click="switchDevice('pc')">PC</button>
-        <button type="button" :class="{ active: device === 'ta' }" @click="switchDevice('ta')">태블릿</button>
-        <button type="button" :class="{ active: device === 'mo' }" @click="switchDevice('mo')">모바일</button>
+        <button v-for="d in DEVICE_OPTIONS" :key="d.id" type="button" :class="{ active: device === d.id }" @click="switchDevice(d.id)">{{ d.label }}</button>
         <button type="button" class="switcher-close" aria-label="기기 전환 닫기" @click="switcherOpen = false">✕</button>
       </template>
     </nav>
@@ -139,6 +137,9 @@ const router = useRouter()
 // ---- 상태: URL 쿼리가 유일한 진실의 원천. SSR과 하이드레이션 일치를 위해
 // 초기값은 고정(pc, 1)으로 두고, 쿼리·뷰포트 기반 동기화는 onMounted에서만 한다.
 const device = ref<Device>('pc')
+const DEVICE_OPTIONS: { id: Device; label: string }[] = [
+  { id: 'pc', label: 'PC' }, { id: 'ta', label: '태블릿' }, { id: 'mo', label: '모바일' },
+]
 const screenN = ref(1)
 const mounted = ref(false)
 const sidePanelOpen = ref(false)
@@ -313,7 +314,7 @@ function enhanceScreen() {
   const screen = stage?.querySelector<HTMLElement>('.screen')
   if (!stage || !screen) return
   // 화면 루트의 인라인 height:890px·overflow:hidden을 인라인으로 덮는다
-  // (CSS !important 없이 셸 스크롤을 확보하기 위함).
+  // (CSS 우선순위 강제 없이 셸 스크롤을 확보하기 위함).
   screen.style.margin = '0 auto'
   screen.style.height = '100%'
   screen.style.overflowY = 'auto'
@@ -333,7 +334,7 @@ function enhanceScreen() {
   // 맥락 버튼이 전부 같은 AI 패널을 연다는 것을 툴팁으로 드러낸다.
   screen.querySelectorAll('a, button').forEach((el) => {
     const label = normalizeKey(el.textContent || '')
-    if (['AI에게 제작 맡기기', 'AI에게 물어보기', 'AI 제작하기'].some(k => label === k || label.startsWith(k + ' '))) {
+    if (label === 'AI 제작하기' || label.startsWith('AI 제작하기 ')) {
       if (!el.getAttribute('title')) el.setAttribute('title', '같은 AI 패널에서 열려요')
     }
   })
@@ -689,13 +690,11 @@ function injectAiButton(screen: HTMLElement) {
   else header.appendChild(btn)
 }
 
-// 맥락 버튼 라벨 → 시작 모드. 번역된 상태에서도 동작하게 전 언어 라벨을 모은다.
-// 'AI 제작하기'는 질문 모드, 'AI 제작하기'/'AI 제작하기'는 제작 모드.
-// EN에서는 AI 제작하기 번역이 같아 질문 라벨을 먼저 본다.
-function vibeModeForLabel(label: string): 'question' | 'create' | null {
-  const groups: ['question' | 'create', string[]][] = [
-    ['question', ['AI에게 물어보기']],
-    ['create', ['AI에게 제작 맡기기', 'AI 제작하기', 'Vibe AI 제작하기']],
+// 맥락 버튼 라벨 → 시작 모드. 진입점은 'AI 제작하기' 하나로 통일됐고
+// 질문 모드는 패널 안 토글로 바꾼다. 번역된 상태에서도 동작하게 전 언어 라벨을 본다.
+function vibeModeForLabel(label: string): 'create' | null {
+  const groups: ['create', string[]][] = [
+    ['create', ['AI 제작하기']],
   ]
   for (const [mode, keys] of groups) {
     if (keys.some((k) => label.includes(k))) return mode

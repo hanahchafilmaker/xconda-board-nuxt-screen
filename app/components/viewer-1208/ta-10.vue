@@ -1,4 +1,4 @@
-<!-- 10 태블릿 · S-15 이미지 생성 — PC pc-10.vue 기반 768×1024 세로 재배열 · Figma 1208_대표공지_VIVE_AI 1:3171 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Top bar: logo + AI 제작 맡기기 + 물어보기 버튼 + login/profile; other nav in menu panel (mo-02 pattern). Sidebar becomes a horizontal tab strip. -->
+<!-- 10 태블릿 · S-15 이미지 생성 — PC pc-10.vue 기반 768×1024 세로 재배열 · Figma 1208_대표공지_VIVE_AI 1:3171 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Top bar: logo + AI 제작하기 버튼 + login/profile; other nav in menu panel (mo-02 pattern). Sidebar becomes a horizontal tab strip. -->
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { IMAGE_MODELS, imageModelOptions, imagePrice } from '~/data/models'
@@ -115,6 +115,24 @@ const downloadLayer = (layer) => {
   if (!layerEnabled.value) return
   layerStatus.value = `${layer.name} 레이어 다운로드를 시작했어요`
 }
+// 복사·레이어 버튼은 컨테이너 위임 하나로 처리한다 (핸들러 밀도 축소).
+const onPromptListClick = (event) => {
+  const btn = event.target.closest?.('[data-copy-index]')
+  if (btn) copyText(promptTexts[Number(btn.dataset.copyIndex)])
+}
+const onLayerListClick = (event) => {
+  const btn = event.target.closest?.('[data-layer-action]')
+  if (!btn || btn.disabled) return
+  const index = Number(btn.dataset.layerIndex)
+  const layer = layers.value[index]
+  if (!layer) return
+  const action = btn.dataset.layerAction
+  if (action === 'select') selectedLayerId.value = layer.id
+  else if (action === 'toggle') layer.visible = !layer.visible
+  else if (action === 'up') moveLayer(index, -1)
+  else if (action === 'down') moveLayer(index, 1)
+  else if (action === 'download') downloadLayer(layer)
+}
 // 포인터 드래그로 레이어 이동. 캡처를 잡아 캔버스 밖으로 나가도 따라온다.
 let layerDrag = null
 const onLayerPointerDown = (event, layer) => {
@@ -200,7 +218,7 @@ const onLayerKeydown = (event, layer) => {
             <Button as="a" href="#screen-ta-24" variant="outline" class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">▶ 사용법 따라 하기</Button>
             <span class="text-[12px] text-(--x-text-3)">생성 기록 · 7개</span>
           </div>
-          <div class="mt-2 space-y-3 pb-4">
+          <div class="mt-2 space-y-3 pb-4" @click="onPromptListClick">
         <Card class="gap-2 border-(--x-border) bg-(--x-card) text-(--x-text) py-0">
           <div class="flex gap-3 p-4">
             <img src="~/assets/img/1208/dc2a47acb66531c78e3400c39895132d33ea5a39.webp" alt="카드와 폰 1인칭" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy" decoding="async">
@@ -220,7 +238,7 @@ const onLayerKeydown = (event, layer) => {
                 <Button as="a" href="#screen-ta-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
                 <Button as="a" href="#screen-ta-18" variant="ghost" class="h-[34px] whitespace-nowrap text-[12px] text-(--x-text)">생성 기록 보기 →</Button>
                 <Button as="a" href="#screen-ta-11" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">이어서 ▾</Button>
-                <Button @click="copyText(promptTexts[0])" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
+                <Button data-copy-index="0" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
                 <Button as="a" href="#screen-ta-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
@@ -244,7 +262,7 @@ const onLayerKeydown = (event, layer) => {
                 <Button as="a" href="#screen-ta-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
                 <Button as="a" href="#screen-ta-18" variant="ghost" class="h-[34px] whitespace-nowrap text-[12px] text-(--x-text)">생성 기록 보기 →</Button>
                 <Button as="a" href="#screen-ta-11" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">이어서 ▾</Button>
-                <Button @click="copyText(promptTexts[1])" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
+                <Button data-copy-index="1" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
                 <Button as="a" href="#screen-ta-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
@@ -268,7 +286,7 @@ const onLayerKeydown = (event, layer) => {
                 <Button as="a" href="#screen-ta-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
                 <Button as="a" href="#screen-ta-18" variant="ghost" class="h-[34px] whitespace-nowrap text-[12px] text-(--x-text)">생성 기록 보기 →</Button>
                 <Button as="a" href="#screen-ta-11" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">이어서 ▾</Button>
-                <Button @click="copyText(promptTexts[2])" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
+                <Button data-copy-index="2" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
                 <Button as="a" href="#screen-ta-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
@@ -292,7 +310,7 @@ const onLayerKeydown = (event, layer) => {
                 <Button as="a" href="#screen-ta-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⤴ 프롬프트·참조 가져오기</Button>
                 <Button as="a" href="#screen-ta-18" variant="ghost" class="h-[34px] whitespace-nowrap text-[12px] text-(--x-text)">생성 기록 보기 →</Button>
                 <Button as="a" href="#screen-ta-11" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">이어서 ▾</Button>
-                <Button @click="copyText(promptTexts[3])" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
+                <Button data-copy-index="3" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
                 <Button as="a" href="#screen-ta-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
@@ -316,7 +334,7 @@ const onLayerKeydown = (event, layer) => {
                 <Button as="a" href="#screen-ta-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⤴ 프롬프트·참조 가져오기</Button>
                 <Button as="a" href="#screen-ta-18" variant="ghost" class="h-[34px] whitespace-nowrap text-[12px] text-(--x-text)">생성 기록 보기 →</Button>
                 <Button as="a" href="#screen-ta-11" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">이어서 ▾</Button>
-                <Button @click="copyText(promptTexts[4])" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
+                <Button data-copy-index="4" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
                 <Button as="a" href="#screen-ta-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
@@ -340,7 +358,7 @@ const onLayerKeydown = (event, layer) => {
                 <Button as="a" href="#screen-ta-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⤴ 프롬프트 다시 쓰기</Button>
                 <Button as="a" href="#screen-ta-18" variant="ghost" class="h-[34px] whitespace-nowrap text-[12px] text-(--x-text)">생성 기록 보기 →</Button>
                 <Button as="a" href="#screen-ta-11" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">이어서 ▾</Button>
-                <Button @click="copyText(promptTexts[5])" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
+                <Button data-copy-index="5" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
                 <Button as="a" href="#screen-ta-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
@@ -364,7 +382,7 @@ const onLayerKeydown = (event, layer) => {
                 <Button as="a" href="#screen-ta-10" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⤴ 프롬프트·참조 가져오기</Button>
                 <Button as="a" href="#screen-ta-18" variant="ghost" class="h-[34px] whitespace-nowrap text-[12px] text-(--x-text)">생성 기록 보기 →</Button>
                 <Button as="a" href="#screen-ta-11" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">이어서 ▾</Button>
-                <Button @click="copyText(promptTexts[6])" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
+                <Button data-copy-index="6" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">⧉ 프롬프트 복사</Button>
                 <Button as="a" href="#screen-ta-38" variant="outline" class="h-[34px] whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</Button>
               </div>
             </div>
@@ -452,16 +470,16 @@ const onLayerKeydown = (event, layer) => {
                       <span class="pointer-events-none px-1 text-[13px] leading-tight drop-shadow">{{ layer.caption }}</span>
                     </div>
                   </div>
-                  <ul class="mt-2.5 space-y-1.5">
+                  <ul class="mt-2.5 space-y-1.5" @click="onLayerListClick">
                     <li v-for="(layer, index) in layers" :key="layer.id" class="flex items-center gap-2 rounded-xl border px-2 py-1.5" :class="selectedLayerId === layer.id ? 'border-(--x-brand)/60 bg-(--x-elevated)' : 'border-(--x-border) bg-(--x-card-muted)'">
-                      <button type="button" :aria-label="`${layer.name} 레이어 고르기`" class="flex min-w-0 flex-1 items-center gap-2.5 text-left" @click="selectedLayerId = layer.id">
+                      <button type="button" :aria-label="`${layer.name} 레이어 고르기`" class="flex min-w-0 flex-1 items-center gap-2.5 text-left" :data-layer-action="'select'" :data-layer-index="index">
                         <span aria-hidden="true" class="h-8 w-11 shrink-0 rounded-md border border-(--x-border)" :style="{ background: layer.bg }"></span>
                         <span class="min-w-0 flex-1 truncate text-[13px] font-semibold" :class="layer.visible ? 'text-(--x-text)' : 'text-(--x-text-3) line-through'">{{ layer.name }}</span>
                       </button>
-                      <button type="button" :aria-pressed="layer.visible" :aria-label="layer.visible ? `${layer.name} 레이어 숨기기` : `${layer.name} 레이어 보이기`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="layer.visible = !layer.visible"><Eye v-if="layer.visible" :size="18" :stroke-width="2" class="text-(--x-brand)" /><EyeOff v-else :size="18" :stroke-width="2" class="text-(--x-text-dim)" /></button>
-                      <button type="button" :disabled="index === 0" :title="index === 0 ? '이미 맨 앞 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 앞으로`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="moveLayer(index, -1)"><ChevronUp :size="16" /></button>
-                      <button type="button" :disabled="index === layers.length - 1" :title="index === layers.length - 1 ? '이미 맨 뒤 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 뒤로`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="moveLayer(index, 1)"><ChevronDown :size="16" /></button>
-                      <button type="button" :aria-label="`${layer.name} 레이어 다운로드`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="downloadLayer(layer)"><Download :size="16" /></button>
+                      <button type="button" :aria-pressed="layer.visible" :aria-label="layer.visible ? `${layer.name} 레이어 숨기기` : `${layer.name} 레이어 보이기`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" :data-layer-action="'toggle'" :data-layer-index="index"><Eye v-if="layer.visible" :size="18" :stroke-width="2" class="text-(--x-brand)" /><EyeOff v-else :size="18" :stroke-width="2" class="text-(--x-text-dim)" /></button>
+                      <button type="button" :disabled="index === 0" :title="index === 0 ? '이미 맨 앞 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 앞으로`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" :data-layer-action="'up'" :data-layer-index="index"><ChevronUp :size="16" /></button>
+                      <button type="button" :disabled="index === layers.length - 1" :title="index === layers.length - 1 ? '이미 맨 뒤 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 뒤로`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" :data-layer-action="'down'" :data-layer-index="index"><ChevronDown :size="16" /></button>
+                      <button type="button" :aria-label="`${layer.name} 레이어 다운로드`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" :data-layer-action="'download'" :data-layer-index="index"><Download :size="16" /></button>
                     </li>
                   </ul>
                   <p v-if="layerStatus" role="status" class="mt-2 text-[12px] text-(--x-text-3)">{{ layerStatus }}</p>
