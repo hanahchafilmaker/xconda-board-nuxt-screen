@@ -26,7 +26,7 @@ const playCut = (slide) => { playingCut.value = { title: slide.title, sub: slide
 <section id="mo-01" class="screen" data-title="01 모바일 · S-00 홈(로그인 전)" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex h-14 items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-4">
-<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-[22px] w-[104px] shrink-0 object-contain object-left" loading="eager" decoding="async">
+<a href="#mo-01" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-[22px] w-[104px] shrink-0 object-contain object-left" loading="eager" decoding="async"></a>
 <span class="flex-1" />
 <Button as="a" href="#mo-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">로그인</Button>
 <Button as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-9 w-9 shrink-0 border-(--x-border) bg-transparent px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)"><Menu :size="15" /></Button>

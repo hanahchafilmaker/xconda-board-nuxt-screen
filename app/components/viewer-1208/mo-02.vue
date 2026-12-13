@@ -33,7 +33,7 @@ function openLang() {
 <section id="mo-02" class="screen" data-title="02 모바일 · 메뉴" style="background:var(--x-panel);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden">
 <div class="relative mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <header class="flex h-[69px] items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5">
-<img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-[22px] w-[104px] shrink-0 object-cover" loading="eager" decoding="async">
+<a href="#mo-01" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-[22px] w-[104px] shrink-0 object-cover" loading="eager" decoding="async"></a>
 <span class="flex-1" />
 <Button as="a" href="#mo-22" variant="outline" class="h-10 shrink-0 whitespace-nowrap border-(--x-border) bg-(--x-chip) text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">로그인</Button>
 <Button variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 border-(--x-border) bg-(--x-chip) px-3 text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)" @click="showMenu = true"><Menu :size="15" /></Button>
@@ -76,7 +76,7 @@ function openLang() {
 <Button as="a" href="#mo-22" variant="outline" class="h-11 flex-1 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-chip) text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">로그인</Button>
 <Button as="a" href="#mo-22" class="h-11 flex-1 justify-center whitespace-nowrap rounded-xl border border-(--x-brand)/60 bg-transparent font-bold text-(--x-brand)">가입하기</Button>
 </div>
-<Button as="a" href="#mo-06" class="mt-2 flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-brand)/60 bg-transparent font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90"><Sparkles :size="16" />AI 제작하기</Button>
+<Button as="a" href="#mo-06" class="mt-2 flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-brand)/60 bg-transparent font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90"><Sparkles :size="16" />AI제작 맡기기</Button>
 <nav class="mt-3">
 <details open>
 <summary class="flex min-h-[52px] cursor-pointer list-none items-center gap-3 rounded-xl px-2 text-[14px] font-semibold hover:bg-(--x-elevated)"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-(--x-radius-md) bg-(--x-chip) text-(--x-text-soft)"><House :size="18" /></span><span class="flex-1">스튜디오</span><ChevronDown :size="18" class="menu-chev shrink-0 text-(--x-text-dim)" /></summary>

@@ -76,7 +76,7 @@ export async function startStudioTour(device: 'pc' | 'ta' | 'mo', lang: Lang) {
     {
       element: aiAnchor,
       popover: {
-        title: t('AI 제작하기'),
+        title: t('AI제작 맡기기'),
         description: t('말로 맡기면 견적을 먼저 보여주고, 승인하면 만들어 드려요.'),
       },
     },

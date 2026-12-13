@@ -1,4 +1,4 @@
-<!-- Vibe AI 에이전트 패널 ('AI 제작하기' 진입점이 여는 실행 패널).
+<!-- Vibe AI 에이전트 패널 ('AI제작 맡기기' 진입점이 여는 실행 패널).
      /1208 핸드오프 뷰어와 /service 프로토타입이 공유한다.
      에이전트 흐름: 요청 → 계획(도구 호출 로그) → 견적(유효 10분) → 승인 시 차감 →
      생성 중(중지·방향 수정 가능) → 완료(라이브러리 저장) / 실패 시 환불 후 재시도 (결정 68). 중지하면 남은 작업만 취소되고 환불은 약속하지 않는다.
@@ -24,7 +24,7 @@
           <div class="vibe-head">
             <div class="vibe-title">
               <span class="vibe-title-icon"><XcondaLogoMark :size="17" animated :loading="stage === 'planning' || stage === 'running'" /></span>
-              <span>AI 제작하기</span>
+              <span>AI제작 맡기기</span>
               <span class="vibe-conn"><i class="vibe-dot" />에이전트 연결됨</span>
             </div>
             <div class="vibe-head-btns">

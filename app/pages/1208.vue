@@ -175,9 +175,9 @@ function onHandoffClick(e: MouseEvent) {
   // 오버레이 안에서 링크를 눌렀으면 오버레이를 먼저 닫고 메인 페이지에서 처리한다
   // (화면 이동·사이드패널 열기). 오버레이가 닫히면 getElementById는 메인 화면을 가리킨다.
   if (overlayOpen.value && target?.closest?.('.zoom-overlay')) closeOverlay()
-  // 'AI 제작하기'는 화면 이동이 아니라 같은 AI 패널 진입점이다.
+  // 'AI제작 맡기기'는 화면 이동이 아니라 같은 AI 패널 진입점이다.
   const label = a.textContent || ''
-  if (label.includes('AI 제작하기')) {
+  if (label.includes('AI제작 맡기기')) {
     e.preventDefault()
     openSidePanel(a)
     return
@@ -445,7 +445,7 @@ onUnmounted(() => {
 })
 
 
-// ---- Vibe AI 사이드패널 ('AI 제작하기' 진입점이 여는 실행 패널) ----
+// ---- Vibe AI 사이드패널 ('AI제작 맡기기' 진입점이 여는 실행 패널) ----
 // 크롬 사이드패널 시안(vibe-ai-saideupaeneol-sian)과 동일 구조·문구. 실제 MCP 연동이
 // 아니라 목업 흐름이다: 도구명은 예시, 진행률은 시뮬레이션.
 const sidePanelOpen = ref(false)
