@@ -10,7 +10,7 @@ import HubExternalPanel from '~/components/HubExternalPanel.vue'
 <section id="screen-ta-23" class="screen x-polish flex flex-col" data-title="23 태블릿 · 허브(외부 링크)" style="position:relative;width:768px;height:1024px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
   <header class="flex h-14 shrink-0 items-center gap-2 border-b border-(--x-border) bg-(--x-panel) px-[32px]" style="white-space:nowrap">
     <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover" loading="eager" decoding="async"></a>
-    <Button as="a" href="#screen-ta-13" class="h-[41px] shrink-0 border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI제작 맡기기</Button>
+    <Button as="a" href="#screen-ta-13" class="h-[41px] shrink-0 border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
     <span class="flex-1" />
     <Button as="a" href="#screen-ta-02" variant="outline" class="h-[41px] shrink-0 border-(--x-border) bg-white/[0.03] text-[12px]">로그인</Button>
     <details class="relative shrink-0">

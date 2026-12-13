@@ -39,7 +39,7 @@
    콘텐츠 끝에 위치하되, 콘텐츠가 짧으면 화면 하단에 붙는다. */
 .service-footer-wrap { margin-top: auto; }
 /* 겹침 방지: 상단 바·모바일 헤더는 EN처럼 라벨이 길어져도 화면 밖으로 나가지 않게
-   자식이 줄어들고 텍스트는 말줄임된다. 주입된 AI 제작하기 버튼은 줄어들지 않는다. */
+   자식이 줄어들고 텍스트는 말줄임된다. 주입된 AI 제작 맡기기 버튼은 줄어들지 않는다. */
 .service-stage.device-pc .screen > :first-child,
 .service-stage.device-ta .screen > :first-child { overflow: visible; }
 .service-stage.device-mo .screen header { overflow: hidden; }

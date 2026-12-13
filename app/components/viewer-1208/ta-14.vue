@@ -151,7 +151,7 @@ watch(videoModel, (id, prevId) => {
     </details>
     <div class="flex-1" />
     
-    <Button as="a" href="#screen-ta-13" class="h-[41px] shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI제작 맡기기</Button>
+    <Button as="a" href="#screen-ta-13" class="h-[41px] shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
     <a href="#screen-ta-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
     <a href="#screen-ta-05" class="contents"><div class="flex size-8 shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-[13px] text-(--x-text)">J</div></a>
   </div>
@@ -218,7 +218,7 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-2"><p class="min-w-0 truncate text-[12px] leading-relaxed text-(--x-text-3)">{{ summaryText }}</p></div>
       <Card class="w-full shrink-0 gap-2 border-(--x-border) bg-(--x-card) p-[16px] text-(--x-text)"><div class="flex flex-wrap items-center gap-2"><span class="text-sm leading-relaxed">{{ ctaText }}</span></div></Card>
       <div class="flex shrink-0 flex-col items-center gap-1"><div class="rounded-lg border border-(--x-border) bg-white/[0.03]" style="width:100%;max-width:482px;height:46px"></div><span class="w-full text-center text-[12px] leading-relaxed text-(--x-text-3)">{{ draftFinalText }}</span></div>
-      <Button as="a" href="#screen-ta-13" class="h-[46.5px] w-full shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI제작 맡기기</Button>
+      <Button as="a" href="#screen-ta-13" class="h-[46.5px] w-full shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
       <div class="flex shrink-0 flex-col items-center gap-1"><div class="rounded-lg border border-(--x-border) bg-white/[0.03]" style="width:100%;max-width:482px;height:46px"></div><span class="w-full text-center text-[12px] leading-relaxed text-(--x-text-3)"><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-[12px] leading-relaxed">개인 지갑 잔액 52,587</p></div>
     </div>

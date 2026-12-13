@@ -219,7 +219,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
       <a :href="href(13)" :class="navBtn">영상 ▾</a>
       <a :href="href(17)" :class="navBtn">오디오</a>
       <a :href="href(22)" :class="navBtn">커뮤니티</a>
-      <a :href="href(13)" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-[12px] font-semibold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg)">AI제작 맡기기</a>
+      <a :href="href(13)" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-[12px] font-semibold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg)">AI 제작 맡기기</a>
       <span class="flex-1" />
       <a :href="workspaceHref" :class="navBtn">Workspace</a>
       <a href="https://hub.xconda.ai" target="_blank" rel="noopener" :class="navBtn">Hub</a>
@@ -235,7 +235,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
       <a :href="href(3)" class="flex min-h-11 shrink-0 items-center rounded-(--x-radius-md) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="Xconda 홈">
         <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover">
       </a>
-      <a :href="href(13)" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-[12px] font-semibold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg)">AI제작 맡기기</a>
+      <a :href="href(13)" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-[12px] font-semibold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg)">AI 제작 맡기기</a>
       <span class="flex-1" />
       <a :href="href(46)" aria-current="page" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 px-3 text-[12px] font-semibold text-(--x-brand) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이용 신청</a>
       <a :href="pricingHref" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) px-2 text-[13px] text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">개인 ✦ 52,587</a>

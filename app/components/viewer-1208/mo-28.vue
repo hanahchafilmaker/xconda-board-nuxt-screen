@@ -1,4 +1,4 @@
-<!-- 28 모바일 · S-16 조직 결제 보류 (PC 15 기반) — Figma 1:7478 · static mock UI (no logic, no API). Text kept exactly as designed; 잘린 프롬프트 원문은 그대로 둠. PC의 좌 폼 + 우 생성 기록 2단을 1단으로 쌓음(폼 → 생성 기록 5개). PC 상단 바의 다크 필 "AI제작 맡기기"는 본문 노란 버튼으로 유지하고, 상단 바 자체는 모바일 메뉴 패턴으로 대체. -->
+<!-- 28 모바일 · S-16 조직 결제 보류 (PC 15 기반) — Figma 1:7478 · static mock UI (no logic, no API). Text kept exactly as designed; 잘린 프롬프트 원문은 그대로 둠. PC의 좌 폼 + 우 생성 기록 2단을 1단으로 쌓음(폼 → 생성 기록 5개). PC 상단 바의 다크 필 "AI 제작 맡기기"는 본문 노란 버튼으로 유지하고, 상단 바 자체는 모바일 메뉴 패턴으로 대체. -->
 <script setup>
 import { ref } from 'vue'
 import { Ellipsis, Folder, House, Image as ImageIcon, Maximize2, Menu, Pencil, Play, Plus, Star, Bell, Copy, Import, Lock, RotateCcw, Trash2, TriangleAlert, Volume2 } from '@lucide/vue'
@@ -18,7 +18,7 @@ const copyText = (t) => { navigator.clipboard?.writeText(t) }
 <details class="mb-4 rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
 <summary class="cursor-pointer py-1.5 text-sm font-bold"><Menu :size="16" aria-hidden="true" class="shrink-0 mr-1" />메뉴 찾기</summary>
 <div class="pb-2 pt-1">
-<Button as="a" href="#mo-06" class="mb-2 flex h-[46.5px] w-full items-center justify-center whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[14px] font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI제작 맡기기</Button>
+<Button as="a" href="#mo-06" class="mb-2 flex h-[46.5px] w-full items-center justify-center whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[14px] font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
 <p class="mb-0 mt-2 text-[12px] leading-6 text-(--x-text-3)">홈 · 프로젝트 29</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">스튜디오 — 어떻게 시작할까요?</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">인물·공간 준비 — 캐릭터 시트 · 배경 시트 · Turn</p>
@@ -87,7 +87,7 @@ const copyText = (t) => { navigator.clipboard?.writeText(t) }
 <p class="mb-0 mt-3 text-[12px]">Draft · 5초 · 480p · 예상 차감 205 크레딧</p>
 <Card class="mt-3 gap-0 rounded-2xl border-(--x-error)/50 bg-(--x-card) p-4 text-(--x-text) shadow-none"><p class="m-0 text-[13px] font-bold">조직 결제 보류 중</p></Card>
 <div class="mt-3 flex flex-col items-center gap-1"><div class="h-[46px] w-full rounded-lg border border-(--x-border) bg-white/[0.03]"></div><span class="text-center text-[12px] text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 1,130 크레딧</span></div>
-<Button as="a" href="#mo-06" class="mt-3 h-[46.5px] w-full justify-center whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[14px] font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI제작 맡기기</Button>
+<Button as="a" href="#mo-06" class="mt-3 h-[46.5px] w-full justify-center whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[14px] font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
 <div class="mt-3 flex flex-col items-center gap-1"><div class="h-[46px] w-full rounded-lg border border-(--x-border) bg-white/[0.03]"></div><span class="text-center text-[12px] text-(--x-text-3)"><Bell :size="14" aria-hidden="true" class="shrink-0 mr-1" />끝나면 알림</span></div>
 <p class="mb-0 mt-2 text-[12px]">개인 지갑 잔액 52,587</p>
 <h2 class="mb-3 mt-7 text-base font-bold">생성 기록 · 5개</h2>

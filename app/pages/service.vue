@@ -1,13 +1,13 @@
 <!-- /service — 서비스처럼 동작하는 프로토타입: 한 번에 한 화면만, 전체 뷰포트, 핸드오프 크롬 없음.
      진입은 S-00 랜딩(기기별 01번 화면). 화면 안 링크는 같은 기기 안에서 화면 이동,
-     'AI제작 맡기기' 버튼은 AI 패널을 연다.
+     'AI 제작 맡기기' 버튼은 AI 패널을 연다.
      URL은 /service?s=12&device=pc 형태 — 새로고침·딥링크·뒤로가기가 화면을 복원한다.
      언어는 ?lang=en|ja|zh (없으면 한국어). 화면 원문은 그대로 두고
      app/locales/*.json 사전으로 DOM 텍스트만 갈아끼운다.
      앱 셸 동작: 페이지는 스크롤되지 않고 화면 안에서만 스크롤되며, 헤더는 상단에,
      모바일 하단 내비(스튜디오·이미지·영상·프로젝트·더보기)는 하단에 고정된다.
      법적 푸터(있는 화면만)는 콘텐츠 끝에 붙는다(짧으면 화면 하단).
-     모바일에서는 헤더에 'AI제작 맡기기' 버튼을 항상 넣어 사이드패널 진입점을 보장한다.
+     모바일에서는 헤더에 'AI 제작 맡기기' 버튼을 항상 넣어 사이드패널 진입점을 보장한다.
      화면 파일 자체는 건드리지 않는다. API·백엔드·로직 없음 (정적 목업). -->
 <template>
   <div ref="rootRef" class="service" @click="onServiceClick">
@@ -90,18 +90,18 @@
     <button v-if="toolsOpen && guideSlug && !hasHelpButton" type="button" class="service-guide-fab" aria-label="관련 가이드 영상 보기" title="가이드 영상" @click="openGuide(guideSlug)">
       <span aria-hidden="true"><GraduationCap :size="17" /></span><span class="service-guide-fab-label">가이드 영상</span>
     </button>
-    <!-- AI 입구 하나로 통일: PC·태블릿은 우하단 플로팅 [AI제작 맡기기] 하나가 입구다.
+    <!-- AI 입구 하나로 통일: PC·태블릿은 우하단 플로팅 [AI 제작 맡기기] 하나가 입구다.
          모바일은 헤더 노란 버튼이 같은 입구라 플로팅을 중복으로 띄우지 않는다
-         (하단 내비·콘텐츠를 가리지 않기 위해). 맥락 버튼(AI제작 맡기기)도
+         (하단 내비·콘텐츠를 가리지 않기 위해). 맥락 버튼(AI 제작 맡기기)도
          전부 같은 패널을 열고 시작 모드만 다르다. -->
     <button
       v-if="device !== 'mo' && !sidePanelOpen"
       type="button"
       class="service-ai-fab x-beam"
       style="--x-beam-color:var(--x-brand);--x-beam-hot:var(--x-white)"
-      aria-label="AI제작 맡기기 열기"
+      aria-label="AI 제작 맡기기 열기"
       @click="openSidePanel('create')"
-    ><XcondaLogoMark :size="20" animated tone="dark" /><span>AI제작 맡기기</span></button>
+    ><XcondaLogoMark :size="20" animated tone="dark" /><span>AI 제작 맡기기</span></button>
     <VibePanel :open="sidePanelOpen" :context="currentTitle" :initial-mode="sidePanelMode" :open-nonce="sidePanelNonce" @close="closeSidePanel" @navigate="onVibeNavigate" />
     <!-- 토스트(vue-sonner): 다크 테마, 하단 내비·언어 FAB 위쪽에 띄운다. -->
     <Toaster
@@ -334,7 +334,7 @@ function enhanceScreen() {
   // 맥락 버튼이 전부 같은 AI 패널을 연다는 것을 툴팁으로 드러낸다.
   screen.querySelectorAll('a, button').forEach((el) => {
     const label = normalizeKey(el.textContent || '')
-    if (label === 'AI제작 맡기기' || label.startsWith('AI제작 맡기기 ')) {
+    if (label === 'AI 제작 맡기기' || label.startsWith('AI 제작 맡기기 ')) {
       if (!el.getAttribute('title')) el.setAttribute('title', '같은 AI 패널에서 열려요')
     }
   })
@@ -670,16 +670,16 @@ function flowAction(el: HTMLElement): boolean {
 }
 
 // 모바일 헤더에는 AI 제작 진입점이 없어서(본문·메뉴 안에만 있음) 항상 보이게 넣는다.
-// PC 상단 바의 노란 'AI제작 맡기기'와 같은 역할 — 누르면 사이드패널이 열린다.
+// PC 상단 바의 노란 'AI 제작 맡기기'와 같은 역할 — 누르면 사이드패널이 열린다.
 function injectAiButton(screen: HTMLElement) {
   const header = screen.querySelector('header')
   if (!header || header.querySelector('[data-service-ai-btn]')) return
   const btn = document.createElement('button')
   btn.type = 'button'
   btn.dataset.serviceAiBtn = '1'
-  btn.textContent = 'AI제작 맡기기'
+  btn.textContent = 'AI 제작 맡기기'
   btn.style.cssText = 'flex-shrink:0;white-space:nowrap;height:36px;padding:0 12px;border:0;border-radius:var(--x-radius-md);background:var(--x-brand);color:var(--x-on-brand);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit'
-  btn.setAttribute('aria-label', 'AI제작 맡기기 열기')
+  btn.setAttribute('aria-label', 'AI 제작 맡기기 열기')
   btn.addEventListener('click', (e) => {
     e.preventDefault()
     e.stopPropagation()
@@ -690,11 +690,11 @@ function injectAiButton(screen: HTMLElement) {
   else header.appendChild(btn)
 }
 
-// 맥락 버튼 라벨 → 시작 모드. 진입점은 'AI제작 맡기기' 하나로 통일됐고
+// 맥락 버튼 라벨 → 시작 모드. 진입점은 'AI 제작 맡기기' 하나로 통일됐고
 // 질문 모드는 패널 안 토글로 바꾼다. 번역된 상태에서도 동작하게 전 언어 라벨을 본다.
 function vibeModeForLabel(label: string): 'create' | null {
   const groups: ['create', string[]][] = [
-    ['create', ['AI제작 맡기기']],
+    ['create', ['AI 제작 맡기기']],
   ]
   for (const [mode, keys] of groups) {
     if (keys.some((k) => label.includes(k))) return mode
