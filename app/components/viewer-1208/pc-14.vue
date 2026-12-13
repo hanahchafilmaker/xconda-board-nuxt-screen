@@ -6,9 +6,20 @@ import { useReferenceReorder } from '~/composables/useReferenceReorder'
 import { Maximize2, Pencil, Plus, Star, GripVertical, Globe, Trash2, Bell, TriangleAlert, Volume2, VolumeX, Lock } from '@lucide/vue'
 import resultPoster from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 
-const studioOpen = ref(false)
-const imageOpen = ref(false)
-const videoOpen = ref(false)
+// 헤더 드롭다운 3종은 openMenu 하나로 관리하고, 클릭은 헤더 컨테이너 위임으로 받는다.
+const openMenu = ref('')
+function onHeaderMenuClick(e) {
+  const btn = e.target.closest('[data-menu]')
+  if (btn) { openMenu.value = openMenu.value === btn.dataset.menu ? '' : btn.dataset.menu; return }
+  if (e.target.closest('[data-menu-panel]')) openMenu.value = ''
+}
+function onSidebarToggle(e) {
+  if (e.target.closest('[data-sidebar-toggle]')) sidebarCollapsed.value = !sidebarCollapsed.value
+}
+function onModeClick(e) {
+  const btn = e.target.closest('[data-mode]')
+  if (btn) mode.value = btn.dataset.mode
+}
 const sidebarCollapsed = ref(false)
 const mode = ref('text')
 const duration = ref('5초')
@@ -123,11 +134,11 @@ watch(videoModel, (id, prevId) => {
 </script>
 <template>
 <section id="screen-14" class="screen x-polish" data-title="14 PC · S-16 영상 생성(5초 선택 후)" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
-  <div class="flex h-16 shrink-0 items-center gap-2 border-b border-(--x-border) px-6">
+  <div class="flex h-16 shrink-0 items-center gap-2 border-b border-(--x-border) px-6" @click="onHeaderMenuClick">
     <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover" loading="eager" decoding="async">
-    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="studioOpen = !studioOpen">스튜디오 ▾</Button><div v-show="studioOpen" @click="studioOpen = false" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-06" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">스튜디오</a><a href="#screen-06" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">어떻게 시작할까요?</a><a href="#screen-41" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Flex Board</a><a href="#screen-42" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Blocking Board</a><a href="#screen-09" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Turn</a></div></div>
-    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="imageOpen = !imageOpen">이미지 ▾</Button><div v-show="imageOpen" @click="imageOpen = false" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-10" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">이미지 생성</a><a href="#screen-12" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">이미지 업스케일</a><a href="#screen-12" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">배경 지우기</a><a href="#screen-12" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">옷 바꾸기</a><a href="#screen-12" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">전체 도구 보기</a></div></div>
-    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="videoOpen = !videoOpen">영상 ▾</Button><div v-show="videoOpen" @click="videoOpen = false" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-13" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">영상 생성</a><a href="#screen-16" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">립싱크</a></div></div>
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" data-menu="studio">스튜디오 ▾</Button><div v-show="openMenu === 'studio'" data-menu-panel class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-06" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">스튜디오</a><a href="#screen-06" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">어떻게 시작할까요?</a><a href="#screen-41" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Flex Board</a><a href="#screen-42" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Blocking Board</a><a href="#screen-09" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">Turn</a></div></div>
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" data-menu="image">이미지 ▾</Button><div v-show="openMenu === 'image'" data-menu-panel class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-10" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">이미지 생성</a><a href="#screen-12" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">이미지 업스케일</a><a href="#screen-12" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">배경 지우기</a><a href="#screen-12" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">옷 바꾸기</a><a href="#screen-12" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">전체 도구 보기</a></div></div>
+    <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" data-menu="video">영상 ▾</Button><div v-show="openMenu === 'video'" data-menu-panel class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-13" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">영상 생성</a><a href="#screen-16" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">립싱크</a></div></div>
     <Button as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">커뮤니티</Button>
     <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작하기</Button>
@@ -144,7 +155,7 @@ watch(videoModel, (id, prevId) => {
     <a href="#screen-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
     <a href="#screen-05" class="contents"><div class="flex size-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-[13px] text-(--x-text)">J</div></a>
   </div>
-  <div class="flex" style="height:830px">
+  <div class="flex" style="height:830px" @click="onSidebarToggle">
   <aside v-show="!sidebarCollapsed" class="flex w-[206px] shrink-0 flex-col gap-0 overflow-y-auto px-2.5 py-3">
     <Input placeholder="메뉴 찾기" aria-label="메뉴 찾기" class="h-[33px] shrink-0 border-(--x-border) bg-white/[0.03] text-[12px] text-(--x-text) placeholder:text-(--x-text-3)" />
     <p class="shrink-0 px-2 text-[12px] text-(--x-text-3)">홈</p>
@@ -169,9 +180,9 @@ watch(videoModel, (id, prevId) => {
     <Button as="a" href="#screen-17" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-22" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">커뮤니티</Button>
     <Button as="a" href="#screen-12" variant="ghost" class="h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)">전체 도구 보기</Button>
-    <Button variant="ghost" class="mt-auto h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)" @click="sidebarCollapsed = !sidebarCollapsed">« 메뉴 접기</Button>
+    <Button variant="ghost" class="mt-auto h-[37px] w-full shrink-0 justify-start px-3 text-[12px] font-normal text-(--x-text)" data-sidebar-toggle>« 메뉴 접기</Button>
   </aside>
-  <button v-show="sidebarCollapsed" @click="sidebarCollapsed = false" aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-[14px] text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
+  <button v-show="sidebarCollapsed" data-sidebar-toggle aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-[14px] text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
   <div class="flex min-h-0 flex-1 gap-[4px] px-[28px] pt-[24px] pb-4">
     <div class="flex w-[520px] shrink-0 flex-col gap-0 overflow-y-auto pr-1">
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">모델</p></div>
@@ -186,15 +197,15 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[12px] leading-relaxed text-(--x-text-3)">만들기 / 영상 생성</p></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[13px] leading-relaxed">모드</p></div>
       <div class="flex flex-wrap items-center gap-1.5"><h2 class="text-[20px] font-semibold leading-tight">영상 생성</h2></div>
-      <div class="flex shrink-0 flex-col gap-0" role="radiogroup" aria-label="모드">
+      <div class="flex shrink-0 flex-col gap-0" role="radiogroup" aria-label="모드" @click="onModeClick">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" role="radio" :aria-checked="mode === 'text'" v-if="modeEnabled('text')" @click="mode = 'text'" :class="{ 'toggle-active': mode === 'text' }">텍스트로 영상 만들기</Button>
-        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" role="radio" :aria-checked="mode === 'image'" v-if="modeEnabled('image')" @click="mode = 'image'" :class="{ 'toggle-active': mode === 'image' }">이미지로 영상 만들기</Button>
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" role="radio" :aria-checked="mode === 'text'" v-if="modeEnabled('text')" data-mode="text" :class="{ 'toggle-active': mode === 'text' }">텍스트로 영상 만들기</Button>
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" role="radio" :aria-checked="mode === 'image'" v-if="modeEnabled('image')" data-mode="image" :class="{ 'toggle-active': mode === 'image' }">이미지로 영상 만들기</Button>
       </div>
-      <button type="button" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" class="flex shrink-0 cursor-pointer flex-col items-center gap-1 rounded-lg" :class="{ 'toggle-active': mode === 'reference' }" @click="mode = 'reference'"><span class="block rounded-lg border border-(--x-border) bg-white/[0.03]" style="width:91px;height:66px"></span><span class="w-[91px] text-center text-[12px] leading-relaxed text-(--x-text-3)">레퍼런스로 영상 만들기</span></button>
+      <button type="button" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" class="flex shrink-0 cursor-pointer flex-col items-center gap-1 rounded-lg" :class="{ 'toggle-active': mode === 'reference' }" data-mode="reference"><span class="block rounded-lg border border-(--x-border) bg-white/[0.03]" style="width:91px;height:66px"></span><span class="w-[91px] text-center text-[12px] leading-relaxed text-(--x-text-3)">레퍼런스로 영상 만들기</span></button>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" @click="mode = 'edit'" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</Button>
-        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" role="radio" :aria-checked="mode === 'extend'" v-if="modeEnabled('extend')" @click="mode = 'extend'" :class="{ 'toggle-active': mode === 'extend' }">영상 늘리기</Button>
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="edit" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</Button>
+        <Button variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" role="radio" :aria-checked="mode === 'extend'" v-if="modeEnabled('extend')" data-mode="extend" :class="{ 'toggle-active': mode === 'extend' }">영상 늘리기</Button>
         <Button v-if="spec.ref" as="a" href="#screen-19" variant="outline" class="h-[28px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">에셋 관리 ›</Button>
       </div>
       </div>
