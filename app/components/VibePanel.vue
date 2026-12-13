@@ -189,13 +189,19 @@
               <p class="vibe-card-desc">레퍼런스 없이 프롬프트만으로는 인물·의상·배경을 고정할 수 없어요. 기준 이미지를 첨부하거나 먼저 생성한 뒤, 그 레퍼런스를 @Image1로 참조해 프롬프트를 써요.</p>
               <div v-if="refGenerating" class="vibe-ref-generating" role="status">
                 <LoaderCircle :size="16" class="vibe-spin" />
-                <span>첫 프레임 레퍼런스 생성 중</span>
+                <span>{{ refGeneratingLabel }}</span>
                 <span class="vibe-ref-gen-model">Seedream 5.5</span>
               </div>
               <template v-else-if="attachedRefs.length">
                 <div class="vibe-ref-preview-list">
-                  <div v-for="(r, i) in attachedRefs" :key="r.id" class="vibe-ref-preview">
-                    <img v-if="r.thumb" :src="r.thumb" :alt="r.name" />
+                  <div v-for="(r, i) in attachedRefs" :key="r.id" class="vibe-ref-preview" :class="{ 'is-sheet': r.panels?.length }">
+                    <span v-if="r.panels?.length" class="vibe-sheet-panels" :aria-label="r.name">
+                      <span v-for="panel in r.panels" :key="panel.label" class="vibe-sheet-panel">
+                        <img :src="panel.thumb" :alt="`${r.name} ${panel.label}`" />
+                        <span>{{ panel.label }}</span>
+                      </span>
+                    </span>
+                    <img v-else-if="r.thumb" :src="r.thumb" :alt="r.name" />
                     <span v-else class="vibe-ref-preview-noimg"><Play :size="16" /></span>
                     <span class="vibe-ref-preview-meta">
                       <span class="vibe-quote-ref-tag">{{ refTag(r, i) }}</span>
@@ -205,18 +211,29 @@
                 </div>
                 <p class="vibe-note">이 레퍼런스를 기준으로 프롬프트를 쓰고, 견적에서 다시 확인할 수 있어요.</p>
                 <div class="vibe-actions">
-                  <button type="button" class="vibe-btn ghost" data-ref-action="generate">다시 생성</button>
+                  <button v-if="!hasSheet('character')" type="button" class="vibe-btn ghost" data-ref-action="sheet-character">인물시트 추가</button>
+                  <button v-if="!hasSheet('space')" type="button" class="vibe-btn ghost" data-ref-action="sheet-space">공간시트 추가</button>
                   <button type="button" class="vibe-btn ghost" data-ref-action="library">다른 레퍼런스 첨부</button>
                   <button type="button" class="vibe-btn primary" data-ref-action="confirm">이 레퍼런스로 프롬프트 쓰기</button>
                 </div>
               </template>
               <div v-else class="vibe-ref-choices">
-                <button type="button" class="vibe-btn primary" data-ref-action="generate">레퍼런스 이미지 생성하기</button>
+                <div class="vibe-sheet-choices">
+                  <button type="button" class="vibe-sheet-choice" data-ref-action="sheet-character">
+                    <strong>인물시트 만들기</strong>
+                    <span>전면 · 후면 · 얼굴 3패널</span>
+                  </button>
+                  <button type="button" class="vibe-sheet-choice" data-ref-action="sheet-space">
+                    <strong>공간시트 만들기</strong>
+                    <span>도면 · 분위기 레퍼런스 2종</span>
+                  </button>
+                </div>
                 <div class="vibe-actions">
+                  <button type="button" class="vibe-btn ghost" data-ref-action="generate">첫 프레임 생성</button>
                   <button type="button" class="vibe-btn ghost" data-ref-action="library">라이브러리에서 가져오기</button>
                   <button type="button" class="vibe-btn ghost" data-ref-action="upload">파일 올리기</button>
                 </div>
-                <p class="vibe-note">생성하면 Seedream 5.5 레퍼런스 1장(✦ 13)이 견적에 더해져요. 직접 첨부하면 추가 비용이 없어요.</p>
+                <p class="vibe-note">시트·첫 프레임 생성은 Seedream 5.5 1장(✦ 13)씩 견적에 더해져요. 직접 첨부하면 추가 비용이 없어요.</p>
               </div>
             </section>
 
@@ -807,9 +824,10 @@ function sendPanelMessage() {
 }
 
 // ---- 레퍼런스 첨부 (라이브러리 / 파일 올리기) ----
-interface AttachedRef { id: string; name: string; thumb: string; kind: string; source: 'library' | 'upload' | 'generated' }
+interface AttachedRef { id: string; name: string; thumb: string; kind: string; source: 'library' | 'upload' | 'generated'; sheet?: 'character' | 'space'; panels?: { label: string; thumb: string }[] }
 const attachedRefs = ref<AttachedRef[]>([])
 const refGenerating = ref(false)
+const refGeneratingLabel = ref('첫 프레임 레퍼런스 생성 중')
 const refGenCredit = ref(0) // 생성한 레퍼런스 1장 = Seedream 5.5 ✦13 (직접 첨부 시 0)
 const totalQuoteCredit = computed(() => QUOTE_CREDIT + refGenCredit.value)
 const fileInputRef = ref<HTMLInputElement | null>(null)
@@ -827,7 +845,7 @@ function attachRefs(list: AttachedRef[]) {
 function removeRef(i: number) {
   const [gone] = attachedRefs.value.splice(i, 1)
   if (gone?.source === 'upload' && gone.thumb.startsWith('blob:')) URL.revokeObjectURL(gone.thumb)
-  if (gone?.source === 'generated' && !attachedRefs.value.some(r => r.source === 'generated')) refGenCredit.value = 0
+  if (gone?.source === 'generated') refGenCredit.value = attachedRefs.value.filter(r => r.source === 'generated').length * 13
   // 생성 전에 마지막 레퍼런스를 지우면 프롬프트·견적을 무효로 하고 레퍼런스 단계로 돌아간다.
   if (!attachedRefs.value.length && ['planning', 'quote', 'expired'].includes(stage.value)) {
     clearTimers()
@@ -921,23 +939,61 @@ function startReferenceStep() {
   tools.value = []
   stepTimes.value = {}
   stamp('reference')
-  messages.value.push({ role: 'agent', text: '영상부터 만들지는 않을게요. 먼저 인물·의상·배경의 기준이 될 레퍼런스를 정해 주세요. 첨부하거나, 첫 프레임 이미지를 생성할 수 있어요.' })
+  messages.value.push({ role: 'agent', text: '영상부터 만들지는 않을게요. 먼저 인물·의상·배경의 기준이 될 레퍼런스를 정해 주세요. 인물시트·공간시트를 만들거나, 첨부·첫 프레임 생성을 할 수 있어요.' })
   scrollToBottom()
+}
+
+function hasSheet(sheet: 'character' | 'space') {
+  return attachedRefs.value.some(r => r.sheet === sheet)
+}
+
+function generateSheet(sheet: 'character' | 'space') {
+  if (refGenerating.value || hasSheet(sheet)) return
+  refGenerating.value = true
+  refGeneratingLabel.value = sheet === 'character' ? '인물시트 생성 중' : '공간시트 생성 중'
+  scrollToBottom()
+  later(() => {
+    refGenerating.value = false
+    // 목업: 라이브러리 이미지 3장을 3패널 시트로 쓴다. 실연동 시 이미지 생성(MCP) 결과 시트 1장으로 교체.
+    const pool = libraryCatalog.filter(a => a.kind === (sheet === 'character' ? 'character' : 'background'))
+    const fallback = libraryCatalog.filter(a => a.kind === 'image')
+    const picks = [0, 1, 2].map(i => pool[i] ?? fallback[i] ?? libraryCatalog[i])
+    const labels = sheet === 'character' ? ['전면', '후면', '얼굴'] : ['도면', '분위기']
+    const name = sheet === 'character' ? '인물시트 — 전면·후면·얼굴' : '공간시트 — 도면·분위기'
+    attachedRefs.value = [
+      ...attachedRefs.value,
+      {
+        id: `generated-${sheet}-sheet-${Date.now()}`,
+        name,
+        thumb: picks[0]?.thumb ?? '',
+        kind: sheet === 'character' ? 'character' : 'background',
+        source: 'generated' as const,
+        sheet,
+        panels: labels.map((label, i) => ({ label, thumb: picks[i]?.thumb ?? '' })),
+      },
+    ]
+    refGenCredit.value = attachedRefs.value.filter(r => r.source === 'generated').length * 13
+    messages.value.push({ role: 'agent', text: sheet === 'character'
+      ? '인물시트를 만들었어요. 전면·후면·얼굴 3패널을 레퍼런스로 확정할 수 있어요.'
+      : '공간시트를 만들었어요. 도면과 분위기 레퍼런스 2종을 레퍼런스로 확정할 수 있어요.' })
+    scrollToBottom()
+  }, 1400)
 }
 
 function generateReference() {
   if (refGenerating.value) return
   refGenerating.value = true
+  refGeneratingLabel.value = '첫 프레임 레퍼런스 생성 중'
   scrollToBottom()
   later(() => {
     refGenerating.value = false
     // 목업: 라이브러리 카탈로그 이미지 1장을 생성 결과로 쓴다. 실연동 시 Seedream 5.5 결과로 교체.
     const sample = libraryCatalog.find(a => a.kind === 'image') ?? libraryCatalog[0]
     attachedRefs.value = [
-      ...attachedRefs.value.filter(r => r.source !== 'generated'),
+      ...attachedRefs.value.filter(r => !(r.source === 'generated' && !r.sheet)),
       { id: `generated-ref-${Date.now()}`, name: '생성한 레퍼런스 — 첫 프레임', thumb: sample?.thumb ?? '', kind: 'image', source: 'generated' as const },
     ]
-    refGenCredit.value = 13
+    refGenCredit.value = attachedRefs.value.filter(r => r.source === 'generated').length * 13
     messages.value.push({ role: 'agent', text: '첫 프레임 레퍼런스를 만들었어요. 마음에 들면 이 레퍼런스로 프롬프트를 써요.' })
     scrollToBottom()
   }, 1400)
@@ -945,7 +1001,9 @@ function generateReference() {
 
 function onReferenceCardClick(e: Event) {
   const action = (e.target as HTMLElement).closest<HTMLElement>('[data-ref-action]')?.dataset.refAction
-  if (action === 'generate') generateReference()
+  if (action === 'sheet-character') generateSheet('character')
+  else if (action === 'sheet-space') generateSheet('space')
+  else if (action === 'generate') generateReference()
   else if (action === 'library') openLibrarySheet()
   else if (action === 'upload') fileInputRef.value?.click()
   else if (action === 'confirm') confirmReference()

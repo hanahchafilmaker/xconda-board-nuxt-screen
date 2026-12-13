@@ -282,3 +282,16 @@
 .vibe-ref-preview-noimg { background: var(--x-hover); color: var(--x-text-3); display: inline-flex; align-items: center; justify-content: center; }
 .vibe-ref-preview-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .vibe-ref-preview-name { font-size: 12px; font-weight: 700; color: var(--x-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 인물·공간 시트 선택과 3패널 미리보기 */
+.vibe-sheet-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vibe-sheet-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 58px; padding: 10px 12px; border-radius: var(--x-radius-md); border: 1px solid var(--x-brand); background: color-mix(in srgb, var(--x-brand) 14%, transparent); color: var(--x-text); cursor: pointer; text-align: left; }
+.vibe-sheet-choice strong { font-size: 13px; }
+.vibe-sheet-choice span { font-size: 12px; color: var(--x-text-soft); }
+.vibe-ref-preview.is-sheet { align-items: stretch; }
+.vibe-sheet-panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex: 1; min-width: 0; }
+.vibe-sheet-panel { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.vibe-sheet-panel img { width: 100%; height: 72px; border-radius: var(--x-radius-sm); object-fit: cover; background: var(--x-hover); }
+.vibe-sheet-panel span { font-size: 12px; font-weight: 700; color: var(--x-text-soft); text-align: center; }
+
+.vibe-sheet-panels:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
