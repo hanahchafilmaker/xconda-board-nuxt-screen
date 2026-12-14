@@ -1,4 +1,4 @@
-// Flex Board(41) 공통 상태 — 운영레포 flexboard-v2 UI 구조(프로젝트 목록 ↔ 워크스페이스)를
+// Flex Board(41) 공통 상태 — 운영레포 flexboard-v2 UI 구조(탭 분리: ①② 설정 열, ③ 결과 캔버스만)를
 // 목업으로 재구현한다. 계산/서버 로직 복사 없음. PC·태블릿·모바일은 배치만 다르고
 // 상태·옵션·클릭 위임(onFlexClick, data-act)을 여기서 공유한다.
 import { computed, ref } from 'vue'
@@ -21,12 +21,20 @@ export function useFlexBoard() {
   const loading = ref(true)
   if (typeof window !== 'undefined') setTimeout(() => { loading.value = false }, 700)
   const projects = ref([
-    { id: 1, name: '카페의 아침', genre: '드라마', thumb: cut1, cuts: 6, updatedLabel: '방금 전', rank: 6 },
-    { id: 2, name: '신제품 런칭 티저', genre: '광고', thumb: cut2, cuts: 8, updatedLabel: '2시간 전', rank: 5 },
-    { id: 3, name: '별빛 항해', genre: '애니메이션', thumb: cut3, cuts: 12, updatedLabel: '어제', rank: 4 },
-    { id: 4, name: '골목의 오후', genre: '드라마', thumb: cut4, cuts: 5, updatedLabel: '3일 전', rank: 3 },
-    { id: 5, name: '향수 캠페인', genre: '광고', thumb: cut5, cuts: 4, updatedLabel: '지난주', rank: 2 },
-    { id: 6, name: '로봇과 소년', genre: 'SF', thumb: cut6, cuts: 9, updatedLabel: '지난달', rank: 1 },
+    { id: 1, name: '카페의 아침', genre: '드라마', thumb: cut1, cuts: 6, updatedLabel: '방금 전', rank: 14 },
+    { id: 2, name: '신제품 런칭 티저', genre: '광고', thumb: cut2, cuts: 8, updatedLabel: '2시간 전', rank: 13 },
+    { id: 3, name: '별빛 항해', genre: '애니메이션', thumb: cut3, cuts: 12, updatedLabel: '어제', rank: 12 },
+    { id: 4, name: '골목의 오후', genre: '드라마', thumb: cut4, cuts: 5, updatedLabel: '3일 전', rank: 11 },
+    { id: 5, name: '향수 캠페인', genre: '광고', thumb: cut5, cuts: 4, updatedLabel: '지난주', rank: 10 },
+    { id: 6, name: '로봇과 소년', genre: 'SF', thumb: cut6, cuts: 9, updatedLabel: '지난달', rank: 9 },
+    { id: 7, name: '해변의 편지', genre: '드라마', thumb: cut2, cuts: 7, updatedLabel: '지난달', rank: 8 },
+    { id: 8, name: '우주 정거장', genre: 'SF', thumb: cut3, cuts: 10, updatedLabel: '지난달', rank: 7 },
+    { id: 9, name: '봄날의 시장', genre: '드라마', thumb: cut4, cuts: 5, updatedLabel: '2개월 전', rank: 6 },
+    { id: 10, name: '스포츠 음료 광고', genre: '광고', thumb: cut5, cuts: 4, updatedLabel: '2개월 전', rank: 5 },
+    { id: 11, name: '마법 숲 대모험', genre: '애니메이션', thumb: cut6, cuts: 11, updatedLabel: '3개월 전', rank: 4 },
+    { id: 12, name: '도시의 밤', genre: 'SF', thumb: cut1, cuts: 8, updatedLabel: '3개월 전', rank: 3 },
+    { id: 13, name: '웨딩 필름', genre: '드라마', thumb: cut2, cuts: 6, updatedLabel: '4개월 전', rank: 2 },
+    { id: 14, name: '게임 런칭 트레일러', genre: '광고', thumb: cut3, cuts: 9, updatedLabel: '4개월 전', rank: 1 },
   ])
   const searchQuery = ref('')
   const sortMode = ref('최신순')
@@ -42,6 +50,15 @@ export function useFlexBoard() {
     if (sortMode.value === '이름순') return [...list].sort((a, b) => a.name.localeCompare(b.name, 'ko'))
     return [...list].sort((a, b) => b.rank - a.rank)
   })
+
+  // 프로젝트 목록 페이지네이션 (운영 PageNatn 구조: 이전 · 페이지 번호 · 다음)
+  const pageSize = 8
+  const projectPageState = ref(1)
+  const totalPages = computed(() => Math.max(1, Math.ceil(filteredProjects.value.length / pageSize)))
+  const projectPage = computed(() => Math.min(projectPageState.value, totalPages.value))
+  const pageNumbers = computed(() => Array.from({ length: totalPages.value }, (_, i) => i + 1))
+  const pagedProjects = computed(() =>
+    filteredProjects.value.slice((projectPage.value - 1) * pageSize, projectPage.value * pageSize))
 
   // ── 상태 2: 워크스페이스(편집) ─────────────────────────────────────
   const projectName = ref('스토리보드 프로젝트')
@@ -84,7 +101,8 @@ export function useFlexBoard() {
     },
   ])
   const activeSceneId = ref(1)
-  const scene = computed(() => scenes.value.find((s) => s.id === activeSceneId.value) ?? scenes.value[0])
+  // scenes는 초기 2개이고 마지막 Scene 삭제가 차단돼(scene-delete) 비지 않는다.
+  const scene = computed(() => scenes.value.find((s) => s.id === activeSceneId.value) ?? scenes.value[0]!)
   const genreOptions = opts(['드라마', '광고', '애니메이션', 'SF'])
   const toneOptions = opts(['따뜻한', '긴장된', '서정적인'])
   const shotLengthOptions = opts(['3초', '5초', '10초'])
@@ -98,9 +116,9 @@ export function useFlexBoard() {
 
   // 참조 자산 (단계 2): 캐스트/배경 칩 + 등장인물·배경 추가 폼
   const refChips = ref([
-    { id: 1, text: '캐스트 · 주인공', label: '주인공', kind: '인물' },
-    { id: 2, text: '캐스트 · 상대', label: '상대', kind: '인물' },
-    { id: 3, text: '배경 · 카페', label: '카페', kind: '배경' },
+    { id: 1, text: '캐스트 · 주인공', label: '주인공', kind: '인물', type: 'Cast', img: cut1 },
+    { id: 2, text: '캐스트 · 상대', label: '상대', kind: '인물', type: 'Cast', img: cut2 },
+    { id: 3, text: '배경 · 카페', label: '카페', kind: '배경', type: 'Background', img: cut4 },
   ])
   const castForm = ref({ name: '', role: '', look: '', pose: '', face: '' })
   const bgForm = ref({ desc: '' })
@@ -115,15 +133,16 @@ export function useFlexBoard() {
 
   // CUT 결과 (시트/패널 보기)
   const cuts = ref([
-    { id: 1, img: cut1, durationSec: 5, desc: '창가에 앉은 주인공, 아침 빛이 얼굴에 닿는다', dialogue: '오늘은 꼭 말해야 해.', sound: '새소리, 찻잔 소리' },
-    { id: 2, img: cut2, durationSec: 4, desc: '문을 열고 들어오는 상대, 주인공이 고개를 든다', dialogue: '왔어? 앉아.', sound: '문 여는 소리' },
-    { id: 3, img: cut3, durationSec: 6, desc: '두 사람이 마주 앉은 미디엄 투샷, 침묵이 흐른다', dialogue: '…할 말이 있어.', sound: '시계 초침' },
-    { id: 4, img: cut4, durationSec: 4, desc: '주인공 클로즈업, 결심한 표정으로 입을 연다', dialogue: '나, 떠나기로 했어.', sound: '—' },
-    { id: 5, img: cut5, durationSec: 5, desc: '상대의 반응 클로즈업, 놀란 눈빛', dialogue: '뭐라고?', sound: '의자 끄는 소리' },
-    { id: 6, img: cut6, durationSec: 6, desc: '창밖으로 시선을 돌리는 두 사람, 와이드 샷', dialogue: '—', sound: '바람 소리' },
+    { id: 1, img: cut1, durationSec: 5, desc: '창가에 앉은 주인공, 아침 빛이 얼굴에 닿는다', dialogue: '오늘은 꼭 말해야 해.', sound: '새소리, 찻잔 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut5 }, { id: 'v2', label: 'v2', img: cut6 }, { id: 'v3', label: 'v3', img: cut1 }] },
+    { id: 2, img: cut2, durationSec: 4, desc: '문을 열고 들어오는 상대, 주인공이 고개를 든다', dialogue: '왔어? 앉아.', sound: '문 여는 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut6 }, { id: 'v2', label: 'v2', img: cut1 }, { id: 'v3', label: 'v3', img: cut2 }] },
+    { id: 3, img: cut3, durationSec: 6, desc: '두 사람이 마주 앉은 미디엄 투샷, 침묵이 흐른다', dialogue: '…할 말이 있어.', sound: '시계 초침', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut1 }, { id: 'v2', label: 'v2', img: cut2 }, { id: 'v3', label: 'v3', img: cut3 }] },
+    { id: 4, img: cut4, durationSec: 4, desc: '주인공 클로즈업, 결심한 표정으로 입을 연다', dialogue: '나, 떠나기로 했어.', sound: '—', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut2 }, { id: 'v2', label: 'v2', img: cut3 }, { id: 'v3', label: 'v3', img: cut4 }] },
+    { id: 5, img: cut5, durationSec: 5, desc: '상대의 반응 클로즈업, 놀란 눈빛', dialogue: '뭐라고?', sound: '의자 끄는 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut3 }, { id: 'v2', label: 'v2', img: cut4 }, { id: 'v3', label: 'v3', img: cut5 }] },
+    { id: 6, img: cut6, durationSec: 6, desc: '창밖으로 시선을 돌리는 두 사람, 와이드 샷', dialogue: '—', sound: '바람 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut4 }, { id: 'v2', label: 'v2', img: cut5 }, { id: 'v3', label: 'v3', img: cut6 }] },
   ])
   const selectedId = ref(1)
-  const selectedCut = computed(() => cuts.value.find((c) => c.id === selectedId.value) ?? cuts.value[0])
+  // cuts는 초기 6개이고 마지막 컷 삭제가 차단돼(delete-cut) 비지 않는다.
+  const selectedCut = computed(() => cuts.value.find((c) => c.id === selectedId.value) ?? cuts.value[0]!)
   const selectedIndex = computed(() => cuts.value.findIndex((c) => c.id === selectedId.value))
   const cutLightboxIndex = ref<number | null>(null)
   const cutItems = computed(() => cuts.value.map((cut, i) => ({
@@ -135,6 +154,14 @@ export function useFlexBoard() {
   const retouch = ref('')
   const regenAsk = ref(false)
   const continuity = ref(true)
+  // ③ 캔버스: 선택 컷 아래 빠른 수정(플로팅) + 오른쪽 블로킹 연계 패널
+  const quickEditOpen = ref(true)
+  const linkPanelOpen = ref(true)
+  function selectCut(cut: { id: number }) {
+    selectedId.value = cut.id
+    quickEditOpen.value = true
+    regenAsk.value = false
+  }
 
   // 편집 명령창: 음성 받아쓰기가 명령창으로 들어와 "3번 컷 선택", "컷 추가", "컷 삭제"로 처리된다.
   function onVoiceCommand(text: string) {
@@ -142,17 +169,17 @@ export function useFlexBoard() {
     if (!cmd) { toast('컷 명령을 말해 주세요. 예: 3번 컷 선택, 컷 추가, 컷 삭제'); return }
     if (cmd.type === 'select-cut') {
       const cut = cuts.value[cmd.index]
-      if (cut) { selectedId.value = cut.id; toast(`${cmd.index + 1}번 컷을 선택했어요.`) }
+      if (cut) { selectCut(cut); toast(`${cmd.index + 1}번 컷을 선택했어요.`) }
       else toast('그 번호의 컷이 없어요.')
     } else if (cmd.type === 'add-cut') {
       const id = Math.max(0, ...cuts.value.map((c) => c.id)) + 1
-      cuts.value.push({ id, img: cuts.value[cuts.value.length - 1]?.img ?? cut1, durationSec: 5, desc: '새 컷 설명을 적어 주세요', dialogue: '—', sound: '—' })
+      cuts.value.push({ id, img: cuts.value[cuts.value.length - 1]?.img ?? cut1, durationSec: 5, desc: '새 컷 설명을 적어 주세요', dialogue: '—', sound: '—', currentVersionId: 'v1', versions: [{ id: 'v1', label: 'v1', img: cuts.value[cuts.value.length - 1]?.img ?? cut1 }] })
       selectedId.value = id
       toast('컷을 추가했어요.')
     } else if (cmd.type === 'delete-cut') {
       if (cuts.value.length <= 1) { toast('마지막 컷은 삭제할 수 없어요.'); return }
       const i = cuts.value.findIndex((c) => c.id === selectedId.value)
-      if (i >= 0) { cuts.value.splice(i, 1); selectedId.value = cuts.value[Math.max(0, i - 1)].id; toast('선택한 컷을 삭제했어요.') }
+      if (i >= 0) { cuts.value.splice(i, 1); const nextCut = cuts.value[Math.max(0, i - 1)]; if (nextCut) selectedId.value = nextCut.id; toast('선택한 컷을 삭제했어요.') }
     } else {
       toast('컷 명령을 말해 주세요. 예: 3번 컷 선택, 컷 추가, 컷 삭제')
     }
@@ -173,7 +200,8 @@ export function useFlexBoard() {
     }
     check.warnings.forEach((m) => toast.warning(m))
     const i = cuts.value.findIndex((c) => c.id === selectedId.value)
-    if (i >= 0) sendCutToBlocking(bbLink.value, cuts.value[i], i + 1)
+    const cutToSend = cuts.value[i]
+    if (cutToSend) sendCutToBlocking(bbLink.value, cutToSend, i + 1)
     // 프로젝트 1:1 연결 저장
     projectLink.value = { flexProjectId: 'flex-cafe-scene', blockingProjectId: 'blocking-cafe-scene', linkedAt: new Date().toISOString() }
     saveFlexBlockingProjectLink(projectLink.value)
@@ -225,6 +253,16 @@ export function useFlexBoard() {
       case 'clear-search':
         searchQuery.value = ''
         genreFilter.value = '전체 장르'
+        projectPageState.value = 1
+        break
+      case 'page-prev':
+        projectPageState.value = Math.max(1, projectPage.value - 1)
+        break
+      case 'page-next':
+        projectPageState.value = Math.min(totalPages.value, projectPage.value + 1)
+        break
+      case 'page':
+        projectPageState.value = Math.min(totalPages.value, Math.max(1, Number(arg) || 1))
         break
       case 'scene-select':
         activeSceneId.value = Number(arg)
@@ -239,7 +277,7 @@ export function useFlexBoard() {
       case 'scene-delete':
         if (scenes.value.length <= 1) { toast('마지막 Scene은 삭제할 수 없어요.'); break }
         scenes.value = scenes.value.filter((s) => s.id !== activeSceneId.value)
-        activeSceneId.value = scenes.value[0].id
+        activeSceneId.value = scenes.value[0]?.id ?? activeSceneId.value
         markSaved()
         break
       case 'panel-minus':
@@ -255,7 +293,7 @@ export function useFlexBoard() {
         break
       case 'cast-add': {
         const name = castForm.value.name.trim() || '새 인물'
-        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `캐스트 · ${name}`, label: name, kind: '인물' })
+        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `캐스트 · ${name}`, label: name, kind: '인물', type: 'Cast', img: cut3 })
         castForm.value = { name: '', role: '', look: '', pose: '', face: '' }
         toast(`등장인물 ${name}을(를) 참조에 추가했어요 (목업)`)
         markSaved()
@@ -263,7 +301,7 @@ export function useFlexBoard() {
       }
       case 'bg-add': {
         const name = bgForm.value.desc.trim() || '새 배경'
-        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `배경 · ${name}`, label: name, kind: '배경' })
+        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `배경 · ${name}`, label: name, kind: '배경', type: 'Background', img: cut5 })
         bgForm.value = { desc: '' }
         toast(`배경 ${name}을(를) 참조에 추가했어요 (목업)`)
         markSaved()
@@ -271,7 +309,31 @@ export function useFlexBoard() {
       }
       case 'edit-cut':
         selectedId.value = Number(arg)
+        quickEditOpen.value = true
         step.value = 3
+        break
+      case 'quick-close':
+        quickEditOpen.value = false
+        regenAsk.value = false
+        break
+      case 'quick-expand':
+        cutLightboxIndex.value = selectedIndex.value
+        break
+      case 'version-select': {
+        const version = selectedCut.value.versions.find((v) => v.id === arg)
+        if (version) {
+          selectedCut.value.currentVersionId = version.id
+          selectedCut.value.img = version.img
+          toast(`CUT ${selectedIndex.value + 1} ${version.label} 버전을 선택했어요 (목업)`)
+          markSaved()
+        }
+        break
+      }
+      case 'link-toggle':
+        linkPanelOpen.value = !linkPanelOpen.value
+        break
+      case 'link-close':
+        linkPanelOpen.value = false
         break
       case 'quick-edit':
         retouch.value = arg
@@ -282,11 +344,15 @@ export function useFlexBoard() {
       case 'regen-cancel':
         regenAsk.value = false
         break
-      case 'regen-confirm':
+      case 'regen-confirm': {
         regenAsk.value = false
+        const nextNo = selectedCut.value.versions.length + 1
+        selectedCut.value.versions.push({ id: `v${nextNo}`, label: `v${nextNo}`, img: selectedCut.value.img })
+        selectedCut.value.currentVersionId = `v${nextNo}`
         toast(`CUT ${selectedIndex.value + 1}을(를) 다시 생성해요 · ✦ 200 (목업)`)
         markSaved()
         break
+      }
       case 'continuity':
         continuity.value = !continuity.value
         break
@@ -310,7 +376,7 @@ export function useFlexBoard() {
 
   return {
     // 목록
-    screen, loading, projects, filteredProjects, searchQuery, sortMode, genreFilter,
+    screen, loading, projects, filteredProjects, pagedProjects, projectPage, totalPages, pageNumbers, searchQuery, sortMode, genreFilter,
     sortOptions, genreFilterOptions,
     // 워크스페이스 툴바·단계
     projectName, saveState, imageModel, imageModelOptions, textModel, textModelOptions,
@@ -322,7 +388,7 @@ export function useFlexBoard() {
     refChips, refItems, refLightboxIndex, refReorder, castForm, bgForm,
     // CUT·편집 패널
     cuts, selectedId, selectedCut, selectedIndex, cutItems, cutLightboxIndex,
-    quickEdits, retouch, regenAsk, continuity,
+    quickEdits, retouch, regenAsk, continuity, quickEditOpen, linkPanelOpen, selectCut,
     // 기존 동작 유지
     onVoiceCommand, bbLink, scenePackage, projectLink,
     // 위임 핸들러

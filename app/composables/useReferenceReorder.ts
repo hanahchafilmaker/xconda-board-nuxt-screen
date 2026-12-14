@@ -88,8 +88,8 @@ export function useReferenceReorder<T>(options: ReorderOptions<T>) {
   function moveTo(index: number, to: number): boolean {
     const list = [...options.items()]
     if (index < 0 || to < 0 || index >= list.length || to >= list.length || index === to) return false
-    const [item] = list.splice(index, 1)
-    list.splice(to, 0, item)
+    const removed = list.splice(index, 1)
+    list.splice(to, 0, ...removed)
     options.setItems(list)
     return true
   }
@@ -99,7 +99,7 @@ export function useReferenceReorder<T>(options: ReorderOptions<T>) {
     const to = index + dir
     if (!moveTo(index, to)) return
     const item = options.items()[to]
-    announce(item, to)
+    if (item !== undefined) announce(item, to)
     requestAnimationFrame(() => {
       const el = groupEls()[to]
       if (!el) return
@@ -122,8 +122,10 @@ export function useReferenceReorder<T>(options: ReorderOptions<T>) {
 
   function activate() {
     if (!drag || drag.active) return
+    const item = options.items()[drag.index]
+    if (item === undefined) return
     drag.active = true
-    dragId.value = keyOf(options.items()[drag.index])
+    dragId.value = keyOf(item)
     overIndex.value = drag.index
     pressId.value = null
     try { drag.el.setPointerCapture(drag.pointerId) } catch { /* 캡처 실패해도 이동은 계속 */ }
@@ -160,7 +162,8 @@ export function useReferenceReorder<T>(options: ReorderOptions<T>) {
     offset.value = { x: 0, y: 0 }
     if (wasActive) {
       suppressNextClick()
-      if (announceMove && index !== fromIndex) announce(options.items()[index], index)
+      const moved = options.items()[index]
+      if (announceMove && index !== fromIndex && moved !== undefined) announce(moved, index)
     }
   }
 
@@ -194,7 +197,8 @@ export function useReferenceReorder<T>(options: ReorderOptions<T>) {
     }
     if (event.pointerType === 'touch' && !drag.fromHandle) {
       // 길게 누르면 들어 올린다. 그 전에 움직이면 아래 이동 판정/스크롤이 우선.
-      pressId.value = keyOf(options.items()[index])
+      const pressed = options.items()[index]
+      if (pressed !== undefined) pressId.value = keyOf(pressed)
       drag.timer = setTimeout(() => { pressId.value = null; activate() }, 320)
     }
   }

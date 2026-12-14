@@ -22,10 +22,12 @@ export interface FlexBlockingLink {
 }
 
 // CUT별 기본 카메라·인물 위치 (Flex 카드 설명과 짝을 맞춘 목업 값)
+// CUT 3 값이 기본값(연동 초기 상태·미등록 컷 폴백)이라 상수로 분리한다.
+const DEFAULT_CUT_BLOCKING = { camera: '카메라 1 · 미디엄 투샷 · 아이레벨', people: '주인공 창가 좌석 · 상대 맞은편' }
 export const FLEX_CUT_BLOCKING: Record<number, { camera: string; people: string }> = {
   1: { camera: '카메라 1 · 미디엄 · 아이레벨', people: '주인공 창가 좌석' },
   2: { camera: '카메라 2 · 와이드 · 아이레벨', people: '상대 문 앞 · 주인공 창가 좌석' },
-  3: { camera: '카메라 1 · 미디엄 투샷 · 아이레벨', people: '주인공 창가 좌석 · 상대 맞은편' },
+  3: DEFAULT_CUT_BLOCKING,
   4: { camera: '카메라 3 · 클로즈업 · 아이레벨', people: '주인공 창가 좌석' },
   5: { camera: '카메라 4 · 클로즈업 · 아이레벨', people: '상대 맞은편 좌석' },
   6: { camera: '카메라 2 · 와이드 · 하이앵글', people: '주인공·상대 창가 나란히' },
@@ -36,8 +38,8 @@ export function useFlexBlockingLink() {
     cutId: 3,
     cutNumber: 3,
     desc: '두 사람이 마주 앉은 미디엄 투샷, 침묵이 흐른다',
-    camera: FLEX_CUT_BLOCKING[3].camera,
-    people: FLEX_CUT_BLOCKING[3].people,
+    camera: DEFAULT_CUT_BLOCKING.camera,
+    people: DEFAULT_CUT_BLOCKING.people,
     confirmed: false,
     sync: '동기화됨',
   }))
@@ -49,7 +51,7 @@ export function sendCutToBlocking(
   cut: { id: number; desc: string },
   displayNumber: number,
 ) {
-  const base = FLEX_CUT_BLOCKING[cut.id] ?? FLEX_CUT_BLOCKING[3]
+  const base = FLEX_CUT_BLOCKING[cut.id] ?? DEFAULT_CUT_BLOCKING
   link.cutId = cut.id
   link.cutNumber = displayNumber
   link.desc = cut.desc

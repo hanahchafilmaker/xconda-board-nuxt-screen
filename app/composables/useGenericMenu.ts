@@ -169,5 +169,5 @@ export function useGenericMenu(deps: {
   useEventListener('scroll', () => { if (genericMenu.value) closeGenericMenu() }, { capture: true, passive: true })
   useEventListener('resize', () => { if (genericMenu.value) closeGenericMenu() })
   watch([screenN, device], () => closeGenericMenu())
-  return { genericMenu, labelsFor, matchGenericMenu, openGenericMenu, closeGenericMenu, pickGeneric, onGenericMenuKeydown }
+  return { genericMenu, labelsFor, matchGenericMenu, openGenericMenu, closeGenericMenu, pickGeneric, onGenericMenuKeydown, replaceToken }
 }
