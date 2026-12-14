@@ -4,7 +4,7 @@
      목업 상호작용만, 계산 로직 복사 없음. @click은 루트 위임 1개(자식 컴포넌트도 각 1개). -->
 <script setup>
 import { computed, onUnmounted, reactive, watch } from 'vue'
-import { Check, FolderPlus, Globe, House, PanelLeft, Plus, Search, Trash2 } from '@lucide/vue'
+import { Check, FolderPlus, House, PanelLeft, Plus, Search, Trash2 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import BbSidePanel from './BbSidePanel.vue'
 import BbStage from './BbStage.vue'
@@ -75,10 +75,10 @@ const s = reactive({
   // 프로젝트 목록
   query: '',
   projects: [
-    { id: 1, title: '사무실 대치 장면', parts: 3, updated: '오늘 09:12' },
-    { id: 2, title: '한옥 마당 이별', parts: 2, updated: '어제 18:40' },
-    { id: 3, title: '골목 추격 오프닝', parts: 5, updated: '12월 12일' },
-    { id: 4, title: '카페 첫 만남', parts: 1, updated: '12월 10일' },
+    { id: 1, title: '0과 사무실 — 아침', parts: 1, updated: '2026-12-13 16:20' },
+    { id: 2, title: '새 공간', parts: 1, updated: '2026-12-13 14:19' },
+    { id: 3, title: '새 공간', parts: 1, updated: '2026-10-30 15:53' },
+    { id: 4, title: '새 공간', parts: 15, updated: '2026-10-28 13:41' },
   ],
 })
 const filteredProjects = computed(() =>
@@ -247,7 +247,7 @@ function onFocusout(e) {
           <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" width="113" height="24" class="h-6 w-[113px] max-w-[132px] object-cover" :class="isMo ? 'h-5 w-[94px]' : ''">
         </a>
         <span class="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] font-bold text-(--x-text)">
-          엑스콘다 블로킹 보드
+          XCONDA
           <span class="rounded-full bg-(--x-brand) px-1.5 py-0.5 text-[12px] font-bold leading-none text-(--x-on-brand)">베타</span>
         </span>
 
@@ -269,7 +269,7 @@ function onFocusout(e) {
         <input v-if="s.editingName" v-model="s.projectName" data-name-input aria-label="프로젝트 이름" class="w-36 rounded-md border border-(--x-brand) bg-(--x-card-muted) px-2 text-[13px] text-(--x-text) outline-none" :class="ctl">
         <button v-else type="button" title="프로젝트 이름 바꾸기" class="max-w-[180px] truncate rounded-md px-2 text-[13px] font-semibold text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="edit-name">{{ s.projectName }}</button>
         <span class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-(--x-border) px-2 py-0.5 text-[12px] text-(--x-text-3)">
-          <i class="h-1.5 w-1.5 rounded-full bg-(--x-success)" aria-hidden="true" />{{ s.saved ? '저장됨' : '저장 중' }}
+          <i class="h-1.5 w-1.5 rounded-full bg-(--x-success)" aria-hidden="true" />{{ s.saved ? '저장됨 · 방금' : '저장 중' }}
         </span>
         <button type="button" aria-label="도움말" title="도움말" class="flex shrink-0 items-center justify-center rounded-full border border-(--x-border) text-[13px] font-bold text-(--x-text-2) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="help">?</button>
 
@@ -277,22 +277,22 @@ function onFocusout(e) {
         <nav class="flex shrink-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" :class="isTa || isMo ? 'order-last w-full pb-1' : ''" aria-label="단계">
           <template v-for="(st, i) in steps" :key="st.n">
             <span v-if="i" aria-hidden="true" class="text-(--x-text-3)">→</span>
-            <button type="button" class="shrink-0 whitespace-nowrap rounded-full px-2.5 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.step === st.n ? 'bg-(--x-brand) font-bold text-(--x-on-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)']" :aria-current="s.step === st.n ? 'step' : undefined" data-act="step" :data-val="st.n">{{ st.label }}</button>
+            <button type="button" class="flex shrink-0 items-center whitespace-nowrap rounded-full px-3 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.step === st.n ? 'bg-(--x-brand) font-bold text-(--x-on-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)']" :aria-current="s.step === st.n ? 'step' : undefined" data-act="step" :data-val="st.n">{{ s.step > st.n ? '✓ ' + st.n : st.n }}<span v-if="!isMo" class="ml-1">{{ st.label.replace(/^[①②③④⑤] /, '') }}</span></button>
           </template>
         </nav>
-        <button type="button" aria-label="언어 선택 — 한국어" class="flex shrink-0 items-center gap-1 rounded-md border border-(--x-border) px-2 text-[12px] font-bold text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="lang"><Globe :size="13" />KO</button>
+        <button type="button" aria-label="언어 선택 — 한국어" class="flex shrink-0 items-center gap-1 rounded-full border border-(--x-border-strong) px-3 text-[12px] font-bold text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="lang">한국어 <span aria-hidden="true">⌄</span></button>
       </div>
       <!-- 안내 띠 28px -->
-      <p class="m-0 flex h-[28px] items-center justify-center truncate border-t border-(--x-border) bg-(--x-warning-bg)/60 px-3 text-center text-[12px] font-semibold text-(--x-brand)">
-        베타 기간에는 모든 기능을 무료로 쓸 수 있어요 · 2027년 1월 31일부터 크레딧이 차감돼요
+      <p class="m-0 flex min-h-[28px] items-center justify-center px-3 py-1 border-t border-(--x-border) bg-(--x-warning-bg)/60 px-3 text-center text-[12px] font-semibold text-(--x-brand)">
+        {{ s.step === 3 && s.screen === 'workbench' ? 'PLAN — 만든 장면을 위에서 봅니다. 배우를 클릭해 동선을 바꾸고, 카메라 위치와 무빙을 조정합니다.' : '베타 기간에는 모든 기능을 무료로 쓸 수 있어요 · 2027년 1월 31일부터 크레딧이 차감돼요' }}
       </p>
     </header>
 
     <!-- ===== 상태 1: 프로젝트 목록 ===== -->
-    <main v-if="s.screen === 'list'" class="min-h-0 flex-1 overflow-y-auto px-4 py-5" aria-label="프로젝트 목록">
+    <main v-if="s.screen === 'list'" class="bb-grid-bg min-h-0 flex-1 overflow-y-auto px-4 py-5" aria-label="프로젝트 목록">
       <div class="mx-auto w-full max-w-[980px]">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="m-0 text-[22px] font-bold">내 프로젝트</h2>
+          <h2 class="m-0 flex items-center gap-2 text-[22px] font-bold">내 프로젝트 <span class="rounded-full border border-(--x-brand) px-2 py-0.5 text-[12px] font-bold text-(--x-brand)">베타</span></h2>
           <button type="button" class="flex items-center gap-1.5 rounded-md bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</button>
         </div>
         <label class="mt-4 flex items-center gap-2 rounded-md border border-(--x-border) bg-(--x-card-muted) px-3 focus-within:border-(--x-brand)">
@@ -302,11 +302,11 @@ function onFocusout(e) {
 
         <div v-if="filteredProjects.length" class="mt-4 grid gap-3" :class="isMo ? 'grid-cols-1' : isTa ? 'grid-cols-2' : 'grid-cols-3'">
           <button type="button" class="flex min-h-[132px] flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-transparent text-[13px] font-bold text-(--x-text-2) hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="project-new">
-            <FolderPlus :size="22" />새 프로젝트 만들기
+            <FolderPlus :size="22" />새 프로젝트
           </button>
           <article v-for="p in filteredProjects" :key="p.id" class="flex min-h-[132px] flex-col rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) p-4">
             <h3 class="m-0 truncate text-[15px] font-bold text-(--x-text)">{{ p.title }}</h3>
-            <p class="m-0 mt-1.5 text-[12px] text-(--x-text-3)">{{ p.parts }}파트 · 수정 {{ p.updated }}</p>
+            <p class="m-0 mt-1.5 text-[12px] text-(--x-text-3)">{{ p.parts }}파트&nbsp;&nbsp;수정 {{ p.updated }}</p>
             <div class="mt-auto flex gap-1.5 pt-3">
               <button type="button" class="flex-1 rounded-md bg-(--x-brand) text-[12px] font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="project-open" :data-val="p.id">열기</button>
               <button type="button" class="flex items-center gap-1 rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-error-soft) hover:bg-(--x-error-bg) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="project-delete" :data-val="p.id"><Trash2 :size="13" />삭제</button>
@@ -476,7 +476,7 @@ function onFocusout(e) {
 
       <!-- 하단 상태바: 단축키 힌트 -->
       <footer class="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-(--x-border) bg-(--x-panel) px-3 py-1.5 text-[12px] text-(--x-text-3)" aria-label="단축키 힌트">
-        <span class="flex items-center gap-1"><Check :size="11" class="text-(--x-success)" />{{ s.saved ? '저장됨' : '저장 중' }}</span>
+        <span class="flex items-center gap-1"><Check :size="11" class="text-(--x-success)" />{{ s.saved ? '저장됨 · 방금' : '저장 중' }}</span>
         <span>선택: {{ s.selected.name }}</span>
         <span v-if="!isMo">보기: {{ s.view === '2d' ? '도면' : s.view === '3d' ? '무대' : '분할' }}</span>
         <span v-if="!isMo && !isTa">180° 축선 정상</span>
@@ -510,4 +510,5 @@ function onFocusout(e) {
 
 <style>
 .bb-ui select { line-height: 1.25; padding-top: 0; padding-bottom: 0; }
+.bb-grid-bg { background-image: linear-gradient(var(--x-chip) 1px, transparent 1px), linear-gradient(90deg, var(--x-chip) 1px, transparent 1px); background-size: 44px 44px; }
 </style>

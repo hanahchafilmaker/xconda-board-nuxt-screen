@@ -54,18 +54,18 @@ export function useFlexBoard() {
   }
   const imageModel = ref('GPT Image 2')
   const imageModelOptions = opts(['GPT Image 2', 'Seedream 5.0 Pro', 'Seedream 5.0 Lite'])
-  const textModel = ref('Sonnet 5')
-  const textModelOptions = opts(['Sonnet 5', 'Gemini'])
+  const textModel = ref('Gemini 3.8')
+  const textModelOptions = opts(['Gemini 3.8', 'Sonnet 5'])
   const viewMode = ref('sheet')
   const viewModeOptions = [
-    { value: 'sheet', label: '시트' },
-    { value: 'panel', label: '패널' },
+    { value: 'sheet', label: 'Sheet' },
+    { value: 'panel', label: 'Panel' },
   ]
   const step = ref(1)
   const stepOptions = [
-    { value: '1', label: '1 Scene 설정' },
-    { value: '2', label: '2 참조 자산' },
-    { value: '3', label: '3 CUT 편집' },
+    { value: '1', label: '1 Project settings' },
+    { value: '2', label: '2 Scene Settings' },
+    { value: '3', label: '3 Edit Panel' },
   ]
   const stepModel = computed({
     get: () => String(step.value),
@@ -89,8 +89,8 @@ export function useFlexBoard() {
   const toneOptions = opts(['따뜻한', '긴장된', '서정적인'])
   const shotLengthOptions = opts(['3초', '5초', '10초'])
   const promptModeOptions = [
-    { value: 'auto', label: '프롬프트 자동 보정' },
-    { value: 'instant', label: '프롬프트 즉시 적용' },
+    { value: 'auto', label: '✓ Auto Refine' },
+    { value: 'instant', label: 'Instant Apply' },
   ]
   const promptModeDesc = computed(() => scene.value.promptMode === 'auto'
     ? '입력한 장면을 AI가 연출 프롬프트로 다듬어 적용해요.'
@@ -190,6 +190,9 @@ export function useFlexBoard() {
     'download-cut': 'CUT 이미지를 다운로드해요 (목업)',
     'face-upload': '얼굴 원본을 업로드해요 (목업)',
     'bg-upload': '배경 이미지를 업로드해요 (목업)',
+    'clear-sheet': '시트를 비워요 (목업)',
+    'save-project': '프로젝트를 저장했어요 (목업)',
+    'add-reference': '참조 자산을 추가해요 (목업)',
   }
   function onFlexClick(event: MouseEvent) {
     const el = (event.target as HTMLElement).closest<HTMLElement>('[data-act]')

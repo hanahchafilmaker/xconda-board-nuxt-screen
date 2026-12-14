@@ -61,6 +61,10 @@ const onCutEdit = (cut) => { selectedId.value = cut.id; step.value = 3 }
 </div>
 
     <div v-else class="px-4 py-4">
+<p class="m-0 mb-1 text-[13px] text-(--x-text-3)"><button type="button" data-act="back-list" class="text-(--x-text-3)">← Projects</button> <span aria-hidden="true">/</span> <strong class="text-(--x-text)">{{ projectName }}</strong></p>
+<h2 class="m-0 text-[24px] font-bold leading-tight">{{ projectName }}</h2>
+<p class="m-0 mt-1 mb-3 text-[13px] text-(--x-text-3)">{{ cuts.length }} CUTs · {{ imageModel }}</p>
+<p class="m-0 mb-3 text-[12px] text-(--x-text-3)">버튼 순서: 텍스트 프리뷰 → <strong class="text-(--x-brand)">이미지 생성</strong> → Seedance</p>
 <div class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-(--x-radius-md) border border-(--x-border) p-3">
   <button type="button" data-act="back-list" class="flex h-[34px] shrink-0 items-center gap-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-2.5 text-[12px] text-(--x-text)"><ArrowLeft :size="14" />프로젝트 목록</button>
   <input v-model="projectName" aria-label="프로젝트 이름" class="h-[34px] min-w-0 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-3 text-[13px] font-semibold text-(--x-text) outline-none focus:border-(--x-brand)">
@@ -69,10 +73,10 @@ const onCutEdit = (cut) => { selectedId.value = cut.id; step.value = 3 }
   <span class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-semibold text-(--x-text-3)">텍스트 모델</span><SegmentControl v-model="textModel" aria-label="텍스트 모델" variant="chips" :options="textModelOptions" /></span>
   <div class="flex-1" />
   <span class="text-[12px] text-(--x-text-3)">{{ saveState }}</span>
-  <Button variant="outline" data-act="preview-gen" :class="btn">텍스트 프리뷰 생성 · ✦ 200</Button>
-  <Button variant="outline" data-act="image-gen" :class="btn">이미지 생성</Button>
-  <Button variant="outline" data-act="sheet-download" :class="btn">시트 다운로드</Button>
-  <Button variant="outline" data-act="all-download" :class="btn">전체 다운로드</Button>
+  <Button variant="outline" data-act="preview-gen" :class="btn">텍스트 프리뷰 · ✦ 200</Button>
+  <Button data-act="image-gen" class="h-[44px] shrink-0 whitespace-nowrap bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90">Generate images ✦ 20 credits</Button>
+  <Button variant="outline" data-act="clear-sheet" :class="btn">Clear Sheet</Button>
+  <Button variant="outline" data-act="sheet-download" :class="btn">Download CUT ZIP</Button>
 </div>
       <div class="mt-4 rounded-(--x-radius-md) border border-(--x-border) p-4">
 <SegmentControl v-model="stepModel" aria-label="설정 단계" tone="neutral" size="sm" :options="stepOptions" />
@@ -82,11 +86,18 @@ const onCutEdit = (cut) => { selectedId.value = cut.id; step.value = 3 }
     <button type="button" data-act="scene-add" class="flex h-[32px] items-center gap-1 rounded-full border border-dashed border-(--x-border-strong) px-3 text-[12px] text-(--x-text-2)"><Plus :size="13" />Scene 추가</button>
     <button type="button" data-act="scene-delete" aria-label="Scene 삭제" title="Scene 삭제" class="flex h-[32px] w-[32px] items-center justify-center rounded-full border border-(--x-border) text-(--x-text-3) hover:text-(--x-error)"><Trash2 :size="13" /></button>
   </div>
-  <label :class="label">시나리오</label>
-  <textarea v-model="scene.scenario" rows="4" aria-label="시나리오" placeholder="연출하고 싶은 장면을 입력하세요" :class="input" class="mt-1.5 resize-none leading-relaxed" />
-  <label :class="label">장르</label>
+  <h3 class="m-0 mt-4 text-[16px] font-bold">1. Project Selection</h3>
+              <label :class="label">Prompt Intake Mode</label>
+              <SegmentControl v-model="scene.promptMode" aria-label="Prompt Intake Mode" variant="chips" class="mt-1.5" :options="promptModeOptions" />
+              <label :class="label">Text Model</label>
+              <SegmentControl v-model="textModel" aria-label="Text Model" variant="chips" class="mt-1.5" :options="textModelOptions" />
+              <label :class="label">Project Name</label>
+              <input v-model="projectName" aria-label="Project Name" placeholder="My Storyboard Project" :class="input" class="mt-1.5">
+              <label :class="label">Scenario</label>
+  <textarea v-model="scene.scenario" rows="4" aria-label="시나리오" placeholder="Enter your cinematic vision." :class="input" class="mt-1.5 resize-none leading-relaxed" />
+  <label :class="label">Genre</label>
   <SegmentControl v-model="scene.genre" aria-label="장르" variant="chips" class="mt-1.5" :options="genreOptions" />
-  <label :class="label">톤 / 무드</label>
+  <label :class="label">Tone / Mood</label>
   <SegmentControl v-model="scene.tone" aria-label="톤 / 무드" variant="chips" class="mt-1.5" :options="toneOptions" />
   <div class="mt-4 flex items-center justify-between text-[13px]">
     <span class="text-[12px] font-semibold text-(--x-text-3)">패널 수</span>
@@ -96,12 +107,12 @@ const onCutEdit = (cut) => { selectedId.value = cut.id; step.value = 3 }
     <span class="text-[12px] font-semibold text-(--x-text-3)">샷 길이</span>
     <SegmentControl v-model="scene.shotLength" aria-label="샷 길이" variant="chips" :options="shotLengthOptions" />
   </div>
-  <label :class="label">프롬프트 입력 방식</label>
-  <SegmentControl v-model="scene.promptMode" aria-label="프롬프트 입력 방식" variant="chips" class="mt-1.5" :options="promptModeOptions" />
-  <p class="m-0 mt-1.5 text-[12px] leading-snug text-(--x-text-3)">{{ promptModeDesc }}</p>
+  <p class="m-0 mt-4 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) px-3 py-2.5 text-[12px] leading-snug text-(--x-text-3)">After saving, you can continue setting cast, background, and shot length from Scene Settings in the project detail view.</p>
+<button type="button" data-act="save-project" class="mt-3 h-[44px] w-full rounded-(--x-radius-md) bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand)">Save project ✦</button>
 </template>
 <template v-else-if="step === 2">
-  <label :class="label">참조 자산 (캐스트 / 배경)</label>
+  <div class="mt-4 flex items-center justify-between gap-2"><h3 class="m-0 text-[16px] font-bold">Reference Assets</h3><button type="button" data-act="add-reference" class="h-[36px] shrink-0 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-[12px] font-bold text-(--x-on-brand)">+ Add Reference</button></div>
+              <div class="mt-3 flex min-h-[120px] flex-col items-center justify-center gap-1 rounded-(--x-radius-md) border border-dashed border-(--x-brand)/70 px-4 py-6 text-center"><strong class="text-[14px]">Cast</strong><span class="text-[12px] text-(--x-text-3)">클릭해서 채우기</span></div>
   <div class="mt-2 flex flex-wrap gap-1.5">
     <button v-for="(chip, i) in refChips" :key="chip.id" v-bind="refReorder.bind(chip, i)" type="button" data-act="ref-open" :data-arg="i" style="--ref-radius:999px" :aria-label="`${chip.text}, @Image${i + 1}, 전체 ${refChips.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-chip) px-2.5 py-1 text-[12px] text-(--x-text) transition hover:border-(--x-border-strong) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><span data-ref-handle aria-hidden="true" class="ref-chip-handle -ml-1 flex items-center text-(--x-text-dim)"><GripVertical :size="12" /></span><span class="rounded-full bg-(--x-brand) px-1 py-px text-[11px] font-bold text-(--x-on-brand)">@Image{{ i + 1 }}</span>{{ chip.text }}</button>
   </div>

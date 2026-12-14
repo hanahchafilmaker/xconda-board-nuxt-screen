@@ -91,11 +91,11 @@ function onClick(e) {
     <!-- 상단 툴바 -->
     <div class="flex shrink-0 flex-wrap items-center gap-1.5 px-2.5 py-2" aria-label="무대 툴바">
       <div :class="group" role="radiogroup" aria-label="기본 도구">
-        <button type="button" role="radio" :aria-checked="s.tool === '기본 탐색'" :class="[btn, ctl, s.tool === '기본 탐색' ? on : off]" data-act="tool" data-val="기본 탐색"><MousePointer2 :size="13" />기본 탐색</button>
+        <button type="button" role="radio" :aria-checked="s.tool === '기본 탐색'" :class="[btn, ctl, s.tool === '기본 탐색' ? on : off]" data-act="tool" data-val="기본 탐색"><MousePointer2 :size="13" />기본</button>
         <button type="button" role="radio" :aria-checked="s.tool === '탐색'" :class="[btn, ctl, s.tool === '탐색' ? on : off]" data-act="tool" data-val="탐색"><Hand :size="13" />탐색</button>
       </div>
       <div :class="group" role="radiogroup" aria-label="시점">
-        <span class="px-1 text-[12px] text-(--x-text-3)">시점</span>
+        <span class="px-1 text-[12px] text-(--x-text-3)">태그 · 시점</span>
         <button v-for="f in ['전체', '선택']" :key="f" type="button" role="radio" :aria-checked="s.fit === f" :class="[btn, ctl, s.fit === f ? on : off]" data-act="fit" :data-val="f">{{ f }}</button>
       </div>
       <div :class="group" role="radiogroup" aria-label="변형">
@@ -114,7 +114,7 @@ function onClick(e) {
         <button type="button" :aria-pressed="s.toggles.labels" title="이름표 보기" :class="[btn, ctl, s.toggles.labels ? on : off]" data-act="toggle" data-val="labels"><Tag :size="13" />보기</button>
       </div>
       <div :class="group" role="radiogroup" aria-label="기타 도구">
-        <span class="px-1 text-[12px] text-(--x-text-3)">기타 도구</span>
+        <span class="px-1 text-[12px] text-(--x-text-3)">변형 · 기타</span>
         <button v-for="t in extras" :key="t.label" type="button" role="radio" :aria-checked="s.extra === t.label" :class="[btn, ctl, s.extra === t.label ? on : off]" data-act="extra" :data-val="t.label"><component :is="t.icon" :size="13" />{{ t.label }}</button>
       </div>
     </div>
