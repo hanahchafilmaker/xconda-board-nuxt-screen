@@ -1,0 +1,109 @@
+<!-- Blocking Board 타임라인 도크 — 하단 플로팅. 재생바(처음/이전 프레임/재생/다음 프레임/끝·시계·파트·스크럽·컷 길이),
+     탭 🎬컷·액션|⏱마스터 타임라인, 세부 트랙 토글, 샷 목록/트랙(행동·대사·컷 행·키 다이아몬드). 목업만, @click 위임 1개. -->
+<script setup>
+import { computed } from 'vue'
+import { Pause, Play, SkipBack, SkipForward, StepBack, StepForward } from '@lucide/vue'
+
+const props = defineProps({
+  device: { type: String, default: 'pc' },
+  s: { type: Object, required: true },
+})
+const s = props.s
+const ctl = props.device === 'mo' ? 'h-11' : 'h-8'
+const iconBtn = 'flex items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'
+const TOTAL = 30
+const cuts = [14, 16, 20, 14, 14, 22] // 컷 폭(%) = 시간 비율 목업
+const starts = cuts.reduce((acc, w, i) => [...acc, (acc.at(-1) ?? 0) + (i ? cuts[i - 1] : 0)], [])
+const clock = computed(() => {
+  const sec = Math.floor((s.playhead / 100) * TOTAL)
+  return `0:${String(sec).padStart(2, '0')} / 0:${TOTAL}`
+})
+const tracks = [
+  { label: '행동', color: 'var(--x-track-actor)', bars: [[8, 34], [52, 26]], keys: [8, 42, 78] },
+  { label: '대사', color: 'var(--x-warning)', bars: [[18, 22], [58, 18]], keys: [18, 58] },
+  { label: '컷', color: 'var(--x-track-camera)', bars: [[0, 30], [30, 20], [50, 36]], keys: [0, 30, 50, 86] },
+]
+const masterTracks = [
+  { label: '카메라', color: 'var(--x-track-camera)', bars: [[10, 25], [45, 20]], keys: [10, 35, 65] },
+  { label: '타이밍', color: 'var(--x-track-actor)', bars: [[0, 100]], keys: [0, 50, 100] },
+  { label: '모션', color: 'var(--x-tool-blocking)', bars: [[16, 30], [60, 24]], keys: [16, 46, 84] },
+  { label: '대사', color: 'var(--x-warning)', bars: [[18, 22], [58, 18]], keys: [18, 58] },
+]
+
+function seek(pct) {
+  s.playhead = Math.min(100, Math.max(0, pct))
+  let n = cuts.length
+  for (let i = 0; i < cuts.length; i++) {
+    if (s.playhead < starts[i] + cuts[i]) { n = i + 1; break }
+  }
+  s.selectedCut = n
+}
+function onClick(e) {
+  const el = e.target.closest('[data-act]')
+  if (!el) return
+  e.stopPropagation()
+  const a = el.dataset.act
+  const v = el.dataset.val
+  if (a === 'tab') s.dockTab = v
+  else if (a === 'play') { if (s.playhead >= 100) seek(0); s.playing = !s.playing }
+  else if (a === 'seek') seek(Number(v))
+  else if (a === 'step') seek(s.playhead + Number(v))
+  else if (a === 'cut') { s.selectedCut = Number(v); s.playhead = starts[Number(v) - 1] }
+}
+function onInput(e) {
+  if (e.target.dataset?.scrub !== undefined) { e.stopPropagation(); seek(Number(e.target.value)) }
+}
+</script>
+
+<template>
+  <div class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated)/95 px-3 pb-2.5 pt-2 shadow-[var(--x-shadow-pop)]" aria-label="타임라인 도크" @click="onClick" @input="onInput">
+    <!-- 재생바 -->
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+      <div class="flex items-center gap-0.5" aria-label="재생 컨트롤">
+        <button type="button" aria-label="처음으로" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="seek" data-val="0"><SkipBack :size="14" /></button>
+        <button type="button" aria-label="이전 프레임" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="step" data-val="-2"><StepBack :size="14" /></button>
+        <button type="button" :aria-label="s.playing ? '일시정지' : '재생'" class="flex items-center justify-center rounded-md bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11 w-11' : 'h-7 w-9'" data-act="play"><Pause v-if="s.playing" :size="14" /><Play v-else :size="14" /></button>
+        <button type="button" aria-label="다음 프레임" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="step" data-val="2"><StepForward :size="14" /></button>
+        <button type="button" aria-label="끝으로" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="seek" data-val="100"><SkipForward :size="14" /></button>
+      </div>
+      <span class="whitespace-nowrap text-[12px] tabular-nums text-(--x-text-3)" aria-label="재생 시간">{{ clock }}</span>
+      <label class="flex items-center gap-1 text-[12px] text-(--x-text-3)">파트
+        <select v-model="s.part" aria-label="파트 선택" class="rounded-md border border-(--x-border) bg-(--x-card-muted) px-1.5 text-[12px] text-(--x-text)" :class="ctl">
+          <option>파트 1</option><option>파트 2</option><option>파트 3</option>
+        </select>
+      </label>
+      <input :value="s.playhead" type="range" min="0" max="100" step="0.5" aria-label="스크럽" data-scrub class="min-w-[80px] flex-1 accent-(--x-brand)">
+      <label class="flex items-center gap-1 whitespace-nowrap text-[12px] text-(--x-text-3)">컷 길이
+        <select v-model.number="s.cutLen" aria-label="컷 길이" class="rounded-md border border-(--x-border) bg-(--x-card-muted) px-1.5 text-[12px] text-(--x-text)" :class="ctl">
+          <option v-for="n in [3, 4, 5, 6, 8, 10]" :key="n" :value="n">{{ n }}초</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- 탭 + 세부 트랙 토글 -->
+    <div class="mt-1.5 flex flex-wrap items-center gap-2">
+      <div class="flex rounded-md border border-(--x-border) bg-(--x-card-muted) p-0.5" role="tablist" aria-label="타임라인 탭">
+        <button v-for="t in [{ v: 'cuts', label: '🎬 컷 · 액션' }, { v: 'master', label: '⏱ 마스터 타임라인' }]" :key="t.v" type="button" role="tab" :aria-selected="s.dockTab === t.v" class="rounded px-2.5 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.dockTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="tab" :data-val="t.v">{{ t.label }}</button>
+      </div>
+      <label class="flex items-center gap-1.5 text-[12px] text-(--x-text)"><input v-model="s.detail" type="checkbox" class="h-4 w-4 accent-(--x-brand)">세부 트랙</label>
+      <span class="text-[12px] text-(--x-text-3)">선택 컷 {{ s.selectedCut }} · ◆ 키프레임</span>
+    </div>
+
+    <!-- 샷 목록 + 트랙 -->
+    <div class="relative mt-1.5">
+      <div class="ml-14 flex gap-1" role="listbox" aria-label="샷 목록">
+        <button v-for="(w, i) in cuts" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" class="flex min-w-0 items-center justify-center truncate rounded-md border px-1 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ width: `${w}%` }" :class="[device === 'mo' ? 'h-11' : 'h-8', s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" data-act="cut" :data-val="i + 1">컷 {{ i + 1 }}</button>
+      </div>
+      <div v-if="s.detail" class="mt-1 flex flex-col gap-1 text-[12px]">
+        <div v-for="t in (s.dockTab === 'cuts' ? tracks : masterTracks)" :key="t.label" class="flex items-center gap-2">
+          <span class="w-12 shrink-0 text-right text-(--x-text-3)">{{ t.label }}</span>
+          <div class="relative h-4 flex-1 rounded bg-(--x-card-muted)">
+            <span v-for="([left, width], bi) in t.bars" :key="bi" class="absolute top-[3px] h-[10px] rounded" :style="{ left: `${left}%`, width: `${width}%`, background: t.color }" />
+            <span v-for="k in t.keys" :key="k" aria-hidden="true" class="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-(--x-panel) bg-(--x-brand)" :style="{ left: `${k}%` }" />
+          </div>
+        </div>
+      </div>
+      <span aria-hidden="true" class="pointer-events-none absolute bottom-0 top-0 w-0.5 bg-(--x-brand)" :style="{ left: `calc(56px + (100% - 56px) * ${s.playhead / 100})` }" />
+    </div>
+  </div>
+</template>
