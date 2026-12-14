@@ -160,7 +160,7 @@ for (let n = 1; n <= 46; n++) {
 export function parseScreenId(id: string): number | null {
   const m = id.match(/^(?:screen-ta-|screen-|mo-)(\d+)$/)
   if (!m) return null
-  const n = parseInt(m[1], 10)
+  const n = parseInt(m[1] ?? '', 10)
   return n >= 1 && n <= 46 ? n : null
 }
 

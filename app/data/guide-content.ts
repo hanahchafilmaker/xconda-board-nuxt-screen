@@ -18,7 +18,7 @@ export interface GuideTool {
   href: { mo: string; pc: string; ta: string }
 }
 
-export const GUIDE_TOOLS: GuideTool[] = [
+export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
   {
     slug: 'turn', tab: 'Turn', eyebrow: '핵심 스튜디오 · 01', heading: 'Turn (턴)',
     subtitle: '사진 1장으로 360° 공간 생성 및 배경·공간 고정',

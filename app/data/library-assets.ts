@@ -45,19 +45,19 @@ export function createLibraryCatalog(): { assets: LibraryAsset[], history: Libra
   // kind: image|video|audio|character|background · type: 화면 뱃지 · origin: 만든 툴
   let seq = 0
   // 생성물과 함께 보관되는 생성 정보: 프롬프트·모델·옵션·레퍼런스·크레딧·일시
-  const modelByOrigin = { '이미지 생성': 'Seedream 5.5', '영상 생성': 'Seedance 2.5', 'Flex Board': 'Flex Board AI', 'Blocking Board': 'Blocking Board AI', '오디오': '오디오 생성', '업로드': '—' }
-  const promptByKind = {
+  const modelByOrigin: Record<string, string> = { '이미지 생성': 'Seedream 5.5', '영상 생성': 'Seedance 2.5', 'Flex Board': 'Flex Board AI', 'Blocking Board': 'Blocking Board AI', '오디오': '오디오 생성', '업로드': '—' }
+  const promptByKind: Record<LibraryAssetKind, (n: string) => string> = {
     character: n => `${n}, 정면 전신, 자연스러운 표정, 부드러운 스튜디오 조명, 실사풍, 배경은 단색 회색으로 비워둘 것`,
     background: n => `${n}, 사람이 없는 빈 공간, 넓은 화각, 낮 시간대의 자연광, 인물 합성을 위해 중앙을 비워둘 것`,
     image: n => `${n}, 제품 사진처럼 또렷하게, 그림자는 부드럽게, 배경은 단순하게 정리`,
     video: n => `${n}. 카메라는 천천히 다가가고, 인물의 표정 변화에 집중한다. 마지막 1초는 정지 화면처럼 멈춰 여운을 남긴다`,
     audio: n => `${n}, 잔잔하고 따뜻한 분위기, 대사가 잘 들리도록 배경음은 낮게`,
   }
-  const mk = (name, kind, type, project, origin, meta, extra = {}) => {
+  const mk = (name: string, kind: LibraryAssetKind, type: string, project: string, origin: string, meta: string, extra: Partial<LibraryAsset> = {}): LibraryAsset => {
     const id = ++seq
     return {
       id, name, kind, type, project, origin, meta,
-      thumb: thumbs[seq % thumbs.length], fav: false, date: seq,
+      thumb: thumbs[seq % thumbs.length] ?? img1, fav: false, date: seq,
       prompt: origin === '업로드' ? '' : (promptByKind[kind] || promptByKind.image)(name),
       model: modelByOrigin[origin] || '—',
       options: meta,
@@ -103,14 +103,14 @@ export function createLibraryCatalog(): { assets: LibraryAsset[], history: Libra
   ]
   // 아카이브 프로젝트: 에셋이 수백 개 쌓인 상태를 보여주는 목업.
   // TanStack Virtual 가상 스크롤이라 개수가 늘어도 보이는 행만 렌더링된다.
-  const archiveKinds = [
+  const archiveKinds: [[LibraryAssetKind, string, string, string], ...[LibraryAssetKind, string, string, string][]] = [
     ['image', '이미지', '이미지 생성', '2048×2048'],
     ['video', '영상', '영상 생성', '720p'],
     ['background', '배경', '이미지 생성', '2K · 16:9'],
     ['character', '인물', '이미지 생성', '2048×2048'],
   ]
   for (let i = 1; i <= 96; i++) {
-    const [kind, type, origin, meta] = archiveKinds[i % archiveKinds.length]
+    const [kind, type, origin, meta] = archiveKinds[i % archiveKinds.length] ?? archiveKinds[0]
     assets.push(mk(`아카이브 에셋 ${i}`, kind, type, '아카이브', origin, meta,
       { date: -i, ...(kind === 'video' ? { duration: '0:05' } : {}) }))
   }
@@ -131,5 +131,5 @@ export function createLibraryCatalog(): { assets: LibraryAsset[], history: Libra
     mk('G3 파트2 실내 1차', 'video', '영상', '안3 가족 SUV 광고', '영상 생성', '720p', { duration: '0:05', dateLabel: '11월 9일' }),
     mk('Xconda 광고_C1', 'video', '영상', '프로젝트 없음', '영상 생성', '720p', { duration: '0:05', dateLabel: '최근 만든 것' }),
   ]
-  return { assets: assets as LibraryAsset[], history: history as LibraryAsset[] }
+  return { assets, history }
 }

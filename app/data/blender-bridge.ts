@@ -97,14 +97,8 @@ export function buildPrototypeScene(): BridgeScene {
     [5, 4.2, 'camera-4', '상대 클로즈업'],
     [6, 6.6, 'camera-2', '창가 나란히 앉은 와이드'],
   ]
-  const cuts: BridgeCut[] = cutDefs.map(([number, durationSec, cameraId, description]) => ({
-    id: `cut-${number}`,
-    number,
-    durationSec,
-    cameraId,
-    description,
-    objectIds: allIds,
-    keyframes: number === 3
+  const cuts: BridgeCut[] = cutDefs.map(([number, durationSec, cameraId, description]) => {
+    const keyframes: Record<string, BridgeKeyframe[]> = number === 3
       ? {
           'person-a': [
             { timeSec: 0, position: [1.13, 4.13, 0.85], yawDeg: -50 },
@@ -112,8 +106,17 @@ export function buildPrototypeScene(): BridgeScene {
             { timeSec: 6, position: [3.0, 2.9, 0.85], yawDeg: -20 },
           ],
         }
-      : {},
-  }))
+      : {}
+    return {
+      id: `cut-${number}`,
+      number,
+      durationSec,
+      cameraId,
+      description,
+      objectIds: allIds,
+      keyframes,
+    }
+  })
   return {
     format: BRIDGE_FORMAT,
     version: BRIDGE_VERSION,

@@ -605,8 +605,10 @@ export function videoPrice(
   seconds: number,
   opts: { audio: boolean; refVideoSec: number; refImages: number; hasVideoRef: boolean },
 ): number | null {
-  const perSec = (table: Record<string, number>): number | null =>
-    resolution in table ? table[resolution] * seconds : null
+  const perSec = (table: Record<string, number>): number | null => {
+    const rate = table[resolution]
+    return rate === undefined ? null : rate * seconds
+  }
 
   switch (spec.id) {
     case 'seedance-2.5':
@@ -668,8 +670,10 @@ export function imagePrice(
   count: number,
   opts: { refImages: number; quality?: string },
 ): number | null {
-  const perImage = (table: Record<string, number>): number | null =>
-    resolution in table ? table[resolution] * count : null
+  const perImage = (table: Record<string, number>): number | null => {
+    const rate = table[resolution]
+    return rate === undefined ? null : rate * count
+  }
 
   switch (spec.id) {
     case 'seedream-5.5':
