@@ -12,7 +12,7 @@
        포털 대상을 컴포넌트 자리(셸 안)로 둬서 /service의 언어 MutationObserver 범위를 벗어나지 않는다. -->
   <div ref="portalHost" class="vibe-portal-host" />
   <DrawerRoot v-if="portalReady" :open="open" :swipe-direction="isMobile ? 'down' : 'right'" @update:open="onOpenChange">
-    <DrawerPortal :to="portalHost">
+    <DrawerPortal :to="portalHost ?? undefined">
       <DrawerOverlay class="vibe-backdrop" />
       <DrawerContent class="vibe-panel" :class="{ 'vibe-panel-sheet': isMobile }" aria-label="Vibe AI 에이전트 패널">
         <DrawerHandle v-if="isMobile" class="vibe-handle" aria-label="패널 끌어서 닫기" />
@@ -861,7 +861,11 @@ function moveRef(i: number, dir: -1 | 1) {
   const j = i + dir
   if (j < 0 || j >= attachedRefs.value.length) return
   const next = [...attachedRefs.value]
-  ;[next[i], next[j]] = [next[j], next[i]]
+  const current = next[i]
+  const target = next[j]
+  if (!current || !target) return
+  next[i] = target
+  next[j] = current
   attachedRefs.value = next
 }
 
@@ -1119,7 +1123,7 @@ function approveQuote() {
   if (genTimer) clearInterval(genTimer)
   genTimer = setInterval(() => {
     genProgress.value = Math.min(100, genProgress.value + Math.floor(Math.random() * 7) + 5)
-    genStep.value = steps[Math.min(steps.length - 1, Math.floor(genProgress.value / 22))]
+    genStep.value = steps[Math.min(steps.length - 1, Math.floor(genProgress.value / 22))] ?? genStep.value
     if (genProgress.value >= 100) finishGeneration()
   }, 550)
 }

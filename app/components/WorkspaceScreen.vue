@@ -924,7 +924,7 @@ watch(previewRole, (value) => {
   text-decoration: none;
   cursor: pointer;
 }
-.ws-primary-btn { border: 1px solid #fdcb1d; background: #fdcb1d; color: #111111; }
+.ws-primary-btn { border: 1px solid var(--x-brand); background: var(--x-brand); color: var(--x-on-brand); }
 .ws-primary-btn:hover:not(:disabled) { background: var(--x-brand-hover); }
 .ws-outline-btn { border: 1px solid var(--x-border); background: var(--x-elevated); color: var(--x-text); }
 .ws-outline-btn:hover:not(:disabled) { background: var(--x-chip); }

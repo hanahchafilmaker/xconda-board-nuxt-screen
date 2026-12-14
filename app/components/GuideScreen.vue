@@ -119,7 +119,7 @@ function selectTool(slug: string) {
 </template>
 
 <style scoped>
-.guide { box-sizing:border-box; width:100%; background:#0a0a0a; color:var(--x-text); text-align:left; }
+.guide { box-sizing:border-box; width:100%; background:var(--x-bg); color:var(--x-text); text-align:left; }
 .guide-top { display:flex; align-items:center; gap:8px; padding:18px 16px 14px; }
 .guide-logo { flex-shrink:0; } .guide-logo img { display:block; width:118px !important; height:auto !important; object-fit:contain; animation:none; -webkit-mask-image:none; mask-image:none; }
 .guide-nav { display:flex; align-items:center; gap:2px; margin-left:10px; }
@@ -135,14 +135,14 @@ function selectTool(slug: string) {
 .guide-login { display:flex; height:48px; flex-shrink:0; align-items:center; padding:0 16px; white-space:nowrap; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); font-size:16px; font-weight:650; text-decoration:none; }
 .guide-tabs { display:flex; gap:8px; overflow-x:auto; padding:12px 16px 14px; border-bottom:1px solid var(--x-border); scrollbar-width:none; }
 .guide-tabs::-webkit-scrollbar { display:none; }
-.guide-tab { height:40px; min-height:40px; flex-shrink:0; padding:0 18px !important; border:0; border-radius:var(--x-radius-sm); background:#1a1a1a; color:var(--x-text-2); font-size:16px; font-weight:600; cursor:pointer; }
-.guide-tab.active { background:rgba(253,203,29,0.14); color:#fdcb1d; font-weight:800; box-shadow:inset 0 0 0 1px rgba(253,203,29,0.55); }
+.guide-tab { height:40px; min-height:40px; flex-shrink:0; padding:0 18px !important; border:0; border-radius:var(--x-radius-sm); background:var(--x-elevated); color:var(--x-text-2); font-size:16px; font-weight:600; cursor:pointer; }
+.guide-tab.active { background:rgba(253,203,29,0.14); color:var(--x-brand); font-weight:800; box-shadow:inset 0 0 0 1px rgba(253,203,29,0.55); }
 .guide-main { padding:34px 16px 48px; }
 .guide-eyebrow { margin:0 0 14px; color:var(--x-text-3); font-size:14px; font-weight:600; letter-spacing:.14em; }
 .guide-title { margin:0; font-size:50px; font-weight:800; line-height:1.12; letter-spacing:-.02em; }
 .guide-subtitle { margin:22px 0 0; font-size:20px; font-weight:750; line-height:1.45; }
 .guide-desc { margin:18px 0 0; color:var(--x-text-2); font-size:16.5px; line-height:1.75; }
-.guide-video { margin-top:36px; border:1px solid var(--x-border); background:#101010; }
+.guide-video { margin-top:36px; border:1px solid var(--x-border); background:var(--x-panel); }
 .guide-video-body { display:flex; width:100%; flex-direction:column; align-items:center; gap:20px; padding:52px 16px 44px; border:0; background:transparent; color:var(--x-text); cursor:pointer; }
 .guide-play-box { display:flex; width:96px; height:96px; align-items:center; justify-content:center; border:2px solid var(--x-brand); color:var(--x-brand); }
 .guide-video-meta { color:var(--x-text-soft); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; font-weight:700; letter-spacing:.18em; text-align:center; }
@@ -163,7 +163,7 @@ function selectTool(slug: string) {
 .guide-step p { margin:0; color:var(--x-text-soft); font-size:16.5px; line-height:1.7; }
 .guide-tip { margin-top:40px; }
 .guide-tip p { margin:18px 0 0; color:var(--x-text-2); font-size:16.5px; line-height:1.75; }
-.guide-cta { display:flex; min-height:72px; align-items:center; justify-content:space-between; gap:16px; margin-top:44px; padding:0 26px; border-radius:var(--x-radius-sm); background:#fdcb1d; color:#111111; font-size:20px; font-weight:800; text-decoration:none; }
+.guide-cta { display:flex; min-height:72px; align-items:center; justify-content:space-between; gap:16px; margin-top:44px; padding:0 26px; border-radius:var(--x-radius-sm); background:var(--x-brand); color:var(--x-on-brand); font-size:20px; font-weight:800; text-decoration:none; }
 .guide-use { display:flex; min-height:72px; align-items:center; justify-content:space-between; gap:16px; margin-top:14px; padding:0 26px; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); font-size:16px; font-weight:600; text-decoration:none; }
 .guide-use-tag { color:var(--x-text-3); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; font-weight:700; letter-spacing:.22em; }
 .guide-source { margin:26px 0 0; color:var(--x-text-dim); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; }

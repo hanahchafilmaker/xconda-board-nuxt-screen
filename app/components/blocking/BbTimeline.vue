@@ -1,5 +1,6 @@
-<!-- Blocking Board 타임라인 도크 — 하단 플로팅. 재생바(처음/이전 프레임/재생/다음 프레임/끝·시계·파트·스크럽·컷 길이),
-     탭 🎬컷·액션|⏱마스터 타임라인, 세부 트랙 토글, 샷 목록/트랙(행동·대사·컷 행·키 다이아몬드). 목업만, @click 위임 1개. -->
+<!-- Blocking Board 타임라인 도크 — 하단 플로팅. 맨 위 플렉스 연계 컷 링크 스트립(컷 이름·길이, 재생 막대 위),
+     재생바(처음/이전 프레임/재생/다음 프레임/끝·시계·파트·스크럽·컷 길이),
+     탭 🎬컷·액션|⏱마스터 타임라인, 세부 트랙 토글, 샷 리스트(컷 목록), 트랙(행동·대사·컷 행·키 다이아몬드). 목업만, @click 위임 1개. -->
 <script setup>
 import { computed } from 'vue'
 import { Pause, Play, SkipBack, SkipForward, StepBack, StepForward } from '@lucide/vue'
@@ -23,6 +24,14 @@ const tracks = [
   { label: '대사', color: 'var(--x-warning)', bars: [[18, 22], [58, 18]], keys: [18, 58] },
   { label: '컷', color: 'var(--x-track-camera)', bars: [[0, 30], [30, 20], [50, 36]], keys: [0, 30, 50, 86] },
 ]
+const shots = [
+  { cam: 1, lens: '35mm', move: '돌리 인' },
+  { cam: 2, lens: '50mm', move: '고정' },
+  { cam: 1, lens: '35mm', move: '팬' },
+  { cam: 1, lens: '24mm', move: '트래킹' },
+  { cam: 2, lens: '85mm', move: '고정' },
+  { cam: 1, lens: '35mm', move: '돌리 아웃' },
+]
 const masterTracks = [
   { label: '카메라', color: 'var(--x-track-camera)', bars: [[10, 25], [45, 20]], keys: [10, 35, 65] },
   { label: '타이밍', color: 'var(--x-track-actor)', bars: [[0, 100]], keys: [0, 50, 100] },
@@ -45,6 +54,7 @@ function onClick(e) {
   const a = el.dataset.act
   const v = el.dataset.val
   if (a === 'tab') s.dockTab = v
+  else if (a === 'shot-list') s.shotListOpen = !s.shotListOpen
   else if (a === 'play') { if (s.playhead >= 100) seek(0); s.playing = !s.playing }
   else if (a === 'seek') seek(Number(v))
   else if (a === 'step') seek(s.playhead + Number(v))
@@ -57,6 +67,19 @@ function onInput(e) {
 
 <template>
   <div class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated)/95 px-3 pb-2.5 pt-2 shadow-[var(--x-shadow-pop)]" aria-label="타임라인 도크" @click="onClick" @input="onInput">
+    <!-- 플렉스 연계 컷 링크 스트립 (재생 막대 위) -->
+    <div aria-label="Flex 연계 컷">
+      <div class="flex items-baseline gap-2">
+        <b class="text-[12px] font-bold text-(--x-text)">Flex 연계 컷</b>
+        <span class="text-[12px] tabular-nums text-(--x-text-3)">{{ cuts.length }}컷 · {{ TOTAL.toFixed(1) }}초</span>
+      </div>
+      <div class="mt-1 flex gap-1" role="listbox" aria-label="Flex 연계 컷 시간표">
+        <button v-for="(w, i) in cuts" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" :title="shots[i].move === '고정' ? '카메라 고정' : undefined" class="flex min-w-0 items-center justify-center gap-1 truncate rounded border px-1 text-[12px] tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ flexGrow: w }" :class="[device === 'mo' ? 'h-11' : 'h-7', s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" data-act="cut" :data-val="i + 1">
+          <span class="truncate">S#{{ String(i + 1).padStart(2, '0') }}</span><span v-if="device !== 'mo'" class="shrink-0">{{ (w * TOTAL / 100).toFixed(1) }}초</span><span v-if="shots[i].move === '고정'" aria-hidden="true" class="shrink-0">●</span>
+        </button>
+      </div>
+    </div>
+
     <!-- 재생바 -->
     <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
       <div class="flex items-center gap-0.5" aria-label="재생 컨트롤">
@@ -86,12 +109,22 @@ function onInput(e) {
         <button v-for="t in [{ v: 'cuts', label: '🎬 컷 · 액션' }, { v: 'master', label: '⏱ 마스터 타임라인' }]" :key="t.v" type="button" role="tab" :aria-selected="s.dockTab === t.v" class="rounded px-2.5 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.dockTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="tab" :data-val="t.v">{{ t.label }}</button>
       </div>
       <label class="flex items-center gap-1.5 text-[12px] text-(--x-text)"><input v-model="s.detail" type="checkbox" class="h-4 w-4 accent-(--x-brand)">세부 트랙</label>
+      <button type="button" :aria-pressed="s.shotListOpen" class="rounded-md border px-2.5 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.shotListOpen ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3) hover:text-(--x-text)']" data-act="shot-list">샷 리스트</button>
       <span class="text-[12px] text-(--x-text-3)">선택 컷 {{ s.selectedCut }} · ◆ 키프레임</span>
     </div>
 
-    <!-- 샷 목록 + 트랙 -->
+    <!-- 샷 리스트 (컷 목록) -->
+    <div v-if="s.shotListOpen" class="mt-1.5 max-h-44 overflow-y-auto rounded-md border border-(--x-border) bg-(--x-card-muted)/60 p-1" role="listbox" aria-label="샷 리스트">
+      <button v-for="(shot, i) in shots" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" class="flex w-full items-center gap-2 rounded px-2 text-left text-[12px] tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[device === 'mo' ? 'h-11' : 'h-8', s.selectedCut === i + 1 ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="cut" :data-val="i + 1">
+        <span class="shrink-0 font-bold">컷 {{ i + 1 }}</span>
+        <span class="min-w-0 flex-1 truncate">카메라 {{ shot.cam }} · {{ shot.lens }} · {{ shot.move }}</span>
+        <span class="shrink-0 text-(--x-text-3)">{{ (cuts[i] * TOTAL / 100).toFixed(1) }}초</span>
+      </button>
+    </div>
+
+    <!-- 컷 행 + 트랙 -->
     <div class="relative mt-1.5">
-      <div class="ml-14 flex gap-1" role="listbox" aria-label="샷 목록">
+      <div class="ml-14 flex gap-1" role="listbox" aria-label="컷 목록">
         <button v-for="(w, i) in cuts" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" class="flex min-w-0 items-center justify-center truncate rounded-md border px-1 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ width: `${w}%` }" :class="[device === 'mo' ? 'h-11' : 'h-8', s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" data-act="cut" :data-val="i + 1">컷 {{ i + 1 }}</button>
       </div>
       <div v-if="s.detail" class="mt-1 flex flex-col gap-1 text-[12px]">

@@ -30,7 +30,7 @@ onMounted(async () => {
     container: container.value,
     url: sampleAudio,
     height: props.height,
-    waveColor: '#3a3a40',
+    waveColor: 'var(--x-wave)',
     progressColor: 'var(--x-brand)',
     cursorColor: 'var(--x-brand)',
     cursorWidth: 2,

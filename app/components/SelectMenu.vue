@@ -47,7 +47,7 @@ const triggerAriaLabel = computed(() => {
 })
 const portalTo = ref<HTMLElement | string>('body')
 onMounted(() => {
-  portalTo.value = document.querySelector('.service') ?? 'body'
+  portalTo.value = document.querySelector<HTMLElement>('.service') ?? 'body'
 })
 
 // 검색(searchable): 메뉴 상단 입력으로 label/desc 필터, Enter로 첫 항목 선택.

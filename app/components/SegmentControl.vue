@@ -52,7 +52,9 @@ function onKeydown(e: KeyboardEvent) {
   if (!dir) return
   e.preventDefault()
   const next = (activeIndex.value + dir + props.options.length) % props.options.length
-  pick(props.options[next].value)
+  const nextOption = props.options[next]
+  if (!nextOption) return
+  pick(nextOption.value)
   rootRef.value?.querySelectorAll<HTMLElement>('[role="radio"]')[next]?.focus()
 }
 </script>
@@ -75,7 +77,7 @@ function onKeydown(e: KeyboardEvent) {
       class="absolute bottom-[3px] top-[3px] rounded-(--x-radius-md) transition-transform duration-200 ease-out"
       :class="tone === 'yellow' ? 'bg-(--x-brand)' : 'bg-(--x-border)'"
       :style="{
-        backgroundColor: tone === 'yellow' ? '#fdcb1d' : undefined,
+        backgroundColor: tone === 'yellow' ? 'var(--x-brand)' : undefined,
         left: '3px',
         width: `calc((100% - 6px) / ${options.length})`,
         transform: `translateX(${activeIndex * 100}%)`,
@@ -95,7 +97,7 @@ function onKeydown(e: KeyboardEvent) {
         disabled ? 'cursor-not-allowed' : '',
         size === 'sm' ? 'h-11 text-[12px]' : 'h-11 text-[12px]',
         opt.value === modelValue
-          ? (tone === 'yellow' ? 'font-bold text-[#111111]' : 'font-semibold text-(--x-text)')
+          ? (tone === 'yellow' ? 'font-bold text-(--x-on-brand)' : 'font-semibold text-(--x-text)')
           : 'font-normal text-(--x-text-2) hover:text-(--x-text)',
       ]"
       @click="pick(opt.value)"

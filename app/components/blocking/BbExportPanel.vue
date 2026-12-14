@@ -1,4 +1,4 @@
-<!-- Blocking Board 내보내기 작업공간 — 운영 구조: 📤 내보내기 제목 + 2열 카드
+<!-- Blocking Board 내보내기 서랍(BbExportDrawer 형태) — 작업공간 위에 오른쪽 서랍으로 열림. 📤 내보내기 제목 + 2열 카드
      (🎬영문 프롬프트/📋연출 노트/🎥무빙 영상/⚡한 번에 내보내기 ZIP/이미지 PNG/샷북/영상 도구로 보내기).
      목업만(변환·녹화·ZIP 생성 없음), @click 위임 1개. -->
 <script setup>
@@ -35,7 +35,7 @@ function onClick(e) {
   if (!el) return
   e.stopPropagation()
   const a = el.dataset.act
-  if (a === 'back') { s.screen = 'workbench'; s.step = 3 }
+  if (a === 'back') { s.exportOpen = false; s.step = 3 }
   else if (a === 'convert') {
     promptResult.value = 'A medium two-shot inside the office. The lead walks toward the table while the other character turns to face the window, camera dollying in slowly.'
     toast.success('보드 프롬프트 변환 ✦25 — 변환했어요')
@@ -52,8 +52,8 @@ function onClick(e) {
 </script>
 
 <template>
-  <div class="min-h-0 flex-1 overflow-y-auto px-4 py-4" @click="onClick">
-    <div class="mx-auto w-full max-w-[980px]">
+  <div class="h-full min-h-0 overflow-y-auto px-4 py-4" @click="onClick">
+    <div class="w-full">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 class="m-0 text-[20px] font-bold text-(--x-text)">📤 내보내기</h2>

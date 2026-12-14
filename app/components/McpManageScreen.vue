@@ -33,9 +33,10 @@ function onTabKeydown(e: KeyboardEvent) {
   else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length
   else if (e.key === 'Home') next = 0
   else if (e.key === 'End') next = tabs.length - 1
-  if (next < 0) return
+  const nextTab = tabs[next]
+  if (next < 0 || !nextTab) return
   e.preventDefault()
-  tab.value = tabs[next].id
+  tab.value = nextTab.id
   tabRefs.value[next]?.focus()
 }
 
@@ -179,8 +180,8 @@ function onModalKeydown(e: KeyboardEvent) {
   if (!focusables.length) return
   const first = focusables[0]
   const last = focusables[focusables.length - 1]
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus() }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
 }
 function confirmDisconnect() {
   if (disconnecting.value) return

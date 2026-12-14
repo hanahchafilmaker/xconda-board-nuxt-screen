@@ -221,7 +221,7 @@ watch(videoModel, (id, prevId) => {
         <Button as="a" href="#screen-14" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">A+</Button>
       </div>
       <textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-[88px] w-full resize-none rounded-md border border-(--x-border) bg-white/[0.03] px-[12px] pt-[8px] text-sm leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" />
-      <div class="mt-1.5 flex justify-end"><MicButton @transcript="(t: string) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div>
+      <div class="mt-1.5 flex justify-end"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[12px] leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><span class="ml-auto shrink-0 text-[12px] leading-relaxed text-(--x-text-3)" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <Button variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" v-if="spec.draft" :class="{ 'toggle-active': draftOn }" @click="toggleDraft">Draft</Button>

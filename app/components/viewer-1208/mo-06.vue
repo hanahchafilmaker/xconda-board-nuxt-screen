@@ -363,7 +363,7 @@ const examples = [
 <textarea v-model="prompt" aria-label="장면 설명" rows="4" :placeholder="spec.placeholder || '예) 어두운 벽 앞, 남자가 손을 내밀자 불씨가 커진다. 카메라는 고정.'"
   class="w-full resize-y rounded-xl border bg-(--x-elevated) p-3 text-[13px] leading-6 text-(--x-text-strong) placeholder:text-(--x-text-2)"
   :class="promptTooLong ? 'border-(--x-error-soft)' : 'border-(--x-border)'" />
-<div class="mt-1.5 flex justify-end"><MicButton @transcript="(t: string) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div>
+<div class="mt-1.5 flex justify-end"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div>
 <p v-if="promptTooLong" class="mt-1.5 text-[12px] font-semibold text-(--x-error-soft)">상한을 {{ (prompt.length - spec.promptMax).toLocaleString() }}자 넘었어요. 줄여 주세요</p>
 <p v-else-if="spec.guide" class="mt-1.5 text-[12px] leading-5 text-(--x-text-2)">{{ spec.guide }}</p>
 <template v-if="spec.negativePrompt">

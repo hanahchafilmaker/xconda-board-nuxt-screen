@@ -1,4 +1,4 @@
-<!-- 42 모바일 · Blocking Board — 운영 구조 모바일 적응(세로 쌓기, 무대 최소 360px), 계산 로직 없음 -->
+<!-- 42 모바일 · Blocking Board — 운영 구조 모바일 적응(list/start/workbench + 내보내기 서랍, 세로 쌓기, 무대 최소 360px), 계산 로직 없음 -->
 <script setup>
 import BlockingBoardWorkbench from '~/components/blocking/BlockingBoardWorkbench.vue'
 </script>

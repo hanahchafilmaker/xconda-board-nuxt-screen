@@ -65,6 +65,7 @@ function onClick(e) {
   }
   else if (a === 'move') s.move = v
   else if (a === 'speed') s.speed = v
+  else if (a === 'next-export') { s.exportOpen = true; s.step = 5 }
   else if (a === 'run-check') { s.checked = true; toast.success('연출 검사를 마쳤어요 — 경고 1건') }
   else if (a === 'select') {
     const [type, name] = v.split(':')
@@ -183,5 +184,9 @@ function onChange(e) {
         <pre v-else class="m-0 mt-2 overflow-x-auto rounded-md border border-(--x-border) bg-(--x-card-muted) p-2.5 font-mono text-[12px] leading-relaxed text-(--x-text-soft)" aria-label="원문">{{ `{\n  "scene": "${s.sceneInput || '사무실, 낮'}",\n  "shot": "${s.shotInput || '미디엄 투샷'}",\n  "camera": ${s.camera},\n  "lens": "${s.lens}",\n  "move": "${s.move}"\n}` }}</pre>
       </div>
     </section>
+    <!-- ④에서 ⑤ 내보내기 서랍으로 -->
+    <div class="p-3">
+      <button type="button" class="w-full rounded-full bg-(--x-brand) text-[13px] font-bold text-(--x-on-brand) shadow-[var(--x-shadow-pop)] hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-9'" data-act="next-export">다음 →</button>
+    </div>
   </div>
 </template>

@@ -177,6 +177,20 @@
   /* 블로킹 타임라인 트랙 색 (구 하드코딩 #4f6b57/#3f7fc1 편입) */
   --x-track-camera: #4f6b57;
   --x-track-actor: #3f7fc1;
+  /* 오디오 파형 비활성 구간 (구 하드코딩 #3a3a40 편입) */
+  --x-wave: #3a3a40;
+  /* 이미지 생성 레이어 목업 샘플 색 — UI 크롬이 아니라 샘플 이미지 콘텐츠
+     색이라 도구 색과 분리해 둔다. 값은 구 하드코딩 그대로 (pc/ta-10·mo-05). */
+  --x-sample-prop-from: #ffd166;
+  --x-sample-prop-to: #ff8a5c;
+  --x-sample-prop-fg: #3a2403;
+  --x-sample-person-from: #7dd3fc;
+  --x-sample-person-to: #2563eb;
+  --x-sample-person-fg: #eaf6ff;
+  --x-sample-scene-sky-from: #f7b267;
+  --x-sample-scene-sky-to: #f4845f;
+  --x-sample-scene-ground-from: #2a9d8f;
+  --x-sample-scene-ground-to: #1d6f65;
   /* 도구별 지배 색 (dominant hue) + 에너지 색 — 구글 AI 아이덴티티 원칙:
      도구마다 대표 색 하나, 밝아질수록 이웃 색조로 이동(hue-shift)한 에너지 색과 쌍.
      카드 호버/포커스 글로우는 main.css .tool-icon 규칙 참조. */

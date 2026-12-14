@@ -147,9 +147,9 @@ const ctaSummary = computed(() => [
 const layerEnabled = computed(() => !!spec.value.layerSeparation)
 const layerDefaults = [
   { id: 'text', name: '텍스트', visible: true, x: 6, y: 6, w: 52, h: 20, radius: '8px', bg: 'rgba(17,17,17,0.72)', fg: 'var(--x-brand)', caption: '여름 세일' },
-  { id: 'prop', name: '소품', visible: true, x: 66, y: 52, w: 24, h: 34, radius: '999px', bg: 'linear-gradient(160deg,#ffd166,#ff8a5c)', fg: '#3a2403', caption: '소품' },
-  { id: 'person', name: '인물', visible: true, x: 34, y: 30, w: 30, h: 62, radius: '46% 46% 12px 12px', bg: 'linear-gradient(180deg,#7dd3fc,#2563eb)', fg: '#eaf6ff', caption: '인물' },
-  { id: 'background', name: '배경', visible: true, x: 0, y: 0, w: 100, h: 100, radius: '0px', bg: 'linear-gradient(180deg,#f7b267 0%,#f4845f 46%,#2a9d8f 46.2%,#1d6f65 100%)', fg: 'rgba(255,255,255,0.85)', caption: '배경' },
+  { id: 'prop', name: '소품', visible: true, x: 66, y: 52, w: 24, h: 34, radius: '999px', bg: 'linear-gradient(160deg,var(--x-sample-prop-from),var(--x-sample-prop-to))', fg: 'var(--x-sample-prop-fg)', caption: '소품' },
+  { id: 'person', name: '인물', visible: true, x: 34, y: 30, w: 30, h: 62, radius: '46% 46% 12px 12px', bg: 'linear-gradient(180deg,var(--x-sample-person-from),var(--x-sample-person-to))', fg: 'var(--x-sample-person-fg)', caption: '인물' },
+  { id: 'background', name: '배경', visible: true, x: 0, y: 0, w: 100, h: 100, radius: '0px', bg: 'linear-gradient(180deg,var(--x-sample-scene-sky-from) 0%,var(--x-sample-scene-sky-to) 46%,var(--x-sample-scene-ground-from) 46.2%,var(--x-sample-scene-ground-to) 100%)', fg: 'rgba(255,255,255,0.85)', caption: '배경' },
 ]
 const layers = ref(layerDefaults.map((l) => ({ ...l })))
 const selectedLayerId = ref('person')
@@ -272,7 +272,7 @@ const onLayerKeydown = (event, layer) => {
 <textarea id="mo05-prompt" v-model="prompt" rows="3" :placeholder="spec.placeholder || '만들고 싶은 이미지를 설명해 주세요'"
   class="w-full resize-y rounded-(--x-radius-lg) border bg-(--x-card-muted) p-3 text-sm leading-6 text-(--x-text) placeholder:text-(--x-text-3)"
   :class="promptTooLong ? 'border-(--x-error-soft)' : 'border-(--x-border)'" />
-<div class="mt-1.5 flex justify-end"><MicButton @transcript="(t: string) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div>
+<div class="mt-1.5 flex justify-end"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div>
 <p v-if="promptTooLong" class="mt-1.5 text-[12px] font-semibold text-(--x-error-soft)">상한을 {{ (prompt.length - spec.promptMax).toLocaleString() }}자 넘었어요. 줄여 주세요</p>
 <p v-else-if="spec.guide" class="mt-1.5 text-[12px] leading-5 text-(--x-text-3)">{{ spec.guide }}</p>
 <template v-if="spec.negativePrompt">

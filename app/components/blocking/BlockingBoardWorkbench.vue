@@ -1,10 +1,11 @@
 <!-- Blocking Board 워크벤치 — 운영레포(Cubeberry-Xconda/xconda-fullstack blocking-board.vue + bb/) UI 구조 재구현.
-     상태 3종(프로젝트 목록 / 새 장면 만들기 / 워크벤치+내보내기 작업공간)을 화면 안에서 전환.
+     view 3종(list 프로젝트 목록 / start 새 장면 만들기 / workbench 작업공간), 내보내기는 작업공간 위 서랍(BbExportDrawer 형태).
+     왼쪽 아이콘 레일(BbSideRail 형태: 촬영/오브젝트 추가/연출 검사/목록·검증 + 히스토리/홈) + 아코디언(BbSideAccordion 형태).
      상단바 54px + 안내 띠 28px, 메뉴 파일/편집/보기/추가, 단계 내비 ①탑뷰→②프롬프트→③PLAN→④사이드 패널→⑤내보내기.
      목업 상호작용만, 계산 로직 복사 없음. @click은 루트 위임 1개(자식 컴포넌트도 각 1개). -->
 <script setup>
 import { computed, onUnmounted, reactive, watch } from 'vue'
-import { Check, FolderPlus, House, PanelLeft, Plus, Search, Trash2 } from '@lucide/vue'
+import { Camera, Check, FolderPlus, History, House, ListTree, Plus, Search, ShieldCheck, Trash2, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import BbSidePanel from './BbSidePanel.vue'
 import BbStage from './BbStage.vue'
@@ -18,7 +19,11 @@ const ctl = computed(() => (isMo.value ? 'h-11' : 'h-8'))
 const homeHref = computed(() => (props.device === 'ta' ? '#screen-ta-03' : props.device === 'mo' ? '#mo-03' : '#screen-03'))
 
 const s = reactive({
-  screen: 'workbench', // list | create | workbench | export
+  viewState: 'workbench', // list | start | workbench (운영 view 3종)
+  exportOpen: false, // 내보내기 서랍 (별도 화면 아님)
+  historyOpen: false,
+  historyIdx: 3,
+  shotListOpen: false,
   menu: null,
   step: 3,
   projectName: '새 공간',
@@ -38,7 +43,7 @@ const s = reactive({
   advanced: false,
   refCount: 2,
   // 무대
-  view: '2d',
+  stageView: '2d',
   tool: '기본 탐색',
   fit: '전체',
   transform: '이동',
@@ -55,6 +60,7 @@ const s = reactive({
   pip: true,
   // 사이드 패널
   openSec: { shoot: true, add: true, check: true, list: false },
+  railSec: 'shoot',
   shootTab: 'camera',
   listTab: 'objects',
   sceneInput: '사무실, 낮',
@@ -92,7 +98,7 @@ const menus = computed(() => ({
       { label: '새 씬 · 프롬프트', act: 'go-create' },
       { label: '프롬프트 / 씬 불러오기', act: 'toast:프롬프트 / 씬 불러오기 — 목업이라 파일은 열지 않아요' },
       { label: '저장', act: 'save' },
-      { label: '내보내기 화면', act: 'go-export' },
+      { label: '내보내기', act: 'go-export' },
       { label: '목록으로', act: 'go-list' },
     ],
   },
@@ -101,6 +107,7 @@ const menus = computed(() => ({
     items: [
       { label: '되돌리기', act: 'toast:되돌렸어요' },
       { label: '다시 하기', act: 'toast:다시 했어요' },
+      { label: '되돌리기 기록', act: 'history' },
       { label: '복제', act: 'toast:선택한 오브젝트를 복제했어요' },
       { label: '삭제', act: 'toast:선택한 오브젝트를 삭제했어요' },
       { label: '공간 설정', act: 'go-space' },
@@ -109,9 +116,9 @@ const menus = computed(() => ({
   view: {
     label: '보기',
     items: [
-      { label: '2D', check: s.view === '2d', act: 'view:2d' },
-      { label: '3D', check: s.view === '3d', act: 'view:3d' },
-      { label: '분할', check: s.view === 'split', act: 'view:split' },
+      { label: '2D', check: s.stageView === '2d', act: 'view:2d' },
+      { label: '3D', check: s.stageView === '3d', act: 'view:3d' },
+      { label: '분할', check: s.stageView === 'split', act: 'view:split' },
       { label: '격자', check: s.toggles.grid, act: 'toggle:grid' },
       { label: '이름표', check: s.toggles.labels, act: 'toggle:labels' },
       { label: '동선', check: s.toggles.path, act: 'toggle:path' },
@@ -136,6 +143,13 @@ const steps = [
   { n: 4, label: '④ 사이드 패널' },
   { n: 5, label: '⑤ 내보내기' },
 ]
+const railItems = [
+  { key: 'shoot', label: '촬영', aria: '촬영 패널', icon: Camera },
+  { key: 'add', label: '추가', aria: '오브젝트 추가 패널', icon: Plus },
+  { key: 'check', label: '검사', aria: '연출 검사 패널', icon: ShieldCheck },
+  { key: 'list', label: '목록', aria: '목록 · 검증', icon: ListTree },
+]
+const historyEntries = ['장면 만들기', '테이블 추가', '카메라 1 이동', '주인공 동선 수정', '렌즈 35mm 변경']
 const shortcuts = [
   ['V', '기본 탐색'], ['H', '탐색'], ['G', '이동'], ['R', '회전'], ['S', '크기'],
   ['Space', '재생 / 일시정지'], ['← →', '이전 / 다음 프레임'],
@@ -154,13 +168,18 @@ watch(() => s.playing, (playing) => {
 })
 onUnmounted(() => clearInterval(timer))
 
+function openRailSection(key) {
+  s.toggles.side = true
+  s.railSec = key
+  for (const k of Object.keys(s.openSec)) s.openSec[k] = k === key
+}
 function goStep(n) {
   s.step = n
-  if (n === 1) { s.screen = 'workbench'; s.view = '2d' }
-  else if (n === 2) { s.screen = 'create'; s.createStep = 2 }
-  else if (n === 3) { s.screen = 'workbench' }
-  else if (n === 4) { s.screen = 'workbench'; s.toggles.side = true }
-  else if (n === 5) { s.screen = 'export' }
+  if (n === 1) { s.viewState = 'workbench'; s.stageView = '2d'; s.exportOpen = false }
+  else if (n === 2) { s.viewState = 'start'; s.createStep = 2; s.exportOpen = false }
+  else if (n === 3) { s.viewState = 'workbench'; s.exportOpen = false }
+  else if (n === 4) { s.viewState = 'workbench'; s.exportOpen = false; openRailSection('list') }
+  else if (n === 5) { s.viewState = 'workbench'; s.exportOpen = true }
 }
 
 function onClick(e) {
@@ -177,20 +196,27 @@ function runAction(a, v, el, e) {
   // 메뉴 항목 액션 접두사 파싱: view:2d / toggle:grid / add:인물
   const prefixed = a.match(/^(view|toggle|add):(.+)$/)
   if (prefixed) { a = prefixed[1]; v = prefixed[2] }
-  if (a === 'go-list') { s.screen = 'list' }
-  else if (a === 'go-create') { s.screen = 'create'; s.createStep = 1; s.step = 2 }
-  else if (a === 'go-space') { s.screen = 'create'; s.createStep = 1 }
-  else if (a === 'go-export') { s.screen = 'export'; s.step = 5 }
-  else if (a === 'go-workbench') { s.screen = 'workbench'; s.step = 3 }
+  if (a === 'go-list') { s.viewState = 'list'; s.exportOpen = false }
+  else if (a === 'go-create') { s.viewState = 'start'; s.createStep = 1; s.step = 2; s.exportOpen = false }
+  else if (a === 'go-space') { s.viewState = 'start'; s.createStep = 1; s.exportOpen = false }
+  else if (a === 'go-export') { s.viewState = 'workbench'; s.exportOpen = true; s.step = 5 }
+  else if (a === 'go-workbench') { s.viewState = 'workbench'; s.exportOpen = false; s.step = 3 }
   else if (a === 'save') { s.saved = true; toast.success('저장했어요') }
   else if (a === 'help') s.helpOpen = true
   else if (a === 'help-close') { if (!el || e.target === el || el.dataset.val === 'btn') s.helpOpen = false }
   else if (a === 'step') goStep(Number(v))
   else if (a === 'edit-name') s.editingName = true
   else if (a === 'lang') toast('언어: 한국어 (KO) — 영문 전환은 목업이에요')
-  else if (a === 'rail-side') s.toggles.side = !s.toggles.side
-  else if (a === 'rail-home') s.screen = 'list'
-  else if (a === 'view') { s.view = v; s.screen = 'workbench' }
+  else if (a === 'rail-sec') {
+    if (s.toggles.side && s.railSec === v && s.openSec[v]) s.toggles.side = false
+    else openRailSection(v)
+  }
+  else if (a === 'history') { s.viewState = 'workbench'; s.historyOpen = !s.historyOpen }
+  else if (a === 'history-close') s.historyOpen = false
+  else if (a === 'history-pick') { s.historyIdx = Number(v); toast('되돌렸어요') }
+  else if (a === 'export-close') { if (!el || e.target === el || el.dataset.val === 'btn') { s.exportOpen = false; s.step = 3 } }
+  else if (a === 'rail-home') { s.viewState = 'list'; s.exportOpen = false }
+  else if (a === 'view') { s.stageView = v; s.viewState = 'workbench' }
   else if (a === 'toggle') s.toggles[v] = !s.toggles[v]
   else if (a === 'add') {
     if (v === '카메라') {
@@ -199,18 +225,18 @@ function runAction(a, v, el, e) {
       s.selected = { type: '카메라', name: `카메라 ${n}` }
     } else if (v === '인물') s.selected = { type: '인물', name: '주인공' }
     else s.selected = { type: '소품', name: '테이블' }
-    s.inspectorOpen = true; s.screen = 'workbench'
+    s.inspectorOpen = true; s.viewState = 'workbench'
     toast.success(`${v}을(를) 무대에 추가했어요`)
   }
   else if (a === 'project-open') {
     const p = s.projects.find((x) => x.id === Number(v))
-    if (p) { s.projectName = p.title; s.screen = 'workbench'; s.step = 3; toast.success(`'${p.title}'을 열었어요`) }
+    if (p) { s.projectName = p.title; s.viewState = 'workbench'; s.step = 3; toast.success(`'${p.title}'을 열었어요`) }
   }
   else if (a === 'project-delete') {
     s.projects = s.projects.filter((x) => x.id !== Number(v))
     toast.success('프로젝트를 삭제했어요')
   }
-  else if (a === 'project-new') { s.screen = 'create'; s.createStep = 1; s.step = 2 }
+  else if (a === 'project-new') { s.viewState = 'start'; s.createStep = 1; s.step = 2 }
   else if (a === 'create-step') s.createStep = Number(v)
   else if (a === 'sample') { s.sample = v; s.place = v; toast.success(`샘플 '${v}'을 골랐어요`) }
   else if (a === 'plan-image') toast('도면 이미지 선택 — 이미지→공간 ✦15 · 목업이라 파일은 열지 않아요')
@@ -222,13 +248,13 @@ function runAction(a, v, el, e) {
   else if (a === 'ref-add') { s.refCount += 1; toast.success('레퍼런스 이미지를 추가했어요') }
   else if (a === 'make') {
     s.projectName = s.place || s.sample || '새 공간'
-    s.screen = 'workbench'; s.step = 3; s.saved = true
+    s.viewState = 'workbench'; s.step = 3; s.saved = true
     toast.success('장면을 만들었어요 — 장면 초안 ✦40')
   }
   else if (a.startsWith('toast:')) toast(a.slice(6))
 }
 function onKeydown(e) {
-  if (e.key === 'Escape') { s.menu = null; s.helpOpen = false }
+  if (e.key === 'Escape') { s.menu = null; s.helpOpen = false; s.historyOpen = false; if (s.exportOpen) { s.exportOpen = false; s.step = 3 } }
   if (e.key === 'Enter' && e.target.dataset?.nameInput !== undefined) {
     s.editingName = false; s.saved = true
   }
@@ -284,12 +310,12 @@ function onFocusout(e) {
       </div>
       <!-- 안내 띠 28px -->
       <p class="m-0 flex min-h-[28px] items-center justify-center px-3 py-1 border-t border-(--x-border) bg-(--x-warning-bg)/60 px-3 text-center text-[12px] font-semibold text-(--x-brand)">
-        {{ s.step === 3 && s.screen === 'workbench' ? 'PLAN — 만든 장면을 위에서 봅니다. 배우를 클릭해 동선을 바꾸고, 카메라 위치와 무빙을 조정합니다.' : '베타 기간에는 모든 기능을 무료로 쓸 수 있어요 · 2027년 1월 31일부터 크레딧이 차감돼요' }}
+        {{ s.step === 3 && s.viewState === 'workbench' && !s.exportOpen ? 'PLAN — 만든 장면을 위에서 봅니다. 배우를 클릭해 동선을 바꾸고, 카메라 위치와 무빙을 조정합니다.' : '베타 기간에는 모든 기능을 무료로 쓸 수 있어요 · 2027년 1월 31일부터 크레딧이 차감돼요' }}
       </p>
     </header>
 
-    <!-- ===== 상태 1: 프로젝트 목록 ===== -->
-    <main v-if="s.screen === 'list'" class="bb-grid-bg min-h-0 flex-1 overflow-y-auto px-4 py-5" aria-label="프로젝트 목록">
+    <!-- ===== view: list (프로젝트 목록) ===== -->
+    <main v-if="s.viewState === 'list'" class="bb-grid-bg min-h-0 flex-1 overflow-y-auto px-4 py-5" aria-label="프로젝트 목록">
       <div class="mx-auto w-full max-w-[980px]">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="m-0 flex items-center gap-2 text-[22px] font-bold">내 프로젝트 <span class="rounded-full border border-(--x-brand) px-2 py-0.5 text-[12px] font-bold text-(--x-brand)">베타</span></h2>
@@ -321,8 +347,8 @@ function onFocusout(e) {
       </div>
     </main>
 
-    <!-- ===== 상태 2: 새 장면 만들기 (①공간 ②프롬프트) ===== -->
-    <main v-else-if="s.screen === 'create'" class="min-h-0 flex-1 overflow-y-auto px-4 py-5" aria-label="새 장면 만들기">
+    <!-- ===== view: start (새 장면 만들기 ①공간 ②프롬프트) ===== -->
+    <main v-else-if="s.viewState === 'start'" class="min-h-0 flex-1 overflow-y-auto px-4 py-5" aria-label="새 장면 만들기">
       <div class="mx-auto w-full max-w-[980px]">
         <h2 class="m-0 text-[22px] font-bold">새 장면 만들기</h2>
         <nav class="mt-3 flex items-center gap-2 text-[13px]" aria-label="만들기 단계">
@@ -436,16 +462,21 @@ function onFocusout(e) {
       </div>
     </main>
 
-    <!-- ===== 내보내기 작업공간 ===== -->
-    <BbExportPanel v-else-if="s.screen === 'export'" :device="device" :s="s" />
-
-    <!-- ===== 상태 3: 워크벤치 ===== -->
+    <!-- ===== view: workbench (작업공간) ===== -->
     <template v-else>
       <div class="relative flex min-h-0 flex-1" :class="isMo ? 'flex-col overflow-y-auto' : ''">
-        <!-- 왼쪽 레일 44px -->
-        <div class="flex shrink-0 gap-1 border-(--x-border) bg-(--x-panel) p-1" :class="isMo ? 'flex-row border-b px-2' : 'w-11 flex-col items-center border-r py-2'" aria-label="왼쪽 레일">
-          <button type="button" aria-label="패널 토글" title="패널 토글" :aria-expanded="s.toggles.side" class="flex items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11 w-11' : 'h-9 w-9', s.toggles.side ? 'bg-(--x-brand)/10 text-(--x-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)']" data-act="rail-side"><PanelLeft :size="16" /></button>
-          <button type="button" aria-label="홈 — 프로젝트 목록" title="홈" class="flex items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-9 w-9'" data-act="rail-home"><House :size="16" /></button>
+        <!-- 왼쪽 아이콘 레일 (BbSideRail 형태: 카테고리 클릭 → 아코디언 해당 섹션 열기) -->
+        <div class="flex shrink-0 gap-1 border-(--x-border) bg-(--x-panel) p-1" :class="isMo ? 'flex-row flex-wrap border-b px-2' : 'w-14 flex-col items-stretch border-r py-2'" aria-label="왼쪽 레일">
+          <button v-for="item in railItems" :key="item.key" type="button" :aria-label="item.aria" :title="item.aria" :aria-expanded="s.toggles.side && s.openSec[item.key]" class="flex flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1.5 text-[12px] leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'min-h-11 min-w-11 flex-1' : '', s.toggles.side && s.railSec === item.key && s.openSec[item.key] ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)']" data-act="rail-sec" :data-val="item.key">
+            <component :is="item.icon" :size="16" /><span>{{ item.label }}</span>
+          </button>
+          <div v-if="!isMo" class="flex-1" />
+          <button type="button" aria-label="되돌리기 기록" title="히스토리" :aria-expanded="s.historyOpen" class="flex flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1.5 text-[12px] leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'min-h-11 min-w-11 flex-1' : '', s.historyOpen ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)']" data-act="history">
+            <History :size="16" /><span>히스토리</span>
+          </button>
+          <button type="button" aria-label="홈 — 프로젝트 목록" title="홈" class="flex flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1.5 text-[12px] leading-tight text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'min-h-11 min-w-11 flex-1' : ''" data-act="rail-home">
+            <House :size="16" /><span>홈</span>
+          </button>
         </div>
 
         <!-- 아코디언 316px (pc/ta) -->
@@ -455,13 +486,28 @@ function onFocusout(e) {
 
         <!-- 무대 + 타임라인 도크 -->
         <main class="relative flex min-w-0 flex-1 flex-col" :class="isMo ? 'flex-none' : 'min-h-0'" aria-label="무대">
-          <div class="flex min-h-0 flex-1 flex-col" :class="isMo ? '' : 'pb-[198px]'">
+          <div class="flex min-h-0 flex-1 flex-col" :class="isMo ? '' : 'pb-[254px]'">
             <BbStage :device="device" :s="s" />
           </div>
           <div v-if="!isMo" class="absolute inset-x-2.5 bottom-2.5 z-30">
             <BbTimeline :device="device" :s="s" />
           </div>
         </main>
+
+        <!-- 히스토리 패널 (BbHistoryPanel 형태: 되돌리기 목록 목업) -->
+        <aside v-if="s.historyOpen" class="absolute z-40 w-[280px] max-w-[86%] rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated)/97 p-2 shadow-[var(--x-shadow-pop)]" :class="isMo ? 'left-2 top-14' : 'left-16 top-2'" aria-label="되돌리기 기록">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <h3 class="m-0 flex items-center gap-1.5 text-[13px] font-bold text-(--x-text)"><History :size="14" class="text-(--x-brand)" />히스토리</h3>
+            <button type="button" aria-label="닫기" class="flex shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'" data-act="history-close"><X :size="14" /></button>
+          </div>
+          <div class="mt-1 flex flex-col" role="listbox" aria-label="히스토리 목록">
+            <button v-for="(entry, i) in historyEntries" :key="entry" type="button" role="option" :aria-selected="s.historyIdx === i" class="flex items-center gap-2 rounded-md px-2 text-left text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', s.historyIdx === i ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : i > s.historyIdx ? 'text-(--x-text-3) hover:bg-(--x-chip)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="history-pick" :data-val="i">
+              <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full" :class="s.historyIdx === i ? 'bg-(--x-brand)' : 'bg-(--x-border-strong)'" />
+              <span class="min-w-0 flex-1 truncate">{{ entry }}</span>
+              <span v-if="s.historyIdx === i" class="shrink-0 rounded-full border border-(--x-brand)/50 px-1.5 py-0.5 text-[12px] font-bold leading-none">현재</span>
+            </button>
+          </div>
+        </aside>
 
         <!-- 모바일: 세로 쌓기 (사이드 패널 → 타임라인) -->
         <template v-if="isMo">
@@ -478,7 +524,7 @@ function onFocusout(e) {
       <footer class="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-(--x-border) bg-(--x-panel) px-3 py-1.5 text-[12px] text-(--x-text-3)" aria-label="단축키 힌트">
         <span class="flex items-center gap-1"><Check :size="11" class="text-(--x-success)" />{{ s.saved ? '저장됨 · 방금' : '저장 중' }}</span>
         <span>선택: {{ s.selected.name }}</span>
-        <span v-if="!isMo">보기: {{ s.view === '2d' ? '도면' : s.view === '3d' ? '무대' : '분할' }}</span>
+        <span v-if="!isMo">보기: {{ s.stageView === '2d' ? '도면' : s.stageView === '3d' ? '무대' : '분할' }}</span>
         <span v-if="!isMo && !isTa">180° 축선 정상</span>
         <div class="flex-1" />
         <span v-for="[key, label] in shortcuts.slice(0, isMo ? 3 : 7)" :key="key" class="flex items-center gap-1">
@@ -486,6 +532,13 @@ function onFocusout(e) {
         </span>
       </footer>
     </template>
+
+    <!-- 내보내기 서랍 (BbExportDrawer 형태: 작업공간 위 오른쪽 서랍) -->
+    <div v-if="s.exportOpen" class="x-scrim absolute inset-0 z-40 bg-(--x-black)/50" data-act="export-close">
+      <aside role="dialog" aria-modal="true" aria-label="내보내기" class="absolute inset-y-0 right-0 flex w-[min(720px,94%)] flex-col border-l border-(--x-border-strong) bg-(--x-panel) shadow-[var(--x-shadow-pop)]">
+        <BbExportPanel :device="device" :s="s" />
+      </aside>
+    </div>
 
     <!-- 도움말 / 단축키 안내 -->
     <div v-if="s.helpOpen" class="x-scrim absolute inset-0 z-50 flex items-center justify-center bg-(--x-black)/60 p-4" data-act="help-close">

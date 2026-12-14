@@ -1,5 +1,5 @@
 <!-- Blocking Board 무대 — 운영 구조: 상단 툴바(기본 탐색·시점·변형·도면/무대·추가·스냅/동선/시야/보기·기타 도구),
-     오른쪽 도구, 중앙 2D 평면도 목업(방·벽·문·창·인물·카메라·소품·이름표·동선·시야 부채꼴), 카메라 미리보기 PiP,
+     오른쪽 위 도구(스냅샷·되돌리기·다시하기·태그·카메라 PiP | 설정), 중앙 2D 평면도 목업(방·벽·문·창·인물·카메라·소품·이름표·동선·시야 부채꼴), 카메라 미리보기 PiP,
      확대/축소/맞춤, 노란 다음 → 플로팅, 인스펙터 300px 플로팅. 목업만, @click 위임 1개. -->
 <script setup>
 import { Camera, Download, Eraser, Eye, Hand, Image, Magnet, MousePointer2, Move, MoveVertical, Paintbrush, Plus, Redo2, RotateCw, Route, Ruler, Scaling, Settings, Tag, Undo2, User, Video, ZoomIn, ZoomOut, Maximize } from '@lucide/vue'
@@ -33,7 +33,7 @@ const viewOpts = [
   { v: '2d', label: '도면' }, { v: '3d', label: '무대' }, { v: 'split', label: '분할' },
 ]
 const rightTools = [
-  { act: 'png', label: '도면 PNG 저장', icon: Download },
+  { act: 'snapshot', label: '스냅샷', icon: Download },
   { act: 'undo', label: '되돌리기', icon: Undo2 },
   { act: 'redo', label: '다시 하기', icon: Redo2 },
   { act: 'tag', label: '태그', icon: Tag },
@@ -60,7 +60,7 @@ function onClick(e) {
   if (a === 'tool') s.tool = v
   else if (a === 'fit') s.fit = v
   else if (a === 'transform') s.transform = v
-  else if (a === 'view') s.view = v
+  else if (a === 'view') s.stageView = v
   else if (a === 'extra') s.extra = s.extra === v ? '' : v
   else if (a === 'toggle') s.toggles[v] = !s.toggles[v]
   else if (a === 'select') { const [type, name] = v.split(':'); select(type, name) }
@@ -74,7 +74,7 @@ function onClick(e) {
     else if (v === '공간') { select('방', '사무실'); toast('공간 설정을 인스펙터에서 바꿔요') }
     else toast('배경 사진 — 목업이라 파일은 열지 않아요')
   }
-  else if (a === 'png') toast.success('도면 PNG 저장 — 목업이라 파일은 만들지 않아요')
+  else if (a === 'snapshot') toast.success('스냅샷 저장 — 목업이라 파일은 만들지 않아요')
   else if (a === 'undo') toast('되돌렸어요')
   else if (a === 'redo') toast('다시 했어요')
   else if (a === 'tag') { s.toggles.labels = !s.toggles.labels; toast(s.toggles.labels ? '이름표를 켰어요' : '이름표를 껐어요') }
@@ -82,7 +82,7 @@ function onClick(e) {
   else if (a === 'settings') { select('방', '사무실'); toast('공간 설정을 열었어요') }
   else if (a === 'zoom') s.zoom = Math.min(200, Math.max(50, s.zoom + Number(v)))
   else if (a === 'zoom-fit') s.zoom = 100
-  else if (a === 'next') { s.screen = 'export'; s.step = 5 }
+  else if (a === 'next') { s.exportOpen = true; s.step = 5 }
 }
 </script>
 
@@ -102,7 +102,7 @@ function onClick(e) {
         <button v-for="t in transforms" :key="t.label" type="button" role="radio" :aria-checked="s.transform === t.label" :class="[btn, ctl, s.transform === t.label ? on : off]" data-act="transform" :data-val="t.label"><component :is="t.icon" :size="13" />{{ t.label }}</button>
       </div>
       <div :class="group" role="radiogroup" aria-label="도면 무대 전환">
-        <button v-for="o in viewOpts" :key="o.v" type="button" role="radio" :aria-checked="s.view === o.v" :class="[btn, ctl, s.view === o.v ? on : off]" data-act="view" :data-val="o.v">{{ o.label }}</button>
+        <button v-for="o in viewOpts" :key="o.v" type="button" role="radio" :aria-checked="s.stageView === o.v" :class="[btn, ctl, s.stageView === o.v ? on : off]" data-act="view" :data-val="o.v">{{ o.label }}</button>
       </div>
       <div :class="group" aria-label="추가">
         <button v-for="a in adds" :key="a.label" type="button" :class="[btn, ctl, off]" data-act="add" :data-val="a.label"><component :is="a.icon" :size="13" />{{ a.label }}</button>
@@ -121,9 +121,9 @@ function onClick(e) {
 
     <!-- 무대 본체 -->
     <div class="relative mx-2.5 mb-2.5 min-h-[360px] flex-1 overflow-hidden rounded-md border border-(--x-border) bg-(--x-bg)" :class="device === 'mo' ? 'h-[420px] flex-none' : ''">
-      <div class="grid h-full gap-0" :class="s.view === 'split' && device !== 'mo' ? 'grid-cols-2' : 'grid-cols-1'" :style="{ transform: `scale(${s.zoom / 100})` }">
+      <div class="grid h-full gap-0" :class="s.stageView === 'split' && device !== 'mo' ? 'grid-cols-2' : 'grid-cols-1'" :style="{ transform: `scale(${s.zoom / 100})` }">
         <!-- 2D 평면도 -->
-        <figure v-if="s.view !== '3d'" class="relative m-0 min-h-0 min-w-0">
+        <figure v-if="s.stageView !== '3d'" class="relative m-0 min-h-0 min-w-0">
           <figcaption class="absolute left-2.5 top-2 z-10 rounded bg-(--x-panel)/85 px-2 py-0.5 text-[12px] font-bold text-(--x-text)">도면 · 탑뷰</figcaption>
           <svg viewBox="0 0 640 420" class="h-full w-full" role="img" aria-label="2D 평면도 — 방, 인물, 카메라, 소품" preserveAspectRatio="xMidYMid meet">
             <defs>
@@ -200,7 +200,7 @@ function onClick(e) {
         </figure>
 
         <!-- 무대 (3D 목업) -->
-        <figure v-if="s.view !== '2d'" class="relative m-0 min-h-0 min-w-0">
+        <figure v-if="s.stageView !== '2d'" class="relative m-0 min-h-0 min-w-0">
           <figcaption class="absolute left-2.5 top-2 z-10 rounded bg-(--x-panel)/85 px-2 py-0.5 text-[12px] font-bold text-(--x-text)">무대</figcaption>
           <svg viewBox="0 0 640 420" class="h-full w-full" role="img" aria-label="무대 미리보기" preserveAspectRatio="xMidYMid meet">
             <rect width="640" height="420" fill="var(--x-bg)" />

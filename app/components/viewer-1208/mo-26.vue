@@ -1,6 +1,7 @@
 <!-- 26 모바일 · S-15 이미지 결과 편집 탭 (PC 11 기반) — Figma 1:4130 · static mock UI (no logic, no API). Text kept exactly as designed; 잘린 프롬프트 원문은 그대로 둠. PC의 좌 폼 + 우 결과 2단 레이아웃을 1단으로 쌓음(폼 → 레이어 분해 → 생성 기록 7개). -->
 <script setup>
 import { ref } from 'vue'
+import { sampleOcrInk } from '~/data/image-edit-sample'
 import { Check, Ellipsis, Folder, House, Image as ImageIcon, Menu, Pencil, Play, Plus, Star, Trash2, Bell, Eye, EyeOff, Copy, Import, PenLine, RotateCcw } from '@lucide/vue'
 const copyText = (t) => { navigator.clipboard?.writeText(t) }
 // 레이어 표시 토글 (눈 아이콘). 표시=Eye 노랑, 숨김=EyeOff 흐리게.
@@ -70,7 +71,7 @@ const layerRows = ref([
 </div>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p>
 <p class="mb-0 mt-1 text-[12px] text-(--x-text-3)">1366 × 768 · 전체 합성 · 13 / 13 표시 중</p>
-<p class="mb-0 mt-3 text-[12px] leading-relaxed">메인 제목 · 텍스트 · [선택 PNG ↓] 1467x715 px · PNG · 투명 배경 인식된 텍스트 [복사] THANK YOU Arial · #1B3A96 · 굵게 인식된 글꼴·스타일은 유사값입니다.</p>
+<p class="mb-0 mt-3 text-[12px] leading-relaxed">메인 제목 · 텍스트 · [선택 PNG ↓] 1467x715 px · PNG · 투명 배경 인식된 텍스트 [복사] THANK YOU Arial · {{ sampleOcrInk }} · 굵게 인식된 글꼴·스타일은 유사값입니다.</p>
 <p class="mb-0 mt-2 text-[12px] leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p>
 <p class="mb-0 mt-1 text-right text-[12px] text-(--x-text-3)">695 / 32,000</p>
 <div class="mt-3 flex flex-wrap gap-1.5">

@@ -1,6 +1,7 @@
 <!-- 11 PC · S-15 이미지 결과 편집 탭 — Figma 1208_대표공지_VIVE_AI 1:4130 · rebuilt as shadcn-vue + Tailwind flex/grid · static mock, no logic/API. Text kept exactly as designed. -->
 <script setup>
 import { ref } from 'vue'
+import { sampleOcrInk } from '~/data/image-edit-sample'
 import { Check, Pencil, Plus, Star, Bell, Compass, Copy, Globe, Import, PenLine, RotateCcw, Trash2 } from '@lucide/vue'
 
 const studioOpen = ref(false)
@@ -93,7 +94,7 @@ const sidebarCollapsed = ref(false)
       </div>
       <p class="w-full text-sm leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p>
       <p class="w-full text-xs leading-relaxed">1366 × 768 · 전체 합성 · 13 / 13 표시 중</p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">메인 제목 · 텍스트 · [선택 PNG ↓] 1467x715 px · PNG · 투명 배경 인식된 텍스트 [복사] THANK YOU Arial · #1B3A96 · 굵게 인식된 글꼴·스타일은 유사값입니다.</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">메인 제목 · 텍스트 · [선택 PNG ↓] 1467x715 px · PNG · 투명 배경 인식된 텍스트 [복사] THANK YOU Arial · {{ sampleOcrInk }} · 굵게 인식된 글꼴·스타일은 유사값입니다.</p></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-[12px] leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><p class="shrink-0 text-[12px] leading-relaxed text-(--x-text-3)">695 / 32,000</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <Button as="a" href="#screen-11" variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">16:9 ▾</Button>

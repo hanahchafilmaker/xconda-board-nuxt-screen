@@ -386,7 +386,7 @@ h2 { font-size: 34px; font-weight: 900; letter-spacing: -0.015em; margin: 10px 0
 h3 { margin: 0; }
 .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--x-brand); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; }
 .eyebrow.center { justify-content: center; }
-.beta-badge { background: rgba(253,203,29,0.14); color: #fdcb1d; box-shadow: inset 0 0 0 1px rgba(253,203,29,0.55); border-radius: var(--x-radius-pill); padding: 3px 10px; letter-spacing: 0; }
+.beta-badge { background: rgba(253,203,29,0.14); color: var(--x-brand); box-shadow: inset 0 0 0 1px rgba(253,203,29,0.55); border-radius: var(--x-radius-pill); padding: 3px 10px; letter-spacing: 0; }
 .soon-badge { display: inline-flex; align-items: center; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-pill); color: var(--x-text-2); font-size: 11px; font-weight: 700; vertical-align: middle; }
 .lead { margin: 18px 0 24px; color: var(--x-text-soft); font-size: 16px; line-height: 1.65; }
 .lead.small { font-size: 14px; margin-bottom: 18px; }
@@ -397,7 +397,7 @@ h3 { margin: 0; }
   min-height: 48px; padding: 0 20px; border-radius: var(--x-radius-md); border: 1px solid transparent;
   font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; white-space: nowrap;
 }
-.btn-yellow { background: #fdcb1d; color: #111111; }
+.btn-yellow { background: var(--x-brand); color: var(--x-on-brand); }
 .btn-yellow:hover { background: var(--x-brand-hover); }
 .btn-outline { background: var(--x-card); border-color: var(--x-border); color: var(--x-text); }
 .btn-outline:hover { border-color: var(--x-border-strong); background: var(--x-elevated); }
