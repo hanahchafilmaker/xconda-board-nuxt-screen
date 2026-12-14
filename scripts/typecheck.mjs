@@ -2,11 +2,10 @@
 // 타입 검사 (npm run typecheck).
 //
 // vue-tsc가 설치돼 있으면 `nuxt typecheck`로 전체(.vue 포함)를 검사한다.
-// 없으면(현재 기본) 기존 typescript만으로 tsconfig.check.json 범위의
-// 순수 TS 파일만 strict 검사한다. 새 의존성을 임의로 추가하지 않기 위한
-// 단계적 구성이다. 전체 검사를 켜려면:
-//   npm install -D vue-tsc   (의존성 변경이라 별도 승인 후)
-// 그 뒤로는 이 스크립트가 자동으로 전체 검사로 전환된다.
+// vue-tsc는 2026-12-14에 devDependency로 추가됐고, 루트 tsconfig.json
+// (Nuxt 프로젝트 참조)이 있어야 전체 검사가 실제로 돈다.
+// vue-tsc가 없는 환경에서는 기존 typescript만으로 tsconfig.check.json
+// 범위의 순수 TS 파일만 strict 검사하는 폴백으로 동작한다.
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'

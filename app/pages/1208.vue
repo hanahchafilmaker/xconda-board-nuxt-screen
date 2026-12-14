@@ -120,7 +120,7 @@ async function goToScreen(id: string) {
   // 목표 화면 주변(±2)도 함께 렌더링해서 점선 자리표시자가 덜 보이게 한다.
   const m = id.match(/^(?:screen-ta-|screen-|mo-)(\d+)$/)
   if (m) {
-    const n = parseInt(m[1], 10)
+    const n = parseInt(m[1] ?? '', 10)
     const prefix = id.startsWith('screen-ta-') ? 'screen-ta-' : id.startsWith('screen-') ? 'screen-' : 'mo-'
     for (let d = -2; d <= 2; d++) {
       const nn = n + d
@@ -353,7 +353,7 @@ async function openOverlay(device: Device, n: number) {
     startY: overlayShiftY,
     minScale: startScale,
     maxScale: 1,
-    handleStartEvent: (e: PointerEvent) => {
+    handleStartEvent: (e: Event) => {
       const t = e.target as HTMLElement | null
       if (t?.closest?.('a, button, input, select, textarea, [role="button"]')) return
       e.preventDefault()
@@ -475,8 +475,8 @@ function onPanelKey(e: KeyboardEvent) {
     if (!items.length) return
     const first = items[0]
     const last = items[items.length - 1]
-    if (e.shiftKey && active === first) { e.preventDefault(); last.focus() }
-    else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus() }
+    if (e.shiftKey && active === first) { e.preventDefault(); last?.focus() }
+    else if (!e.shiftKey && active === last) { e.preventDefault(); first?.focus() }
     return
   }
   if (e.key !== 'Escape') return

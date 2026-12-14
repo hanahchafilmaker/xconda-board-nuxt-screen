@@ -120,20 +120,23 @@ async function initLottie() {
 }
 
 // ---- Fabric.js: 이미지 편집 캔버스 ----
+// 캔버스 fill은 CSS var()를 해석하지 못하므로 토큰 값을 읽어 넘긴다.
+const tokenColor = (name: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 const fabricCanvas = ref<HTMLCanvasElement | null>(null)
 let fabricObj: any
 async function initFabric() {
   const fabric = await import('fabric')
   if (!fabricCanvas.value) return
-  fabricObj = new fabric.Canvas(fabricCanvas.value, { width: 520, height: 260, backgroundColor: '#17171b' })
-  const rect = new fabric.Rect({ left: 40, top: 40, width: 180, height: 120, fill: '#fdcb1d', rx: 12, ry: 12 })
-  const text = new fabric.IText('자막 텍스트', { left: 260, top: 90, fill: '#ffffff', fontSize: 28 })
+  fabricObj = new fabric.Canvas(fabricCanvas.value, { width: 520, height: 260, backgroundColor: tokenColor('--x-card') })
+  const rect = new fabric.Rect({ left: 40, top: 40, width: 180, height: 120, fill: tokenColor('--x-brand'), rx: 12, ry: 12 })
+  const text = new fabric.IText('자막 텍스트', { left: 260, top: 90, fill: tokenColor('--x-white'), fontSize: 28 })
   fabricObj.add(rect, text)
   status.value.fabric = '동작 중 (도형·텍스트 드래그/편집 가능)'
 }
 async function fabricAddText() {
   const fabric = await import('fabric')
-  fabricObj?.add(new fabric.IText('새 텍스트', { left: 60, top: 190, fill: '#fdcb1d', fontSize: 24 }))
+  fabricObj?.add(new fabric.IText('새 텍스트', { left: 60, top: 190, fill: tokenColor('--x-brand'), fontSize: 24 }))
 }
 function fabricDownload() {
   if (!fabricObj) return
@@ -187,7 +190,7 @@ onMounted(async () => {
       <p class="mb-3 text-sm text-white/50">{{ status.dexie || '불러오는 중…' }}</p>
       <div class="flex gap-2">
         <input v-model="dexieInput" placeholder="프롬프트 메모" class="flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2" @keyup.enter="saveDexie">
-        <button class="rounded-xl bg-[#fdcb1d] px-4 py-2 font-semibold text-black" @click="saveDexie">저장</button>
+        <button class="rounded-xl bg-(--x-brand) px-4 py-2 font-semibold text-(--x-on-brand)" @click="saveDexie">저장</button>
       </div>
       <ul class="mt-3 space-y-2">
         <li v-for="row in dexieRows" :key="row.id" class="flex items-center justify-between rounded-xl border border-white/10 px-3 py-2 text-sm">

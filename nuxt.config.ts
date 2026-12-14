@@ -1,5 +1,25 @@
 import tailwindcss from '@tailwindcss/vite'
 import { defineNuxtConfig } from 'nuxt/config'
+import { binaryAssets } from './app/data/binary-assets'
+
+// 바이너리 자산(webp·미디어)은 레포에 파일이 없어(UTF-8 스냅샷 푸시 한계)
+// 클론 빌드가 참조에서 실패한다. ~/assets/img/1208/*.webp · ~/assets/media/*
+// import를 app/data/binary-assets.ts의 data URI로 연결해 레포만으로 빌드되게 한다.
+const binaryAssetPlugin = {
+  name: 'xconda-binary-assets',
+  enforce: 'pre' as const,
+  resolveId(id: string) {
+    const clean = (id.split('?')[0] ?? id).replace(/\\/g, '/')
+    const key = clean.match(/assets\/(img\/1208\/[a-f0-9]+\.webp|media\/[\w.-]+\.(?:mp4|webm|mp3))$/)?.[1]
+    if (key && binaryAssets[key]) return `\0binary-asset:${key}`
+    return null
+  },
+  load(id: string) {
+    if (!id.startsWith('\0binary-asset:')) return null
+    const key = id.slice('\0binary-asset:'.length)
+    return `export default ${JSON.stringify(binaryAssets[key])}`
+  },
+}
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-09-12',
@@ -38,6 +58,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/tailwind.css', '~/assets/css/main.css', '~/assets/css/agent-fx.css'],
   vite: {
     plugins: [
+      binaryAssetPlugin,
       tailwindcss(),
     ],
   },

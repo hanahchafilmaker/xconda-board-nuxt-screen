@@ -182,7 +182,7 @@ if (typeof window !== 'undefined') {
 const rootRef = ref<HTMLElement | null>(null)
 const stageRef = ref<HTMLElement | null>(null)
 const { dicts, t, applyLang, stopLangObserver, normalizeKey } = useServiceI18n(lang, rootRef, () => enhanceScreen())
-const { genericMenu, labelsFor, matchGenericMenu, openGenericMenu, closeGenericMenu, pickGeneric, onGenericMenuKeydown } = useGenericMenu({ dicts, normalizeKey, rootRef, screenN, device })
+const { genericMenu, labelsFor, matchGenericMenu, openGenericMenu, closeGenericMenu, pickGeneric, onGenericMenuKeydown, replaceToken } = useGenericMenu({ dicts, normalizeKey, rootRef, screenN, device })
 
 const currentComp = computed(() => findScreenEntry(device.value, screenN.value)?.comp)
 const currentTitle = computed(() => screensFor(device.value)[screenN.value - 1]?.title ?? '프로젝트 홈')
@@ -381,7 +381,7 @@ function tryWrapFooterTail(screen: HTMLElement, container: HTMLElement): boolean
   if (start < 0 || start < children.length - 3) return false
   const tail = children.slice(start)
   // 스크롤 영역 자체는 푸터가 아니다.
-  if ((tail[0].className || '').includes('overflow-y-auto')) return false
+  if ((tail[0]?.className || '').includes('overflow-y-auto')) return false
   const tailText = tail.map((el) => el.textContent || '').join(' ')
   // 가입 동의 문구처럼 본문 속 이용약관 언급을 푸터로 오인하지 않게
   // 회사 정보(사업자등록번호·주식회사 큐브베리)가 함께 있을 때만 법적 푸터로 본다.
@@ -393,7 +393,7 @@ function tryWrapFooterTail(screen: HTMLElement, container: HTMLElement): boolean
   if (tailH > screen.clientHeight * 0.4) return false
   const wrap = document.createElement('div')
   wrap.className = 'service-footer-wrap'
-  container.insertBefore(wrap, tail[0])
+  container.insertBefore(wrap, tail[0] ?? null)
   tail.forEach((el) => wrap.appendChild(el))
   return true
 }
@@ -480,7 +480,10 @@ function ensureSidebarSearch(screen: HTMLElement) {
       return
     }
     const label = [...aside.children].find(el => normalizeKey(el.textContent || '') === '메뉴 찾기') as HTMLElement | undefined
-    if (!label && aside.querySelectorAll('a, button').length < 3) return
+    // 내비게이션 사이드바만 대상: 블로킹 아코디언·인스펙터 같은 aside에
+    // 메뉴 찾기 입력을 넣으면 화면이 겹쳐 보인다.
+    const navLinks = aside.querySelectorAll('a[href^="#screen"], a[href^="#mo-"]').length
+    if (!label && navLinks < 3) return
     const input = document.createElement('input')
     input.type = 'text'
     input.placeholder = t('메뉴 찾기')
@@ -549,7 +552,9 @@ function foldHeaderSecondary(screen: HTMLElement) {
   // 가이드·MCP·워크스페이스 화면은 스크롤 래퍼 안에 header가 들어 있다.
   const header = (first.tagName === 'HEADER' ? first : first.querySelector<HTMLElement>('header')) || first
   // 가이드·허브·MCP는 헤더에 항상 보인다 (Cha 2026-12-13 "Pc버전은 가이드 허브 mcp 헤더에서 빠짐")
-  ensureHeaderEntries(header)
+  // 단, 블로킹보드(42)는 운영 도구 상단바(파일/편집/보기/추가)가 헤더라
+  // 끼워 넣으면 두 번째 줄로 밀려 레이아웃이 깨진다.
+  if (screenN.value !== 42) ensureHeaderEntries(header)
   if (header.querySelector('.service-more-wrap')) return
   const keys = ['오디오', '커뮤니티', 'Workspace', '워크스페이스', '요금', '이용 신청', '새 소식']
   // 사이드바가 있는 화면은 헤더 카테고리(스튜디오/이미지/영상)가 사이드바와
@@ -580,7 +585,7 @@ function foldHeaderSecondary(screen: HTMLElement) {
   })
   menu.addEventListener('click', () => { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false') })
   wrap.append(btn, menu)
-  candidates[0].parentElement?.insertBefore(wrap, candidates[0])
+  candidates[0]?.parentElement?.insertBefore(wrap, candidates[0] ?? null)
   candidates.forEach((el) => menu.appendChild(el))
 }
 
@@ -1203,7 +1208,7 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
   }
   // 조명/앵글/필터: 선택지 메뉴 + 이미지 효과
   if (labelIs(label, '조명 바꾸기', '앵글 바꾸기', '필터')) {
-    const opts = labelIs(label, '필터')
+    const opts: [string, string][] = labelIs(label, '필터')
       ? [['원본', ''], ['밝게', 'brightness(1.15)'], ['선명하게', 'contrast(1.15) saturate(1.2)'], ['흑백', 'grayscale(1)']]
       : labelIs(label, '조명 바꾸기')
         ? [['자연광', 'brightness(1.05)'], ['노을', 'sepia(0.35) saturate(1.3)'], ['밤', 'brightness(0.75) hue-rotate(15deg)']]
@@ -1226,9 +1231,9 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
     '업스케일': 'contrast(1.08) saturate(1.1)', '디테일 보정': 'contrast(1.12)', '바깥 늘리기': 'scale(1.04)',
     '부분 고치기': 'brightness(1.08)',
   }
-  if (fxMap[label]) {
+  const fx = fxMap[label]
+  if (fx) {
     return done(() => {
-      const fx = fxMap[label]
       const img = cardOf(btn).querySelector('img') as HTMLImageElement | null
         || screen?.querySelector('img') as HTMLImageElement | null
       if (img) {
@@ -1286,7 +1291,8 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
   const navMap: Record<string, number> = device.value === 'mo'
     ? { '텍스트로 영상 만들기': 6, '이미지로 영상 만들기': 6, '영상 편집': 9, '추가하러 가기 →': 11, '추가하러 가기': 11 }
     : { '텍스트로 영상 만들기': 13, '이미지로 영상 만들기': 13, '영상 편집': 16, '추가하러 가기 →': 19, '추가하러 가기': 19 }
-  if (navMap[label] && navMap[label] !== screenN.value) return done(() => goTo(navMap[label]))
+  const navTarget = navMap[label]
+  if (navTarget && navTarget !== screenN.value) return done(() => goTo(navTarget))
   // 영상 보기: 화면 영상을 재생한다.
   if (labelIs(label, '영상 보기')) {
     return done(() => {
@@ -1433,8 +1439,8 @@ function trapDialogTab(e: KeyboardEvent) {
   if (!items.length) return
   const first = items[0]
   const last = items[items.length - 1]
-  if (e.shiftKey && active === first) { e.preventDefault(); last.focus() }
-  else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus() }
+  if (e.shiftKey && active === first) { e.preventDefault(); last?.focus() }
+  else if (!e.shiftKey && active === last) { e.preventDefault(); first?.focus() }
 }
 useEventListener('keydown', (e: KeyboardEvent) => {
   if (e.defaultPrevented) return

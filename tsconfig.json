@@ -1,0 +1,13 @@
+{
+  // Nuxt 표준 루트 tsconfig. 실제 설정은 .nuxt/tsconfig.*.json(자동 생성)이
+  // 정본이고, 여기서는 프로젝트 참조만 연결한다. 이 파일이 없으면
+  // `nuxt typecheck`가 vue-tsc를 검사 대상 없이 실행해 도움말만 출력하고
+  // 실패한다 (2026-12-14 vue-tsc 도입 시 확인).
+  "files": [],
+  "references": [
+    { "path": "./.nuxt/tsconfig.app.json" },
+    { "path": "./.nuxt/tsconfig.server.json" },
+    { "path": "./.nuxt/tsconfig.shared.json" },
+    { "path": "./.nuxt/tsconfig.node.json" }
+  ]
+}
