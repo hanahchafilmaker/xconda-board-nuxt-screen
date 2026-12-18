@@ -9,13 +9,15 @@ export function effectiveWidth(): number {
 }
 export function detectDevice(): Device {
   const w = effectiveWidth()
-  return w >= 1024 ? 'pc' : w >= 481 ? 'ta' : 'mo'
+  // 태블릿 전용 화면은 없앴다 (Cha 2026-12-18): 481 이상은 PC 화면을 쓴다.
+  return w >= 481 ? 'pc' : 'mo'
 }
 
 // 폰에서 ?device=pc 링크를 열면 PC 레이아웃이 축소돼 보인다. 기기 전환기로
 // 직접 고른 경우(sessionStorage 표시)가 아니면, 폰 너비에서는 모바일로 강제한다.
 export const DEVICE_PICKED_KEY = 'xconda-device-picked'
 export function resolveDevice(requested: Device): Device {
+  if (requested === 'ta') requested = 'pc' // 옛 태블릿 주소는 PC로
   if (typeof window === 'undefined') return requested
   if (effectiveWidth() <= 480 && requested !== 'mo') {
     try {
