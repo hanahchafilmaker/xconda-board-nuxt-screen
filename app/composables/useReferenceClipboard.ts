@@ -5,6 +5,7 @@
 
 const SLOT = '.x-ref-slot'
 const EMPTY = '.x-ref-slot:not(.x-ref-slot--filled)'
+const PANEL = '.library-ref-panel'
 
 function visible(el: Element): boolean {
   const r = (el as HTMLElement).getBoundingClientRect()
@@ -13,6 +14,12 @@ function visible(el: Element): boolean {
 
 // 화면에서 보이는 빈 참조 칸에 차례로 이미지를 넣는다. 넣은 개수를 돌려준다.
 export function fillRefSlots(root: ParentNode, srcs: string[]): number {
+  // 라이브러리 참조 패널(PC 영상·이미지 생성 등)은 몇 장이든 받는다.
+  const panel = [...root.querySelectorAll(PANEL)].find(visible)
+  if (panel) {
+    srcs.forEach((src) => panel.dispatchEvent(new CustomEvent('x-ref-fill', { detail: { src } })))
+    return srcs.length
+  }
   const empties = [...root.querySelectorAll(EMPTY)].filter(visible)
   let n = 0
   for (const src of srcs) {
@@ -27,7 +34,7 @@ export function fillRefSlots(root: ParentNode, srcs: string[]): number {
 // 결과 이미지로 볼 만한 것: 참조 칸 안이 아니고, 아이콘보다 큰 이미지.
 function isResultImage(el: Element | null): el is HTMLImageElement {
   if (!(el instanceof HTMLImageElement)) return false
-  if (el.closest(SLOT) || el.closest('header')) return false
+  if (el.closest(SLOT) || el.closest(PANEL) || el.closest('header')) return false
   const r = el.getBoundingClientRect()
   return r.width >= 48 && r.height >= 48
 }
@@ -87,7 +94,7 @@ export function installReferenceClipboard({ root, notify }: Options): () => void
     if (!srcs.length) return // 글자 붙여넣기는 그대로 둔다
     if (editing(e.target) && !files.length && text !== copiedSrc) return
     e.preventDefault()
-    if (!scope.querySelector(SLOT)) { notify('이 화면에는 참조 칸이 없어요'); return }
+    if (!scope.querySelector(`${SLOT}, ${PANEL}`)) { notify('이 화면에는 참조 칸이 없어요'); return }
     const n = fillRefSlots(scope, srcs)
     notify(n ? '참조 칸에 붙여 넣었어요' : '빈 참조 칸이 없어요. 하나를 비우고 다시 붙여 넣어요')
   }

@@ -117,13 +117,38 @@ const reorder = useReferenceReorder({
   setItems: list => { slots.value = list },
   label: (asset, i, list) => `${asset.name} ${referenceTags(list, a => a.kind)[i]}`,
 })
+// 붙여넣기·끌어 놓기로 들어온 이미지 (허PD 요청 2026-12-18).
+// 붙여넣기는 composables/useReferenceClipboard.ts가 'x-ref-fill' 이벤트로 보낸다.
+let pasteSeq = 0
+function placeImage(src) {
+  if (!src) return
+  pasteSeq += 1
+  deliver([{ id: `paste-${Date.now()}-${pasteSeq}`, name: '붙여 넣은 이미지', kind: 'image', type: '이미지', origin: '붙여넣기', project: '', thumb: src }], { silent: true })
+}
+const dropOver = ref(false)
+function onDragOver(e) {
+  e.preventDefault()
+  if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'
+  dropOver.value = true
+}
+function onDrop(e) {
+  e.preventDefault()
+  dropOver.value = false
+  const dt = e.dataTransfer
+  if (!dt) return
+  const files = [...dt.files].filter(f => f.type.startsWith('image/'))
+  if (files.length) { files.forEach(f => placeImage(URL.createObjectURL(f))); return }
+  const url = (dt.getData('text/uri-list') || dt.getData('text/plain') || '').split('\n')[0].trim()
+  if (/^(https?:|blob:|data:image\/|\/)/.test(url)) placeImage(url)
+}
+function onFill(e) { placeImage(e.detail?.src) }
 function onPickerKey(e) {
   if (e.key === 'Escape') pickerOpen.value = false
 }
 </script>
 
 <template>
-  <div class="library-ref-panel">
+  <div class="library-ref-panel" @x-ref-fill.stop="onFill" @dragover="onDragOver" @dragleave="dropOver = false" @drop="onDrop">
     <div v-if="!external && slots.length" class="mb-2 flex flex-wrap gap-2">
       <div
         v-for="(asset, i) in slots" :key="asset.id" v-bind="reorder.bind(asset, i)"
@@ -157,8 +182,8 @@ function onPickerKey(e) {
       <XReferenceSlot label="@Image2" hint="이미지 넣기" @click="openPicker" />
       <XReferenceSlot label="@Image3" hint="이미지 넣기" @click="openPicker" />
     </div>
-    <div class="rounded-xl border-[1.5px] border-dashed border-(--x-border-strong) bg-white/[0.02] p-3 text-center">
-      <p class="mb-2 text-[12px] font-semibold text-(--x-text-2)">참조 이미지를 여기에 넣어요</p>
+    <div class="rounded-xl border-[1.5px] border-dashed p-3 text-center transition-colors" :class="dropOver ? 'border-(--x-brand) bg-(--x-brand)/10' : 'border-(--x-border-strong) bg-white/[0.02]'">
+      <p class="mb-2 text-[12px] font-semibold text-(--x-text-2)">참조 이미지를 여기에 넣어요 · 끌어 놓거나 붙여 넣어도 돼요</p>
       <button
         type="button"
         class="flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border-[1.5px] border-(--x-brand) bg-(--x-brand)/10 px-4 text-[14px] font-extrabold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
