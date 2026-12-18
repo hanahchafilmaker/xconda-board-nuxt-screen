@@ -95,7 +95,7 @@ function onKeydown(e: KeyboardEvent) {
       class="relative z-[1] flex min-w-0 flex-1 flex-col items-center justify-center gap-0 whitespace-nowrap rounded-(--x-radius-md) px-1 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand) active:brightness-125"
       :class="[
         disabled ? 'cursor-not-allowed' : '',
-        size === 'sm' ? 'h-11 text-[12px]' : 'h-11 text-[12px]',
+        size === 'sm' ? 'h-9 text-(length:--x-text-xs)' : 'h-10 text-(length:--x-text-xs)',
         opt.value === modelValue
           ? (tone === 'yellow' ? 'font-bold text-(--x-on-brand)' : 'font-semibold text-(--x-text)')
           : 'font-normal text-(--x-text-2) hover:text-(--x-text)',

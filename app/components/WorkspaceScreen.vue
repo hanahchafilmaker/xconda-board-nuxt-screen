@@ -296,6 +296,22 @@ const projects = ref([
   { id: 'p3', name: '제품 광고', alloc: 5000, savedAlloc: 5000, spent: 1200 },
 ])
 const totalAlloc = computed(() => projects.value.reduce((sum, p) => sum + p.alloc, 0))
+// 관리 대시보드 집계
+const monthSpent = computed(() => projects.value.reduce((sum, p) => sum + p.spent, 0))
+const spentPct = computed(() => (totalAlloc.value ? Math.min(100, Math.round((monthSpent.value / totalAlloc.value) * 100)) : 0))
+const OPS_QUEUE = [
+  { label: '신청 승인 대기', count: 3, unit: '건', org: '한국드라마제작사협회' },
+  { label: '조직 검색', count: 12, unit: '개', org: '마인드풀' },
+  { label: '크레딧 발행', count: 2, unit: '건', org: '큐브베리' },
+  { label: '엔터프라이즈 설정', count: 3, unit: '개 조직', org: '한국드라마제작사협회' },
+  { label: '환불 기록', count: 1, unit: '건', org: '큐브베리' },
+]
+const opsPendingTotal = OPS_QUEUE.filter((q) => q.unit === '건').reduce((sum, q) => sum + q.count, 0)
+const AUDIT_LOG = [
+  { text: '멤버 초대', who: '김서연', when: '오늘' },
+  { text: '크레딧 배분', who: '김서연', when: '어제' },
+  { text: '프로젝트 공유 상태 변경', who: '이준호', when: '어제' },
+]
 const remainingBudget = computed(() => orgBalance.value - totalAlloc.value)
 const overBudget = computed(() => remainingBudget.value < 0)
 const budgetDirty = computed(() => projects.value.some((p) => p.alloc !== p.savedAlloc))
@@ -723,7 +739,7 @@ watch(previewRole, (value) => {
               <div class="rounded-(--x-radius-md) border border-(--x-brand) bg-(--x-brand)/10 px-3 py-2.5">
                 <dt class="font-semibold x-aux">조직 프로젝트 예산 · 지금 차감처</dt>
                 <dd class="m-0 mt-0.5 x-h2">{{ fmt(orgBalance) }}<span class="ml-1 font-semibold x-aux">크레딧</span></dd>
-                <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">Flex Board 실행은 여기서 차감돼요</p>
+                <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">플렉스보드 실행은 여기서 차감돼요</p>
               </div>
             </dl>
             <dl class="m-0 mt-4 grid grid-cols-3 gap-2">
@@ -826,42 +842,94 @@ watch(previewRole, (value) => {
                     </template>
 
           <template v-else>
-          <!-- 관리: 조직 설정·사용량·결제·환불·감사 로그·운영자 콘솔·Enterprise 신청 -->
-          <details class="ws-fold-card mt-4"><summary>조직 설정</summary>
-            <section class="ws-card mt-2" aria-label="조직 설정">
-              <ul class="m-0 list-none p-0 text-[13px]">
-                <li class="border-b border-(--x-chip) py-3">조직 이름 · 큐브베리 스튜디오</li>
-                <li class="border-b border-(--x-chip) py-3">기본 저장 위치 · 프로젝트 출력물</li>
-                <li class="py-3">로그인 유지 · 자동 연장</li>
+          <!-- 관리 대시보드 (Cha 2026-12-18): 위 숫자 타일 4개 → 카드 격자(PC 3열·태블릿 2열·모바일 1열).
+               접기 없이 한눈에 보이게 하고, 기존 미리보기·확정 동작은 그대로 둔다. -->
+          <div class="ws-kpis mt-6" :data-device="device" role="list" aria-label="조직 현황">
+            <div class="ws-kpi" role="listitem">
+              <span class="ws-kpi-label"><Wallet :size="14" aria-hidden="true" />조직 잔액</span>
+              <strong class="ws-kpi-value">{{ fmt(orgBalance) }}<small>크레딧</small></strong>
+              <span class="ws-kpi-sub">배정 {{ fmt(totalAlloc) }} · 남음 {{ fmt(remainingBudget) }}</span>
+            </div>
+            <div class="ws-kpi" role="listitem">
+              <span class="ws-kpi-label"><Sparkles :size="14" aria-hidden="true" />이번 달 사용</span>
+              <strong class="ws-kpi-value">{{ fmt(monthSpent) }}<small>크레딧</small></strong>
+              <span class="ws-kpi-sub">배정 대비 {{ spentPct }}%</span>
+              <span class="ws-kpi-bar" aria-hidden="true"><span :style="{ width: `${spentPct}%` }" /></span>
+            </div>
+            <div class="ws-kpi" role="listitem">
+              <span class="ws-kpi-label"><Users :size="14" aria-hidden="true" />구성원</span>
+              <strong class="ws-kpi-value">{{ usedSeats }}<small>{{ seatLimit === null ? '명 · 무제한' : `/ ${seatLimit}명` }}</small></strong>
+              <span class="ws-kpi-sub">{{ plan.label }} 플랜 · 대기 중 초대 {{ invites.length }}건 포함</span>
+              <span class="ws-kpi-bar" aria-hidden="true"><span :class="{ 'is-over': overBy > 0 }" :style="{ width: `${gaugePct}%` }" /></span>
+            </div>
+            <div class="ws-kpi" role="listitem">
+              <span class="ws-kpi-label"><Clock :size="14" aria-hidden="true" />처리 대기</span>
+              <strong class="ws-kpi-value">{{ opsPendingTotal }}<small>건</small></strong>
+              <span class="ws-kpi-sub">신청 승인 {{ OPS_QUEUE[0].count }} · 환불 기록 {{ OPS_QUEUE[4].count }}</span>
+            </div>
+          </div>
+
+          <div class="ws-dash mt-4" :data-device="device">
+            <section class="ws-card ws-dash-wide" :aria-labelledby="id('usage-title')">
+              <div class="flex items-center justify-between gap-2">
+                <h2 :id="id('usage-title')" class="m-0 x-h3">프로젝트별 사용량</h2>
+                <span class="text-(length:--x-text-xs) text-(--x-text-3)">이번 달 · 사용 / 배정</span>
+              </div>
+              <ul class="m-0 mt-4 list-none space-y-4 p-0">
+                <li v-for="project in projects" :key="project.id">
+                  <div class="flex items-baseline justify-between gap-2 text-(length:--x-text-sm)">
+                    <span class="font-semibold">{{ project.name }}</span>
+                    <span class="text-(--x-text-2)"><strong class="text-(--x-text)">{{ fmt(project.spent) }}</strong> / {{ fmt(project.alloc) }}</span>
+                  </div>
+                  <div class="ws-usage-bar mt-2" role="progressbar" :aria-label="`${project.name} 사용량`" aria-valuemin="0" :aria-valuemax="project.alloc" :aria-valuenow="project.spent">
+                    <span :class="{ 'is-over': project.spent > project.alloc }" :style="{ width: `${Math.min(100, Math.round(project.spent / Math.max(1, project.alloc) * 100))}%` }" />
+                  </div>
+                </li>
               </ul>
             </section>
-          </details>
-          <details class="ws-fold-card mt-4"><summary>사용량</summary>
-            <section class="ws-card mt-2" aria-label="사용량">
-              <p class="m-0 text-[13px] text-(--x-text-2)">이번 달 조직 지갑 사용 <strong class="text-(--x-text)">{{ fmt(projects.reduce((a, p) => a + p.spent, 0)) }}크레딧</strong> · 조직 잔액 {{ fmt(orgBalance) }}크레딧</p>
+
+            <section class="ws-card" :aria-labelledby="id('plan-title')">
+              <h2 :id="id('plan-title')" class="m-0 x-h3">플랜</h2>
+              <p class="m-0 mt-4 flex items-center gap-2"><Crown :size="18" class="text-(--x-brand)" aria-hidden="true" /><strong class="text-(length:--x-text-lg)">{{ plan.label }}</strong><XChip class="px-2 py-0.5">{{ plan.limitText }}</XChip></p>
+              <dl class="m-0 mt-4 space-y-2 text-(length:--x-text-sm)">
+                <div class="flex justify-between gap-2"><dt class="text-(--x-text-2)">결제 방식</dt><dd class="m-0">연간 일시불</dd></div>
+                <div class="flex justify-between gap-2"><dt class="text-(--x-text-2)">크레딧 지급</dt><dd class="m-0">매월</dd></div>
+                <div class="flex justify-between gap-2"><dt class="text-(--x-text-2)">남은 자리</dt><dd class="m-0">{{ seatsLeft === null ? '제한 없음' : `${Math.max(0, seatsLeft)}명` }}</dd></div>
+              </dl>
             </section>
-          </details>
-          <details class="ws-fold-card mt-4"><summary>결제 · 환불</summary>
-            <section class="ws-card mt-2" aria-label="결제">
-              <p class="m-0 text-[13px] leading-relaxed text-(--x-text-2)">조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요. 환불은 결제 취소가 먼저 확인돼야 기록할 수 있어요.</p>
-              <button type="button" class="ws-outline-btn mt-3" disabled>조직 결제 (준비 중)</button>
+
+            <section class="ws-card" :aria-labelledby="id('audit-title')">
+              <h2 :id="id('audit-title')" class="m-0 x-h3">감사 로그</h2>
+              <ol class="ws-timeline m-0 mt-4 list-none p-0">
+                <li v-for="log in AUDIT_LOG" :key="log.text"><span class="text-(length:--x-text-sm)">{{ log.text }}</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ log.who }} · {{ log.when }}</span></li>
+              </ol>
             </section>
-          </details>
-          <details class="ws-fold-card mt-4"><summary>감사 로그</summary>
-            <section class="ws-card mt-2" aria-label="감사 로그">
-              <ul class="m-0 list-none p-0 text-[13px] text-(--x-text-2)">
-                <li class="border-b border-(--x-chip) py-3">멤버 초대 · 오늘</li>
-                <li class="border-b border-(--x-chip) py-3">크레딧 배분 · 어제</li>
-                <li class="py-3">프로젝트 공유 상태 변경 · 어제</li>
-              </ul>
+
+            <section class="ws-card" :aria-labelledby="id('settings-title')">
+              <h2 :id="id('settings-title')" class="m-0 x-h3">조직 설정</h2>
+              <dl class="m-0 mt-4 space-y-2 text-(length:--x-text-sm)">
+                <div class="flex justify-between gap-2"><dt class="text-(--x-text-2)">조직 이름</dt><dd class="m-0 font-semibold">큐브베리 스튜디오</dd></div>
+                <div class="flex justify-between gap-2"><dt class="text-(--x-text-2)">소유자</dt><dd class="m-0">{{ members.find((m) => m.role === 'owner')?.name }}</dd></div>
+                <div class="flex justify-between gap-2"><dt class="text-(--x-text-2)">기본 저장 위치</dt><dd class="m-0">프로젝트 출력물</dd></div>
+                <div class="flex justify-between gap-2"><dt class="text-(--x-text-2)">로그인 유지</dt><dd class="m-0">{{ orgSessionKeep ? '자동 연장' : '끔' }}</dd></div>
+              </dl>
             </section>
-          </details>
-          <details class="ws-fold-card mt-4"><summary>회차 조직 · 종료일 자동 정리</summary>
+
+            <section class="ws-card" :aria-labelledby="id('billing-title')">
+              <div class="flex items-center justify-between gap-2">
+                <h2 :id="id('billing-title')" class="m-0 x-h3">결제 · 환불</h2>
+                <XChip class="px-2 py-0.5">준비 중</XChip>
+              </div>
+              <p class="m-0 mt-4 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">조직 결제는 소유자만 할 수 있어요. 관리자는 결제 상태만 봐요.</p>
+              <p class="m-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">환불은 결제사에서 결제 취소가 먼저 확인돼야 기록할 수 있어요.</p>
+              <XButton variant="outline" class="mt-4 h-9 w-full" disabled>조직 결제 (준비 중)</XButton>
+            </section>
+
           <!-- 회차 조직 종료일 자동 정리 -->
-          <section class="ws-card mt-2" :aria-labelledby="id('cohort-title')">
+          <section class="ws-card ws-dash-wide" :aria-labelledby="id('cohort-title')">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="min-w-0">
-                <h2 :id="id('cohort-title')" class="m-0 x-h2">회차 조직 · 종료일 자동 정리</h2>
+                <h2 :id="id('cohort-title')" class="m-0 x-h3">회차 조직 · 종료일 자동 정리</h2>
                 <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">드라마협회 2차 수강생 조직 · 수강생 {{ members.length }}명 · 종료일 {{ cohortEndDate }}</p>
               </div>
               <XChip class="px-2.5 py-1 text-[12px] font-semibold">{{ cohortCleaned ? '정리 완료' : '진행 중' }}</XChip>
@@ -889,14 +957,12 @@ watch(previewRole, (value) => {
             <p v-else class="m-0 mt-3 text-[12px] leading-relaxed text-(--x-text-3)">수강생 결과물은 종료 후에도 개인 계정으로 복사해 갈 수 있어요.</p>
           </section>
 
-          </details>
 
-          <details class="ws-fold-card mt-4"><summary>조직 로그인 유지</summary>
           <!-- 조직 로그인 세션 유지 -->
-          <section class="ws-card mt-2" :aria-labelledby="id('session-title')">
+          <section class="ws-card" :aria-labelledby="id('session-title')">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="min-w-0">
-                <h2 :id="id('session-title')" class="m-0 x-h2">조직 로그인 유지</h2>
+                <h2 :id="id('session-title')" class="m-0 x-h3">조직 로그인 유지</h2>
                 <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">활동 중에는 조직 로그인이 자동 연장돼요. 만료가 가까우면 미리 알려드려요.</p>
                 <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">만료돼도 작업 내용과 조직 컨텍스트는 그대로예요. 다시 로그인하면 원래 화면으로 돌아와요. 생성 중 만료돼도 차감과 결과는 끊기지 않아요.</p>
               </div>
@@ -914,19 +980,13 @@ watch(previewRole, (value) => {
             <p v-if="orgSessionState === 'expired'" class="m-0 mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-[12px] leading-relaxed text-(--x-text-2)">조직 로그인이 만료됐어요. 작성 중이던 내용과 조직 컨텍스트는 보존돼 있고, 진행 중이던 생성의 차감·결과도 끊기지 않아요.</p>
           </section>
 
-          </details>
 
-          <details class="ws-fold-card mt-4"><summary>운영자 콘솔</summary>
           <!-- 운영자 콘솔 (단순화) -->
-          <section class="ws-card mt-2" :aria-labelledby="id('ops-title')">
-            <h2 :id="id('ops-title')" class="m-0 x-h2">운영자 콘솔</h2>
+          <section class="ws-card ws-dash-wide" :aria-labelledby="id('ops-title')">
+            <h2 :id="id('ops-title')" class="m-0 x-h3">운영자 콘솔</h2>
             <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">처리할 일만 보여요. 조직을 고르면 상세가 열려요.</p>
-            <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-[13px]" @click="opsOrg = '한국드라마제작사협회'">신청 승인 대기 <strong class="block text-[16px]">3건</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-[13px]" @click="opsOrg = '마인드풀'">조직 검색 <strong class="block text-[16px]">12개</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-[13px]" @click="opsOrg = '큐브베리'">크레딧 발행 <strong class="block text-[16px]">2건</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-[13px]" @click="opsOrg = '한국드라마제작사협회'">엔터프라이즈 설정 <strong class="block text-[16px]">3개 조직</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-[13px]" @click="opsOrg = '큐브베리'">환불 기록 <strong class="block text-[16px]">1건</strong></button>
+            <div class="ws-ops-grid mt-4" :data-device="device">
+              <button v-for="q in OPS_QUEUE" :key="q.label" type="button" class="ws-ops-tile" :aria-pressed="opsOrg === q.org" @click="opsOrg = q.org">{{ q.label }}<strong>{{ q.count }}{{ q.unit }}</strong></button>
             </div>
             <div v-if="opsOrg" class="mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2.5 text-[13px] leading-relaxed">
               <p class="m-0 font-semibold">{{ opsOrg }} 상세</p>
@@ -939,14 +999,12 @@ watch(previewRole, (value) => {
               <p class="m-0 mt-2 text-[12px] text-(--x-text-3)">순서 안내: 환불은 결제사(Stripe·포트원) 취소가 먼저예요. 취소 없이 기록하면 막혀요. 위험한 동작은 한 번 더 눌러 확정해요.</p>
             </div>
           </section>
-          </details>
 
-          <details class="ws-fold-card mt-4"><summary>조직 구독과 Enterprise</summary>
           <!-- 조직 구독 · 신청 -->
-          <section class="ws-card mt-2" :aria-labelledby="id('apply-title')">
+          <section class="ws-card" :aria-labelledby="id('apply-title')">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="min-w-0">
-                <h2 :id="id('apply-title')" class="m-0 x-h2">조직 구독과 Enterprise</h2>
+                <h2 :id="id('apply-title')" class="m-0 x-h3">조직 구독과 Enterprise</h2>
                 <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급. 크레딧은 다음 주기로 넘어가고, 지급일부터 1년 동안 써요.</p>
                 <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">Enterprise는 신청 후 심사하며, 멤버 수와 생성 크레딧은 따로 정해져요.</p>
                 <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">개인 지갑과 조직 지갑은 분리돼요. 조직에 할당한 크레딧은 개인 지갑으로 되돌릴 수 없고, 조직이 직접 크레딧 팩을 살 수 없어요(개인 지갑을 거쳐 조직으로 옮겨요). 삭제한 조직·프로젝트는 30일 안에 원래 소유자만 복원할 수 있고, 개인 지갑으로 자동 이관되지 않아요.</p>
@@ -958,7 +1016,7 @@ watch(previewRole, (value) => {
             </div>
           </section>
 
-          </details>
+          </div>
           </template>
           <div :class="isMo ? 'h-2' : 'h-4'" />
         </div>
@@ -995,6 +1053,40 @@ watch(previewRole, (value) => {
 .ws-fold > summary::after, .ws-fold-card > summary::after { content: '▾'; margin-left: 6px; color: var(--x-text-3); }
 .ws-fold[open] > summary::after, .ws-fold-card[open] > summary::after { content: '▴'; }
 .ws-fold-card > summary { padding: 0 4px; font-size: 15px; color: var(--x-text); }
+/* 관리 대시보드 (Cha 2026-12-18). 기기 프레임 폭 기준이라 미디어쿼리 대신 data-device로 나눈다. */
+.ws-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ws-kpis[data-device='ta'], .ws-kpis[data-device='mo'] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ws-kpi {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px;
+  border: 1px solid var(--x-border); border-radius: var(--x-radius-lg);
+  background: linear-gradient(160deg, var(--x-elevated), var(--x-card));
+}
+.ws-kpi-label { display: flex; align-items: center; gap: 6px; font-size: var(--x-text-xs); font-weight: 600; color: var(--x-text-2); }
+.ws-kpi-label svg { color: var(--x-brand); }
+.ws-kpi-value { font-size: var(--x-text-xl); font-weight: 800; line-height: 1.2; color: var(--x-text); font-variant-numeric: tabular-nums; }
+.ws-kpi-value small { margin-left: 4px; font-size: var(--x-text-xs); font-weight: 600; color: var(--x-text-2); }
+.ws-kpi-sub { font-size: var(--x-text-xs); color: var(--x-text-3); }
+.ws-kpi-bar, .ws-usage-bar { display: block; height: 6px; margin-top: 4px; border-radius: var(--x-radius-pill); background: var(--x-chip); overflow: hidden; }
+.ws-usage-bar { height: 8px; }
+.ws-kpi-bar > span, .ws-usage-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--x-brand); transition: width .3s; }
+.ws-kpi-bar > span.is-over, .ws-usage-bar > span.is-over { background: var(--x-error-soft); }
+.ws-dash { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.ws-dash[data-device='ta'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ws-dash[data-device='mo'] { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ws-dash[data-device='pc'] > .ws-dash-wide, .ws-dash[data-device='ta'] > .ws-dash-wide { grid-column: span 2; }
+.ws-ops-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.ws-ops-grid[data-device='ta'], .ws-ops-grid[data-device='mo'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ws-ops-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px;
+  border: 1px solid var(--x-border); border-radius: var(--x-radius-md); background: var(--x-elevated);
+  font-size: var(--x-text-xs); color: var(--x-text-2); text-align: left; cursor: pointer;
+}
+.ws-ops-tile strong { font-size: var(--x-text-lg); color: var(--x-text); }
+.ws-ops-tile:hover, .ws-ops-tile[aria-pressed='true'] { border-color: var(--x-brand); }
+.ws-timeline > li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 0 0 16px 20px; }
+.ws-timeline > li:last-child { padding-bottom: 0; }
+.ws-timeline > li::before { content: ''; position: absolute; left: 4px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--x-brand); }
+.ws-timeline > li:not(:last-child)::after { content: ''; position: absolute; left: 7px; top: 16px; bottom: 0; width: 2px; background: var(--x-border); }
 .ws-card {
   border: 1px solid var(--x-border);
   border-radius: var(--x-radius-lg);
