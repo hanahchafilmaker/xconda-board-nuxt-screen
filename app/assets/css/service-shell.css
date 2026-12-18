@@ -1085,7 +1085,8 @@
   width: 120px; height: 120px; min-height: 120px; border-radius: 36px;
 }
 .service-ai-logo-motion { border-radius: 36px; }
-.service-ai-fab-label { top: calc(100% + 8px); font-size: 14px; padding:4px 12px; }
+/* 이름표 키움 (2026-12-18 Cha "AI 제작 맡기기 더 크게"): 타일은 120 유지(더 키우면 화면 버튼을 가림), 글자만 14→16 */
+.service-ai-fab-label { top: calc(100% + 8px); font-size: 16px; line-height: 22px; padding:5px 14px; }
 .service:has(.device-pc) .service-ai-fab { right: 56px; bottom: 72px; }
 .service:has(.device-ta) .service-ai-fab { right: 44px; bottom: 64px; }
 .service:has(.device-mo) .service-ai-fab { right: 28px; bottom: calc(120px + var(--service-nav-h, 0px)); width: 104px; height: 104px; min-height: 104px; }
