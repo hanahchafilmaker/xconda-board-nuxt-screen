@@ -220,7 +220,6 @@ export function useFlexBoard() {
     'face-upload': '얼굴 원본을 업로드해요 (목업)',
     'bg-upload': '배경 이미지를 업로드해요 (목업)',
     'clear-sheet': '시트를 비워요 (목업)',
-    'save-project': '프로젝트를 저장했어요 (목업)',
     'add-reference': '참조 자산을 추가해요 (목업)',
   }
   function onFlexClick(event: MouseEvent) {
@@ -250,6 +249,12 @@ export function useFlexBoard() {
         break
       case 'back-list':
         screen.value = 'list'
+        break
+      // 저장하면 2단계(씬 세팅)로 넘어간다 (Cha 제보 2026-12-18)
+      case 'save-project':
+        toast('프로젝트를 저장했어요. 씬 세팅으로 넘어가요 (목업)')
+        markSaved()
+        step.value = 2
         break
       case 'clear-search':
         searchQuery.value = ''
