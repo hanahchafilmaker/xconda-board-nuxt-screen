@@ -14,7 +14,7 @@ import { describe, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const DEVICES = ['pc', 'ta', 'mo']
+const DEVICES = ['pc', 'mo'] // 태블릿은 PC 화면 공유 (2026-12-18)
 const COUNT = 46
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -29,15 +29,14 @@ function screenDefs() {
   assert.ok(block, 'screenDefs 기준 목록')
   const defs = [
     ...block.matchAll(
-      /\{\s*n:\s*(\d+),\s*title:\s*"([^"]*)"(?:,\s*moTitle:\s*"([^"]*)")?,\s*pc:\s*(\w+),\s*ta:\s*(\w+),\s*mo:\s*(\w+)\s*\}/g,
+      /\{\s*n:\s*(\d+),\s*title:\s*"([^"]*)"(?:,\s*moTitle:\s*"([^"]*)")?,\s*pc:\s*(\w+),\s*mo:\s*(\w+)\s*\}/g,
     ),
   ].map((m) => ({
     n: Number(m[1]),
     title: m[2],
     moTitle: m[3],
     pc: m[4],
-    ta: m[5],
-    mo: m[6],
+    mo: m[5],
   }))
   // 파싱이 행을 놓치면(형식 변경 등) 조용히 통과하지 않고 여기서 실패한다.
   const rows = block.split('\n').filter((line) => line.trim().startsWith('{ n:')).length
@@ -54,7 +53,7 @@ function entriesOf(device) {
 }
 
 describe('화면 파일', () => {
-  test('138개 = pc/ta/mo 각 01~46', () => {
+  test('92개 = pc/mo 각 01~46', () => {
     assert.equal(files.length, COUNT * DEVICES.length)
     for (const device of DEVICES) {
       for (let n = 1; n <= COUNT; n++) {
@@ -65,9 +64,9 @@ describe('화면 파일', () => {
 })
 
 describe('레지스트리', () => {
-  test('138개 화면을 중복 없이 import한다', () => {
+  test('92개 화면을 중복 없이 import한다', () => {
     const imports = [
-      ...registry.matchAll(/from '~\/components\/viewer-1208\/((?:pc|ta|mo)-\d{2})\.vue'/g),
+      ...registry.matchAll(/from '~\/components\/viewer-1208\/((?:pc|mo)-\d{2})\.vue'/g),
     ].map((m) => m[1])
     assert.equal(imports.length, COUNT * DEVICES.length)
     assert.equal(new Set(imports).size, imports.length)
@@ -85,11 +84,7 @@ describe('레지스트리', () => {
       /export const pcScreens[^=]*=\s*screenDefs\.map\(d => \(\{ n: d\.n, title: d\.title, comp: d\.pc \}\)\)/,
       'pcScreens 파생',
     )
-    assert.match(
-      registry,
-      /export const taScreens[^=]*=\s*screenDefs\.map\(d => \(\{ n: d\.n, title: d\.title, comp: d\.ta \}\)\)/,
-      'taScreens 파생',
-    )
+    assert.match(registry, /export const taScreens[^=]*=\s*pcScreens/, '태블릿은 PC 목록 공유')
     assert.match(
       registry,
       /export const moScreens[^=]*=\s*screenDefs\.map\(d => \(\{ n: d\.n, title: d\.moTitle \?\? d\.title, comp: d\.mo \}\)\)/,
@@ -97,13 +92,12 @@ describe('레지스트리', () => {
     )
   })
 
-  test('screenDefs가 1~46 순서에 기기 컴포넌트 3종이 번호와 맞는다', () => {
+  test('screenDefs가 1~46 순서에 기기 컴포넌트 2종이 번호와 맞는다', () => {
     const defs = screenDefs()
     assert.equal(defs.length, COUNT)
     defs.forEach((d, i) => {
       assert.equal(d.n, i + 1, `${i + 1}번째 항목`)
       assert.equal(d.pc, `Pc${pad(d.n)}`, `n=${d.n} pc 컴포넌트`)
-      assert.equal(d.ta, `Ta${pad(d.n)}`, `n=${d.n} ta 컴포넌트`)
       assert.equal(d.mo, `Mo${pad(d.n)}`, `n=${d.n} mo 컴포넌트`)
     })
   })
@@ -119,13 +113,6 @@ describe('레지스트리', () => {
     }
   })
 
-  test('PC와 태블릿은 번호·제목이 같다 (정렬 기준)', () => {
-    assert.deepEqual(
-      entriesOf('ta').map((e) => e.title),
-      entriesOf('pc').map((e) => e.title),
-    )
-  })
-
   test('모바일 01~40은 moTitle이 따로 있고 41~46은 없다', () => {
     // 모바일 01~40은 피그마 원본 순서라 같은 번호가 다른 화면이다.
     // moTitle이 빠지면 PC 제목으로 폴백해 엉뚱한 제목이 붙으므로 막는다.
@@ -135,9 +122,8 @@ describe('레지스트리', () => {
     }
   })
 
-  test('41~46은 세 기기 제목이 같다', () => {
-    const [pc, ta, mo] = DEVICES.map((d) => entriesOf(d).slice(40).map((e) => e.title))
-    assert.deepEqual(ta, pc)
+  test('41~46은 두 기기 제목이 같다', () => {
+    const [pc, mo] = DEVICES.map((d) => entriesOf(d).slice(40).map((e) => e.title))
     assert.deepEqual(mo, pc)
   })
 })

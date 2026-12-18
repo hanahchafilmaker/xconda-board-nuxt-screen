@@ -16,17 +16,6 @@
         <div v-else class="screen-placeholder" :style="{ height: placeholderHeight('pc', s.n) + 'px' }" aria-hidden="true" />
       </div>
     </section>
-    <section class="device" aria-label="태블릿">
-      <h2 class="device-title">태블릿 · 768×1024</h2>
-      <div v-for="s in taScreens" :key="s.n" class="screen-wrap" :data-screen-id="screenId('ta', s.n)" data-device="ta">
-        <div class="screen-label-row">
-          <p class="screen-label">{{ String(s.n).padStart(2, '0') }} · {{ s.title }}</p>
-          <button type="button" class="zoom-btn" @click="openOverlay('ta', s.n)">크게 보기</button>
-        </div>
-        <component :is="s.comp" v-if="isVisible(screenId('ta', s.n))" />
-        <div v-else class="screen-placeholder" :style="{ height: placeholderHeight('ta', s.n) + 'px' }" aria-hidden="true" />
-      </div>
-    </section>
     <section class="device" aria-label="모바일">
       <h2 class="device-title">모바일 · 390×844</h2>
       <div v-for="s in moScreens" :key="s.n" class="screen-wrap" :data-screen-id="screenId('mo', s.n)" data-device="mo">
@@ -64,7 +53,7 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 import Panzoom from '@panzoom/panzoom'
-import { pcScreens, taScreens, moScreens, screenId, knownIds, findScreenEntry, screenTitleById } from '~/data/viewer-screens'
+import { pcScreens, moScreens, screenId, knownIds, findScreenEntry, screenTitleById } from '~/data/viewer-screens'
 import type { Device } from '~/data/viewer-screens'
 import VibePanel from '~/components/VibePanel.vue'
 import { X } from '@lucide/vue'

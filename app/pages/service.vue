@@ -131,7 +131,8 @@ const router = useRouter()
 // 초기값은 고정(pc, 1)으로 두고, 쿼리·뷰포트 기반 동기화는 onMounted에서만 한다.
 const device = ref<Device>('pc')
 const DEVICE_OPTIONS: { id: Device; label: string }[] = [
-  { id: 'pc', label: 'PC' }, { id: 'ta', label: '태블릿' }, { id: 'mo', label: '모바일' },
+  // 태블릿은 PC 화면을 같이 쓴다 (Cha 2026-12-18 "태블릿 없애고 PC랑 공유해")
+  { id: 'pc', label: 'PC' }, { id: 'mo', label: '모바일' },
 ]
 const screenN = ref(1)
 // 스튜디오 6화면 모드 (Cha 2026-12-17, IA v0.9): 도구 차이는 화면이 아니라 모드로 둔다.
@@ -445,6 +446,7 @@ function switchLang(l: Lang) {
 // zoom은 transform과 달리 레이아웃 자체가 축소돼서 높이 보정이 필요 없고
 // sticky(모달 카드) 동작도 깨지지 않는다. 모바일 390px 프레임은 390px 뷰포트에
 // 딱 맞으므로 scale 1 유지.
+const PC_MIN_W = 1024
 function applyScale() {
   const stage = stageRef.value
   if (!stage) return
@@ -452,14 +454,15 @@ function applyScale() {
   if (!screen) return
   const avail = stage.clientWidth
   if (!avail) return
-  // 태블릿은 768px 고정이 아니다: 768 이상에서는 CSS 너비(min(100%,1024px))로
-  // 뷰포트를 채우고, 768 미만에서만 768 프레임 + zoom 축소로 맞춘다.
-  if (device.value === 'ta' && avail >= FRAME_W.ta) {
-    screen.style.removeProperty('width')
-    screen.style.setProperty('zoom', '1')
+  // PC 화면은 태블릿 폭에서도 쓴다 (태블릿 전용 화면 없앰, Cha 2026-12-18).
+  // 1024~1440은 틀을 뷰포트 폭으로 늘여 그대로 보이고, 1024 미만은 1024 틀을 축소한다.
+  if (device.value === 'pc' && avail < FRAME_W.pc) {
+    const w = Math.max(avail, PC_MIN_W)
+    screen.style.setProperty('width', `${w}px`, 'important')
+    screen.style.setProperty('zoom', (avail / w).toFixed(4))
     return
   }
-  if (device.value === 'ta') screen.style.setProperty('width', `${FRAME_W.ta}px`, 'important')
+  if (device.value === 'pc') screen.style.removeProperty('width')
   const scale = Math.min(1, avail / FRAME_W[device.value])
   screen.style.setProperty('zoom', scale.toFixed(4))
 }
