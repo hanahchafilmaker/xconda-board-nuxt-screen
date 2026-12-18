@@ -400,6 +400,13 @@ function syncFromRoute() {
   setTimeout(() => enhanceScreen(), 7000)
 }
 
+// PC 화면 번호 → 같은 내용의 모바일 화면 번호 (data/viewer-screens.ts 제목 대응)
+const PC_TO_MO: Record<number, number> = {
+  2: 22, 3: 23, 4: 2, 5: 14, 6: 3, 7: 24, 8: 25, 9: 4, 10: 5, 11: 26, 12: 27, 13: 6, 14: 7, 15: 28,
+  16: 9, 17: 10, 18: 11, 19: 11, 20: 12, 21: 29, 22: 30, 23: 31, 24: 20, 25: 16, 26: 17, 27: 17,
+  28: 19, 29: 21, 30: 20, 31: 32, 32: 33, 33: 34, 34: 35, 35: 36, 36: 37, 37: 38, 38: 39, 39: 8,
+}
+
 function goTo(rawN: number, article: string | null = null, mode: string | null = null) {
   const legacy = legacyStudioTarget(device.value, rawN, mode)
   const n = legacy.n
@@ -2185,7 +2192,7 @@ function ensureFooterNav(screen: HTMLElement) {
     nav.append(
       col('Hub', [['허브', 'https://hub.xconda.ai']]),
       col('회사', [['회사 소개', 'https://www.xconda.ai/']]),
-      col('커뮤니티', [['커뮤니티 갤러리', `${prefix}22`]]),
+      col('커뮤니티', [['커뮤니티 갤러리', device.value === 'mo' ? '#mo-30' : `${prefix}22`]]),
       col('약관 및 정책', [
         ['이용약관', 'https://www.xconda.ai/legal/terms'],
         ['개인정보처리방침', 'https://www.xconda.ai/legal/privacy'],
@@ -2870,8 +2877,11 @@ function onServiceClick(e: MouseEvent) {
   // 화면 링크는 번호만 취해서 현재 기기 안에서 이동한다
   // (PC 화면의 #screen-13, 태블릿 화면의 #screen-ta-13 모두 13번 화면).
   const id = (a.getAttribute('href') || '').slice(1)
-  const parsedN = parseScreenId(id)
-  if (!parsedN) return // 화면 이동이 아닌 앵커는 네이티브 동작 유지
+  const rawN = parseScreenId(id)
+  if (!rawN) return // 화면 이동이 아닌 앵커는 네이티브 동작 유지
+  // 모바일은 화면 번호 체계가 PC와 다르다. 공용 부품이 PC 번호(#screen-N)로 적은
+  // 링크는 같은 내용의 모바일 화면으로 옮긴다 (Cha 2026-12-18 "PC 기준으로 모바일이 맞춰라").
+  const parsedN = device.value === 'mo' && !id.startsWith('mo-') ? (PC_TO_MO[rawN] ?? rawN) : rawN
   const n = removedHomeTarget(device.value, parsedN)
   e.preventDefault()
   if (n === screenN.value) {
