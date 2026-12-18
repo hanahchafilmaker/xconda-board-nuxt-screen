@@ -119,6 +119,7 @@ import { motion } from 'motion-v'
 import { Toaster, toast } from 'vue-sonner'
 import 'vue-sonner/style.css'
 import { LANGS, useServiceI18n } from '~/composables/useServiceI18n'
+import { fillRefSlots, imagesIn, installReferenceClipboard } from '~/composables/useReferenceClipboard'
 import type { Lang } from '~/composables/useServiceI18n'
 import { DEVICE_PICKED_KEY, detectDevice, resolveDevice } from '~/composables/useDeviceDetect'
 import { useGenericMenu } from '~/composables/useGenericMenu'
@@ -3271,7 +3272,10 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
         ta.dispatchEvent(new Event('input', { bubbles: true }))
         ta.focus()
       }
-      toast.success(t('프롬프트와 참조를 가져왔어요'))
+      // 그 기록에 쓴 참조 이미지도 참조 칸에 다시 채운다 (허PD 요청 2026-12-18)
+      const scope = (stageRef.value?.querySelector('.screen') as HTMLElement | null) ?? null
+      const filledN = scope ? fillRefSlots(scope, imagesIn(cardOf(btn))) : 0
+      toast.success(t(filledN ? '프롬프트와 참조를 가져왔어요' : '프롬프트를 가져왔어요'))
     })
   }
   // AI 다듬기류: 같은 AI 패널을 연다.
@@ -3567,8 +3571,13 @@ watch(() => route.query, () => syncFromRoute())
 watch(sidePanelOpen, (open) => { if (open) nextTick(() => void applyLang()) })
 
 let stageObserver: MutationObserver | null = null
+let stopRefClipboard: (() => void) | null = null
 onMounted(() => {
   mounted.value = true
+  stopRefClipboard = installReferenceClipboard({
+    root: () => stageRef.value?.querySelector<HTMLElement>('.screen'),
+    notify: (msg) => toast(t(msg)),
+  })
   syncFromRoute()
   // 비동기 화면(블로킹보드 등)은 헤더가 늦게 떠서 보강 시점을 놓칠 수 있다.
   // 셸 헤더가 사라졌을 때만 다시 보강한다 (전 기기, 헤더 하나 보장).
@@ -3589,6 +3598,7 @@ onUnmounted(() => {
   if (canonicalizeTimer) { clearTimeout(canonicalizeTimer); canonicalizeTimer = null }
   stopLangObserver()
   stageObserver?.disconnect()
+  stopRefClipboard?.()
 })
 </script>
 
