@@ -482,10 +482,10 @@ const examples = [
 <p class="mb-0 mt-1 text-[12px] text-(--x-text-3)">참조: 이미지 30 · 영상 10 · 오디오 10 (최대 50개)</p>
 <p class="mb-0 mt-4 text-[13px]">모드</p>
 <div class="mt-2 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-06" variant="outline" class="h-9 whitespace-nowrap border-(--x-brand)/60 bg-(--x-chip) px-2 text-[12px] text-(--x-text)">Ref-to-video</XButton>
-<XButton as="a" href="#mo-06" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">Video edit</XButton>
-<XButton as="a" href="#mo-06" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">Video extend</XButton>
-<XButton as="a" href="#mo-06" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">First/last frame</XButton>
+<XButton as="a" href="#mo-28" variant="outline" class="h-9 whitespace-nowrap border-(--x-brand)/60 bg-(--x-chip) px-2 text-[12px] text-(--x-text)">Ref-to-video</XButton>
+<XButton as="a" href="#mo-28" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">Video edit</XButton>
+<XButton as="a" href="#mo-28" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">Video extend</XButton>
+<XButton as="a" href="#mo-28" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">First/last frame</XButton>
 </div>
 <XButton as="a" href="#mo-11" variant="outline" class="mt-4 h-[32px] whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">에셋 관리 ›</XButton>
 <div class="mt-4 flex items-center gap-2"><p class="m-0 text-[13px]">레퍼런스 입력</p><span class="text-[12px] text-(--x-text-3)">0 / 30장</span></div>
