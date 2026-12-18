@@ -1,4 +1,4 @@
-<!-- 01 태블릿 · S-00 랜딩(로그인 전) — PC pc-01.vue 기반 768×1024 세로 재배열 · Figma 1208_대표공지_VIVE_AI 1:3 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Top bar: logo + AI 제작 맡기기 버튼 + login/profile; other nav in menu panel (mo-02 pattern). Sidebar becomes a horizontal tab strip. -->
+<!-- 01 태블릿 · S-00 랜딩(로그인 전) — PC pc-01.vue 기반 768×1024 세로 재배열 · Figma 1208_대표공지_VIVE_AI 1:3 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Top bar: logo + AI에게 제작 맡기기 버튼 + login/profile; other nav in menu panel (mo-02 pattern). Sidebar becomes a horizontal tab strip. -->
 <script setup>
 import { ref } from 'vue'
 import { Menu, Play } from '@lucide/vue'
@@ -27,7 +27,7 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t) } catc
 <section id="screen-ta-01" class="screen x-polish flex flex-col" data-title="01 태블릿 · S-00 랜딩(로그인 전)" style="position:relative;width:768px;height:1024px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
   <header class="flex h-14 items-center gap-1.5 border-b border-(--x-border) px-8">
     <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-contain" loading="eager" decoding="async"></a>
-    <Button as="a" href="#screen-ta-13" class="h-8 shrink-0 whitespace-nowrap border border-(--x-brand)/50 bg-transparent text-[11px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
+    <Button as="a" href="#screen-ta-13" class="h-8 shrink-0 whitespace-nowrap border border-(--x-brand)/50 bg-transparent text-[11px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
     <details class="relative shrink-0"><summary class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) text-[14px] text-(--x-text)"><Menu :size="14" /></summary><div class="absolute right-0 top-[40px] z-20 w-[280px] rounded-md border border-(--x-border) bg-(--x-card) p-2 shadow-xl"><Button as="a" href="#screen-ta-06" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">스튜디오 ▾</Button><Button as="a" href="#screen-ta-10" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">이미지 ▾</Button><Button as="a" href="#screen-ta-13" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">영상 ▾</Button><Button as="a" href="#screen-ta-17" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">오디오</Button><Button as="a" href="#screen-ta-22" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">커뮤니티</Button><Button as="a" href="#screen-ta-45" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">Workspace</Button><Button as="a" href="#screen-ta-20" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">요금</Button></div></details>
     <Button as="a" href="#screen-ta-24" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">가이드</Button>
     <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">허브</Button>
@@ -45,7 +45,7 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t) } catc
       <h1 class="x-rise mt-2 text-[30px] leading-tight font-semibold tracking-[-0.5px]">무엇부터 만들까요?</h1>
       <div class="mt-6 grid grid-cols-2 gap-3">
         <a href="#screen-ta-13" class="x-rise x-lift block min-w-0 flex-1 cursor-pointer"><Card class="gap-1 h-[76px] border-(--x-border) bg-(--x-card) px-4 py-3.5 text-(--x-text)" style="--i:1">
-          <p class="text-[14px] font-semibold">AI 제작 맡기기</p>
+          <p class="text-[14px] font-semibold">AI에게 제작 맡기기</p>
           <p class="mt-1 text-[12px] text-(--x-text-3)">말로 맡기면 계획과 견적부터 보여줘요</p>
         </Card></a>
         <a href="#screen-ta-13" class="x-rise x-lift block min-w-0 flex-1 cursor-pointer"><Card class="gap-1 h-[76px] border-(--x-border) bg-(--x-card) px-4 py-3.5 text-(--x-text)" style="--i:2">

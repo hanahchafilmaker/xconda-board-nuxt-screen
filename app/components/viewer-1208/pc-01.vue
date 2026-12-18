@@ -45,7 +45,7 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
     <Button as="a" href="#screen-13" variant="outline" class="h-8 shrink-0 whitespace-nowrap border-transparent bg-transparent px-2.5 text-[13px] text-(--x-text)">영상 ▾</Button>
     <Button as="a" href="#screen-17" variant="outline" class="h-8 shrink-0 whitespace-nowrap border-transparent bg-transparent px-2.5 text-[13px] text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-22" variant="outline" class="h-8 shrink-0 whitespace-nowrap border-transparent bg-transparent px-2.5 text-[13px] text-(--x-text)">커뮤니티</Button>
-    <Button as="a" href="#screen-13" class="h-8 shrink-0 whitespace-nowrap border border-(--x-brand)/50 bg-transparent px-3 text-[13px] font-semibold text-(--x-brand) hover:bg-(--x-brand)/10">AI 제작 맡기기</Button>
+    <Button as="a" href="#screen-13" class="h-8 shrink-0 whitespace-nowrap border border-(--x-brand)/50 bg-transparent px-3 text-[13px] font-semibold text-(--x-brand) hover:bg-(--x-brand)/10">AI에게 제작 맡기기</Button>
     <div class="flex-1" />
     <Button as="a" href="#screen-45" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">Workspace</Button>
     <Button as="a" href="#screen-24" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">가이드</Button>
@@ -63,7 +63,7 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
       <div class="mt-7 grid grid-cols-2 gap-3">
         <a href="#screen-13" class="block h-full cursor-pointer"><Card class="x-rise x-lift flex h-full h-[88px] flex-row items-center justify-start gap-3.5 border-(--x-border) bg-(--x-card) px-4 py-0 text-left text-(--x-text)" style="--i:2;align-items:center">
           <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-(--x-hover) text-(--x-text-2)"><Sparkles :size="18" /></span>
-          <div><p class="text-[14px] font-semibold">AI 제작 맡기기</p><p class="mt-0.5 text-[12px] leading-snug text-(--x-text-3)">견적 확인 후 바로 생성</p></div>
+          <div><p class="text-[14px] font-semibold">AI에게 제작 맡기기</p><p class="mt-0.5 text-[12px] leading-snug text-(--x-text-3)">견적 확인 후 바로 생성</p></div>
         </Card></a>
         <a href="#screen-13" class="block h-full cursor-pointer"><Card class="x-rise x-lift flex h-full h-[88px] flex-row items-center justify-start gap-3.5 border-(--x-border) bg-(--x-card) px-4 py-0 text-left text-(--x-text)" style="--i:3;align-items:center">
           <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-(--x-hover) text-(--x-text-2)"><Play :size="18" /></span>

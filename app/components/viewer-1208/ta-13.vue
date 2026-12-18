@@ -151,7 +151,7 @@ watch(videoModel, (id, prevId) => {
       </div>
     </details>
     <div class="flex-1" />
-    <Button as="a" href="#screen-ta-13" class="h-[41px] shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
+    <Button as="a" href="#screen-ta-13" class="h-[41px] shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
     <a href="#screen-ta-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px] text-(--x-text)">개인 ✦ 52,587</span></a>
     <a href="#screen-ta-05" class="contents"><div class="flex size-8 shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-[13px] text-(--x-text)">J</div></a>
   </div>
@@ -259,9 +259,9 @@ watch(videoModel, (id, prevId) => {
             <div class="flex shrink-0 flex-wrap items-center gap-1.5 py-2"><p class="min-w-0 [overflow-wrap:anywhere] text-[12px] leading-relaxed text-(--x-text-3)">저장 위치</p><p class="min-w-0 flex-1 text-[12px] leading-relaxed text-(--x-text-3) font-semibold">안3 가족 SUV 광고 › 집 앞 → 차 안</p><Button as="a" href="#screen-ta-13" variant="outline" class="h-[29px] w-[60px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-0 text-[12px] text-(--x-text)">바꾸기</Button></div>
             <div class="flex shrink-0 flex-col justify-center gap-[4px]"><div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-[12px] leading-relaxed text-(--x-text-3)">{{ summaryText }}</p><Button variant="outline" class="h-[27px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" v-if="!duration" @click="duration = String(recommendedDuration)">{{ recommendedDuration }}초 추천</Button></div><p class="min-w-0 [overflow-wrap:anywhere] text-[12px] leading-relaxed text-(--x-text-3)">{{ draftFinalText }}</p></div>
             <Button as="a" href="#screen-ta-14" class="mt-[8px] h-[46.5px] w-full shrink-0 whitespace-nowrap bg-(--x-brand) text-[12px] font-semibold text-black hover:bg-(--x-brand)/90">{{ ctaText }}</Button>
-            <Button as="a" href="#screen-ta-13" class="mt-[8px] h-[46.5px] w-full shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
+            <Button as="a" href="#screen-ta-13" class="mt-[8px] h-[46.5px] w-full shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
             <div class="flex h-[32px] shrink-0 items-center justify-between"><p class="min-w-0 [overflow-wrap:anywhere] text-[12px] leading-relaxed text-(--x-text-3)"><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></p><p class="min-w-0 [overflow-wrap:anywhere] text-[12px] leading-relaxed">개인 지갑 잔액 52,587</p></div>
-            <p class="w-full text-sm leading-relaxed">AI 제작 맡기기 허브 가이드: Draft(480p)로 만들고 결과 카드에서 1080p 최종으로 올려요. 정책: 480p 41 · 720p 92 · 1080p 226크레딧/초 차단된 이유: 필요한 입력 · @Image1이 비어 있어요. 예상 크레딧: Draft 480p 5초 205크레딧 · 1080p 최종 1,130크레딧 이전 영상: 생성 기록에서 찾아요. [길이 설정 열기] [생성 기록에서 열기]</p>
+            <p class="w-full text-sm leading-relaxed">AI에게 제작 맡기기 허브 가이드: Draft(480p)로 만들고 결과 카드에서 1080p 최종으로 올려요. 정책: 480p 41 · 720p 92 · 1080p 226크레딧/초 차단된 이유: 필요한 입력 · @Image1이 비어 있어요. 예상 크레딧: Draft 480p 5초 205크레딧 · 1080p 최종 1,130크레딧 이전 영상: 생성 기록에서 찾아요. [길이 설정 열기] [생성 기록에서 열기]</p>
           </div>
         </div>
         <div class="w-[10px] shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>

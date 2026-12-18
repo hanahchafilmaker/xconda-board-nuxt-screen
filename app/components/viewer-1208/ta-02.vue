@@ -1,4 +1,4 @@
-<!-- 02 태블릿 · 가입 창(가입 후 영상 만들기로) — PC pc-02.vue 기반 768×1024 세로 재배열 · Figma 1208_대표공지_VIVE_AI 1:107 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Top bar: logo + AI 제작 맡기기 버튼 + login/profile; other nav in menu panel (mo-02 pattern). Sidebar becomes a horizontal tab strip. -->
+<!-- 02 태블릿 · 가입 창(가입 후 영상 만들기로) — PC pc-02.vue 기반 768×1024 세로 재배열 · Figma 1208_대표공지_VIVE_AI 1:107 · rebuilt as shadcn + Tailwind flex · static mock, no logic/API. Text kept exactly as designed. Top bar: logo + AI에게 제작 맡기기 버튼 + login/profile; other nav in menu panel (mo-02 pattern). Sidebar becomes a horizontal tab strip. -->
 <script setup>
 import { ref } from 'vue'
 import { Menu, Play } from '@lucide/vue'
@@ -12,7 +12,7 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
 <section id="screen-ta-02" class="screen x-polish flex flex-col" data-title="02 태블릿 · 가입 창(가입 후 영상 만들기로)" style="position:relative;width:768px;height:1024px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
   <div class="flex h-[56px] items-center gap-1.5 border-b border-(--x-border) px-[32px]">
     <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover" loading="eager" decoding="async"></a>
-    <Button as="a" href="#screen-ta-13" class="h-[41px] shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
+    <Button as="a" href="#screen-ta-13" class="h-[41px] shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
     <details class="relative shrink-0"><summary class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) text-[14px] text-(--x-text)"><Menu :size="14" /></summary><div class="absolute right-0 top-[40px] z-20 w-[280px] rounded-md border border-(--x-border) bg-(--x-card) p-2 shadow-xl"><Button as="a" href="#screen-ta-06" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">스튜디오 ▾</Button><Button as="a" href="#screen-ta-10" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">이미지 ▾</Button><Button as="a" href="#screen-ta-13" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">영상 ▾</Button><Button as="a" href="#screen-ta-17" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">오디오</Button><Button as="a" href="#screen-ta-22" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">커뮤니티</Button><Button as="a" href="#screen-ta-45" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">Workspace</Button><Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">Hub</Button><Button as="a" href="#screen-ta-20" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">요금</Button><Button as="a" href="#screen-ta-43" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">MCP</Button></div></details>
     <div class="flex-1" />
     <Button as="a" href="#screen-ta-02" variant="outline" class="h-[41px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)">로그인</Button>
@@ -38,7 +38,7 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
       <h1 class="mt-2 text-[34px] leading-tight font-semibold">무엇부터 만들까요?</h1>
       <div class="mt-3 flex gap-3">
         <a href="#screen-ta-13" class="block min-w-0 flex-1 cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) p-4 text-(--x-text)">
-          <p class="text-[13px] font-medium">AI 제작 맡기기</p>
+          <p class="text-[13px] font-medium">AI에게 제작 맡기기</p>
         </Card></a>
         <a href="#screen-ta-13" class="block min-w-0 flex-1 cursor-pointer"><Card class="gap-2 h-full border-(--x-border) bg-(--x-card) p-4 text-(--x-text)">
           <p class="text-[13px] font-medium">영상 한 컷 만들기</p>

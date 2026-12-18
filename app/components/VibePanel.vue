@@ -1,4 +1,4 @@
-<!-- Vibe AI 에이전트 패널 ('AI 제작 맡기기' 진입점이 여는 실행 패널).
+<!-- Vibe AI 에이전트 패널 ('AI에게 제작 맡기기' 진입점이 여는 실행 패널).
      /1208 핸드오프 뷰어와 /service 프로토타입이 공유한다.
      에이전트 흐름: 요청 → 레퍼런스 첨부·생성·확정 → 프롬프트 작성 → 견적(유효 10분) → 승인 시 차감 →
      레퍼런스 없이 프롬프트만으로 영상 생성에 들어가지 않는다(인물·의상·배경 고정 기준이 먼저 필요).
@@ -25,7 +25,7 @@
           <div class="vibe-head">
             <div class="vibe-title">
               <span class="vibe-title-icon"><XcondaLogoMark :size="17" animated :loading="stage === 'planning' || stage === 'running'" /></span>
-              <span>AI 제작 맡기기</span>
+              <span>AI에게 제작 맡기기</span>
               <span class="vibe-conn"><i class="vibe-dot" />에이전트 연결됨</span>
             </div>
             <div class="vibe-head-btns">

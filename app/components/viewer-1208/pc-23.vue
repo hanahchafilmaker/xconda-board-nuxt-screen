@@ -18,7 +18,7 @@ import HubExternalPanel from '~/components/HubExternalPanel.vue'
       <a href="#screen-17" class="contents"><span class="rounded-md px-2 py-1.5">오디오</span></a>
       <a href="#screen-22" class="contents"><span class="rounded-md px-2 py-1.5">커뮤니티</span></a>
     </nav>
-    <Button as="a" href="#screen-13" class="h-9 border border-(--x-brand)/60 bg-transparent px-[12px] text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
+    <Button as="a" href="#screen-13" class="h-9 border border-(--x-brand)/60 bg-transparent px-[12px] text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
     <nav class="flex items-center gap-2 text-[13px]">
       <a href="#screen-45" class="contents"><span class="px-[2.5px]">Workspace</span></a>
       <a href="https://hub.xconda.ai" class="contents" target="_blank" rel="noopener"><span class="px-[4px]">Hub</span></a>

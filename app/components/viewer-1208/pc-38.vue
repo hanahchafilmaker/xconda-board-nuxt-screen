@@ -15,7 +15,7 @@ const showDelete = ref(false)
     <Button as="a" href="#screen-13" variant="outline" class="h-9 border-(--x-border) bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] hover:text-(--x-text) shrink-0 whitespace-nowrap px-2.5 text-xs">영상 ▾</Button>
     <a href="#screen-17" class="contents"><span class="shrink-0 whitespace-nowrap px-1 text-xs text-(--x-text)">오디오</span></a>
     <a href="#screen-22" class="contents"><span class="shrink-0 whitespace-nowrap px-1 text-xs text-(--x-text)">커뮤니티</span></a>
-    <Button as="a" href="#screen-13" class="h-9 border border-(--x-brand)/60 bg-transparent text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90 border-transparent shrink-0 whitespace-nowrap px-2.5 text-[12px]">AI 제작 맡기기</Button>
+    <Button as="a" href="#screen-13" class="h-9 border border-(--x-brand)/60 bg-transparent text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90 border-transparent shrink-0 whitespace-nowrap px-2.5 text-[12px]">AI에게 제작 맡기기</Button>
     <div class="ml-auto flex shrink-0 items-center gap-2">
       <div class="flex shrink-0 items-center gap-2">
       <a href="#screen-45" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)">Workspace</span></a>

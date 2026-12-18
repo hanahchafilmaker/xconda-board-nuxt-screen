@@ -76,7 +76,7 @@ function openLang() {
 <Button as="a" href="#mo-22" variant="outline" class="h-11 flex-1 justify-center whitespace-nowrap rounded-xl border-(--x-border) bg-(--x-chip) text-(--x-text) hover:bg-(--x-border) hover:text-(--x-text)">로그인</Button>
 <Button as="a" href="#mo-22" class="h-11 flex-1 justify-center whitespace-nowrap rounded-xl border border-(--x-brand)/60 bg-transparent font-bold text-(--x-brand)">가입하기</Button>
 </div>
-<Button as="a" href="#mo-06" class="mt-2 flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-brand)/60 bg-transparent font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90"><Sparkles :size="16" />AI 제작 맡기기</Button>
+<Button as="a" href="#mo-06" class="mt-2 flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-brand)/60 bg-transparent font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90"><Sparkles :size="16" />AI에게 제작 맡기기</Button>
 <nav class="mt-3">
 <details open>
 <summary class="flex min-h-[52px] cursor-pointer list-none items-center gap-3 rounded-xl px-2 text-[14px] font-semibold hover:bg-(--x-elevated)"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-(--x-radius-md) bg-(--x-chip) text-(--x-text-soft)"><House :size="18" /></span><span class="flex-1">스튜디오</span><ChevronDown :size="18" class="menu-chev shrink-0 text-(--x-text-dim)" /></summary>

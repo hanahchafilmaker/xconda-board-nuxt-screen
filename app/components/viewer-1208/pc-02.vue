@@ -20,7 +20,7 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
     <Button as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">영상 ▾</Button>
     <Button as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[13px] text-(--x-text)">커뮤니티</Button>
-    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3.5 text-[13px] font-semibold text-(--x-brand) hover:bg-(--x-brand)/10">AI 제작 맡기기</Button>
+    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3.5 text-[13px] font-semibold text-(--x-brand) hover:bg-(--x-brand)/10">AI에게 제작 맡기기</Button>
     <div class="flex-1" />
     <Button as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">Workspace</Button>
     <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">Hub</Button>
@@ -37,7 +37,7 @@ const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공�
       <div class="mt-7 grid grid-cols-2 gap-3">
         <a href="#screen-13" class="block cursor-pointer"><Card class="x-rise x-lift flex h-[88px] flex-row items-center justify-start gap-3 border-(--x-border) bg-(--x-card) px-5 py-0 text-left text-(--x-text)" style="--i:2">
           <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><Sparkles :size="22" /></span>
-          <p class="text-[14px] font-medium">AI 제작 맡기기</p>
+          <p class="text-[14px] font-medium">AI에게 제작 맡기기</p>
         </Card></a>
         <a href="#screen-13" class="block cursor-pointer"><Card class="x-rise x-lift flex h-[88px] flex-row items-center justify-start gap-3 border-(--x-border) bg-(--x-card) px-5 py-0 text-left text-(--x-text)" style="--i:3">
           <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><Play :size="22" /></span>

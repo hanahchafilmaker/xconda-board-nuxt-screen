@@ -25,7 +25,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
     <Button as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">영상 ▾</Button>
     <Button as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">커뮤니티</Button>
-    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
+    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
     <Button as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</Button>
     <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</Button>
     <Button as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">요금</Button>
@@ -220,6 +220,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <div class="flex-1" />
               <Button variant="outline" data-act="upload-cut" :class="btn"><Upload :size="13" />이미지 업로드</Button>
               <button type="button" data-act="link-toggle" :aria-pressed="linkPanelOpen" class="flex h-[34px] shrink-0 items-center gap-1.5 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text)">블로킹 연계<span class="rounded-full px-1.5 py-px text-[11px] font-bold" :class="projectLink ? 'bg-(--x-brand) text-(--x-on-brand)' : 'bg-(--x-chip) text-(--x-text-2)'">{{ projectLink ? '연결됨' : '연결 전' }}</span></button>
+              <Button as="a" href="#screen-42" data-act="blocking-top" class="h-[34px] shrink-0 whitespace-nowrap bg-(--x-brand) px-3 text-[12px] font-bold text-(--x-on-brand)">Send to Blocking Board</Button>
             </div>
             <p class="m-0 mt-1.5 text-[12px] text-(--x-text-3)">버튼 순서: 텍스트 프리뷰 → 이미지 생성 → Seedance · 스토리보드 검토에는 크레딧이 들지 않습니다 · 편집할 CUT을 선택해 이미지 설정을 수정하세요 · 끌어서 순서 바꾸기</p>
             <VueDraggableNext v-model="cuts" tag="div" class="mt-3 grid min-h-0 flex-1 content-start gap-3 overflow-y-auto pr-1" :class="viewMode === 'sheet' ? 'grid-cols-4' : 'grid-cols-3'" handle=".cut-drag-handle" :animation="150" ghost-class="cut-drag-ghost" chosen-class="cut-drag-chosen" v-auto-animate>

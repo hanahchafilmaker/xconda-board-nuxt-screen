@@ -105,8 +105,8 @@ function onClick(e) {
     </div>
 
     <!-- AI 단가 유지 -->
-    <section class="border-t border-(--x-border) pt-3" aria-label="AI 제작 맡기기 단가">
-      <p class="m-0 flex items-center gap-1.5 text-[13px] font-bold text-(--x-text)"><Sparkles :size="13" class="text-(--x-brand)" />AI 제작 맡기기</p>
+    <section class="border-t border-(--x-border) pt-3" aria-label="AI에게 제작 맡기기 단가">
+      <p class="m-0 flex items-center gap-1.5 text-[13px] font-bold text-(--x-text)"><Sparkles :size="13" class="text-(--x-brand)" />AI에게 제작 맡기기</p>
       <div class="mt-2 grid grid-cols-2 gap-1">
         <button v-for="item in aiPrices" :key="item.label" type="button" class="flex items-center justify-between gap-1 rounded-md border border-(--x-border) bg-transparent px-2 text-left text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-8'" data-act="price" :data-val="`${item.label} ${item.price}`"><span class="min-w-0 truncate">{{ item.label }}</span><span class="shrink-0 font-semibold text-(--x-brand)">{{ item.price }}</span></button>
       </div>

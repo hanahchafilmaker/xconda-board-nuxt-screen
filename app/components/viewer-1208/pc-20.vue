@@ -17,6 +17,8 @@ const plans = [
   { name: 'Studio', price: 99900, credits: 22500 },
   { name: 'Max', price: 199000, credits: 46800 },
 ]
+// 조직 구독 워크스페이스 인원 (비교표 기준)
+const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 const packs = [
   { name: 'Starter V1', credits: 2020, price: 10450 },
   { name: 'Starter V2', credits: 6200, price: 31350 },
@@ -36,7 +38,7 @@ const secs = (credits, rate) => Math.floor(credits / rate)
     <div class="relative shrink-0"><Button variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)" @click="videoOpen = !videoOpen">영상 ▾</Button><div v-show="videoOpen" @click="videoOpen = false" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-13" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">영상 생성</a><a href="#screen-16" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">립싱크</a></div></div>
     <Button as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">오디오</Button>
     <Button as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-2 text-[12px] text-(--x-text)">커뮤니티</Button>
-    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</Button>
+    <Button as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 bg-transparent px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI에게 제작 맡기기</Button>
     <div class="flex-1" />
     <Button as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</Button>
     <Button as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</Button>
@@ -86,6 +88,7 @@ const secs = (credits, rate) => Math.floor(credits / rate)
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <Button variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" @click="planTab = 'sub'" :class="{ 'toggle-active': planTab === 'sub' }">구독</Button>
         <Button variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" @click="planTab = 'pack'" :class="{ 'toggle-active': planTab === 'pack' }">크레딧 팩</Button>
+        <Button variant="outline" class="h-[34px] shrink-0 whitespace-nowrap border-(--x-border) bg-transparent text-[12px] text-(--x-text)" @click="planTab = 'org'" :class="{ 'toggle-active': planTab === 'org' }">조직 요금제</Button>
       </div>
       <p class="x-subtitle w-full max-w-[720px]">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
@@ -104,6 +107,14 @@ const secs = (credits, rate) => Math.floor(credits / rate)
 <div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-[12px] leading-relaxed">Seedance 2.5 · 720p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 92)) }}초</span></div>
 <div class="flex flex-wrap items-center justify-between gap-1.5"><span class="text-[12px] leading-relaxed">Seedance 2.5 · 1080p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
 <Button as="a" href="#screen-21" class="mt-2 h-12 w-full shrink-0 whitespace-nowrap text-[14px] font-bold" :class="p.popular ? 'bg-(--x-brand) text-black hover:bg-(--x-brand)/90' : 'border border-(--x-border-strong) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover)'">{{ p.name }} 시작하기</Button>
+</Card></div>
+<div v-show="planTab === 'org'" class="mt-4 grid shrink-0 grid-cols-3 gap-5">
+<Card v-for="p in plans" :key="'org-' + p.name" class="flex flex-col gap-3 rounded-2xl border-(--x-border) bg-(--x-card) p-6 text-(--x-text)">
+<div class="flex flex-wrap items-center gap-1.5"><span class="text-[20px] font-bold tracking-[-0.2px] text-(--x-text-strong)">{{ p.name }}</span><span class="x-eyebrow ml-auto">워크스페이스 {{ orgSeats[p.name] }}명</span></div>
+<div class="flex flex-wrap items-baseline gap-1.5"><span class="text-[32px] font-extrabold leading-none tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(p.price * 12) }}</span><span class="leading-relaxed x-aux">/년 · 연 1회 일시불</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="leading-relaxed x-aux">부가세 포함 · 월 요금 × 12</span></div>
+<div class="flex flex-wrap items-center gap-1.5"><span class="text-[14px] font-semibold text-(--x-text)">매달 {{ fmt(p.credits) }} 크레딧 지급 (지급일부터 1년)</span></div>
+<Button as="a" href="#screen-21" class="mt-2 h-12 w-full shrink-0 whitespace-nowrap border border-(--x-border-strong) bg-(--x-elevated) text-[14px] font-bold text-(--x-text) hover:bg-(--x-hover)">조직 연간 결제</Button>
 </Card></div>
 <div v-show="planTab === 'pack'" class="mt-4 grid shrink-0 grid-cols-2 gap-5">
 <Card v-for="p in packs" :key="p.name" class="flex flex-col gap-3 rounded-2xl border-(--x-border) bg-(--x-card) p-6 text-(--x-text)">
