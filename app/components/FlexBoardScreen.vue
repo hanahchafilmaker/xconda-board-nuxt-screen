@@ -82,7 +82,8 @@ const LAYOUT = {
     toolbar: 'rounded-(--x-radius-md) border border-(--x-border) p-3',
     nameInput: 'min-w-0 flex-1',
     stepRow: 'mt-4',
-    stepSeg: 'min-w-0 flex-1',
+    // 모바일 단계 탭: 한 줄을 다 쓰고, 칸이 좁으면 글자를 두 줄로 (h-11 안에서) — 잘림 방지
+    stepSeg: 'min-w-0 flex-1 basis-full [&_[role=radio]]:whitespace-normal [&_[role=radio]]:text-center [&_[role=radio]]:leading-tight',
     settings: 'mt-4 rounded-(--x-radius-md) border border-(--x-border) p-4',
     results: 'mt-4',
     cutGrid: 'gap-2',
