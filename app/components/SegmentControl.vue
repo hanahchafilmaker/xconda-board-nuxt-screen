@@ -115,7 +115,7 @@ function onKeydown(e: KeyboardEvent) {
     :aria-label="ariaLabel"
     :aria-disabled="disabled || undefined"
     :title="disabled ? disabledReason : undefined"
-    class="flex flex-wrap items-center gap-1.5"
+    class="flex flex-wrap items-center gap-2"
     :class="{ 'opacity-50': disabled, 'segment-shake': shaking }" @animationend="shaking = false"
     @keydown="onKeydown"
   >

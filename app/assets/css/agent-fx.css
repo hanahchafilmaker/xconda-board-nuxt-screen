@@ -18,7 +18,7 @@
   position: absolute;
   inset: -1.5px;
   border-radius: inherit;
-  padding: 1.5px;
+  padding:1px;
   background: conic-gradient(
     from var(--x-beam-angle),
     transparent 0deg,

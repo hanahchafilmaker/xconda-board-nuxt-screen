@@ -1,26 +1,35 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { Button } from '../../app/components/ui/button'
+import XButton from '../../app/components/common/XButton.vue'
 
 const meta: Meta = { title: '컴포넌트/버튼 위계' }
 export default meta
 type Story = StoryObj
 
-// 위계 규칙 (tailwind.css 토큰 주석): 주요 = 노랑+검정 글자 / 보조 = elevated+border-strong / 텍스트 = 투명
+// 위계 규칙: 주요(생성) 하나만 노랑 채움+검정 글자 / 보조 = elevated+border-strong 테두리형 / 텍스트 = 투명.
+// 선택 탭·칩은 Primary가 아니라 테두리 강조. 화면 제목 가장 크게, 섹션 제목(모델·모드) 14~15 semibold, 설명 12 흐리게.
 export const Hierarchy: Story = {
-  name: '주요 · 보조 · 텍스트',
+  name: '주요 · 보조 · 텍스트 (XButton)',
   render: () => ({
+    components: { XButton },
     template: `
       <div style="display:flex;flex-direction:column;gap:20px;max-width:560px">
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-          <button type="button" style="min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--x-brand);color:var(--x-on-brand);font-size:15px;font-weight:700;cursor:pointer">AI 제작하기</button>
-          <button type="button" style="min-height:48px;padding:0 22px;border:1px solid var(--x-border-strong);border-radius:999px;background:var(--x-elevated);color:var(--x-text);font-size:15px;font-weight:600;cursor:pointer">라이브러리에서 가져오기</button>
-          <button type="button" style="min-height:48px;padding:0 12px;border:0;background:transparent;color:var(--x-text-2);font-size:14px;font-weight:600;cursor:pointer">취소</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <XButton>AI 제작하기</XButton>
+          <XButton variant="secondary">라이브러리에서 가져오기</XButton>
+          <XButton variant="ghost">취소</XButton>
         </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-          <button type="button" disabled style="min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--x-brand);color:var(--x-on-brand);font-size:15px;font-weight:700;opacity:.45">비활성 주요</button>
-          <button type="button" style="min-height:48px;padding:0 22px;border:1px solid var(--x-error);border-radius:999px;background:var(--x-error-bg);color:var(--x-error-soft);font-size:15px;font-weight:600;cursor:pointer">삭제</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <XButton disabled>비활성 주요</XButton>
+          <XButton variant="danger">삭제</XButton>
         </div>
-        <p style="font-size:12px;color:var(--x-text-3);margin:0">터치 타깃 최소 44px. 주요 버튼은 화면당 하나.</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <XButton>생성 · 920크레딧</XButton>
+          <XButton variant="secondary">커뮤니티에 공유하기</XButton>
+          <XButton variant="secondary">AI 제작 맡기기</XButton>
+        </div>
+        <p style="font-size:12px;color:var(--x-text-3);margin:0">버튼 간격은 가로·세로 모두 8px. 주요 버튼(노란 채움)은 화면당 하나 — 위 각 줄은 따로 보는 예시이고, 한 화면에 노란 버튼을 겹쳐 두지 않는다. 보조 액션 줄(공유·저장 위치 등)은 작게 테두리형.</p>
+        <p style="font-size:12px;color:var(--x-text-3);margin:0">비활성 사유 안내 규칙: 생성 버튼은 조용히 비활성으로 두지 않는다. 조건이 안 맞으면 눌렀을 때 무엇이 필요한지 토스트로 알리고 빠진 필드를 표시한다. 조건이 맞으면 견적 확인 → 생성 진행 → 결과 순서로 동작한다.</p>
       </div>`,
   }),
 }

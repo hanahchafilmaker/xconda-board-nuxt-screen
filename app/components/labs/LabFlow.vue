@@ -11,7 +11,7 @@ const nodes = ref([
   { id: '2', position: { x: 180, y: 0 }, data: { label: '플렉스보드 컷' } },
   { id: '3', position: { x: 180, y: 120 }, data: { label: '레퍼런스 이미지' } },
   { id: '4', position: { x: 380, y: 60 }, data: { label: '영상 생성' } },
-  { id: '5', position: { x: 560, y: 60 }, data: { label: '편집·다운로드' } },
+  { id: '5', position: { x: 560, y: 60 }, data: { label: '다듬기·다운로드' } },
 ])
 const edges = ref([
   { id: 'e1-2', source: '1', target: '2' },

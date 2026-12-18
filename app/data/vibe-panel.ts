@@ -1,5 +1,10 @@
 // VibePanel 상수 — VibePanel.vue에서 분리 (2026-12-13 고도화 ①).
-export const QUOTE_CREDIT = 736 // Seedance 2.5 720p 초당 92cr × 8초 (정책 단가)
+// 견적 청구 기준 (Cha 결정 2026-12-17 "손해안가게"): 결과 길이가 아니라
+// 여유 구간을 포함한 실제 생성 길이로 청구한다. 견적 화면에 두 길이를 함께 표기한다.
+export const QUOTE_RESULT_SECONDS = 8 // 결과 길이
+export const QUOTE_BUFFER_SECONDS = 2 // 여유 구간
+export const QUOTE_GENERATION_SECONDS = QUOTE_RESULT_SECONDS + QUOTE_BUFFER_SECONDS // 실제 생성 길이(청구 기준)
+export const QUOTE_CREDIT = 92 * QUOTE_GENERATION_SECONDS // Seedance 2.5 720p 초당 92cr × 실제 생성 길이
 export const QUOTE_TTL = 600 // 견적 유효 10분 (결정 68)
 export const MODEL_OPTIONS = ['Seedance 2.5', 'Kling 4.0', 'Veo 3.1']
 export const COMMANDS = [

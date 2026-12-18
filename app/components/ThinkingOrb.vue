@@ -55,7 +55,9 @@ function draw(t: number) {
   const breathe = props.state === 'breathing'
     ? 1 + Math.sin(t * 0.0016) * 0.07
     : 1 + Math.sin(t * 0.003) * 0.03
-  const radius = (px / 2 - dpr) * breathe
+  // 점이 캔버스 밖으로 잘리지 않게 여백을 두고, 숨쉬기 배율도 그 안에 가둔다
+  const maxDot = 1.1 * dpr * Math.pow(props.size / 20, 0.25)
+  const radius = Math.min((px / 2 - maxDot - dpr) * breathe, px / 2 - maxDot)
   const cx = px / 2
   const cy = px / 2
   const cosR = Math.cos(rot)
@@ -69,10 +71,12 @@ function draw(t: number) {
     const y2 = p.y * cosT - z1 * sinT
     const z2 = p.y * sinT + z1 * cosT
     const depth = (z2 + 1) / 2 // 0 뒤 ~ 1 앞
-    const dotR = (0.5 + depth * 1.1) * dpr * (props.size / 20)
+    // 점 크기를 크기에 비례시키면 큰 사이즈에서 점끼리 뭉개져 검은 덩어리가 된다.
+    // 아주 완만하게만 키워 점 사이 간격이 유지되게 한다.
+    const dotR = (0.35 + depth * 0.75) * dpr * Math.pow(props.size / 20, 0.25)
     ctx.beginPath()
     ctx.arc(cx + x1 * radius, cy + y2 * radius, Math.max(dotR, 0.4), 0, Math.PI * 2)
-    ctx.fillStyle = `rgba(20, 16, 0, ${0.25 + depth * 0.75})`
+    ctx.fillStyle = `rgba(20, 16, 0, ${0.12 + depth * 0.66})`
     ctx.fill()
   }
 }

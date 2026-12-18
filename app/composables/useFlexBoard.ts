@@ -105,7 +105,8 @@ export function useFlexBoard() {
   const scene = computed(() => scenes.value.find((s) => s.id === activeSceneId.value) ?? scenes.value[0]!)
   const genreOptions = opts(['드라마', '광고', '애니메이션', 'SF'])
   const toneOptions = opts(['따뜻한', '긴장된', '서정적인'])
-  const shotLengthOptions = opts(['3초', '5초', '10초'])
+  // 샷 길이는 1분(60초)까지 (Cha 2026-12-17). 값은 초 단위 문자열이라 parseInt 그대로 쓴다.
+  const shotLengthOptions = [...opts(['3초', '5초', '10초', '15초', '30초']), { value: '60초', label: '1분' }]
   const promptModeOptions = [
     { value: 'auto', label: '✓ Auto Refine' },
     { value: 'instant', label: 'Instant Apply' },
@@ -209,7 +210,7 @@ export function useFlexBoard() {
 
   // ── 클릭 위임: 화면당 @click 1개, data-act/data-arg 로 분기 ─────────
   const mockToast: Record<string, string> = {
-    'preview-gen': '텍스트 프리뷰를 생성해요 · ✦ 200 (목업)',
+    'preview-gen': '텍스트 프리뷰를 생성해요 · ✦ 100 (목업)',
     'image-gen': '이미지를 생성해요 · 새 그림은 장당 별도예요 (목업)',
     'sheet-download': '시트를 다운로드해요 (목업)',
     'all-download': '전체 CUT을 다운로드해요 (목업)',
@@ -285,7 +286,7 @@ export function useFlexBoard() {
         markSaved()
         break
       case 'panel-plus':
-        scene.value.panelCount = Math.min(12, scene.value.panelCount + 1)
+        scene.value.panelCount = Math.min(36, scene.value.panelCount + 1) // 패널 수 최대 36개 (Cha 2026-12-17)
         markSaved()
         break
       case 'ref-open':
@@ -349,7 +350,7 @@ export function useFlexBoard() {
         const nextNo = selectedCut.value.versions.length + 1
         selectedCut.value.versions.push({ id: `v${nextNo}`, label: `v${nextNo}`, img: selectedCut.value.img })
         selectedCut.value.currentVersionId = `v${nextNo}`
-        toast(`CUT ${selectedIndex.value + 1}을(를) 다시 생성해요 · ✦ 200 (목업)`)
+        toast(`CUT ${selectedIndex.value + 1}을(를) 다시 생성해요 · ✦ 50 (목업)`)
         markSaved()
         break
       }

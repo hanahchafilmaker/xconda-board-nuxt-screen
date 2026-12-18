@@ -25,7 +25,7 @@
 }
 .driver-popover.xconda-tour-popover .driver-popover-footer button {
   min-height: 44px;
-  padding: 0 16px;
+  padding:0 16px;
   border-radius: var(--x-radius-md);
   border: 1px solid var(--x-border);
   background: var(--x-hover);

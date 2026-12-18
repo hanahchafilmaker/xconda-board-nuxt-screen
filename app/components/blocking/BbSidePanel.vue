@@ -28,10 +28,11 @@ const lensOptions = [8, 14, 18, 24, 35, 50, 85, 135, 200, 300].map((n) => `${n}m
 const moves = ['고정', '팬', '틸트', '돌리 인', '돌리 아웃', '트래킹', '핸드헬드', '크레인']
 const speeds = ['느림', '보통', '빠름', '달리기']
 const addGroups = [
-  { label: '장소 추가…', items: ['방', '거실', '주방', '화장실', '복도', '사무실', '카페', '식당', '교실', '병원실', '편의점', '한옥 마당', '골목', '옥상', '주차장', '공원', '숲', '기타 장소'] },
-  { label: '벽·문·창 추가…', items: ['벽 (긴 막대)', '기둥 (사각)', '기둥 (원형)', '계단', '실내문', '현관문', '유리문', '창문', '전면 유리창'] },
-  { label: '소품 추가…', items: ['침대', '테이블', '의자', '소파', '책상', '책장', '옷장', '싱크대', 'TV', '모니터', '냉장고', '스탠드 조명', '자동차', '벤치', '나무', '삼각대', '기타 소품'] },
-  { label: '사람·동물·크리처 추가…', items: ['남자 (1.75m)', '여자 (1.62m)', '어린이 (1.2m)', '노인 (1.6m)', '개', '고양이', '새', '말', '인간형 크리처 (2.6m)', '사족 크리처', '날개 크리처'] },
+  { label: '장소 추가…', items: ['방', '거실', '주방', '화장실', '복도', '집무실', '식당', '교실', '병원실', '편의점', '동네 (넓은 골목길)', '궁궐 마당', '옥상', '주차장', '골목', '도로', '공원', '야외 공간', '강 (물)', '다리 (대교)', '폐창고 (버려진 창고)', '오피스텔', '기타 장소'] },
+  { label: '벽·문·창 추가…', items: ['벽 (긴 막대)', '기둥 (사각)', '기둥 (원형)', '계단 (위층으로)', '실내문', '현관문', '유리문', '창문', '전면 유리창'] },
+  { label: '소품 추가…', items: ['침대', '테이블', '의자', '소파', '책상', '책장', '옷장', '싱크대', 'TV', '모니터 (책상 위)', '전화기 (탁상형)', '냉장고', '세탁기', '에어컨 (벽걸이)', '스탠드 조명', '자동차', '승합차 (밴)', '가로등', '벤치', '나무', '삼각대', '헤드폰', '가족사진', '보고서·서류', '철제 캐비넷', '기타 소품'] },
+  { label: '소품 락 추가…', items: ['카메라 케이스', '장비 케이스', '하네스 (배터리 벨트)', '개조 대형 손전등', '배터리 팩', '스마트 안경'] },
+  { label: '사람·동물·크리처 추가…', items: ['남자 (1.75m)', '여자 (1.62m)', '어린이 (1.2m)', '노인 (1.6m)', '고양이', '까마귀', '인간형 크리처 (2.6m)', '사족 크리처 (비스트)', '날개 크리처 (비행)', '원혼 (검은 형체)'] },
 ]
 const tree = [
   { group: '공간', items: [{ type: '방', name: '사무실' }] },
@@ -87,7 +88,7 @@ function onChange(e) {
 <template>
   <div class="flex flex-col text-[12px]" @click="onClick" @change="onChange">
     <section v-for="sec in sections" :key="sec.key" class="border-b border-(--x-border)">
-      <button type="button" class="flex w-full items-center gap-1.5 px-3 text-[13px] font-bold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-9'" :aria-expanded="s.openSec[sec.key]" data-act="sec" :data-val="sec.key">
+      <button type="button" class="flex w-full items-center gap-2 px-3 text-[13px] font-bold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-9'" :aria-expanded="s.openSec[sec.key]" data-act="sec" :data-val="sec.key">
         <component :is="sec.icon" :size="14" class="text-(--x-brand)" />{{ sec.title }}
         <ChevronDown :size="14" class="ml-auto text-(--x-text-3) transition-transform" :class="s.openSec[sec.key] ? '' : '-rotate-90'" />
       </button>
@@ -124,7 +125,7 @@ function onChange(e) {
       </div>
 
       <!-- ➕ 오브젝트 추가 -->
-      <div v-else-if="sec.key === 'add' && s.openSec.add" class="flex flex-col gap-1.5 px-3 pb-3">
+      <div v-else-if="sec.key === 'add' && s.openSec.add" class="flex flex-col gap-2 px-3 pb-3">
         <select v-for="g in addGroups" :key="g.label" :aria-label="g.label" :class="[sel, ctl]" data-chg="add">
           <option value="">＋ {{ g.label }}</option>
           <option v-for="item in g.items" :key="item" :value="item">{{ item }}</option>
@@ -137,7 +138,7 @@ function onChange(e) {
         <input id="bb-scene-input" v-model="s.sceneInput" :class="[inp, ctl]" class="mt-1" placeholder="예: 사무실, 낮">
         <label :class="lab" for="bb-shot-input" class="mt-2 block">Shot</label>
         <input id="bb-shot-input" v-model="s.shotInput" :class="[inp, ctl]" class="mt-1" placeholder="예: 미디엄 투샷">
-        <div class="mt-2 flex items-center gap-1.5">
+        <div class="mt-2 flex items-center gap-2">
           <span class="shrink-0 font-semibold text-(--x-text)">☀ 광원</span>
           <select v-model="s.sunDir" aria-label="광원 방향" class="min-w-0 flex-1" :class="[sel, ctl]">
             <option v-for="d in ['지정 안 함', '북', '북동', '동', '남동', '남', '남서', '서', '북서']" :key="d">{{ d }}</option>
@@ -146,13 +147,13 @@ function onChange(e) {
             <option v-for="t in ['주간', '석양', '밤', '흐림']" :key="t">{{ t }}</option>
           </select>
         </div>
-        <div class="mt-2 flex flex-col gap-1.5">
+        <div class="mt-2 flex flex-col gap-2">
           <label class="flex items-center gap-2"><input v-model="s.checkAxis" type="checkbox" class="h-4 w-4 accent-(--x-brand)">180° 축선 검사</label>
           <label class="flex items-center gap-2"><input v-model="s.checkSight" type="checkbox" class="h-4 w-4 accent-(--x-brand)">시야 차단 검사</label>
         </div>
         <button type="button" class="mt-2.5 w-full rounded-md border border-(--x-brand)/60 bg-(--x-brand)/10 font-bold text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-8'" data-act="run-check">검사 실행</button>
         <ul v-if="s.checked" class="m-0 mt-2.5 flex list-none flex-col gap-2 p-0" aria-label="검사 결과">
-          <li v-for="r in results" :key="r.label" class="flex gap-1.5">
+          <li v-for="r in results" :key="r.label" class="flex gap-2">
             <Check v-if="r.ok" :size="14" class="mt-0.5 shrink-0 text-(--x-success)" />
             <TriangleAlert v-else :size="14" class="mt-0.5 shrink-0 text-(--x-warning)" />
             <span class="min-w-0"><strong class="font-semibold text-(--x-text)">{{ r.label }}</strong><span class="block leading-snug text-(--x-text-3)">{{ r.desc }}</span></span>
@@ -169,13 +170,13 @@ function onChange(e) {
         <div v-if="s.listTab === 'objects'" class="mt-2">
           <template v-for="g in tree" :key="g.group">
             <p class="m-0 mt-2 font-bold text-(--x-text-3) first:mt-0">{{ g.group }}</p>
-            <button v-for="item in g.items" :key="item.name" type="button" class="flex w-full items-center gap-1.5 rounded-md px-2 text-left text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.selected.name === item.name ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="select" :data-val="`${item.type}:${item.name}`">
+            <button v-for="item in g.items" :key="item.name" type="button" class="flex w-full items-center gap-2 rounded-md px-2 text-left text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.selected.name === item.name ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="select" :data-val="`${item.type}:${item.name}`">
               <span aria-hidden="true" class="text-(--x-text-3)">└</span>{{ item.name }}
             </button>
           </template>
         </div>
         <ul v-else-if="s.listTab === 'verify'" class="m-0 mt-2 flex list-none flex-col gap-2 p-0" aria-label="검증 결과">
-          <li v-for="r in results" :key="r.label" class="flex gap-1.5">
+          <li v-for="r in results" :key="r.label" class="flex gap-2">
             <Check v-if="r.ok" :size="14" class="mt-0.5 shrink-0 text-(--x-success)" />
             <TriangleAlert v-else :size="14" class="mt-0.5 shrink-0 text-(--x-warning)" />
             <span class="min-w-0"><strong class="font-semibold text-(--x-text)">{{ r.label }}</strong><span class="block leading-snug text-(--x-text-3)">{{ r.desc }}</span></span>

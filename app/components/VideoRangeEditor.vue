@@ -1,10 +1,10 @@
-<!-- 영상 타임라인 구간 선택 + Video Edit/Extend 진입.
-     결과 카드(mo-08)·영상 편집(mo-09·pc/ta-16)에서 공유한다.
+<!-- 영상 타임라인 구간 선택 + Extend 진입.
+     결과 카드(mo-08)·영상 다듬기(mo-09·pc/ta-16)에서 공유한다.
      구간 핸들 드래그/키보드, 구간 반복 재생, 전체/구간 구분,
-     선택 구간을 들고 편집·늘리기 모드 상태로 전환한다 (실제 생성 없음). -->
+     선택 구간을 들고 늘리기 모드 상태로 전환한다 (실제 생성 없음). 영상 편집 기능은 없다. -->
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { ChevronsLeftRight, Maximize, Pause, Play, Repeat, Scissors, StretchHorizontal, X } from '@lucide/vue'
+import { ChevronsLeftRight, Maximize, Pause, Play, Repeat, StretchHorizontal, X } from '@lucide/vue'
 import sampleVideoMp4 from '~/assets/media/sample-result.mp4'
 import sampleVideoWebm from '~/assets/media/sample-result.webm'
 
@@ -25,7 +25,7 @@ const started = ref(false)
 const rangeStart = ref(0)
 const rangeEnd = ref(5)
 const loopRange = ref(false)
-const mode = ref(null) // null | 'edit' | 'extend'
+const mode = ref(null) // null | 'extend'
 const extendDir = ref('back') // back: 뒤로 늘리기 / front: 앞으로 늘리기
 const extendLength = ref('10')
 const prompt = ref('')
@@ -224,11 +224,12 @@ function selectFull() {
 }
 
 function setMode(next) {
+  if (next !== 'extend') return
   mode.value = mode.value === next ? null : next
   submitted.value = false
   emit('mode-change', mode.value)
 }
-defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('mode-change', m) } })
+defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; submitted.value = false; emit('mode-change', m) } })
 </script>
 
 <template>
@@ -302,7 +303,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
       <div class="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
         <span class="text-[13px] font-bold text-(--x-text-strong)"><span v-if="isFull">전체 영상</span><span v-else>선택 구간</span></span>
         <span class="text-[12px] tabular-nums text-(--x-text-2)">{{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }} · {{ rangeLength.toFixed(1) }}<span>초</span></span>
-        <span class="ml-auto flex items-center gap-1.5">
+        <span class="ml-auto flex items-center gap-2">
           <button
             v-if="!isFull"
             type="button"
@@ -390,17 +391,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
       <p class="mb-0 mt-1 text-[12px] leading-5 text-(--x-text-3)">양쪽 손잡이를 끌어 구간을 고르세요. 구간을 끌면 통째로 움직여요.</p>
 
       <!-- 구간 액션 -->
-      <div class="mt-3 grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          :aria-pressed="mode === 'edit'"
-          class="flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border px-2 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-          :class="mode === 'edit' ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated)'"
-          @click="setMode('edit')"
-        >
-          <span class="flex items-center gap-1.5 whitespace-nowrap font-bold" :class="compact ? 'text-[12px]' : 'text-[13px]'"><Scissors :size="15" />일부 고치기 · 영상 편집</span>
-          <span class="text-[11px]" :class="mode === 'edit' ? 'text-black/70' : 'text-(--x-text-2)'">Video Edit</span>
-        </button>
+      <div class="mt-3 grid grid-cols-1 gap-2">
         <button
           type="button"
           :aria-pressed="mode === 'extend'"
@@ -408,7 +399,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
           :class="mode === 'extend' ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated)'"
           @click="setMode('extend')"
         >
-          <span class="flex items-center gap-1.5 whitespace-nowrap font-bold" :class="compact ? 'text-[12px]' : 'text-[13px]'"><StretchHorizontal :size="15" />영상 늘리기</span>
+          <span class="flex items-center gap-2 whitespace-nowrap font-bold" :class="compact ? 'text-[12px]' : 'text-[13px]'"><StretchHorizontal :size="15" />영상 늘리기</span>
           <span class="text-[11px]" :class="mode === 'extend' ? 'text-black/70' : 'text-(--x-text-2)'">Extend</span>
         </button>
       </div>
@@ -417,14 +408,8 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
       <div v-if="mode" class="mt-3 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3.5">
         <div class="flex items-start gap-2">
           <div class="min-w-0 flex-1">
-            <p class="m-0 text-[14px] font-bold text-(--x-text-strong)">
-              <span v-if="mode === 'edit'">일부 고치기 · 영상 편집</span>
-              <span v-else>영상 늘리기</span>
-            </p>
-            <p class="mb-0 mt-1 text-[12px] leading-5 text-(--x-text-2)">
-              <span v-if="mode === 'edit'">선택한 구간만 다시 만들어요. 나머지 구간은 그대로 남아요.</span>
-              <span v-else>선택한 구간의 끝에 새 장면을 이어 붙여요.</span>
-            </p>
+            <p class="m-0 text-[14px] font-bold text-(--x-text-strong)">영상 늘리기</p>
+            <p class="mb-0 mt-1 text-[12px] leading-5 text-(--x-text-2)">선택한 구간의 끝에 새 장면을 이어 붙여요.</p>
           </div>
           <button
             type="button"
@@ -436,7 +421,7 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
           </button>
         </div>
 
-        <div class="mt-3 flex flex-wrap items-center gap-1.5">
+        <div class="mt-3 flex flex-wrap items-center gap-2">
           <span class="rounded-full border border-(--x-brand)/60 bg-(--x-brand)/10 px-2.5 py-1 text-[12px] font-bold tabular-nums text-(--x-brand)">
             <span v-if="isFull">전체 영상</span><span v-else>선택 구간</span>
             {{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }} · {{ rangeLength.toFixed(1) }}<span>초</span>
@@ -472,16 +457,13 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
           />
         </template>
 
-        <label class="mb-1.5 mt-3.5 block text-[12px] font-bold text-(--x-text-strong)" :for="mode === 'edit' ? 'range-edit-prompt' : 'range-extend-prompt'">
-          <span v-if="mode === 'edit'">이 구간을 어떻게 바꿀까요?</span>
-          <span v-else>이어질 장면을 설명해 주세요</span>
-        </label>
+        <label class="mb-1.5 mt-3.5 block text-[12px] font-bold text-(--x-text-strong)" for="range-extend-prompt">이어질 장면을 설명해 주세요</label>
         <textarea
-          :id="mode === 'edit' ? 'range-edit-prompt' : 'range-extend-prompt'"
+          id="range-extend-prompt"
           v-model="prompt"
           rows="2"
           class="w-full resize-none rounded-xl border border-(--x-border) bg-(--x-panel) p-3 text-[13px] leading-6 text-(--x-text-strong) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-          :placeholder="mode === 'edit' ? '예: 손바닥 위 불씨를 더 크게, 카메라는 천천히 다가가요' : '예: 불씨가 커지면서 남자가 고개를 들어 카메라를 봐요'"
+          placeholder="예: 불씨가 커지면서 남자가 고개를 들어 카메라를 봐요"
         />
 
         <button
@@ -489,13 +471,11 @@ defineExpose({ setMode: (m) => { mode.value = m; submitted.value = false; emit('
           class="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-(--x-brand) px-3 text-[14px] font-bold text-black hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card-muted)"
           @click="submitted = true"
         >
-          <span v-if="mode === 'edit'">선택 구간 편집 시작</span>
-          <span v-else>선택 구간 늘리기 시작</span>
+선택 구간 늘리기 시작
         </button>
         <p class="mb-0 mt-2 text-center text-[12px] leading-5 text-(--x-text-3)">크레딧은 시작 전에 확인해요.</p>
         <p v-if="submitted" role="status" class="mb-0 mt-2 rounded-(--x-radius-md) border border-(--x-brand)/50 bg-(--x-brand)/10 p-2.5 text-center text-[12px] leading-5 text-(--x-text-strong)">
-          <span v-if="mode === 'edit'">선택 구간으로 편집을 시작할 준비가 됐어요.</span>
-          <span v-else>선택 구간으로 늘리기를 시작할 준비가 됐어요.</span>
+선택 구간으로 늘리기를 시작할 준비가 됐어요.
           {{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }}
         </p>
       </div>

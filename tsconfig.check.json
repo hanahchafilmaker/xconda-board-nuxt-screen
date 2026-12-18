@@ -17,6 +17,7 @@
   "include": [
     "app/data/models.ts",
     "app/data/wallet.ts",
+    "app/data/pricing.ts",
     "app/data/guide-content.ts",
     "app/lib/utils.ts",
     "app/composables/useVoiceCommands.ts"

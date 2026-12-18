@@ -132,7 +132,7 @@ function onSearchKeydown(e: KeyboardEvent) {
         <DropdownMenuItem
           v-for="opt in filteredOptions"
           :key="opt.value"
-          class="flex min-h-[44px] cursor-pointer items-center gap-2 break-keep rounded-(--x-radius-md) px-2.5 py-2 text-[13px] outline-none transition-colors data-[highlighted]:bg-(--x-hover) active:bg-(--x-border)"
+          class="flex min-h-[36px] cursor-pointer items-center gap-2 break-keep rounded-(--x-radius-md) px-3 py-2 text-left text-[13px] outline-none transition-colors data-[highlighted]:bg-(--x-hover) active:bg-(--x-border)"
           :class="opt.value === modelValue ? 'font-bold text-(--x-brand)' : 'text-(--x-text)'"
           @select="emit('update:modelValue', opt.value)"
         >
@@ -140,12 +140,12 @@ function onSearchKeydown(e: KeyboardEvent) {
             <Check v-if="opt.value === modelValue" :size="14" class="text-(--x-brand)" />
           </span>
           <span class="min-w-0 flex-1">
-            <span class="flex items-center gap-1.5">
+            <span class="flex items-center gap-2">
               <span class="min-w-0 truncate whitespace-nowrap">{{ opt.label }}</span>
-              <span
+              <XChip
                 v-if="opt.badge"
-                class="whitespace-nowrap rounded-full border border-(--x-border) px-1.5 py-px text-[11px] font-normal text-(--x-text-2)"
-              >{{ opt.badge }}</span>
+                class="px-1.5 py-px text-[11px] font-normal text-(--x-text-2)"
+              >{{ opt.badge }}</XChip>
             </span>
             <span v-if="opt.desc" class="mt-0.5 block break-keep text-[11px] font-normal text-(--x-text-3)">{{ opt.desc }}</span>
           </span>

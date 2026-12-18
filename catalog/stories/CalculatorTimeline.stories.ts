@@ -16,7 +16,7 @@ export const Calculator: Story = {
 }
 
 export const Timeline: Story = {
-  name: '영상 타임라인 구간 편집',
+  name: '영상 타임라인 구간 선택·늘리기',
   render: () => ({
     components: { VideoRangeEditor },
     template: '<div style="max-width:860px"><VideoRangeEditor /></div>',

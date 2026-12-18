@@ -13,14 +13,14 @@ const ctl = props.device === 'mo' ? 'h-11' : 'h-8'
 const inp = 'mt-1 w-full rounded-md border border-(--x-border) bg-(--x-panel) px-2 text-[12px] text-(--x-text) outline-none focus:border-(--x-brand)'
 const lab = 'text-[12px] text-(--x-text-3)'
 
-// 확정 단가 6종 유지
+// AI 제작 일괄 차감(처음 100·재생성 50)에 포함
 const aiPrices = [
-  { label: '장면 초안', price: '✦40' },
-  { label: '사진+장면', price: '✦50' },
-  { label: '이미지→공간', price: '✦15' },
-  { label: '보드 프롬프트 변환', price: '✦25' },
-  { label: '영상 프롬프트 묘사', price: '✦20' },
-  { label: '스킬 영상 프롬프트', price: '✦30' },
+  { label: '장면 초안', price: '포함' },
+  { label: '사진+장면', price: '포함' },
+  { label: '이미지→공간', price: '포함' },
+  { label: '보드 프롬프트 변환', price: '포함' },
+  { label: '영상 프롬프트 묘사', price: '포함' },
+  { label: '스킬 영상 프롬프트', price: '포함' },
 ]
 const lensOptions = [8, 14, 18, 24, 35, 50, 85, 135, 200, 300].map((n) => `${n}mm`)
 
@@ -99,18 +99,17 @@ function onClick(e) {
       <label :class="lab">문 · 창<input value="문 1 · 창 2" aria-label="문과 창" :class="[inp, ctl]"></label>
     </div>
 
-    <div class="flex gap-1.5">
+    <div class="flex gap-2">
       <button type="button" class="flex-1 rounded-md border border-(--x-border) bg-transparent text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="dup">복제</button>
       <button type="button" class="flex-1 rounded-md border border-(--x-border) bg-transparent text-[12px] text-(--x-error-soft) hover:bg-(--x-error-bg) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="del">삭제</button>
     </div>
 
     <!-- AI 단가 유지 -->
-    <section class="border-t border-(--x-border) pt-3" aria-label="AI에게 제작 맡기기 단가">
-      <p class="m-0 flex items-center gap-1.5 text-[13px] font-bold text-(--x-text)"><Sparkles :size="13" class="text-(--x-brand)" />AI에게 제작 맡기기</p>
+    <section class="border-t border-(--x-border) pt-3" aria-label="AI 제작 맡기기 단가">
+      <p class="m-0 flex items-center gap-2 text-[13px] font-bold text-(--x-text)"><Sparkles :size="13" class="text-(--x-brand)" />AI 제작 맡기기</p>
       <div class="mt-2 grid grid-cols-2 gap-1">
         <button v-for="item in aiPrices" :key="item.label" type="button" class="flex items-center justify-between gap-1 rounded-md border border-(--x-border) bg-transparent px-2 text-left text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-8'" data-act="price" :data-val="`${item.label} ${item.price}`"><span class="min-w-0 truncate">{{ item.label }}</span><span class="shrink-0 font-semibold text-(--x-brand)">{{ item.price }}</span></button>
       </div>
-      <p class="m-0 mt-2 leading-snug text-(--x-text-3)">2027년 1월 31일부터 차감돼요. 그전까지는 무료예요</p>
     </section>
   </div>
 </template>

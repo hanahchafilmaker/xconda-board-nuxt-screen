@@ -1,37 +1,37 @@
 <!-- Blocking Board 워크벤치 — 운영레포(Cubeberry-Xconda/xconda-fullstack blocking-board.vue + bb/) UI 구조 재구현.
      view 3종(list 프로젝트 목록 / start 새 장면 만들기 / workbench 작업공간), 내보내기는 작업공간 위 서랍(BbExportDrawer 형태).
-     왼쪽 아이콘 레일(BbSideRail 형태: 촬영/오브젝트 추가/연출 검사/목록·검증 + 히스토리/홈) + 아코디언(BbSideAccordion 형태).
-     상단바 54px + 안내 띠 28px, 메뉴 파일/편집/보기/추가, 단계 내비 ①탑뷰→②프롬프트→③PLAN→④사이드 패널→⑤내보내기.
+     왼쪽 아이콘 레일(BbSideRail 형태: 촬영/오브젝트 추가/연출 검사/목록·검증 + 히스토리) + 아코디언(BbSideAccordion 형태).
+     도구 막대(헤더는 셸 헤더 하나), 메뉴 파일/편집/보기/추가, 단계 내비 ①탑뷰→②프롬프트→③PLAN→④사이드 패널→⑤내보내기.
      목업 상호작용만, 계산 로직 복사 없음. @click은 루트 위임 1개(자식 컴포넌트도 각 1개). -->
 <script setup>
 import { computed, onUnmounted, reactive, watch } from 'vue'
-import { Camera, Check, FolderPlus, History, House, ListTree, Plus, Search, ShieldCheck, Trash2, X } from '@lucide/vue'
+import { Camera, Check, FolderPlus, History, ListTree, Plus, Search, ShieldCheck, Sparkles, Trash2, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
+import BbExportPanel from './BbExportPanel.vue'
 import BbSidePanel from './BbSidePanel.vue'
 import BbStage from './BbStage.vue'
-import BbTimeline from './BbTimeline.vue'
-import BbExportPanel from './BbExportPanel.vue'
 
 const props = defineProps({ device: { type: String, default: 'pc' } })
 const isMo = computed(() => props.device === 'mo')
 const isTa = computed(() => props.device === 'ta')
 const ctl = computed(() => (isMo.value ? 'h-11' : 'h-8'))
-const homeHref = computed(() => (props.device === 'ta' ? '#screen-ta-03' : props.device === 'mo' ? '#mo-03' : '#screen-03'))
+const flexHref = computed(() => (props.device === 'ta' ? '#screen-ta-41' : props.device === 'mo' ? '#mo-41' : '#screen-41'))
 
 const s = reactive({
-  viewState: 'workbench', // list | start | workbench (운영 view 3종)
+  viewState: 'list', // list(프로젝트) | start(공간/프롬프트) | workbench(무대) — Cha 2026-12-16 뎁스
   exportOpen: false, // 내보내기 서랍 (별도 화면 아님)
   historyOpen: false,
   historyIdx: 3,
   shotListOpen: false,
   menu: null,
-  step: 3,
+  step: 1,
   projectName: '새 공간',
   editingName: false,
   saved: true,
   helpOpen: false,
   // 만들기 폼
   createStep: 1,
+  drawPanel: false,
   sample: '오피스',
   place: '',
   roomW: 8,
@@ -48,9 +48,9 @@ const s = reactive({
   fit: '전체',
   transform: '이동',
   extra: '',
-  toggles: { grid: true, labels: true, path: true, axis: true, snap: true, sight: true, side: true },
+  toggles: { grid: true, labels: true, path: true, axis: true, snap: true, sight: true, side: props.device !== 'pc' },
   selected: { type: '인물', name: '주인공' },
-  inspectorOpen: true,
+  inspectorOpen: props.device !== 'pc',
   camera: 1,
   cameras: [1, 2],
   lens: '35mm',
@@ -75,7 +75,13 @@ const s = reactive({
   playhead: 35,
   part: '파트 1',
   cutLen: 5,
-  dockTab: 'cuts',
+  dockTab: 'actor',
+  timelineOpen: props.device !== 'pc',
+  addModal: null,
+  drawPath: false,
+  keyframes: 3,
+  motion: '걷기',
+  actorStyle: 'mannequin', // mannequin | block (Cha 2026-12-15 22:45 2지 선택)
   detail: true,
   selectedCut: 3,
   // 프로젝트 목록
@@ -93,13 +99,15 @@ const filteredProjects = computed(() =>
 
 const menus = computed(() => ({
   file: {
-    label: '파일',
+    label: '파일 ▼',
     items: [
       { label: '새 씬 · 프롬프트', act: 'go-create' },
-      { label: '프롬프트 / 씬 불러오기', act: 'toast:프롬프트 / 씬 불러오기 — 목업이라 파일은 열지 않아요' },
+      { label: 'JSON 불러오기', act: 'toast:JSON 불러오기 — 목업이라 파일은 열지 않아요' },
+      { label: 'XCONDA 씬', act: 'toast:XCONDA 씬 — 목업이에요' },
       { label: '저장', act: 'save' },
-      { label: '내보내기', act: 'go-export' },
-      { label: '목록으로', act: 'go-list' },
+      { label: 'Blender JSON 내보내기', act: 'toast:Blender JSON 내보내기 — 목업이라 파일은 만들지 않아요' },
+      { label: '오류 보고 복사', act: 'toast:오류 보고를 복사했어요 — 목업이에요' },
+      { label: '오픈소스 고지', act: 'toast:오픈소스 고지 — 목업이에요' },
     ],
   },
   edit: {
@@ -197,7 +205,7 @@ function runAction(a, v, el, e) {
   const prefixed = a.match(/^(view|toggle|add):(.+)$/)
   if (prefixed) { a = prefixed[1]; v = prefixed[2] }
   if (a === 'go-list') { s.viewState = 'list'; s.exportOpen = false }
-  else if (a === 'go-create') { s.viewState = 'start'; s.createStep = 1; s.step = 2; s.exportOpen = false }
+  else if (a === 'go-create') { s.viewState = 'start'; s.createStep = 0; s.step = 2; s.exportOpen = false }
   else if (a === 'go-space') { s.viewState = 'start'; s.createStep = 1; s.exportOpen = false }
   else if (a === 'go-export') { s.viewState = 'workbench'; s.exportOpen = true; s.step = 5 }
   else if (a === 'go-workbench') { s.viewState = 'workbench'; s.exportOpen = false; s.step = 3 }
@@ -208,14 +216,14 @@ function runAction(a, v, el, e) {
   else if (a === 'edit-name') s.editingName = true
   else if (a === 'lang') toast('언어: 한국어 (KO) — 영문 전환은 목업이에요')
   else if (a === 'rail-sec') {
-    if (s.toggles.side && s.railSec === v && s.openSec[v]) s.toggles.side = false
+    if (props.device === 'pc' && v === 'add') s.addModal = 'add'
+    else if (s.toggles.side && s.railSec === v && s.openSec[v]) s.toggles.side = false
     else openRailSection(v)
   }
   else if (a === 'history') { s.viewState = 'workbench'; s.historyOpen = !s.historyOpen }
   else if (a === 'history-close') s.historyOpen = false
   else if (a === 'history-pick') { s.historyIdx = Number(v); toast('되돌렸어요') }
   else if (a === 'export-close') { if (!el || e.target === el || el.dataset.val === 'btn') { s.exportOpen = false; s.step = 3 } }
-  else if (a === 'rail-home') { s.viewState = 'list'; s.exportOpen = false }
   else if (a === 'view') { s.stageView = v; s.viewState = 'workbench' }
   else if (a === 'toggle') s.toggles[v] = !s.toggles[v]
   else if (a === 'add') {
@@ -225,32 +233,51 @@ function runAction(a, v, el, e) {
       s.selected = { type: '카메라', name: `카메라 ${n}` }
     } else if (v === '인물') s.selected = { type: '인물', name: '주인공' }
     else s.selected = { type: '소품', name: '테이블' }
-    s.inspectorOpen = true; s.viewState = 'workbench'
+    s.inspectorOpen = true; s.viewState = 'workbench'; s.addModal = null
+    if (v === '인물') { s.timelineOpen = true; s.dockTab = 'actor' }
+    if (v === '카메라') { s.timelineOpen = true; s.dockTab = 'camera' }
     toast.success(`${v}을(를) 무대에 추가했어요`)
   }
   else if (a === 'project-open') {
     const p = s.projects.find((x) => x.id === Number(v))
-    if (p) { s.projectName = p.title; s.viewState = 'workbench'; s.step = 3; toast.success(`'${p.title}'을 열었어요`) }
+    if (p) { s.projectName = p.title; s.viewState = 'workbench'; s.step = 3; s.exportOpen = false; toast.success(`'${p.title}' 무대로 바로 들어왔어요`) }
   }
   else if (a === 'project-delete') {
     s.projects = s.projects.filter((x) => x.id !== Number(v))
     toast.success('프로젝트를 삭제했어요')
   }
-  else if (a === 'project-new') { s.viewState = 'start'; s.createStep = 1; s.step = 2 }
+  else if (a === 'project-new') { s.viewState = 'start'; s.createStep = 0; s.step = 2 }
   else if (a === 'create-step') s.createStep = Number(v)
+  else if (a === 'space-card') {
+    if (v === 'skip') { s.sample = ''; s.place = '빈 공간'; s.createStep = 2; toast.success('공간 없이 장면 프롬프트로 가요') }
+    else if (v === 'json') { s.createStep = 1; s.showJson = true }
+    else if (v === 'plan') { s.createStep = 1; toast('도면 이미지 선택 — 그림 생성은 장당 별도예요 · 목업이라 파일은 열지 않아요') }
+    else s.drawPanel = !s.drawPanel
+  }
+  else if (a === 'draw-tool') toast(`${v} — 목업이에요`)
+  else if (a === 'draw-json') { s.createStep = 1; s.showJson = true }
+  else if (a === 'draw-apply') { s.place = '내 공간'; s.createStep = 2; toast.success('공간을 적용했어요 — 장면 프롬프트로 가요') }
   else if (a === 'sample') { s.sample = v; s.place = v; toast.success(`샘플 '${v}'을 골랐어요`) }
-  else if (a === 'plan-image') toast('도면 이미지 선택 — 이미지→공간 ✦15 · 목업이라 파일은 열지 않아요')
+  else if (a === 'plan-image') toast('도면 이미지 선택 — 그림 생성은 장당 별도예요 · 목업이라 파일은 열지 않아요')
   else if (a === 'toggle-json') s.showJson = !s.showJson
   else if (a === 'json-apply') { toast.success('공간 JSON을 적용했어요'); s.createStep = 2 }
   else if (a === 'empty-space') { s.sample = ''; s.place = '빈 공간'; s.createStep = 2; toast.success('빈 공간으로 시작해요') }
-  else if (a === 'example-fill') s.scenePrompt = '카페 / 민수, 지현이 있다 / 0~3초: 민수가 일어난다 / 3~6초: 지현이 문 쪽을 본다 / 카메라 1대: 정면에서 촬영'
+  else if (a === 'example-fill') s.scenePrompt = '장면: 콘크리트 카페 / 겨울 오후, 창가 바와 왼쪽 카운터가 있는 따뜻한 카페\n인물: 예은, 진서, 서영\n0-10초: 예은은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고, 서영은 카운터 뒤에서 커피머신으로 커피를 내리고, 진서가 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서 서영을 마주보고 주문한다\n카메라 1대: 카페 전체를 와이드로 촬영, 남쪽 바닥을 따라 천천히 아크로 이동하며 진서를 따라간다'
   else if (a === 'toggle-advanced') s.advanced = !s.advanced
   else if (a === 'ref-add') { s.refCount += 1; toast.success('레퍼런스 이미지를 추가했어요') }
   else if (a === 'make') {
     s.projectName = s.place || s.sample || '새 공간'
     s.viewState = 'workbench'; s.step = 3; s.saved = true
-    toast.success('장면을 만들었어요 — 장면 초안 ✦40')
+    toast.success('장면을 만들었어요 — AI 처음 실행 ✦100')
   }
+  else if (a === 'add-modal') s.addModal = 'add'
+  else if (a === 'add-modal-close') { if (!el || e.target === el || el.dataset.val === 'btn') s.addModal = null }
+  else if (a === 'motion-modal') s.addModal = 'motion'
+  else if (a === 'motion-pick') s.motion = v
+  else if (a === 'motion-apply') { s.addModal = null; s.selected = { type: '인물', name: '주인공' }; s.timelineOpen = true; s.dockTab = 'actor'; toast.success(`모션 '${s.motion}'을 적용했어요 — AI 처음 실행 ✦100 · 재생성 ✦50`) }
+  else if (a === 'draw-path') { s.drawPath = !s.drawPath; s.toggles.path = true; toast(s.drawPath ? '동선 그리기 — 무대에서 배우 동선을 그어 주세요' : '동선 그리기를 마쳤어요') }
+  else if (a === 'vibe-ai') { document.querySelector('.service-ai-fab')?.click() }
+  else if (a === 'timeline-open') s.timelineOpen = true
   else if (a.startsWith('toast:')) toast(a.slice(6))
 }
 function onKeydown(e) {
@@ -259,6 +286,13 @@ function onKeydown(e) {
     s.editingName = false; s.saved = true
   }
 }
+let pressTimer = null
+function onStagePointerDown(e) {
+  if (e.target.closest('button, a, input, select, textarea, [data-act="select"]')) return
+  clearTimeout(pressTimer)
+  pressTimer = setTimeout(() => { s.addModal = 'add' }, 550)
+}
+function onStagePointerUp() { clearTimeout(pressTimer) }
 function onFocusout(e) {
   if (e.target.dataset?.nameInput !== undefined) { s.editingName = false; s.saved = true }
 }
@@ -266,20 +300,13 @@ function onFocusout(e) {
 
 <template>
   <div class="bb-ui relative flex min-h-0 flex-1 flex-col bg-(--x-panel) text-(--x-text)" @click="onClick" @keydown="onKeydown" @focusout="onFocusout">
-    <!-- ===== 상단바 54px ===== -->
-    <header class="relative z-30 shrink-0 border-b border-(--x-border) bg-(--x-panel)">
+    <!-- 보드 도구 막대: 헤더는 셸 헤더 하나만 (Cha 2026-12-17). 로고·언어는 셸 헤더 몫. -->
+    <div data-board-toolbar role="toolbar" aria-label="블로킹 보드 도구" class="relative z-40 shrink-0 border-b border-(--x-border) bg-(--x-panel)">
       <div class="flex min-h-[54px] flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5">
-        <a :href="homeHref" aria-label="Xconda 홈" class="flex shrink-0 items-center">
-          <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" width="113" height="24" class="h-6 w-[113px] max-w-[132px] object-cover" :class="isMo ? 'h-5 w-[94px]' : ''">
-        </a>
-        <span class="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] font-bold text-(--x-text)">
-          XCONDA
-          <span class="rounded-full bg-(--x-brand) px-1.5 py-0.5 text-[12px] font-bold leading-none text-(--x-on-brand)">베타</span>
-        </span>
 
         <!-- 메뉴 파일/편집/보기/추가 -->
         <nav class="flex shrink-0 items-center gap-0.5" aria-label="블로킹 보드 메뉴">
-          <div v-for="(menu, key) in menus" :key="key" class="relative">
+          <div v-for="(menu, key) in { file: menus.file }" :key="key" class="relative">
             <button type="button" class="rounded-md px-2.5 text-[13px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.menu === key ? 'bg-(--x-chip) font-bold' : '']" aria-haspopup="menu" :aria-expanded="s.menu === key" data-act="menu" :data-val="key">{{ menu.label }}</button>
             <div v-if="s.menu === key" role="menu" :aria-label="menu.label" class="x-popover absolute left-0 top-full z-40 mt-1 w-56 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-1 shadow-[var(--x-shadow-pop)]">
               <button v-for="item in menu.items" :key="item.label" type="button" role="menuitem" class="flex w-full items-center gap-2 whitespace-nowrap rounded-md px-2 text-left text-[13px] hover:bg-(--x-hover) focus-visible:outline-none focus-visible:bg-(--x-hover)" :class="[isMo ? 'h-11' : 'h-8', item.check ? 'font-semibold text-(--x-brand)' : 'text-(--x-text)']" data-act="menu-item" :data-val="item.act">
@@ -290,36 +317,30 @@ function onFocusout(e) {
         </nav>
 
         <div class="min-w-2 flex-1" />
+        <span v-if="!isMo" class="shrink-0 text-[12px] text-(--x-text-3)">폴더를 열면 자동 저장이 켜집니다</span>
+        <span class="shrink-0 text-[12px] font-semibold text-(--x-text-2)">프로젝트 없음</span>
 
-        <!-- 프로젝트 이름 인라인 편집 + 저장됨 -->
-        <input v-if="s.editingName" v-model="s.projectName" data-name-input aria-label="프로젝트 이름" class="w-36 rounded-md border border-(--x-brand) bg-(--x-card-muted) px-2 text-[13px] text-(--x-text) outline-none" :class="ctl">
-        <button v-else type="button" title="프로젝트 이름 바꾸기" class="max-w-[180px] truncate rounded-md px-2 text-[13px] font-semibold text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="edit-name">{{ s.projectName }}</button>
-        <span class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-(--x-border) px-2 py-0.5 text-[12px] text-(--x-text-3)">
-          <i class="h-1.5 w-1.5 rounded-full bg-(--x-success)" aria-hidden="true" />{{ s.saved ? '저장됨 · 방금' : '저장 중' }}
-        </span>
-        <button type="button" aria-label="도움말" title="도움말" class="flex shrink-0 items-center justify-center rounded-full border border-(--x-border) text-[13px] font-bold text-(--x-text-2) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="help">?</button>
+        <button type="button" aria-label="도움말" title="도움말" class="flex shrink-0 items-center justify-center rounded-md border border-(--x-border) text-[13px] font-bold text-(--x-text-2) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="help">?</button>
 
-        <!-- 단계 내비 -->
-        <nav class="flex shrink-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" :class="isTa || isMo ? 'order-last w-full pb-1' : ''" aria-label="단계">
-          <template v-for="(st, i) in steps" :key="st.n">
-            <span v-if="i" aria-hidden="true" class="text-(--x-text-3)">→</span>
-            <button type="button" class="flex shrink-0 items-center whitespace-nowrap rounded-full px-3 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.step === st.n ? 'bg-(--x-brand) font-bold text-(--x-on-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)']" :aria-current="s.step === st.n ? 'step' : undefined" data-act="step" :data-val="st.n">{{ s.step > st.n ? '✓ ' + st.n : st.n }}<span v-if="!isMo" class="ml-1">{{ st.label.replace(/^[①②③④⑤] /, '') }}</span></button>
-          </template>
-        </nav>
-        <button type="button" aria-label="언어 선택 — 한국어" class="flex shrink-0 items-center gap-1 rounded-full border border-(--x-border-strong) px-3 text-[12px] font-bold text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="lang">한국어 <span aria-hidden="true">⌄</span></button>
       </div>
-      <!-- 안내 띠 28px -->
-      <p class="m-0 flex min-h-[28px] items-center justify-center px-3 py-1 border-t border-(--x-border) bg-(--x-warning-bg)/60 px-3 text-center text-[12px] font-semibold text-(--x-brand)">
-        {{ s.step === 3 && s.viewState === 'workbench' && !s.exportOpen ? 'PLAN — 만든 장면을 위에서 봅니다. 배우를 클릭해 동선을 바꾸고, 카메라 위치와 무빙을 조정합니다.' : '베타 기간에는 모든 기능을 무료로 쓸 수 있어요 · 2027년 1월 31일부터 크레딧이 차감돼요' }}
-      </p>
-    </header>
+    </div>
+
+    <!-- 뎁스: 프로젝트 → 공간/프롬프트 → 무대 (Cha 2026-12-16) -->
+    <nav class="flex shrink-0 items-center gap-2 border-b border-(--x-border) px-4 py-2 text-[12px]" aria-label="블로킹보드 단계">
+      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'list' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'list' ? 'step' : undefined" data-act="go-list">1 프로젝트</button>
+      <span aria-hidden="true" class="text-(--x-text-3)">→</span>
+      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'start' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'start' ? 'step' : undefined" data-act="go-create">2 공간/프롬프트 (새 프로젝트)</button>
+      <span aria-hidden="true" class="text-(--x-text-3)">→</span>
+      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'workbench' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'workbench' ? 'step' : undefined" data-act="go-workbench">3 무대</button>
+      <a :href="flexHref" class="ml-1 flex items-center gap-2 rounded-full border border-(--x-border) px-3.5 font-bold text-(--x-text) hover:border-(--x-brand)" :class="ctl">플렉스 보드로 보내기</a>
+    </nav>
 
     <!-- ===== view: list (프로젝트 목록) ===== -->
     <main v-if="s.viewState === 'list'" class="bb-grid-bg min-h-0 flex-1 overflow-y-auto px-4 py-5" aria-label="프로젝트 목록">
       <div class="mx-auto w-full max-w-[980px]">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="m-0 flex items-center gap-2 text-[22px] font-bold">내 프로젝트 <span class="rounded-full border border-(--x-brand) px-2 py-0.5 text-[12px] font-bold text-(--x-brand)">베타</span></h2>
-          <button type="button" class="flex items-center gap-1.5 rounded-md bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</button>
+          <button type="button" class="flex items-center gap-2 rounded-md bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</button>
         </div>
         <label class="mt-4 flex items-center gap-2 rounded-md border border-(--x-border) bg-(--x-card-muted) px-3 focus-within:border-(--x-brand)">
           <Search :size="15" class="shrink-0 text-(--x-text-3)" />
@@ -331,9 +352,9 @@ function onFocusout(e) {
             <FolderPlus :size="22" />새 프로젝트
           </button>
           <article v-for="p in filteredProjects" :key="p.id" class="flex min-h-[132px] flex-col rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) p-4">
-            <h3 class="m-0 truncate text-[15px] font-bold text-(--x-text)">{{ p.title }}</h3>
+            <button type="button" class="truncate text-left text-[15px] font-bold text-(--x-text) hover:text-(--x-brand)" data-act="project-open" :data-val="p.id">{{ p.title }}</button>
             <p class="m-0 mt-1.5 text-[12px] text-(--x-text-3)">{{ p.parts }}파트&nbsp;&nbsp;수정 {{ p.updated }}</p>
-            <div class="mt-auto flex gap-1.5 pt-3">
+            <div class="mt-auto flex gap-2 pt-3">
               <button type="button" class="flex-1 rounded-md bg-(--x-brand) text-[12px] font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="project-open" :data-val="p.id">열기</button>
               <button type="button" class="flex items-center gap-1 rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-error-soft) hover:bg-(--x-error-bg) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="project-delete" :data-val="p.id"><Trash2 :size="13" />삭제</button>
             </div>
@@ -342,16 +363,16 @@ function onFocusout(e) {
         <div v-else class="mt-4 flex flex-col items-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) px-4 py-12 text-center">
           <p class="m-0 text-[15px] font-bold text-(--x-text)">{{ s.query ? '찾는 프로젝트가 없어요' : '아직 프로젝트가 없어요' }}</p>
           <p class="m-0 text-[13px] text-(--x-text-3)">{{ s.query ? '다른 이름으로 찾아보거나 새 프로젝트를 만들어 보세요' : '새 프로젝트를 만들어 첫 장면을 시작해 보세요' }}</p>
-          <button type="button" class="mt-2 flex items-center gap-1.5 rounded-md bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</button>
+          <button type="button" class="mt-2 flex items-center gap-2 rounded-md bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</button>
         </div>
       </div>
     </main>
 
     <!-- ===== view: start (새 장면 만들기 ①공간 ②프롬프트) ===== -->
-    <main v-else-if="s.viewState === 'start'" class="min-h-0 flex-1 overflow-y-auto px-4 py-5" aria-label="새 장면 만들기">
+    <main v-else-if="s.viewState === 'start'" class="min-h-0 flex-1 overflow-y-auto px-4 py-5" :class="s.createStep !== 1 ? 'bg-black' : ''" aria-label="새 장면 만들기">
       <div class="mx-auto w-full max-w-[980px]">
-        <h2 class="m-0 text-[22px] font-bold">새 장면 만들기</h2>
-        <nav class="mt-3 flex items-center gap-2 text-[13px]" aria-label="만들기 단계">
+        <h2 v-if="s.createStep === 1" class="m-0 text-[22px] font-bold">새 장면 만들기</h2>
+        <nav v-if="s.createStep === 1" class="mt-3 flex items-center gap-2 text-[13px]" aria-label="만들기 단계">
           <button type="button" class="rounded-full px-3.5 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', s.createStep === 1 ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.createStep === 1 ? 'step' : undefined" data-act="create-step" data-val="1">① 공간</button>
           <span aria-hidden="true" class="text-(--x-text-3)">→</span>
           <button type="button" class="rounded-full px-3.5 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', s.createStep === 2 ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.createStep === 2 ? 'step' : undefined" data-act="create-step" data-val="2">② 프롬프트</button>
@@ -359,16 +380,75 @@ function onFocusout(e) {
           <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="go-list">목록으로</button>
         </nav>
 
+        <!-- ⓪ 공간 준비 (xconda-board zip 진입 게이트) -->
+        <div v-if="s.createStep === 0" class="mt-10">
+          <h3 class="m-0 flex items-center gap-2.5 text-[24px] font-bold text-white"><span class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#ffc400]/50 bg-[#ffc400]/10 text-[15px]">◣</span>공간 준비</h3>
+          <p class="m-0 mt-2 text-[13px] text-white/60">장면이 벌어질 방을 준비해요. 네 가지 중 편한 방법을 고르세요.</p>
+          <div class="mt-4 grid gap-3" :class="isMo ? 'grid-cols-1' : isTa ? 'grid-cols-2' : 'grid-cols-4'">
+            <button type="button" class="min-h-[118px] rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-4 text-left hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" style="border:1px solid #2c2f36;background:#14161a;border-radius:14px;min-height:128px" data-act="space-card" data-val="draw">
+              <span class="block text-[18px] text-[#ffd34d]">▭✎</span><span class="mt-2 block text-[15px] font-bold text-white">그려서 만들기</span>
+              <span class="mt-1 block text-[12px] leading-relaxed text-white/50">그림판처럼 판을 잡고 문·벽·가구·도형을 콕콕 찍어요</span>
+            </button>
+            <button type="button" class="min-h-[118px] rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-4 text-left hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" style="border:1px solid #2c2f36;background:#14161a;border-radius:14px;min-height:128px" data-act="space-card" data-val="plan">
+              <span class="block text-[18px] text-[#ffd34d]">▭〰</span><span class="mt-2 block text-[15px] font-bold text-white">도면 이미지 넣기</span>
+              <span class="mt-1 block text-[12px] leading-relaxed text-white/50">도면 사진을 밑그림으로 깔고 따라 그려요</span>
+            </button>
+            <button type="button" class="min-h-[118px] rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-4 text-left hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" style="border:1px solid #2c2f36;background:#14161a;border-radius:14px;min-height:128px" data-act="space-card" data-val="json">
+              <span class="block text-[18px] text-[#ffd34d]">&lt;/&gt;</span><span class="mt-2 block text-[15px] font-bold text-white">JSON 코드로 넣기</span>
+              <span class="mt-1 block text-[12px] leading-relaxed text-white/50">공간 JSON을 붙여넣거나 파일로 불러와요</span>
+            </button>
+            <button type="button" class="min-h-[118px] rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-elevated) p-4 text-left hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" style="border:1px solid #2c2f36;background:#14161a;border-radius:14px;min-height:128px" data-act="space-card" data-val="skip">
+              <span class="block text-[18px] text-[#ffd34d]">»</span><span class="mt-2 block text-[15px] font-bold text-white">건너뛰기</span>
+              <span class="mt-1 block text-[12px] leading-relaxed text-white/50">공간 없이 바로 장면 프롬프트로</span>
+            </button>
+          </div>
+        </div>
+
+
+          <!-- 그려서 만들기 패널 -->
+          <section v-if="s.drawPanel" class="mt-3 rounded-2xl border border-[#2c2f36] bg-[#101216] p-4" aria-label="그려서 만들기">
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="m-0 text-[15px] font-bold text-white">그려서 만들기</h4>
+              <span class="flex-1" />
+              <span class="text-[11px] text-white/45">가구를 고른 뒤 판을 누르면 놓여요 · 방 크기는 오른쪽 아래 노란 점을 끌어요</span>
+            </div>
+            <label class="mt-3 flex items-center gap-2 text-[12px] text-white/60">방 이름
+              <input value="내 공간" aria-label="방 이름" class="h-9 w-32 rounded-md border border-white/15 bg-black/50 px-2.5 text-[13px] font-semibold text-white outline-none">
+            </label>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <button v-for="tool in ['▭ 문', '▭ 창문', '✎ 벽 긋기', '+ 책상', '+ 의자', '+ 나무', '+ 자동차', '+ 건물']" :key="tool" type="button" class="rounded-full border border-white/15 px-3 text-[12px] font-semibold text-white/85 hover:border-[#ffc400] hover:text-[#ffd34d]" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" :data-val="tool">{{ tool }}</button>
+              <span class="mx-1 text-[11px] text-white/40">도형</span>
+              <button type="button" class="rounded-full border border-white/15 px-3 text-[12px] font-semibold text-white/85 hover:border-[#ffc400]" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" data-val="사각형">■ 사각형</button>
+              <button type="button" class="rounded-full border border-white/15 px-3 text-[12px] font-semibold text-white/85 hover:border-[#ffc400]" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" data-val="원기둥">● 원기둥</button>
+            </div>
+            <div class="relative mt-3 flex h-[320px] items-center justify-center overflow-hidden rounded-xl bg-black/60">
+              <div class="relative h-[260px] w-[min(420px,80%)] border-4 border-[#555]" style="background:#f7f2e2;background-image:linear-gradient(#ddd6c2 1px,transparent 1px),linear-gradient(90deg,#ddd6c2 1px,transparent 1px);background-size:52px 52px">
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[11px] text-white/50">8 m</span>
+                <span class="absolute -left-7 top-1/2 -translate-y-1/2 -rotate-90 text-[11px] text-white/50">6 m</span>
+                <span aria-hidden="true" class="absolute -bottom-1.5 -right-1.5 h-3.5 w-3.5 bg-[#ffc400]" />
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <button type="button" class="rounded-lg bg-white/10 px-3.5 text-[12px] font-semibold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="돌리기">⟳ 돌리기 (R)</button>
+              <button type="button" class="rounded-lg bg-white/10 px-3.5 text-[12px] font-semibold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="지우기">🗑 지우기 (Del)</button>
+              <button type="button" class="rounded-lg bg-white/10 px-3.5 text-[12px] font-semibold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="전부 비우기">전부 비우기</button>
+              <select aria-label="예시로 채우기" class="rounded-lg bg-white/10 px-2.5 text-[12px] font-semibold text-white outline-none" :class="isMo ? 'h-11' : 'h-9'"><option>예시로 채우기…</option><option>카페</option><option>오피스</option></select>
+              <span class="flex-1" />
+              <button type="button" class="rounded-lg bg-white/10 px-3.5 text-[12px] font-semibold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-json">{ } JSON으로 보기</button>
+              <button type="button" class="rounded-lg bg-[#ffc400] px-4 text-[13px] font-bold text-black" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-apply">이 공간 적용</button>
+            </div>
+          </section>
+
         <!-- ① 공간 -->
-        <div v-if="s.createStep === 1" class="mt-4 grid gap-4" :class="isMo ? 'grid-cols-1' : 'grid-cols-2'">
+        <div v-else-if="s.createStep === 1" class="mt-4 grid gap-4" :class="isMo ? 'grid-cols-1' : 'grid-cols-2'">
           <section class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) p-4" aria-label="공간 설정">
             <h3 class="m-0 text-[15px] font-bold">공간</h3>
-            <button type="button" class="mt-3 flex w-full flex-col items-center gap-1.5 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-transparent px-4 py-5 text-[13px] font-semibold text-(--x-text-2) hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="plan-image">
+            <button type="button" class="mt-3 flex w-full flex-col items-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-transparent px-4 py-5 text-[13px] font-semibold text-(--x-text-2) hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="plan-image">
               도면 이미지 선택
-              <span class="text-[12px] font-normal text-(--x-text-3)">이미지→공간 <strong class="text-(--x-brand)">✦15</strong> · 도면·현장 사진을 밑그림으로 깔아요</span>
+              <span class="text-[12px] font-normal text-(--x-text-3)">그림 생성은 장당 별도 · 도면·현장 사진을 밑그림으로 깔아요</span>
             </button>
             <p class="m-0 mt-4 text-[12px] font-semibold text-(--x-text-3)">샘플 공간</p>
-            <div class="mt-1.5 flex flex-wrap gap-1.5" role="radiogroup" aria-label="샘플 공간">
+            <div class="mt-1.5 flex flex-wrap gap-2" role="radiogroup" aria-label="샘플 공간">
               <button v-for="sample in ['오피스', '한옥 마당', '골목']" :key="sample" type="button" role="radio" :aria-checked="s.sample === sample" class="rounded-full border px-3.5 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.sample === sample ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3) hover:text-(--x-text)']" data-act="sample" :data-val="sample">{{ sample }}</button>
             </div>
             <div class="mt-4 grid grid-cols-3 gap-2">
@@ -425,103 +505,48 @@ function onFocusout(e) {
           </section>
         </div>
 
-        <!-- ② 프롬프트 -->
-        <section v-else class="mt-4 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) p-4" aria-label="장면 프롬프트">
-          <h3 class="m-0 text-[15px] font-bold">프롬프트</h3>
-          <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-3)">{{ s.place || s.sample || '빈 공간' }} · 장소, 인물, 시간에 따른 행동, 카메라가 보는 모습을 적어 주세요</p>
-          <label class="mt-3 block text-[12px] font-semibold text-(--x-text-3)" for="bb-scene-prompt">장면 입력</label>
-          <textarea id="bb-scene-prompt" v-model="s.scenePrompt" rows="4" class="mt-1.5 w-full resize-y rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3 text-[13px] leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)" placeholder="예: 카페 / 민수가 앉아 있다 / 0~3초: 민수가 일어난다 / 카메라 1대: 정면에서 촬영" />
-          <div class="mt-2 flex flex-wrap gap-2">
-            <button type="button" class="rounded-full border border-(--x-brand) bg-(--x-brand)/10 px-3 text-[12px] font-bold text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="example-fill">예시 채우기</button>
-            <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" :aria-expanded="s.advanced" data-act="toggle-advanced">고급 설정 {{ s.advanced ? '접기' : '펼치기' }}</button>
+        <!-- ② 장면 프롬프트 (실제 화면 기준) -->
+        <section v-else-if="s.createStep === 2" class="mt-6" aria-label="장면 프롬프트">
+          <button type="button" class="rounded-lg bg-white/10 px-3.5 text-[13px] font-semibold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="create-step" data-val="0">← 공간 준비로 돌아가기</button>
+          <div class="mt-3 rounded-2xl border border-[#ffc400]/40 bg-[#101216] p-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-[18px] font-extrabold text-white">장면 프롬프트</span>
+              <span class="rounded-full border border-[#ffc400]/60 px-3 py-1 text-[12px] font-semibold text-[#ffd34d]">입력 도움말</span>
+            </div>
+            <button type="button" class="mt-3.5 rounded-full border border-white/20 px-3.5 text-[13px] font-semibold text-white hover:border-[#ffc400] hover:text-[#ffd34d]" :class="ctl" data-act="example-fill">✓ 3명 장면 프롬프트</button>
+            <textarea id="bb-scene-prompt" v-model="s.scenePrompt" rows="7" aria-label="장면 프롬프트 입력" class="mt-3 w-full resize-y rounded-xl border border-white/15 bg-black/50 p-4 text-[15px] font-semibold leading-[1.9] text-white outline-none placeholder:text-white/40 focus:border-[#ffc400]" placeholder="장면: 콘크리트 카페 / 겨울 오후, 창가 바와 왼쪽 카운터가 있는 따뜻한 카페&#10;인물: 예은, 진서, 서영&#10;0-10초: 예은은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고, 서영은 카운터 뒤에서 커피머신으로 커피를 내리고, 진서가 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서 서영을 마주보고 주문한다&#10;카메라 1대: 카페 전체를 와이드로 촬영, 남쪽 바닥을 따라 천천히 아크로 이동하며 진서를 따라간다" />
+            <div class="mt-3 border-t border-dashed border-white/15 pt-3 text-[13px] leading-[1.9] text-white/55" aria-label="미리보기">
+              <p class="m-0">미리보기 — 아래 ✦ 1-Click 을 눌러야 반영됩니다:</p>
+              <p class="m-0">· 장소: 카페</p>
+              <p class="m-0">· 인물 3명: 예은(정지), 진서(정지), 서영(정지)</p>
+              <p class="m-0">· 소품 5개: 커피머신, 테이블, 카운터, 의자, 창문</p>
+              <p class="m-0">· 카메라 1대: CAM 1 · arc(left) · 와이드/아이레벨 · 예은 팔로우</p>
+              <p class="m-0 truncate">· 비트 1개 (총 10.0초): 0~10초 · 예은은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고, 서영은 카운터 뒤에서 커피머신으로 커피를 내리고, 진서가 정문으로 들어와 서쪽 복도를…</p>
+            </div>
+            <button type="button" class="mt-4 w-full rounded-xl text-[16px] font-extrabold" style="background:#ffc400;color:#000" :class="isMo ? 'h-12' : 'h-12'" data-act="make">장면 만들기 · 처음 ✦100 · 재생성 ✦50</button>
+            <p class="m-0 mt-3 rounded-lg border border-[#ffc400]/25 bg-[#ffc400]/5 px-3.5 py-2.5 text-[12px] text-white/60">⚠ 다시 배치하면 현재 장면은 <strong class="text-[#ffd34d]">새로 분석</strong>됩니다. 기존 장면에 이어 붙이지 않습니다. 되돌리기 Ctrl+Z</p>
           </div>
-          <div v-if="s.advanced" class="mt-3 grid gap-2" :class="isMo ? 'grid-cols-1' : 'grid-cols-3'">
-            <label class="text-[12px] font-semibold text-(--x-text-3)">카메라 수
-              <select aria-label="카메라 수" class="mt-1 w-full rounded-md border border-(--x-border) bg-(--x-panel) px-2 text-[13px] text-(--x-text)" :class="ctl"><option>1대</option><option>2대</option><option>3대</option></select>
-            </label>
-            <label class="text-[12px] font-semibold text-(--x-text-3)">시간대
-              <select v-model="s.sunTime" aria-label="시간대" class="mt-1 w-full rounded-md border border-(--x-border) bg-(--x-panel) px-2 text-[13px] text-(--x-text)" :class="ctl"><option>주간</option><option>석양</option><option>밤</option><option>흐림</option></select>
-            </label>
-            <label class="text-[12px] font-semibold text-(--x-text-3)">분위기
-              <select aria-label="분위기" class="mt-1 w-full rounded-md border border-(--x-border) bg-(--x-panel) px-2 text-[13px] text-(--x-text)" :class="ctl"><option>차분함</option><option>긴장감</option><option>따뜻함</option><option>코믹</option></select>
-            </label>
-          </div>
-          <p class="m-0 mt-4 text-[12px] font-semibold text-(--x-text-3)">레퍼런스 이미지</p>
-          <div class="mt-1.5 flex flex-wrap gap-2">
-            <span v-for="n in s.refCount" :key="n" class="flex h-16 w-24 items-center justify-center rounded-md border border-(--x-border) bg-(--x-elevated) text-[12px] text-(--x-text-3)">레퍼런스 {{ n }}</span>
-            <button type="button" class="flex h-16 w-24 flex-col items-center justify-center gap-1 rounded-md border border-dashed border-(--x-border-strong) bg-transparent text-[12px] font-semibold text-(--x-text-2) hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="ref-add"><Plus :size="16" />이미지 추가</button>
-          </div>
-          <div class="mt-5 flex flex-wrap items-center gap-2">
-            <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-[12px] text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="create-step" data-val="1">← 공간으로 돌아가기</button>
-            <div class="flex-1" />
-            <span class="text-[12px] text-(--x-text-3)">장면 초안 <strong class="text-(--x-brand)">✦40</strong> · 사진+장면 <strong class="text-(--x-brand)">✦50</strong></span>
-            <button type="button" class="rounded-md bg-(--x-brand) px-5 text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-9'" data-act="make">이 결과로 만들기</button>
-          </div>
-          <p class="m-0 mt-2 text-[12px] text-(--x-text-3)">2027년 1월 31일부터 차감돼요. 그전까지는 무료예요</p>
         </section>
       </div>
     </main>
 
-    <!-- ===== view: workbench (작업공간) ===== -->
+    <!-- ===== view: workbench (작업공간 — 실제 화면 기준: 무대 전체, 레일·패널 없음) ===== -->
     <template v-else>
-      <div class="relative flex min-h-0 flex-1" :class="isMo ? 'flex-col overflow-y-auto' : ''">
-        <!-- 왼쪽 아이콘 레일 (BbSideRail 형태: 카테고리 클릭 → 아코디언 해당 섹션 열기) -->
-        <div class="flex shrink-0 gap-1 border-(--x-border) bg-(--x-panel) p-1" :class="isMo ? 'flex-row flex-wrap border-b px-2' : 'w-14 flex-col items-stretch border-r py-2'" aria-label="왼쪽 레일">
-          <button v-for="item in railItems" :key="item.key" type="button" :aria-label="item.aria" :title="item.aria" :aria-expanded="s.toggles.side && s.openSec[item.key]" class="flex flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1.5 text-[12px] leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'min-h-11 min-w-11 flex-1' : '', s.toggles.side && s.railSec === item.key && s.openSec[item.key] ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)']" data-act="rail-sec" :data-val="item.key">
-            <component :is="item.icon" :size="16" /><span>{{ item.label }}</span>
-          </button>
-          <div v-if="!isMo" class="flex-1" />
-          <button type="button" aria-label="되돌리기 기록" title="히스토리" :aria-expanded="s.historyOpen" class="flex flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1.5 text-[12px] leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'min-h-11 min-w-11 flex-1' : '', s.historyOpen ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text)']" data-act="history">
-            <History :size="16" /><span>히스토리</span>
-          </button>
-          <button type="button" aria-label="홈 — 프로젝트 목록" title="홈" class="flex flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1.5 text-[12px] leading-tight text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'min-h-11 min-w-11 flex-1' : ''" data-act="rail-home">
-            <House :size="16" /><span>홈</span>
-          </button>
+      <main class="relative flex min-h-0 flex-1 flex-col" aria-label="무대" @pointerdown="onStagePointerDown" @pointerup="onStagePointerUp" @pointerleave="onStagePointerUp">
+        <BbStage :device="device" :s="s" />
+      </main>
+      <aside v-if="s.historyOpen" class="absolute z-40 w-[280px] max-w-[86%] rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated)/97 p-2 shadow-[var(--x-shadow-pop)]" :class="isMo ? 'left-2 top-14' : 'left-3 top-16'" aria-label="되돌리기 기록">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h3 class="m-0 flex items-center gap-2 text-[13px] font-bold text-(--x-text)"><History :size="14" class="text-(--x-brand)" />히스토리</h3>
+          <button type="button" aria-label="닫기" class="flex shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'" data-act="history-close"><X :size="14" /></button>
         </div>
-
-        <!-- 아코디언 316px (pc/ta) -->
-        <aside v-if="!isMo && s.toggles.side" class="w-[316px] shrink-0 overflow-y-auto border-r border-(--x-border) bg-(--x-panel)" aria-label="사이드 패널">
-          <BbSidePanel :device="device" :s="s" />
-        </aside>
-
-        <!-- 무대 + 타임라인 도크 -->
-        <main class="relative flex min-w-0 flex-1 flex-col" :class="isMo ? 'flex-none' : 'min-h-0'" aria-label="무대">
-          <div class="flex min-h-0 flex-1 flex-col" :class="isMo ? '' : 'pb-[254px]'">
-            <BbStage :device="device" :s="s" />
-          </div>
-          <div v-if="!isMo" class="absolute inset-x-2.5 bottom-2.5 z-30">
-            <BbTimeline :device="device" :s="s" />
-          </div>
-        </main>
-
-        <!-- 히스토리 패널 (BbHistoryPanel 형태: 되돌리기 목록 목업) -->
-        <aside v-if="s.historyOpen" class="absolute z-40 w-[280px] max-w-[86%] rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated)/97 p-2 shadow-[var(--x-shadow-pop)]" :class="isMo ? 'left-2 top-14' : 'left-16 top-2'" aria-label="되돌리기 기록">
-          <div class="flex items-center justify-between gap-2 px-1">
-            <h3 class="m-0 flex items-center gap-1.5 text-[13px] font-bold text-(--x-text)"><History :size="14" class="text-(--x-brand)" />히스토리</h3>
-            <button type="button" aria-label="닫기" class="flex shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'" data-act="history-close"><X :size="14" /></button>
-          </div>
-          <div class="mt-1 flex flex-col" role="listbox" aria-label="히스토리 목록">
-            <button v-for="(entry, i) in historyEntries" :key="entry" type="button" role="option" :aria-selected="s.historyIdx === i" class="flex items-center gap-2 rounded-md px-2 text-left text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', s.historyIdx === i ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : i > s.historyIdx ? 'text-(--x-text-3) hover:bg-(--x-chip)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="history-pick" :data-val="i">
-              <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full" :class="s.historyIdx === i ? 'bg-(--x-brand)' : 'bg-(--x-border-strong)'" />
-              <span class="min-w-0 flex-1 truncate">{{ entry }}</span>
-              <span v-if="s.historyIdx === i" class="shrink-0 rounded-full border border-(--x-brand)/50 px-1.5 py-0.5 text-[12px] font-bold leading-none">현재</span>
-            </button>
-          </div>
-        </aside>
-
-        <!-- 모바일: 세로 쌓기 (사이드 패널 → 타임라인) -->
-        <template v-if="isMo">
-          <aside v-if="s.toggles.side" class="shrink-0 border-t border-(--x-border) bg-(--x-panel)" aria-label="사이드 패널">
-            <BbSidePanel :device="device" :s="s" />
-          </aside>
-          <div class="shrink-0 p-2.5">
-            <BbTimeline :device="device" :s="s" />
-          </div>
-        </template>
-      </div>
+        <div class="mt-1 flex flex-col" role="listbox" aria-label="히스토리 목록">
+          <button v-for="(entry, i) in historyEntries" :key="entry" type="button" role="option" :aria-selected="s.historyIdx === i" class="flex items-center gap-2 rounded-md px-2 text-left text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', s.historyIdx === i ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="history-pick" :data-val="i">{{ entry }}</button>
+        </div>
+      </aside>
 
       <!-- 하단 상태바: 단축키 힌트 -->
-      <footer class="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-(--x-border) bg-(--x-panel) px-3 py-1.5 text-[12px] text-(--x-text-3)" aria-label="단축키 힌트">
+      <XFooter variant="plain" class="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-(--x-border) bg-(--x-panel) px-3 py-1.5 text-[12px] text-(--x-text-3)" aria-label="단축키 힌트">
         <span class="flex items-center gap-1"><Check :size="11" class="text-(--x-success)" />{{ s.saved ? '저장됨 · 방금' : '저장 중' }}</span>
         <span>선택: {{ s.selected.name }}</span>
         <span v-if="!isMo">보기: {{ s.stageView === '2d' ? '도면' : s.stageView === '3d' ? '무대' : '분할' }}</span>
@@ -530,14 +555,38 @@ function onFocusout(e) {
         <span v-for="[key, label] in shortcuts.slice(0, isMo ? 3 : 7)" :key="key" class="flex items-center gap-1">
           <kbd class="rounded border border-(--x-border-strong) bg-(--x-chip) px-1.5 py-0.5 font-mono text-[12px] leading-none text-(--x-text-2)">{{ key }}</kbd>{{ label }}
         </span>
-      </footer>
+      </XFooter>
     </template>
 
-    <!-- 내보내기 서랍 (BbExportDrawer 형태: 작업공간 위 오른쪽 서랍) -->
-    <div v-if="s.exportOpen" class="x-scrim absolute inset-0 z-40 bg-(--x-black)/50" data-act="export-close">
-      <aside role="dialog" aria-modal="true" aria-label="내보내기" class="absolute inset-y-0 right-0 flex w-[min(720px,94%)] flex-col border-l border-(--x-border-strong) bg-(--x-panel) shadow-[var(--x-shadow-pop)]">
-        <BbExportPanel :device="device" :s="s" />
-      </aside>
+
+    <!-- 추가 모달 (왼쪽 추가 버튼·무대 빈 공간 길게 누르기) / 인물=모션 모달 -->
+    <div v-if="s.addModal === 'motion'" class="x-scrim absolute inset-0 z-50 flex items-center justify-center bg-(--x-black)/60 p-4" data-act="add-modal-close">
+      <div role="dialog" aria-modal="true" :aria-label="s.addModal === 'motion' ? '모션 모달' : '추가'" class="x-modal w-full max-w-[420px] rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-5 shadow-[var(--x-shadow-pop)]">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="m-0 text-[17px] font-bold">{{ s.addModal === 'motion' ? '인물 모션' : '무대에 추가' }}</h2>
+          <button type="button" aria-label="닫기" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="add-modal-close" data-val="btn">✕</button>
+        </div>
+        <template v-if="s.addModal === 'add'">
+          <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">카메라·소품·인물을 골라 무대에 넣어요</p>
+          <div class="mt-4 grid grid-cols-3 gap-2">
+            <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-[13px] font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="add" data-val="카메라"><Camera :size="20" />카메라</button>
+            <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-[13px] font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="add" data-val="소품"><Plus :size="20" />소품</button>
+            <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-[13px] font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="motion-modal"><Sparkles :size="20" />인물</button>
+          </div>
+        </template>
+        <template v-else>
+          <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">인물을 넣고 모션을 지정해요 · AI 처음 <strong class="text-(--x-brand)">✦100</strong> · 재생성 <strong class="text-(--x-brand)">✦50</strong></p>
+          <div class="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="모션 선택">
+            <button v-for="m in ['걷기', '앉기', '일어서기', '돌아보기', '손 흔들기', '뛰기']" :key="m" type="button" role="radio" :aria-checked="s.motion === m" class="h-9 rounded-full border px-3.5 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="s.motion === m ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3) hover:text-(--x-text)'" data-act="motion-pick" :data-val="m">{{ m }}</button>
+          </div>
+          <button type="button" class="mt-5 h-11 w-full rounded-md bg-(--x-brand) text-[13px] font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="motion-apply">인물 추가하고 모션 적용 · ✦100</button>
+        </template>
+      </div>
+    </div>
+
+    <!-- 내보내기 서랍 — 영상 툴로 보내기 없음 (Cha 2026-12-17, Vibe 다듬기로 보내기만 유지) -->
+    <div v-if="s.exportOpen" class="absolute inset-0 z-40 bg-(--x-panel)" role="dialog" aria-modal="true" aria-label="내보내기">
+      <BbExportPanel :device="props.device" :s="s" />
     </div>
 
     <!-- 도움말 / 단축키 안내 -->

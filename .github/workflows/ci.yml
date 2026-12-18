@@ -1,0 +1,84 @@
+# PR 검사: 정적 검사 → 타입 → 단위 테스트 → 정적 생성 → 접근성 → 시각 회귀
+# 배포는 하지 않는다 (배포 방법은 README 참고).
+name: CI
+
+"on":
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            visual-tests/package-lock.json
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 정적 검사 (화면 수·alt·aria-label·로케일)
+        run: npm run lint
+
+      # vue-tsc devDependency 추가 완료(2026-12-14) — nuxt typecheck로
+      # 전체(.vue 포함) 검사. 루트 tsconfig.json(프로젝트 참조)이 전제다.
+      - name: 타입 검사
+        run: npm run typecheck
+
+      - name: 단위 테스트
+        run: npm test
+
+      - name: 정적 생성 (nuxt generate)
+        run: npm run generate
+
+      - name: 시각·접근성 검사 도구 설치
+        run: |
+          npm ci --prefix visual-tests
+          npx --prefix visual-tests playwright install --with-deps chromium
+          # visual-tests/playwright.config.ts는 CHROME_PATH가 없으면 로컬 stock
+          # Chrome 경로를 쓰므로, CI에서는 설치된 Chromium 경로를 넘긴다.
+          CHROME_BIN="$(find "$HOME/.cache/ms-playwright" -type f \( -name chrome -o -name headless_shell \) | head -n 1)"
+          echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
+
+      # 게이트는 critical까지. 2026-12-13 실측 baseline: critical 0 ·
+      # serious 6노드(label-content-name-mismatch) · moderate 9노드(landmark).
+      # baseline 정리 후 --fail-on=serious로 올릴 것.
+      - name: 접근성 검사 (axe-core)
+        run: npm run axe
+
+      # Playwright 기준선은 있다: visual-tests/baseline-pages/ 35장
+      # (pc 12·ta 12·mo 11, 스펙 기대 수와 일치). 다만 기준선 생성
+      # (2026-12-13) 이후 UI가 바뀌어 지금은 stale하다 — 2026-12-14
+      # 로컬 실측(당일 빌드 .output 기준) 35장 중 16장 통과·19장 실패.
+      # 이 상태로 게이트로 올리면 의도된 UI 변경까지 전부 CI 실패가 되므로
+      # continue-on-error를 유지한다. 승격 조건: UI 확정 시점에
+      #   npm run generate && cd visual-tests && npx playwright test --update-snapshots
+      # 로 기준선을 재생성·커밋하고, 로컬 전체 통과를 확인한 뒤
+      # continue-on-error를 제거할 것.
+      - name: 시각 회귀 (Playwright)
+        continue-on-error: true
+        working-directory: visual-tests
+        run: npx playwright test
+
+      - name: 시각 회귀 결과물 보관
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-test-results
+          path: visual-tests/test-results/
+          if-no-files-found: ignore
+          retention-days: 7

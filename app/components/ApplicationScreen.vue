@@ -146,10 +146,6 @@ function onBlur(key: FieldKey) {
 function onInput(key: FieldKey) {
   if (errors.value[key]) void applyError(key)
 }
-const errorList = computed(() =>
-  FIELD_ORDER.filter((k) => errors.value[k]).map((k) => ({ key: k, message: errors.value[k] as string })),
-)
-
 function focusField(key: FieldKey) {
   const root = rootRef.value
   if (!root) return
@@ -210,52 +206,52 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
         : 'position:relative;width:390px;height:844px;max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden;background:var(--x-bg);color:var(--x-text)'"
   >
     <!-- 상단 바 (PC) -->
-    <header v-if="isPc" class="flex h-16 shrink-0 items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-6">
+    <XHeader device="pc" v-if="isPc" class="h-16 shrink-0 gap-2">
       <a :href="href(3)" class="flex min-h-11 shrink-0 items-center rounded-(--x-radius-md) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="Xconda 홈">
-        <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover">
+        <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0">
       </a>
       <a :href="href(6)" :class="navBtn">스튜디오 ▾</a>
       <a :href="href(10)" :class="navBtn">이미지 ▾</a>
       <a :href="href(13)" :class="navBtn">영상 ▾</a>
       <a :href="href(17)" :class="navBtn">오디오</a>
       <a :href="href(22)" :class="navBtn">커뮤니티</a>
-      <a :href="href(13)" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-[12px] font-semibold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg)">AI에게 제작 맡기기</a>
+      <a :href="href(13)" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-[12px] font-semibold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg)">AI 제작 맡기기</a>
       <span class="flex-1" />
       <a :href="workspaceHref" :class="navBtn">Workspace</a>
       <a href="https://hub.xconda.ai" target="_blank" rel="noopener" :class="navBtn">Hub</a>
       <a :href="pricingHref" :class="navBtn">요금</a>
       <a :href="href(43)" :class="navBtn">MCP</a>
       <a :href="href(46)" aria-current="page" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 px-3 text-[12px] font-semibold text-(--x-brand) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이용 신청</a>
-      <a :href="href(46)" class="ml-1 flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-[12px] font-bold text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="언어 선택"><Globe :size="15" aria-hidden="true" />KO</a>
+      <a :href="href(46)" class="ml-1 flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-[12px] font-bold text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="KO 언어 선택"><Globe :size="15" aria-hidden="true" />KO</a>
       <a :href="href(5)" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) text-[13px] text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="프로필 메뉴">J</a>
-    </header>
+    </XHeader>
 
     <!-- 상단 바 (태블릿) -->
-    <header v-else-if="isTa" class="flex h-16 shrink-0 items-center gap-1.5 border-b border-(--x-border) bg-(--x-bg) px-5">
+    <XHeader device="pc" v-else-if="isTa" class="h-16 shrink-0 gap-2">
       <a :href="href(3)" class="flex min-h-11 shrink-0 items-center rounded-(--x-radius-md) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="Xconda 홈">
-        <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="h-6 w-[113px] shrink-0 object-cover">
+        <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0">
       </a>
-      <a :href="href(13)" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-[12px] font-semibold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg)">AI에게 제작 맡기기</a>
+      <a :href="href(13)" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-[12px] font-semibold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg)">AI 제작 맡기기</a>
       <span class="flex-1" />
       <a :href="href(46)" aria-current="page" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 px-3 text-[12px] font-semibold text-(--x-brand) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이용 신청</a>
-      <a :href="pricingHref" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) px-2 text-[13px] text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">개인 ✦ 52,587</a>
+      <a :href="pricingHref" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) px-2 text-[13px] text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><XCreditBadge /></a>
       <a :href="href(5)" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) text-[13px] text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="프로필 메뉴">J</a>
-    </header>
+    </XHeader>
 
     <!-- 상단 바 (모바일) -->
-    <header v-else class="flex h-[69px] shrink-0 items-center gap-2 border-b border-(--x-border) bg-(--x-bg) px-3.5">
+    <XHeader device="pc" v-else class="h-[72px] shrink-0 gap-2 px-3.5">
       <a :href="pricingHref" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="뒤로">
         <ArrowLeft :size="16" aria-hidden="true" />
       </a>
       <strong class="ml-1 whitespace-nowrap text-[14px]">이용 신청</strong>
       <span class="flex-1" />
-    </header>
+    </XHeader>
 
     <main class="min-h-0 flex-1 overflow-y-auto" :class="isPc ? 'px-10 py-10' : isTa ? 'px-6 py-8' : 'px-4 py-5'">
-      <div :class="isPc ? 'mx-auto grid w-full max-w-[1360px] grid-cols-[minmax(0,1fr)_340px] items-start gap-5' : 'mx-auto w-full max-w-[680px]'">
+      <div class="app-layout" :class="isPc ? 'mx-auto grid w-full max-w-[1008px] grid-cols-[minmax(0,1fr)] items-start gap-5' : 'mx-auto w-full max-w-[680px]'">
         <!-- 본문 열 -->
         <div class="min-w-0">
-          <p class="m-0 flex items-center gap-1.5 text-[12px] font-semibold text-(--x-brand)">
+          <p class="m-0 flex items-center gap-2 text-[12px] font-semibold text-(--x-brand)">
             <Building2 :size="14" aria-hidden="true" />
             <span>Enterprise · 워크스페이스</span>
           </p>
@@ -331,21 +327,6 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
           <!-- 신청 폼 -->
           <form v-else class="mt-6 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5 sm:p-6" novalidate @submit.prevent="onSubmit">
             <p class="m-0 text-[12px] text-(--x-text-3)">* 표시는 필수 입력이에요</p>
-
-            <!-- 오류 요약 -->
-            <div v-if="errorList.length" :key="errorList.length" class="x-error-shake mt-4 rounded-(--x-radius-lg) border border-[rgba(255,138,122,0.55)] bg-(--x-error-soft)/[0.08] px-4 py-3" role="alert">
-              <p class="m-0 flex items-center gap-1.5 text-[13px] font-bold text-(--x-error-soft)">
-                <CircleAlert :size="16" aria-hidden="true" />
-                <span>{{ errorList.length }}개 항목을 확인해 주세요</span>
-              </p>
-              <ul class="m-0 mt-1 list-none p-0">
-                <li v-for="e in errorList" :key="e.key">
-                  <button type="button" class="flex min-h-11 w-full items-center gap-1.5 rounded-(--x-radius-sm) px-1 text-left text-[13px] text-(--x-error-soft) underline decoration-[rgba(255,179,167,0.5)] underline-offset-4 outline-none transition hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="focusField(e.key)">
-                    {{ e.message }}
-                  </button>
-                </li>
-              </ul>
-            </div>
 
             <div class="mt-5 grid gap-5" :class="{ 'grid-cols-2': isPc }">
               <div>
@@ -620,7 +601,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
         </div>
 
         <!-- 안내 열 -->
-        <aside class="min-w-0" :class="isPc ? 'sticky top-0' : 'mt-6'">
+        <aside class="mt-6 min-w-0">
           <div class="rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5">
             <h2 class="m-0 text-[14px] font-bold">신청 후 진행 순서</h2>
             <ol class="m-0 mt-4 list-none space-y-4 p-0">

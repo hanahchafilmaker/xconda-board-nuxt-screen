@@ -11,6 +11,9 @@ import { toast } from 'vue-sonner'
 import McpTopBar from '~/components/McpTopBar.vue'
 import McpCopyField from '~/components/McpCopyField.vue'
 import McpBottomNav from '~/components/McpBottomNav.vue'
+import McpSidebar from '~/components/McpSidebar.vue'
+import ClaudeLogo from '~/components/ClaudeLogo.vue'
+import { CREDIT_BALANCE } from '~/data/wallet'
 import imgCut2 from '~/assets/img/1208/edc7b200596758c4c151c75b884ac739692ddaeb.webp'
 
 const props = defineProps<{ device: 'pc' | 'ta' | 'mo' }>()
@@ -40,14 +43,13 @@ function onTabKeydown(e: KeyboardEvent) {
   tabRefs.value[next]?.focus()
 }
 
-// ---- 연결 상태 ----
-const connected = ref(true)
+// ---- 연결 상태 (상단 MCP 목적지 분기와 공유, 기본은 연결 전) ----
+const connected = useMcpConnection()
 const testing = ref(false)
-const testState = ref<'idle' | 'ok' | 'error'>('ok')
-const reconnecting = ref(false)
-const lastChecked = ref('2026-12-12 13:41')
-const lastUsed = ref('2026-12-12 13:40')
-const connectedAt = ref('2026-12-04 00:15')
+const testState = ref<'idle' | 'ok' | 'error'>(connected.value ? 'ok' : 'idle')
+const lastChecked = ref(connected.value ? '2026-12-12 13:41' : '')
+const lastUsed = ref(connected.value ? '2026-12-12 13:40' : '')
+const connectedAt = ref(connected.value ? '2026-12-04 00:15' : '')
 const timers: ReturnType<typeof setTimeout>[] = []
 onBeforeUnmount(() => { timers.forEach(clearTimeout); stopJobTimer() })
 function later(fn: () => void, ms: number) { timers.push(setTimeout(fn, ms)) }
@@ -63,35 +65,25 @@ function runTest() {
   later(() => {
     testing.value = false
     lastChecked.value = nowLabel()
-    if (connected.value) {
+    if (!connected.value) {
+      // 목업: Claude에 커넥터를 추가한 뒤 테스트하면 연결됨으로 전환된다
+      connected.value = true
+      connectedAt.value = nowLabel()
+      testState.value = 'ok'
+      toast.success('Claude와 연결됐어요')
+      startMockJob()
+    } else {
       testState.value = 'ok'
       toast.success('연결이 정상이에요')
-    } else {
-      testState.value = 'error'
-      toast.error('연결을 확인할 수 없어요. Claude에서 다시 연결해 주세요')
     }
   }, 900)
-}
-function finishReconnect() {
-  if (reconnecting.value) return
-  reconnecting.value = true
-  later(() => {
-    reconnecting.value = false
-    connected.value = true
-    testState.value = 'ok'
-    connectedAt.value = nowLabel()
-    lastChecked.value = nowLabel()
-    toast.success('Claude와 다시 연결됐어요')
-  }, 1000)
 }
 function guideVideo() { toast('가이드 영상은 준비 중이에요. 진행 순서는 이 화면에서 바로 확인할 수 있어요') }
 
 // ---- 사용량 · 진행 작업 · 내역 ----
-const used = ref(113)
-const limit = 1000
-const remaining = ref(387)
-const generations = ref(2)
-const usedPct = computed(() => Math.min(100, Math.round((used.value / limit) * 100)))
+const used = ref(connected.value ? 113 : 0)
+const remaining = ref(CREDIT_BALANCE)
+const generations = ref(connected.value ? 2 : 0)
 const refreshing = ref(false)
 const refreshedAt = ref('13:41')
 function refreshUsage() {
@@ -105,7 +97,7 @@ function refreshUsage() {
 }
 
 interface Job { title: string; elapsed: number; progress: number; expected: number }
-const running = ref<Job | null>({ title: 'Auto Angle · 뒷모습 1장', elapsed: 38, progress: 62, expected: 59 })
+const running = ref<Job | null>(connected.value ? { title: 'Auto Angle · 뒷모습 1장', elapsed: 38, progress: 62, expected: 59 } : null)
 const jobNotice = ref('')
 let jobTimer: ReturnType<typeof setInterval> | undefined
 function stopJobTimer() { if (jobTimer) clearInterval(jobTimer); jobTimer = undefined }
@@ -119,11 +111,18 @@ function startJobTimer() {
     if (job.progress >= 100) completeJob()
   }, 1000)
 }
-startJobTimer()
+if (running.value) startJobTimer()
+function startMockJob() {
+  if (running.value) return
+  running.value = { title: 'Auto Angle · 뒷모습 1장', elapsed: 0, progress: 4, expected: 59 }
+  if (!history.value.some((r) => r.status === 'running')) {
+    history.value.unshift({ id: Date.now(), status: 'running', title: 'Auto Angle · 뒷모습 1장', desc: 'Claude에서 요청한 생성', when: nowLabel().slice(5), credits: '예상 59 cr' })
+  }
+  startJobTimer()
+}
 
 interface HistoryRow { id: number; status: 'running' | 'done' | 'cancelled' | 'lookup'; title: string; desc: string; when: string; credits: string }
 const history = ref<HistoryRow[]>([
-  { id: 1, status: 'running', title: 'Auto Angle · 뒷모습 1장', desc: 'Claude에서 요청한 생성', when: '12-12 13:40', credits: '예상 59 cr' },
   { id: 2, status: 'done', title: 'Auto Angle · 뒷모습 1장', desc: 'Claude에서 요청한 생성', when: '12-04 14:12', credits: '59 cr' },
   { id: 3, status: 'done', title: 'Auto Angle · 1앵글 2K', desc: 'Claude에서 요청한 생성', when: '12-04 00:28', credits: '59 cr' },
   { id: 4, status: 'lookup', title: '크레딧 잔액 확인', desc: '조회만 했어요', when: '12-04 00:20', credits: '0 cr' },
@@ -201,22 +200,26 @@ function confirmDisconnect() {
   }, 800)
 }
 const connectSteps = [
-  { title: 'Settings → Plugins', note: '' },
-  { title: 'Add → Add custom connector', note: '' },
-  { title: '서버 URL 붙여넣기 → Continue', note: '' },
-  { title: 'Name Xconda 확인 → Add', note: '로그인 방식은 그대로 두세요' },
-  { title: 'Allow → Connected', note: 'Xconda 로그인 상태가 필요해요' },
+  { title: '설정 → 플러그인 → 추가', note: '왼쪽 아래 프로필 → 설정 → 플러그인, 추가 → 커스텀 커넥터 추가' },
+  { title: '서버 URL 붙여넣기', note: '서버 URL 칸에 붙여넣기 → 계속' },
+  { title: '이름 확인 → 추가 → 허용', note: '이름 Xconda 확인, 나머지 그대로 → 추가, 허용 창에서 허용하면 연결 완료' },
 ]
 </script>
 
 <template>
   <div class="mcp-root">
     <McpTopBar :device="device" :current="44" :credit="remaining" />
+    <div class="mcp-body">
+    <McpSidebar v-if="device === 'pc'" />
     <main class="mcp-scroll" :class="`dev-${device}`">
       <div class="wrap">
-        <p class="eyebrow"><span class="beta-badge">베타</span><a class="intro-link" :href="href(43)">MCP 소개 보기</a></p>
-        <h1>MCP 연결</h1>
-        <p class="lead">Claude에서 Xconda 사용 · 연결 상태와 사용량 관리</p>
+        <p class="breadcrumb"><a :href="href(3)">홈</a><span aria-hidden="true">/</span><span aria-current="page">MCP 연결</span></p>
+        <div class="title-row">
+          <h1>MCP 연결</h1><span class="beta-badge">베타</span>
+          <span class="title-spacer" />
+          <a class="intro-link" :href="href(43)">MCP 소개 보기</a>
+        </div>
+        <p class="lead lead-claude"><ClaudeLogo :size="18" /><span>Claude에서 Xconda 사용 · 연결 상태와 사용량 관리</span></p>
 
         <div class="tabs" role="tablist" aria-label="MCP 연결 관리 탭" @keydown="onTabKeydown">
           <button
@@ -235,8 +238,8 @@ const connectSteps = [
           :aria-labelledby="`mcp-tab-${device}-connect`" class="panel-grid"
         >
           <article class="card">
-            <p class="card-eyebrow">STEP 01</p>
-            <h2>서버 URL 복사 · 연결 테스트</h2>
+            <p class="card-eyebrow">단계 01</p>
+            <h2>서버 URL 복사</h2>
             <p class="card-desc">Claude의 Add custom connector에 붙여넣을 주소예요.</p>
             <McpCopyField :value="SERVER_URL" />
             <div class="status-box" :class="{ bad: !connected || testState === 'error' }">
@@ -245,33 +248,29 @@ const connectSteps = [
                 <LinkOff v-else-if="!connected" :size="19" aria-hidden="true" class="bad-icon" />
                 <Info v-else :size="19" aria-hidden="true" />
                 <strong v-if="testing">연결을 확인하고 있어요…</strong>
-                <strong v-else-if="connected && testState === 'ok'">Connected · Claude</strong>
-                <strong v-else-if="!connected">연결이 해제된 상태예요</strong>
-                <strong v-else>연결 상태를 확인해 보세요</strong>
+                <strong v-else-if="connected">연결됨 · Claude</strong>
+                <strong v-else>아직 연결되지 않았어요</strong>
+              </p>
+              <p v-if="!connected && !testing" class="status-guide">
+                오른쪽 순서대로 추가한 뒤 아래 연결 테스트를 눌러 주세요.
               </p>
               <p v-if="testState === 'error'" class="status-error" role="alert">
                 연결을 확인할 수 없어요. Claude에서 커넥터를 다시 연결한 뒤 테스트해 주세요.
               </p>
               <dl class="meta-list">
-                <div><dt>연결 상태</dt><dd>{{ connected ? '정상' : '해제됨' }}<span v-if="connected && testState === 'ok'"> · 마지막 테스트 통과</span></dd></div>
-                <div><dt>마지막 확인</dt><dd>{{ lastChecked }}</dd></div>
-                <div><dt>마지막 사용</dt><dd>{{ lastUsed }} · Auto Angle 뒷모습 1장</dd></div>
+                <div><dt>연결 상태</dt><dd>{{ connected ? '정상' : '연결 전' }}<span v-if="connected && testState === 'ok'"> · 마지막 테스트 통과</span></dd></div>
+                <div><dt>마지막 확인</dt><dd>{{ lastChecked || '아직 없음' }}</dd></div>
                 <div><dt>이번 달 소모</dt><dd>{{ used }} cr · 생성 {{ generations }}회</dd></div>
                 <div>
                   <dt>잔여 크레딧</dt>
-                  <dd class="remain"><strong>{{ remaining }} cr</strong><a class="mini-link" :href="href(20)">충전하기</a></dd>
+                  <dd class="remain"><strong>{{ remaining.toLocaleString() }} cr</strong><a class="mini-link" :href="href(20)">충전하기</a></dd>
                 </div>
               </dl>
               <div class="card-actions">
-                <button type="button" class="btn btn-outline" :disabled="testing" @click="runTest">
+                <button type="button" class="btn btn-outline" style="background: var(--x-elevated); border: 1px solid var(--x-border-strong); color: var(--x-text)" :disabled="testing" @click="runTest">
                   <LoaderCircle v-if="testing" :size="16" aria-hidden="true" class="spin" />
                   <RefreshCw v-else :size="16" aria-hidden="true" />
                   <span>{{ testing ? '테스트 중…' : '연결 테스트' }}</span>
-                </button>
-                <button v-if="!connected" type="button" class="btn btn-yellow" :disabled="reconnecting" @click="finishReconnect">
-                  <LoaderCircle v-if="reconnecting" :size="16" aria-hidden="true" class="spin" />
-                  <Link v-else :size="16" aria-hidden="true" />
-                  <span>{{ reconnecting ? '연결 확인 중…' : 'Claude에서 연결을 마쳤어요' }}</span>
                 </button>
               </div>
             </div>
@@ -280,16 +279,16 @@ const connectSteps = [
           <article class="card">
             <div class="card-head">
               <div>
-                <p class="card-eyebrow">STEP 02 · CLAUDE</p>
-                <h2>Claude에 커넥터 추가</h2>
+                <p class="card-eyebrow">단계 02 · 03 · Claude</p>
+                <h2>Claude에 추가하고 허용</h2>
                 <p class="card-desc">Claude 설정 화면에서 진행해요.</p>
               </div>
               <button type="button" class="text-link" @click="guideVideo">
                 <Play :size="15" aria-hidden="true" /><span>가이드 영상</span><span class="soon-badge">준비 중</span>
               </button>
             </div>
-            <a class="btn btn-yellow btn-wide" href="https://claude.ai/settings" target="_blank" rel="noopener">
-              <span>Claude 커넥터 설정 열기</span><ExternalLink :size="16" aria-hidden="true" />
+            <a class="btn btn-outline btn-wide" style="background: var(--x-elevated); border: 1px solid var(--x-border-strong); color: var(--x-text)" href="https://claude.ai/settings" target="_blank" rel="noopener">
+              <ClaudeLogo :size="16" /><span>Claude 커넥터 설정 열기</span><ExternalLink :size="16" aria-hidden="true" />
             </a>
             <p class="steps-head"><strong>진행 순서</strong><span>약 1분</span></p>
             <ol class="connect-steps">
@@ -310,24 +309,19 @@ const connectSteps = [
           <div class="panel-grid">
             <article class="card">
               <div class="card-head">
-                <p class="card-eyebrow">USAGE · 이번 달</p>
+                <p class="card-eyebrow">사용량 · 이번 달</p>
                 <button type="button" class="text-link" :disabled="refreshing" @click="refreshUsage">
                   <RefreshCw :size="15" aria-hidden="true" :class="{ spin: refreshing }" />
                   <span>{{ refreshing ? '새로고침 중…' : '새로고침' }}</span>
                 </button>
               </div>
               <p class="usage-big"><strong>{{ used }}</strong><span>cr 소모</span></p>
-              <div
-                class="usage-bar" role="progressbar" aria-label="이번 달 MCP 크레딧 사용량"
-                :aria-valuenow="used" aria-valuemin="0" :aria-valuemax="limit"
-                :aria-valuetext="`${limit} cr 한도 중 ${used} cr 사용`"
-              ><span :style="{ width: `${usedPct}%` }" /></div>
-              <p class="card-desc">한도 {{ limit.toLocaleString() }} cr · {{ refreshedAt }} 기준</p>
+              <p class="card-desc">{{ refreshedAt }} 기준</p>
               <dl class="meta-list">
                 <div><dt>생성 횟수</dt><dd>{{ generations }}회 · Auto Angle</dd></div>
                 <div>
                   <dt>잔여 크레딧</dt>
-                  <dd class="remain"><strong>{{ remaining }} cr</strong><a class="mini-link" :href="href(20)">충전하기</a></dd>
+                  <dd class="remain"><strong>{{ remaining.toLocaleString() }} cr</strong><a class="mini-link" :href="href(20)">충전하기</a></dd>
                 </div>
                 <div><dt>기준 기간</dt><dd>2026-12-01 ~ 2026-12-31</dd></div>
               </dl>
@@ -335,7 +329,7 @@ const connectSteps = [
 
             <article class="card">
               <div class="card-head">
-                <p class="card-eyebrow">RUNNING · 진행 중 {{ running ? 1 : 0 }}건</p>
+                <p class="card-eyebrow">진행 중 {{ running ? 1 : 0 }}건</p>
                 <span v-if="running" class="auto-note">진행 상태가 자동으로 업데이트돼요</span>
               </div>
               <template v-if="running">
@@ -369,7 +363,7 @@ const connectSteps = [
 
           <article class="card history-card">
             <div class="card-head">
-              <p class="card-eyebrow">HISTORY · 작업 내역</p>
+              <p class="card-eyebrow">작업 내역</p>
               <a class="text-link" :href="href(18)"><span>Library에서 보기</span><ArrowRight :size="15" aria-hidden="true" /></a>
             </div>
             <ul class="history-list">
@@ -402,7 +396,7 @@ const connectSteps = [
                 <span class="app-avatar" aria-hidden="true">C</span>
                 <div class="app-body">
                   <p class="app-name">Claude</p>
-                  <p class="app-state"><span class="dot on" aria-hidden="true" /><span>Connected</span></p>
+                  <p class="app-state"><span class="dot on" aria-hidden="true" /><span>연결됨</span></p>
                 </div>
                 <button type="button" class="btn btn-outline danger" @click="openModal">
                   <LinkOff :size="16" aria-hidden="true" /><span>연결 해제</span>
@@ -410,7 +404,7 @@ const connectSteps = [
               </div>
               <dl class="meta-list">
                 <div><dt>연결일</dt><dd>{{ connectedAt }}</dd></div>
-                <div><dt>마지막 사용</dt><dd>{{ lastUsed }}</dd></div>
+                <div><dt>마지막 사용</dt><dd>{{ lastUsed || '아직 없음' }}</dd></div>
                 <div><dt>로그인 방식</dt><dd>자동 로그인 연결</dd></div>
                 <div><dt>이 연결로 사용</dt><dd>{{ used }} cr · 생성 {{ generations }}회</dd></div>
                 <div><dt>권한</dt><dd>크레딧 조회 · 생성 실행 · 결과 조회</dd></div>
@@ -439,15 +433,16 @@ const connectSteps = [
               </button>
               <a class="btn btn-outline" :href="href(43)"><span>MCP 소개 보기</span></a>
             </div>
-            <p class="card-desc empty-note"><Wallet :size="15" aria-hidden="true" /><span>해제해도 잔여 크레딧 {{ remaining }} cr과 Library 결과물은 그대로 남아요.</span></p>
+            <p class="card-desc empty-note"><Wallet :size="15" aria-hidden="true" /><span>해제해도 잔여 크레딧 {{ remaining.toLocaleString() }} cr과 Library 결과물은 그대로 남아요.</span></p>
           </article>
         </section>
       </div>
     </main>
+    </div>
     <McpBottomNav v-if="device === 'mo'" />
 
     <!-- 연결 해제 확인 모달 -->
-    <div v-if="modalOpen" class="x-scrim modal-backdrop" @click.self="closeModal">
+    <XModal v-if="modalOpen" class="modal-backdrop" @close="closeModal">
       <div
         ref="modalRef" class="x-modal modal" role="dialog" aria-modal="true"
         :aria-labelledby="`mcp-modal-title-${device}`" :aria-describedby="`mcp-modal-desc-${device}`"
@@ -475,44 +470,47 @@ const connectSteps = [
           </button>
         </div>
       </div>
-    </div>
+    </XModal>
   </div>
 </template>
 
 <style scoped>
 .mcp-root { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.mcp-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; background: var(--x-bg); color: var(--x-text); }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 40px 40px 64px; }
+.mcp-body { display: flex; flex: 1; min-height: 0; }
+.mcp-scroll { flex: 1; min-width: 0; overflow-y: auto; overflow-x: hidden; background: var(--x-bg); color: var(--x-text); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 18px 40px 40px; }
 .dev-ta .wrap { padding: 34px 32px 56px; }
 .dev-mo .wrap { padding: 26px 18px 48px; }
-.eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; }
-.beta-badge { background: var(--x-brand); color: var(--x-on-brand); border-radius: var(--x-radius-pill); padding: 3px 10px; font-size: 12px; font-weight: 800; }
+.breadcrumb { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--x-text-dim); font-size: 12.5px; }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 32px; color: var(--x-text-2); text-decoration: none; border-radius: var(--x-radius-md); }
+.breadcrumb a:hover { color: var(--x-white); text-decoration: underline; }
+.title-row { display: flex; align-items: center; gap: 10px; }
+.title-spacer { flex: 1; }
+.beta-badge { background: var(--x-elevated); color: var(--x-brand); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding: 2px 8px; font-size: 11px; font-weight: 800; }
 .intro-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--x-brand); font-size: 13px; font-weight: 700; text-decoration: none; border-radius: var(--x-radius-md); padding: 0 4px; }
 .intro-link:hover { text-decoration: underline; }
-h1 { font-size: 38px; font-weight: 900; letter-spacing: -0.015em; margin: 8px 0 0; }
-.dev-mo h1 { font-size: 29px; }
+h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.015em; margin: 0; }
+.dev-mo h1 { font-size: 25px; }
 h2 { font-size: 20px; font-weight: 900; margin: 6px 0 0; }
 .lead { margin: 8px 0 0; color: var(--x-text-2); font-size: 14px; }
-.tabs {
-  display: flex; gap: 4px; margin-top: 28px; padding: 4px;
-  background: var(--x-card-muted); border: 1px solid var(--x-border); border-radius: var(--x-radius-lg);
-}
+.tabs { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
 .tab-btn {
-  flex: 1; min-height: 48px; padding: 0 10px; border: 0; border-radius: var(--x-radius-md);
-  background: transparent; color: var(--x-text-2); font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  box-sizing: border-box; flex: 1; height: 44px; min-height: 44px; padding: 0 16px; border: 1px solid var(--x-border); border-radius: var(--x-radius-pill);
+  background: var(--x-card-muted); color: var(--x-text-2); font-size: 14px; line-height: 20px; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
+.dev-mo .tab-btn { flex: 1; }
 .dev-mo .tab-btn { font-size: 13px; padding: 0 4px; }
 .tab-btn:hover { color: var(--x-text); }
-.tab-btn.on { background: color-mix(in srgb, var(--x-brand) 15%, transparent); color: var(--x-brand); }
+.tab-btn.on { background: var(--x-white); border-color: var(--x-white); color: var(--x-on-brand); }
 .tab-btn:focus-visible, .btn:focus-visible, .text-link:focus-visible, .mini-link:focus-visible, .intro-link:focus-visible, .modal-x:focus-visible {
   outline: 2px solid var(--x-brand); outline-offset: 2px;
 }
-.panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; align-items: start; }
+.panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; align-items: start; }
 .dev-ta .panel-grid, .dev-mo .panel-grid { grid-template-columns: 1fr; }
-.card { background: var(--x-card); border: 1px solid var(--x-border); border-radius: var(--x-radius-lg); padding: 26px; }
+.card { background: var(--x-card); border: 1px solid var(--x-border); border-radius: var(--x-radius-lg); padding: 22px; }
 .dev-mo .card { padding: 20px; }
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-.card-eyebrow { margin: 0; color: var(--x-brand); font-size: 12px; font-weight: 800; letter-spacing: 0.07em; }
+.card-eyebrow { margin: 0; color: var(--x-text-dim); font-size: 12px; font-weight: 800; letter-spacing: 0.07em; }
 .card-desc { margin: 8px 0 0; color: var(--x-text-2); font-size: 13px; line-height: 1.65; }
 .card .mcp-copy { margin-top: 18px; }
 .btn {
@@ -530,7 +528,7 @@ h2 { font-size: 20px; font-weight: 900; margin: 6px 0 0; }
 .btn-danger:hover { background: var(--x-error); }
 .btn-wide { width: 100%; margin-top: 18px; }
 .btn[disabled] { opacity: 0.55; cursor: wait; }
-.card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .card-actions.center { justify-content: center; }
 .text-link {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px;
@@ -540,14 +538,15 @@ h2 { font-size: 20px; font-weight: 900; margin: 6px 0 0; }
 .text-link:hover { text-decoration: underline; }
 .text-link[disabled] { opacity: 0.55; cursor: wait; }
 .soon-badge { display: inline-flex; padding: 2px 8px; border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-pill); color: var(--x-text-2); font-size: 11px; font-weight: 700; }
-.status-box { margin-top: 8px; padding: 18px; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg); background: var(--x-panel); }
+.status-box { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg); background: var(--x-panel); }
+.status-guide { margin: 10px 0 0; color: var(--x-text-2); font-size: 13px; line-height: 1.6; }
 .status-box.bad { border-color: var(--x-error-bg); }
 .status-main { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15.5px; }
 .status-main .ok { color: var(--x-success); }
 .status-main .bad-icon { color: var(--x-error-soft); }
 .status-error { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--x-radius-md); background: rgba(225,29,72,0.12); color: var(--x-error-soft); font-size: 13px; line-height: 1.6; }
 .meta-list { margin: 16px 0 0; display: flex; flex-direction: column; }
-.meta-list > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--x-elevated); }
+.meta-list > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0; border-top: 1px solid var(--x-elevated); }
 .meta-list dt { color: var(--x-text-dim); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .meta-list dd { margin: 0; color: var(--x-text); font-size: 13px; font-weight: 600; text-align: right; }
 .meta-list dd.remain { display: inline-flex; align-items: center; gap: 10px; }
@@ -556,8 +555,8 @@ h2 { font-size: 20px; font-weight: 900; margin: 6px 0 0; }
 .steps-head { display: flex; justify-content: space-between; margin: 24px 0 6px; font-size: 14px; }
 .steps-head span { color: var(--x-text-dim); font-size: 12px; }
 .connect-steps { list-style: none; margin: 0; padding: 0; }
-.connect-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 13px 0; border-top: 1px solid var(--x-elevated); }
-.step-num { color: var(--x-brand); font-weight: 900; font-size: 14px; padding-top: 1px; }
+.connect-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--x-elevated); }
+.step-num { color: var(--x-text-dim); font-weight: 900; font-size: 14px; padding-top: 1px; }
 .step-body { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .step-body span { color: var(--x-text-dim); font-size: 12px; }
 .notice { margin: 20px 0 0; padding: 14px 18px; border: 1px solid rgba(253,203,29,0.4); border-radius: var(--x-radius-md); background: rgba(253,203,29,0.08); color: var(--x-warning-soft); font-size: 13px; line-height: 1.6; }
@@ -627,4 +626,5 @@ h2 { font-size: 20px; font-weight: 900; margin: 6px 0 0; }
   .spin { animation-duration: 2.4s; }
   .usage-bar span { transition: none; }
 }
+.lead-claude { display: flex; align-items: center; gap: 8px; }
 </style>

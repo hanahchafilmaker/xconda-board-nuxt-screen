@@ -24,12 +24,20 @@ const config: StorybookConfig = {
       ui({ colorMode: false, fonts: false, autoImport: { imports: ['vue'] } }),
     ]
     viteConfig.resolve = viteConfig.resolve ?? {}
-    viteConfig.resolve.alias = {
-      ...(viteConfig.resolve.alias as Record<string, string>),
-      '~': appDir,
-      '@': appDir,
-      '#imports': fileURLToPath(new URL('./nuxt-imports-stub.ts', import.meta.url)),
-    }
+    const existingAlias = viteConfig.resolve.alias
+    viteConfig.resolve.alias = [
+      ...(Array.isArray(existingAlias)
+        ? existingAlias
+        : Object.entries(existingAlias ?? {}).map(([find, replacement]) => ({ find, replacement: replacement as string }))),
+      // Vue 템플릿의 src="~/assets/..."는 Vite가 ~/를 떼고 assets/... bare import로
+      // 바꾸므로, Nuxt의 ~/ 별칭과 함께 assets/ 별칭도 필요하다.
+      { find: /^assets\//, replacement: `${appDir}/assets/` },
+      { find: /^~\//, replacement: `${appDir}/` },
+      { find: /^@\//, replacement: `${appDir}/` },
+      { find: '~', replacement: appDir },
+      { find: '@', replacement: appDir },
+      { find: '#imports', replacement: fileURLToPath(new URL('./nuxt-imports-stub.ts', import.meta.url)) },
+    ]
     viteConfig.resolve.dedupe = [...(viteConfig.resolve.dedupe ?? []), 'vue']
     viteConfig.server = viteConfig.server ?? {}
     viteConfig.server.fs = { allow: [fileURLToPath(new URL('../..', import.meta.url))] }

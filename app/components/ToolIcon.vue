@@ -22,16 +22,16 @@ const CAT_LABEL = { studio: '스튜디오', image: '이미지', video: '영상',
 
 // [아이콘, 카테고리, 대표 색 토큰 접미사]
 const TOOLS = {
-  'Flex Board': [LayoutGrid, 'studio', 'flex'],
-  'Blocking Board': [Move3d, 'studio', 'blocking'],
-  'Turn': [Orbit, 'studio', 'turn'],
-  '캐릭터 시트': [SquareUserRound, 'studio', 'character'],
+  'Flex Board': [LayoutGrid, 'video', 'flex'],
+  'Blocking Board': [Move3d, 'video', 'blocking'],
+  'Turn': [Orbit, 'image', 'turn'],
+  '캐릭터 시트': [SquareUserRound, 'image', 'character'],
   '이미지 생성': [ImagePlus, 'image', 'image-gen'],
-  "Director's Cut": [Clapperboard, 'image', 'directors-cut'],
-  'Art Director Pro': [Palette, 'image', 'art-director'],
-  'SceneSnap': [Users, 'image', 'scenesnap'],
-  'YouTube Ref': [SquarePlay, 'image', 'youtube-ref'],
-  "Director's Sequence": [Film, 'image', 'directors-sequence'],
+  "Director's Cut": [Clapperboard, 'video', 'directors-cut'],
+  'Art Director Pro': [Palette, 'video', 'art-director'],
+  'SceneSnap': [Users, 'video', 'scenesnap'],
+  'YouTube Ref': [SquarePlay, 'video', 'youtube-ref'],
+  "Director's Sequence": [Film, 'video', 'directors-sequence'],
   'Face Swap': [ScanFace, 'image', 'face-swap'],
   'Expression Transformer': [Drama, 'image', 'expression'],
   'ClothSwap': [Shirt, 'image', 'clothswap'],
@@ -43,7 +43,7 @@ const TOOLS = {
   'SpinAngle': [Rotate3d, 'image', 'spinangle'],
   'Arrow View': [MousePointer2, 'image', 'arrow-view'],
   '영상 생성': [Video, 'video', 'video-gen'],
-  'Lip Sync': [AudioLines, 'video', 'lip-sync'],
+  'Lip Sync': [AudioLines, 'audio', 'lip-sync'],
   'SeedAudio': [Mic, 'audio', 'seedaudio'],
 }
 
@@ -83,8 +83,8 @@ const toolStyle = computed(() => ({
     >
       <component :is="icon" :size="18" :stroke-width="1.8" />
     </span>
-    <span
-      class="tool-icon-badge whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-bold leading-[14px]"
-    >{{ catLabel }}</span>
+    <XChip
+      class="tool-icon-badge px-2 py-0.5 text-[11px] font-bold leading-[14px]"
+    >{{ catLabel }}</XChip>
   </span>
 </template>

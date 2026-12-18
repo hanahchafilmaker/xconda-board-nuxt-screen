@@ -36,7 +36,7 @@ export async function startStudioTour(device: 'pc' | 'ta' | 'mo', lang: Lang) {
   const { track } = useAnalytics()
 
   // 기기별 앵커: 스튜디오 화면의 data-tour 속성 + 셸 AI 입구.
-  const aiAnchor = device === 'mo' ? '[data-service-ai-btn]' : '.service-ai-fab'
+  const aiAnchor = '.service-ai-fab' // 전 기기 하단 플로팅 하나로 통일 (2026-12-16)
   const steps = [
     {
       element: '[data-tour="studio-start"]',
@@ -76,7 +76,7 @@ export async function startStudioTour(device: 'pc' | 'ta' | 'mo', lang: Lang) {
     {
       element: aiAnchor,
       popover: {
-        title: t('AI에게 제작 맡기기'),
+        title: t('AI 제작 맡기기'),
         description: t('말로 맡기면 견적을 먼저 보여주고, 승인하면 만들어 드려요.'),
       },
     },

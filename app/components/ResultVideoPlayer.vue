@@ -13,10 +13,11 @@ import sampleVideoWebm from '~/assets/media/sample-result.webm'
 const props = defineProps({
   poster: { type: String, default: '' },
   autoplay: { type: Boolean, default: false },
+  src: { type: String, default: '' },
 })
 
 // H.264를 못 읽는 브라우저(오픈소스 Chromium 등)에서는 WebM으로 재생한다.
-const videoSrc = ref(sampleVideoMp4)
+const videoSrc = ref(props.src || sampleVideoMp4)
 
 const player = ref(null)
 const paused = ref(true)
@@ -60,7 +61,7 @@ const timeLabel = computed(() => `${formatTime(current.value)} / ${formatTime(du
 onMounted(async () => {
   const probe = document.createElement('video')
   if (!probe.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')) {
-    videoSrc.value = sampleVideoWebm
+    if (!props.src) videoSrc.value = sampleVideoWebm
   }
   await import('vidstack/player')
   const el = player.value

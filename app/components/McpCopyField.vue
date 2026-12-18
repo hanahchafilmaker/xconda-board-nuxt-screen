@@ -6,8 +6,9 @@ import { nextTick, onBeforeUnmount, ref } from 'vue'
 import { Check, Copy } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 
-const props = withDefaults(defineProps<{ value: string; ariaLabel?: string }>(), {
+const props = withDefaults(defineProps<{ value: string; ariaLabel?: string; primary?: boolean }>(), {
   ariaLabel: '서버 URL 복사',
+  primary: true,
 })
 const state = ref<'idle' | 'copied' | 'manual'>('idle')
 const inputRef = ref<HTMLInputElement | null>(null)
@@ -60,7 +61,7 @@ async function copy() {
         aria-label="MCP 서버 URL"
         @focus="($event.target as HTMLInputElement).select()"
       >
-      <button type="button" class="mcp-copy-btn" :aria-label="ariaLabel" @click.stop="copy">
+      <button type="button" class="mcp-copy-btn" :class="{ primary }" :aria-label="ariaLabel" @click.stop="copy">
         <Check v-if="state === 'copied'" :size="16" aria-hidden="true" />
         <Copy v-else :size="16" aria-hidden="true" />
         <span>{{ state === 'copied' ? '복사됨' : '복사' }}</span>
@@ -80,8 +81,8 @@ async function copy() {
 }
 .mcp-copy-input {
   flex: 1; min-width: 0; min-height: 44px; padding: 0 12px;
-  background: transparent; border: 0; color: var(--x-brand);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+  background: transparent; border: 0; color: var(--x-text);
+  font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
 }
 .mcp-copy-input:focus-visible { outline: 2px solid var(--x-brand); outline-offset: -2px; border-radius: var(--x-radius-md); }
 .mcp-copy-btn {
@@ -90,7 +91,9 @@ async function copy() {
   background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border-strong); font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
 .mcp-copy-btn:hover { background: var(--x-hover); }
+.mcp-copy-btn.primary { background: var(--x-brand); border-color: var(--x-brand); color: var(--x-on-brand); }
+.mcp-copy-btn.primary:hover { background: var(--x-brand-hover); }
 .mcp-copy-btn:active { transform: translateY(1px); }
 .mcp-copy-btn:focus-visible { outline: 2px solid var(--x-white); outline-offset: 2px; }
-.mcp-copy-status { min-height: 20px; margin: 6px 2px 0; font-size: 12px; color: var(--x-text-2); }
+.mcp-copy-status { min-height: 0; margin: 6px 2px 0; font-size: 12px; color: var(--x-text-2); }
 </style>

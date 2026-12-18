@@ -3,7 +3,7 @@
      탭 🎬컷·액션|⏱마스터 타임라인, 세부 트랙 토글, 샷 리스트(컷 목록), 트랙(행동·대사·컷 행·키 다이아몬드). 목업만, @click 위임 1개. -->
 <script setup>
 import { computed } from 'vue'
-import { Pause, Play, SkipBack, SkipForward, StepBack, StepForward } from '@lucide/vue'
+import { Pause, Play, Plus, SkipBack, SkipForward, StepBack, StepForward, Trash2 } from '@lucide/vue'
 
 const props = defineProps({
   device: { type: String, default: 'pc' },
@@ -32,6 +32,11 @@ const shots = [
   { cam: 2, lens: '85mm', move: '고정' },
   { cam: 1, lens: '35mm', move: '돌리 아웃' },
 ]
+const cameraTracks = [
+  { label: '카메라', color: 'var(--x-track-camera)', bars: [[10, 25], [45, 20]], keys: [10, 35, 65] },
+  { label: '렌즈', color: 'var(--x-link)', bars: [[0, 50], [50, 50]], keys: [0, 50] },
+  { label: '무빙', color: 'var(--x-tool-blocking)', bars: [[16, 30], [60, 24]], keys: [16, 46, 84] },
+]
 const masterTracks = [
   { label: '카메라', color: 'var(--x-track-camera)', bars: [[10, 25], [45, 20]], keys: [10, 35, 65] },
   { label: '타이밍', color: 'var(--x-track-actor)', bars: [[0, 100]], keys: [0, 50, 100] },
@@ -59,6 +64,9 @@ function onClick(e) {
   else if (a === 'seek') seek(Number(v))
   else if (a === 'step') seek(s.playhead + Number(v))
   else if (a === 'cut') { s.selectedCut = Number(v); s.playhead = starts[Number(v) - 1] }
+  else if (a === 'key-add') s.keyframes += 1
+  else if (a === 'key-del') s.keyframes = Math.max(0, s.keyframes - 1)
+  else if (a === 'capsule') s.timelineOpen = false
 }
 function onInput(e) {
   if (e.target.dataset?.scrub !== undefined) { e.stopPropagation(); seek(Number(e.target.value)) }
@@ -106,11 +114,15 @@ function onInput(e) {
     <!-- 탭 + 세부 트랙 토글 -->
     <div class="mt-1.5 flex flex-wrap items-center gap-2">
       <div class="flex rounded-md border border-(--x-border) bg-(--x-card-muted) p-0.5" role="tablist" aria-label="타임라인 탭">
-        <button v-for="t in [{ v: 'cuts', label: '🎬 컷 · 액션' }, { v: 'master', label: '⏱ 마스터 타임라인' }]" :key="t.v" type="button" role="tab" :aria-selected="s.dockTab === t.v" class="rounded px-2.5 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.dockTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="tab" :data-val="t.v">{{ t.label }}</button>
+        <button v-for="t in [{ v: 'actor', label: '배우 (모션)' }, { v: 'camera', label: '카메라' }, { v: 'master', label: '마스터 (컷편집)' }]" :key="t.v" type="button" role="tab" :aria-selected="s.dockTab === t.v" class="rounded px-2.5 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.dockTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="tab" :data-val="t.v">{{ t.label }}</button>
       </div>
-      <label class="flex items-center gap-1.5 text-[12px] text-(--x-text)"><input v-model="s.detail" type="checkbox" class="h-4 w-4 accent-(--x-brand)">세부 트랙</label>
+      <label class="flex items-center gap-2 text-[12px] text-(--x-text)"><input v-model="s.detail" type="checkbox" class="h-4 w-4 accent-(--x-brand)">세부 트랙</label>
       <button type="button" :aria-pressed="s.shotListOpen" class="rounded-md border px-2.5 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.shotListOpen ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3) hover:text-(--x-text)']" data-act="shot-list">샷 리스트</button>
-      <span class="text-[12px] text-(--x-text-3)">선택 컷 {{ s.selectedCut }} · ◆ 키프레임</span>
+      <span class="text-[12px] text-(--x-text-3)">선택 컷 {{ s.selectedCut }} · ◆ 키프레임 {{ s.keyframes }}개</span>
+      <button type="button" class="flex items-center gap-1 rounded-md border border-(--x-border) px-2.5 text-[12px] text-(--x-text) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="key-add"><Plus :size="13" />키프레임 넣기</button>
+      <button type="button" class="flex items-center gap-1 rounded-md border border-(--x-border) px-2.5 text-[12px] text-(--x-text) hover:text-(--x-error-soft) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="key-del"><Trash2 :size="13" />키프레임 삭제</button>
+      <div class="flex-1" />
+      <button v-if="device === 'pc'" type="button" class="rounded-full border border-(--x-border) px-3 text-[12px] text-(--x-text-3) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="capsule">캡슐로 접기</button>
     </div>
 
     <!-- 샷 리스트 (컷 목록) -->
@@ -128,7 +140,7 @@ function onInput(e) {
         <button v-for="(w, i) in cuts" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" class="flex min-w-0 items-center justify-center truncate rounded-md border px-1 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ width: `${w}%` }" :class="[device === 'mo' ? 'h-11' : 'h-8', s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" data-act="cut" :data-val="i + 1">컷 {{ i + 1 }}</button>
       </div>
       <div v-if="s.detail" class="mt-1 flex flex-col gap-1 text-[12px]">
-        <div v-for="t in (s.dockTab === 'cuts' ? tracks : masterTracks)" :key="t.label" class="flex items-center gap-2">
+        <div v-for="t in (s.dockTab === 'actor' ? tracks : s.dockTab === 'camera' ? cameraTracks : masterTracks)" :key="t.label" class="flex items-center gap-2">
           <span class="w-12 shrink-0 text-right text-(--x-text-3)">{{ t.label }}</span>
           <div class="relative h-4 flex-1 rounded bg-(--x-card-muted)">
             <span v-for="([left, width], bi) in t.bars" :key="bi" class="absolute top-[3px] h-[10px] rounded" :style="{ left: `${left}%`, width: `${width}%`, background: t.color }" />

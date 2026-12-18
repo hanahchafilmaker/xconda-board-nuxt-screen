@@ -278,7 +278,7 @@ function onPointerCancel(e) {
         <span class="mr-1 text-[12px] tabular-nums text-(--x-text-3)">{{ Math.round(scale * 100) }}%</span>
         <button
           type="button"
-          class="flex h-10 items-center gap-1.5 rounded-lg border border-(--x-border) bg-(--x-elevated)/90 px-3 text-[12px] text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          class="flex h-10 items-center gap-2 rounded-lg border border-(--x-border) bg-(--x-elevated)/90 px-3 text-[12px] text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
           @click="resetZoom"
         >
           <RotateCcw :size="14" />확대 초기화
@@ -353,7 +353,7 @@ function onPointerCancel(e) {
           <p class="m-0 truncate text-[14px] font-semibold">{{ current.label }}</p>
           <p v-if="current.meta" class="m-0 mt-0.5 truncate text-[12px] text-(--x-text-3)">{{ current.meta }}</p>
         </div>
-        <span class="shrink-0 rounded-full border border-(--x-border) bg-(--x-elevated) px-2.5 py-1 text-[11px] text-(--x-text-soft)">{{ current.kind }}</span>
+        <XChip class="shrink-0 px-2.5 py-1 text-[11px] text-(--x-text-soft)">{{ current.kind }}</XChip>
         <span class="shrink-0 text-[12px] tabular-nums text-(--x-text-3)">{{ modelValue + 1 }} / {{ items.length }}</span>
       </div>
     </div>

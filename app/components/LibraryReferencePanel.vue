@@ -18,6 +18,7 @@ const props = defineProps({
   external: { type: Boolean, default: false },
   currentCount: { type: Number, default: 0 },
   compact: { type: Boolean, default: false },
+  emptySlots: { type: Boolean, default: false }, // 빈 썸네일 칸 표시(자체 슬롯이 없는 화면만)
 })
 const emit = defineEmits(['add'])
 
@@ -93,8 +94,20 @@ function confirmPick() {
   pickerOpen.value = false
   deliver(list)
 }
+// 되돌리기·참조 모두 빼기 (Cha 2026-12-17): 빼기 전 상태를 쌓아 되돌린다
+const undoStack = ref([])
 function removeSlot(id) {
+  undoStack.value.push([...slots.value])
   slots.value = slots.value.filter(a => a.id !== id)
+}
+function clearSlots() {
+  if (!slots.value.length) return
+  undoStack.value.push([...slots.value])
+  slots.value = []
+}
+function undoSlots() {
+  const prev = undoStack.value.pop()
+  if (prev) slots.value = prev
 }
 // 슬롯 순서 = 프롬프트 참조 순서(@Image1·@Video1…). 끌어서/방향키로 바꾼다.
 const slotTags = computed(() => referenceTags(slots.value, a => a.kind))
@@ -121,7 +134,7 @@ function onPickerKey(e) {
         <div class="relative aspect-video overflow-hidden bg-(--x-elevated)">
           <img :src="asset.thumb" :alt="asset.name" class="h-full w-full object-cover">
           <span v-if="asset.kind === 'video'" class="absolute inset-0 flex items-center justify-center text-white"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/55"><Play :size="13" /></span></span>
-          <span class="absolute bottom-1 left-1 rounded bg-black/70 px-1 py-px text-[11px] font-semibold text-white">{{ asset.type }}</span>
+          <span class="absolute bottom-1 left-1 rounded bg-black/70 px-1 py-px text-[11px] font-semibold text-white">역할 · {{ asset.type }}</span>
           <span class="absolute left-1 top-1 rounded bg-(--x-brand) px-1 py-px text-[11px] font-bold text-black">{{ slotTags[i] }}</span>
           <span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute bottom-1 right-1 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white"><GripVertical :size="13" /></span>
         </div>
@@ -132,20 +145,32 @@ function onPickerKey(e) {
         <button type="button" data-ref-nodrag :aria-label="`${asset.name} 빼기`" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="removeSlot(asset.id)"><X :size="12" /></button>
       </div>
     </div>
-    <p v-if="!external && slots.length > 1" class="mb-2 text-[11px] leading-relaxed text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트 순서: <span class="font-semibold text-(--x-text)">{{ slotOrderText }}</span></p>
+    <div v-if="!external && (slots.length || undoStack.length)" class="mb-2 flex items-center gap-2">
+      <button type="button" class="h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-[12px] text-(--x-text) disabled:opacity-40" :disabled="!undoStack.length" @click="undoSlots">되돌리기</button>
+      <button type="button" class="ml-auto h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-[12px] text-(--x-text) disabled:opacity-40" :disabled="!slots.length" @click="clearSlots">참조 모두 빼기</button>
+    </div>
+    <p v-if="!external && slots.length" class="mb-2 text-[11px] leading-relaxed text-(--x-text-3)">프롬프트에서 <span class="font-semibold text-(--x-text)">{{ slotOrderText }}</span>로 불러요{{ slots.length > 1 ? ' · 끌어서 순서 바꾸기' : '' }}</p>
     <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
     <p v-if="overLimit" class="mb-2 text-[12px] font-semibold text-(--x-error-soft)">모델 한도를 넘어요. 넘은 레퍼런스는 비활성으로 남아요</p>
-    <button
-      type="button"
-      class="flex h-11 items-center gap-1.5 whitespace-nowrap rounded-xl border border-(--x-brand)/50 bg-(--x-brand)/10 px-3.5 text-[13px] font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-      :class="compact ? 'w-full justify-center' : ''"
-      @click="openPicker"
-    >
-      <FolderOpen :size="15" />라이브러리에서 가져오기
-    </button>
+    <div v-if="emptySlots && !external && !slots.length" class="mb-2 grid grid-cols-3 gap-2">
+      <XReferenceSlot label="@Image1" hint="이미지 넣기" @click="openPicker" />
+      <XReferenceSlot label="@Image2" hint="이미지 넣기" @click="openPicker" />
+      <XReferenceSlot label="@Image3" hint="이미지 넣기" @click="openPicker" />
+    </div>
+    <div class="rounded-xl border-[1.5px] border-dashed border-(--x-border-strong) bg-white/[0.02] p-3 text-center">
+      <p class="mb-2 text-[12px] font-semibold text-(--x-text-2)">참조 이미지를 여기에 넣어요</p>
+      <button
+        type="button"
+        class="flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border-[1.5px] border-(--x-brand) bg-(--x-brand)/10 px-4 text-[14px] font-extrabold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        :class="compact ? 'w-full justify-center' : ''"
+        @click="openPicker"
+      >
+        <FolderOpen :size="16" />라이브러리에서 가져오기
+      </button>
+    </div>
 
     <!-- 가져오기 피커: 라이브러리와 같은 검색·종류 필터·그리드 -->
-    <div v-if="pickerOpen" class="x-scrim fixed inset-0 z-[90] flex items-end justify-center bg-black/65 p-3 sm:items-center" @click.self="pickerOpen = false" @keydown="onPickerKey">
+    <XModal sheet v-if="pickerOpen" class="z-[90] p-3" @close="pickerOpen = false" @keydown="onPickerKey">
       <div ref="pickerRef" role="dialog" aria-modal="true" aria-label="라이브러리에서 가져오기" class="x-modal flex max-h-[86dvh] w-full max-w-[680px] flex-col rounded-2xl border border-(--x-border) bg-(--x-card) shadow-2xl">
         <div class="flex items-center gap-2 px-4 pb-2 pt-4">
           <div class="min-w-0 flex-1">
@@ -159,7 +184,7 @@ function onPickerKey(e) {
             <Search :size="16" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-(--x-text-3)" />
             <input v-model="query" type="search" placeholder="이름·프로젝트로 찾기" aria-label="이름·프로젝트로 찾기" style="padding-left:40px" class="h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) pr-4 text-sm text-(--x-text) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
           </label>
-          <div class="mt-2.5 flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="종류 필터">
+          <div class="mt-2.5 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="종류 필터">
             <button
               v-for="chip in kindChips" :key="chip.id" type="button" :aria-pressed="kindFilter === chip.id"
               class="flex h-11 shrink-0 items-center rounded-full border px-3.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
@@ -173,7 +198,7 @@ function onPickerKey(e) {
             <span class="sr-only">라이브러리 불러오는 중</span>
             <div v-for="n in 8" :key="n" class="picker-skeleton-card"><div class="picker-skeleton-thumb" /><div class="picker-skeleton-line" /></div>
           </div>
-          <div v-else-if="pickerItems.length" class="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+          <div v-else-if="pickerItems.length" class="grid grid-cols-3 items-start gap-2.5 [grid-auto-rows:max-content] sm:grid-cols-4">
             <button
               v-for="item in pickerItems" :key="item.id" type="button" :aria-pressed="picked.has(item.id)"
               class="overflow-hidden rounded-xl border bg-(--x-card-muted) text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
@@ -200,7 +225,7 @@ function onPickerKey(e) {
           <button type="button" :disabled="!picked.size" class="flex h-11 items-center rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40" @click="confirmPick">{{ confirmText }}</button>
         </div>
       </div>
-    </div>
+    </XModal>
   </div>
 </template>
 

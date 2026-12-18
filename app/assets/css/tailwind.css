@@ -143,7 +143,7 @@
  * 색·라운드·그림자·타이포의 단일 정본. 화면 코드는 하드코딩 hex 대신
  * 이 변수(bg-(--x-card) / var(--x-border) 등)를 쓴다.
  * 감사·교체: ~/workspace/ui-preview-rebuild/design-token-unify.py
- * 규칙: 간격 4px 배수, 라운드 6/10/16/999, 아이콘 Lucide 18px·stroke 2(main.css),
+ * 규칙: 간격 4px 배수, 라운드 6/8/12/999, 아이콘 Lucide 18px·stroke 2(main.css),
  * 버튼 위계 = 주요 노랑(--x-brand)+--x-on-brand / 보조 --x-elevated+--x-border-strong
  * 테두리 / 텍스트 버튼 투명+--x-text-2. */
 .dark {
@@ -373,6 +373,19 @@
 .dark {
   /* 드라마틱 폴리시 (2026-12-12 Cha "드라마틱하게 좋아지면 좋겠어"):
      섹션 48·페이지 PC40/TA28/MO20·카드 20/24로 여백 리듬을 크게 벌림 */
+  /* 간격 스케일 정본 — 화면 간격은 이 값들만 쓴다 (Tailwind 클래스 수치×4px와 대응).
+     2·14는 미세 간격(gap-0.5·px-3.5 등) 실사용이 많아 스케일에 편입 (2026-12-17).
+     56은 블로킹 타임라인 라벨 거터(w-12+gap-2) 정렬값이라 줄이면 트랙·재생헤드와 어긋나고,
+     96·112는 하단 메뉴·시트에 가리지 않으려는 하단 여백(pb-24·pb-28)이라 함께 편입.
+     28·36은 스케일에 넣지 않고 가까운 값(24/32)으로 정렬했다.
+     1은 칩·뱃지 세로 미세 패딩(py-px) 전용이라 함께 편입 — 0/2로 바꾸면 칩 높이가 달라진다. */
+  --x-space-1:1px; --x-space-2: 2px; --x-space-4: 4px; --x-space-6: 6px; --x-space-8: 8px; --x-space-10: 10px;
+  --x-space-12: 12px; --x-space-14: 14px; --x-space-16: 16px;
+  --x-space-20: 20px; --x-space-24: 24px; --x-space-32: 32px; --x-space-40: 40px;
+  --x-space-48: 48px; --x-space-56: 56px; --x-space-64: 64px;
+  --x-space-96: 96px; --x-space-112: 112px;
+  --x-control-height: 32px; --x-input-height: 36px; --x-touch-min: 44px;
+  --x-icon-size: 18px; --x-icon-stroke: 2;
   --x-space-section: 48px;
   --x-space-section-sm: 32px;
   --x-page-pad-pc: 24px;
@@ -380,6 +393,10 @@
   --x-page-pad-mo: 20px;
   --x-card-pad: 20px;
   --x-card-pad-lg: 24px;
+  /* 로고 크기 정본 (2026-12-16 Cha "로고 크기 통일"): 전 화면 104×22 하나.
+     원본 1487:315 비율 유지. 화면 파일에서 크기 클래스를 지정하지 않는다. */
+  --x-logo-width: 104px;
+  --x-logo-height: 22px;
 }
 
 @layer components {
@@ -398,30 +415,35 @@
    *   터치 44px 전역 강제(버튼 감사와 중복·조밀 툴바 파괴), 디자인 시스템
    *   생성기 팔레트/폰트 교체(브랜드 #fdcb1d·Noto Sans KR 정본 유지). */
   .x-display { font-size: 36px; line-height: 1.2; font-weight: 800; letter-spacing: -0.8px; color: var(--x-text-strong); text-wrap: balance; }
-  .x-h1 { font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -0.6px; color: var(--x-text-strong); text-wrap: balance; }
-  .x-h2 { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.4px; color: var(--x-text-strong); text-wrap: balance; }
-  .x-h3 { font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: -0.2px; color: var(--x-text-strong); text-wrap: balance; }
-  .x-subtitle { font-size: var(--x-text-base); line-height: 1.6; font-weight: 400; color: var(--x-text-2); text-wrap: pretty; }
-  .x-body { font-size: var(--x-text-base); line-height: 1.6; font-weight: 400; color: var(--x-text); text-wrap: pretty; }
-  .x-body-sm { font-size: var(--x-text-sm); line-height: 1.5; font-weight: 400; color: var(--x-text); text-wrap: pretty; }
+  .x-h1 { font-size: 32px; line-height: 1.3; font-weight: 800; letter-spacing: -0.03em; color: var(--x-text-strong); text-wrap: balance; }
+  .x-h2 { font-size: 22px; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; color: var(--x-text-strong); text-wrap: balance; }
+  .x-h3 { font-size: 16px; line-height: 1.45; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); text-wrap: balance; }
+  .x-subtitle { font-size: 15px; line-height: 1.6; letter-spacing: -0.01em; font-weight: 400; color: var(--x-text-2); text-wrap: pretty; }
+  .x-body { font-size: 15px; line-height: 1.65; letter-spacing: -0.01em; font-weight: 400; color: var(--x-text); text-wrap: pretty; }
+  .x-body-sm { font-size: 13px; line-height: 1.6; letter-spacing: -0.01em; font-weight: 400; color: var(--x-text); text-wrap: pretty; }
   .x-label { display: block; font-size: var(--x-text-xs); line-height: 1.4; font-weight: 700; letter-spacing: 0.02em; color: var(--x-text-2); }
   .x-aux { font-size: var(--x-text-xs); line-height: 1.55; font-weight: 400; color: color-mix(in srgb, var(--x-text-2) 55%, var(--x-text-3)); overflow-wrap: anywhere; }
-  .x-badge { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 11px; line-height: 1.35; font-weight: 600; }
+  /* 안내문: 제목보다 항상 작게. 긴 고지·정책 문구는 제목 클래스를 쓰지 않는다. */
+  .x-notice { font-size: 13px; line-height: 1.65; font-weight: 400; letter-spacing: -0.01em; color: var(--x-text-2); text-wrap: pretty; }
+  /* 표: 본문보다 한 단계 작게, 행간은 본문과 같은 리듬 */
+  .x-table { font-size: 13px; line-height: 1.55; letter-spacing: -0.01em; color: var(--x-text); }
+  .x-table-head { font-size: 13px; line-height: 1.5; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); }
+  .x-badge { display: inline-flex; align-items: center; gap:4px; white-space: nowrap; font-size: 11px; line-height: 1.35; font-weight: 600; }
 
   /* 섹션 눈썹 라벨: 제목 위 작은 브랜드 라벨로 섹션 시작을 또렷하게 */
   .x-eyebrow { font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; color: var(--x-brand); }
   /* 섹션 헤더 행: 제목 왼쪽 정렬선 고정, 액션은 오른쪽 끝으로 */
-  .x-section-head { display: flex; align-items: baseline; gap: 12px; }
-  .x-section-head > :last-child:not(:first-child) { margin-left: auto; }
+  .x-section-head { display: flex; align-items: baseline; gap:12px; }
+  .x-section-head > :last-child:not(:first-child) { margin-left:auto; }
 
-  .x-page-pc { padding-left: var(--x-page-pad-pc); padding-right: var(--x-page-pad-pc); }
-  .x-page-ta { padding-left: var(--x-page-pad-ta); padding-right: var(--x-page-pad-ta); }
-  .x-page-mo { padding-left: var(--x-page-pad-mo); padding-right: var(--x-page-pad-mo); }
-  .x-section { margin-top: var(--x-space-section); }
-  .x-section-sm { margin-top: var(--x-space-section-sm); }
-  .x-section:first-child, .x-section-sm:first-child { margin-top: 0; }
-  .x-card-pad { padding: var(--x-card-pad); }
-  .x-card-pad-lg { padding: var(--x-card-pad-lg); }
+  .x-page-pc { padding-left:var(--x-page-pad-pc); padding-right:var(--x-page-pad-pc); }
+  .x-page-ta { padding-left:var(--x-page-pad-ta); padding-right:var(--x-page-pad-ta); }
+  .x-page-mo { padding-left:var(--x-page-pad-mo); padding-right:var(--x-page-pad-mo); }
+  .x-section { margin-top:var(--x-space-section); }
+  .x-section-sm { margin-top:var(--x-space-section-sm); }
+  .x-section:first-child, .x-section-sm:first-child { margin-top:0; }
+  .x-card-pad { padding:var(--x-card-pad); }
+  .x-card-pad-lg { padding:var(--x-card-pad-lg); }
 
   .x-btn-primary { background: var(--x-brand); color: var(--x-on-brand); font-weight: 600; }
   .x-btn-primary:hover { background: var(--x-brand-hover); }
@@ -435,7 +457,125 @@
  * @layer base라 화면의 Tailwind 유틸리티(text-[Npx] 등)가 항상 우선 —
  * 명시 크기를 지운 곳부터 기본값이 적용되는 점진 정규화. */
 @layer base {
-  .screen h1 { font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -0.6px; color: var(--x-text-strong); }
-  .screen h2 { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.4px; color: var(--x-text-strong); }
-  .screen h3 { font-size: 16px; line-height: 1.4; font-weight: 700; letter-spacing: -0.2px; color: var(--x-text-strong); }
+  .screen h1 { font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.03em; color: var(--x-text-strong); }
+  .screen h2 { font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; color: var(--x-text-strong); }
+  .screen h3 { font-size: 15px; line-height: 1.45; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); }
+}
+
+/* 공통 컴포넌트 (2026-12-16 Cha "공통 컴포넌트로 묶어") — XHeader/XFooter/XButton/XCard/XChip/XInput/XToggle/XModal 스타일 정본.
+   SFC <style>의 @layer는 빌드에서 빠지는 것을 실측해 토큰 파일 한 곳에 둔다. */
+/* XButton.vue */
+@layer components {
+.x-btn { border-radius: var(--x-radius-md); font-size: var(--x-text-sm); }
+.x-btn--primary, .x-btn--default { background: var(--x-brand); color: var(--x-on-brand); font-weight: 600; }
+.x-btn--primary:hover, .x-btn--default:hover { background: var(--x-brand-hover); }
+.x-btn--secondary, .x-btn--outline { background: transparent; border: 1px solid var(--x-border-strong); color: var(--x-text); }
+.x-btn--secondary:hover, .x-btn--outline:hover { background: var(--x-hover); color: var(--x-text); }
+.x-btn--ghost { background: transparent; color: var(--x-text-2); }
+.x-btn--ghost:hover { background: var(--x-hover); color: var(--x-text); }
+.x-btn--danger, .x-btn--destructive { background: var(--x-error); color: var(--x-white); }
+}
+
+/* XCard.vue */
+@layer components {
+.x-card-common {
+  background: var(--x-card);
+  color: var(--x-text);
+  border: 1px solid var(--x-border);
+  border-radius: var(--x-radius-lg);
+}
+}
+
+/* XChip.vue */
+@layer components {
+.x-chip-common {
+  display: inline-flex; align-items: center; gap:4px;
+  white-space: nowrap; font-size: var(--x-text-xs); font-weight: 500;
+  padding:4px 10px; border-radius: var(--x-radius-pill);
+  background: var(--x-chip); color: var(--x-text-2);
+  border: 1px solid var(--x-border);
+}
+.x-chip-common--active { background: var(--x-brand); color: var(--x-on-brand); border-color: var(--x-brand); font-weight: 600; }
+}
+
+/* XFooter.vue */
+@layer components {
+.x-footer {
+  border-top: 1px solid var(--x-border);
+  background: var(--x-panel); color: var(--x-text-3);
+  font-size: var(--x-text-xs); line-height: 1.6;
+  padding:24px var(--x-page-pad-pc);
+}
+}
+
+/* XHeader.vue */
+@layer components {
+.x-header {
+  display: flex;
+  flex-wrap: nowrap; align-items: center; gap:4px;
+  height: 56px; flex-shrink: 0;
+  background: var(--x-bg); color: var(--x-text);
+  border-bottom: 1px solid var(--x-border);
+}
+.x-header--pc { padding-left:var(--x-page-pad-pc); padding-right:var(--x-page-pad-pc); }
+.x-header--ta { padding-left:var(--x-page-pad-ta); padding-right:var(--x-page-pad-ta); }
+.x-header--mo { padding-left:12px; padding-right:12px; }
+/* 로고 크기: 공통 헤더(XHeader) 기준 한 곳에서 관리한다. 블로킹보드 다크 바처럼
+   XHeader를 쓰지 않는 헤더도 같은 크기여야 하므로 alt 선택자로 전 화면에 적용.
+   화면 파일의 로고 크기 클래스는 전부 제거했으므로 이 규칙이 정본이다.
+   (레이어 밖·utilities 규칙은 이 빌드에서 빠지는 것을 확인해 components에 둔다.) */
+img[alt="Xconda"] {
+  width: var(--x-logo-width); height: var(--x-logo-height);
+  object-fit: contain; flex-shrink: 0;
+}
+}
+
+/* XInput.vue */
+@layer components {
+.x-input-common {
+  background: var(--x-card); color: var(--x-text);
+  border: 1px solid var(--x-border-strong);
+  border-radius: var(--x-radius-md);
+  font-size: var(--x-text-sm); height: 36px; padding:0 12px;
+}
+.x-input-common::placeholder { color: var(--x-text-dim); }
+.x-input-common:focus-visible { border-color: var(--x-brand); outline: none; }
+}
+
+/* XModal.vue */
+@layer components {
+.x-modal-scrim {
+  position: absolute; inset: 0; z-index: 40;
+  display: flex;
+  flex-wrap: nowrap; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.6); padding:16px;
+}
+.x-modal-common {
+  background: var(--x-elevated); color: var(--x-text);
+  border: 1px solid var(--x-border-strong);
+  border-radius: var(--x-radius-lg);
+  box-shadow: var(--x-shadow-pop);
+  padding:var(--x-card-pad); max-width: 440px; width: 100%;
+}
+.x-modal-common > .x-card-common, .x-modal-common > .x-sheet { background: transparent; border: 0; box-shadow: none; }
+.x-modal-common--sheet {
+  align-self: flex-end; max-width: none;
+  border-radius: var(--x-radius-lg) var(--x-radius-lg) 0 0;
+}
+}
+
+/* XToggle.vue */
+@layer components {
+.x-toggle {
+  width: 40px; height: 22px; flex-shrink: 0; position: relative;
+  border-radius: var(--x-radius-pill); border: 1px solid var(--x-border-strong);
+  background: var(--x-chip); transition: background var(--x-dur-press) var(--x-ease-out);
+}
+.x-toggle--on { background: var(--x-brand); border-color: var(--x-brand); }
+.x-toggle-thumb {
+  position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--x-text-2);
+  transition: transform var(--x-dur-press) var(--x-ease-out), background var(--x-dur-press);
+}
+.x-toggle--on .x-toggle-thumb { transform: translateX(18px); background: var(--x-on-brand); }
 }

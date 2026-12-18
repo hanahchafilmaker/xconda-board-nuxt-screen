@@ -57,7 +57,7 @@ watch(plan, (p) => { recommended.value = p ? p.name : 'Enterprise' }, { immediat
 
     <div class="mt-3 flex items-center gap-2">
       <span class="shrink-0 text-[13px] text-(--x-text-2)">해상도</span>
-      <div class="flex flex-1 gap-1.5" role="radiogroup" aria-label="해상도">
+      <div class="flex flex-1 gap-2" role="radiogroup" aria-label="해상도">
         <UButton
           v-for="r in rates"
           :key="r.value"

@@ -1,4 +1,4 @@
-<!-- Vibe AI 에이전트 패널 ('AI에게 제작 맡기기' 진입점이 여는 실행 패널).
+<!-- Vibe AI 에이전트 패널 ('AI 제작 맡기기' 진입점이 여는 실행 패널).
      /1208 핸드오프 뷰어와 /service 프로토타입이 공유한다.
      에이전트 흐름: 요청 → 레퍼런스 첨부·생성·확정 → 프롬프트 작성 → 견적(유효 10분) → 승인 시 차감 →
      레퍼런스 없이 프롬프트만으로 영상 생성에 들어가지 않는다(인물·의상·배경 고정 기준이 먼저 필요).
@@ -25,7 +25,7 @@
           <div class="vibe-head">
             <div class="vibe-title">
               <span class="vibe-title-icon"><XcondaLogoMark :size="17" animated :loading="stage === 'planning' || stage === 'running'" /></span>
-              <span>AI에게 제작 맡기기</span>
+              <span>AI 제작 맡기기</span>
               <span class="vibe-conn"><i class="vibe-dot" />에이전트 연결됨</span>
             </div>
             <div class="vibe-head-btns">
@@ -218,10 +218,11 @@
                 </div>
               </template>
               <div v-else class="vibe-ref-choices">
+                <XCharacterSheet />
                 <div class="vibe-sheet-choices">
                   <button type="button" class="vibe-sheet-choice" data-ref-action="sheet-character">
                     <strong>인물시트 만들기</strong>
-                    <span>전면 · 후면 · 얼굴 3패널</span>
+                    <span>회색 배경 · 정면 전신 · 후면 전신 · 얼굴 클로즈업</span>
                   </button>
                   <button type="button" class="vibe-sheet-choice" data-ref-action="sheet-space">
                     <strong>공간시트 만들기</strong>
@@ -283,7 +284,7 @@
                   <Timer :size="13" /><span>견적 유효 시간</span><strong>{{ quoteClock }}</strong>
                 </span>
               </div>
-              <div class="vibe-chips vibe-approval-chips"><span>{{ selectedModel }}</span><span>8초</span><span>16:9 · 720p</span><span v-if="attachedRefs.length"><span>레퍼런스</span> <span>{{ attachedRefs.length }}</span><span>개</span></span><span v-else>레퍼런스 없음</span></div>
+              <div class="vibe-chips vibe-approval-chips"><span>{{ selectedModel }}</span><span>결과 {{ QUOTE_RESULT_SECONDS }}초 · 생성 {{ QUOTE_GENERATION_SECONDS }}초(여유 {{ QUOTE_BUFFER_SECONDS }}초 포함)</span><span>16:9 · 720p</span><span v-if="attachedRefs.length"><span>레퍼런스</span> <span>{{ attachedRefs.length }}</span><span>개</span></span><span v-else>레퍼런스 없음</span></div>
               <div class="vibe-expiry" role="progressbar" aria-label="견적 만료까지" :aria-valuenow="quoteLeft" aria-valuemin="0" :aria-valuemax="QUOTE_TTL">
                 <span class="vibe-expiry-label">만료까지</span>
                 <span class="vibe-expiry-track"><span class="vibe-expiry-bar" :class="{ urgent: quoteLeft <= 60 }" :style="{ width: (quoteLeft / QUOTE_TTL * 100) + '%' }" /></span>
@@ -292,7 +293,8 @@
               <dl class="vibe-rows">
                 <div><dt>요청</dt><dd>{{ requestText }}</dd></div>
                 <div><dt>모델</dt><dd>{{ selectedModel }}</dd></div>
-                <div><dt>길이 · 비율 · 해상도</dt><dd>8초 · 16:9 · 720p</dd></div>
+                <div><dt>결과 길이 · 비율 · 해상도</dt><dd>{{ QUOTE_RESULT_SECONDS }}초 · 16:9 · 720p</dd></div>
+                <div><dt>생성 길이 (청구 기준)</dt><dd>{{ QUOTE_GENERATION_SECONDS }}초 · 여유 {{ QUOTE_BUFFER_SECONDS }}초 포함 실제 생성 길이로 청구</dd></div>
                 <div class="vibe-quote-refs"><dt>레퍼런스</dt><dd>
                   <template v-if="attachedRefs.length">
                     <span class="vibe-quote-ref-list">
@@ -307,11 +309,11 @@
                   </template>
                   <span v-else class="vibe-quote-ref-none">레퍼런스 필요</span>
                 </dd></div>
-                <div><dt>단가</dt><dd>초당 ✦ 92</dd></div>
+                <div><dt>단가</dt><dd>초당 ✦ 92 × 생성 {{ QUOTE_GENERATION_SECONDS }}초</dd></div>
                 <div v-if="refGenCredit"><dt>레퍼런스 이미지 생성</dt><dd>✦ {{ refGenCredit.toLocaleString() }}</dd></div>
                 <div class="vibe-rows-total"><dt>예상 크레딧</dt><dd>✦ {{ totalQuoteCredit.toLocaleString() }}</dd></div>
               </dl>
-              <p class="vibe-note">승인하는 순간에만 차감돼요. 생성에 실패하면 전액 환불됩니다.</p>
+              <p class="vibe-note">청구는 여유 구간을 포함한 실제 생성 길이 기준이에요. 승인하는 순간에만 차감되고, 생성에 실패하면 전액 환불됩니다.</p>
               <div class="vibe-actions">
                 <button type="button" class="vibe-btn ghost" @click="cancelQuote">취소</button>
                 <button type="button" class="vibe-btn ghost" @click="requestRevision">수정 요청</button>
@@ -362,7 +364,7 @@
               <p class="vibe-saved"><FolderCheck :size="14" /><span>라이브러리에 저장됐어요</span><span class="vibe-saved-sub">프롬프트와 설정도 함께 보관돼요</span></p>
               <div class="vibe-result-actions">
                 <button type="button" class="vibe-btn primary" @click="goResult('library')">라이브러리에서 보기</button>
-                <button type="button" class="vibe-btn ghost" @click="goResult('edit')">편집으로 보내기</button>
+                <button type="button" class="vibe-btn ghost" @click="goResult('polish')">다듬기로 보내기</button>
                 <button type="button" class="vibe-btn ghost" @click="goResult('reference')">레퍼런스로 쓰기</button>
                 <button type="button" class="vibe-btn ghost" @click="anotherVersion">다른 버전 만들기</button>
               </div>
@@ -484,7 +486,7 @@ import { createLibraryCatalog, type LibraryAsset } from '~/data/library-assets'
 import ResultVideoPlayer from '~/components/ResultVideoPlayer.vue'
 import { parseVoiceCommand, VOICE_COMMAND_HELP } from '~/composables/useVoiceCommands'
 import { toast } from 'vue-sonner'
-import { COMMANDS, CREATE_EXAMPLES, MODEL_OPTIONS, PROMPT_BLOCKS, QUESTION_EXAMPLES, QUOTE_CREDIT, QUOTE_TTL, SKILL_RULES } from '~/data/vibe-panel'
+import { COMMANDS, CREATE_EXAMPLES, MODEL_OPTIONS, PROMPT_BLOCKS, QUESTION_EXAMPLES, QUOTE_BUFFER_SECONDS, QUOTE_CREDIT, QUOTE_GENERATION_SECONDS, QUOTE_RESULT_SECONDS, QUOTE_TTL, SKILL_RULES } from '~/data/vibe-panel'
 
 const props = defineProps<{ open: boolean; context: string; initialMode?: 'question' | 'create'; openNonce?: number }>()
 const emit = defineEmits<{ close: []; navigate: [screen: number] }>()
@@ -932,7 +934,7 @@ function planTools(): ToolEntry[] {
     { id: 'reference', title: '레퍼런스 확정', detail: attachedRefs.value.map((r, i) => `${refTag(r, i)} ${r.name}`).join(' · ') + ' 순서로 고정했어요. 인물·의상·배경은 이 기준을 따라요.', status: 'wait', expanded: false },
     { id: 'model', title: '모델 선택 · Seedance 2.5', detail: '8초 · 16:9 · 720p 조건에 맞는 모델을 골랐어요. 레퍼런스 유지가 가능해요.', status: 'wait', expanded: false },
     { id: 'prompt', title: '프롬프트 작성', detail: '스킬 규칙(블록 구조·참조 태그·화각·상태 유지)에 맞춰 생성 프롬프트로 정리했어요. 아래 카드에서 확인할 수 있어요.', status: 'wait', expanded: false },
-    { id: 'estimate', title: '견적 계산', detail: refGenCredit.value ? `영상 초당 92크레딧 × 8초에 레퍼런스 생성 ${refGenCredit.value}크레딧을 더했어요. 승인 전에는 차감되지 않아요.` : '초당 92크레딧 × 8초로 계산했어요. 승인 전에는 차감되지 않아요.', status: 'wait', expanded: true },
+    { id: 'estimate', title: '견적 계산', detail: refGenCredit.value ? `결과 ${QUOTE_RESULT_SECONDS}초, 여유 ${QUOTE_BUFFER_SECONDS}초 포함 실제 생성 ${QUOTE_GENERATION_SECONDS}초 × 초당 92크레딧에 레퍼런스 생성 ${refGenCredit.value}크레딧을 더했어요. 청구는 실제 생성 길이 기준이고, 승인 전에는 차감되지 않아요.` : `결과 ${QUOTE_RESULT_SECONDS}초, 여유 ${QUOTE_BUFFER_SECONDS}초 포함 실제 생성 ${QUOTE_GENERATION_SECONDS}초 × 초당 92크레딧으로 계산했어요. 청구는 실제 생성 길이 기준이고, 승인 전에는 차감되지 않아요.`, status: 'wait', expanded: true },
   ]
 }
 
@@ -962,8 +964,8 @@ function generateSheet(sheet: 'character' | 'space') {
     const pool = libraryCatalog.filter(a => a.kind === (sheet === 'character' ? 'character' : 'background'))
     const fallback = libraryCatalog.filter(a => a.kind === 'image')
     const picks = [0, 1, 2].map(i => pool[i] ?? fallback[i] ?? libraryCatalog[i])
-    const labels = sheet === 'character' ? ['전면', '후면', '얼굴'] : ['도면', '분위기']
-    const name = sheet === 'character' ? '인물시트 — 전면·후면·얼굴' : '공간시트 — 도면·분위기'
+    const labels = sheet === 'character' ? ['정면 전신', '후면 전신', '얼굴 클로즈업'] : ['도면', '분위기']
+    const name = sheet === 'character' ? '인물시트 — 정면 전신·후면 전신·얼굴 클로즈업' : '공간시트 — 도면·분위기'
     attachedRefs.value = [
       ...attachedRefs.value,
       {
@@ -978,7 +980,7 @@ function generateSheet(sheet: 'character' | 'space') {
     ]
     refGenCredit.value = attachedRefs.value.filter(r => r.source === 'generated').length * 13
     messages.value.push({ role: 'agent', text: sheet === 'character'
-      ? '인물시트를 만들었어요. 전면·후면·얼굴 3패널을 레퍼런스로 확정할 수 있어요.'
+      ? '인물시트를 만들었어요. 회색 배경 정면 전신·후면 전신·얼굴 클로즈업 3패널을 레퍼런스로 확정할 수 있어요.'
       : '공간시트를 만들었어요. 도면과 분위기 레퍼런스 2종을 레퍼런스로 확정할 수 있어요.' })
     scrollToBottom()
   }, 1400)
@@ -1190,11 +1192,11 @@ function retryGeneration() {
 }
 
 // ---- 결과 액션 ----
-function goResult(kind: 'library' | 'edit' | 'reference') {
-  // 화면 번호: 라이브러리 mo-11/pc-19, 영상 편집 mo-09/pc-16, 영상 생성 mo-06/pc-13
+function goResult(kind: 'library' | 'polish' | 'reference') {
+  // 화면 번호: 라이브러리 mo-11/pc-19, 영상 다듬기 mo-09/pc-16, 영상 생성 mo-06/pc-13
   const screen = kind === 'library'
     ? (isMobile.value ? 11 : 19)
-    : kind === 'edit'
+    : kind === 'polish'
       ? (isMobile.value ? 9 : 16)
       : (isMobile.value ? 6 : 13)
   emit('navigate', screen)

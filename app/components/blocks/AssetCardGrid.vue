@@ -4,8 +4,6 @@
      CardContent 래퍼 없이 카드 안에 바로 넣는다(모바일 홈 패턴). -->
 <script setup lang="ts">
 import { Pencil } from '@lucide/vue'
-import Button from '~/components/ui/button/Button.vue'
-import Card from '~/components/ui/card/Card.vue'
 import CardContent from '~/components/ui/card/CardContent.vue'
 import type { AssetCardItem } from './types'
 
@@ -27,7 +25,7 @@ withDefaults(defineProps<{
   kindClass: 'x-aux',
   nameClass: 'mt-1 text-[14px] font-medium',
   metaClass: 'mt-1 x-aux',
-  actionsClass: 'mt-3 flex flex-row flex-wrap items-center gap-1.5',
+  actionsClass: 'mt-3 flex flex-row flex-wrap items-center gap-2',
   actionClass: 'h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)',
   pencilClass: 'ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)',
 })
@@ -35,20 +33,20 @@ withDefaults(defineProps<{
 
 <template>
   <div :class="gridClass">
-    <Card v-for="item in items" :key="item.name" :class="cardClass">
+    <XCard v-for="item in items" :key="item.name" :class="cardClass">
       <CardContent v-if="contentClass" :class="contentClass">
         <p :class="kindClass">{{ item.kind }}</p>
         <p :class="item.nameClass || nameClass">{{ item.name }} <Pencil :size="13" aria-hidden="true" :class="pencilClass" /></p>
         <p :class="metaClass">{{ item.meta }}</p>
         <div :class="actionsClass">
-          <Button
+          <XButton
             v-for="action in item.actions"
             :key="action.label"
             as="a"
             :href="action.href"
             variant="outline"
             :class="action.class || actionClass"
-          >{{ action.label }}</Button>
+          >{{ action.label }}</XButton>
         </div>
       </CardContent>
       <template v-else>
@@ -56,16 +54,16 @@ withDefaults(defineProps<{
         <p :class="item.nameClass || nameClass">{{ item.name }} <Pencil :size="13" aria-hidden="true" :class="pencilClass" /></p>
         <p :class="metaClass">{{ item.meta }}</p>
         <div :class="actionsClass">
-          <Button
+          <XButton
             v-for="action in item.actions"
             :key="action.label"
             as="a"
             :href="action.href"
             variant="outline"
             :class="action.class || actionClass"
-          >{{ action.label }}</Button>
+          >{{ action.label }}</XButton>
         </div>
       </template>
-    </Card>
+    </XCard>
   </div>
 </template>

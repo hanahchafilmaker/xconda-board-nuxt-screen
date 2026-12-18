@@ -92,11 +92,11 @@ function confirmPhone() {
 </script>
 
 <template>
-  <div
+  <XModal sheet
     v-if="open"
-    class="x-scrim absolute inset-0 z-30 flex bg-black/60"
+    class="z-30"
     :class="sheet ? 'items-end' : 'items-center justify-center px-4'"
-    @click.self="emit('close')"
+    @close="emit('close')"
     @keydown.esc="emit('close')"
   >
     <div
@@ -139,7 +139,7 @@ function confirmPhone() {
         </ol>
 
         <form v-if="step === 1" class="mt-4" novalidate @submit.prevent="confirmEmail">
-          <label class="flex items-center gap-1.5 text-[12px] font-semibold text-(--x-text-soft)">
+          <label class="flex items-center gap-2 text-[12px] font-semibold text-(--x-text-soft)">
             <Mail :size="13" aria-hidden="true" />이메일 주소
           </label>
           <div class="mt-1.5 flex gap-2">
@@ -183,7 +183,7 @@ function confirmPhone() {
         </form>
 
         <form v-else class="mt-4" novalidate @submit.prevent="confirmPhone">
-          <label class="flex items-center gap-1.5 text-[12px] font-semibold text-(--x-text-soft)">
+          <label class="flex items-center gap-2 text-[12px] font-semibold text-(--x-text-soft)">
             <Phone :size="13" aria-hidden="true" />휴대폰 번호
           </label>
           <div class="mt-1.5 flex gap-2">
@@ -242,5 +242,5 @@ function confirmPhone() {
         </button>
       </div>
     </div>
-  </div>
+  </XModal>
 </template>

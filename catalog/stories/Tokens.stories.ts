@@ -69,7 +69,7 @@ export const RadiusSpacing: Story = {
         ['--x-radius-md', '10px'],
         ['--x-radius-lg', '16px'],
       ],
-      spaces: [4, 8, 12, 16, 24, 32],
+      spaces: [1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 40, 48, 56, 64, 96, 112],
     }),
     template: `
       <div style="display:flex;flex-direction:column;gap:28px;max-width:720px">
@@ -88,11 +88,11 @@ export const RadiusSpacing: Story = {
           </div>
         </div>
         <div>
-          <h3 style="font-size:15px;margin:0 0 12px">간격 (4px 배수)</h3>
+          <h3 style="font-size:15px;margin:0 0 12px">간격 (space 토큰 정본)</h3>
           <div style="display:flex;flex-direction:column;gap:8px">
             <div v-for="s in spaces" :key="s" style="display:flex;align-items:center;gap:12px">
-              <code style="font-size:11px;color:var(--x-text-2);width:36px">{{ s }}px</code>
-              <div :style="{ width: s + 'px', height: '14px', background: 'var(--x-brand)', borderRadius: '3px' }"></div>
+              <code style="font-size:11px;color:var(--x-text-2);width:220px;white-space:nowrap">space/{{ s }} · --x-space-{{ s }} · {{ s }}px</code>
+              <div :style="{ width: 'var(--x-space-' + s + ')', height: '14px', background: 'var(--x-brand)', borderRadius: '3px' }"></div>
             </div>
           </div>
         </div>

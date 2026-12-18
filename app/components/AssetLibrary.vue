@@ -23,7 +23,7 @@ const toolScreens = computed(() => props.device === 'mo'
   ? { image: 5, video: 6, flex: 41, blocking: 42, turn: 4, create: 5 }
   : { image: 10, video: 13, flex: 41, blocking: 42, turn: 9, create: 10 })
 const tools = computed(() => [
-  { id: 'video', label: '영상 생성', desc: '레퍼런스로 영상 만들기', icon: Clapperboard, screen: toolScreens.value.video },
+  { id: 'video', label: '영상 생성', desc: 'Ref-to-video', icon: Clapperboard, screen: toolScreens.value.video },
   { id: 'image', label: '이미지 생성', desc: '레퍼런스로 이미지 만들기', icon: ImageIcon, screen: toolScreens.value.image },
   { id: 'flex', label: 'Flex Board', desc: '컷에 에셋 연결하기', icon: LayoutGrid, screen: toolScreens.value.flex },
   { id: 'blocking', label: 'Blocking Board', desc: '장면에 에셋 배치하기', icon: Box, screen: toolScreens.value.blocking },
@@ -293,12 +293,12 @@ watch([tab, scope, currentProject, view], () => {
 <template>
 <div class="relative flex min-h-0 flex-1 flex-col" @keydown="onSendKey">
   <!-- 머리말 -->
-  <div :class="isMo ? 'px-4 pt-4' : 'px-7 pt-6'">
+  <div :class="isMo ? 'px-4 pt-4' : 'px-6 pt-6'">
     <p v-if="!isMo" class="text-[11px] text-(--x-text-3)">홈 / 프로젝트</p>
     <div class="mt-1 flex flex-wrap items-center gap-3">
       <h2 :class="isMo ? 'text-[16px] font-bold' : 'text-[20px] font-semibold'">프로젝트</h2>
       <span class="flex-1" />
-      <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-4 text-[13px] font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="fileInput?.click()">
+      <button type="button" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-4 text-[13px] font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="fileInput?.click()">
         <Upload :size="16" />에셋 올리기
       </button>
       <input ref="fileInput" type="file" accept="image/*,video/*,audio/*" multiple class="hidden" aria-label="에셋 올리기" @change="onUpload">
@@ -313,7 +313,7 @@ watch([tab, scope, currentProject, view], () => {
           <button type="button" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-[13px] font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'min-w-0 flex-1' : 'min-w-[220px]'">
             <FolderOpen :size="16" class="shrink-0 text-(--x-brand)" />
             <span class="min-w-0 flex-1 truncate text-left">{{ selected?.label }}</span>
-            <span class="shrink-0 rounded-full border border-(--x-border) px-1.5 py-px text-[11px] font-semibold text-(--x-text-2)">{{ selected?.badge }}</span>
+            <XChip class="shrink-0 px-1.5 py-px text-[11px] font-semibold text-(--x-text-2)">{{ selected?.badge }}</XChip>
             <ChevronDown :size="15" class="shrink-0 text-(--x-text-3)" />
           </button>
         </template>
@@ -327,25 +327,25 @@ watch([tab, scope, currentProject, view], () => {
           <button type="button" role="menuitem" class="flex min-h-[44px] w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-2.5 text-left text-[13px] font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openRename"><Pencil :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 이름 변경</button>
         </div>
       </div>
-      <p class="flex items-center gap-1.5 text-[12px] text-(--x-text-3)"><Lock :size="13" />프로젝트 멤버만 볼 수 있어요</p>
-      <a :href="href(45)" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-[13px] font-semibold text-(--x-text) no-underline transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Building2 :size="16" class="text-(--x-brand)" />워크스페이스</a>
-      <p v-if="scope === 'all'" class="flex items-center gap-1.5 text-[12px] text-(--x-text-2)">
+      <p class="flex items-center gap-2 text-[12px] text-(--x-text-3)"><Lock :size="13" />프로젝트 멤버만 볼 수 있어요</p>
+      <a :href="href(45)" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-[13px] font-semibold text-(--x-text) no-underline transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Building2 :size="16" class="text-(--x-brand)" />워크스페이스</a>
+      <p v-if="scope === 'all'" class="flex items-center gap-2 text-[12px] text-(--x-text-2)">
         <span>현재 프로젝트</span><span class="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-semibold text-(--x-text)">{{ currentProject }}</span><span>가져오기 대상</span>
       </p>
     </div>
     <!-- 탭 -->
     <div role="tablist" aria-label="프로젝트 보기" class="mt-4 flex w-fit gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1" :class="isMo ? 'w-full' : ''">
-      <button type="button" role="tab" :aria-selected="tab === 'history'" class="flex h-11 items-center justify-center gap-1.5 rounded-(--x-radius-md) px-4 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[tab === 'history' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)', isMo ? 'flex-1' : '']" @click="switchTab('history')">
+      <button type="button" role="tab" :aria-selected="tab === 'history'" class="flex h-11 items-center justify-center gap-2 rounded-(--x-radius-md) px-4 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[tab === 'history' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)', isMo ? 'flex-1' : '']" @click="switchTab('history')">
         생성 기록<span class="text-[11px] font-semibold opacity-70">{{ scopedCount('history') }}</span>
       </button>
-      <button type="button" role="tab" :aria-selected="tab === 'assets'" class="flex h-11 items-center justify-center gap-1.5 rounded-(--x-radius-md) px-4 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[tab === 'assets' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)', isMo ? 'flex-1' : '']" @click="switchTab('assets')">
+      <button type="button" role="tab" :aria-selected="tab === 'assets'" class="flex h-11 items-center justify-center gap-2 rounded-(--x-radius-md) px-4 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[tab === 'assets' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)', isMo ? 'flex-1' : '']" @click="switchTab('assets')">
         에셋<span class="text-[11px] font-semibold opacity-70">{{ scopedCount('assets') }}</span>
       </button>
     </div>
   </div>
 
   <!-- 찾기 도구막대 -->
-  <div class="sticky top-0 z-10 border-b border-(--x-elevated) bg-(--x-panel)/95 backdrop-blur" :class="isMo ? 'px-4 py-3' : 'px-7 py-3'">
+  <div class="sticky top-0 z-10 border-b border-(--x-elevated) bg-(--x-panel)/95 backdrop-blur" :class="isMo ? 'px-4 py-3' : 'px-6 py-3'">
     <div class="flex flex-wrap items-center gap-2">
       <label class="relative min-w-[200px] flex-1" :class="isMo ? 'w-full basis-full' : 'max-w-[420px]'">
         <Search :size="16" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-(--x-text-3)" />
@@ -366,15 +366,15 @@ watch([tab, scope, currentProject, view], () => {
         <button type="button" aria-label="리스트 보기" :aria-pressed="view === 'list'" class="flex h-9 w-11 items-center justify-center rounded-(--x-radius-md) transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="view === 'list' ? 'bg-white/10 text-(--x-text)' : 'text-(--x-text-3) hover:bg-white/5'" @click="view = 'list'"><List :size="17" /></button>
       </div>
     </div>
-    <div class="mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="종류 필터">
+    <div class="mt-2.5 flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="종류 필터">
       <button v-for="chip in kindChips" :key="chip.id" type="button" :aria-pressed="kindFilter === chip.id"
-        class="flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        class="flex h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
         :class="kindFilter === chip.id ? 'border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand)' : 'border-(--x-border) bg-(--x-elevated) text-(--x-text-soft) hover:bg-(--x-hover)'"
         @click="kindFilter = chip.id">
         {{ chip.label }}<span class="text-[11px] opacity-70">{{ kindCount(chip.id) }}</span>
       </button>
       <button type="button" :aria-pressed="favOnly"
-        class="flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        class="flex h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
         :class="favOnly ? 'border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand)' : 'border-(--x-border) bg-(--x-elevated) text-(--x-text-soft) hover:bg-(--x-hover)'"
         @click="favOnly = !favOnly">
         <Star :size="14" :class="favOnly ? 'fill-(--x-brand)' : 'fill-none'" />즐겨찾기만
@@ -383,7 +383,7 @@ watch([tab, scope, currentProject, view], () => {
   </div>
 
   <!-- 목록 -->
-  <div ref="listScrollEl" class="min-h-0 flex-1 overflow-y-auto" :class="isMo ? 'px-4 pb-28 pt-3' : 'px-7 pb-28 pt-4'">
+  <div ref="listScrollEl" class="min-h-0 flex-1 overflow-y-auto" :class="isMo ? 'px-4 pb-28 pt-3' : 'px-6 pb-28 pt-4'">
     <p aria-live="polite" class="mb-3 text-[12px] text-(--x-text-3)"><span>{{ visible.length }}</span><span>개</span><span v-if="selected.size"> · </span><span v-if="selected.size">{{ selected.size }}</span><span v-if="selected.size">개 선택됨</span></p>
 
     <div v-if="loading" class="library-skeleton" role="status" aria-label="라이브러리 불러오는 중"><span class="sr-only">라이브러리 불러오는 중</span><div v-for="n in 8" :key="n" class="library-skeleton-card"><div class="library-skeleton-thumb" /><div class="library-skeleton-line wide" /><div class="library-skeleton-line" /><div class="library-skeleton-button" /></div></div>
@@ -418,9 +418,9 @@ watch([tab, scope, currentProject, view], () => {
         <div class="p-3">
           <p class="truncate text-[13px] font-semibold text-(--x-text)" :title="item.name">{{ item.name }}</p>
           <p class="mt-0.5 truncate text-[11px] text-(--x-text-3)"><span>{{ item.project }}</span> › <span>{{ item.type }}</span> · <span>{{ item.meta }}</span><span v-if="item.dateLabel"> · </span><span v-if="item.dateLabel">{{ item.dateLabel }}</span></p>
-          <p class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="text-[11px] text-(--x-text-3)">만든 도구</span><span class="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[11px] font-semibold text-(--x-text-soft)">{{ item.origin }}</span><span v-if="item.sourceProject" class="text-[11px] text-(--x-text-3)">원본 프로젝트</span><span v-if="item.sourceProject" class="rounded-md bg-(--x-brand)/15 px-1.5 py-0.5 text-[11px] font-semibold text-(--x-brand)">{{ item.sourceProject }}</span></p>
+          <p class="mt-1.5 flex flex-wrap items-center gap-2"><span class="text-[11px] text-(--x-text-3)">만든 도구</span><span class="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[11px] font-semibold text-(--x-text-soft)">{{ item.origin }}</span><span v-if="item.sourceProject" class="text-[11px] text-(--x-text-3)">원본 프로젝트</span><span v-if="item.sourceProject" class="rounded-md bg-(--x-brand)/15 px-1.5 py-0.5 text-[11px] font-semibold text-(--x-brand)">{{ item.sourceProject }}</span></p>
           <p v-if="item.expired" class="mt-1.5 text-[11px] text-(--x-error)">다운로드 링크가 만료됐어요</p>
-          <div class="mt-2.5 flex flex-wrap gap-1.5">
+          <div class="mt-2.5 flex flex-wrap gap-2">
             <button type="button" class="flex h-11 min-w-[140px] flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-(--x-brand) px-2 text-[12px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="openSend(item)">
               레퍼런스로 쓰기<ChevronDown :size="14" />
             </button>
@@ -429,7 +429,7 @@ watch([tab, scope, currentProject, view], () => {
             <a :href="item.thumb" :download="item.name" aria-label="다운로드" title="다운로드" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="16" /></a>
           </div>
           <button v-if="tab === 'assets' && scope === 'all' && item.project !== currentProject" type="button"
-            class="mt-1.5 flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-(--x-brand)/50 bg-(--x-brand)/10 px-2 text-[12px] font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+            class="mt-1.5 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-(--x-brand)/50 bg-(--x-brand)/10 px-2 text-[12px] font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
             @click="importItems([item])"><CopyPlus :size="15" />이 프로젝트로 가져오기</button>
         </div>
       </article>
@@ -455,7 +455,7 @@ watch([tab, scope, currentProject, view], () => {
           <p class="mt-0.5 truncate text-[11px] text-(--x-text-3)"><span>{{ item.project }}</span> › <span>{{ item.type }}</span> · <span>{{ item.meta }}</span> · <span>{{ item.origin }}</span><span v-if="item.sourceProject"> · </span><span v-if="item.sourceProject">원본 프로젝트</span><span v-if="item.sourceProject"> {{ item.sourceProject }}</span></p>
         </div>
         <span class="hidden shrink-0 rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[11px] font-semibold text-(--x-text-soft) sm:block">{{ item.type }}</span>
-        <button v-if="tab === 'assets' && scope === 'all' && item.project !== currentProject" type="button" class="flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-(--x-brand)/50 bg-(--x-brand)/10 px-3 text-[12px] font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="importItems([item])"><CopyPlus :size="15" />이 프로젝트로 가져오기</button>
+        <button v-if="tab === 'assets' && scope === 'all' && item.project !== currentProject" type="button" class="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-(--x-brand)/50 bg-(--x-brand)/10 px-3 text-[12px] font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="importItems([item])"><CopyPlus :size="15" />이 프로젝트로 가져오기</button>
         <button type="button" aria-label="상세 보기" title="상세 보기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="detail = item"><Info :size="16" /></button>
         <button type="button" class="flex h-11 shrink-0 items-center gap-1 rounded-xl bg-(--x-brand) px-3 text-[12px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="openSend(item)">레퍼런스로 쓰기<ChevronDown :size="14" /></button>
         </template>
@@ -469,8 +469,8 @@ watch([tab, scope, currentProject, view], () => {
         <p class="mt-4 text-[14px] font-bold text-(--x-text)">이 프로젝트에 에셋이 없어요</p>
         <p class="mt-1 max-w-[380px] text-[13px] leading-relaxed text-(--x-text-3)">다른 프로젝트 에셋을 가져오거나 새로 올려서 이 프로젝트에 쌓아보세요.</p>
         <div class="mt-5 flex flex-wrap justify-center gap-2">
-          <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="scope = 'all'"><CopyPlus :size="16" />전체에서 가져오기</button>
-          <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-4 text-[13px] font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="fileInput?.click()"><Upload :size="16" />에셋 올리기</button>
+          <button type="button" class="flex h-11 items-center gap-2 rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="scope = 'all'"><CopyPlus :size="16" />전체에서 가져오기</button>
+          <button type="button" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-4 text-[13px] font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="fileInput?.click()"><Upload :size="16" />에셋 올리기</button>
         </div>
       </template>
       <template v-else-if="scopedItems.length">
@@ -482,7 +482,7 @@ watch([tab, scope, currentProject, view], () => {
         <p class="mt-4 text-[14px] font-bold text-(--x-text)">{{ tab === 'assets' ? '아직 에셋이 없어요' : '아직 만든 결과가 없어요' }}</p>
         <p class="mt-1 max-w-[360px] text-[13px] leading-relaxed text-(--x-text-3)">인물·배경·소품을 올려두면 모든 도구에서 레퍼런스로 바로 쓸 수 있어요.</p>
         <div class="mt-5 flex flex-wrap justify-center gap-2">
-          <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="fileInput?.click()"><Upload :size="16" />에셋 올리기</button>
+          <button type="button" class="flex h-11 items-center gap-2 rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="fileInput?.click()"><Upload :size="16" />에셋 올리기</button>
           <a :href="href(toolScreens.create)" class="flex h-11 items-center rounded-xl border border-(--x-border) bg-(--x-elevated) px-4 text-[13px] font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이미지 만들기</a>
         </div>
       </template>
@@ -501,16 +501,16 @@ watch([tab, scope, currentProject, view], () => {
       <span class="px-2 text-[13px] font-bold text-(--x-text)"><span>{{ selected.size }}</span><span>개 선택됨</span></span>
       <button type="button" class="flex h-11 items-center rounded-xl px-3 text-[13px] font-semibold text-(--x-text-soft) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="selectAllVisible">보이는 것 모두 선택</button>
       <span class="flex-1" />
-      <button v-if="tab === 'assets' && scope === 'all' && importableSelected.length" type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-brand)/50 bg-(--x-brand)/10 px-3.5 text-[13px] font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="importItems(importableSelected)"><CopyPlus :size="15" />이 프로젝트로 가져오기</button>
+      <button v-if="tab === 'assets' && scope === 'all' && importableSelected.length" type="button" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-brand)/50 bg-(--x-brand)/10 px-3.5 text-[13px] font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="importItems(importableSelected)"><CopyPlus :size="15" />이 프로젝트로 가져오기</button>
       <button type="button" class="flex h-11 items-center gap-1 rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="openSend()">레퍼런스로 쓰기<ChevronDown :size="15" /></button>
-      <a v-if="selectedItems[0]" :href="selectedItems[0].thumb" :download="selectedItems[0].name" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) px-3.5 text-[13px] font-semibold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="15" />다운로드</a>
-      <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) px-3.5 text-[13px] font-semibold text-(--x-error-soft) transition hover:bg-(--x-error)/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-error)" @click="removeItems(selectedItems)"><Trash2 :size="15" />삭제</button>
+      <a v-if="selectedItems[0]" :href="selectedItems[0].thumb" :download="selectedItems[0].name" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) px-3.5 text-[13px] font-semibold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="15" />다운로드</a>
+      <button type="button" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) px-3.5 text-[13px] font-semibold text-(--x-error-soft) transition hover:bg-(--x-error)/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-error)" @click="removeItems(selectedItems)"><Trash2 :size="15" />삭제</button>
       <button type="button" aria-label="선택 해제" class="flex h-11 w-11 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="clearSelection"><X :size="17" /></button>
     </div>
   </div>
 
   <!-- 어느 툴로 보낼지 -->
-  <div v-if="sendOpen" class="x-scrim absolute inset-0 z-40 flex items-end justify-center bg-black/60 p-4 sm:items-center" @click.self="closeSend">
+  <XModal sheet v-if="sendOpen" class="z-40 p-4 sm:items-center" @close="closeSend">
     <div :ref="(el) => { dialogEls.send = el }" role="dialog" aria-modal="true" aria-label="어느 도구에서 쓸까요?" class="x-modal w-full max-w-[420px] rounded-2xl border border-(--x-border) bg-(--x-card) p-3 shadow-2xl">
       <div class="flex items-center gap-2 px-2 pb-2 pt-1">
         <div class="min-w-0 flex-1">
@@ -519,7 +519,7 @@ watch([tab, scope, currentProject, view], () => {
         </div>
         <button type="button" aria-label="닫기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="closeSend"><X :size="18" /></button>
       </div>
-      <a v-for="tool in tools" :key="tool.id" :href="href(tool.screen)" class="flex min-h-[56px] items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="sendToTool(tool)">
+      <a v-for="tool in tools" :key="tool.id" :href="href(tool.screen)" class="flex min-h-[48px] items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="sendToTool(tool)">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-(--x-brand)"><component :is="tool.icon" :size="19" /></span>
         <span class="min-w-0 flex-1">
           <span class="block text-[14px] font-bold text-(--x-text)">{{ tool.label }}</span>
@@ -528,10 +528,10 @@ watch([tab, scope, currentProject, view], () => {
         <span class="text-(--x-text-3)">›</span>
       </a>
     </div>
-  </div>
+  </XModal>
 
   <!-- 프로젝트 복사 -->
-  <div v-if="copyOpen" class="x-scrim absolute inset-0 z-40 flex items-end justify-center bg-black/60 p-4 sm:items-center" @click.self="copyOpen = false">
+  <XModal sheet v-if="copyOpen" class="z-40 p-4 sm:items-center" @close="copyOpen = false">
     <div :ref="(el) => { dialogEls.copy = el }" role="dialog" aria-modal="true" aria-label="프로젝트 복사" class="x-modal w-full max-w-[440px] rounded-2xl border border-(--x-border) bg-(--x-card) p-5 shadow-2xl">
       <div class="flex items-start gap-2">
         <div class="min-w-0 flex-1">
@@ -553,13 +553,13 @@ watch([tab, scope, currentProject, view], () => {
       </label>
       <div class="mt-4 flex gap-2">
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-[13px] font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="copyOpen = false">취소</button>
-        <button type="button" class="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-(--x-brand) text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="doCopyProject"><CopyPlus :size="16" />복사하기</button>
+        <button type="button" class="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-(--x-brand) text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="doCopyProject"><CopyPlus :size="16" />복사하기</button>
       </div>
     </div>
-  </div>
+  </XModal>
 
   <!-- 프로젝트 이름 변경 -->
-  <div v-if="renameOpen" class="x-scrim absolute inset-0 z-40 flex items-end justify-center bg-black/60 p-4 sm:items-center" @click.self="renameOpen = false">
+  <XModal sheet v-if="renameOpen" class="z-40 p-4 sm:items-center" @close="renameOpen = false">
     <div :ref="(el) => { dialogEls.rename = el }" role="dialog" aria-modal="true" aria-label="프로젝트 이름 변경" class="x-modal w-full max-w-[440px] rounded-2xl border border-(--x-border) bg-(--x-card) p-5 shadow-2xl">
       <p class="text-[16px] font-bold text-(--x-text)">프로젝트 이름 변경</p>
       <label class="mt-4 block text-[12px] font-bold text-(--x-text-2)">새 프로젝트 이름</label>
@@ -569,10 +569,10 @@ watch([tab, scope, currentProject, view], () => {
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl bg-(--x-brand) text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="doRenameProject">이름 변경</button>
       </div>
     </div>
-  </div>
+  </XModal>
 
   <!-- 생성물 상세: 프롬프트 보관 -->
-  <div v-if="detail" class="x-scrim absolute inset-0 z-40 flex items-end justify-center bg-black/60 sm:items-center sm:p-4" @click.self="detail = null">
+  <XModal sheet v-if="detail" class="z-40 sm:items-center sm:p-4" @close="detail = null">
     <div :ref="(el) => { dialogEls.detail = el }" role="dialog" aria-modal="true" aria-label="상세 보기" class="x-modal max-h-[92dvh] w-full max-w-[560px] overflow-y-auto rounded-t-2xl border border-(--x-border) bg-(--x-card) shadow-2xl sm:rounded-2xl">
       <div class="relative aspect-video bg-(--x-elevated)">
         <div v-if="detail.kind === 'video'" class="absolute inset-0">
@@ -589,7 +589,7 @@ watch([tab, scope, currentProject, view], () => {
 
         <div class="mt-4 flex items-center gap-2">
           <p class="flex-1 text-[12px] font-bold text-(--x-text-2)">사용한 프롬프트</p>
-          <button v-if="detail.prompt" type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-[12px] font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="copyPrompt(detail)"><Copy :size="14" />프롬프트 복사</button>
+          <button v-if="detail.prompt" type="button" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-[12px] font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="copyPrompt(detail)"><Copy :size="14" />프롬프트 복사</button>
         </div>
         <p v-if="detail.prompt" class="mt-1.5 rounded-xl border border-(--x-border) bg-(--x-panel) p-3.5 text-[13px] leading-relaxed text-(--x-text)">{{ detail.prompt }}</p>
         <p v-else class="mt-1.5 rounded-xl border border-dashed border-(--x-border) p-3.5 text-[13px] text-(--x-text-3)">직접 올린 파일이라 프롬프트가 없어요</p>
@@ -605,7 +605,7 @@ watch([tab, scope, currentProject, view], () => {
 
         <template v-if="detail.refs && detail.refs.length">
           <p class="mt-4 text-[12px] font-bold text-(--x-text-2)">사용한 레퍼런스</p>
-          <div class="mt-1.5 flex flex-wrap gap-1.5">
+          <div class="mt-1.5 flex flex-wrap gap-2">
             <span v-for="r in detail.refs" :key="r" class="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-[12px] font-semibold text-(--x-text)">{{ r }}</span>
           </div>
         </template>
@@ -617,13 +617,13 @@ watch([tab, scope, currentProject, view], () => {
         </div>
 
         <div class="mt-5 flex flex-wrap gap-2">
-          <a v-if="toolScreenByOrigin[detail.origin]" :href="href(toolScreenByOrigin[detail.origin])" class="flex h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="detail = null"><RefreshCw :size="15" />같은 설정으로 다시 만들기</a>
+          <a v-if="toolScreenByOrigin[detail.origin]" :href="href(toolScreenByOrigin[detail.origin])" class="flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="detail = null"><RefreshCw :size="15" />같은 설정으로 다시 만들기</a>
           <button type="button" class="flex h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl border border-(--x-border) bg-(--x-elevated) px-4 text-[13px] font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="detail = null; openSend(detail)">레퍼런스로 쓰기<ChevronDown :size="15" /></button>
           <a :href="detail.thumb" :download="detail.name" aria-label="다운로드" title="다운로드" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="16" /></a>
         </div>
       </div>
     </div>
-  </div>
+  </XModal>
 </div>
 </template>
 

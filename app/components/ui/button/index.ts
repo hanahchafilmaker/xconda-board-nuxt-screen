@@ -19,7 +19,7 @@ export const buttonVariants = cva(
       },
       size: {
         default: 'h-8 px-3.5 py-1.5 has-[>svg]:px-3',
-        sm: 'h-7 rounded-[7px] gap-1.5 px-2.5 has-[>svg]:px-2.5',
+        sm: 'h-7 rounded-[6px] gap-2 px-3 has-[>svg]:px-3',
         lg: 'h-9 rounded-[8px] px-5 has-[>svg]:px-4',
         icon: 'size-8',
         'icon-sm': 'size-8',

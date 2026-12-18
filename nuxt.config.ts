@@ -56,6 +56,14 @@ export default defineNuxtConfig({
   },
   // tailwind.css = shadcn-vue 테마 변수, main.css = 뷰어·스켈레톤 기본.
   css: ['~/assets/css/tailwind.css', '~/assets/css/main.css', '~/assets/css/agent-fx.css'],
+  // 공통 컴포넌트(components/common/X*.vue)는 접두사 없이 <XButton>으로 쓴다.
+  // 기본 자동 임포트는 CommonXButton이라 <XButton>이 미해결 태그가 되는 것을 실측(2026-12-16).
+  components: {
+    dirs: [
+      { path: '~/components/common', pathPrefix: false },
+      { path: '~/components', pathPrefix: true, ignore: ['common/**'] },
+    ],
+  },
   vite: {
     plugins: [
       binaryAssetPlugin,

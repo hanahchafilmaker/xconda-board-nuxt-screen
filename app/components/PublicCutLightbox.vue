@@ -6,7 +6,7 @@
      포털은 셸(.service) 안에 넣어 service.vue의 i18n DOM 관찰 범위를 유지한다
      (.service가 없는 1208 뷰어에서는 body로 폴백). ReferenceLightbox와 같은 방식. -->
 <script setup>
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { X } from '@lucide/vue'
 import ResultVideoPlayer from '~/components/ResultVideoPlayer.vue'
 
@@ -21,6 +21,23 @@ let triggerEl = null
 let savedBodyOverflow = ''
 let scrollLocked = false
 
+// 예시 프롬프트·레퍼런스 (Cha 2026-12-17): 영상 옆에 함께 보여준다
+const PROMPTS = {
+  'Division 0': '어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서 불씨가 튀기 시작해 주황색 불덩이로 점점 커진다. 카메라는 손 높이에서 고정, 배경은 어둡고 불빛만 밝게.',
+  '목구령 포도청': '조선 시대 포도청 마당, 등불 아래 포졸들이 긴장한 얼굴로 어둠 속을 바라본다. 안개가 낮게 깔리고 카메라는 천천히 앞으로 이동한다.',
+  'COLD SIGHT': '눈 덮인 설원 한가운데 홀로 선 탐험가, 차가운 바람에 옷자락이 흔들린다. 먼 지평선에서 희미한 빛이 깜빡인다.',
+  'Toy Farm': '펠트로 만든 작은 농장, 장난감 동물들이 아침 햇살 아래 움직인다. 스톱모션 질감, 따뜻한 색감.',
+  '수묵 조선 액션': '수묵화 질감의 조선 거리, 검객이 먹 번짐처럼 빠르게 스쳐 지나간다. 붓 터치가 살아 움직이는 액션.',
+  '이상한 나라의 이엘': '한강 야경 위를 떠다니는 소녀, 도시 불빛이 강물에 반짝인다. 꿈결 같은 판타지 분위기.',
+}
+const promptText = computed(() => props.modelValue?.prompt || props.modelValue?.desc || PROMPTS[props.modelValue?.title] || '')
+const refs = computed(() => props.modelValue?.refs || (props.modelValue?.poster
+  ? [{ img: props.modelValue.poster, label: '@Image1', role: '장면' }]
+  : []))
+const copied = ref(false)
+async function copyPrompt() {
+  try { await navigator.clipboard.writeText(promptText.value); copied.value = true; setTimeout(() => { copied.value = false }, 1600) } catch {}
+}
 function close() {
   emit('update:modelValue', null)
 }
@@ -93,7 +110,7 @@ onBeforeUnmount(() => {
       class="x-fade-in fixed inset-0 z-[120] flex items-center justify-center bg-black/92 p-4 text-(--x-text) outline-none"
       @click.self="close"
     >
-      <div class="w-full max-w-[960px]">
+      <div class="max-h-[92dvh] w-full max-w-[1240px] overflow-y-auto">
         <div class="mb-3 flex items-start gap-3">
           <div class="min-w-0 flex-1">
             <p class="m-0 truncate text-[16px] font-bold">{{ modelValue.title }}</p>
@@ -108,12 +125,27 @@ onBeforeUnmount(() => {
             <X :size="18" />
           </button>
         </div>
-        <ResultVideoPlayer
-          :key="modelValue.title"
-          :poster="modelValue.poster || ''"
-          autoplay
-          class="aspect-video w-full overflow-hidden rounded-(--x-radius-lg) border border-(--x-border)"
-        />
+        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <ResultVideoPlayer
+            :key="modelValue.title"
+            :poster="modelValue.poster || ''"
+            :src="modelValue.video || ''"
+            autoplay
+            class="aspect-video w-full overflow-hidden rounded-(--x-radius-lg) border border-(--x-border)"
+          />
+          <aside class="rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-panel) p-4" aria-label="프롬프트와 레퍼런스">
+            <p class="m-0 text-[12px] font-bold tracking-wide text-(--x-text-3)">프롬프트</p>
+            <p class="m-0 mt-2 text-[14px] leading-relaxed text-(--x-text)">{{ promptText }}</p>
+            <button type="button" class="mt-3 h-9 rounded-lg border border-(--x-border) px-3 text-[13px] font-semibold text-(--x-text)" @click="copyPrompt">{{ copied ? '복사됨' : '프롬프트 복사' }}</button>
+            <p class="m-0 mt-5 text-[12px] font-bold tracking-wide text-(--x-text-3)">레퍼런스</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <figure v-for="r in refs" :key="r.label" class="m-0 w-[120px]">
+                <img :src="r.img" :alt="`${r.label} ${r.role} 레퍼런스`" class="aspect-video w-full rounded-lg border border-(--x-border) object-cover">
+                <figcaption class="mt-1 text-[12px] text-(--x-text-2)"><strong class="text-(--x-text)">{{ r.label }}</strong> · 역할 {{ r.role }}</figcaption>
+              </figure>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   </Teleport>
