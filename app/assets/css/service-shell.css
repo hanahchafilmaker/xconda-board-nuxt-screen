@@ -121,7 +121,6 @@
 .service:has(.device-pc) .device-switcher { left: 120px; transform: none; bottom: 12px; }
 .service:has(.device-ta) .service-guide-fab { left: 64px; bottom: 12px; }
 .service:has(.device-pc) .service-ai-fab { right: 20px; bottom: 76px; }
-.service:has(.device-pc) .lang-switcher { right: 12px; bottom: 12px; }
 /* 고정 높이 행은 EN 줄바꿈 시 텍스트가 넘쳐 겹치지 않게 최소 높이로 바꾼다 */
 .service .screen div[class*="h-[18px]"] { height:auto; min-height:18px; }
 .service .screen div[class*="h-[28px]"] { height:auto; min-height:28px; }
@@ -190,11 +189,6 @@
 .device-switcher .switcher-close { padding:6px 8px; }
 /* 언어 전환: 기기 전환과 같은 알약 패턴, 하단 오른쪽. 평소에는 현재 언어 코드
    버튼 하나만 떠 있고, 누르면 KO/EN/JA/ZH가 열린다. */
-.lang-switcher { position: fixed; right: 12px; bottom: calc(12px + var(--service-nav-h, 0px)); z-index: 80; display: flex; gap:4px; background: rgba(34, 34, 40, 0.92); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding:4px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5); }
-.lang-switcher button { border: 0; background: transparent; color: var(--x-text-3); font-size: 12px; padding:6px 10px; border-radius: var(--x-radius-pill); white-space: nowrap; }
-.lang-switcher button.active { background: var(--x-brand); color: var(--x-black); font-weight: 700; }
-.lang-switcher .switcher-fab { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding:0; color: var(--x-text); font-weight: 700; }
-.lang-switcher .switcher-close { padding:6px 8px; }
 
 /* 일괄 드롭다운 메뉴 (SelectMenu와 같은 다크+노랑) */
 .generic-menu { position: fixed; z-index: 85; width: max-content; min-width: 200px; max-width: min(340px, calc(100vw - 16px)); border-radius: var(--x-radius-md); border: 1px solid var(--x-border-strong); background: var(--x-elevated); padding:6px; box-shadow: 0 20px 56px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.06); animation: generic-menu-in 0.16s cubic-bezier(0.32,0.72,0,1); }

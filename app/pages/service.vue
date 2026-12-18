@@ -36,13 +36,7 @@
         <button type="button" class="switcher-close" aria-label="기기 전환 닫기" @click="switcherOpen = false">✕</button>
       </template>
     </nav>
-    <nav v-if="toolsOpen" class="lang-switcher" :class="{ open: langSwitcherOpen }" aria-label="Language">
-      <button v-if="!langSwitcherOpen" type="button" class="switcher-fab" :aria-label="`${lang.toUpperCase()} Language`" @click="langSwitcherOpen = true">{{ lang.toUpperCase() }}</button>
-      <template v-else>
-        <button v-for="l in LANGS" :key="l" type="button" :class="{ active: lang === l }" @click="switchLang(l)">{{ l.toUpperCase() }}</button>
-        <button type="button" class="switcher-close" aria-label="Close language switcher" @click="langSwitcherOpen = false">✕</button>
-      </template>
-    </nav>
+    <!-- 언어 전환은 상단 헤더(🌐 KO ▾·모바일 헤더 KO) 하나만 둔다. 도구 메뉴 쪽 떠 있는 KO 토글은 중복이라 뺐다 (Cha 2026-12-18 "언어 토글 2개임"). -->
 
     <!-- 일괄 드롭다운 메뉴: 컴포넌트로 교체되지 않은 화면의 설정 버튼(비율·품질·길이 등)이
          눌리면 셸이 선택지를 띄운다. 셸 안에 있어 언어 전환 관찰 범위에 든다. -->
@@ -171,7 +165,6 @@ const toolsOpen = ref(false)
 // 언어: 화면 컴포넌트(한국어 원문)는 건드리지 않고, app/locales/{en,ja,zh}.json
 // 사전(한국어 원문 키)으로 DOM 텍스트만 갈아끼운다. URL ?lang=en 으로 유지.
 const lang = ref<Lang>('ko')
-const langSwitcherOpen = ref(false)
 
 // 스튜디오 화면 6개 (Cha 2026-12-17, IA v0.9): 이미지 3(준비·제작·다듬기) · 영상 3(준비·제작·다듬기).
 // 오디오는 별도 분류 없이 영상 다듬기 화면의 오디오 탭이다. 영상 편집 기능은 없다 (Cha 2026-12-17).
@@ -437,7 +430,6 @@ function switchDevice(d: Device) {
 }
 
 function switchLang(l: Lang) {
-  langSwitcherOpen.value = false
   if (l === lang.value) return
   void router.replace({ path: '/service', query: serviceQuery(screenN.value, device.value, l, currentArticle(), studioMode.value) })
 }
