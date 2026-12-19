@@ -53,20 +53,20 @@ function onClick(e) {
 .x-ref-slot--filled { border-style: solid; border-color: var(--x-border); padding: 0; }
 .x-ref-slot-img, .x-ref-slot-demo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .x-ref-slot-demo { background: linear-gradient(135deg, #2b3a4a 0%, #4a5d3a 55%, #8a6d3b 100%); }
-.x-ref-slot-plus { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; border: 1.5px dashed currentColor; font-size: 20px; line-height: 1; }
-.x-ref-slot-hint { font-size: 12px; font-weight: 700; }
+.x-ref-slot-plus { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--x-radius-pill); border: 1.5px dashed currentColor; font-size: var(--x-text-xl); line-height: 1; }
+.x-ref-slot-hint { font-size: var(--x-text-xs); font-weight: 700; }
 .x-ref-slot-label {
-  position: absolute; left: 6px; bottom: 6px; padding: 1px 6px; border-radius: 6px;
-  background: rgba(0,0,0,.72); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .01em;
+  position: absolute; left: 6px; bottom: 6px; padding: 1px 6px; border-radius: var(--x-radius-sm);
+  background: rgba(0,0,0,.72); color: #fff; font-size: var(--x-text-xs); font-weight: 800; letter-spacing: .01em;
 }
 .x-ref-slot:not(.x-ref-slot--filled) .x-ref-slot-label { position: static; background: var(--x-chip, rgba(255,255,255,.08)); color: var(--x-text-2); }
 .x-ref-slot-name {
-  position: absolute; right: 6px; bottom: 6px; max-width: 55%; padding: 1px 6px; border-radius: 6px;
-  background: rgba(0,0,0,.72); color: #fff; font-size: 11px; font-weight: 600;
+  position: absolute; right: 6px; bottom: 6px; max-width: 55%; padding: 1px 6px; border-radius: var(--x-radius-sm);
+  background: rgba(0,0,0,.72); color: #fff; font-size: var(--x-text-xs); font-weight: 600;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .x-ref-slot-check {
   position: absolute; right: 6px; top: 6px; display: flex; align-items: center; justify-content: center;
-  width: 20px; height: 20px; border-radius: 999px; background: var(--x-brand); color: #000;
+  width: 20px; height: 20px; border-radius: var(--x-radius-pill); background: var(--x-brand); color: #000;
 }
 </style>

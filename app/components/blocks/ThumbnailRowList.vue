@@ -16,9 +16,9 @@ withDefaults(defineProps<{
   listClass: 'flex flex-col gap-3',
   rowClass: 'flex h-auto min-h-[84px] w-full items-center gap-4 whitespace-normal rounded-2xl border bg-(--x-card-muted) p-4 text-left text-(--x-text) hover:bg-(--x-elevated)',
   imgClass: 'h-[54px] w-[72px] shrink-0 object-cover',
-  titleClass: 'text-[14px] font-bold text-(--x-text-strong)',
-  descriptionClass: 'text-[13px] font-normal leading-relaxed text-(--x-text-2)',
-  badgeClass: 'px-2 py-0.5 text-[11px] text-(--x-text)',
+  titleClass: 'text-(length:--x-text-sm) font-bold text-(--x-text-strong)',
+  descriptionClass: 'text-(length:--x-text-sm) font-normal leading-relaxed text-(--x-text-2)',
+  badgeClass: 'px-2 py-0.5 text-(length:--x-text-xs) text-(--x-text)',
 })
 </script>
 

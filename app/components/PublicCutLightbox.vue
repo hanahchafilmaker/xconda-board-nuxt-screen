@@ -113,8 +113,8 @@ onBeforeUnmount(() => {
       <div class="max-h-[92dvh] w-full max-w-[1240px] overflow-y-auto">
         <div class="mb-3 flex items-start gap-3">
           <div class="min-w-0 flex-1">
-            <p class="m-0 truncate text-[16px] font-bold">{{ modelValue.title }}</p>
-            <p v-if="modelValue.sub" class="m-0 mt-0.5 truncate text-[13px] text-(--x-text-3)">{{ modelValue.sub }}</p>
+            <p class="m-0 truncate text-(length:--x-text-base) font-bold">{{ modelValue.title }}</p>
+            <p v-if="modelValue.sub" class="m-0 mt-0.5 truncate text-(length:--x-text-sm) text-(--x-text-3)">{{ modelValue.sub }}</p>
           </div>
           <button
             type="button"
@@ -134,14 +134,14 @@ onBeforeUnmount(() => {
             class="aspect-video w-full overflow-hidden rounded-(--x-radius-lg) border border-(--x-border)"
           />
           <aside class="rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-panel) p-4" aria-label="프롬프트와 레퍼런스">
-            <p class="m-0 text-[12px] font-bold tracking-wide text-(--x-text-3)">프롬프트</p>
-            <p class="m-0 mt-2 text-[14px] leading-relaxed text-(--x-text)">{{ promptText }}</p>
-            <button type="button" class="mt-3 h-9 rounded-lg border border-(--x-border) px-3 text-[13px] font-semibold text-(--x-text)" @click="copyPrompt">{{ copied ? '복사됨' : '프롬프트 복사' }}</button>
-            <p class="m-0 mt-5 text-[12px] font-bold tracking-wide text-(--x-text-3)">레퍼런스</p>
+            <p class="m-0 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">프롬프트</p>
+            <p class="m-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text)">{{ promptText }}</p>
+            <button type="button" class="mt-3 h-9 rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text)" @click="copyPrompt">{{ copied ? '복사됨' : '프롬프트 복사' }}</button>
+            <p class="m-0 mt-5 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">레퍼런스</p>
             <div class="mt-2 flex flex-wrap gap-2">
               <figure v-for="r in refs" :key="r.label" class="m-0 w-[120px]">
                 <img :src="r.img" :alt="`${r.label} ${r.role} 레퍼런스`" class="aspect-video w-full rounded-lg border border-(--x-border) object-cover">
-                <figcaption class="mt-1 text-[12px] text-(--x-text-2)"><strong class="text-(--x-text)">{{ r.label }}</strong> · 역할 {{ r.role }}</figcaption>
+                <figcaption class="mt-1 text-(length:--x-text-xs) text-(--x-text-2)"><strong class="text-(--x-text)">{{ r.label }}</strong> · 역할 {{ r.role }}</figcaption>
               </figure>
             </div>
           </aside>

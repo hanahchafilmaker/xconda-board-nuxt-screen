@@ -222,52 +222,52 @@ const onLayerKeydown = (event, layer) => {
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <XHeader device="mo" class="h-[72px] gap-2 px-3.5">
 <XButton as="a" href="#mo-06" variant="outline" aria-label="뒤로" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><ArrowLeft :size="15" /></XButton>
-<strong class="ml-2 whitespace-nowrap text-[14px]">이미지 만들기</strong>
+<strong class="ml-2 whitespace-nowrap text-(length:--x-text-sm)">이미지 만들기</strong>
 <span class="flex-1" />
 <XButton as="a" href="#mo-23" variant="outline" aria-label="사용법" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><GraduationCap :size="18" aria-hidden="true" /></XButton>
-<XChip class="px-2.5 py-1.5 text-[13px] text-(--x-text)"><XCreditBadge variant="balance" /></XChip>
+<XChip class="px-2.5 py-1.5 text-(length:--x-text-sm) text-(--x-text)"><XCreditBadge variant="balance" /></XChip>
 </XHeader>
 <main class="px-4 pb-6 pt-4">
 <XImageSheetTabs />
-<label class="mb-2.5 mt-[16px] block text-sm font-bold">모델</label>
-<SelectMenu v-model="model" searchable aria-label="모델" :options="modelOptions" content-class="min-w-[300px]"><template #default="{ selected }"><XButton variant="ghost" class="flex h-auto min-h-12 w-full items-center gap-2 whitespace-normal border bg-(--x-card-muted) px-[16px] py-2 text-left text-(--x-text) hover:bg-(--x-elevated)">
-<span class="min-w-0 flex-1"><strong class="text-[14px]">{{ selected.label }}</strong> <XChip v-if="selected.badge" class="px-2 py-0.5 text-[11px] text-(--x-text)">{{ selected.badge }}</XChip><br><span class="text-[12px] font-normal leading-4 text-(--x-text-3)">{{ spec.desc || selected.desc }}</span></span>
+<label class="mb-2.5 mt-4 block text-sm font-bold">모델</label>
+<SelectMenu v-model="model" searchable aria-label="모델" :options="modelOptions" content-class="min-w-[300px]"><template #default="{ selected }"><XButton variant="ghost" class="flex h-auto min-h-12 w-full items-center gap-2 whitespace-normal border bg-(--x-card-muted) px-4 py-2 text-left text-(--x-text) hover:bg-(--x-elevated)">
+<span class="min-w-0 flex-1"><strong class="text-(length:--x-text-sm)">{{ selected.label }}</strong> <XChip v-if="selected.badge" class="px-2 py-0.5 text-(length:--x-text-xs) text-(--x-text)">{{ selected.badge }}</XChip><br><span class="text-(length:--x-text-xs) font-normal leading-4 text-(--x-text-3)">{{ spec.desc || selected.desc }}</span></span>
 <span aria-hidden="true" class="faq-chevron shrink-0">›</span>
 </XButton></template></SelectMenu>
-<div v-if="notice" class="mt-2.5 flex items-start gap-2 rounded-xl border border-(--x-brand)/40 bg-(--x-brand)/10 px-3 py-2 text-[12px] leading-5 text-(--x-text)">
+<div v-if="notice" class="mt-2.5 flex items-start gap-2 rounded-xl border border-(--x-brand)/40 bg-(--x-brand)/10 px-3 py-2 text-(length:--x-text-xs) leading-5 text-(--x-text)">
 <span class="min-w-0 flex-1">{{ notice }}</span>
 <button type="button" aria-label="안내 닫기" class="shrink-0 text-(--x-text-3)" @click="notice = ''"><X :size="14" /></button>
 </div>
 <div v-if="refLimits.image || refLimits.video || refs.length" class="mb-2 mt-0 flex items-baseline pt-4">
 <label class="text-sm font-bold">참조</label>
 <span class="flex-1" />
-<span class="whitespace-nowrap text-[12px] text-(--x-text-3)">{{ refs.length }}개 넣음</span>
+<span class="whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">{{ refs.length }}개 넣음</span>
 </div>
-<p v-if="(refLimits.image || refLimits.video) && spec.refNote" class="mb-2 text-[12px] leading-5 text-(--x-text-3)">{{ spec.refNote }}</p>
-<div v-if="chipStates.length" class="mb-2 flex flex-wrap gap-[8px]">
+<p v-if="(refLimits.image || refLimits.video) && spec.refNote" class="mb-2 text-(length:--x-text-xs) leading-5 text-(--x-text-3)">{{ spec.refNote }}</p>
+<div v-if="chipStates.length" class="mb-2 flex flex-wrap gap-2">
 <div v-for="(chip, i) in chipStates" :key="chip.id" v-bind="reorder.bind(chip, i)" class="relative h-[76px] w-[76px] shrink-0 rounded-xl" :class="chip.excess ? 'opacity-40 grayscale' : ''">
-<button type="button" :aria-label="`${chip.tag} ${chipLabel(chip)}, 전체 ${chipStates.length}개 중 ${i + 1}번째. 크게 보기, 방향키로 순서 바꾸기`" data-ref-focus class="relative flex h-[76px] w-[76px] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-(--x-border) bg-(--x-card-muted) text-[12px] text-(--x-text)" @click="lightboxIndex = i">
+<button type="button" :aria-label="`${chip.tag} ${chipLabel(chip)}, 전체 ${chipStates.length}개 중 ${i + 1}번째. 크게 보기, 방향키로 순서 바꾸기`" data-ref-focus class="relative flex h-11 w-[76px] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-xs) text-(--x-text)" @click="lightboxIndex = i">
 <img v-if="chip.src" :src="chip.src" :alt="chipLabel(chip)" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async"><ImageIcon v-else-if="chip.kind === 'image'" :size="20" />
 <Video v-else :size="20" />
-<span class="max-w-full truncate px-1">{{ chipLabel(chip) }}</span><span v-if="chip.origin" class="absolute bottom-1 right-1 max-w-[44px] truncate rounded bg-black/85 px-1 py-px text-[11px]">{{ chip.origin }}</span>
-<span class="absolute left-1 top-1 rounded bg-(--x-brand) px-0.5 py-px text-[11px] font-bold text-black">{{ chip.tag }}</span><span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute bottom-1 left-1 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white"><GripVertical :size="13" /></span>
+<span class="max-w-full truncate px-1">{{ chipLabel(chip) }}</span><span v-if="chip.origin" class="absolute bottom-1 right-1 max-w-[44px] truncate rounded-sm bg-black/85 px-1 py-px text-(length:--x-text-xs)">{{ chip.origin }}</span>
+<span class="absolute left-1 top-1 rounded-sm bg-(--x-brand) px-0.5 py-px text-(length:--x-text-xs) font-bold text-black">{{ chip.tag }}</span><span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute bottom-1 left-1 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white"><GripVertical :size="13" /></span>
 </button>
 <button type="button" data-ref-nodrag :aria-label="`${chipLabel(chip)} 빼기`" class="absolute right-[3px] top-[3px] flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text)" @click="removeRef(chip.id)"><X :size="13" /></button>
 </div>
 </div>
-<p v-if="chipStates.length > 1" class="mb-2 text-[12px] leading-relaxed text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트 순서: <span class="font-semibold text-(--x-text)">{{ refOrderText }}</span></p>
+<p v-if="chipStates.length > 1" class="mb-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트 순서: <span class="font-semibold text-(--x-text)">{{ refOrderText }}</span></p>
 <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
-<p v-if="excessCount" class="mb-2 text-[12px] font-semibold text-(--x-error-soft)">{{ excessCount }}개가 한도를 넘어요. 빼거나 모델을 바꿔주세요</p>
+<p v-if="excessCount" class="mb-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)">{{ excessCount }}개가 한도를 넘어요. 빼거나 모델을 바꿔주세요</p>
 <div v-if="refLimits.image || refLimits.video" class="mb-2"><LibraryReferencePanel target="image" external :accept="[...(refLimits.image ? ['image','character','background'] : []), ...(refLimits.video ? ['video'] : [])]" :current-count="refs.length" :limit="refLimits.image + refLimits.video" @add="addLibraryAssets" /></div>
 <div class="flex flex-wrap gap-2">
 <button v-if="refLimits.image > 0" type="button" :disabled="!canAdd('image')" :title="canAdd('image') ? undefined : '레퍼런스 한도에 도달했어요. 빼거나 모델을 바꿔주세요'"
-  class="flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) px-3 text-[13px]"
+  class="flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) px-3 text-(length:--x-text-sm)"
   :class="canAdd('image') ? 'bg-(--x-card-muted) text-(--x-text) hover:bg-(--x-elevated)' : 'cursor-not-allowed bg-(--x-panel) text-(--x-disabled)'"
   @click="addRef('image')">
 <ImageIcon :size="15" /> + 이미지
 </button>
 <button v-if="refLimits.video > 0" type="button" :disabled="!canAdd('video')" :title="canAdd('video') ? undefined : '레퍼런스 한도에 도달했어요. 빼거나 모델을 바꿔주세요'"
-  class="flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) px-3 text-[13px]"
+  class="flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) px-3 text-(length:--x-text-sm)"
   :class="canAdd('video') ? 'bg-(--x-card-muted) text-(--x-text) hover:bg-(--x-elevated)' : 'cursor-not-allowed bg-(--x-panel) text-(--x-disabled)'"
   @click="addRef('video')">
 <Video :size="15" /> + 영상
@@ -276,25 +276,25 @@ const onLayerKeydown = (event, layer) => {
 <div class="mb-2 mt-0 flex items-baseline pt-4">
 <label for="mo05-prompt" class="text-sm font-bold">설명</label>
 <span class="flex-1" />
-<span class="whitespace-nowrap text-[12px]" :class="promptTooLong ? 'font-bold text-(--x-error-soft)' : 'text-(--x-text-3)'">{{ prompt.length.toLocaleString() }}<template v-if="spec.promptMax != null"> / {{ spec.promptMax.toLocaleString() }}자</template><template v-else>자</template></span>
+<span class="whitespace-nowrap text-(length:--x-text-xs)" :class="promptTooLong ? 'font-bold text-(--x-error-soft)' : 'text-(--x-text-3)'">{{ prompt.length.toLocaleString() }}<template v-if="spec.promptMax != null"> / {{ spec.promptMax.toLocaleString() }}자</template><template v-else>자</template></span>
 </div>
 <textarea id="mo05-prompt" v-model="prompt" rows="3" :placeholder="spec.placeholder || '만들고 싶은 이미지를 설명해 주세요'"
   class="w-full resize-y rounded-(--x-radius-lg) border bg-(--x-card-muted) p-3 text-sm leading-6 text-(--x-text) placeholder:text-(--x-text-3)"
   :class="promptTooLong ? 'border-(--x-error-soft)' : 'border-(--x-border)'" />
 <div class="mt-1.5 flex justify-end"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div>
-<p v-if="promptTooLong" class="mt-1.5 text-[12px] font-semibold text-(--x-error-soft)">상한을 {{ (prompt.length - spec.promptMax).toLocaleString() }}자 넘었어요. 줄여 주세요</p>
-<p v-else-if="spec.guide" class="mt-1.5 text-[12px] leading-5 text-(--x-text-3)">{{ spec.guide }}</p>
+<p v-if="promptTooLong" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)">상한을 {{ (prompt.length - spec.promptMax).toLocaleString() }}자 넘었어요. 줄여 주세요</p>
+<p v-else-if="spec.guide" class="mt-1.5 text-(length:--x-text-xs) leading-5 text-(--x-text-3)">{{ spec.guide }}</p>
 <template v-if="spec.negativePrompt">
 <div class="mb-2 mt-0 flex items-baseline pt-4">
 <label class="text-sm font-bold">빼고 싶은 것</label>
 <span class="flex-1" />
-<span class="whitespace-nowrap text-[12px] text-(--x-text-3)">선택 · Negative prompt</span>
+<span class="whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">선택 · Negative prompt</span>
 </div>
 <textarea v-model="negative" aria-label="빼고 싶은 것" rows="2" placeholder="예) 흐릿한 배경, 글자" class="w-full resize-y rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3 text-sm leading-6 text-(--x-text) placeholder:text-(--x-text-3)" />
 </template>
 <div class="mb-2 mt-0 flex items-baseline justify-between pt-4">
 <label class="text-sm font-bold">설정</label>
-<span class="whitespace-nowrap text-[12px] text-(--x-text-3)">눌러서 바꾸기</span>
+<span class="whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">눌러서 바꾸기</span>
 </div>
 <div class="mt-0 flex flex-wrap gap-2 pt-2">
 <SelectMenu v-model="ratio" aria-label="비율" :options="ratioOptions"><template #default="{ selected }"><XButton variant="outline" class="h-10 min-w-[114px] shrink-0 justify-center whitespace-nowrap bg-(--x-chip) px-3 text-(--x-text)">비율 <strong>{{ selected.label }}</strong> ›</XButton></template></SelectMenu>
@@ -304,18 +304,18 @@ const onLayerKeydown = (event, layer) => {
 </div>
 <div class="mb-2 mt-0 flex items-baseline justify-between pt-4">
 <label class="text-sm font-bold">생성 수</label>
-<span class="whitespace-nowrap text-[12px] text-(--x-text-3)">{{ Math.max(...countOptions, 1) }}장까지</span>
+<span class="whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">{{ Math.max(...countOptions, 1) }}장까지</span>
 </div>
-<fieldset class="m-0 rounded-(--x-radius-lg) border border-(--x-border) p-[4px]">
+<fieldset class="m-0 rounded-(--x-radius-lg) border border-(--x-border) p-1">
 <legend class="absolute h-px w-px overflow-hidden whitespace-nowrap" style="clip:rect(0 0 0 0)">생성할 장수</legend>
 <div class="flex flex-wrap gap-1">
 <label v-for="n in countOptions" :key="n" class="flex h-10 min-w-[35px] flex-1 cursor-pointer items-center justify-center rounded-(--x-radius-md) focus-within:ring-2 focus-within:ring-(--x-brand)/60" :class="count === n ? 'bg-(--x-brand) font-bold text-(--x-on-brand)' : 'bg-(--x-card-muted) text-(--x-text)'"><input v-model="count" type="radio" name="mo05-count" :value="n" class="absolute opacity-0">{{ n }}</label>
 </div>
 </fieldset>
 </main>
-<div class="mt-auto border-t border-(--x-border) px-4 pb-3 pt-[12px]">
-<XButton as="a" v-if="!blockReason" href="#mo-11" class="flex min-h-[56px] h-auto w-full flex-col py-1.5 gap-0.5 font-bold"><strong class="text-[14px]">생성 · {{ count }}장</strong><span class="whitespace-normal break-keep text-center text-[12px] font-normal leading-snug opacity-80">{{ ctaSummary }}</span></XButton>
-<XButton v-else disabled :title="blockReason" class="flex min-h-[56px] h-auto w-full flex-col py-1.5 gap-0.5 border bg-(--x-card-muted) text-(--x-text-dim) hover:bg-(--x-card-muted)"><strong class="text-[14px]">{{ blockReason }}</strong><span class="whitespace-normal break-keep text-center text-[12px] font-normal leading-snug opacity-80">{{ ctaSummary }}</span></XButton>
+<div class="mt-auto border-t border-(--x-border) px-4 pb-3 pt-3">
+<XButton as="a" v-if="!blockReason" href="#mo-11" class="flex min-h-11 h-auto w-full flex-col py-1.5 gap-0.5 font-bold"><strong class="text-(length:--x-text-sm)">생성 · {{ count }}장</strong><span class="whitespace-normal break-keep text-center text-(length:--x-text-xs) font-normal leading-snug opacity-80">{{ ctaSummary }}</span></XButton>
+<XButton v-else disabled :title="blockReason" class="flex min-h-11 h-auto w-full flex-col py-1.5 gap-0.5 border bg-(--x-card-muted) text-(--x-text-dim) hover:bg-(--x-card-muted)"><strong class="text-(length:--x-text-sm)">{{ blockReason }}</strong><span class="whitespace-normal break-keep text-center text-(length:--x-text-xs) font-normal leading-snug opacity-80">{{ ctaSummary }}</span></XButton>
 <p v-if="spec.priceNote" class="mb-0 mt-1.5 text-right text-xs text-(--x-text-3)">{{ spec.priceNote }}</p>
 </div>
 <!-- 레이어 분리는 Seedream 5.5 전용 — 다른 모델에서는 패널 자체를 노출하지 않는다 (Cha 지시) -->
@@ -323,11 +323,11 @@ const onLayerKeydown = (event, layer) => {
 <div class="mt-4 border-t border-(--x-border) pt-4">
   <div class="flex items-center gap-2">
     <p class="text-sm font-bold">레이어 분리</p>
-    <XChip v-if="layerEnabled" class="border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 text-[11px] font-semibold text-(--x-brand)">Seedream 5.5</XChip>
+    <XChip v-if="layerEnabled" class="border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-brand)">Seedream 5.5</XChip>
     <span class="flex-1" />
-    <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-[12px] text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
+    <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-(length:--x-text-xs) text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
   </div>
-  <p v-if="layerEnabled" class="mt-1.5 text-[12px] leading-5 text-(--x-text-3)">생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요.</p>
+  <p v-if="layerEnabled" class="mt-1.5 text-(length:--x-text-xs) leading-5 text-(--x-text-3)">생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요.</p>
   <div>
     <div ref="layerCanvas" role="group" aria-label="레이어 미리보기" class="relative mt-3 aspect-[16/10] w-full select-none overflow-hidden rounded-xl border border-(--x-border) " style="background-image:repeating-conic-gradient(var(--x-border) 0% 25%,var(--x-elevated) 0% 50%);background-size:18px 18px">
       <div v-for="(layer, index) in layers" v-show="layer.visible" :key="layer.id" tabindex="0" role="button"
@@ -336,14 +336,14 @@ const onLayerKeydown = (event, layer) => {
         :class="[layerEnabled ? 'cursor-grab active:cursor-grabbing' : '', selectedLayerId === layer.id ? 'ring-2 ring-inset ring-(--x-brand)' : '']"
         :style="layerStyle(layer, index)"
         @pointerdown="onLayerPointerDown($event, layer)" @pointermove="onLayerPointerMove" @pointerup="onLayerPointerUp" @pointercancel="onLayerPointerUp" @keydown="onLayerKeydown($event, layer)">
-        <span class="pointer-events-none px-1 text-[13px] leading-tight drop-shadow">{{ layer.caption }}</span>
+        <span class="pointer-events-none px-1 text-(length:--x-text-sm) leading-tight drop-shadow">{{ layer.caption }}</span>
       </div>
     </div>
     <ul class="mt-2.5 space-y-1.5">
       <li v-for="(layer, index) in layers" :key="layer.id" class="flex items-center gap-2 rounded-xl border px-2 py-1.5" :class="selectedLayerId === layer.id ? 'border-(--x-brand)/60 bg-(--x-elevated)' : 'border-(--x-border) bg-(--x-card-muted)'">
         <button type="button" :aria-label="`${layer.name} 레이어 고르기`" class="flex min-w-0 flex-1 items-center gap-2.5 text-left" @click="selectedLayerId = layer.id">
           <span aria-hidden="true" class="h-8 w-11 shrink-0 rounded-md border border-(--x-border)" :style="{ background: layer.bg }"></span>
-          <span class="min-w-0 flex-1 truncate text-[13px] font-semibold" :class="layer.visible ? 'text-(--x-text)' : 'text-(--x-text-3) line-through'">{{ layer.name }}</span>
+          <span class="min-w-0 flex-1 truncate text-(length:--x-text-sm) font-semibold" :class="layer.visible ? 'text-(--x-text)' : 'text-(--x-text-3) line-through'">{{ layer.name }}</span>
         </button>
         <button type="button" :aria-pressed="layer.visible" :aria-label="layer.visible ? `${layer.name} 레이어 숨기기` : `${layer.name} 레이어 보이기`" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="layer.visible = !layer.visible"><Eye v-if="layer.visible" :size="18" :stroke-width="2" class="text-(--x-brand)" /><EyeOff v-else :size="18" :stroke-width="2" class="text-(--x-text-dim)" /></button>
         <button type="button" :disabled="index === 0" :title="index === 0 ? '이미 맨 앞 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 앞으로`" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="moveLayer(index, -1)"><ChevronUp :size="16" /></button>
@@ -351,7 +351,7 @@ const onLayerKeydown = (event, layer) => {
         <button type="button" :aria-label="`${layer.name} 레이어 다운로드`" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" @click="downloadLayer(layer)"><Download :size="16" /></button>
       </li>
     </ul>
-    <p v-if="layerStatus" role="status" class="mt-2 text-[12px] text-(--x-text-3)">{{ layerStatus }}</p>
+    <p v-if="layerStatus" role="status" class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">{{ layerStatus }}</p>
   </div>
 </div>
 </div>

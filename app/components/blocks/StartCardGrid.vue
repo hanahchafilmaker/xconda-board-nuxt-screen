@@ -58,7 +58,7 @@ const ICONS = { sparkles: Sparkles, play: Play, pencil: Pencil, image: ImageIcon
       :class="item.buttonClass"
     >
       <span aria-hidden="true" :class="item.iconWrapClass"><component :is="ICONS[item.icon!]" :size="18" /></span>
-      <span v-if="item.description"><strong class="text-[14px]">{{ item.title }}</strong><br><span :class="item.descriptionClass">{{ item.description }}</span></span>
+      <span v-if="item.description"><strong class="text-(length:--x-text-sm)">{{ item.title }}</strong><br><span :class="item.descriptionClass">{{ item.description }}</span></span>
       <span v-else>{{ item.title }}</span>
     </XButton>
   </template>
@@ -101,10 +101,10 @@ const ICONS = { sparkles: Sparkles, play: Play, pencil: Pencil, image: ImageIcon
             <p v-if="item.eyebrow" :class="eyebrowClass">{{ item.eyebrow }}</p>
             <div v-if="titleRow" class="flex items-center gap-2">
               <CardTitle :class="item.titleClass || titleClass">{{ item.title }}</CardTitle>
-              <span v-if="item.badge" class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">{{ item.badge }}</span>
+              <span v-if="item.badge" class="rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-black">{{ item.badge }}</span>
               <component :is="spacerTag" class="flex-1" />
-              <a v-if="linkMode === 'open'" :href="item.openHref" class="contents"><span class="text-[12px]">열기 →</span></a>
-              <span v-else class="text-[12px]">열기 →</span>
+              <a v-if="linkMode === 'open'" :href="item.openHref" class="contents"><span class="text-(length:--x-text-xs)">열기 →</span></a>
+              <span v-else class="text-(length:--x-text-xs)">열기 →</span>
             </div>
             <CardTitle v-else :class="item.titleClass || titleClass">{{ item.title }}</CardTitle>
             <p :class="descriptionClass">{{ item.description }}</p>
@@ -113,10 +113,10 @@ const ICONS = { sparkles: Sparkles, play: Play, pencil: Pencil, image: ImageIcon
             <p v-if="item.eyebrow" :class="eyebrowClass">{{ item.eyebrow }}</p>
             <div v-if="titleRow" class="flex items-center gap-2">
               <CardTitle :class="item.titleClass || titleClass">{{ item.title }}</CardTitle>
-              <span v-if="item.badge" class="rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-black">{{ item.badge }}</span>
+              <span v-if="item.badge" class="rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-black">{{ item.badge }}</span>
               <component :is="spacerTag" class="flex-1" />
-              <a v-if="linkMode === 'open'" :href="item.openHref" class="contents"><span class="text-[12px]">열기 →</span></a>
-              <span v-else class="text-[12px]">열기 →</span>
+              <a v-if="linkMode === 'open'" :href="item.openHref" class="contents"><span class="text-(length:--x-text-xs)">열기 →</span></a>
+              <span v-else class="text-(length:--x-text-xs)">열기 →</span>
             </div>
             <CardTitle v-else :class="item.titleClass || titleClass">{{ item.title }}</CardTitle>
             <p :class="descriptionClass">{{ item.description }}</p>

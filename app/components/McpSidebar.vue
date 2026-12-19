@@ -64,14 +64,14 @@ const groups: { head?: string; items: Item[] }[] = [
 .side-search input {
   width: 100%; min-height: 40px; padding: 0 12px; box-sizing: border-box;
   border: 1px solid var(--x-border); border-radius: var(--x-radius-md);
-  background: var(--x-card); color: var(--x-text); font-size: 12.5px;
+  background: var(--x-card); color: var(--x-text); font-size: var(--x-text-xs);
 }
 .side-search input::placeholder { color: var(--x-text-dim); }
 .side-search input:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 1px; }
-.side-head { margin: 14px 0 4px; padding: 0 12px; color: var(--x-text-dim); font-size: 11px; font-weight: 700; }
+.side-head { margin: 14px 0 4px; padding: 0 12px; color: var(--x-text-dim); font-size: var(--x-text-xs); font-weight: 700; }
 .side-item {
-  display: flex; align-items: center; gap: 9px; min-height: 37px; padding: 0 12px;
-  border-radius: var(--x-radius-md); color: var(--x-text); font-size: 12.5px; text-decoration: none; white-space: nowrap;
+  display: flex; align-items: center; gap: 10px; min-height: 37px; padding: 0 12px;
+  border-radius: var(--x-radius-md); color: var(--x-text); font-size: var(--x-text-xs); text-decoration: none; white-space: nowrap;
 }
 .side-item:hover { background: var(--x-elevated); color: var(--x-white); }
 .side-item:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 1px; }

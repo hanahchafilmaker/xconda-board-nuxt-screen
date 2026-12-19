@@ -59,28 +59,28 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
 /* 태블릿(768~1024)은 항목이 늘어 간격을 좁혀 크레딧·아바타가 잘리지 않게 */
 .mcp-ta { gap: 4px; padding: 6px 16px; }
 .mcp-ta .mcp-nav { margin-left: 4px; gap: 0; }
-.mcp-ta .mcp-nav a { padding: 0 7px; }
+.mcp-ta .mcp-nav a { padding: 0 8px; }
 .mcp-nav a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px;
-  border-radius: var(--x-radius-md); color: var(--x-text-soft); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  border-radius: var(--x-radius-md); color: var(--x-text-soft); font-size: var(--x-text-sm); font-weight: 600; text-decoration: none; white-space: nowrap;
 }
 .mcp-nav a:hover { background: var(--x-elevated); color: var(--x-white); }
 .mcp-nav a.on { color: var(--x-brand); background: rgba(253, 203, 29, 0.1); }
 .mcp-nav a.ai-link { color: var(--x-brand); font-weight: 800; }
 .mcp-nav a.ai-link:hover { color: var(--x-brand); background: rgba(253, 203, 29, 0.1); }
-.mcp-pc .mcp-nav a { padding: 0 8px; font-size: 12.5px; }
-.mcp-mo-title { font-size: 16px; font-weight: 800; margin-left: 4px; white-space: nowrap; }
+.mcp-pc .mcp-nav a { padding: 0 8px; font-size: var(--x-text-xs); }
+.mcp-mo-title { font-size: var(--x-text-base); font-weight: 800; margin-left: 4px; white-space: nowrap; }
 .mcp-spacer { flex: 1; }
 .mcp-lang { flex-shrink: 0;
   display: inline-flex; align-items: center; gap: var(--x-space-6); min-height: 44px; padding: 0 12px;
   border: 1px solid var(--x-border); border-radius: var(--x-radius-md); background: transparent;
-  color: var(--x-text); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  color: var(--x-text); font-size: var(--x-text-xs); font-weight: 700; text-decoration: none; white-space: nowrap;
 }
 .mcp-lang:hover { border-color: var(--x-border-strong); }
 .mcp-credit { flex-shrink: 0;
   display: inline-flex; align-items: center; gap: var(--x-space-4); min-height: 44px; padding: 0 12px;
   border: 1px solid var(--x-brand); border-radius: var(--x-radius-pill); background: var(--x-brand);
-  color: var(--x-on-brand); font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  color: var(--x-on-brand); font-size: var(--x-text-sm); font-weight: 800; text-decoration: none; white-space: nowrap;
 }
 .mcp-credit:hover { background: var(--x-brand-hover); border-color: var(--x-brand-hover); }
 .mcp-credit-num { color: var(--x-on-brand); }
@@ -88,7 +88,7 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
   display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; margin-left: 6px; border-radius: 50%;
   border: 1px solid var(--x-white); background: var(--x-white); color: var(--x-on-brand);
-  font-size: 14px; font-weight: 700; text-decoration: none;
+  font-size: var(--x-text-sm); font-weight: 700; text-decoration: none;
 }
 .mcp-topbar a:focus-visible {
   outline: 2px solid var(--x-brand); outline-offset: 2px;

@@ -122,15 +122,15 @@ function selectTool(slug: string) {
 .guide-top { display:flex; align-items:center; gap:8px; height:56px; box-sizing:border-box; padding:0 var(--x-space-16); }
 .guide-logo { display:inline-flex; align-items:center; height:44px; flex-shrink:0; } .guide-logo img { display:block; height:22px; width:auto; animation:none; -webkit-mask-image:none; mask-image:none; }
 .guide-nav { display:flex; align-items:center; gap:2px; margin-left:10px; }
-.guide-nav-link { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; border-radius:var(--x-radius-md); color:var(--x-text-2); font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.guide-nav-link { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; border-radius:var(--x-radius-md); color:var(--x-text-2); font-size:var(--x-text-sm); font-weight:600; text-decoration:none; white-space:nowrap; }
 .guide-nav-link:hover { background:var(--x-elevated); color:var(--x-text); }
 .guide-nav-link.on { color:var(--x-brand); }
 .guide-top-spacer { flex:1; }
 /* 모바일은 셸 헤더가 있어 가이드 내비를 겹쳐 보이지 않게 숨긴다 */
 .guide-mo .guide-nav { display:none; }
 .guide-icon-btn { display:flex; width:44px; height:44px; flex-shrink:0; align-items:center; justify-content:center; color:var(--x-text); }
-.guide-globe { display:flex; gap:var(--x-space-6); padding:0 var(--x-space-12); height:44px; min-height:44px; box-sizing:border-box; font-size:13px; font-weight:700; text-decoration:none; flex-shrink:0; align-items:center; justify-content:center; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); }
-.guide-login { display:flex; height:44px; min-height:44px; box-sizing:border-box; flex-shrink:0; align-items:center; padding:0 16px; white-space:nowrap; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); font-size:16px; font-weight:650; text-decoration:none; }
+.guide-globe { display:flex; gap:var(--x-space-6); padding:0 var(--x-space-12); height:44px; min-height:44px; box-sizing:border-box; font-size:var(--x-text-sm); font-weight:700; text-decoration:none; flex-shrink:0; align-items:center; justify-content:center; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); }
+.guide-login { display:flex; height:44px; min-height:44px; box-sizing:border-box; flex-shrink:0; align-items:center; padding:0 16px; white-space:nowrap; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); font-size:var(--x-text-base); font-weight:650; text-decoration:none; }
 .guide-tabs { display:flex; gap:var(--x-space-8); overflow-x:auto; padding:var(--x-space-12) var(--x-space-16); border-bottom:1px solid var(--x-border); scrollbar-width:none; }
 .guide-tabs::-webkit-scrollbar { display:none; }
 .guide-tab { height:44px; min-height:44px; flex-shrink:0; padding:0 var(--x-space-16) !important; border:0; border-radius:var(--x-radius-md); background:var(--x-elevated); color:var(--x-text-2); font-size:var(--x-text-sm); font-weight:600; cursor:pointer; white-space:nowrap; }
@@ -146,18 +146,18 @@ function selectTool(slug: string) {
 .guide-steps { margin-top:var(--x-space-40); border-top:2px solid var(--x-border-strong); padding-top:var(--x-space-24); }
 .guide-section-head { display:flex; align-items:baseline; justify-content:space-between; gap:var(--x-space-16); }
 .guide-section-head h2, .guide-tip h2 { margin:0; font-size:var(--x-text-lg); font-weight:800; letter-spacing:-.01em; }
-.guide-steps-count { color:var(--x-text-3); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; font-weight:700; letter-spacing:.22em; }
+.guide-steps-count { color:var(--x-text-3); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:var(--x-text-sm); font-weight:700; letter-spacing:.22em; }
 .guide-step-list { margin:var(--x-space-8) 0 0; padding:0; list-style:none; }
 .guide-step { display:flex; gap:var(--x-space-16); padding:var(--x-space-16) 0; border-bottom:1px solid var(--x-border); }
 .guide-step:first-child { border-top:1px solid var(--x-border); margin-top:var(--x-space-16); }
-.guide-step-num { flex-shrink:0; padding-top:2px; color:var(--x-brand); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:16px; font-weight:800; }
+.guide-step-num { flex-shrink:0; padding-top:2px; color:var(--x-brand); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:var(--x-text-base); font-weight:800; }
 .guide-step p { margin:0; color:var(--x-text-soft); font-size:var(--x-text-base); line-height:1.7; }
 .guide-tip { margin-top:var(--x-space-32); }
 .guide-tip p { margin:var(--x-space-12) 0 0; color:var(--x-text-2); font-size:var(--x-text-base); line-height:1.75; }
 .guide-cta { display:flex; box-sizing:border-box; width:100%; min-height:44px; align-items:center; justify-content:space-between; gap:var(--x-space-16); margin-top:var(--x-space-40); padding:0 var(--x-space-20); border-radius:var(--x-radius-md); background:var(--x-brand); color:var(--x-on-brand); font-size:var(--x-text-base); font-weight:800; text-decoration:none; }
 .guide-use { display:flex; box-sizing:border-box; width:100%; min-height:44px; align-items:center; justify-content:space-between; gap:var(--x-space-16); margin-top:var(--x-space-8); padding:0 var(--x-space-20); border:1px solid var(--x-border-strong); border-radius:var(--x-radius-md); color:var(--x-text); font-size:var(--x-text-base); font-weight:700; text-decoration:none; }
-.guide-use-tag { color:var(--x-text-3); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; font-weight:700; letter-spacing:.22em; }
-.guide-source { margin:var(--x-space-24) 0 0; color:var(--x-text-dim); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; }
+.guide-use-tag { color:var(--x-text-3); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:var(--x-text-sm); font-weight:700; letter-spacing:.22em; }
+.guide-source { margin:var(--x-space-24) 0 0; color:var(--x-text-dim); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:var(--x-text-sm); }
 .guide button:focus-visible, .guide a:focus-visible { outline:2px solid var(--x-brand); outline-offset:3px; }
 
 /* PC·태블릿: 운영 구조 유지, 본문 칼럼만 넓힘 */

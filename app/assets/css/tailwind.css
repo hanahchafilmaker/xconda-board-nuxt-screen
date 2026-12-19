@@ -45,6 +45,14 @@
   --radius-2xl: var(--x-radius-lg);
   --radius-3xl: var(--x-radius-lg);
   --radius-4xl: var(--x-radius-lg);
+  /* 글자 크기도 --x-text-* 토큰이 정본 (12/13/15/18/22/30).
+     text-sm·text-base 등 기본 유틸리티와 @nuxt/ui·shadcn 컴포넌트가 같은 값을 쓰게 한다. */
+  --text-xs: var(--x-text-xs);
+  --text-sm: var(--x-text-sm);
+  --text-base: var(--x-text-base);
+  --text-lg: var(--x-text-lg);
+  --text-xl: var(--x-text-xl);
+  --text-2xl: var(--x-text-2xl);
 }
 
 :root {
@@ -385,6 +393,8 @@
   --x-space-48: 48px; --x-space-56: 56px; --x-space-64: 64px;
   --x-space-96: 96px; --x-space-112: 112px;
   --x-control-height: 32px; --x-input-height: 36px; --x-touch-min: 44px;
+  /* 플로팅 AI 버튼(최대 120px)과 이름표가 마지막 내용을 가리지 않게 비워 두는 하단 여백. 간격 리듬이 아닌 배치용 값. */
+  --x-fab-clearance: 190px; --x-fab-clearance-mo: 260px;
   --x-icon-size: 18px; --x-icon-stroke: 2;
   --x-space-section: 48px;
   --x-space-section-sm: 32px;
@@ -416,22 +426,22 @@
    *   생성기 팔레트/폰트 교체(브랜드 #fdcb1d·Noto Sans KR 정본 유지). */
   .x-display { font-size: 36px; line-height: 1.2; font-weight: 800; letter-spacing: -0.8px; color: var(--x-text-strong); text-wrap: balance; }
   .x-h1 { font-size: 32px; line-height: 1.3; font-weight: 800; letter-spacing: -0.03em; color: var(--x-text-strong); text-wrap: balance; }
-  .x-h2 { font-size: 22px; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; color: var(--x-text-strong); text-wrap: balance; }
-  .x-h3 { font-size: 16px; line-height: 1.45; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); text-wrap: balance; }
-  .x-subtitle { font-size: 15px; line-height: 1.6; letter-spacing: -0.01em; font-weight: 400; color: var(--x-text-2); text-wrap: pretty; }
-  .x-body { font-size: 15px; line-height: 1.65; letter-spacing: -0.01em; font-weight: 400; color: var(--x-text); text-wrap: pretty; }
-  .x-body-sm { font-size: 13px; line-height: 1.6; letter-spacing: -0.01em; font-weight: 400; color: var(--x-text); text-wrap: pretty; }
+  .x-h2 { font-size: var(--x-text-xl); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; color: var(--x-text-strong); text-wrap: balance; }
+  .x-h3 { font-size: var(--x-text-base); line-height: 1.45; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); text-wrap: balance; }
+  .x-subtitle { font-size: var(--x-text-base); line-height: 1.6; letter-spacing: -0.01em; font-weight: 400; color: var(--x-text-2); text-wrap: pretty; }
+  .x-body { font-size: var(--x-text-base); line-height: 1.65; letter-spacing: -0.01em; font-weight: 400; color: var(--x-text); text-wrap: pretty; }
+  .x-body-sm { font-size: var(--x-text-sm); line-height: 1.6; letter-spacing: -0.01em; font-weight: 400; color: var(--x-text); text-wrap: pretty; }
   .x-label { display: block; font-size: var(--x-text-xs); line-height: 1.4; font-weight: 700; letter-spacing: 0.02em; color: var(--x-text-2); }
   .x-aux { font-size: var(--x-text-xs); line-height: 1.55; font-weight: 400; color: color-mix(in srgb, var(--x-text-2) 55%, var(--x-text-3)); overflow-wrap: anywhere; }
   /* 안내문: 제목보다 항상 작게. 긴 고지·정책 문구는 제목 클래스를 쓰지 않는다. */
-  .x-notice { font-size: 13px; line-height: 1.65; font-weight: 400; letter-spacing: -0.01em; color: var(--x-text-2); text-wrap: pretty; }
+  .x-notice { font-size: var(--x-text-sm); line-height: 1.65; font-weight: 400; letter-spacing: -0.01em; color: var(--x-text-2); text-wrap: pretty; }
   /* 표: 본문보다 한 단계 작게, 행간은 본문과 같은 리듬 */
-  .x-table { font-size: 13px; line-height: 1.55; letter-spacing: -0.01em; color: var(--x-text); }
-  .x-table-head { font-size: 13px; line-height: 1.5; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); }
-  .x-badge { display: inline-flex; align-items: center; gap:4px; white-space: nowrap; font-size: 11px; line-height: 1.35; font-weight: 600; }
+  .x-table { font-size: var(--x-text-sm); line-height: 1.55; letter-spacing: -0.01em; color: var(--x-text); }
+  .x-table-head { font-size: var(--x-text-sm); line-height: 1.5; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); }
+  .x-badge { display: inline-flex; align-items: center; gap:4px; white-space: nowrap; font-size: var(--x-text-xs); line-height: 1.35; font-weight: 600; }
 
   /* 섹션 눈썹 라벨: 제목 위 작은 브랜드 라벨로 섹션 시작을 또렷하게 */
-  .x-eyebrow { font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; color: var(--x-brand); }
+  .x-eyebrow { font-size: var(--x-text-xs); line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; color: var(--x-brand); }
   /* 섹션 헤더 행: 제목 왼쪽 정렬선 고정, 액션은 오른쪽 끝으로 */
   .x-section-head { display: flex; align-items: baseline; gap:12px; }
   .x-section-head > :last-child:not(:first-child) { margin-left:auto; }
@@ -457,9 +467,9 @@
  * @layer base라 화면의 Tailwind 유틸리티(text-[Npx] 등)가 항상 우선 —
  * 명시 크기를 지운 곳부터 기본값이 적용되는 점진 정규화. */
 @layer base {
-  .screen h1 { font-size: 26px; line-height: 1.3; font-weight: 800; letter-spacing: -0.03em; color: var(--x-text-strong); }
-  .screen h2 { font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; color: var(--x-text-strong); }
-  .screen h3 { font-size: 15px; line-height: 1.45; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); }
+  .screen h1 { font-size: var(--x-text-2xl); line-height: 1.3; font-weight: 800; letter-spacing: -0.03em; color: var(--x-text-strong); }
+  .screen h2 { font-size: var(--x-text-lg); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; color: var(--x-text-strong); }
+  .screen h3 { font-size: var(--x-text-base); line-height: 1.45; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); }
 }
 
 /* 공통 컴포넌트 (2026-12-16 Cha "공통 컴포넌트로 묶어") — XHeader/XFooter/XButton/XCard/XChip/XInput/XToggle/XModal 스타일 정본.
@@ -578,4 +588,34 @@ img[alt="Xconda"] {
   transition: transform var(--x-dur-press) var(--x-ease-out), background var(--x-dur-press);
 }
 .x-toggle--on .x-toggle-thumb { transform: translateX(18px); background: var(--x-on-brand); }
+}
+
+/* 모바일 입력창 예외: iOS Safari는 16px 미만 입력창에 초점이 가면 화면을 확대한다.
+   글자 토큰(15px 등)을 쓰는 입력창도 모바일에서는 16px로 올린다. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  textarea,
+  select { font-size: max(16px, 1em); }
+}
+
+/* 주 CTA 한 가지 모양 (2026-12-19 통일 검수: 노란 버튼 12종 → 1종).
+   레이어 밖에 두어 화면마다 붙은 text-*·px-*·font-* 유틸리티보다 우선한다.
+   정사각 아이콘 버튼(size-8~11, w-8~11)과 둥근 칩은 크기를 화면이 정하므로 제외. */
+:is(.x-btn-primary, .x-btn--primary, .service-op-cta, .guide-cta, .x-start-next, .ws-primary-btn, .mcp-copy-btn.primary, .dl-btn, .btn-yellow, .driver-popover.xconda-tour-popover .driver-popover-next-btn, :is(a, button)[class~="bg-(--x-brand)"], :is(a, button)[class~="bg-primary"]):not(:is([class~="size-8"], [class~="size-9"], [class~="size-10"], [class~="size-11"], [class~="w-8"], [class~="w-9"], [class~="w-10"], [class~="w-11"], .rounded-full)) {
+  min-height: var(--x-touch-min);
+  height: auto;
+  padding-inline: var(--x-space-16);
+  border-radius: var(--x-radius-md);
+  font-size: var(--x-text-sm);
+  font-weight: 700;
+}
+
+/* 한 줄 입력창 높이 한 가지 (입력창 높이 7종 → PC 36px·모바일 44px) */
+:is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="tel"], input[type="url"], input[type="password"], input[type="number"], select) {
+  height: var(--x-input-height);
+}
+@media (max-width: 767px) {
+  :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="tel"], input[type="url"], input[type="password"], input[type="number"], select) {
+    height: var(--x-touch-min);
+  }
 }

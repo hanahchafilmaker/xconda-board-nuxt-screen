@@ -48,18 +48,18 @@ const tabs = [
 <style scoped>
 .x-sheet-tabs { margin: 16px 0 4px; }
 .x-sheet-tabbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.x-sheet-tabbar button { box-sizing: border-box; flex: 0 0 auto; height: 40px; min-height: 40px; padding: 0 16px; border: 1px solid var(--x-border); border-radius: 999px; background: transparent; color: var(--x-text-2, var(--x-text)); font-size: 13px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.x-sheet-tabbar button { box-sizing: border-box; flex: 0 0 auto; height: 40px; min-height: 40px; padding: 0 16px; border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); background: transparent; color: var(--x-text-2, var(--x-text)); font-size: var(--x-text-sm); line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .x-sheet-tabbar button.on { background: var(--x-brand); border-color: var(--x-brand); color: #111; }
 .x-sheet-panel { margin-top: 12px; padding: 16px; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg, 14px); background: var(--x-card); }
-.x-sheet-panel h2 { font-size: 16px; font-weight: 700; }
-.x-sheet-panel p { margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--x-text-3); }
+.x-sheet-panel h2 { font-size: var(--x-text-base); font-weight: 700; }
+.x-sheet-panel p { margin-top: 6px; font-size: var(--x-text-sm); line-height: 1.6; color: var(--x-text-3); }
 .x-sheet-preview { margin-top: 12px; max-width: 560px; }
 .x-sheet-slots { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8px; margin-top: 12px; }
 .x-sheet-slot { box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; min-height: 112px; padding: 16px; border: 1.5px dashed var(--x-border-strong, var(--x-border)); border-radius: var(--x-radius-lg, 14px); text-align: center; }
-.x-sheet-slot strong { font-size: 14px; line-height: 20px; }
-.x-sheet-slot span { font-size: 12px; line-height: 16px; color: var(--x-text-3); }
+.x-sheet-slot strong { font-size: var(--x-text-sm); line-height: 20px; }
+.x-sheet-slot span { font-size: var(--x-text-xs); line-height: 16px; color: var(--x-text-3); }
 .x-sheet-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-.x-sheet-actions button { box-sizing: border-box; flex: 0 0 auto; height: 40px; min-height: 40px; padding: 0 16px; border-radius: 10px; font-size: 13px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.x-sheet-actions button { box-sizing: border-box; flex: 0 0 auto; height: 40px; min-height: 40px; padding: 0 16px; border-radius: var(--x-radius-md); font-size: var(--x-text-sm); line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .x-sheet-actions .ghost { border: 1px solid var(--x-border); background: transparent; color: var(--x-text); }
 .x-sheet-actions .cta { border: 1px solid var(--x-brand); background: var(--x-brand); color: #111; }
 </style>

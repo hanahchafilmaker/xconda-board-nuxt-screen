@@ -16,5 +16,5 @@ withDefaults(defineProps<{
 
 <style scoped>
 .xconda-logo-loader { display: inline-flex; align-items: center; gap: 8px; }
-.xconda-logo-loader-label { font-size: 13px; color: var(--x-text-2); }
+.xconda-logo-loader-label { font-size: var(--x-text-sm); color: var(--x-text-2); }
 </style>

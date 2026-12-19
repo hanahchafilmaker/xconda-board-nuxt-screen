@@ -80,20 +80,20 @@ async function copy() {
   background: var(--x-bg); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding: 6px;
 }
 .mcp-copy-input {
-  flex: 1; min-width: 0; min-height: 44px; padding: 0 12px;
+  flex: 1; min-width: 0; min-height: var(--x-touch-min); padding: 0 12px;
   background: transparent; border: 0; color: var(--x-text);
-  font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
+  font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; font-size: var(--x-text-sm); font-weight: 500; letter-spacing: -0.01em;
 }
 .mcp-copy-input:focus-visible { outline: 2px solid var(--x-brand); outline-offset: -2px; border-radius: var(--x-radius-md); }
 .mcp-copy-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; min-width: 88px; padding: 0 16px; border: 0; border-radius: var(--x-radius-md);
-  background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border-strong); font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  min-height: var(--x-touch-min); min-width: 88px; padding: 0 16px; border: 0; border-radius: var(--x-radius-md);
+  background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border-strong); font-size: var(--x-text-sm); font-weight: 800; cursor: pointer; white-space: nowrap;
 }
 .mcp-copy-btn:hover { background: var(--x-hover); }
 .mcp-copy-btn.primary { background: var(--x-brand); border-color: var(--x-brand); color: var(--x-on-brand); }
 .mcp-copy-btn.primary:hover { background: var(--x-brand-hover); }
 .mcp-copy-btn:active { transform: translateY(1px); }
 .mcp-copy-btn:focus-visible { outline: 2px solid var(--x-white); outline-offset: 2px; }
-.mcp-copy-status { min-height: 0; margin: 6px 2px 0; font-size: 12px; color: var(--x-text-2); }
+.mcp-copy-status { min-height: 0; margin: 6px 2px 0; font-size: var(--x-text-xs); color: var(--x-text-2); }
 </style>

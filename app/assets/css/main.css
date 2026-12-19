@@ -20,25 +20,25 @@ body {
 :root{--yellow:var(--x-brand);--ink:var(--x-text);--muted:var(--x-text-3);--bg:var(--x-bg);--panel:var(--x-panel);--card:var(--x-card);--border:var(--x-border);--border-soft:var(--x-border-strong);}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif;font-size:14px;line-height:1.55;}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif;font-size:var(--x-text-sm);line-height:1.55;}
 @layer base{a{color:var(--x-link)}}
 button{font-family:inherit;cursor:pointer}
 .viewer-bar{position:sticky;top:0;z-index:50;background:var(--x-panel);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.viewer-bar h1{font-size:16px;margin:0}
+.viewer-bar h1{font-size:var(--x-text-base);margin:0}
 .viewer-bar h1 b{color:var(--yellow)}
-.viewer-bar .sub{color:var(--muted);font-size:12px}
+.viewer-bar .sub{color:var(--muted);font-size:var(--x-text-xs)}
 .viewer-bar .spacer{flex:1}
-.viewer-bar .counter{font-size:13px;color:var(--muted)}
+.viewer-bar .counter{font-size:var(--x-text-sm);color:var(--muted)}
 .viewer-bar .counter b{color:var(--ink)}
 .mode-toggle{display:inline-flex;border:1px solid var(--border-soft);border-radius:var(--x-radius-sm);overflow:hidden;flex:none}
-.mode-toggle button{background:transparent;border:0;color:var(--ink);padding:8px 14px;font-size:14px}
+.mode-toggle button{background:transparent;border:0;color:var(--ink);padding:8px 14px;font-size:var(--x-text-sm)}
 .mode-toggle button.active{background:var(--yellow);color:var(--x-on-brand);font-weight:700}
 .layout{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 53px)}
 #screen-nav{border-right:1px solid var(--border);padding:12px 8px;background:var(--x-panel);position:sticky;top:53px;height:calc(100vh - 53px);overflow-y:auto}
-#screen-nav .nav-head{font-size:12px;color:var(--muted);padding:4px 10px 10px}
+#screen-nav .nav-head{font-size:var(--x-text-xs);color:var(--muted);padding:4px 10px 10px}
 .nav-group{display:none}
 .nav-group.active{display:block}
-.nav-item{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--ink);padding:6px 10px;border-radius:var(--x-radius-sm);font-size:13px;line-height:1.4}
+.nav-item{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--ink);padding:6px 10px;border-radius:var(--x-radius-sm);font-size:var(--x-text-sm);line-height:1.4}
 .nav-item:hover{background:var(--x-elevated)}
 .nav-item.active{background:var(--x-chip);border-color:var(--border-soft)}
 .nav-item.active .nav-num{color:var(--yellow)}
@@ -48,18 +48,18 @@ button{font-family:inherit;cursor:pointer}
 .screen.active{display:block}
 .screen[id^="mo-"]{max-width:430px;margin-left:auto;margin-right:auto}
 .screen h1,.screen h2,.screen h3{line-height:1.3}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;border-radius:var(--x-radius-sm);border:1px solid var(--border-soft);background:var(--x-elevated);color:var(--ink);font-size:13px;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;border-radius:var(--x-radius-sm);border:1px solid var(--border-soft);background:var(--x-elevated);color:var(--ink);font-size:var(--x-text-sm);line-height:1.3}
 .btn-yellow{background:var(--yellow);border-color:var(--yellow);color:var(--x-on-brand);font-weight:700}
 .btn-dark{background:var(--x-chip);border-color:var(--border-soft);color:var(--ink)}
 .btn-outline{background:transparent;border-color:var(--border-soft);color:var(--ink)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--x-radius-md);padding:16px}
-.chip{display:inline-block;padding:2px 8px;border-radius:var(--x-radius-pill);background:var(--x-chip);border:1px solid var(--border-soft);font-size:12px;color:var(--ink)}
+.chip{display:inline-block;padding:2px 8px;border-radius:var(--x-radius-pill);background:var(--x-chip);border:1px solid var(--border-soft);font-size:var(--x-text-xs);color:var(--ink)}
 .muted{color:var(--muted)}
-.img-ph{display:flex;align-items:center;justify-content:center;background:var(--x-elevated);border:1px dashed var(--border-soft);color:var(--muted);border-radius:var(--x-radius-md);min-height:120px;text-align:center;padding:12px;font-size:13px}
-input,textarea,select{background:var(--card);color:var(--ink);border:1px solid var(--border-soft);border-radius:var(--x-radius-sm);padding:8px 10px;font-family:inherit;font-size:14px}
+.img-ph{display:flex;align-items:center;justify-content:center;background:var(--x-elevated);border:1px dashed var(--border-soft);color:var(--muted);border-radius:var(--x-radius-md);min-height:120px;text-align:center;padding:12px;font-size:var(--x-text-sm)}
+input,textarea,select{background:var(--card);color:var(--ink);border:1px solid var(--border-soft);border-radius:var(--x-radius-sm);padding:8px 10px;font-family:inherit;font-size:var(--x-text-sm)}
 input::placeholder,textarea::placeholder{color:var(--muted)}
-table{border-collapse:collapse;width:100%;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:var(--x-text-sm)}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:var(--x-elevated)}
 img{max-width:100%;height:auto}
@@ -80,13 +80,13 @@ img{max-width:100%;height:auto}
 .screen [style*="repeat(3,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
 }
 @media (max-width:768px){
-body{font-size:14px}
+body{font-size:var(--x-text-sm)}
 .viewer-bar .sub{display:none}
-.viewer-bar h1{font-size:14px}
-.viewer-bar .counter{font-size:12px}
+.viewer-bar h1{font-size:var(--x-text-sm)}
+.viewer-bar .counter{font-size:var(--x-text-xs)}
 #stage{padding:12px 12px 40px}
-.screen h1:not(.x-h1){font-size:20px}
-.screen h2:not(.x-h2):not(.x-h3){font-size:20px}
+.screen h1:not(.x-h1){font-size:var(--x-text-xl)}
+.screen h2:not(.x-h2):not(.x-h3){font-size:var(--x-text-xl)}
 .screen [style*="display:flex"],.screen [style*="display: flex"]{flex-wrap:wrap!important}
 .screen [style*="1fr 1fr"]{grid-template-columns:1fr!important}
 .screen [style*="repeat(5,1fr)"],.screen [style*="repeat(4,1fr)"],.screen [style*="repeat(3,1fr)"]{grid-template-columns:1fr 1fr!important}
@@ -107,7 +107,7 @@ body{font-size:14px}
 .screen [style*="repeat(5,1fr)"],.screen [style*="repeat(4,1fr)"],.screen [style*="repeat(3,1fr)"]{grid-template-columns:1fr!important}
 .viewer-bar #screen-title{display:none}
 #prev,#next{flex:1}
-.screen h1:not(.x-h1){font-size:20px}
+.screen h1:not(.x-h1){font-size:var(--x-text-xl)}
 }
 
 /* ---- details/summary 마커 정리 (2026-12-12) ----
@@ -368,11 +368,11 @@ a.bg-x-brand:focus-visible{
 /* 모바일 입력 확대 방지: iOS는 font-size 16px 미만 입력에 포커스하면 화면을 확대한다.
    mo 화면 훅(.screen[id^="mo-"])이 있어 거기에만, 실제 터치 기기에서만 적용한다
    (데스크톱에서 mo 목업을 볼 때 디자인 스케일이 바뀌지 않도록).
-   unlayered input{font-size:14px}를 덮어야 해서 레이어 밖에 둔다. */
+   unlayered input{font-size:var(--x-text-sm)}를 덮어야 해서 레이어 밖에 둔다. */
 @media (hover:none) and (pointer:coarse){
   .screen[id^="mo-"] input,
   .screen[id^="mo-"] textarea,
-  .screen[id^="mo-"] select{font-size:16px}
+  .screen[id^="mo-"] select{font-size:var(--x-text-base)}
 }
 
 /* ---- 모달/바텀시트 공통 (2026-12-12 Cha "모달로 해야지 모바일에서는 안 뜬 줄 알았음")
@@ -466,7 +466,7 @@ a.bg-x-brand:focus-visible{
 .screen.x-polish [class*="text-[9px]"],
 .screen.x-polish [class*="text-[10px]"],
 .screen.x-polish [class*="text-[11px]"],
-.screen.x-polish [class*="text-[11.5px]"]{font-size:12px}
+.screen.x-polish [class*="text-[11.5px]"]{font-size:var(--x-text-xs)}
 .screen.x-polish [data-slot="card"]:not([class*="border-(--x-brand)"]){
   border-color:color-mix(in srgb,var(--x-border) 55%,transparent);
   border-radius:var(--x-radius-lg);
@@ -491,8 +491,8 @@ a.bg-x-brand:focus-visible{
 .screen.x-polish main h1,.screen.x-polish main h2{text-align:left}
 /* PC 상단 바는 1440 고정 폭에 메뉴가 꽉 차 있어 12px 하한을 적용하면
    오른쪽 크레딧 표시가 잘린다 — 상단 바(첫 자식)만 원래 크기 유지 */
-.screen.x-polish[id^="screen-"] > :first-child [class*="text-[11px]"]{font-size:11px}
-.screen.x-polish[id^="screen-"] > :first-child [class*="text-[11px]"]{font-size:11px}
+.screen.x-polish[id^="screen-"] > :first-child [class*="text-[11px]"]{font-size:var(--x-text-xs)}
+.screen.x-polish[id^="screen-"] > :first-child [class*="text-[11px]"]{font-size:var(--x-text-xs)}
 
 /* ---- 모션그래픽 (2026-12-12 Cha "모션그래픽도 없고", 12-13 "모션도 없고" 재강화) ----
  * 등장 0.55초·14px는 눈에 안 띄어 0.9초·30px+블러로 키우고, 등장 후에도
@@ -557,6 +557,6 @@ button.rounded-full.h-6.w-6 { min-height: 24px; height: 24px; width: 24px; }
   textarea,
   select,
   [contenteditable="true"] {
-    font-size: 16px !important;
+    font-size: var(--x-text-base) !important;
   }
 }

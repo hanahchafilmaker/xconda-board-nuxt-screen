@@ -13,7 +13,7 @@ const STATUS_CFG: Record<string, any> = {
     chipActive: false,
     heading: '영상 생성 요청을 받았어요',
     desc: '순서가 되면 자동으로 시작해요.',
-    pcDescClass: 'mt-[8px] text-[30px] text-(--x-text)',
+    pcDescClass: 'mt-2 text-(length:--x-text-2xl) text-(--x-text)',
   },
   generating: {
     selfHref: { pc: '#screen-35', ta: '#screen-ta-35' },
@@ -25,7 +25,7 @@ const STATUS_CFG: Record<string, any> = {
     chipActive: true,
     heading: '영상을 만들고 있어요',
     desc: '생성이 끝나면 이 자리에 미리보기가 표시돼요.',
-    pcDescClass: 'mt-[8px] text-[20px] text-(--x-text)',
+    pcDescClass: 'mt-2 text-(length:--x-text-xl) text-(--x-text)',
   },
   'credit-short': {
     selfHref: { pc: '#screen-36', ta: '#screen-ta-36' },
@@ -62,28 +62,28 @@ const STATUS_CFG: Record<string, any> = {
 }
 const CTA_CLASS: Record<string, any> = {
   pc: {
-    waiting: 'bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] h-[38px] w-full whitespace-nowrap',
-    generating: 'bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] h-[38px] w-full whitespace-nowrap',
-    draft: 'bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] h-[40px] w-full whitespace-nowrap',
-    deleted: 'h-[40px] w-full whitespace-nowrap',
+    waiting: 'bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] h-10 w-full whitespace-nowrap',
+    generating: 'bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] h-10 w-full whitespace-nowrap',
+    draft: 'bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] h-10 w-full whitespace-nowrap',
+    deleted: 'h-10 w-full whitespace-nowrap',
   },
   ta: {
-    waiting: 'h-[34px] bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap',
-    generating: 'h-[34px] bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap',
-    draft: 'h-[41px] bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap',
-    deleted: 'h-[41px] whitespace-nowrap',
+    waiting: 'h-9 bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap',
+    generating: 'h-9 bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap',
+    draft: 'h-11 bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap',
+    deleted: 'h-11 whitespace-nowrap',
   },
   mo: {
-    waiting: 'mb-6 mt-4 h-[46.5px] w-full justify-center whitespace-nowrap border border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand) hover:bg-(--x-brand)/20 hover:text-(--x-brand)',
-    generating: 'mb-6 mt-4 h-[46.5px] w-full justify-center whitespace-nowrap border border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand) hover:bg-(--x-brand)/20 hover:text-(--x-brand)',
-    draft: 'mb-6 mt-4 h-[46.5px] w-full justify-center whitespace-nowrap font-bold',
-    deleted: 'mb-6 mt-4 h-[46.5px] w-full justify-center whitespace-nowrap font-bold',
+    waiting: 'mb-6 mt-4 h-11 w-full justify-center whitespace-nowrap border border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand) hover:bg-(--x-brand)/20 hover:text-(--x-brand)',
+    generating: 'mb-6 mt-4 h-11 w-full justify-center whitespace-nowrap border border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand) hover:bg-(--x-brand)/20 hover:text-(--x-brand)',
+    draft: 'mb-6 mt-4 h-11 w-full justify-center whitespace-nowrap font-bold',
+    deleted: 'mb-6 mt-4 h-11 w-full justify-center whitespace-nowrap font-bold',
   },
 }
 const CHIP_CLASS: Record<string, any> = {
-  pc: { waiting: 'shrink-0 px-2.5 py-1 text-[12px] bg-white/[0.03] text-(--x-text-3)', generating: 'shrink-0 px-2.5 py-1 text-[12px] border-(--x-brand)/50 bg-(--x-brand)/10 text-(--x-brand)' },
-  ta: { waiting: 'shrink-0 px-2.5 py-1 text-[12px] bg-white/[0.03] text-(--x-text-3)', generating: 'shrink-0 px-2.5 py-1 text-[12px] border-(--x-brand)/50 bg-(--x-brand)/10 text-(--x-brand)' },
-  mo: { waiting: 'shrink-0 border-(--x-brand) px-2.5 py-1 text-[12px] font-medium text-(--x-brand)', generating: 'shrink-0 border-(--x-brand) px-2.5 py-1 text-[12px] font-medium' },
+  pc: { waiting: 'shrink-0 px-2.5 py-1 text-(length:--x-text-xs) bg-white/[0.03] text-(--x-text-3)', generating: 'shrink-0 px-2.5 py-1 text-(length:--x-text-xs) border-(--x-brand)/50 bg-(--x-brand)/10 text-(--x-brand)' },
+  ta: { waiting: 'shrink-0 px-2.5 py-1 text-(length:--x-text-xs) bg-white/[0.03] text-(--x-text-3)', generating: 'shrink-0 px-2.5 py-1 text-(length:--x-text-xs) border-(--x-brand)/50 bg-(--x-brand)/10 text-(--x-brand)' },
+  mo: { waiting: 'shrink-0 border-(--x-brand) px-2.5 py-1 text-(length:--x-text-xs) font-medium text-(--x-brand)', generating: 'shrink-0 border-(--x-brand) px-2.5 py-1 text-(length:--x-text-xs) font-medium' },
 }
 
 export function videoGenCfg(device: string, state: string) {

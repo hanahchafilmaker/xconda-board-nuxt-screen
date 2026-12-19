@@ -275,10 +275,10 @@ function onPointerCancel(e) {
     >
       <!-- 상단 컨트롤: 배율 + 확대 초기화 + 닫기 -->
       <div class="flex h-14 shrink-0 items-center justify-end gap-2 px-3 sm:px-4">
-        <span class="mr-1 text-[12px] tabular-nums text-(--x-text-3)">{{ Math.round(scale * 100) }}%</span>
+        <span class="mr-1 text-(length:--x-text-xs) tabular-nums text-(--x-text-3)">{{ Math.round(scale * 100) }}%</span>
         <button
           type="button"
-          class="flex h-10 items-center gap-2 rounded-lg border border-(--x-border) bg-(--x-elevated)/90 px-3 text-[12px] text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          class="flex h-10 items-center gap-2 rounded-lg border border-(--x-border) bg-(--x-elevated)/90 px-3 text-(length:--x-text-xs) text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
           @click="resetZoom"
         >
           <RotateCcw :size="14" />확대 초기화
@@ -318,8 +318,8 @@ function onPointerCancel(e) {
             class="flex h-[min(480px,62dvh)] w-[min(680px,88vw)] flex-col items-center justify-center gap-4 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) px-6 text-center shadow-2xl"
           >
             <component :is="kindIcon" :size="72" :stroke-width="1.2" class="text-(--x-brand)" />
-            <p class="m-0 max-w-full break-words text-[20px] font-bold leading-snug">{{ current.label }}</p>
-            <p class="m-0 text-[13px] text-(--x-text-3)">{{ current.kind }}</p>
+            <p class="m-0 max-w-full break-words text-(length:--x-text-xl) font-bold leading-snug">{{ current.label }}</p>
+            <p class="m-0 text-(length:--x-text-sm) text-(--x-text-3)">{{ current.kind }}</p>
           </div>
         </div>
 
@@ -350,11 +350,11 @@ function onPointerCancel(e) {
       <!-- 하단 메타 바: 파일명 · 종류 · meta · 카운터 -->
       <div :id="metaId" class="flex min-h-16 shrink-0 items-center gap-3 px-4 py-3 sm:px-6">
         <div class="min-w-0 flex-1">
-          <p class="m-0 truncate text-[14px] font-semibold">{{ current.label }}</p>
-          <p v-if="current.meta" class="m-0 mt-0.5 truncate text-[12px] text-(--x-text-3)">{{ current.meta }}</p>
+          <p class="m-0 truncate text-(length:--x-text-sm) font-semibold">{{ current.label }}</p>
+          <p v-if="current.meta" class="m-0 mt-0.5 truncate text-(length:--x-text-xs) text-(--x-text-3)">{{ current.meta }}</p>
         </div>
-        <XChip class="shrink-0 px-2.5 py-1 text-[11px] text-(--x-text-soft)">{{ current.kind }}</XChip>
-        <span class="shrink-0 text-[12px] tabular-nums text-(--x-text-3)">{{ modelValue + 1 }} / {{ items.length }}</span>
+        <XChip class="shrink-0 px-2.5 py-1 text-(length:--x-text-xs) text-(--x-text-soft)">{{ current.kind }}</XChip>
+        <span class="shrink-0 text-(length:--x-text-xs) tabular-nums text-(--x-text-3)">{{ modelValue + 1 }} / {{ items.length }}</span>
       </div>
     </div>
   </Teleport>

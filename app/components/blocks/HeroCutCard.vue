@@ -65,13 +65,13 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
   <template v-if="device === 'mo'">
     <div class="mb-0 mt-8 flex items-baseline justify-between">
       <h2 class="text-base font-bold">Xconda로 만든 웹드라마</h2>
-      <span class="whitespace-nowrap text-[13px] text-(--x-text-3)">공개 컷</span>
+      <span class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text-3)">공개 컷</span>
     </div>
     <XCard class="mt-2.5 gap-0 overflow-hidden bg-(--x-card-muted) p-0 shadow-none">
       <div class="relative h-[206px] overflow-hidden rounded-none border-0"><button type="button" aria-label="Division 0 영상 재생" class="block h-full w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><img :src="hero0" alt="Division 0 장면" class="h-full w-full object-cover" draggable="false" loading="eager" decoding="async"></button><XChip class="pointer-events-none absolute left-2.5 top-2.5 px-2 py-0.5 text-xs text-(--x-text)">방송급 웹드라마</XChip><button type="button" aria-label="Division 0 영상 재생" class="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playingCut = heroCut"><Play :size="20" /></button></div>
-      <CardContent class="px-[16px] pb-3 pt-3">
-        <strong class="text-[14px]">Division 0</strong>
-        <p class="mb-2.5 mt-0 text-[13px] text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
+      <CardContent class="px-4 pb-3 pt-3">
+        <strong class="text-(length:--x-text-sm)">Division 0</strong>
+        <p class="mb-2.5 mt-0 text-(length:--x-text-sm) text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
         <XButton variant="outline" class="h-10 w-full justify-center whitespace-nowrap text-(--x-text)" @click="playingCut = heroCut">▶&nbsp; 예시 보기</XButton>
       </CardContent>
     </XCard>
@@ -79,10 +79,10 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
       <div class="flex gap-2.5 pb-1">
         <button v-for="slide in cutSlides" :key="slide.title" type="button" :aria-label="`${slide.title} 영상 재생`" class="w-[150px] shrink-0 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playCut(slide)">
           <img :src="slide.img" :alt="slide.alt" class="block h-[83px] w-full object-cover" draggable="false" loading="lazy" decoding="async">
-          <p class="mb-0 mt-1.5 text-[13px] font-bold">{{ slide.title }}</p>
+          <p class="mb-0 mt-1.5 text-(length:--x-text-sm) font-bold">{{ slide.title }}</p>
           <p class="mb-0 mt-0.5 text-xs text-(--x-text-3)">{{ slide.sub }}</p>
         </button>
-        <a href="#mo-22" class="flex w-[110px] shrink-0 items-center justify-center whitespace-nowrap text-[13px] text-(--x-text) no-underline">더 보기 →</a>
+        <a href="#mo-22" class="flex w-[110px] shrink-0 items-center justify-center whitespace-nowrap text-(length:--x-text-sm) text-(--x-text) no-underline">더 보기 →</a>
       </div>
     </div>
     <div class="mt-2 flex justify-center gap-2">
@@ -102,8 +102,8 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
           </div>
         </div>
       </div>
-      <span class="pointer-events-none absolute top-3 left-3 rounded bg-black/60 px-2 py-1 text-[11px]">방송급 웹드라마</span>
-      <button type="button" :aria-label="`${heroSlides[selectedIndex].title} 영상 재생`" :class="device === 'pc' ? 'absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center x-play-pulse rounded-full bg-black/60 text-[20px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)' : 'absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-[20px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'" @click="playCut(heroSlides[selectedIndex])"><Play :size="22" /></button>
+      <span class="pointer-events-none absolute top-3 left-3 rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">방송급 웹드라마</span>
+      <button type="button" :aria-label="`${heroSlides[selectedIndex].title} 영상 재생`" :class="device === 'pc' ? 'absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center x-play-pulse rounded-full bg-black/60 text-(length:--x-text-xl) leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)' : 'absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-(length:--x-text-xl) leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'" @click="playCut(heroSlides[selectedIndex])"><Play :size="22" /></button>
       <div v-if="device === 'pc'" class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
         <button v-for="(_, i) in scrollSnaps" :key="i" type="button" aria-label="슬라이드로 이동" class="flex h-6 items-center justify-center border-0 bg-transparent p-0" :class="i === selectedIndex ? 'w-8' : 'w-6'" @click="scrollTo(i)"><span class="block h-1.5 rounded-full transition-[width,background-color]" :class="i === selectedIndex ? 'w-4 bg-(--x-brand)' : 'w-1.5 bg-white/40'" /></button>
       </div>
@@ -113,17 +113,17 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
     </div>
     <CardContent :class="device === 'pc' ? 'px-5 py-4' : 'p-4'">
       <div class="flex items-center gap-3">
-        <p class="text-[13px] font-medium">{{ heroSlides[selectedIndex].title }}</p>
+        <p class="text-(length:--x-text-sm) font-medium">{{ heroSlides[selectedIndex].title }}</p>
         <div class="flex-1" />
-        <XButton v-if="device === 'pc'" variant="outline" class="h-8 w-auto justify-center gap-2 whitespace-nowrap px-3 text-[11px] text-(--x-text)" @click="playCut(heroSlides[selectedIndex])"><Play :size="14" />예시 보기</XButton>
-        <XButton v-else variant="outline" class="h-8 whitespace-nowrap text-[11px] text-(--x-text)" @click="playCut(heroSlides[selectedIndex])">예시 보기</XButton>
+        <XButton v-if="device === 'pc'" variant="outline" class="h-8 w-auto justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" @click="playCut(heroSlides[selectedIndex])"><Play :size="14" />예시 보기</XButton>
+        <XButton v-else variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)" @click="playCut(heroSlides[selectedIndex])">예시 보기</XButton>
       </div>
-      <p :class="device === 'pc' ? 'mt-0 text-[11px] text-(--x-text-3)' : 'mt-1 text-[11px] text-(--x-text-3)'">{{ heroSlides[selectedIndex].sub }}</p>
-      <p class="mt-2 text-[11px] font-medium">이 컷의 설명</p>
-      <p v-if="device === 'pc'" class="mt-1.5 line-clamp-2 min-h-[42px] text-[12px] leading-relaxed">{{ heroSlides[selectedIndex].desc || heroSlides[selectedIndex].sub }}</p>
-      <p v-else class="mt-2 text-[12px] leading-relaxed">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
-      <XButton v-if="device === 'pc'" variant="outline" class="mt-2.5 h-8 w-auto whitespace-nowrap px-3 text-[12px] text-(--x-text)" @click="copyText(heroSlides[selectedIndex].desc || heroSlides[selectedIndex].sub)">프롬프트 복사</XButton>
-      <XButton v-else variant="outline" class="h-8 mt-2.5 whitespace-nowrap text-[12px] text-(--x-text)" @click="copyText(promptText)">프롬프트 복사</XButton>
+      <p :class="device === 'pc' ? 'mt-0 text-(length:--x-text-xs) text-(--x-text-3)' : 'mt-1 text-(length:--x-text-xs) text-(--x-text-3)'">{{ heroSlides[selectedIndex].sub }}</p>
+      <p class="mt-2 text-(length:--x-text-xs) font-medium">이 컷의 설명</p>
+      <p v-if="device === 'pc'" class="mt-1.5 line-clamp-2 min-h-[42px] text-(length:--x-text-xs) leading-relaxed">{{ heroSlides[selectedIndex].desc || heroSlides[selectedIndex].sub }}</p>
+      <p v-else class="mt-2 text-(length:--x-text-xs) leading-relaxed">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
+      <XButton v-if="device === 'pc'" variant="outline" class="mt-2.5 h-8 w-auto whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" @click="copyText(heroSlides[selectedIndex].desc || heroSlides[selectedIndex].sub)">프롬프트 복사</XButton>
+      <XButton v-else variant="outline" class="h-8 mt-2.5 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)" @click="copyText(promptText)">프롬프트 복사</XButton>
     </CardContent>
   </XCard>
   <PublicCutLightbox v-model="playingCut" />

@@ -286,7 +286,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           class="h-1 min-w-0 flex-1 cursor-pointer accent-(--x-brand)"
           @input="seekTo(Number($event.target.value))"
         >
-        <span class="shrink-0 text-[11px] tabular-nums text-white/90">{{ fmtShort(current) }} / {{ fmtShort(duration) }}</span>
+        <span class="shrink-0 text-(length:--x-text-xs) tabular-nums text-white/90">{{ fmtShort(current) }} / {{ fmtShort(duration) }}</span>
         <button
           type="button"
           aria-label="전체화면"
@@ -301,13 +301,13 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
     <!-- 타임라인 구간 선택 -->
     <div class="px-3.5 pb-3 pt-3">
       <div class="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span class="text-[13px] font-bold text-(--x-text-strong)"><span v-if="isFull">전체 영상</span><span v-else>선택 구간</span></span>
-        <span class="text-[12px] tabular-nums text-(--x-text-2)">{{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }} · {{ rangeLength.toFixed(1) }}<span>초</span></span>
+        <span class="text-(length:--x-text-sm) font-bold text-(--x-text-strong)"><span v-if="isFull">전체 영상</span><span v-else>선택 구간</span></span>
+        <span class="text-(length:--x-text-xs) tabular-nums text-(--x-text-2)">{{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }} · {{ rangeLength.toFixed(1) }}<span>초</span></span>
         <span class="ml-auto flex items-center gap-2">
           <button
             v-if="!isFull"
             type="button"
-            class="flex h-9 items-center gap-1 rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 text-[12px] text-(--x-text-strong) hover:bg-(--x-elevated) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+            class="flex h-9 items-center gap-1 rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-xs) text-(--x-text-strong) hover:bg-(--x-elevated) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
             @click="selectFull"
           >
             <ChevronsLeftRight :size="14" />전체 선택
@@ -315,7 +315,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           <button
             type="button"
             :aria-pressed="loopRange"
-            class="flex h-9 items-center gap-1 rounded-full border px-3 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+            class="flex h-9 items-center gap-1 rounded-full border px-3 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
             :class="loopRange ? 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated)'"
             @click="toggleLoop"
           >
@@ -338,8 +338,8 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           <img v-for="i in 10" :key="i" :src="poster" alt="" draggable="false" class="h-full min-w-0 flex-1 object-cover opacity-70">
         </div>
         <!-- 구간 밖 어둡게 -->
-        <div class="absolute inset-y-0 left-0 rounded-l-[10px] bg-black/65" :style="{ width: startPct + '%' }" />
-        <div class="absolute inset-y-0 right-0 rounded-r-[10px] bg-black/65" :style="{ width: (100 - endPct) + '%' }" />
+        <div class="absolute inset-y-0 left-0 rounded-l-md bg-black/65" :style="{ width: startPct + '%' }" />
+        <div class="absolute inset-y-0 right-0 rounded-r-md bg-black/65" :style="{ width: (100 - endPct) + '%' }" />
         <!-- 선택 구간 테두리 -->
         <div
           class="pointer-events-none absolute inset-y-0 border-y-[3px] border-(--x-brand)"
@@ -362,8 +362,8 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           :style="{ left: `calc(${startPct}% - 22px)` }"
           @keydown="onHandleKey('start', $event)"
         >
-          <span class="flex h-full w-[14px] items-center justify-center rounded-l-[6px] bg-(--x-brand) text-black">
-            <span class="block h-5 w-[3px] rounded bg-black/50" />
+          <span class="flex h-full w-[14px] items-center justify-center rounded-l-sm bg-(--x-brand) text-black">
+            <span class="block h-5 w-[3px] rounded-sm bg-black/50" />
           </span>
         </div>
         <!-- 끝 핸들 -->
@@ -379,16 +379,16 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           :style="{ left: `calc(${endPct}% - 22px)` }"
           @keydown="onHandleKey('end', $event)"
         >
-          <span class="flex h-full w-[14px] items-center justify-center rounded-r-[6px] bg-(--x-brand) text-black">
-            <span class="block h-5 w-[3px] rounded bg-black/50" />
+          <span class="flex h-full w-[14px] items-center justify-center rounded-r-sm bg-(--x-brand) text-black">
+            <span class="block h-5 w-[3px] rounded-sm bg-black/50" />
           </span>
         </div>
       </div>
-      <div class="mt-1 flex justify-between text-[11px] tabular-nums text-(--x-text-3)">
+      <div class="mt-1 flex justify-between text-(length:--x-text-xs) tabular-nums text-(--x-text-3)">
         <span>{{ fmtShort(0) }}</span>
         <span>{{ fmtShort(duration) }}</span>
       </div>
-      <p class="mb-0 mt-1 text-[12px] leading-5 text-(--x-text-3)">양쪽 손잡이를 끌어 구간을 고르세요. 구간을 끌면 통째로 움직여요.</p>
+      <p class="mb-0 mt-1 text-(length:--x-text-xs) leading-5 text-(--x-text-3)">양쪽 손잡이를 끌어 구간을 고르세요. 구간을 끌면 통째로 움직여요.</p>
 
       <!-- 구간 액션 -->
       <div class="mt-3 grid grid-cols-1 gap-2">
@@ -399,8 +399,8 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           :class="mode === 'extend' ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated)'"
           @click="setMode('extend')"
         >
-          <span class="flex items-center gap-2 whitespace-nowrap font-bold" :class="compact ? 'text-[12px]' : 'text-[13px]'"><StretchHorizontal :size="15" />영상 늘리기</span>
-          <span class="text-[11px]" :class="mode === 'extend' ? 'text-black/70' : 'text-(--x-text-2)'">Extend</span>
+          <span class="flex items-center gap-2 whitespace-nowrap font-bold" :class="compact ? 'text-(length:--x-text-xs)' : 'text-(length:--x-text-sm)'"><StretchHorizontal :size="15" />영상 늘리기</span>
+          <span class="text-(length:--x-text-xs)" :class="mode === 'extend' ? 'text-black/70' : 'text-(--x-text-2)'">Extend</span>
         </button>
       </div>
 
@@ -408,8 +408,8 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
       <div v-if="mode" class="mt-3 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3.5">
         <div class="flex items-start gap-2">
           <div class="min-w-0 flex-1">
-            <p class="m-0 text-[14px] font-bold text-(--x-text-strong)">영상 늘리기</p>
-            <p class="mb-0 mt-1 text-[12px] leading-5 text-(--x-text-2)">선택한 구간의 끝에 새 장면을 이어 붙여요.</p>
+            <p class="m-0 text-(length:--x-text-sm) font-bold text-(--x-text-strong)">영상 늘리기</p>
+            <p class="mb-0 mt-1 text-(length:--x-text-xs) leading-5 text-(--x-text-2)">선택한 구간의 끝에 새 장면을 이어 붙여요.</p>
           </div>
           <button
             type="button"
@@ -422,11 +422,11 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
         </div>
 
         <div class="mt-3 flex flex-wrap items-center gap-2">
-          <span class="rounded-full border border-(--x-brand)/60 bg-(--x-brand)/10 px-2.5 py-1 text-[12px] font-bold tabular-nums text-(--x-brand)">
+          <span class="rounded-full border border-(--x-brand)/60 bg-(--x-brand)/10 px-2.5 py-1 text-(length:--x-text-xs) font-bold tabular-nums text-(--x-brand)">
             <span v-if="isFull">전체 영상</span><span v-else>선택 구간</span>
             {{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }} · {{ rangeLength.toFixed(1) }}<span>초</span>
           </span>
-          <span v-if="mode === 'extend'" class="rounded-full border border-dashed border-(--x-border) px-2.5 py-1 text-[12px] tabular-nums text-(--x-text-2)">
+          <span v-if="mode === 'extend'" class="rounded-full border border-dashed border-(--x-border) px-2.5 py-1 text-(length:--x-text-xs) tabular-nums text-(--x-text-2)">
             <span v-if="extendDir === 'back'">뒤에</span><span v-else>앞에</span>
             +{{ extendLength }}<span>초</span>
           </span>
@@ -434,7 +434,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
 
         <!-- Extend 방향·길이 -->
         <template v-if="mode === 'extend'">
-          <p class="mb-1.5 mt-3.5 text-[12px] font-bold text-(--x-text-strong)">어느 쪽으로 늘릴까요?</p>
+          <p class="mb-1.5 mt-3.5 text-(length:--x-text-xs) font-bold text-(--x-text-strong)">어느 쪽으로 늘릴까요?</p>
           <SegmentControl
             v-model="extendDir"
             aria-label="늘리는 방향"
@@ -443,7 +443,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
               { value: 'front', label: '앞으로 늘리기' },
             ]"
           />
-          <p class="mb-1.5 mt-3.5 text-[12px] font-bold text-(--x-text-strong)">이어 붙일 길이</p>
+          <p class="mb-1.5 mt-3.5 text-(length:--x-text-xs) font-bold text-(--x-text-strong)">이어 붙일 길이</p>
           <SegmentControl
             v-model="extendLength"
             variant="chips"
@@ -457,24 +457,24 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           />
         </template>
 
-        <label class="mb-1.5 mt-3.5 block text-[12px] font-bold text-(--x-text-strong)" for="range-extend-prompt">이어질 장면을 설명해 주세요</label>
+        <label class="mb-1.5 mt-3.5 block text-(length:--x-text-xs) font-bold text-(--x-text-strong)" for="range-extend-prompt">이어질 장면을 설명해 주세요</label>
         <textarea
           id="range-extend-prompt"
           v-model="prompt"
           rows="2"
-          class="w-full resize-none rounded-xl border border-(--x-border) bg-(--x-panel) p-3 text-[13px] leading-6 text-(--x-text-strong) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          class="w-full resize-none rounded-xl border border-(--x-border) bg-(--x-panel) p-3 text-(length:--x-text-sm) leading-6 text-(--x-text-strong) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
           placeholder="예: 불씨가 커지면서 남자가 고개를 들어 카메라를 봐요"
         />
 
         <button
           type="button"
-          class="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-(--x-brand) px-3 text-[14px] font-bold text-black hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card-muted)"
+          class="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-black hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card-muted)"
           @click="submitted = true"
         >
 선택 구간 늘리기 시작
         </button>
-        <p class="mb-0 mt-2 text-center text-[12px] leading-5 text-(--x-text-3)">크레딧은 시작 전에 확인해요.</p>
-        <p v-if="submitted" role="status" class="mb-0 mt-2 rounded-(--x-radius-md) border border-(--x-brand)/50 bg-(--x-brand)/10 p-2.5 text-center text-[12px] leading-5 text-(--x-text-strong)">
+        <p class="mb-0 mt-2 text-center text-(length:--x-text-xs) leading-5 text-(--x-text-3)">크레딧은 시작 전에 확인해요.</p>
+        <p v-if="submitted" role="status" class="mb-0 mt-2 rounded-(--x-radius-md) border border-(--x-brand)/50 bg-(--x-brand)/10 p-2.5 text-center text-(length:--x-text-xs) leading-5 text-(--x-text-strong)">
 선택 구간으로 늘리기를 시작할 준비가 됐어요.
           {{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }}
         </p>

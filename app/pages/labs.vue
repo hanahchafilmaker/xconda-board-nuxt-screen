@@ -190,7 +190,7 @@ onMounted(async () => {
       <p class="mb-3 text-sm text-white/50">{{ status.dexie || '불러오는 중…' }}</p>
       <div class="flex gap-2">
         <input v-model="dexieInput" placeholder="프롬프트 메모" class="flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2" @keyup.enter="saveDexie">
-        <button class="rounded-xl bg-(--x-brand) px-4 py-2 font-semibold text-(--x-on-brand)" @click="saveDexie">저장</button>
+        <button class="rounded-xl bg-(--x-brand) px-4 py-2 font-semibold text-(--x-on-brand) x-btn-primary" @click="saveDexie">저장</button>
       </div>
       <ul class="mt-3 space-y-2">
         <li v-for="row in dexieRows" :key="row.id" class="flex items-center justify-between rounded-xl border border-white/10 px-3 py-2 text-sm">
