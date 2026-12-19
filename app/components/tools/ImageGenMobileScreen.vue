@@ -221,10 +221,10 @@ const onLayerKeydown = (event, layer) => {
   <template v-if="device === 'mo'">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <XHeader device="mo" class="h-[72px] gap-2 px-3.5">
-<XButton as="a" href="#mo-03" variant="outline" aria-label="뒤로" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><ArrowLeft :size="15" /></XButton>
+<XButton as="a" href="#mo-06" variant="outline" aria-label="뒤로" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><ArrowLeft :size="15" /></XButton>
 <strong class="ml-2 whitespace-nowrap text-[14px]">이미지 만들기</strong>
 <span class="flex-1" />
-<XButton as="a" href="#mo-31" variant="outline" aria-label="사용법" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><GraduationCap :size="18" aria-hidden="true" /></XButton>
+<XButton as="a" href="#mo-23" variant="outline" aria-label="사용법" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><GraduationCap :size="18" aria-hidden="true" /></XButton>
 <XChip class="px-2.5 py-1.5 text-[13px] text-(--x-text)"><XCreditBadge variant="balance" /></XChip>
 </XHeader>
 <main class="px-4 pb-6 pt-4">
@@ -314,8 +314,8 @@ const onLayerKeydown = (event, layer) => {
 </fieldset>
 </main>
 <div class="mt-auto border-t border-(--x-border) px-4 pb-3 pt-[12px]">
-<XButton as="a" v-if="!blockReason" href="#mo-26" class="flex h-14 w-full flex-col gap-0.5 font-bold"><strong class="text-[14px]">생성 · {{ count }}장</strong><span class="text-center text-[12px] font-normal opacity-80">{{ ctaSummary }}</span></XButton>
-<XButton v-else disabled :title="blockReason" class="flex h-14 w-full flex-col gap-0.5 border bg-(--x-card-muted) text-(--x-text-dim) hover:bg-(--x-card-muted)"><strong class="text-[14px]">{{ blockReason }}</strong><span class="text-center text-[12px] font-normal opacity-80">{{ ctaSummary }}</span></XButton>
+<XButton as="a" v-if="!blockReason" href="#mo-11" class="flex min-h-[56px] h-auto w-full flex-col py-1.5 gap-0.5 font-bold"><strong class="text-[14px]">생성 · {{ count }}장</strong><span class="whitespace-normal break-keep text-center text-[12px] font-normal leading-snug opacity-80">{{ ctaSummary }}</span></XButton>
+<XButton v-else disabled :title="blockReason" class="flex min-h-[56px] h-auto w-full flex-col py-1.5 gap-0.5 border bg-(--x-card-muted) text-(--x-text-dim) hover:bg-(--x-card-muted)"><strong class="text-[14px]">{{ blockReason }}</strong><span class="whitespace-normal break-keep text-center text-[12px] font-normal leading-snug opacity-80">{{ ctaSummary }}</span></XButton>
 <p v-if="spec.priceNote" class="mb-0 mt-1.5 text-right text-xs text-(--x-text-3)">{{ spec.priceNote }}</p>
 </div>
 <!-- 레이어 분리는 Seedream 5.5 전용 — 다른 모델에서는 패널 자체를 노출하지 않는다 (Cha 지시) -->

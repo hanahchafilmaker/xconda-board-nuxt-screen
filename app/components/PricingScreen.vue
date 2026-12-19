@@ -20,6 +20,8 @@ const videoOpen = ref(false)
 const sidebarCollapsed = ref(false)
 const sidebarOpen = ref(true)
 const { planTab, recommended, billing, plans, packs, fmt, secs, showPay, showFail, payMode, selected, payAmount, renewDate, openPay } = usePricingState(props.state)
+// 조직 구독 워크스페이스 인원 (비교표 기준, 4cb9603 조직 요금제 탭 재반영)
+const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 
 // PC 결제 확인 화면 FAQ (원본 그대로)
 const faqOpen = ref(0)
@@ -38,7 +40,6 @@ function onFaqClick(e) {
     <div class="relative shrink-0"><XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)" @click="videoOpen = !videoOpen">영상 ▾</XButton><div v-show="videoOpen" @click="videoOpen = false" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-13" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">영상 생성</a><a href="#screen-16" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">립싱크</a></div></div>
     <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">오디오</XButton>
     <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">커뮤니티</XButton>
-    <XButton variant="outline" as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <div class="flex-1" />
     <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</XButton>
     <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</XButton>
@@ -88,6 +89,7 @@ function onFaqClick(e) {
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-[12px] text-(--x-text)" @click="planTab = 'sub'" :class="{ 'toggle-active': planTab === 'sub' }">구독</XButton>
         <XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-[12px] text-(--x-text)" @click="planTab = 'pack'" :class="{ 'toggle-active': planTab === 'pack' }">크레딧 팩</XButton>
+        <XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-[12px] text-(--x-text)" @click="planTab = 'org'" :class="{ 'toggle-active': planTab === 'org' }">조직 요금제</XButton>
       </div>
       <p class="x-subtitle w-full max-w-[720px]">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
@@ -106,6 +108,14 @@ function onFaqClick(e) {
 <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[12px] leading-relaxed">Seedance 2.5 · 720p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 92)) }}초</span></div>
 <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[12px] leading-relaxed">Seedance 2.5 · 1080p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
 <XButton as="a" href="#screen-21" class="mt-2 h-12 w-full shrink-0 whitespace-nowrap text-[14px] font-bold" :class="p.popular ? 'bg-(--x-brand) text-black hover:bg-(--x-brand)/90' : 'border border-(--x-border-strong) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover)'">{{ p.name }} 시작하기</XButton>
+</XCard></div>
+<div v-show="planTab === 'org'" class="mt-4 grid shrink-0 grid-cols-3 gap-5">
+<XCard v-for="p in plans" :key="'org-' + p.name" class="flex flex-col gap-3 rounded-2xl p-6 border-(--x-border)">
+<div class="flex flex-wrap items-center gap-2"><span class="text-[20px] font-bold tracking-[-0.2px] text-(--x-text-strong)">{{ p.name }}</span><span class="x-eyebrow ml-auto">워크스페이스 {{ orgSeats[p.name] }}명</span></div>
+<div class="flex flex-wrap items-baseline gap-2"><span class="text-[32px] font-extrabold leading-none tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(p.price * 12) }}</span><span class="leading-relaxed x-aux">/년 · 연 1회 일시불</span></div>
+<div class="flex flex-wrap items-center gap-2"><span class="leading-relaxed x-aux">부가세 포함 · 월 요금 × 12</span></div>
+<div class="flex flex-wrap items-center gap-2"><span class="text-[14px] font-semibold text-(--x-text)">매달 {{ fmt(p.credits) }} 크레딧 지급 (지급일부터 1년)</span></div>
+<XButton as="a" href="#screen-21" class="mt-2 h-12 w-full shrink-0 whitespace-nowrap text-[14px] font-bold border border-(--x-border-strong) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover)">조직 연간 결제</XButton>
 </XCard></div>
 <div v-show="planTab === 'pack'" class="mt-4 grid shrink-0 grid-cols-2 gap-5">
 <XCard v-for="p in packs" :key="p.name" class="flex flex-col gap-3 rounded-2xl p-6">
@@ -158,7 +168,6 @@ function onFaqClick(e) {
       <a href="#screen-17" class="contents"><span class="rounded-md px-2 py-1.5">오디오</span></a>
       <a href="#screen-22" class="contents"><span class="rounded-md px-2 py-1.5">커뮤니티</span></a>
     </nav>
-    <XButton variant="outline" as="a" href="#screen-13" class="h-9 border border-(--x-brand)/60 px-[12px] text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <nav class="flex items-center gap-2 text-[13px]">
       <a href="#screen-45" class="contents"><span class="px-[2.5px]">Workspace</span></a>
       <a href="https://hub.xconda.ai" class="contents" target="_blank" rel="noopener"><span class="px-[4px]">Hub</span></a>
@@ -423,7 +432,6 @@ function onFaqClick(e) {
     <XButton as="a" href="#screen-13" variant="outline" class="h-9 bg-white/[0.03] font-normal text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-2.5 text-xs">영상 ▾</XButton>
     <a href="#screen-17" class="contents"><span class="shrink-0 whitespace-nowrap px-1 text-xs text-(--x-text)">오디오</span></a>
     <a href="#screen-22" class="contents"><span class="shrink-0 whitespace-nowrap px-1 text-xs text-(--x-text)">커뮤니티</span></a>
-    <XButton variant="outline" as="a" href="#screen-13" class="h-9 border border-(--x-brand)/60 text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90 shrink-0 whitespace-nowrap px-2.5 text-[12px]">AI 제작 맡기기</XButton>
     <div class="ml-auto flex shrink-0 items-center gap-2">
       <div class="flex shrink-0 items-center gap-2">
       <a href="#screen-45" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)">Workspace</span></a>
@@ -696,6 +704,6 @@ function onFaqClick(e) {
    뷰포트가 sticky 기준이 되게 한다. fixed 미사용, 기존 sticky top 유지. */
 .handoff .screen-wrap:has(> #screen-21) { overflow-x: visible; }
 .handoff .screen-wrap:has(> #screen-37) { overflow-x: visible; }
-.handoff .screen-wrap:has(> #mo-29) { overflow-x: visible; }
-.handoff .screen-wrap:has(> #mo-38) { overflow-x: visible; }
+.handoff .screen-wrap:has(> #mo-21) { overflow-x: visible; }
+.handoff .screen-wrap:has(> #mo-37) { overflow-x: visible; }
 </style>

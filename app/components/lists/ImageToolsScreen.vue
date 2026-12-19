@@ -431,7 +431,7 @@ const moStudioTools = [
     "tool": "Turn",
     "title": "Turn",
     "description": "사진 1장으로 360° 가상 세트",
-    "href": "#mo-04"
+    "href": "#mo-09"
   }
 ]
 
@@ -441,97 +441,97 @@ const moImageTools = [
     "tool": "이미지 생성",
     "title": "이미지 생성",
     "description": "Seedream 5.5 · GPT Image 2 · Nano Banana 등",
-    "href": "#mo-05"
+    "href": "#mo-10"
   },
   {
     "tool": "Director's Cut",
     "title": "Director's Cut",
     "description": "그림체 + 대본 → 9컷 스토리보드",
-    "href": "#mo-05"
+    "href": "#mo-10"
   },
   {
     "tool": "Art Director Pro",
     "title": "Art Director Pro",
     "description": "이미지 1장에서 키프레임 6장",
-    "href": "#mo-05"
+    "href": "#mo-10"
   },
   {
     "tool": "SceneSnap",
     "title": "SceneSnap",
     "description": "모든 컷에서 같은 인물",
-    "href": "#mo-05"
+    "href": "#mo-10"
   },
   {
     "tool": "YouTube Ref",
     "title": "YouTube Ref",
     "description": "유튜브 영상의 느낌으로 스토리보드",
-    "href": "#mo-05"
+    "href": "#mo-10"
   },
   {
     "tool": "Director's Sequence",
     "title": "Director's Sequence",
     "description": "키프레임 + 줄거리 → 8장면",
-    "href": "#mo-05"
+    "href": "#mo-10"
   },
   {
     "tool": "Face Swap",
     "title": "Face Swap",
     "description": "원래 얼굴을 다른 얼굴로 정확히",
-    "href": "#mo-26"
+    "href": "#mo-11"
   },
   {
     "tool": "Expression Transformer",
     "title": "Expression Transformer",
     "description": "표정·시점·크기를 바꿔요",
-    "href": "#mo-26"
+    "href": "#mo-11"
   },
   {
     "tool": "ClothSwap",
     "title": "ClothSwap",
     "description": "옷 부분을 칠하면 참고 옷으로",
-    "href": "#mo-26"
+    "href": "#mo-11"
   },
   {
     "tool": "이미지 업스케일",
     "title": "이미지 업스케일",
     "description": "저화질 사진 → 4K (Topaz)",
-    "href": "#mo-26"
+    "href": "#mo-11"
   },
   {
     "tool": "배경 지우기",
     "title": "배경 지우기",
     "description": "인물만 남기고 배경은 투명하게",
-    "href": "#mo-26"
+    "href": "#mo-11"
   },
   {
     "tool": "CineGrade · AI 색보정",
     "title": "CineGrade · AI 색보정",
     "description": "영화 장면의 색을 AI가 그대로",
-    "href": "#mo-26"
+    "href": "#mo-11"
   },
   {
     "tool": "Cinematic Image Blender",
     "title": "Cinematic Image Blender",
     "description": "인물 + 배경 합치기",
-    "href": "#mo-05"
+    "href": "#mo-10"
   },
   {
     "tool": "Auto Angle Generator",
     "title": "Auto Angle Generator",
     "description": "이미지 1장에서 최대 34각도",
-    "href": "#mo-26"
+    "href": "#mo-11"
   },
   {
     "tool": "SpinAngle",
     "title": "SpinAngle",
     "description": "원 위에서 카메라 자리 고르기",
-    "href": "#mo-26"
+    "href": "#mo-11"
   },
   {
     "tool": "Arrow View",
     "title": "Arrow View",
     "description": "화살표를 그리면 그 시점으로",
-    "href": "#mo-26"
+    "href": "#mo-11"
   }
 ]
 
@@ -541,13 +541,13 @@ const moVideoTools = [
     "tool": "영상 생성",
     "title": "영상 생성",
     "description": "Seedance 2.5 · Kling 4.0 · Veo 3.1 등",
-    "href": "#mo-06"
+    "href": "#mo-13"
   },
   {
     "tool": "Lip Sync",
     "title": "Lip Sync",
     "description": "어떤 목소리에도 입 모양 맞추기",
-    "href": "#mo-09"
+    "href": "#mo-16"
   }
 ]
 
@@ -557,7 +557,7 @@ const moAudioTools = [
     "tool": "SeedAudio",
     "title": "SeedAudio",
     "description": "스튜디오 · 보이스 · 드라마 · 템플릿",
-    "href": "#mo-10"
+    "href": "#mo-17"
   }
 ]
 
@@ -596,7 +596,6 @@ const moFilterOptions = [
     <div class="relative shrink-0"><XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)" @click="videoOpen = !videoOpen">영상 ▾</XButton><div v-show="videoOpen" @click="videoOpen = false" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-13" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">영상 생성</a><a href="#screen-16" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">립싱크</a></div></div>
     <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">오디오</XButton>
     <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">커뮤니티</XButton>
-    <XButton variant="outline" as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <div class="flex-1" />
     <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</XButton>
     <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</XButton>
@@ -687,7 +686,6 @@ const moFilterOptions = [
       </div>
     </details>
     <div class="flex-1" />
-    <XButton variant="outline" as="a" href="#screen-ta-13" class="h-10 shrink-0 whitespace-nowrap border border-(--x-brand)/60 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <a href="#screen-ta-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px] text-(--x-text)"><XCreditBadge /></span></a>
     <a href="#screen-ta-05" class="contents"><div class="flex size-8 shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-[13px] text-(--x-text)">J</div></a>
   </XHeader>
@@ -723,17 +721,16 @@ const moFilterOptions = [
   <template v-else-if="device === 'mo'">
 <div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <XHeader device="mo" class="gap-2 px-3.5 py-3">
-<XButton as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><Menu :size="15" /></XButton>
+<XButton as="a" href="#mo-04" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><Menu :size="15" /></XButton>
 <strong class="ml-1 whitespace-nowrap text-[14px]">전체 도구</strong>
 <span class="flex-1" />
-<a href="#mo-12" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)"><XCreditBadge /></span></a>
-<a href="#mo-14" class="contents"><span class="flex h-9 w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
+<a href="#mo-20" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)"><XCreditBadge /></span></a>
+<a href="#mo-05" class="contents"><span class="flex h-9 w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
 </XHeader>
 <main class="px-4 pb-6 pt-4">
 <details class="mb-4 rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
 <summary class="cursor-pointer py-1.5 text-sm font-bold"><Menu :size="16" aria-hidden="true" class="mr-1 inline shrink-0 align-[-3px]" />메뉴 찾기</summary>
 <div class="pb-2 pt-1">
-<XButton variant="outline" as="a" href="#mo-06" class="mb-2 flex h-12 w-full items-center justify-center whitespace-nowrap border border-(--x-brand)/60 text-[14px] font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
 <p class="mb-0 mt-2 text-[12px] leading-6 text-(--x-text-3)">홈 · 프로젝트 29</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">스튜디오 — 어떻게 시작할까요?</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">인물·공간 준비 — 캐릭터 시트 · 배경 시트 · Turn</p>
@@ -758,11 +755,11 @@ const moFilterOptions = [
 <BlocksThumbnailCardGrid :items="moAudioTools" variant="stacked-p" grid-class="flex flex-col gap-2" card-class="gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none" title-class="mb-0 mt-1 text-[14px] font-bold" description-class="mb-0 mt-1 text-[13px] text-(--x-text-3)" />
 </main>
 <nav class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 pb-2 pt-[8px]">
-<XButton as="a" href="#mo-03" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><House :size="12" /><span>스튜디오</span></XButton>
-<XButton as="a" href="#mo-05" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><ImageIcon :size="12" /><span>이미지</span></XButton>
-<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
-<XButton as="a" href="#mo-11" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
-<XButton as="a" href="#mo-14" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
+<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><House :size="12" /><span>스튜디오</span></XButton>
+<XButton as="a" href="#mo-10" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><ImageIcon :size="12" /><span>이미지</span></XButton>
+<XButton as="a" href="#mo-13" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
+<XButton as="a" href="#mo-18" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
+<XButton as="a" href="#mo-05" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
 </nav>
 </div>
   </template>

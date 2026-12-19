@@ -82,7 +82,7 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
           <p class="mb-0 mt-1.5 text-[13px] font-bold">{{ slide.title }}</p>
           <p class="mb-0 mt-0.5 text-xs text-(--x-text-3)">{{ slide.sub }}</p>
         </button>
-        <a href="#mo-30" class="flex w-[110px] shrink-0 items-center justify-center whitespace-nowrap text-[13px] text-(--x-text) no-underline">더 보기 →</a>
+        <a href="#mo-22" class="flex w-[110px] shrink-0 items-center justify-center whitespace-nowrap text-[13px] text-(--x-text) no-underline">더 보기 →</a>
       </div>
     </div>
     <div class="mt-2 flex justify-center gap-2">

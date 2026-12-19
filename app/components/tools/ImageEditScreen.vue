@@ -40,7 +40,6 @@ const layerRows = ref([
     <div class="relative shrink-0"><XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)" @click="videoOpen = !videoOpen">영상 ▾</XButton><div v-show="videoOpen" @click="videoOpen = false" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-13" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">영상 생성</a><a href="#screen-16" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">립싱크</a></div></div>
     <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">오디오</XButton>
     <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">커뮤니티</XButton>
-    <XButton variant="outline" as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <div class="flex-1" />
     <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</XButton>
     <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</XButton>
@@ -395,7 +394,6 @@ const layerRows = ref([
       </div>
     </details>
     <div class="flex-1" />
-    <XButton variant="outline" as="a" href="#screen-ta-13" class="h-10 shrink-0 whitespace-nowrap border border-(--x-brand)/60 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <a href="#screen-ta-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px] text-(--x-text)"><XCreditBadge /></span></a>
     <a href="#screen-ta-05" class="contents"><div class="flex size-8 shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-[13px] text-(--x-text)">J</div></a>
   </XHeader>
@@ -612,17 +610,16 @@ const layerRows = ref([
   <template v-else-if="device === 'mo'">
 <div class="rounded-lg mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <XHeader device="mo" class="gap-2 px-3.5 py-3">
-<XButton as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><Menu :size="15" /></XButton>
+<XButton as="a" href="#mo-04" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><Menu :size="15" /></XButton>
 <strong class="ml-1 whitespace-nowrap text-[14px]">이미지 생성</strong>
 <span class="flex-1" />
-<a href="#mo-12" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)"><XCreditBadge /></span></a>
-<a href="#mo-14" class="contents"><span class="flex h-9 w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
+<a href="#mo-20" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)"><XCreditBadge /></span></a>
+<a href="#mo-05" class="contents"><span class="flex h-9 w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
 </XHeader>
 <main class="px-4 pb-6 pt-4">
 <details class="mb-4 rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
 <summary class="cursor-pointer py-1.5 text-sm font-bold"><Menu :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> 메뉴 찾기</summary>
 <div class="pb-2 pt-1">
-<XButton variant="outline" as="a" href="#mo-06" class="mb-2 flex h-12 w-full items-center justify-center whitespace-nowrap border border-(--x-brand)/60 text-[14px] font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
 <p class="mb-0 mt-2 text-[12px] leading-6 text-(--x-text-3)">홈 · 프로젝트 29</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">스튜디오 — 어떻게 시작할까요?</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">인물·공간 준비 — 캐릭터 시트 · 배경 시트 · Turn</p>
@@ -633,16 +630,16 @@ const layerRows = ref([
 <p class="m-0 text-[12px] leading-6 text-(--x-text-3)">전체 도구 보기 · « 메뉴 접기</p>
 </div>
 </details>
-<XButton as="a" href="#mo-15" variant="outline" class="mb-3 h-[32px] whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">▶ 사용법 따라 하기</XButton>
+<XButton as="a" href="#mo-26" variant="outline" class="mb-3 h-[32px] whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">▶ 사용법 따라 하기</XButton>
 <p class="mb-0 text-[12px] leading-relaxed text-(--x-text-3)">만들기 / 이미지 생성</p>
 <p class="mb-3 mt-1 text-[12px] leading-relaxed text-(--x-text-3)">thank-you-poster.png · 1K · 최대 출력 15장 · 텍스트 인식 켜짐 · 프롬프트 없음 · [입력 설정으로]</p>
 <h1 class="mb-0 text-[20px] font-extrabold tracking-[-0.3px]">이미지 생성</h1>
 <h2 class="mb-0 mt-1 text-[20px] font-extrabold tracking-[-0.3px]">레이어 분해 완료</h2>
 <p class="mb-0 mt-4 text-[13px]">모델</p>
 <p class="mb-0 mt-1 text-[12px] text-(--x-text-3)">전체 합성 · 선택 레이어 · 원본 · ✓ 선택 영역</p>
-<XButton as="a" href="#mo-26" variant="outline" class="mt-2 h-10 w-full justify-start whitespace-normal bg-(--x-chip) text-[12px] text-(--x-text)">Seedream 5.5 · 4K UHD까지 · 참조 이미지 10장 · 레이어 분리 · New</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="mt-2 h-10 w-full justify-start whitespace-normal bg-(--x-chip) text-[12px] text-(--x-text)">Seedream 5.5 · 4K UHD까지 · 참조 이미지 10장 · 레이어 분리 · New</XButton>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">참조 이미지 최대 10장 · 1K~4K UHD · 레이어 분리</p>
-<XButton as="a" href="#mo-11" variant="outline" class="mt-3 h-[32px] whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">에셋 관리 ›</XButton>
+<XButton as="a" href="#mo-18" variant="outline" class="mt-3 h-[32px] whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">에셋 관리 ›</XButton>
 <div class="mt-4 flex items-center gap-2"><p class="m-0 text-[13px]">참조 이미지</p><span class="text-[12px] text-(--x-text-3)">0 / 10장</span></div>
 <XCard class="mt-2 gap-0 p-3 shadow-none"><span class="text-[20px] font-semibold leading-tight">→</span></XCard>
 <div class="mt-2 flex flex-wrap gap-2">
@@ -653,28 +650,28 @@ const layerRows = ref([
 </div>
 <p class="mb-0 mt-2 text-[12px] leading-relaxed text-(--x-text-3)">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. 정적 PNG·JPE</p>
 <div class="mt-2 flex gap-2">
-<XButton as="a" href="#mo-26" variant="outline" class="h-[32px] flex-1 whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">이번만 쓰기</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-[32px] flex-1 whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">프로젝트에도 저장</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-[32px] flex-1 whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">이번만 쓰기</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-[32px] flex-1 whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">프로젝트에도 저장</XButton>
 </div>
 <p class="mb-0 mt-3 text-[12px] text-(--x-text-3)">컴퓨터에서 올린 그림은</p>
 <div class="mt-3 flex items-center gap-2"><p class="m-0 text-[13px]">프롬프트</p><span class="text-[12px] text-(--x-text-3)">@를 치면 내 에셋을 불러와요</span><span class="text-[13px]">13px</span></div>
 <div class="mt-2 flex items-center gap-2">
-<XButton as="a" href="#mo-26" variant="outline" class="h-[32px] w-11 shrink-0 bg-(--x-chip) px-2 text-[12px] text-(--x-text)">A−</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-[32px] w-11 shrink-0 bg-(--x-chip) px-2 text-[12px] text-(--x-text)">A+</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-[32px] w-11 shrink-0 bg-(--x-chip) px-2 text-[12px] text-(--x-text)">A−</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-[32px] w-11 shrink-0 bg-(--x-chip) px-2 text-[12px] text-(--x-text)">A+</XButton>
 </div>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p>
 <p class="mb-0 mt-1 text-[12px] text-(--x-text-3)">1366 × 768 · 전체 합성 · 13 / 13 표시 중</p>
 <p class="mb-0 mt-3 text-[12px] leading-relaxed">메인 제목 · 텍스트 · [선택 PNG ↓] 1467x715 px · PNG · 투명 배경 인식된 텍스트 [복사] THANK YOU Arial · {{ sampleOcrInk }} · 굵게 인식된 글꼴·스타일은 유사값입니다.</p>
 <div class="mt-2 flex items-start justify-between gap-3"><p class="mb-0 min-w-0 flex-1 text-[12px] leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><span class="shrink-0 pt-0.5 text-[12px] tabular-nums text-(--x-text-3)">695 / 32,000</span></div>
 <div class="mt-3 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-26" variant="outline" class="h-[32px] whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">16:9 ▾</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-[32px] whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">2K ▾</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-[32px] whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">배경: 자동 ▾</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-[32px] whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">1장 ▾</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-[32px] whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">16:9 ▾</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-[32px] whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">2K ▾</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-[32px] whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">배경: 자동 ▾</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-[32px] whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">1장 ▾</XButton>
 
 </div>
 <div class="mt-4 flex items-center justify-between gap-3"><p class="m-0 shrink-0 text-[12px] text-(--x-text-3)">저장 위치</p><p class="m-0 min-w-0 truncate text-right text-[12px] font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
-<XButton as="a" href="#mo-36" class="mt-3 h-12 w-full justify-center whitespace-nowrap text-[14px] font-bold">생성 · 1장 크레딧 확인 중</XButton>
+<XButton as="a" href="#mo-35" class="mt-3 h-12 w-full justify-center whitespace-nowrap text-[14px] font-bold">생성 · 1장 크레딧 확인 중</XButton>
 <div class="mt-2 flex w-full flex-col gap-2"><CommunityShareButton device="mo" wide /><span class="w-full text-left text-[12px] text-(--x-text-3)"><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span></div>
 <p class="mb-0 mt-3 text-right text-[12px] text-(--x-text-3)">개인 지갑 잔액 <XCreditBadge variant="amount" /></p>
 <h2 class="mb-1 mt-8 text-base font-bold">레이어 분해 결과</h2>
@@ -687,135 +684,135 @@ const layerRows = ref([
 </div>
 <p class="mb-0 mt-2 text-[12px] leading-relaxed text-(--x-text-3)">눈 아이콘으로 표시를 바꾸세요.</p>
 <div class="mt-3 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">자르기·회전 무료</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">밝기 무료</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">필터</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">색 보정</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">자르기·회전 무료</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">밝기 무료</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">필터</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">색 보정</XButton>
 </div>
 <p class="mb-0 mt-2 text-[12px] leading-relaxed text-(--x-text-3)">필터·색 보정 크레딧은 옵션을 고르면 표시돼요</p>
 <div class="mt-4 flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">AI 편집</p><span class="text-[12px] text-(--x-text-3)">크레딧은 옵션을 고르면 표시</span></div>
 <div class="mt-2 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">레이어 나누기 별도 개발</XButton>
-<XButton as="a" href="#mo-27" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">글자 고치기</XButton>
-<XButton as="a" href="#mo-27" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">바깥 늘리기</XButton>
-<XButton as="a" href="#mo-27" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">업스케일</XButton>
-<XButton as="a" href="#mo-27" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">배경 지우기</XButton>
-<XButton as="a" href="#mo-27" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">디테일 보정</XButton>
-<XButton as="a" href="#mo-27" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">조명 바꾸기</XButton>
-<XButton as="a" href="#mo-27" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">앵글 바꾸기</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">레이어 나누기 별도 개발</XButton>
+<XButton as="a" href="#mo-12" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">글자 고치기</XButton>
+<XButton as="a" href="#mo-12" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">바깥 늘리기</XButton>
+<XButton as="a" href="#mo-12" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">업스케일</XButton>
+<XButton as="a" href="#mo-12" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">배경 지우기</XButton>
+<XButton as="a" href="#mo-12" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">디테일 보정</XButton>
+<XButton as="a" href="#mo-12" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">조명 바꾸기</XButton>
+<XButton as="a" href="#mo-12" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-2 text-[12px] text-(--x-text)">앵글 바꾸기</XButton>
 </div>
 <h2 class="mb-3 mt-8 text-base font-bold">생성 기록 · 7개</h2>
 <div class="flex flex-col gap-3">
 <XCard class="gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none">
-<div class="flex items-center gap-2"><strong class="text-[14px]">카드와 폰 1인칭</strong><span class="flex-1" /><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
+<div class="flex items-center gap-2"><strong class="text-[14px]">카드와 폰 1인칭</strong><span class="flex-1" /><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">바로 적용 · 크레딧 없음</p>
 </XCard>
 <XCard class="gap-0 overflow-hidden rounded-2xl bg-(--x-card-muted) p-0 shadow-none">
 <img src="~/assets/img/1208/06ff73056ba8fc50521c60223ba914608b0dacf9.webp" alt="회색 카드와 폰" class="h-[190px] w-full object-cover" loading="lazy" decoding="async">
 <CardContent class="px-3.5 pb-3.5 pt-3">
-<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
+<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
 <div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">회색 카드와 폰</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedream 5.5 · 31자 · 오늘 10:05 시작 · 12초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진</p>
-<XButton as="a" href="#mo-26" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
 <p class="mb-0 mt-1 text-[12px]">9:16 · 2K · 1장</p>
 <div class="mt-3 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
 <XButton @click="copyText(`축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진`)" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-<XButton as="a" href="#mo-39" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
-<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
+<XButton as="a" href="#mo-38" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
+<XButton as="a" href="#mo-18" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
 </div>
 </CardContent>
 </XCard>
 <XCard class="gap-0 overflow-hidden rounded-2xl bg-(--x-card-muted) p-0 shadow-none">
 <img src="~/assets/img/1208/90b3f03be8b6f7c762910752f3560c0e6dc3ace0.webp" alt="집 앞 정면 2K" class="h-[190px] w-full object-cover" loading="lazy" decoding="async">
 <CardContent class="px-3.5 pb-3.5 pt-3">
-<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
+<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
 <div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">집 앞 정면 2K</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Check :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">GPT Image 2.5 Flare · 397자 · 11월 11일 10:41 시작 · 10초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Photorealistic exterior photograph, 16:9, eye leve</p>
-<XButton as="a" href="#mo-26" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
 <p class="mb-0 mt-1 text-[12px]">16:9 · 2K · 1장</p>
 <div class="mt-3 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
 <XButton @click="copyText(`Photorealistic exterior photograph, 16:9, eye leve`)" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-<XButton as="a" href="#mo-39" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
-<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
+<XButton as="a" href="#mo-38" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
+<XButton as="a" href="#mo-18" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
 </div>
 </CardContent>
 </XCard>
 <XCard class="gap-0 overflow-hidden rounded-2xl bg-(--x-card-muted) p-0 shadow-none">
 <img src="~/assets/img/1208/b0a045cd6383480c526572f4c3ed36598c50ac4d.webp" alt="차 실내 전체" class="h-[190px] w-full object-cover" loading="lazy" decoding="async">
 <CardContent class="px-3.5 pb-3.5 pt-3">
-<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
+<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
 <div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">차 실내 전체</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Check :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Nano Banana Pro · 445자 · 11월 11일 10:42 시작 · 11초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Photorealistic car interior, 16:9, 24 mm lens, see</p>
 <p class="mb-0 mt-1 text-[13px] leading-relaxed">. Beige leather seats, black dashboard, steering w</p>
 <p class="mb-0 mt-1 text-[13px] leading-relaxed"><span>@Image1</span>, in the same morning light. No people, no text.</p>
-<XButton as="a" href="#mo-26" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
 <p class="mb-0 mt-2 text-[12px]">16:9 · 2K · 1장</p>
 <div class="mt-3 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
 <XButton @click="copyText(`Photorealistic car interior, 16:9, 24 mm lens, see. Beige leather seats, black dashboard, steering w @Image1, in the same morning light. No people, no text.`)" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-<XButton as="a" href="#mo-39" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
+<XButton as="a" href="#mo-38" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
+<XButton as="a" href="#mo-18" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
 </div>
 </CardContent>
 </XCard>
 <XCard class="gap-0 overflow-hidden rounded-2xl bg-(--x-card-muted) p-0 shadow-none">
 <img src="~/assets/img/1208/fc44887f3f7f72a7e5000ec52a9d48ee639ef132.webp" alt="아기 카시트·쪽쪽이" class="h-[190px] w-full object-cover" loading="lazy" decoding="async">
 <CardContent class="px-3.5 pb-3.5 pt-3">
-<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
+<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
 <div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">아기 카시트·쪽쪽이</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Check :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedream 5.5 · 331자 · 11월 10일 10:43 시작 · 12초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Photorealistic close-up, 4:3, 50 mm lens. The grey</p>
 <p class="mb-0 mt-1 text-[13px] leading-relaxed">, shot from the open rear door. A light-blue pacif</p>
 <p class="mb-0 mt-1 text-[13px] leading-relaxed">@Image1</p>
-<XButton as="a" href="#mo-26" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
 <p class="mb-0 mt-2 text-[12px]">4:3 · 2K · 1장</p>
 <div class="mt-3 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
 <XButton @click="copyText(`Photorealistic close-up, 4:3, 50 mm lens. The grey, shot from the open rear door. A light-blue pacif @Image1`)" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-<XButton as="a" href="#mo-39" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
+<XButton as="a" href="#mo-38" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
+<XButton as="a" href="#mo-18" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
 </div>
 </CardContent>
 </XCard>
 <XCard class="gap-0 overflow-hidden rounded-2xl bg-(--x-card-muted) p-0 shadow-none">
 <img src="~/assets/img/1208/f060d766a83cfa2d69749870a50667608bb4fdb3.webp" alt="배너 배경(가로)" class="h-[190px] w-full object-cover" loading="lazy" decoding="async">
 <CardContent class="px-3.5 pb-3.5 pt-3">
-<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 2장</p><span class="flex-1" /><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
+<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 2장</p><span class="flex-1" /><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
 <div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">배너 배경(가로)</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedream 5.5 · 695자 · 11월 11일 10:41 시작 · 8초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p>
-<XButton as="a" href="#mo-26" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
 <p class="mb-0 mt-1 text-[12px]">16:9 · 2K · 2장</p>
 <div class="mt-3 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
 <XButton @click="copyText(`Advertising banner photograph, 16:9, low angle, 35`)" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-<XButton as="a" href="#mo-39" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
-<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
+<XButton as="a" href="#mo-38" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
+<XButton as="a" href="#mo-18" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
 </div>
 </CardContent>
 </XCard>
 <XCard class="gap-0 overflow-hidden rounded-2xl bg-(--x-card-muted) p-0 shadow-none">
 <img src="~/assets/img/1208/eee1cab2182107935c4b3071fdbb618aa7a7c7f1.webp" alt="배너 배경(세로)" class="h-[190px] w-full object-cover" loading="lazy" decoding="async">
 <CardContent class="px-3.5 pb-3.5 pt-3">
-<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-26" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
+<div class="flex items-center gap-2"><p class="m-0 text-[12px] text-(--x-text-3)">2K · 1장</p><span class="flex-1" /><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">정보</XButton><XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">편집</XButton></div>
 <div class="mt-2 flex items-center gap-2"><strong class="text-[14px]">배너 배경(세로)</strong><span class="text-[13px] text-(--x-text-3)"><Pencil :size="13" /></span><span class="flex-1" /><span class="text-[13px]"><Plus :size="13" /></span><span class="text-[13px]"><Star :size="13" fill="currentColor" /></span></div>
 <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">Seedream 5.5 · 363자 · 11월 11일 10:42 시작 · 9초 · 12.5px</p>
 <p class="mb-0 mt-2 text-[13px] leading-relaxed">Same scene as</p>
@@ -823,26 +820,26 @@ const layerRows = ref([
 <p class="mb-0 mt-1 text-[13px] leading-relaxed">@Image1</p>
 <p class="mb-0 mt-1 text-[13px] leading-relaxed">. The model is centred and fills the lower half; t</p>
 <p class="mb-0 mt-1 text-[13px] leading-relaxed">@Image1</p>
-<XButton as="a" href="#mo-26" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="mt-2 h-[32px] whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">▼ 전체 프롬프트 보기</XButton>
 <p class="mb-0 mt-2 text-[12px]">9:16 · 2K · 1장</p>
 <div class="mt-3 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-26" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
-<XButton as="a" href="#mo-39" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
+<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">이어서 ▾</XButton>
+<XButton as="a" href="#mo-38" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
 <XButton @click="copyText(`Same scene as, recomposed as a vertical 9:16 mobile banner. Kee @Image1. The model is centred and fills the lower half; t @Image1`)" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-<XButton as="a" href="#mo-05" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-<XButton as="a" href="#mo-11" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
+<XButton as="a" href="#mo-10" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
+<XButton as="a" href="#mo-18" variant="outline" class="h-9 whitespace-nowrap bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover)">생성 기록 보기 →</XButton>
 </div>
 </CardContent>
 </XCard>
 </div>
 </main>
 <nav class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 pb-2 pt-[8px]">
-<XButton as="a" href="#mo-03" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><House :size="12" /><span>스튜디오</span></XButton>
-<XButton as="a" href="#mo-05" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><ImageIcon :size="12" /><span>이미지</span></XButton>
-<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
-<XButton as="a" href="#mo-11" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
-<XButton as="a" href="#mo-14" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
+<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><House :size="12" /><span>스튜디오</span></XButton>
+<XButton as="a" href="#mo-10" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><ImageIcon :size="12" /><span>이미지</span></XButton>
+<XButton as="a" href="#mo-13" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
+<XButton as="a" href="#mo-18" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
+<XButton as="a" href="#mo-05" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
 </nav>
 </div>
   </template>

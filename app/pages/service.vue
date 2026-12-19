@@ -7,8 +7,10 @@
      앱 셸 동작: 페이지는 스크롤되지 않고 화면 안에서만 스크롤되며, 헤더는 상단에,
      모바일 하단 내비(스튜디오·이미지·영상·프로젝트·더보기)는 하단에 고정된다.
      법적 푸터(있는 화면만)는 콘텐츠 끝에 붙는다(짧으면 화면 하단).
-     모바일에서는 'AI 제작 맡기기'를 하단 플로팅 버튼 하나로 통일하고,
-     헤더에는 워크스페이스·언어 토글을 노출하고 허브는 더보기로 접는다 (Cha 2026-12-16).
+     모바일에서는 'AI 제작 맡기기'를 하단 플로팅 버튼 하나로 통일한다.
+     헤더는 PC·태블릿·모바일 전 화면 공통 헤더 하나다 (2026-12-19 통일):
+     모바일은 같은 구성의 축약(로고·Q&A·언어·계정·≡)이고, 빠진 항목
+     (스튜디오·가이드·허브·MCP·워크스페이스·체험하기·크레딧·가입)은 ≡ 메뉴 안에 있다.
      화면 파일 자체는 건드리지 않는다. API·백엔드·로직 없음 (정적 목업). -->
 <template>
   <div ref="rootRef" class="service" @click="onServiceClick">
@@ -28,15 +30,7 @@
       </motion.div>
       <div v-else class="service-loading" aria-hidden="true" />
     </div>
-    <button type="button" class="service-tools-fab" aria-label="도구 메뉴" :aria-expanded="toolsOpen" @click="toolsOpen = !toolsOpen">⋯</button>
-    <nav v-if="toolsOpen" class="device-switcher" :class="{ open: switcherOpen }" aria-label="기기 전환">
-      <button v-if="!switcherOpen" type="button" class="switcher-fab" aria-label="기기 전환 열기" @click="switcherOpen = true"><MonitorSmartphone :size="18" /></button>
-      <template v-else>
-        <button v-for="d in DEVICE_OPTIONS" :key="d.id" type="button" :class="{ active: device === d.id }" @click="switchDevice(d.id)">{{ d.label }}</button>
-        <button type="button" class="switcher-close" aria-label="기기 전환 닫기" @click="switcherOpen = false">✕</button>
-      </template>
-    </nav>
-    <!-- 언어 전환은 상단 헤더(🌐 KO ▾·모바일 헤더 KO) 하나만 둔다. 도구 메뉴 쪽 떠 있는 KO 토글은 중복이라 뺐다 (Cha 2026-12-18 "언어 토글 2개임"). -->
+    <!-- 프리뷰 전용 도구 메뉴(···)·기기 전환·언어 플로팅 제거 (Cha 2026-12-19): 언어는 헤더 KO 하나만, 기기는 폭 기준 고정 -->
 
     <!-- 일괄 드롭다운 메뉴: 컴포넌트로 교체되지 않은 화면의 설정 버튼(비율·품질·길이 등)이
          눌리면 셸이 선택지를 띄운다. 셸 안에 있어 언어 전환 관찰 범위에 든다. -->
@@ -85,14 +79,34 @@
         </div>
       </div>
     </XModal>
-    <button v-if="toolsOpen && guideSlug && !hasHelpButton" type="button" class="service-guide-fab" aria-label="관련 가이드 영상 보기" title="가이드 영상" @click="openGuide(guideSlug)">
-      <span aria-hidden="true"><GraduationCap :size="17" /></span><span class="service-guide-fab-label">가이드 영상</span>
-    </button>
     <!-- 하단 플로팅 AI 제작 맡기기 (Cha 2026-12-16 되살림·크게) -->
-    <button type="button" class="service-ai-fab" :class="{ 'service-ai-fab-tool': screenN === 42 }" aria-label="AI 제작 맡기기 열기" title="AI 제작 맡기기" @click="openAiEntry">
-      <video class="service-ai-logo-motion" :src="logoMotionSrc" poster="/logo-motion/xconda-motion-poster.png" autoplay muted playsinline aria-hidden="true" @ended="nextLogoMotion" />
+    <button
+      ref="aiFabRef"
+      type="button"
+      class="service-ai-fab"
+      :class="{ 'service-ai-fab-tool': screenN === 42, 'is-dragging': fabDragging, 'is-avoiding': fabAvoiding, 'is-solid': fabSolid, 'is-docked': fabDocked, 'is-expanded': fabExpanded }"
+      :style="fabStyle"
+      aria-label="AI 제작 맡기기 열기 (한 번 클릭 제작 패널, 길게 누르기·두 번 누르기·오른쪽 클릭 질문 대화창, 드래그로 이동)"
+      title="AI 제작 맡기기"
+      @pointerdown="onFabPointerDown"
+      @click="onFabClick"
+      @contextmenu.prevent="openQuestionChat"
+    >
+      <video class="service-ai-logo-motion" :class="{ 'is-playing': logoMotionPlaying }" :src="logoMotionSrc" poster="/logo-motion/xconda-motion-poster.png" autoplay muted playsinline aria-hidden="true" @playing="logoMotionPlaying = true" @ended="nextLogoMotion" />
       <span class="service-ai-fab-label">AI 제작 맡기기</span>
     </button>
+    <!-- 질문 대화창 열림 모션: A6 모션: 말풍선 팝·아웃라인 없음·위 투명→아래 선명 (WebM, iOS는 MP4) -->
+    <video
+      v-if="chatMotionOn"
+      class="service-chat-motion"
+      :style="chatMotionStyle"
+      autoplay muted playsinline aria-hidden="true"
+      @ended="onChatMotionEnded"
+    >
+      <source src="/logo-motion/chat-open.mp4" type="video/mp4">
+      <source src="/logo-motion/chat-open.webm" type="video/webm">
+    </video>
+    <AdminScreen v-if="adminOpen" :device="device" @close="adminOpen = false" />
     <VibePanel :open="sidePanelOpen" :context="currentTitle" :initial-mode="sidePanelMode" :open-nonce="sidePanelNonce" @close="closeSidePanel" @navigate="onVibeNavigate" />
     <!-- 토스트(vue-sonner): 다크 테마, 하단 내비·언어 FAB 위쪽에 띄운다. -->
     <Toaster
@@ -112,6 +126,8 @@ import { FRAME_W, findScreenEntry, parseScreenId, screensFor } from '~/data/view
 import type { Device } from '~/data/viewer-screens'
 // 큰 패널은 필요할 때만 불러온다 (고도화 ④ 동적 로드).
 const VibePanel = defineAsyncComponent(() => import('~/components/VibePanel.vue'))
+const AdminScreen = defineAsyncComponent(() => import('~/components/AdminScreen.vue'))
+const adminOpen = ref(false) // 어드민(목업) 오버레이
 import { HUB_CONTEXT_BY_SCREEN, hubItemBySlug } from '~/data/hub-content'
 import { CREDIT_BALANCE_LABEL, CREDIT_BALANCE_TEXT } from '~/data/wallet'
 import { GraduationCap, MonitorSmartphone } from '@lucide/vue'
@@ -119,7 +135,6 @@ import { motion } from 'motion-v'
 import { Toaster, toast } from 'vue-sonner'
 import 'vue-sonner/style.css'
 import { LANGS, useServiceI18n } from '~/composables/useServiceI18n'
-import { fillRefSlots, imagesIn, installReferenceClipboard } from '~/composables/useReferenceClipboard'
 import type { Lang } from '~/composables/useServiceI18n'
 import { DEVICE_PICKED_KEY, detectDevice, resolveDevice } from '~/composables/useDeviceDetect'
 import { useGenericMenu } from '~/composables/useGenericMenu'
@@ -132,8 +147,7 @@ const router = useRouter()
 // 초기값은 고정(pc, 1)으로 두고, 쿼리·뷰포트 기반 동기화는 onMounted에서만 한다.
 const device = ref<Device>('pc')
 const DEVICE_OPTIONS: { id: Device; label: string }[] = [
-  // 태블릿은 PC 화면을 같이 쓴다 (Cha 2026-12-18 "태블릿 없애고 PC랑 공유해")
-  { id: 'pc', label: 'PC' }, { id: 'mo', label: '모바일' },
+  { id: 'pc', label: 'PC' }, { id: 'ta', label: '태블릿' }, { id: 'mo', label: '모바일' },
 ]
 const screenN = ref(1)
 // 스튜디오 6화면 모드 (Cha 2026-12-17, IA v0.9): 도구 차이는 화면이 아니라 모드로 둔다.
@@ -145,10 +159,209 @@ const sidePanelMode = ref<'question' | 'create'>('create')
 const sidePanelNonce = ref(0)
 // 플로팅 로고 모션 (Cha 2026-12-16): 영상 3종(물결·원·동심원 외곽선) 순환 재생.
 // 헤더·푸터 로고는 그대로 둔다.
-const LOGO_MOTIONS = ['/logo-motion/xconda-motion-1.webm', '/logo-motion/xconda-motion-2.webm', '/logo-motion/xconda-motion-3.webm']
+// iOS Safari는 webm을 재생하지 못해 mp4를 쓴다. 재생 전에는 포스터 배경이 보인다.
+const LOGO_MOTIONS = ['/logo-motion/xconda-motion-1.mp4', '/logo-motion/xconda-motion-2.mp4', '/logo-motion/xconda-motion-3.mp4']
 const logoMotionIdx = ref(0)
+const logoMotionPlaying = ref(false)
 const logoMotionSrc = computed(() => LOGO_MOTIONS[logoMotionIdx.value])
 function nextLogoMotion() { logoMotionIdx.value = (logoMotionIdx.value + 1) % LOGO_MOTIONS.length }
+
+// ---- 플로팅 버튼 드래그 이동·패널 회피 (Cha 2026-12-19) ----
+// 위치는 left/top으로 들고, 사용자가 옮긴 위치는 localStorage에 남긴다.
+// 패널·모달이 뜨면 겹치지 않는 쪽으로 잠시 비켜났다가 닫히면 복귀한다.
+const aiFabRef = ref<HTMLButtonElement | null>(null)
+const fabPos = ref<{ left: number, top: number } | null>(null) // 사용자 위치
+const fabAvoidPos = ref<{ left: number, top: number } | null>(null) // 회피 중 임시 위치
+const fabDragging = ref(false)
+const fabDocked = ref(false)
+const fabExpanded = ref(false) // 길게 눌러 질문 대화창이 된 상태: 닫으면 X 버튼으로 복귀 // 패널 열림: 패널 밖 가장자리에 작은 탭으로 도킹 (Cha 2026-12-19)
+const fabSolid = ref(false) // 클릭하면 불투명 (Cha 2026-12-19)
+const fabAvoiding = computed(() => fabAvoidPos.value !== null && !fabDragging.value)
+const fabStyle = computed(() => {
+  const p = fabAvoidPos.value ?? fabPos.value
+  return p ? { left: p.left + 'px', top: p.top + 'px', right: 'auto', bottom: 'auto' } : undefined
+})
+const FAB_POS_KEY = 'xconda-ai-fab-pos'
+function clampFabPos(left: number, top: number) {
+  const el = aiFabRef.value
+  const w = el?.offsetWidth ?? 104
+  const h = (el?.offsetHeight ?? 104) + 36 // 아래 이름표까지 화면 안에
+  return {
+    left: Math.min(Math.max(8, left), Math.max(8, window.innerWidth - w - 8)),
+    top: Math.min(Math.max(window.innerHeight * 0.45, top), Math.max(8, window.innerHeight - h - 8)),
+  }
+}
+let fabDrag: { startX: number, startY: number, origLeft: number, origTop: number, moved: boolean } | null = null
+let fabLongTimer: ReturnType<typeof setTimeout> | null = null
+let fabSuppressClick = false
+function onFabPointerDown(e: PointerEvent) {
+  const el = aiFabRef.value
+  if (!el || e.button > 0) return
+  const r = el.getBoundingClientRect()
+  fabDrag = { startX: e.clientX, startY: e.clientY, origLeft: r.left, origTop: r.top, moved: false }
+  el.setPointerCapture(e.pointerId)
+  // 길게 누르기(500ms): X 버튼이 질문 대화창으로 커지는 모션 (Cha 확정 2026-12-19)
+  fabLongTimer = setTimeout(() => {
+    if (fabDrag?.moved) return
+    fabSuppressClick = true
+    openQuestionChat()
+  }, 500)
+  const move = (ev: PointerEvent) => {
+    if (!fabDrag) return
+    const dx = ev.clientX - fabDrag.startX
+    const dy = ev.clientY - fabDrag.startY
+    if (!fabDrag.moved && Math.hypot(dx, dy) < 6) return
+    if (fabLongTimer) { clearTimeout(fabLongTimer); fabLongTimer = null }
+    fabDrag.moved = true
+    fabDragging.value = true
+    fabDocked.value = false
+    fabAvoidPos.value = null
+    fabPos.value = clampFabPos(fabDrag.origLeft + dx, fabDrag.origTop + dy)
+  }
+  const up = () => {
+    if (fabLongTimer) { clearTimeout(fabLongTimer); fabLongTimer = null }
+    el.removeEventListener('pointermove', move)
+    el.removeEventListener('pointerup', up)
+    el.removeEventListener('pointercancel', up)
+    if (fabDrag?.moved) {
+      fabSuppressClick = true
+      try { localStorage.setItem(FAB_POS_KEY, JSON.stringify(fabPos.value)) } catch { /* 무시 */ }
+      setTimeout(updateFabAvoidance, 50)
+    }
+    fabDrag = null
+    fabDragging.value = false
+  }
+  el.addEventListener('pointermove', move)
+  el.addEventListener('pointerup', up)
+  el.addEventListener('pointercancel', up)
+}
+// 질문 대화창 열기: 길게 누르기·두 번 빠르게 누르기·PC 오른쪽 클릭 공통.
+// 로고→말풍선 모션(WebM)을 먼저 보여주고 대화창을 연다.
+const chatMotionOn = ref(false)
+const chatMotionStyle = ref<Record<string, string>>({})
+function openQuestionChat() {
+  const el = aiFabRef.value
+  if (!el) return
+  fabSolid.value = true
+  const rect = el.getBoundingClientRect()
+  const w = Math.min(520, window.innerWidth - 24)
+  chatMotionStyle.value = {
+    left: Math.max(8, Math.min(rect.left - 40, window.innerWidth - w - 8)) + 'px',
+    top: Math.max(8, rect.top - w * 0.36) + 'px',
+    width: w + 'px',
+  }
+  // 모션과 창이 겹치지 않게: 모션이 끝난 뒤에만 창을 연다 (Cha 2026-12-19)
+  fabExpanded.value = true // 모션 중 버튼·라벨이 겹쳐 보이지 않게 숨긴다
+  pendingQuestionRect = { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
+  chatMotionOn.value = false
+  nextTick(() => { chatMotionOn.value = true })
+  // 영상 로드 실패 등 ended가 안 오면 폴백으로 연다
+  if (chatMotionFallback) clearTimeout(chatMotionFallback)
+  chatMotionFallback = setTimeout(onChatMotionEnded, 2400)
+}
+let pendingQuestionRect: { left: number, top: number, width: number, height: number } | null = null
+let chatMotionFallback: ReturnType<typeof setTimeout> | null = null
+function onChatMotionEnded() {
+  if (chatMotionFallback) { clearTimeout(chatMotionFallback); chatMotionFallback = null }
+  chatMotionOn.value = false
+  const detail = pendingQuestionRect
+  pendingQuestionRect = null
+  if (!detail) return
+  nextTick(() => {
+    window.dispatchEvent(new CustomEvent('xconda-fab-expand', { detail }))
+    setTimeout(() => {
+      if (!document.querySelector('.vibe-float-question')) fabExpanded.value = false
+    }, 150)
+  })
+}
+let fabLastClickAt = 0
+function onFabClick() {
+  if (fabSuppressClick) { fabSuppressClick = false; return }
+  fabSolid.value = true
+  // 두 번 빠르게 누르기(더블클릭/더블탭): 질문 대화창
+  const now = Date.now()
+  if (now - fabLastClickAt < 380) {
+    fabLastClickAt = 0
+    if (sidePanelOpen.value) closeSidePanel()
+    openQuestionChat()
+    return
+  }
+  fabLastClickAt = now
+  // 패널이 열려 도킹된 상태면 눌러서 닫고 원래 자리로 복귀한다.
+  if (sidePanelOpen.value && screenN.value !== 42) { closeSidePanel(); return }
+  // 한 번 클릭: 제작 전용 사이드 패널(대화 목록/새 대화).
+  openAiEntry()
+}
+// 패널·모달·메뉴가 플로팅 버튼과 겹치면 반대쪽 빈 공간으로 비켜난다.
+// AI 패널이 열리면 사라지지 않되 내용을 가리지 않게 패널 밖 가장자리로
+// 작은 탭(48px)으로 도킹하고, 닫히면 원래 위치로 복귀한다 (Cha 2026-12-19).
+const FAB_DOCK = 48
+function dockPosFor(panel: DOMRect) {
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+  if (panel.width >= vw * 0.9) {
+    // 모바일 하단 시트: 패널 위쪽 빈 영역 오른쪽 가장자리
+    const top = panel.top - FAB_DOCK - 10
+    if (top >= 8) return { left: vw - FAB_DOCK - 12, top }
+    // 위쪽 공간이 없으면 오른쪽 가장자리에 반쯤 붙은 탭
+    return { left: vw - 26, top: Math.min(panel.top + 80, vh - FAB_DOCK - 8) }
+  }
+  // PC 우측 패널: 패널 왼쪽 옆 빈 공간 아래쪽
+  const left = panel.left - FAB_DOCK - 12
+  if (left >= 8) return { left, top: vh - FAB_DOCK - 88 }
+  return { left: vw - 26, top: vh - FAB_DOCK - 88 }
+}
+function updateFabAvoidance() {
+  const el = aiFabRef.value
+  if (!el || fabDragging.value) return
+  const r = el.getBoundingClientRect()
+  const vibe = document.querySelector('.vibe-panel[data-state="open"]')?.getBoundingClientRect()
+  if (vibe && vibe.width > 40 && vibe.height > 40) {
+    const home = fabPos.value
+    const homeHits = !home || (home.left < vibe.right && home.left + 84 > vibe.left
+      && home.top < vibe.bottom && home.top + 84 > vibe.top)
+    if (homeHits) {
+      fabDocked.value = true
+      fabAvoidPos.value = dockPosFor(vibe)
+      return
+    }
+    // 사용자가 패널 밖 빈 곳으로 직접 옮겼으면 그 자리를 지킨다.
+    fabDocked.value = false
+    fabAvoidPos.value = null
+    return
+  }
+  fabDocked.value = false
+  const panels = [...document.querySelectorAll('.x-scrim > *, .generic-menu, [role="dialog"], [role="alertdialog"]')]
+    .map(p => p.getBoundingClientRect())
+    .filter(p => p.width > 40 && p.height > 40)
+  if (!panels.length) { fabAvoidPos.value = null; return }
+  const home = fabPos.value ?? { left: r.left, top: r.top }
+  const hits = (left: number, top: number) => panels.some(p =>
+    left < p.right + 8 && left + r.width > p.left - 8 && top < p.bottom + 40 && top + r.height > p.top - 8)
+  if (!hits(home.left, home.top)) { fabAvoidPos.value = null; return }
+  const candidates = [
+    { left: 16, top: home.top },
+    { left: window.innerWidth - r.width - 16, top: home.top },
+    { left: 16, top: window.innerHeight - r.height - 120 },
+    { left: window.innerWidth - r.width - 16, top: window.innerHeight - r.height - 120 },
+    { left: 16, top: 84 },
+    { left: window.innerWidth - r.width - 16, top: 84 },
+  ].map(c => clampFabPos(c.left, c.top))
+  const free = candidates.find(c => !hits(c.left, c.top))
+  if (free) { fabAvoidPos.value = free; return }
+  // 빈 후보가 없으면 가장 큰 패널 밖 가장자리로 도킹한다 (내용 가림 금지).
+  const biggest = panels.reduce((a, b) => (a.width * a.height >= b.width * b.height ? a : b))
+  fabDocked.value = true
+  fabAvoidPos.value = dockPosFor(biggest)
+}
+let fabObserver: MutationObserver | null = null
+let fabAvoidTimer: ReturnType<typeof setTimeout> | null = null
+function scheduleFabAvoidance() {
+  if (fabAvoidTimer) clearTimeout(fabAvoidTimer)
+  fabAvoidTimer = setTimeout(updateFabAvoidance, 120)
+  // 패널 슬라이드·높이 변화가 끝난 뒤 위치를 다시 맞춘다 (도킹 겹침 방지)
+  setTimeout(updateFabAvoidance, 480)
+}
 let sidePanelOpener: HTMLElement | null = null
 function openSidePanel(mode: 'question' | 'create') {
   sidePanelOpener = document.activeElement as HTMLElement | null
@@ -167,6 +380,7 @@ const toolsOpen = ref(false)
 // 언어: 화면 컴포넌트(한국어 원문)는 건드리지 않고, app/locales/{en,ja,zh}.json
 // 사전(한국어 원문 키)으로 DOM 텍스트만 갈아끼운다. URL ?lang=en 으로 유지.
 const lang = ref<Lang>('ko')
+const langSwitcherOpen = ref(false)
 
 // 스튜디오 화면 6개 (Cha 2026-12-17, IA v0.9): 이미지 3(준비·제작·다듬기) · 영상 3(준비·제작·다듬기).
 // 오디오는 별도 분류 없이 영상 다듬기 화면의 오디오 탭이다. 영상 편집 기능은 없다 (Cha 2026-12-17).
@@ -180,15 +394,15 @@ type StudioScreen = {
   modes: StudioMode[]
 }
 const STUDIO_SCREENS: StudioScreen[] = [
-  { id: 'sheet', head: '이미지', stage: '준비', label: '시트', en: 'Prepare · Sheets', screen: 7, moScreen: 24, screens: [7, 8, 9], moScreens: [24, 25, 4], modes: [
-    { id: 'character', label: '인물 시트', en: 'Character Sheet', screen: 7, moScreen: 24 },
-    { id: 'background', label: '공간 시트', en: 'Background Sheet', screen: 8, moScreen: 25 },
-    { id: 'turn', label: '360° 공간 Turn', en: 'Turn', screen: 9, moScreen: 4 },
+  { id: 'sheet', head: '이미지', stage: '준비', label: '시트', en: 'Prepare · Sheets', screen: 7, moScreen: 7, screens: [7, 8, 9], moScreens: [7, 8, 9], modes: [
+    { id: 'character', label: '인물 시트', en: 'Character Sheet', screen: 7, moScreen: 7 },
+    { id: 'background', label: '공간 시트', en: 'Background Sheet', screen: 8, moScreen: 8 },
+    { id: 'turn', label: '360° 공간 Turn', en: 'Turn', screen: 9, moScreen: 9 },
   ] },
-  { id: 'image-create', head: '이미지', stage: '제작', label: '이미지 생성', en: 'Create · Image Generator', screen: 10, moScreen: 5, screens: [10], moScreens: [5], modes: [
-    { id: 'generate', label: '생성 Image Generator', en: 'Image Generator', screen: 10, moScreen: 5 },
+  { id: 'image-create', head: '이미지', stage: '제작', label: '이미지 생성', en: 'Create · Image Generator', screen: 10, moScreen: 10, screens: [10], moScreens: [10], modes: [
+    { id: 'generate', label: '이미지 생성', en: 'Image Generator', screen: 10, moScreen: 10 },
   ] },
-  { id: 'image-polish', head: '이미지', stage: '다듬기', label: '이미지 다듬기', en: 'Polish · Image', screen: 12, moScreen: 27, screens: [12], moScreens: [27], modes: [
+  { id: 'image-polish', head: '이미지', stage: '다듬기', label: '이미지 다듬기', en: 'Polish · Image', screen: 12, moScreen: 12, screens: [12], moScreens: [12], modes: [
     { id: 'face-swap', label: '얼굴 바꾸기 Face Swap', en: 'Face Swap', tool: 'face-swap' },
     { id: 'cloth-swap', label: '얼굴 바꾸기 ClothSwap', en: 'ClothSwap', tool: 'cloth-swap' },
     { id: 'expression', label: '보정 Expression Transformer', en: 'Expression Transformer', tool: 'expression' },
@@ -202,12 +416,12 @@ const STUDIO_SCREENS: StudioScreen[] = [
     { id: 'flex', label: 'Flex Board', en: 'Flex Board', screen: 41, moScreen: 41 },
     { id: 'blocking', label: 'Blocking Board', en: 'Blocking Board', screen: 42, moScreen: 42 },
   ] },
-  { id: 'video', head: '영상', stage: '제작', label: '영상', en: 'Create · Video', screen: 13, moScreen: 6, screens: [13], moScreens: [6, 7], modes: [
-    { id: 'general', label: '일반', en: 'General', screen: 13, moScreen: 6 },
+  { id: 'video', head: '영상', stage: '제작', label: '영상', en: 'Create · Video', screen: 13, moScreen: 13, screens: [13, 14], moScreens: [13, 14], modes: [
+    { id: 'general', label: '일반', en: 'General', screen: 13, moScreen: 13 },
     { id: 'directors-cut', label: "컷 Director's Cut", en: "Director's Cut", tool: 'directors-cut' },
     { id: 'drct-seq', label: "시퀀스 Director's Sequence", en: "Director's Sequence", tool: 'drct-seq' },
   ] },
-  { id: 'post', head: '영상', stage: '다듬기', label: '', en: 'Polish', screen: 16, moScreen: 9, screens: [16], moScreens: [9], modes: [
+  { id: 'post', head: '영상', stage: '다듬기', label: '', en: 'Polish', screen: 16, moScreen: 16, screens: [16], moScreens: [16], modes: [
     { id: 'cine-grade', label: '색보정 CineGrade AI', en: 'CineGrade AI', tool: 'cine-grade' },
     { id: 'upscale-image', label: '업스케일 이미지 Upscaler', en: 'Upscaler', tool: 'upscale' },
     { id: 'upscale-video', label: '업스케일 영상 Video Upscaler', en: 'Video Upscaler', tool: 'video-upscale' },
@@ -236,7 +450,7 @@ function studioModeOwner(mode: string | null): { def: StudioScreen, mode: Studio
   }
   return null
 }
-// 기존 주소 → 6화면 모드 주소. 옛 이미지 작업 주소(10·mo-5)는 제작·이미지 생성으로 연결한다. 옛 오디오 주소(17·mo-10)는 다듬기 화면 오디오 탭으로. 옛 편집 모드 주소는 색보정으로 연결한다. 모드가 다른 화면 소속이면 그 화면으로 옮긴다.
+// 기존 주소 → 6화면 모드 주소. 옛 이미지 작업 주소(10)는 제작·이미지 생성으로 연결한다. 옛 오디오 주소(17)는 다듬기 화면 오디오 탭으로. 옛 편집 모드 주소는 색보정으로 연결한다. 모드가 다른 화면 소속이면 그 화면으로 옮긴다.
 function legacyStudioTarget(d: Device, rawN: number, rawMode: string | null): { n: number, mode: string | null } {
   let n = removedHomeTarget(d, rawN)
   const alias: Record<string, string> = { upscale: 'upscale-video', 'video-upscale': 'upscale-video', 'image-upscale': 'upscale-image', edit: 'cine-grade' }
@@ -247,13 +461,11 @@ function legacyStudioTarget(d: Device, rawN: number, rawMode: string | null): { 
     if (!inScreen) n = d === 'mo' ? (owner.mode.moScreen ?? owner.def.moScreen) : (owner.mode.screen ?? owner.def.screen)
     return { n, mode }
   }
-  const legacy: Record<number, string> = d === 'mo'
-    ? { 24: 'character', 25: 'background', 4: 'turn', 5: 'generate', 27: 'face-swap', 6: 'general', 7: 'general', 41: 'flex', 42: 'blocking', 9: 'cine-grade', 10: 'lipsync' }
-    : { 7: 'character', 8: 'background', 9: 'turn', 10: 'generate', 12: 'face-swap', 13: 'general', 41: 'flex', 42: 'blocking', 16: 'cine-grade', 17: 'lipsync' }
+  const legacy: Record<number, string> = { 7: 'character', 8: 'background', 9: 'turn', 10: 'generate', 12: 'face-swap', 13: 'general', 41: 'flex', 42: 'blocking', 16: 'cine-grade', 17: 'lipsync' }
   const legacyMode = legacy[n] || null
   if (legacyMode) {
     const def = studioScreenFor(d, n) || studioModeOwner(legacyMode)?.def
-    // 이미지 도구(12)·모바일 이미지 도구(27)는 이미지 다듬기 화면이다.
+    // 이미지 도구(12)는 이미지 다듬기 화면이다.
     if (def && !(d === 'mo' ? def.moScreens : def.screens).includes(n))
       n = d === 'mo' ? def.moScreen : def.screen
     return { n, mode: legacyMode }
@@ -312,9 +524,8 @@ const hasHelpButton = ref(false)
 // 스튜디오 홈(무엇을 만들까요? · Flex/Blocking/Turn 카드 · 프로젝트·최근 에셋)
 // 제거 (Cha 2026-12-16 승인): 헤더 스튜디오는 드롭다운만 열고 도구로 바로 간다.
 // 옛 진입 경로(딥링크·홈·가입·결제 등)가 이 화면을 가리키면 도구 화면으로 바꾼다.
-// PC·태블릿 3번, 모바일 23번(같은 화면의 모바일본) → 영상 생성 도구.
-function removedHomeTarget(d: Device, n: number): number {
-  if (d === 'mo') return n === 23 ? 6 : n
+// 3번(로그인 후 홈, 기기 공통 번호) → 영상 생성 도구.
+function removedHomeTarget(_d: Device, n: number): number {
   return n === 3 ? 13 : n
 }
 
@@ -402,13 +613,6 @@ function syncFromRoute() {
   setTimeout(() => enhanceScreen(), 7000)
 }
 
-// PC 화면 번호 → 같은 내용의 모바일 화면 번호 (data/viewer-screens.ts 제목 대응)
-const PC_TO_MO: Record<number, number> = {
-  2: 22, 3: 23, 4: 2, 5: 14, 6: 3, 7: 24, 8: 25, 9: 4, 10: 5, 11: 26, 12: 27, 13: 6, 14: 7, 15: 28,
-  16: 9, 17: 10, 18: 11, 19: 11, 20: 12, 21: 29, 22: 30, 23: 31, 24: 20, 25: 16, 26: 17, 27: 17,
-  28: 19, 29: 21, 30: 20, 31: 32, 32: 33, 33: 34, 34: 35, 35: 36, 36: 37, 37: 38, 38: 39, 39: 8,
-}
-
 function goTo(rawN: number, article: string | null = null, mode: string | null = null) {
   const legacy = legacyStudioTarget(device.value, rawN, mode)
   const n = legacy.n
@@ -430,7 +634,7 @@ function switchDevice(d: Device) {
   if (d === device.value) return
   switcherOpen.value = false
   try { sessionStorage.setItem(DEVICE_PICKED_KEY, d) } catch { /* noop */ }
-  // 스튜디오 6화면은 기기별 화면 번호가 달라 모드 기준으로 대응 화면을 찾는다.
+  // 화면 번호는 기기 공통이라 같은 번호로 이동한다.
   const owner = studioModeOwner(studioMode.value)
   const target = owner
     ? (d === 'mo' ? (owner.mode.moScreen ?? owner.def.moScreen) : (owner.mode.screen ?? owner.def.screen))
@@ -439,6 +643,7 @@ function switchDevice(d: Device) {
 }
 
 function switchLang(l: Lang) {
+  langSwitcherOpen.value = false
   if (l === lang.value) return
   void router.replace({ path: '/service', query: serviceQuery(screenN.value, device.value, l, currentArticle(), studioMode.value) })
 }
@@ -447,25 +652,13 @@ function switchLang(l: Lang) {
 // zoom은 transform과 달리 레이아웃 자체가 축소돼서 높이 보정이 필요 없고
 // sticky(모달 카드) 동작도 깨지지 않는다. 모바일 390px 프레임은 390px 뷰포트에
 // 딱 맞으므로 scale 1 유지.
-const PC_MIN_W = 1024
 function applyScale() {
-  const stage = stageRef.value
-  if (!stage) return
-  const screen = stage.querySelector<HTMLElement>('.screen')
+  // 반응형 정본 (Cha 2026-12-19): 1440 프레임을 zoom으로 축소하지 않는다.
+  // 화면 너비는 뷰포트 100%, 내부 레이아웃은 CSS 미디어쿼리로 접힌다.
+  const screen = stageRef.value?.querySelector<HTMLElement>('.screen')
   if (!screen) return
-  const avail = stage.clientWidth
-  if (!avail) return
-  // PC 화면은 태블릿 폭에서도 쓴다 (태블릿 전용 화면 없앰, Cha 2026-12-18).
-  // 1024~1440은 틀을 뷰포트 폭으로 늘여 그대로 보이고, 1024 미만은 1024 틀을 축소한다.
-  if (device.value === 'pc' && avail < FRAME_W.pc) {
-    const w = Math.max(avail, PC_MIN_W)
-    screen.style.setProperty('width', `${w}px`, 'important')
-    screen.style.setProperty('zoom', (avail / w).toFixed(4))
-    return
-  }
-  if (device.value === 'pc') screen.style.removeProperty('width')
-  const scale = Math.min(1, avail / FRAME_W[device.value])
-  screen.style.setProperty('zoom', scale.toFixed(4))
+  screen.style.removeProperty('width')
+  screen.style.setProperty('zoom', '1')
 }
 
 // 사이드바 카테고리 합병 (Cha 2026-12-16): 인물·공간 준비 → 이미지,
@@ -719,11 +912,11 @@ function resultActionBar(screen: HTMLElement) {
     b.dataset.resultAction = label
     b.addEventListener('click', (e) => {
       e.preventDefault(); e.stopPropagation()
-      if (label === '이 레퍼런스로 다음 컷') goTo(device.value === 'mo' ? 6 : 13, null, 'general')
+      if (label === '이 레퍼런스로 다음 컷') goTo(13, null, 'general')
       else if (label === '프로젝트로 보내기') openUiuxScreen(screen, 'project', 0)
       else if (label === '커뮤니티에 올리기') openUiuxScreen(screen, 'share', 0)
-      else if (label === '업스케일') goTo(device.value === 'mo' ? 9 : 16, null, 'upscale-video')
-      else if (label === '수정하기') goTo(device.value === 'mo' ? 6 : 13, null, 'general')
+      else if (label === '업스케일') goTo(16, null, 'upscale-video')
+      else if (label === '수정하기') goTo(13, null, 'general')
     })
     bar.appendChild(b)
   })
@@ -733,12 +926,20 @@ function resultActionHtml() {
   return `<div class="service-result-actions" aria-label="결과 액션">${RESULT_ACTIONS.map((label, i) => `<button type="button" class="service-result-next-btn${i === 0 ? ' is-primary' : ''}" data-result-action="${label}">${label}</button>`).join('')}</div>`
 }
 function setUnderPanelInert(screen: HTMLElement, on: boolean) {
-  ;[...screen.children].forEach((child) => {
-    const el = child as HTMLElement
+  // 셸 헤더는 패널 위에도 보이게 (Cha 2026-12-17): 모바일 화면은 헤더가
+  // 래퍼 div 안에 있어 래퍼째 숨기면 헤더까지 사라진다 (mo9·10·27).
+  // 헤더를 품은 래퍼는 헤더만 남기고 형제 요소만 숨긴다.
+  const apply = (el: HTMLElement) => {
     if (el.classList.contains('service-op-tool') || el.classList.contains('service-common-header') || el.tagName === 'HEADER') return
-    if (on) { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); el.dataset.underPanel = '1' }
-    else if (el.dataset.underPanel) { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); delete el.dataset.underPanel }
-  })
+    if (on && el.querySelector('header') && el.children.length) {
+      ;[...el.children].forEach((c) => apply(c as HTMLElement))
+      return
+    }
+    if (on) { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); el.dataset.underPanel = '1'; el.style.visibility = 'hidden' }
+    else if (el.dataset.underPanel) { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); delete el.dataset.underPanel; el.style.removeProperty('visibility') }
+    if (!on) [...el.children].forEach((c) => apply(c as HTMLElement))
+  }
+  ;[...screen.children].forEach((child) => apply(child as HTMLElement))
 }
 function openOperatingTool(screen: HTMLElement, key: string, label: string) {
   const spec = OPERATING_TOOLS[key]
@@ -1056,7 +1257,7 @@ function setupSidebar(screen: HTMLElement) {
 // 도구 화면 배치 (Cha 2026-12-16): 왼쪽=작업 패널, 오른쪽=결과.
 // 프로젝트 선행 선택은 필요 없다 (Cha 2026-12-17): 바로 생성 화면으로 들어가고,
 // 프로젝트 연결은 선택, 기본 저장은 개인 라이브러리 자동 저장이다.
-const TOOL_TITLE = /이미지 생성|영상 생성|오디오|립싱크|이미지 결과 편집/
+const TOOL_TITLE = /이미지 생성|영상 생성|오디오|립싱크/
 function setupToolLayout(screen: HTMLElement) {
   const title = screen.dataset.title || ''
   if (!TOOL_TITLE.test(title)) return
@@ -1079,6 +1280,34 @@ function setupToolLayout(screen: HTMLElement) {
     layout.classList.add('service-tool-layout')
     panel.classList.add('service-tool-panel')
     results.classList.add('service-tool-results')
+    // 전 도구 3열 통일 (Cha 확정 2026-12-19): 왼쪽 레퍼런스 / 가운데
+    // 프롬프트·견적·생성 / 오른쪽 결과. 왼쪽 메뉴 사이드바 없음(헤더 이동).
+    if (device.value !== 'mo' && !layout.querySelector('.service-tool-refcol')) {
+      const refCol = document.createElement('div')
+      refCol.className = 'service-tool-refcol'
+      const head = document.createElement('p')
+      head.className = 'service-tool-refcol-head'
+      head.textContent = '레퍼런스'
+      refCol.appendChild(head)
+      const isRefBlock = (el: HTMLElement) => {
+        if (el.querySelector('textarea, select')) return false
+        const t = (el.textContent || '').trim()
+        if (/^(모델|Seedance|Seedream|GPT Image|FLUX)/.test(t)) return false
+        return /참조 이미지|레퍼런스 입력|라이브러리에서 가져오기|@Image\d+/.test(t)
+          && !/프롬프트/.test(t.split('참조')[0].slice(-30))
+      }
+      ;[...panel.children].forEach((child) => {
+        const el = child as HTMLElement
+        if (isRefBlock(el)) refCol.appendChild(el)
+      })
+      // 패널 안쪽 한 단계 더: 참조 영역이 래퍼 안에 있으면 그 블록만 옮긴다
+      if (refCol.children.length === 1) {
+        panel.querySelectorAll<HTMLElement>(':scope > div > div').forEach((el) => {
+          if (isRefBlock(el) && !el.querySelector('textarea')) refCol.appendChild(el)
+        })
+      }
+      if (refCol.children.length > 1) layout.insertBefore(refCol, panel)
+    }
     // 오른쪽은 프로젝트 영역으로 단순하게 (Cha 2026-12-16): 생성 기록 카드 목록 제거,
     // 프로젝트 이름과 결과 썸네일만 남긴다.
     if (!results.querySelector('.service-project-area')) {
@@ -1183,6 +1412,8 @@ function applyCommonFixes(screen: HTMLElement) {
   screen.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
     const label = normalizeKey(el.textContent || '')
     if (screenN.value === 1 && /^더보기 \d+개/.test(label)) { el.remove(); return }
+    // 결과 액션(프로젝트로 보내기·커뮤니티에 올리기)과 중복, 결과 전에도 떠 있던 공유 버튼 제거
+    if (label === '커뮤니티에 공유하기') { el.remove(); return }
     if (el.closest('aside') && (label.includes('메뉴 접기') || label === '« 접기' || label === '접기')) { el.remove(); return }
     if (!el.closest('aside, header, nav') && /^(접기|접기 [▴^])$/.test(label)) el.remove()
   })
@@ -1216,7 +1447,7 @@ function applyCommonFixes(screen: HTMLElement) {
     const label = normalizeKey(el.textContent || '')
     if (/^\+ @Image\d+ 선택$/.test(label)) el.classList.add('service-ref-slot-btn')
     if (label.includes('라이브러리에서 가져오기')) el.classList.add('service-ref-import-btn')
-    if (/^(Seedream|GPT Image|Nano|Imagen|FLUX)/.test(label) && el.closest('main')) el.classList.add('service-model-btn')
+    if (/^(Seedream|GPT Image|Nano|Imagen|FLUX)/.test(label)) el.classList.add('service-model-btn')
   })
   // 모델 아래 중복 안내(참조 이미지 N장까지)는 참조 영역 제목과 겹쳐 숨긴다
   screen.querySelectorAll<HTMLElement>('p').forEach((el) => {
@@ -1252,19 +1483,20 @@ function enhanceScreen() {
   wrapFooter(screen)
   ensureFooterNav(screen)
   if (device.value === 'mo') {
-    ensureMobileHeader(screen)
     hideMobileAiDuplicates(screen)
     watchMobileHeader(screen)
   }
   // 네비게이션 통합 (Cha 2026-12-16): 가능한 항목은 상단 네비게이션에 다 넣고
   // 사이드바는 꺼내지 않는다. 모바일은 햄버거 메뉴에 같은 항목을 넣는다.
+  // 헤더는 기기 무관 공통 헤더 하나 (2026-12-19): 모바일도 화면 자체 헤더를
+  // 쓰지 않고 같은 셸 헤더의 축약 구성을 쓴다.
   removeSidebar(screen)
-  if (device.value === 'mo') { ensureMobileMenu(screen); ensureMobileQnaHeader(screen); ensureMobileAccount(screen) }
-  else buildTopNav(screen, ensureCommonHeader(screen))
+  buildTopNav(screen, ensureCommonHeader(screen))
+  ensureMobileMenu(screen) // 좁은 폭에서만 보이는 햄버거 (CSS로 표시 제어)
   foldMoreTools(screen)
   ensureLogoHome(screen)
   remapRemovedHomeLinks(screen)
-  screen.querySelectorAll<HTMLAnchorElement>('a[href$="-12"]').forEach(a => { if (/이미지 도구/.test(a.textContent || '')) a.href = a.href.replace(/-12$/, device.value === 'mo' ? '-05' : '-10') })
+  screen.querySelectorAll<HTMLAnchorElement>('a[href$="-12"]').forEach(a => { if (/이미지 도구/.test(a.textContent || '')) a.href = a.href.replace(/-12$/, '-10') })
   groupHeader(screen)
   setupToolLayout(screen)
   ensureStudioModes(screen)
@@ -1340,8 +1572,12 @@ function wrapFooter(screen: HTMLElement) {
 function tryWrapFooterTail(screen: HTMLElement, container: HTMLElement): boolean {
   const children = [...container.children] as HTMLElement[]
   const start = children.findIndex((el) => el.textContent?.includes('이용약관'))
-  if (start < 0 || start < children.length - 3) return false
+  // 화면 전체(첫 자식)가 푸터일 수는 없다. 도구 화면 래퍼(display:contents)는
+  // 헤더·본문·푸터를 다 품어 이용약관이 섞이고 높이가 0이라 푸터로 오인돼
+  // 본문이 통째로 삭제됐다 (s11 이미지 결과 편집, 2026-12-19).
+  if (start <= 0 || start < children.length - 3) return false
   const tail = children.slice(start)
+  if (tail.some((el) => el.querySelector('header, aside, [data-tool]'))) return false
   // 스크롤 영역 자체는 푸터가 아니다.
   if ((tail[0]?.className || '').includes('overflow-y-auto')) return false
   // 본문(main)을 품은 컨테이너는 푸터가 아니다: 공통 푸터가 스크롤 main 안에
@@ -1393,7 +1629,7 @@ const UIUX_TABS: Record<string, { title: string, desc: string, tabs: [string, st
     ['저장·공유', '<p class="service-uiux-line">저장 위치 <strong>프로젝트 출력물</strong> · 공유 상태 <strong>팀 공유</strong></p><button type="button" class="service-uiux-btn" data-uiux-open="share">공유하기</button>'],
   ] },
   'personal-wallet': { title: '개인 지갑', desc: '내 크레딧 사용량과 잔액만 보여요.', tabs: [
-    ['사용량·잔액', '<div class="service-wallet-grid"><div><span>남은 크레딧</span><strong>' + CREDIT_BALANCE_LABEL + '</strong></div><div><span>이번 달 사용</span><strong>✦ 18,240</strong></div></div><div class="service-uiux-bar"><i style="width:26%"></i></div><p class="service-uiux-note">이번 달 사용한 크레딧과 지금 남은 크레딧이에요.</p><button type="button" class="service-uiux-btn" data-uiux-pricing>요금제 보기</button>'],
+    ['사용량·잔액', '<div class="service-wallet-grid"><div><span>남은 크레딧</span><strong>' + CREDIT_BALANCE_LABEL + '</strong></div><div><span>이번 달 사용</span><strong>✦ 18,240</strong></div></div><div class="service-uiux-bar"><i style="width:26%"></i></div><p class="service-uiux-note">이번 달 사용한 크레딧과 지금 남은 크레딧이에요.</p><span data-verify-slot></span><button type="button" class="service-uiux-btn" data-uiux-pricing>요금제 보기</button>'],
   ] },
   'image-tools': { title: '이미지 도구', desc: '이미지 생성 안에서 캐릭터·배경 시트와 함께 골라요.', tabs: [
     ['도구', '<div class="service-uiux-grid" data-uiux-tools></div>'],
@@ -1408,12 +1644,21 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
   el.innerHTML = `<div class="service-shell-screen-inner service-uiux-inner">
     <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
     <h2>${spec.title}</h2><p class="service-shell-screen-desc">${spec.desc}</p>
-    <div class="service-uiux-tabs" role="tablist">${spec.tabs.map(([label], i) => `<button type="button" role="tab" aria-selected="${i === tab}" class="${i === tab ? 'is-on' : ''}" data-uiux-tab="${i}">${label}</button>`).join('')}</div>
+    ${spec.tabs.length > 1 ? `<div class="service-uiux-tabs" role="tablist">${spec.tabs.map(([label], i) => `<button type="button" role="tab" aria-selected="${i === tab}" class="${i === tab ? 'is-on' : ''}" data-uiux-tab="${i}">${label}</button>`).join('')}</div>` : ''}
     <div class="service-uiux-body">${spec.tabs[tab][1]}</div></div>`
+  // 인증하기는 개인 지갑 화면에만, 인증 완료 후에는 숨긴다 (Cha 2026-12-19)
+  const verifySlot = el.querySelector('[data-verify-slot]')
+  if (verifySlot) {
+    let verified = false
+    try { verified = localStorage.getItem('xconda-verified') === '1' } catch { /* 무시 */ }
+    verifySlot.innerHTML = verified
+      ? '<p class="service-uiux-note">인증 완료 · 웰컴 500 크레딧이 지급됐어요.</p>'
+      : '<p class="service-uiux-note">신규 회원은 이메일 또는 휴대폰 Verify 인증 후 웰컴 500 크레딧이 자동 지급돼요.</p><button type="button" class="service-uiux-btn" data-uiux-verify>인증하기</button>'
+  }
   const toolsHost = el.querySelector('[data-uiux-tools]')
   if (toolsHost) {
     ;[['Face Swap','face-swap'],['Expression Transformer','expression'],['ClothSwap','cloth-swap'],['Upscaler','upscale'],['CineGrade AI','cine-grade'],['Cinematic Image Blender','background-blend'],['Auto Angle Generator','auto-angle'],['SpinAngle','spin-angle'],['Arrow View','arw-view']].forEach(([label, key]) => {
-      const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<strong>${label}</strong><span>이미지 도구</span>`
+      const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<strong>${label}</strong>`
       b.addEventListener('click', () => { el.remove(); openStudioTool(screen, key, label) })
       toolsHost.appendChild(b)
     })
@@ -1425,7 +1670,11 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
     if (tabBtn) { openUiuxScreen(screen, kind, Number(tabBtn.dataset.uiuxTab)); return }
     const openBtn = t.closest<HTMLElement>('[data-uiux-open]')
     if (openBtn) { openUiuxScreen(screen, openBtn.dataset.uiuxOpen as UiuxKind); return }
-    if (t.closest('[data-uiux-pricing]')) { el.remove(); location.hash = device.value === 'mo' ? '#mo-12' : device.value === 'ta' ? '#screen-ta-20' : '#screen-20'; return }
+    if (t.closest('[data-uiux-verify]')) {
+      try { localStorage.setItem('xconda-verified', '1') } catch { /* 무시 */ }
+      openUiuxScreen(screen, kind, tab); return
+    }
+    if (t.closest('[data-uiux-pricing]')) { el.remove(); location.hash = device.value === 'mo' ? '#mo-20' : device.value === 'ta' ? '#screen-ta-20' : '#screen-20'; return }
     if (t.closest('[data-uiux-copy]')) { (t.closest('[data-uiux-copy]') as HTMLElement).textContent = '복사됨'; return }
     const chip = t.closest<HTMLElement>('.service-uiux-chips button')
     if (chip) { chip.parentElement?.querySelectorAll('button').forEach(b => b.classList.remove('is-on')); chip.classList.add('is-on') }
@@ -1465,7 +1714,7 @@ function ensureResultNextActions(screen: HTMLElement) {
     b.type = 'button'; b.className = 'service-result-next-btn'; b.textContent = label
     b.dataset.resultNext = label; b.dataset.bound = '1'
     // 업스케일은 다듬기 업스케일 영상 탭으로, 수정하기는 영상 생성으로 돌아간다.
-    b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if (tab === 1) goTo(device.value === 'mo' ? 9 : 16, null, 'upscale-video'); else goTo(device.value === 'mo' ? 6 : 13, null, 'general') })
+    b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if (tab === 1) goTo(16, null, 'upscale-video'); else goTo(13, null, 'general') })
     return b
   }
 
@@ -1474,11 +1723,11 @@ function ensureResultNextActions(screen: HTMLElement) {
     b.addEventListener('click', (e) => {
       e.preventDefault(); e.stopPropagation()
       const label = b.dataset.resultAction
-      if (label === '이 레퍼런스로 다음 컷') goTo(device.value === 'mo' ? 6 : 13, null, 'general')
+      if (label === '이 레퍼런스로 다음 컷') goTo(13, null, 'general')
       else if (label === '프로젝트로 보내기') openUiuxScreen(screen, 'project', 0)
       else if (label === '커뮤니티에 올리기') openUiuxScreen(screen, 'share', 0)
-      else if (label === '업스케일') goTo(device.value === 'mo' ? 9 : 16, null, 'upscale-video')
-      else if (label === '수정하기') goTo(device.value === 'mo' ? 6 : 13, null, 'general')
+      else if (label === '업스케일') goTo(16, null, 'upscale-video')
+      else if (label === '수정하기') goTo(13, null, 'general')
     })
   })
   screen.querySelectorAll<HTMLElement>('[data-community-upload]').forEach((b) => {
@@ -1487,7 +1736,7 @@ function ensureResultNextActions(screen: HTMLElement) {
   })
   screen.querySelectorAll<HTMLElement>('[data-result-next]').forEach((b) => {
     if (b.dataset.bound) return; b.dataset.bound = '1'
-    b.addEventListener('click', () => { if (b.dataset.resultNext === '수정하기') goTo(device.value === 'mo' ? 6 : 13, null, 'general'); else goTo(device.value === 'mo' ? 9 : 16, null, 'upscale-video') })
+    b.addEventListener('click', () => { if (b.dataset.resultNext === '수정하기') goTo(13, null, 'general'); else goTo(16, null, 'upscale-video') })
   })
 }
 function ensureUiuxEntries(screen: HTMLElement) {
@@ -1509,6 +1758,7 @@ function ensureUiuxEntries(screen: HTMLElement) {
   // 워크스페이스(45)는 화면 안 일상/관리 2묶음으로 전환 (Cha 2026-12-17), 탭 바 없음
   if ([39, 11, 8].includes(n)) uiuxActionBar(screen, [['저장 위치·공유 상태', 'result-save', 0], ['공유하기', 'share', 0]])
   if (n === 16) uiuxActionBar(screen, [['저장 위치·공유 상태', 'result-save', 0], ['공유하기', 'share', 0]])
+  // 12번은 PC·태블릿만 이미지 도구, 모바일은 요금제라 다이얼로그를 열지 않는다
   if (n === 12 && !screen.dataset.uiuxToolsOpened) { screen.dataset.uiuxToolsOpened = '1'; openUiuxScreen(screen, 'image-tools') }
   // 공유 버튼은 어디서든 공유 화면으로
   screen.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
@@ -1574,7 +1824,11 @@ function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
 // 조직 결제 비활성 표시 (결정표 12): 정책·구현 간극 해소 전까지 비활성 안내,
 // 결제 권한은 조직 소유자만. 요금·워크스페이스 화면 공통.
 function ensureOrgBillingNotice(screen: HTMLElement) {
-  if (![15, 20].includes(screenN.value)) return // 워크스페이스(45)는 결제 탭 안에서만 안내 (Cha 2026-12-17)
+  if (![15, 20].includes(screenN.value)) {
+    // 가이드 등 다른 화면에 안내 박스가 남지 않게 전 화면에서 제거 (Cha 2026-12-19)
+    document.querySelectorAll('.service-org-billing-notice').forEach(el => el.remove())
+    return
+  }
   if (screen.querySelector('.service-org-billing-notice')) return
   const mains = [...screen.querySelectorAll<HTMLElement>('main')]
   const main = mains[mains.length - 1] || screen
@@ -1595,10 +1849,12 @@ function ensureOrgBillingNotice(screen: HTMLElement) {
 // 생성 전 차감·저장 위치 한 줄 (결정표 6): 생성 버튼 위에 차감 대상·
 // 프로젝트·예상 크레딧·저장 위치를 한 줄로 보여 준다.
 function ensureDeductionLine(screen: HTMLElement) {
+  // 도구 패널 안에는 같은 안내(.service-op-quote)가 이미 있어 중복으로 넣지 않는다.
+  screen.querySelectorAll('.service-op-tool .service-deduction-line').forEach(el => el.remove())
   if (screen.querySelector('.service-deduction-line')) return
-  if ((device.value !== 'mo' && screenN.value === 22) || (device.value === 'mo' && screenN.value === 30)) return
+  if ([18, 19, 22].includes(screenN.value)) return // 프로젝트 탭(생성 기록)에 붙으면 탭이 눌린다
   const btn = [...screen.querySelectorAll<HTMLElement>('a, button')]
-    .find(el => !el.closest('.x-scrim') && /^(생성|영상 만들기|장면 만들기)/.test(normalizeKey(el.textContent || '')))
+    .find(el => !el.closest('.x-scrim, .service-op-tool') && el.getAttribute('role') !== 'tab' && /^(생성|영상 만들기|장면 만들기)/.test(normalizeKey(el.textContent || '')))
   if (!btn || !btn.parentElement) return
   const credit = normalizeKey(btn.textContent || '').match(/✦\s*([\d,]+)/)?.[1]
   const line = document.createElement('p')
@@ -1627,12 +1883,12 @@ function ensureLogoHome(screen: HTMLElement) {
 // 제거된 스튜디오 홈으로 가는 옛 링크 교체: 로고·홈은 랜딩으로,
 // 가입·결제 등 나머지 진입은 영상 생성 도구로 보낸다.
 function remapRemovedHomeLinks(screen: HTMLElement) {
-  const removedHref = device.value === 'mo' ? '#mo-23' : device.value === 'ta' ? '#screen-ta-03' : '#screen-03'
+  const removedHref = device.value === 'mo' ? '#mo-03' : device.value === 'ta' ? '#screen-ta-03' : '#screen-03'
   const prefix = device.value === 'mo' ? '#mo-' : device.value === 'ta' ? '#screen-ta-' : '#screen-'
   screen.querySelectorAll<HTMLAnchorElement>(`a[href="${removedHref}"]`).forEach((a) => {
     const label = normalizeKey(a.textContent || '')
     const isHome = !!a.querySelector('img[alt="Xconda"]') || labelsFor('홈').includes(label)
-    a.setAttribute('href', isHome ? `${prefix}01` : `${prefix}${device.value === 'mo' ? '06' : '13'}`)
+    a.setAttribute('href', isHome ? `${prefix}01` : `${prefix}13`)
   })
 }
 // 더 많은 도구 접기 (Cha 2026-12-16): 기본 접힌 상태, 전체 도구 보기를
@@ -1805,71 +2061,120 @@ function studioPanel(screen: HTMLElement, prefix: string) {
   return panel
 }
 
+// 계정 표시 (Cha 확정 2026-12-19): 썸네일은 1개만. 클릭하면 계정 전환 메뉴에서
+// 개인/조직을 바꿔 쓰고, 헤더 크레딧은 현재 선택된 계정 것만 보인다.
+type AccountKind = 'personal' | 'org'
+const ORG_CREDIT_LABEL = '✦ 60,000'
+let currentAccount: AccountKind = 'personal'
+try { if (localStorage.getItem('xconda-account') === 'org') currentAccount = 'org' } catch { /* 무시 */ }
+function accountCreditText() {
+  return currentAccount === 'org' ? `${t('조직')} ${ORG_CREDIT_LABEL}` : `${t('개인')} ${CREDIT_BALANCE_LABEL}`
+}
+function refreshAccountHeaders() {
+  document.querySelectorAll<HTMLElement>('.service-account-credit').forEach((el) => {
+    el.textContent = accountCreditText()
+    el.setAttribute('aria-label', `${accountCreditText()} 크레딧`)
+  })
+  document.querySelectorAll<HTMLButtonElement>('.service-account-thumb').forEach((btn) => {
+    btn.textContent = currentAccount === 'org' ? '큐' : 'J'
+    btn.classList.toggle('service-org-thumb', currentAccount === 'org')
+    btn.title = currentAccount === 'org' ? '조직 · 큐브베리' : '개인 계정'
+    btn.setAttribute('aria-label', '계정 전환 메뉴 열기')
+  })
+}
+function switchAccount(kind: AccountKind) {
+  currentAccount = kind
+  try { localStorage.setItem('xconda-account', kind) } catch { /* 무시 */ }
+  refreshAccountHeaders()
+  toast(kind === 'org' ? '조직 계정으로 전환했어요.' : '개인 계정으로 전환했어요.')
+}
 function accountCredit() {
   const a = document.createElement('a')
   a.href = '#'
   a.className = 'service-account-credit'
-  a.textContent = `${t('개인')} ${CREDIT_BALANCE_LABEL}`
-  a.setAttribute('aria-label', `${t('개인')} ${CREDIT_BALANCE_LABEL} 크레딧`)
+  a.textContent = accountCreditText()
+  a.setAttribute('aria-label', `${accountCreditText()} 크레딧`)
   a.addEventListener('click', (e) => {
     e.preventDefault()
     const screen = a.closest<HTMLElement>('.screen')
-    if (screen) openUiuxScreen(screen, 'personal-wallet')
+    if (screen) openUiuxScreen(screen, currentAccount === 'org' ? 'workspace' : 'personal-wallet', currentAccount === 'org' ? 2 : 0)
   })
   return a
 }
-function accountAvatar(prefix: string, kind: 'personal' | 'org' = 'personal') {
+function accountAvatar(prefix: string) {
   const wrap = document.createElement('span')
   wrap.className = 'service-account-wrap'
   const btn = document.createElement('button')
   btn.type = 'button'
-  btn.className = kind === 'org' ? 'service-account-thumb service-org-thumb' : 'service-account-thumb'
-  btn.textContent = kind === 'org' ? '큐' : 'J'
-  btn.title = kind === 'org' ? '조직 · 큐브베리' : '개인 계정'
-  btn.setAttribute('aria-label', kind === 'org' ? '조직 메뉴 열기' : '개인 계정 메뉴 열기')
+  btn.className = 'service-account-thumb' + (currentAccount === 'org' ? ' service-org-thumb' : '')
+  btn.textContent = currentAccount === 'org' ? '큐' : 'J'
+  btn.title = currentAccount === 'org' ? '조직 · 큐브베리' : '개인 계정'
+  btn.setAttribute('aria-label', '계정 전환 메뉴 열기')
   btn.setAttribute('aria-haspopup', 'true')
   btn.setAttribute('aria-expanded', 'false')
   const menu = document.createElement('nav')
   menu.className = 'service-account-menu'
-  menu.setAttribute('aria-label', kind === 'org' ? '조직 메뉴' : '개인 계정 메뉴')
+  menu.setAttribute('aria-label', '계정 전환 메뉴')
   menu.hidden = true
   const mo = prefix === '#mo-'
-  // 개인 지갑은 워크스페이스와 상관없다 (Cha 2026-12-17): 메뉴에서도 분리해
-  // 개인 지갑 전용 화면(사용량·잔액)으로 열고, Workspace는 조직 영역에 둔다.
-  // 개인·조직 썸네일 분리 (Cha 2026-12-17): 개인 메뉴와 조직 메뉴를 나눈다
-  const groups: [string, [string, string][]][] = kind === 'org'
-    ? [
-        ['조직 · 큐브베리', [['조직 지갑', `${prefix}${mo ? '13' : '45'}`], ['워크스페이스', `${prefix}${mo ? '13' : '45'}`]]],
-      ]
-    : [
-        ['내 계정', [['프로젝트', `${prefix}${mo ? '11' : '18'}`], ['개인 지갑', '#personal-wallet'], ['인증하기', `${prefix}${mo ? '13' : '45'}`], ['요금제', `${prefix}${mo ? '12' : '20'}`]]],
-        ['', [['허브', 'https://hub.xconda.ai'], ['MCP 연결 안내', `${prefix}43`], ['로그아웃', `${prefix}01`]]],
-      ]
-  groups.forEach(([group, items]) => {
-    if (group) {
-      const h = document.createElement('p')
-      h.className = 'service-account-menu-group'
-      h.textContent = t(group)
-      menu.appendChild(h)
-    }
-    items.forEach(([label, href]) => {
+  const renderMenu = () => {
+    menu.innerHTML = ''
+    const h = document.createElement('p')
+    h.className = 'service-account-menu-group'
+    h.textContent = t('계정 전환')
+    menu.appendChild(h)
+    const rows: [AccountKind, string, string][] = [
+      ['personal', 'J · 개인 계정', CREDIT_BALANCE_LABEL],
+      ['org', '큐 · 조직 · 큐브베리', ORG_CREDIT_LABEL],
+    ]
+    rows.forEach(([kind, label, credit]) => {
       const a = document.createElement('a')
-      a.href = href
-      a.textContent = t(label)
-      if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener' }
-      if (href === '#personal-wallet') {
-        a.addEventListener('click', (e) => {
-          e.preventDefault()
-          const screen = wrap.closest<HTMLElement>('.screen')
-          if (screen) openUiuxScreen(screen, 'personal-wallet')
-        })
-      }
+      a.href = '#'
+      a.textContent = `${currentAccount === kind ? '✓ ' : ''}${t(label)} · ${credit}`
+      a.setAttribute('aria-current', currentAccount === kind ? 'true' : 'false')
+      a.addEventListener('click', (e) => {
+        e.preventDefault()
+        switchAccount(kind)
+        renderMenu()
+      })
       menu.appendChild(a)
     })
-  })
+    const groups: [string, [string, string][]][] = currentAccount === 'org'
+      ? [['조직 · 큐브베리', [['워크스페이스', `${prefix}45`]]]]
+      : [
+          ['내 계정', [['프로젝트', `${prefix}18`], ['어드민 (목업)', '#admin']]],
+          ['', [['로그아웃', `${prefix}01`]]],
+        ]
+    groups.forEach(([group, items]) => {
+      if (group) {
+        const gh = document.createElement('p')
+        gh.className = 'service-account-menu-group'
+        gh.textContent = t(group)
+        menu.appendChild(gh)
+      }
+      items.forEach(([label, href]) => {
+        const a = document.createElement('a')
+        a.href = href
+        a.textContent = t(label)
+        if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener' }
+        if (href === '#admin') {
+          a.addEventListener('click', (e) => { e.preventDefault(); adminOpen.value = true })
+        }
+        if (href === '#personal-wallet') {
+          a.addEventListener('click', (e) => {
+            e.preventDefault()
+            const screen = wrap.closest<HTMLElement>('.screen')
+            if (screen) openUiuxScreen(screen, 'personal-wallet')
+          })
+        }
+        menu.appendChild(a)
+      })
+    })
+  }
+  renderMenu()
   let closeSelf = () => {}
   const setOpen = (open: boolean) => {
-    if (open) closeHeaderMenus(closeSelf)
+    if (open) { closeHeaderMenus(closeSelf); renderMenu() }
     menu.hidden = !open
     btn.setAttribute('aria-expanded', String(open))
     if (open) {
@@ -1879,11 +2184,24 @@ function accountAvatar(prefix: string, kind: 'personal' | 'org' = 'personal') {
     }
   }
   closeSelf = registerHeaderMenu(() => setOpen(false))
-  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(menu.hidden) })
-  menu.addEventListener('click', () => setOpen(false))
-  document.addEventListener('click', (e) => { if (!wrap.contains(e.target as Node)) setOpen(false) })
+  // 모바일 첫 탭이 투어 오버레이 등에 먹혀 메뉴가 안 열리던 문제: pointerdown에서 토글
+  let lastToggle = 0
+  btn.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); e.stopPropagation()
+    lastToggle = Date.now()
+    setOpen(menu.hidden)
+  })
+  btn.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation()
+    if (Date.now() - lastToggle < 500) return
+    setOpen(menu.hidden)
+  })
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target as Node) && !menu.contains(e.target as Node)) setOpen(false)
+  })
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false) })
-  wrap.append(btn, menu)
+  wrap.appendChild(btn)
+  document.body.appendChild(menu) // 헤더·화면 overflow 클리핑 방지 (모바일 메뉴 안 열림 수정)
   return wrap
 }
 // 공통 헤더 (Cha 2026-12-16 확정, 헤더 하나로 통일 2026-12-17):
@@ -1897,12 +2215,15 @@ function hideScreenHeaders(screen: HTMLElement, shellHeader: HTMLElement) {
 function ensureCommonHeader(screen: HTMLElement): HTMLElement {
   const existing = screen.querySelector<HTMLElement>(':scope > .service-common-header')
   if (existing) { hideScreenHeaders(screen, existing); return existing }
-  const prefix = device.value === 'ta' ? '#screen-ta-' : '#screen-'
+  const mo = device.value === 'mo'
+  const prefix = mo ? '#mo-' : device.value === 'ta' ? '#screen-ta-' : '#screen-'
   const header = document.createElement('header')
-  header.className = 'service-common-header service-header-nav'
+  header.className = 'service-common-header service-header-nav' + (mo ? ' service-common-header--mo' : '')
   header.dataset.grouped = '1'
+  header.dataset.device = device.value
   const logoA = document.createElement('a')
   logoA.href = `${prefix}01`
+  logoA.className = 'service-common-logo'
   logoA.setAttribute('aria-label', 'Xconda 홈')
   const logo = document.createElement('img')
   logo.src = logoUrl
@@ -1924,16 +2245,31 @@ function ensureCommonHeader(screen: HTMLElement): HTMLElement {
       apply: (v) => { switchLang(v as Lang); ko.textContent = `🌐 ${v.toUpperCase()} ▾` },
     })
   })
-  header.append(logoA, spacer, ko)
   // 로그인 상태 (Cha 2026-12-16): 랜딩(1)·로그인(2)만 비로그인, 나머지는
   // 로그인·가입 버튼 대신 크레딧과 계정 썸네일·프로필 메뉴를 보인다.
-  if (screenN.value <= 2) {
-    header.append(
-      topnavLink(t('로그인'), `${prefix}02`, 'service-common-login'),
-      topnavLink(t('가입하고 시작하기'), `${prefix}02`, 'service-common-join'),
-    )
+  // 기기별 차이는 구성 축약뿐이다 (2026-12-19 헤더 통일):
+  // PC·태블릿 = 로고 + 주 메뉴(스튜디오·가이드·허브·MCP·워크스페이스·체험하기·Q&A)
+  //             + 언어 + (로그인+가입 | 크레딧+개인/조직 아바타)
+  // 모바일     = 로고 + Q&A + 언어 + (로그인 | 개인/조직 아바타) + ≡
+  //             빠진 주 메뉴·크레딧·가입은 ≡ 메뉴 안에 같은 항목으로 있다.
+  const loggedOut = screenN.value <= 2
+  if (mo) {
+    const qna = topnavLink('Q&A', '#', 'service-mo-qna-header')
+    qna.addEventListener('click', (e) => { e.preventDefault(); openShellScreen(screen, 'qna') })
+    header.append(logoA, spacer, qna, ko)
+    // 로그인/비로그인 메뉴 개수 동일하게 (Cha 2026-12-19): 비로그인 로그인+가입 2개 = 로그인 크레딧+아바타 2개
+    if (loggedOut) header.append(topnavLink(t('로그인'), '#mo-02', 'service-common-login'), topnavLink(t('가입'), '#mo-02', 'service-common-join'))
+    else header.append(accountCredit(), accountAvatar(prefix))
   } else {
-    header.append(accountCredit(), accountAvatar(prefix), accountAvatar(prefix, 'org'))
+    header.append(logoA, spacer, ko)
+    if (loggedOut) {
+      header.append(
+        topnavLink(t('로그인'), `${prefix}02`, 'service-common-login'),
+        topnavLink(t('가입하고 시작하기'), `${prefix}02`, 'service-common-join'),
+      )
+    } else {
+      header.append(accountCredit(), accountAvatar(prefix))
+    }
   }
   screen.prepend(header)
   hideScreenHeaders(screen, header)
@@ -2007,10 +2343,10 @@ function buildTopNav(screen: HTMLElement, givenHeader?: HTMLElement) {
     topnavLink(t('허브'), 'https://hub.xconda.ai', 'service-topnav-sub'),
     topnavLink('MCP', `${prefix}43`, 'service-topnav-sub'),
     topnavLink(t('워크스페이스'), `${prefix}45`, 'service-topnav-sub'),
-    topnavLink(t('체험하기'), '#', 'service-topnav-trial'),
+    topnavLink(t('요금제'), `${prefix}20`, 'service-topnav-sub'),
     topnavLink('Q&A', '#', 'service-topnav-sub service-topnav-qna'),
   )
-  nav.querySelector('.service-topnav-trial')?.addEventListener('click', (e) => { e.preventDefault(); openShellScreen(screen, 'trial') })
+  // 체험하기는 랜딩 CTA와 중복이라 헤더에서 뺀다 (Cha 2026-12-19 메뉴 축소)
   nav.querySelector('.service-topnav-qna')?.addEventListener('click', (e) => { e.preventDefault(); openShellScreen(screen, 'qna') })
   const logo = [...header.children].find(el => el.querySelector('img[alt="Xconda"]')) as HTMLElement | undefined
   if (logo?.nextSibling) header.insertBefore(nav, logo.nextSibling)
@@ -2021,12 +2357,8 @@ function buildTopNav(screen: HTMLElement, givenHeader?: HTMLElement) {
 // 모바일 햄버거 (Cha 2026-12-16): 상단 네비와 같은 항목을 햄버거 메뉴에 넣는다.
 function ensureMobileMenu(screen: HTMLElement) {
   if (screen.querySelector('.service-mo-menu-btn')) return
-  const header = screen.querySelector<HTMLElement>('header')
+  const header = screen.querySelector<HTMLElement>(':scope > .service-common-header')
   if (!header) return
-  header.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
-    const label = normalizeKey(el.textContent || '')
-    if (label === '≡' || label === '☰' || el.getAttribute('aria-label') === '메뉴' || (!label && el.querySelector('svg'))) el.remove()
-  })
   const btn = document.createElement('button')
   btn.type = 'button'
   btn.className = 'service-mo-menu-btn'
@@ -2046,9 +2378,16 @@ function ensureMobileMenu(screen: HTMLElement) {
   }
   closeSelf = registerHeaderMenu(() => setOpen(false))
   const add = (label: string, href: string, cls = '') => panel.appendChild(topnavLink(label, href, cls))
-  // Flex Board · Blocking Board · Turn 바로가기는 모바일 메뉴에도 두지 않는다
-  // (Cha 2026-12-17). 아래 스튜디오 항목 안에서만 진입한다.
-  add(t('프로젝트'), '#mo-11', 'service-mo-menu-top')
+  const addHead = (label: string) => {
+    const h = document.createElement('p')
+    h.className = 'service-mo-menu-head'
+    h.textContent = t(label)
+    panel.appendChild(h)
+  }
+  // 그룹으로 묶고 중복 제거 (Cha 2026-12-19): Q&A는 헤더에만, 가입은 헤더에만,
+  // 프로젝트는 라이브러리(#screen-18)와 같은 화면이라 뺀다.
+  // 크레딧은 모바일 헤더에도 보이므로 햄버거에서는 뺀다 (중복 진입점 제거).
+  addHead('제작')
   // 스튜디오 6화면 (이미지 3 · 영상 3): 접기·개수·화살표 없이 단계 표기로 바로 표시한다.
   panel.appendChild(studioToolSearch(() => setOpen(false)))
   for (const head of ['이미지', '영상']) {
@@ -2058,7 +2397,7 @@ function ensureMobileMenu(screen: HTMLElement) {
     panel.appendChild(h)
     STUDIO_SCREENS.filter(def => def.head === head).forEach((def) => {
       studioMenuRows(def).forEach((row) => {
-        const a = topnavLink(row.label, `#mo-${String(row.moScreen).padStart(2, '0')}`, 'service-mo-menu-tool service-studio-menu-item')
+        const a = topnavLink(row.label, `#screen-${String(row.moScreen).padStart(2, '0')}`, 'service-mo-menu-tool service-studio-menu-item')
         a.dataset.studioScreen = def.id
         a.dataset.studioMode = row.mode
         a.addEventListener('click', (e) => {
@@ -2070,14 +2409,18 @@ function ensureMobileMenu(screen: HTMLElement) {
       })
     })
   }
-  add(t('라이브러리'), '#mo-11', 'service-mo-menu-top')
-  add(t('커뮤니티'), '#mo-30', 'service-mo-menu-top')
+  addHead('내 공간')
+  add(t('라이브러리'), '#screen-18', 'service-mo-menu-top')
+  add(t('워크스페이스'), '#screen-45', 'service-mo-menu-top')
+  addHead('둘러보기')
+  add(t('커뮤니티'), '#screen-22', 'service-mo-menu-top')
   add(t('체험하기'), '#', 'service-mo-menu-top service-mo-trial')
-  add('Q&A', '#', 'service-mo-menu-top service-mo-qna')
-  add(t('가이드'), '#mo-20', 'service-mo-menu-top')
+  add(t('가이드'), '#screen-24', 'service-mo-menu-top')
   add(t('허브'), 'https://hub.xconda.ai', 'service-mo-menu-top')
-  add('MCP', '#mo-43', 'service-mo-menu-top')
-  add(t('워크스페이스'), '#mo-13', 'service-mo-menu-top')
+  addHead('서비스')
+  add('Q&A', '#', 'service-mo-menu-top service-mo-qna')
+  add('MCP', '#screen-43', 'service-mo-menu-top')
+  add(t('요금제'), '#screen-20', 'service-mo-menu-top')
   panel.querySelector('.service-mo-trial')?.addEventListener('click', (e) => { e.preventDefault(); setOpen(false); openShellScreen(screen, 'trial') })
   panel.querySelector('.service-mo-qna')?.addEventListener('click', (e) => { e.preventDefault(); setOpen(false); openShellScreen(screen, 'qna') })
   btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(panel.hidden) })
@@ -2089,34 +2432,6 @@ function ensureMobileMenu(screen: HTMLElement) {
   screen.appendChild(panel)
 }
 
-function ensureMobileAccount(screen: HTMLElement) {
-  if (screenN.value <= 2) return
-  const header = screen.querySelector<HTMLElement>('header')
-  if (!header || header.querySelector('.service-account-thumb')) return
-  header.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
-    const label = normalizeKey(el.textContent || '')
-    if (label.startsWith('로그인') || label.startsWith('가입')) el.remove()
-  })
-  const avatar = accountAvatar('#mo-')
-  const orgAvatar = accountAvatar('#mo-', 'org')
-  const menuBtn = header.querySelector('.service-mo-menu-btn')
-  if (menuBtn) menuBtn.before(avatar, orgAvatar)
-  else header.append(avatar, orgAvatar)
-}
-// Q&A 로그인 전 공개 (Cha 2026-12-16 확정 · 허브 연동): PC·태블릿은 상단
-// 네비게이션에 항상 있고, 모바일도 햄버거 안에만 두지 않고 헤더에 보이게 둔다.
-function ensureMobileQnaHeader(screen: HTMLElement) {
-  const header = screen.querySelector<HTMLElement>('header')
-  if (!header || header.querySelector('.service-mo-qna-header')) return
-  const a = document.createElement('a')
-  a.href = '#'
-  a.textContent = 'Q&A'
-  a.className = 'service-mo-header-entry service-mo-qna-header'
-  a.addEventListener('click', (e) => { e.preventDefault(); openShellScreen(screen, 'qna') })
-  const menuBtn = header.querySelector('.service-mo-menu-btn')
-  if (menuBtn) menuBtn.before(a)
-  else header.appendChild(a)
-}
 // 공통 푸터 내비 (Cha 2026-12-16): Hub / 회사(회사 소개) /
 // 약관 및 정책(이용약관·개인정보처리방침·환불정책).
 // 화면 파일마다 넣지 않고 셸 한 곳에서 전 화면에 적용한다.
@@ -2189,14 +2504,15 @@ function ensureFooterNav(screen: HTMLElement) {
         a.href = href
         if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener' }
         a.textContent = t(label)
+        if (href === '#admin') a.addEventListener('click', (e) => { e.preventDefault(); adminOpen.value = true })
         div.appendChild(a)
       })
       return div
     }
     nav.append(
-      col('Hub', [['허브', 'https://hub.xconda.ai']]),
       col('회사', [['회사 소개', 'https://www.xconda.ai/']]),
-      col('커뮤니티', [['커뮤니티 갤러리', device.value === 'mo' ? '#mo-30' : `${prefix}22`]]),
+      col('커뮤니티', [['커뮤니티 갤러리', `${prefix}22`]]),
+      col('어드민', [['어드민 (목업)', '#admin']]),
       col('약관 및 정책', [
         ['이용약관', 'https://www.xconda.ai/legal/terms'],
         ['개인정보처리방침', 'https://www.xconda.ai/legal/privacy'],
@@ -2636,153 +2952,20 @@ function flowAction(el: HTMLElement): boolean {
   return false
 }
 
-// 모바일 헤더 보장 (Cha 2026-12-16): 워크스페이스·언어 토글은 헤더에 노출하고
-// 허브는 더보기 안에 접는다. 화면마다 헤더가 달라 셸이 공통으로
-// 넣고, 이미 헤더에 있는 항목은 중복으로 넣지 않는다. 로고·크레딧과 겹치지
-// 않게 작은 텍스트 버튼으로 두고, 제목 등 기존 요소가 줄어들게 한다.
-function ensureMobileHeader(screen: HTMLElement) {
-  // 헤더는 하나만 (Cha 2026-12-17): 보이는 첫 헤더를 셸 헤더로 쓰고
-  // 나머지 헤더 요소는 숨긴다. 블로킹보드 도구 막대는 헤더가 아니다.
-  const headers = [...screen.querySelectorAll<HTMLElement>('header, xheader')]
-    .filter(el => !el.hasAttribute('data-board-toolbar'))
-  let header = headers.find(el => el.getBoundingClientRect().height > 0 && getComputedStyle(el).display !== 'none') || headers[0]
-  headers.forEach((el) => { if (el !== header) el.style.display = 'none' })
-  if (!header) {
-    // 헤더 없는 모바일 화면(예: 5 이미지 생성)에도 공통 헤더를 만든다.
-    header = document.createElement('header')
-    header.className = 'service-mo-common-header'
-    const a = document.createElement('a')
-    a.href = '#mo-01'
-    a.setAttribute('aria-label', 'Xconda 홈')
-    const img = document.createElement('img')
-    img.src = logoUrl
-    img.alt = 'Xconda'
-    a.appendChild(img)
-    const spacer = document.createElement('span')
-    spacer.className = 'flex-1'
-    header.append(a, spacer)
-    screen.prepend(header)
-  }
-  const existing = header.querySelector('[data-service-mo-header]')
-  if (existing) {
-    // 헤더가 늦게 완성돼 원래 항목이 뒤늦게 나타나면 주입한 중복을 걷어낸다
-    const outside = [...header.querySelectorAll<HTMLElement>('a, button')]
-      .filter(el => !el.closest('[data-service-mo-header]'))
-      .map(el => normalizeKey(el.textContent || ''))
-    // 원래 허브가 뒤늦게 나타나면 주입한 허브를 걷어낸다
-    if ([...header.querySelectorAll<HTMLElement>('a, button')].some(el => !el.closest('[data-service-mo-header]') && labelsFor('허브').includes(normalizeKey(el.textContent || '')))) {
-      existing.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
-        if (labelsFor('허브').includes(normalizeKey(el.textContent || ''))) el.remove()
-      })
-    }
-    existing.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
-      const label = normalizeKey(el.textContent || '')
-      const dup = labelsFor('워크스페이스').includes(label) && labelsFor('워크스페이스').some(l => outside.includes(l))
-        || ['KO', 'EN', 'JA', 'ZH'].includes(label) && outside.some(l => ['KO', 'EN', 'JA', 'ZH'].includes(l) || l.includes('한국어'))
-      if (dup) (el.closest('.service-mo-lang-wrap') || el).remove()
-    })
-    return
-  }
-  // 로고 보장 (Cha 2026-12-16 "로고 안보여"): 모바일 하위 화면 33개는
-  // 뒤로+제목만 있어 로고가 없었다. 없으면 넣고, 너비 확보를 위해
-  // 화면 제목은 숨긴다(제목은 본문 h1에도 있다).
-  if (!header.querySelector('img[alt="Xconda"]')) {
-    const a = document.createElement('a')
-    a.href = '#mo-01'
-    a.className = 'contents'
-    const img = document.createElement('img')
-    img.src = logoUrl
-    img.alt = 'Xconda'
-    img.className = 'shrink-0'
-    a.appendChild(img)
-    const back = header.querySelector(':scope > a, :scope > button')
-    if (back?.nextSibling) header.insertBefore(a, back.nextSibling)
-    else header.prepend(a)
-    header.querySelectorAll<HTMLElement>(':scope > strong').forEach((el) => { el.style.display = 'none' })
-    header.classList.add('service-mo-logo-injected')
-  }
-  const labels = [...header.querySelectorAll<HTMLElement>('a, button')]
-    .map(el => normalizeKey(el.textContent || ''))
-  const has = (key: string) => labelsFor(key).some(l => labels.includes(l))
-  // 화면 제목이 워크스페이스/허브면 링크가 그 자리를 대신한다 (중복·너비 절약)
-  header.querySelectorAll<HTMLElement>(':scope > strong').forEach((el) => {
-    const label = normalizeKey(el.textContent || '')
-    if (labelsFor('워크스페이스').includes(label) || labelsFor('허브').includes(label)) el.style.display = 'none'
-  })
-  const group = document.createElement('span')
-  group.dataset.serviceMoHeader = '1'
-  group.className = 'service-mo-header-entries'
-  // 워크스페이스·허브 등 주 메뉴는 햄버거 메뉴로 (Cha 2026-12-16)
-  // 언어 토글: 현재 언어 코드 버튼 + KO/EN/JA/ZH 선택 메뉴.
-  // 이미 언어 선택이 있는 헤더(블로킹보드 한국어 ⌄)에는 중복으로 넣지 않는다.
-  if (labels.some(l => l.includes('한국어') || l === '언어' || ['KO', 'EN', 'JA', 'ZH'].includes(l))) {
-    placeMobileHeaderGroup(header, group)
-    return
-  }
-  const langWrap = document.createElement('span')
-  langWrap.className = 'service-mo-lang-wrap'
-  const langBtn = document.createElement('button')
-  langBtn.type = 'button'
-  langBtn.className = 'service-mo-header-entry service-mo-lang-btn'
-  langBtn.textContent = lang.value.toUpperCase()
-  langBtn.setAttribute('aria-label', `${lang.value.toUpperCase()} Language`)
-  langBtn.setAttribute('aria-haspopup', 'menu')
-  langBtn.setAttribute('aria-expanded', 'false')
-  const menu = document.createElement('span')
-  menu.className = 'service-mo-lang-menu'
-  menu.setAttribute('role', 'menu')
-  for (const l of LANGS) {
-    const opt = document.createElement('button')
-    opt.type = 'button'
-    opt.textContent = l.toUpperCase()
-    opt.className = 'service-mo-lang-opt' + (l === lang.value ? ' current' : '')
-    opt.setAttribute('role', 'menuitemradio')
-    opt.setAttribute('aria-checked', l === lang.value ? 'true' : 'false')
-    opt.addEventListener('click', (e) => {
-      e.preventDefault(); e.stopPropagation()
-      setOpen(false)
-      switchLang(l)
-    })
-    menu.appendChild(opt)
-  }
-  let closeSelf = () => {}
-  const setOpen = (open: boolean) => {
-    if (open) closeHeaderMenus(closeSelf)
-    langWrap.classList.toggle('open', open)
-    langBtn.setAttribute('aria-expanded', open ? 'true' : 'false')
-  }
-  closeSelf = registerHeaderMenu(() => setOpen(false))
-  langBtn.addEventListener('click', (e) => {
-    e.preventDefault(); e.stopPropagation()
-    setOpen(!langWrap.classList.contains('open'))
-  })
-  document.addEventListener('click', (e) => {
-    if (!langWrap.contains(e.target as Node)) setOpen(false)
-  })
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false) })
-  langWrap.append(langBtn, menu)
-  group.appendChild(langWrap)
-  placeMobileHeaderGroup(header, group)
-}
-
-function placeMobileHeaderGroup(header: HTMLElement, group: HTMLElement) {
-  const spacer = header.querySelector('.flex-1, [class*="spacer"]')
-  if (spacer?.parentElement) { spacer.parentElement.insertBefore(group, spacer.nextSibling); return }
-  if (spacer) { header.appendChild(group); return }
-  // 블로킹보드처럼 행이 여러 개인 도구 헤더는 첫 행 오른쪽에 넣는다
-  const firstRow = header.querySelector(':scope > div')
-  if (firstRow) firstRow.appendChild(group)
-  else header.appendChild(group)
-}
-
-// 비동기 화면은 헤더가 늦게 그려져 주입이 지워질 수 있다 — 그룹이 들어갈
-// 때까지만 화면 변화를 지켜본다.
+// 비동기 화면은 늦게 그려져 공통 헤더가 지워지거나 자체 헤더가 뒤늦게
+// 나타날 수 있다 — 공통 헤더가 없을 때만 다시 넣고 자체 헤더를 숨긴다.
 const moHeaderObserved = new WeakSet<HTMLElement>()
 function watchMobileHeader(screen: HTMLElement) {
-  if (screen.querySelector('[data-service-mo-header]') || moHeaderObserved.has(screen)) return
+  if (moHeaderObserved.has(screen)) return
   moHeaderObserved.add(screen)
   const observer = new MutationObserver(() => {
-    ensureMobileHeader(screen)
+    const shell = screen.querySelector<HTMLElement>(':scope > .service-common-header')
+    if (!shell) {
+      ensureCommonHeader(screen)
+      ensureMobileMenu(screen)
+    } else {
+      hideScreenHeaders(screen, shell)
+    }
     hideMobileAiDuplicates(screen)
   })
   observer.observe(screen, { childList: true, subtree: true })
@@ -2881,11 +3064,8 @@ function onServiceClick(e: MouseEvent) {
   // 화면 링크는 번호만 취해서 현재 기기 안에서 이동한다
   // (PC 화면의 #screen-13, 태블릿 화면의 #screen-ta-13 모두 13번 화면).
   const id = (a.getAttribute('href') || '').slice(1)
-  const rawN = parseScreenId(id)
-  if (!rawN) return // 화면 이동이 아닌 앵커는 네이티브 동작 유지
-  // 모바일은 화면 번호 체계가 PC와 다르다. 공용 부품이 PC 번호(#screen-N)로 적은
-  // 링크는 같은 내용의 모바일 화면으로 옮긴다 (Cha 2026-12-18 "PC 기준으로 모바일이 맞춰라").
-  const parsedN = device.value === 'mo' && !id.startsWith('mo-') ? (PC_TO_MO[rawN] ?? rawN) : rawN
+  const parsedN = parseScreenId(id)
+  if (!parsedN) return // 화면 이동이 아닌 앵커는 네이티브 동작 유지
   const n = removedHomeTarget(device.value, parsedN)
   e.preventDefault()
   if (n === screenN.value) {
@@ -3071,10 +3251,10 @@ function plainButtonAction(btn: HTMLElement): boolean {
     })
   }
   if (labelIs(label, '텍스트로 영상 만들기', '이미지로 영상 만들기')) {
-    return done(() => goTo(device.value === 'mo' ? 6 : 13))
+    return done(() => goTo(13))
   }
-  if (labelHas(label, '영상 한 컷 만들기')) return done(() => goTo(device.value === 'mo' ? 6 : 13))
-  if (labelIs(label, '오디오')) return done(() => goTo(device.value === 'mo' ? 9 : 16, null, 'lipsync'))
+  if (labelHas(label, '영상 한 컷 만들기')) return done(() => goTo(13))
+  if (labelIs(label, '오디오')) return done(() => goTo(16, null, 'lipsync'))
   if (labelIs(label, '그리드 보기')) {
     return done(() => {
       btn.classList.toggle('service-selected')
@@ -3272,10 +3452,7 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
         ta.dispatchEvent(new Event('input', { bubbles: true }))
         ta.focus()
       }
-      // 그 기록에 쓴 참조 이미지도 참조 칸에 다시 채운다 (허PD 요청 2026-12-18)
-      const scope = (stageRef.value?.querySelector('.screen') as HTMLElement | null) ?? null
-      const filledN = scope ? fillRefSlots(scope, imagesIn(cardOf(btn))) : 0
-      toast.success(t(filledN ? '프롬프트와 참조를 가져왔어요' : '프롬프트를 가져왔어요'))
+      toast.success(t('프롬프트와 참조를 가져왔어요'))
     })
   }
   // AI 다듬기류: 같은 AI 패널을 연다.
@@ -3358,7 +3535,7 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
   }
   // 사용법 따라 하기: 가이드 영상으로
   if (labelHas(label, '사용법 따라 하기')) {
-    return done(() => { if (guideSlug.value) openGuide(guideSlug.value); else goTo(device.value === 'mo' ? 20 : 24) })
+    return done(() => { if (guideSlug.value) openGuide(guideSlug.value); else goTo(24) })
   }
   // 토글류
   if (labelIs(label, '끝나면 알림')) return done(() => togglePressed(btn, '끝나면 알려드릴게요', '알림을 껐어요'))
@@ -3568,16 +3745,11 @@ useEventListener('keydown', (e: KeyboardEvent) => {
 watch(() => route.query, () => syncFromRoute())
 
 // 패널이 열리면 내부 문구(동적 문자열 포함)에도 언어를 적용한다.
-watch(sidePanelOpen, (open) => { if (open) nextTick(() => void applyLang()) })
+watch(sidePanelOpen, (open) => { if (open) nextTick(() => void applyLang()); scheduleFabAvoidance() })
 
 let stageObserver: MutationObserver | null = null
-let stopRefClipboard: (() => void) | null = null
 onMounted(() => {
   mounted.value = true
-  stopRefClipboard = installReferenceClipboard({
-    root: () => stageRef.value?.querySelector<HTMLElement>('.screen'),
-    notify: (msg) => toast(t(msg)),
-  })
   syncFromRoute()
   // 비동기 화면(블로킹보드 등)은 헤더가 늦게 떠서 보강 시점을 놓칠 수 있다.
   // 셸 헤더가 사라졌을 때만 다시 보강한다 (전 기기, 헤더 하나 보장).
@@ -3592,13 +3764,57 @@ onMounted(() => {
     })
     stageObserver.observe(stageRef.value, { childList: true, subtree: true })
   }
+  // 플로팅 버튼: 저장된 위치 복원 + 패널·모달 등장 감시 + 화면 크기 변화 시 경계 안으로
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAB_POS_KEY) || 'null')
+    if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+      // 저장 위치가 화면 가운데면 탭을 가리므로 초기화해 기본 위치(오른쪽 아래)로 (Cha 2026-12-19)
+      const cx = saved.left + 42
+      const cy = saved.top + 42
+      const inCenter = cx > window.innerWidth * 0.25 && cx < window.innerWidth * 0.75
+        && cy > window.innerHeight * 0.25 && cy < window.innerHeight * 0.75
+      if (inCenter) localStorage.removeItem(FAB_POS_KEY)
+      else fabPos.value = clampFabPos(saved.left, saved.top)
+    }
+  } catch { /* 무시 */ }
+  // 영상 재생 여부를 직접 확인해 포스터 위에 얹을지 정한다 (@playing이 안 오는 환경 대비)
+  setInterval(() => {
+    const v = aiFabRef.value?.querySelector('video')
+    logoMotionPlaying.value = !!v && v.readyState >= 2 && !v.paused
+  }, 600)
+  const applyFabAppearance = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem('xconda-fab-appearance') || 'null')
+      if (v) {
+        document.documentElement.style.setProperty('--fab-opacity', String(v.opacity ?? 0.7))
+        document.documentElement.style.setProperty('--fab-scale', String(v.scale ?? 1))
+      }
+    } catch { /* 무시 */ }
+  }
+  applyFabAppearance()
+  window.addEventListener('xconda-fab-appearance', applyFabAppearance)
+  window.addEventListener('xconda-float-count', ((e: CustomEvent<number>) => {
+    fabExpanded.value = e.detail > 0
+  }) as EventListener)
+  fabObserver = new MutationObserver(scheduleFabAvoidance)
+  fabObserver.observe(document.body, { childList: true, subtree: true })
+  window.addEventListener('resize', () => {
+    if (fabPos.value) fabPos.value = clampFabPos(fabPos.value.left, fabPos.value.top)
+    scheduleFabAvoidance()
+    // 폭이 바뀌면 기기·헤더를 폭 기준으로 다시 고정한다 (Cha 2026-12-19)
+    const resolved = resolveDevice(device.value)
+    if (resolved !== device.value) {
+      device.value = resolved
+      void router.replace({ path: '/service', query: serviceQuery(screenN.value, resolved, lang.value, currentArticle(), studioMode.value) })
+    }
+  })
 })
 
 onUnmounted(() => {
   if (canonicalizeTimer) { clearTimeout(canonicalizeTimer); canonicalizeTimer = null }
   stopLangObserver()
   stageObserver?.disconnect()
-  stopRefClipboard?.()
+  fabObserver?.disconnect()
 })
 </script>
 

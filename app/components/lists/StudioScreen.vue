@@ -41,14 +41,14 @@ const moStartRows = [
     "tour": "studio-blocking"
   },
   {
-    "href": "#mo-04",
+    "href": "#mo-09",
     "img": moStartThumb3,
     "alt": "공간 썸네일",
     "title": "공간부터 · Turn",
     "description": "사진 한 장으로 360° 세트"
   },
   {
-    "href": "#mo-24",
+    "href": "#mo-07",
     "img": moStartThumb4,
     "alt": "인물 썸네일",
     "title": "인물부터 · 캐릭터 시트",
@@ -56,7 +56,7 @@ const moStartRows = [
     "badge": "차기"
   },
   {
-    "href": "#mo-06",
+    "href": "#mo-13",
     "img": moStartThumb5,
     "alt": "한 컷 썸네일",
     "title": "바로 한 컷 → 영상 생성",
@@ -75,7 +75,6 @@ const moStartRows = [
     <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">영상 ▾</XButton>
     <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">오디오</XButton>
     <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">커뮤니티</XButton>
-    <XButton variant="outline" as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</XButton>
     <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</XButton>
     <XButton as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">요금</XButton>
@@ -142,7 +141,6 @@ const moStartRows = [
   <template v-else-if="device === 'ta'">
   <XHeader device="ta" variant="plain" class="flex h-[56px] items-center gap-2 border-b border-(--x-border) px-[32px]">
     <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
-    <XButton variant="outline" as="a" href="#screen-ta-13" class="h-10 shrink-0 whitespace-nowrap border border-(--x-brand)/60 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <details class="relative shrink-0"><summary class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) text-[14px] text-(--x-text)"><Menu :size="14" /></summary><div class="absolute right-0 top-[40px] z-20 w-[280px] rounded-md border border-(--x-border) bg-(--x-card) p-2 shadow-xl"><XButton as="a" href="#screen-ta-06" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">스튜디오 ▾</XButton><XButton as="a" href="#screen-ta-10" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">이미지 ▾</XButton><XButton as="a" href="#screen-ta-13" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">영상 ▾</XButton><XButton as="a" href="#screen-ta-17" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">오디오</XButton><XButton as="a" href="#screen-ta-22" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">커뮤니티</XButton><XButton as="a" href="#screen-ta-45" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">Workspace</XButton><XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">Hub</XButton><XButton as="a" href="#screen-ta-20" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">요금</XButton><XButton as="a" href="#screen-ta-43" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">MCP</XButton>
     <XButton as="a" href="#screen-ta-46" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">이용 신청</XButton><XButton as="a" href="#screen-ta-04" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)"><Compass :size="15" aria-hidden="true" class="shrink-0" />페이지 네비게이션</XButton><XButton as="a" href="#screen-ta-06" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</XButton><div class="flex items-center justify-between px-2 py-1.5"><span class="text-[13px]">프로젝트</span><span class="text-[12px] text-(--x-text-3)">29</span></div><XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">새 소식</XButton></div></details>
     <div class="flex-1" />
@@ -207,28 +205,28 @@ const moStartRows = [
 <XButton as="a" href="#mo-01" variant="outline" aria-label="뒤로" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><ArrowLeft :size="15" /></XButton>
 <strong class="ml-2 whitespace-nowrap text-[14px]">스튜디오</strong>
 <span class="flex-1" />
-<XButton as="a" href="#mo-31" variant="outline" aria-label="사용법" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><GraduationCap :size="18" aria-hidden="true" /></XButton>
+<XButton as="a" href="#mo-23" variant="outline" aria-label="사용법" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><GraduationCap :size="18" aria-hidden="true" /></XButton>
 <XChip class="px-2.5 py-1.5 text-[13px] text-(--x-text)"><XCreditBadge variant="balance" /></XChip>
 </XHeader>
 <main class="x-page-mo pb-10 pt-6">
 <div class="mb-1 flex items-center justify-between gap-2"><p class="x-eyebrow">한 편을 처음부터 끝까지</p><button type="button" data-studio-tour-replay class="flex h-11 shrink-0 items-center rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-[12px] font-semibold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">스튜디오 둘러보기</button></div>
 <h1 data-tour="studio-start" class="x-h1 mb-5">어떻게 시작할까요?</h1>
 <p class="mb-4 text-[13px] leading-relaxed text-(--x-text-2)">아래 네 단계를 따라가면 영상 생성까지 끝나요.</p>
-<XStartFlow generate-href="#mo-06" class="mb-6" />
+<XStartFlow generate-href="#mo-13" class="mb-6" />
 <p class="mb-3 text-[13px] font-semibold">직접 도구로 시작하기</p>
 <BlocksThumbnailRowList :items="moStartRows" />
 <div class="mb-[24px] mt-5 flex items-center justify-between">
 <h2 data-tour="studio-projects" class="x-h3">내 프로젝트</h2>
-<XButton as="a" href="#mo-11" class="h-10 w-[101px] shrink-0 justify-center whitespace-nowrap px-0 font-bold">+ 새 프로젝트</XButton>
+<XButton as="a" href="#mo-18" class="h-10 w-[101px] shrink-0 justify-center whitespace-nowrap px-0 font-bold">+ 새 프로젝트</XButton>
 </div>
 <p class="m-0 text-sm leading-7 text-(--x-text-soft)">아직 프로젝트가 없어요.<br>[+ 새 프로젝트]로 이름과 에피소드 수만 정하면 폴더와 파일 이름이 자동으로 만들어져요.</p>
 </main>
 <nav class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 py-[8px]">
-<XButton as="a" href="#mo-03" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><House :size="12" /><span>스튜디오</span></XButton>
-<XButton as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><ImageIcon :size="12" /><span>이미지</span></XButton>
-<XButton as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
-<XButton as="a" href="#mo-11" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
-<XButton as="a" href="#mo-14" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
+<XButton as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><House :size="12" /><span>스튜디오</span></XButton>
+<XButton as="a" href="#mo-10" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><ImageIcon :size="12" /><span>이미지</span></XButton>
+<XButton as="a" href="#mo-13" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
+<XButton as="a" href="#mo-18" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
+<XButton as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
 </nav>
 </div>
   </template>

@@ -5,10 +5,10 @@ import { Ellipsis, Folder, House, Image as ImageIcon, Play } from '@lucide/vue'
 
 <template>
   <nav class="mcp-bottomnav" aria-label="하단 메뉴">
-    <a href="#mo-03"><House :size="20" aria-hidden="true" /><span>스튜디오</span></a>
-    <a href="#mo-10"><ImageIcon :size="20" aria-hidden="true" /><span>이미지</span></a>
-    <a href="#mo-13"><Play :size="20" aria-hidden="true" /><span>영상</span></a>
-    <a href="#mo-18"><Folder :size="20" aria-hidden="true" /><span>프로젝트</span></a>
+    <a href="#mo-06"><House :size="20" aria-hidden="true" /><span>스튜디오</span></a>
+    <a href="#mo-17"><ImageIcon :size="20" aria-hidden="true" /><span>이미지</span></a>
+    <a href="#mo-19"><Play :size="20" aria-hidden="true" /><span>영상</span></a>
+    <a href="#mo-30"><Folder :size="20" aria-hidden="true" /><span>프로젝트</span></a>
     <a href="#mo-43" aria-current="page" class="on"><Ellipsis :size="20" aria-hidden="true" /><span>더보기</span></a>
   </nav>
 </template>

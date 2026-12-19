@@ -72,13 +72,13 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
 .mcp-mo-title { font-size: 16px; font-weight: 800; margin-left: 4px; white-space: nowrap; }
 .mcp-spacer { flex: 1; }
 .mcp-lang { flex-shrink: 0;
-  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 12px;
+  display: inline-flex; align-items: center; gap: var(--x-space-6); min-height: 44px; padding: 0 12px;
   border: 1px solid var(--x-border); border-radius: var(--x-radius-md); background: transparent;
   color: var(--x-text); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap;
 }
 .mcp-lang:hover { border-color: var(--x-border-strong); }
 .mcp-credit { flex-shrink: 0;
-  display: inline-flex; align-items: center; gap: 3px; min-height: 44px; padding: 0 12px;
+  display: inline-flex; align-items: center; gap: var(--x-space-4); min-height: 44px; padding: 0 12px;
   border: 1px solid var(--x-brand); border-radius: var(--x-radius-pill); background: var(--x-brand);
   color: var(--x-on-brand); font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
 }
@@ -96,5 +96,5 @@ const href = (n: number) => `${prefix.value}${String(n).padStart(2, '0')}`
 </style>
 
 <style scoped>
-@media (max-width: 480px) { .mcp-topbar { padding: 6px 10px; gap: 2px; } .mcp-credit { flex-shrink: 0; padding: 0 9px; } }
+@media (max-width: 480px) { .mcp-topbar { padding: 6px 10px; gap: 2px; } .mcp-credit { flex-shrink: 0; padding: 0 var(--x-space-8); } }
 </style>

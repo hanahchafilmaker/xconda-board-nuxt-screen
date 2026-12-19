@@ -32,8 +32,8 @@ function walk(dir, exts, out = []) {
 const rel = (p) => relative(root, p)
 const lineOf = (text, index) => text.slice(0, index).split('\n').length
 
-// ── 1. 화면 파일: pc/mo × 01~46 = 92 (태블릿은 PC 화면 공유) ─────────────────────────────
-const DEVICES = ['pc', 'mo']
+// ── 1. 화면 파일: pc/ta/mo × 01~46 = 138 ─────────────────────────────
+const DEVICES = ['pc', 'ta', 'mo']
 const SCREEN_COUNT = 46
 const screenDir = join(root, 'app/components/viewer-1208')
 const screenFiles = existsSync(screenDir)
@@ -49,11 +49,11 @@ for (const device of DEVICES) {
   }
 }
 for (const f of screenFiles) {
-  if (!/^(pc|mo)-(0[1-9]|[1-3]\d|4[0-6])\.vue$/.test(f)) {
-    errors.push(`규칙 밖 화면 파일: app/components/viewer-1208/${f} (pc/mo-01~46만 허용)`)
+  if (!/^(pc|ta|mo)-(0[1-9]|[1-3]\d|4[0-6])\.vue$/.test(f)) {
+    errors.push(`규칙 밖 화면 파일: app/components/viewer-1208/${f} (pc/ta/mo-01~46만 허용)`)
   }
 }
-notes.push(`화면 파일 ${screenFiles.length}개 (기대 ${DEVICES.length * SCREEN_COUNT}개 = 46×2)`)
+notes.push(`화면 파일 ${screenFiles.length}개 (기대 ${DEVICES.length * SCREEN_COUNT}개 = 46×3)`)
 
 // ── 2. 레지스트리(app/data/viewer-screens.ts) 정합 ───────────────────
 const registryPath = join(root, 'app/data/viewer-screens.ts')
@@ -83,8 +83,8 @@ if (!existsSync(registryPath)) {
   if (!block) {
     errors.push('레지스트리에서 screenDefs 기준 목록을 찾지 못함')
   } else {
-    const entries = [...block.matchAll(/\{\s*n:\s*(\d+),\s*title:\s*"([^"]*)"(?:,\s*moTitle:\s*"([^"]*)")?,\s*pc:\s*(\w+),\s*mo:\s*(\w+)\s*\}/g)]
-      .map((m) => ({ n: Number(m[1]), title: m[2], moTitle: m[3], pc: m[4], mo: m[5] }))
+    const entries = [...block.matchAll(/\{\s*n:\s*(\d+),\s*title:\s*"([^"]*)"(?:,\s*moTitle:\s*"([^"]*)")?,\s*pc:\s*(\w+),\s*ta:\s*(\w+),\s*mo:\s*(\w+)\s*\}/g)]
+      .map((m) => ({ n: Number(m[1]), title: m[2], moTitle: m[3], pc: m[4], ta: m[5], mo: m[6] }))
     if (entries.length !== SCREEN_COUNT) {
       errors.push(`screenDefs 항목 ${entries.length}개 (기대 ${SCREEN_COUNT}개)`)
     }
@@ -92,7 +92,7 @@ if (!existsSync(registryPath)) {
       if (entry.n !== i + 1) errors.push(`screenDefs ${i + 1}번째 항목의 n이 ${entry.n} (순서 어긋남)`)
       if (!entry.title.trim()) errors.push(`screenDefs n=${entry.n} 제목이 비어 있음`)
       const pad = String(entry.n).padStart(2, '0')
-      if (entry.pc !== `Pc${pad}` || entry.mo !== `Mo${pad}`) {
+      if (entry.pc !== `Pc${pad}` || entry.ta !== `Ta${pad}` || entry.mo !== `Mo${pad}`) {
         errors.push(`screenDefs n=${entry.n} 기기 컴포넌트 불일치: ${entry.pc}/${entry.ta}/${entry.mo}`)
       }
     })

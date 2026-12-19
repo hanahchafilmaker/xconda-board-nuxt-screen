@@ -29,31 +29,45 @@
               <span class="vibe-conn"><i class="vibe-dot" />에이전트 연결됨</span>
             </div>
             <div class="vibe-head-btns">
-              <button type="button" class="vibe-mini" @click="resetPanel">새 작업</button>
+              <button type="button" class="vibe-mini" :aria-expanded="listOpen" @click="listOpen = !listOpen">대화 목록</button>
+              <button type="button" class="vibe-mini" @click="newConversation">새 대화</button>
+              <button type="button" class="vibe-mini" :aria-expanded="settingsOpen" @click="settingsOpen = true">설정</button>
               <button type="button" class="vibe-mini vibe-mini-icon" aria-label="패널 닫기" @click="$emit('close')"><X :size="15" /></button>
             </div>
           </div>
 
-          <!-- 하나의 입구, 두 모드: 질문(챗봇)과 제작(에이전트)을 같은 패널에서 전환한다.
-               전환해도 대화 맥락은 그대로 이어진다. -->
-          <div class="vibe-modebar">
-            <div class="vibe-mode" role="radiogroup" aria-label="AI 모드">
-              <button
-                type="button"
-                role="radio"
-                :aria-checked="mode === 'question'"
-                :class="{ active: mode === 'question' }"
-                @click="setMode('question')"
-              >질문</button>
-              <button
-                type="button"
-                role="radio"
-                :aria-checked="mode === 'create'"
-                :class="{ active: mode === 'create' }"
-                @click="setMode('create')"
-              >제작</button>
+          <!-- 플로팅 버튼 설정 모달: 헤더 설정 버튼으로 열고, 투명도·크기 조절 (Cha 2026-12-19) -->
+          <div v-if="settingsOpen" class="vibe-settings-backdrop" @click.self="settingsOpen = false">
+            <div class="vibe-settings-modal" role="dialog" aria-modal="true" aria-label="플로팅 버튼 설정">
+              <div class="vibe-settings-head">
+                <strong>설정</strong>
+                <button type="button" class="vibe-mini vibe-mini-icon" aria-label="설정 닫기" @click="settingsOpen = false"><X :size="15" /></button>
+              </div>
+              <div class="vibe-fab-settings">
+                <label>버튼 투명도
+                  <input type="range" min="30" max="100" step="5" :value="fabOpacityPct" aria-label="플로팅 버튼 투명도" @input="setFabAppearance('opacity', $event)" />
+                  <span>{{ fabOpacityPct }}%</span>
+                </label>
+                <label>버튼 크기
+                  <input type="range" min="60" max="130" step="5" :value="fabScalePct" aria-label="플로팅 버튼 크기" @input="setFabAppearance('scale', $event)" />
+                  <span>{{ fabScalePct }}%</span>
+                </label>
+              </div>
             </div>
-            <p class="vibe-mode-note">{{ mode === 'question' ? '크레딧 차감 없음' : '계획·견적 먼저 확인' }}</p>
+          </div>
+
+          <!-- 사이드 패널은 제작 전용 (Cha 확정 2026-12-19): 질문은 X 버튼 길게 누르기 -->
+          <div class="vibe-modebar"><p class="vibe-mode-note">제작 전용 · 계획·견적 먼저 확인 · 질문은 X 버튼을 길게 누르세요</p></div>
+
+          <!-- 대화 목록: 제목 자동 생성·최근 시간·상태. 눌러 전환, 떼어내면 플로팅 창 -->
+          <div v-if="listOpen" class="vibe-conv-list" aria-label="대화 목록">
+            <button v-for="c in sortedConversations" :key="c.id" type="button" class="vibe-conv-row" :class="{ active: c.id === activeId }" @click="loadConversation(c.id)">
+              <span class="vibe-conv-main">
+                <strong>{{ c.title }}</strong>
+                <small>{{ convTime(c.updatedAt) }} · {{ c.status }}{{ detached.some(w => w.id === c.id) ? ' · 플로팅 창' : '' }}</small>
+              </span>
+            </button>
+            <button type="button" class="vibe-conv-new" @click="newConversation">+ 새 대화</button>
           </div>
 
           <div ref="bodyRef" class="vibe-body">
@@ -106,7 +120,7 @@
 
             <!-- 예시 칩: 제작 요청 / 질문 분기 -->
             <div v-if="stage === 'idle'" class="vibe-examples">
-              <template v-if="mode === 'create'">
+              <template>
               <p class="vibe-examples-label">제작 요청 예시</p>
               <div class="vibe-suggest">
                 <button type="button" class="vibe-sug" @click="submitRequest(CREATE_EXAMPLES[0])">
@@ -114,17 +128,6 @@
                 </button>
                 <button type="button" class="vibe-sug" @click="submitRequest(CREATE_EXAMPLES[1])">
                   <strong>컷 3개로 나눠 스토리보드 만들기</strong><span>현재 장면을 기준으로 구도를 먼저 잡아요</span>
-                </button>
-              </div>
-              </template>
-              <template v-else>
-              <p class="vibe-examples-label">질문 예시</p>
-              <div class="vibe-suggest">
-                <button type="button" class="vibe-sug vibe-sug-q" @click="submitRequest(QUESTION_EXAMPLES[0])">
-                  <strong>Seedance 2.5로 10초 만들면 크레딧 얼마예요?</strong><span>답변만 하고 생성은 시작하지 않아요</span>
-                </button>
-                <button type="button" class="vibe-sug vibe-sug-q" @click="submitRequest(QUESTION_EXAMPLES[1])">
-                  <strong>실패하면 크레딧은 어떻게 돼요?</strong><span>환불 정책을 알려드려요</span>
                 </button>
               </div>
               </template>
@@ -373,13 +376,7 @@
           </div>
 
           <div class="vibe-composer">
-            <!-- 레퍼런스 첨부: 라이브러리 / 파일 올리기 두 경로를 버튼으로 명시 -->
-            <div class="vibe-attach-row">
-              <span class="vibe-attach-label">레퍼런스 첨부</span>
-              <button type="button" class="vibe-attach-btn" @click="openLibrarySheet"><FolderOpen :size="15" /><span>라이브러리에서 가져오기</span></button>
-              <button type="button" class="vibe-attach-btn" @click="fileInputRef?.click()"><Upload :size="15" /><span>파일 올리기</span></button>
-              <input ref="fileInputRef" type="file" accept="image/*,video/*" multiple class="vibe-file-input" aria-label="파일 올리기" @change="onFilesPicked" />
-            </div>
+            <input ref="fileInputRef" type="file" accept="image/*,video/*" multiple class="vibe-file-input" aria-label="파일 올리기" @change="onFilesPicked" />
             <!-- 첨부된 레퍼런스 칩: 순번(@Image1)·이름·순서 이동·삭제 -->
             <div v-if="attachedRefs.length" class="vibe-ref-chips" aria-label="첨부한 레퍼런스">
               <div v-for="(r, i) in attachedRefs" :key="r.id" class="vibe-ref-chip">
@@ -396,7 +393,11 @@
                 </span>
               </div>
             </div>
+            <!-- 하단 축소 (Cha 2026-12-19): 레퍼런스·소스·명령·모델을 입력창 위
+                 작은 아이콘 한 줄로. 기능 삭제 아님, 배치 축소. -->
             <div class="vibe-promptbar">
+              <button type="button" class="vibe-prompt-btn" aria-label="레퍼런스 첨부: 라이브러리에서 가져오기" title="라이브러리에서 가져오기" @click="openLibrarySheet"><FolderOpen :size="15" /><span>라이브러리</span></button>
+              <button type="button" class="vibe-prompt-btn" aria-label="레퍼런스 첨부: 파일 올리기" title="파일 올리기" @click="fileInputRef?.click()"><Upload :size="15" /><span>파일</span></button>
               <button type="button" class="vibe-prompt-btn" aria-label="라이브러리 소스 첨부" @click="openLibrarySheet"><AtSign :size="15" /><span>소스</span></button>
               <button type="button" class="vibe-prompt-btn" aria-label="명령 열기" :aria-expanded="commandOpen" @click="commandOpen = !commandOpen"><Slash :size="15" /><span>명령</span></button>
               <label class="vibe-model-picker">
@@ -471,6 +472,29 @@
       </DrawerContent>
     </DrawerPortal>
   </DrawerRoot>
+
+  <!-- 떼어낸 플로팅 대화창: 드래그 이동, 닫으면 목록으로 복귀(삭제 아님) -->
+  <section
+    v-for="w in detached" :key="w.id" class="vibe-float-win"
+    :style="{ left: w.left + 'px', top: w.top + 'px', zIndex: w.z, '--q-from-w': (w.fromW ?? 84) + 'px', '--q-from-h': (w.fromH ?? 84) + 'px' }"
+    :class="{ 'vibe-float-question': w.kind === 'question', 'is-closing': w.closing }"
+    :aria-label="w.kind === 'question' ? '질문 대화창 (크레딧 차감 없음)' : `플로팅 대화: ${convById(w.id)?.title}`"
+    @pointerdown="bringToFront(w)"
+  >
+    <header class="vibe-float-head" @pointerdown="startWinDrag(w, $event)">
+      <strong>{{ convById(w.id)?.title }}</strong>
+      <span class="vibe-float-status">{{ w.kind === 'question' ? '질문 · 크레딧 차감 없음' : convById(w.id)?.status }}</span>
+      <button type="button" class="vibe-mini vibe-mini-icon" aria-label="창 닫기 (대화 목록으로 복귀)" @click="closeFloatWin(w.id)"><X :size="14" /></button>
+    </header>
+    <div class="vibe-float-body" :data-win-id="w.id">
+      <div v-for="(m, i) in (w.kind === 'question' ? (convById(w.id)?.messages ?? []).slice(-3) : convById(w.id)?.messages ?? [])" :key="i" class="vibe-msg" :class="m.role"><p>{{ m.text }}</p></div>
+      <p v-if="!(convById(w.id)?.messages.length)" class="vibe-float-empty">아직 대화가 없어요. 아래에 입력해 보세요.</p>
+    </div>
+    <form class="vibe-float-form" @submit.prevent="sendFloatMessage(w)">
+      <input v-model="w.draft" type="text" placeholder="궁금한 점을 물어보세요" aria-label="플로팅 대화 입력">
+      <button type="submit">보내기</button>
+    </form>
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -496,7 +520,24 @@ const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 
 const portalHost = ref<HTMLElement | null>(null)
 const portalReady = ref(false)
-onMounted(() => { portalReady.value = true })
+onMounted(() => {
+  portalReady.value = true
+  window.addEventListener('xconda-fab-expand', onFabExpand as EventListener)
+})
+onUnmounted(() => window.removeEventListener('xconda-fab-expand', onFabExpand as EventListener))
+function onFabExpand(e: CustomEvent<{ left: number, top: number, width?: number, height?: number }>) {
+  // 길게 누르기: 질문 전용 대화창으로 확장 (크레딧 차감 없음)
+  let q = conversations.value.find(c => c.mode === 'question')
+  if (!q) {
+    q = makeConversation()
+    q.mode = 'question'
+    q.title = '질문'
+    conversations.value.push(q)
+  }
+  if (detached.value.some(w => w.id === q!.id)) return
+  if (detached.value.length >= 3) { toast('플로팅 창은 최대 3개까지예요. 기존 창을 닫아 주세요.'); return }
+  detachConversation(q.id, e.detail, 'question')
+}
 
 function onOpenChange(next: boolean) {
   if (!next) emit('close')
@@ -546,7 +587,7 @@ function runCommand(id: string) {
   if (id === 'video') submitRequest(CREATE_EXAMPLES[0])
   else if (id === 'storyboard') submitRequest(CREATE_EXAMPLES[1])
   else if (id === 'prompt') submitRequest(CREATE_EXAMPLES[2])
-  else if (id === 'question') { setMode('question'); inputRef.value?.focus() }
+  else if (id === 'question') { toast('질문은 X 버튼을 길게 눌러 주세요. 크레딧 차감 없이 답해요.') }
   else if (id === 'reference') openLibrarySheet()
 }
 // 답변 스트리밍: 글자를 조금씩 채우고 끝나면 후속 제안 칩을 띄운다.
@@ -719,13 +760,218 @@ function resetPanel() {
   refGenCredit.value = 0
 }
 
+// ---- 대화 목록·전환·플로팅 창 (Cha 확정 2026-12-19) ----
+// 대화마다 맥락(메시지·단계·도구·레퍼런스)을 분리해 보관하고, 제목은 첫 요청으로 자동 생성.
+// 떼어낸 창은 PC 동시 3개·모바일 1개, 닫으면 삭제가 아니라 목록으로 복귀한다.
+interface Conversation {
+  id: number; title: string; updatedAt: number; status: string
+  messages: Message[]; stage: Stage; mode: 'question' | 'create'
+  tools: ToolEntry[]; attachedRefs: unknown[]; requestText: string
+  charged: number; genProgress: number; stepTimes: Record<string, string>; followUps: string[]
+}
+interface FloatWin { id: number; left: number; top: number; z: number; draft: string; kind: 'question' | 'create'; fromW?: number; fromH?: number; closing?: boolean }
+let convSeq = 1
+let winZ = 130
+const conversations = ref<Conversation[]>([])
+const activeId = ref(0)
+const listOpen = ref(false)
+const settingsOpen = ref(false)
+// 플로팅 버튼 투명도·크기 (기본 투명도 70%·축소 크기, localStorage 유지)
+const fabOpacityPct = ref(70)
+const fabScalePct = ref(100)
+try {
+  const v = JSON.parse(localStorage.getItem('xconda-fab-appearance') || 'null')
+  if (v) { fabOpacityPct.value = Math.round((v.opacity ?? 0.7) * 100); fabScalePct.value = Math.round((v.scale ?? 1) * 100) }
+} catch { /* 무시 */ }
+function setFabAppearance(kind: 'opacity' | 'scale', e: Event) {
+  const val = Number((e.target as HTMLInputElement).value)
+  if (kind === 'opacity') fabOpacityPct.value = val
+  else fabScalePct.value = val
+  try {
+    localStorage.setItem('xconda-fab-appearance', JSON.stringify({ opacity: fabOpacityPct.value / 100, scale: fabScalePct.value / 100 }))
+  } catch { /* 무시 */ }
+  window.dispatchEvent(new CustomEvent('xconda-fab-appearance'))
+}
+const detached = ref<FloatWin[]>([])
+watch(() => detached.value.length, (n) => {
+  window.dispatchEvent(new CustomEvent('xconda-float-count', { detail: n }))
+})
+const sortedConversations = computed(() => [...conversations.value].sort((a, b) => b.updatedAt - a.updatedAt))
+function convById(id: number) { return conversations.value.find(c => c.id === id) }
+function stageStatus(st: Stage) {
+  return st === 'running' || st === 'planning' ? '진행 중' : st === 'done' ? '완료' : st === 'failed' ? '실패' : st === 'idle' ? '대기' : '진행 중'
+}
+function autoTitle(msgs: Message[]) {
+  const first = msgs.find(m => m.role === 'user')?.text.trim()
+  return first ? (first.length > 24 ? first.slice(0, 24) + '…' : first) : ''
+}
+function convTime(ts: number) {
+  const d = new Date(ts)
+  const today = new Date().toDateString() === d.toDateString()
+  const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  return today ? `오늘 ${hm}` : `${d.getMonth() + 1}/${d.getDate()} ${hm}`
+}
+function snapshotActive() {
+  const c = convById(activeId.value)
+  if (!c) return
+  c.messages = JSON.parse(JSON.stringify(messages.value))
+  c.stage = stage.value; c.mode = mode.value
+  c.tools = JSON.parse(JSON.stringify(tools.value))
+  c.attachedRefs = JSON.parse(JSON.stringify(attachedRefs.value))
+  c.requestText = requestText.value; c.charged = charged.value
+  c.genProgress = genProgress.value; c.stepTimes = { ...stepTimes.value }
+  c.followUps = [...followUps.value]
+  c.status = stageStatus(stage.value)
+  c.title = autoTitle(c.messages) || c.title
+  c.updatedAt = Date.now()
+}
+function makeConversation(): Conversation {
+  const id = convSeq++
+  return {
+    id, title: `새 대화 ${id}`, updatedAt: Date.now(), status: '대기',
+    messages: [], stage: 'idle', mode: mode.value, tools: [], attachedRefs: [],
+    requestText: '', charged: 0, genProgress: 0, stepTimes: {}, followUps: [],
+  }
+}
+function newConversation() {
+  snapshotActive()
+  const c = makeConversation()
+  conversations.value.push(c)
+  activeId.value = c.id
+  resetPanel()
+  listOpen.value = false
+  toast('새 대화를 시작했어요. 이전 대화는 목록에 남아 있어요.')
+  if (!isMobile.value) { detachConversation(c.id); emit('close') }
+}
+function loadConversation(id: number) {
+  if (!isMobile.value) {
+    // PC: 목록에서 열면 플로팅 대화창으로 뜬다 (떼어내기 버튼 없음)
+    if (detached.value.some(w => w.id === id)) { emit('close'); return }
+    if (detached.value.length >= 3) { toast('플로팅 창은 최대 3개까지예요. 기존 창을 닫아 주세요.'); return }
+    detachConversation(id)
+    emit('close')
+    return
+  }
+  if (id === activeId.value) { listOpen.value = false; return }
+  snapshotActive()
+  const c = convById(id)
+  if (!c) return
+  clearTimers()
+  activeId.value = id
+  messages.value = JSON.parse(JSON.stringify(c.messages))
+  stage.value = c.stage; mode.value = 'create'
+  tools.value = JSON.parse(JSON.stringify(c.tools))
+  attachedRefs.value = JSON.parse(JSON.stringify(c.attachedRefs))
+  requestText.value = c.requestText; charged.value = c.charged
+  genProgress.value = c.genProgress; stepTimes.value = { ...c.stepTimes }
+  followUps.value = [...c.followUps]
+  listOpen.value = false
+  scrollToBottom()
+}
+function detachConversation(id: number, pos?: { left: number, top: number, width?: number, height?: number }, kind: 'question' | 'create' = 'create') {
+  if (isMobile.value && kind !== 'question') return // 모바일 제작은 패널 안에서만, 질문 창은 길게 누르기로 확장
+  const prevUpdated = convById(id)?.updatedAt
+  snapshotActive()
+  const c = convById(id)
+  if (c && prevUpdated) c.updatedAt = prevUpdated // 목록 순서 유지
+  if (detached.value.some(w => w.id === id)) { toast('이미 플로팅 창으로 떠 있어요.'); return }
+  const max = 3
+  if (detached.value.length >= max) {
+    toast('플로팅 창은 최대 3개까지예요. 기존 창을 닫아 주세요.')
+    return
+  }
+  const n = detached.value.length
+  if (kind === 'question' && pos) {
+    // X 버튼 자리에서 옆으로 길어져 게임 대화창이 된다: 오른쪽·아래 모서리 고정
+    const targetW = Math.min(560, window.innerWidth - 16)
+    const fromW = pos.width ?? 84
+    const fromH = pos.height ?? 84
+    detached.value.push({
+      id, draft: '', z: ++winZ, kind, fromW, fromH,
+      left: Math.min(Math.max(8, pos.left + fromW - targetW), window.innerWidth - targetW - 8),
+      top: Math.min(Math.max(8, pos.top + fromH - 216), window.innerHeight - 224),
+    })
+    return
+  }
+  detached.value.push({
+    id, draft: '', z: ++winZ, kind,
+    left: pos ? Math.min(Math.max(8, pos.left), window.innerWidth - 380) : Math.max(12, window.innerWidth - 720 + n * 36),
+    top: pos ? Math.min(Math.max(8, pos.top - 376), window.innerHeight - 480) : 96 + n * 40,
+  })
+  toast('대화를 플로팅 창으로 열었어요.')
+}
+function closeFloatWin(id: number) {
+  const w = detached.value.find(x => x.id === id)
+  if (w?.kind === 'question' && !w.closing) {
+    // X 버튼으로 다시 줄어드는 모션 뒤 제거 (버튼 복귀)
+    w.closing = true
+    setTimeout(() => { detached.value = detached.value.filter(x => x.id !== id) }, 280)
+    return
+  }
+  detached.value = detached.value.filter(x => x.id !== id)
+  toast('창을 닫았어요. 대화는 목록에 그대로 있어요.')
+}
+function bringToFront(w: FloatWin) { w.z = ++winZ }
+function startWinDrag(w: FloatWin, e: PointerEvent) {
+  if ((e.target as HTMLElement).closest('button')) return
+  const sx = e.clientX - w.left
+  const sy = e.clientY - w.top
+  const move = (ev: PointerEvent) => {
+    w.left = Math.min(Math.max(8, ev.clientX - sx), window.innerWidth - 120)
+    w.top = Math.min(Math.max(8, ev.clientY - sy), window.innerHeight - 80)
+  }
+  const up = () => {
+    window.removeEventListener('pointermove', move)
+    window.removeEventListener('pointerup', up)
+  }
+  window.addEventListener('pointermove', move)
+  window.addEventListener('pointerup', up)
+}
+// 최신 대화로 바로 스크롤 (Cha 2026-12-19): 새 메시지가 오면 창 본문을 맨 아래로.
+function scrollFloatToBottom(id: string) {
+  nextTick(() => {
+    const el = document.querySelector(`.vibe-float-body[data-win-id="${id}"]`)
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion.value ? 'auto' : 'smooth' })
+  })
+}
+watch(() => conversations.value.map(c => c.messages.length).join(','), () => {
+  detached.value.forEach(w => scrollFloatToBottom(w.id))
+})
+function sendFloatMessage(w: FloatWin) {
+  const text = w.draft.trim()
+  const c = convById(w.id)
+  if (!text || !c) return
+  w.draft = ''
+  c.messages.push({ role: 'user', text })
+  c.title = autoTitle(c.messages) || c.title
+  c.status = '진행 중'; c.updatedAt = Date.now()
+  if (w.id === activeId.value) messages.value = JSON.parse(JSON.stringify(c.messages))
+  later(() => {
+    c.messages.push({ role: 'agent', text: w.kind === 'question' ? answerQuestion(text) : '이 대화 맥락으로 이어서 처리할게요.' })
+    c.status = '대기'; c.updatedAt = Date.now()
+    if (w.id === activeId.value) messages.value = JSON.parse(JSON.stringify(c.messages))
+  }, 700)
+}
+watch(messages, () => {
+  const c = convById(activeId.value)
+  if (!c) return
+  c.title = autoTitle(messages.value) || c.title
+  c.status = stageStatus(stage.value)
+  c.updatedAt = Date.now()
+}, { deep: true })
+onMounted(() => {
+  const c = makeConversation()
+  conversations.value = [c]
+  activeId.value = c.id
+})
+
 // 열릴 때: 맥락 버튼이 지정한 모드로 열고, 대화 맥락은 닫았다 열어도 유지한다.
 // 초기화는 '새 작업' 버튼으로만 한다. 단, 진행 중·완료 작업이 있으면
 // 모드를 제작으로 고정해 작업 흐름이 끊기지 않게 한다.
 watch([() => props.open, () => props.openNonce], ([next]) => {
   if (!next) return
-  if (stage.value === 'running' || stage.value === 'done' || stage.value === 'quote') mode.value = 'create'
-  else if (props.initialMode) mode.value = props.initialMode
+  listOpen.value = true // X 버튼 진입: 대화 목록/새 대화부터 (Cha 확정 2026-12-19)
+  mode.value = 'create' // 사이드 패널은 제작 전용
   scrollToBottom()
 })
 
@@ -765,9 +1011,9 @@ function submitRequest(text: string) {
   }
 
   if (isQuestion(trimmed)) {
-    mode.value = 'question'
+    // 패널은 제작 전용: 질문은 길게 누르기 대화창으로 안내한다.
     later(() => {
-      streamAgentMessage(answerQuestion(trimmed), [CREATE_EXAMPLES[0], QUESTION_EXAMPLES[1]])
+      streamAgentMessage('질문은 X 버튼을 길게 누르면 열리는 질문 대화창에서 답해요. 크레딧은 차감되지 않아요. 제작을 맡기실 장면을 적어 주세요.', [CREATE_EXAMPLES[0]])
     }, 450)
     scrollToBottom()
     return
@@ -802,7 +1048,7 @@ function appendVoiceText(text: string) {
         return
       case 'reset': resetPanel(); return
       case 'clear': panelInput.value = ''; inputRef.value?.focus(); return
-      case 'mode': setMode(cmd.mode); toast(cmd.mode === 'question' ? '질문 모드로 바꿨어요.' : '제작 모드로 바꿨어요.'); return
+      case 'mode': toast(cmd.mode === 'question' ? '질문은 X 버튼을 길게 눌러 주세요.' : '이 패널은 제작 전용이에요.'); return
       default: break
     }
   }

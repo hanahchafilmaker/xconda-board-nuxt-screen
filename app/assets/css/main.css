@@ -525,3 +525,38 @@ a:hover>.x-lift svg,.x-lift:hover svg{transform:none}
   .x-lift,.x-lift svg,.screen button,.screen a{transition:none}
   a:hover>.x-lift,.x-lift:hover,.screen button:active,.screen a:active{transform:none}
 }
+
+/* 원형 요소 정원 고정 (Cha 2026-12-19): 아바타·아이콘 버튼·재생 버튼·상태 점이
+   flex 압축으로 타원이 되지 않게. 알약(pill) 버튼·토글 트랙은 제외한다. */
+img.rounded-full, .service-account-thumb, [class*="avatar"] img, img[class*="avatar"] {
+  aspect-ratio: 1; flex-shrink: 0; object-fit: cover;
+}
+button.rounded-full:has(> svg:only-child),
+a.rounded-full:has(> svg:only-child),
+button.rounded-full:has(> span:only-child:empty) {
+  aspect-ratio: 1; flex-shrink: 0;
+}
+.vibe-dot, .vibe-step-dot, .vibe-msg-avatar, .vibe-tool-icon {
+  aspect-ratio: 1; flex-shrink: 0;
+}
+input[type="range"]::-webkit-slider-thumb {
+  width: 18px; height: 18px; aspect-ratio: 1; border-radius: 50%;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px; aspect-ratio: 1; border-radius: 50%;
+}
+
+/* 작은 원형 제거 버튼(h-6 w-6)이 버튼 최소 높이 44px에 늘어나 타원이 되는 것 방지 */
+button.rounded-full.h-6.w-6 { min-height: 24px; height: 24px; width: 24px; }
+
+/* iOS 자동 확대 방지 (Cha 2026-12-19): 입력 폰트 16px 미만이면 아이폰이
+   포커스 시 화면을 확대한다. 모바일에서 모든 입력 요소 폰트를 16px로 고정.
+   viewport maximum-scale로 막지 않는다(접근성). */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+  textarea,
+  select,
+  [contenteditable="true"] {
+    font-size: 16px !important;
+  }
+}

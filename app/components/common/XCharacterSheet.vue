@@ -26,6 +26,6 @@ const panels = ['정면 전신', '후면 전신', '얼굴 클로즈업']
 .x-char-sheet { margin: 0; }
 .x-char-sheet-frame { position: relative; overflow: hidden; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg, 14px); background: #8a8a8a; }
 .x-char-sheet-frame img { display: block; width: 100%; height: auto; }
-.x-char-sheet-label { position: absolute; bottom: 8px; transform: translateX(8px); padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,.62); color: #fff; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.x-char-sheet-label { position: absolute; bottom: 8px; transform: translateX(8px); padding: var(--x-space-2) var(--x-space-8); border-radius: 999px; background: rgba(0,0,0,.62); color: #fff; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .x-char-sheet-caption { margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--x-text-3); }
 </style>

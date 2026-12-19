@@ -18,6 +18,9 @@ export interface GuideTool {
   steps: string[]
   tip: string[]
   sourceFile?: string
+  /** 가이드 영상 URL. 운영 패턴: https://hub.xconda.ai/assets/guides/current/video/{no}_{ko|en}.mp4
+   *  번호가 확정된 도구만 채운다. 없으면 프리뷰 샘플 영상(목업)으로 재생한다. */
+  videoSrc?: string
   useLabel: string
   href: { mo: string; pc: string; ta: string }
 }
@@ -41,7 +44,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     ],
     sourceFile: 'Turn_KR.html',
     useLabel: '시트 바로 사용하기',
-    href: { mo: '#mo-24', pc: '#screen-07', ta: '#screen-ta-07' },
+    href: { mo: '#mo-07', pc: '#screen-07', ta: '#screen-ta-07' },
   },
   {
     slug: 'image-create', tab: '이미지 제작·이미지 생성', eyebrow: '이미지 · 제작', heading: '이미지 제작·이미지 생성',
@@ -54,7 +57,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     ],
     tip: [],
     useLabel: '이미지 생성 바로 사용하기',
-    href: { mo: '#mo-05', pc: '#screen-10', ta: '#screen-ta-10' },
+    href: { mo: '#mo-10', pc: '#screen-10', ta: '#screen-ta-10' },
   },
   {
     slug: 'image-polish', tab: '이미지 다듬기·이미지 다듬기', eyebrow: '이미지 · 다듬기', heading: '이미지 다듬기·이미지 다듬기',
@@ -67,7 +70,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     ],
     tip: [],
     useLabel: '이미지 다듬기 바로 사용하기',
-    href: { mo: '#mo-27', pc: '#screen-12', ta: '#screen-ta-12' },
+    href: { mo: '#mo-12', pc: '#screen-12', ta: '#screen-ta-12' },
   },
   {
     slug: 'flex-board', tab: '영상 준비·플렉스보드', eyebrow: '영상 · 준비', heading: '영상 준비·플렉스보드',
@@ -106,7 +109,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     ],
     tip: [],
     useLabel: '영상 바로 사용하기',
-    href: { mo: '#mo-06', pc: '#screen-13', ta: '#screen-ta-13' },
+    href: { mo: '#mo-13', pc: '#screen-13', ta: '#screen-ta-13' },
   },
   {
     slug: 'post', tab: '영상 다듬기', eyebrow: '영상 · 다듬기', heading: '영상 다듬기',
@@ -119,7 +122,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     ],
     tip: [],
     useLabel: '다듬기 바로 사용하기',
-    href: { mo: '#mo-09', pc: '#screen-16', ta: '#screen-ta-16' },
+    href: { mo: '#mo-16', pc: '#screen-16', ta: '#screen-ta-16' },
   },
   {
     slug: 'library', tab: '라이브러리', eyebrow: '관리', heading: '라이브러리',
@@ -132,7 +135,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     ],
     tip: [],
     useLabel: '라이브러리 바로 사용하기',
-    href: { mo: '#mo-11', pc: '#screen-19', ta: '#screen-ta-19' },
+    href: { mo: '#mo-18', pc: '#screen-19', ta: '#screen-ta-19' },
   },
   {
     slug: 'workspace', tab: '워크스페이스', eyebrow: '관리', heading: '워크스페이스',

@@ -114,9 +114,9 @@ function onDownload() { toast.success('다운로드를 시작했어요') }
 }
 .dl-meta { margin: 4px 0 0; color: var(--x-text-dim); font-size: 12px; }
 .dl-desc { margin: 14px 0 0; color: var(--x-text-2); font-size: 13px; line-height: 1.65; }
-.dl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.dl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--x-space-16); }
 .dl-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 48px; padding: 0 20px; border-radius: var(--x-radius-md);
   background: var(--x-brand); color: var(--x-on-brand); font-size: 14px; font-weight: 800; text-decoration: none;
 }

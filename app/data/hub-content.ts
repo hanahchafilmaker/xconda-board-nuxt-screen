@@ -198,16 +198,16 @@ export const hubItemBySlug = (slug: string | null | undefined) =>
 /** 화면 번호 → 관련 허브 가이드 영상 slug. 셸의 ? 버튼과 맥락 도움말이 함께 쓴다. */
 export const HUB_CONTEXT_BY_SCREEN: Record<'pc' | 'ta' | 'mo', Record<number, string>> = {
   mo: {
-    3: 'getting-started', 4: 'turn-guide', 5: 'image-generator-guide',
-    6: 'video-generator-guide', 7: 'video-generator-guide', 8: 'draft-1080p-guide',
-    9: 'video-extend-guide', 10: 'audio-guide', 11: 'library-assets-guide',
-    12: 'video-model-pricing', 13: 'workspace-guide', 15: 'video-generator-guide',
-    16: 'video-model-pricing', 17: 'video-generator-guide', 18: 'draft-1080p-guide',
-    19: 'image-generator-guide', 20: 'getting-started', 21: 'library-assets-guide',
-    24: 'library-assets-guide', 25: 'turn-guide', 26: 'image-generator-guide',
-    27: 'image-generator-guide', 28: 'workspace-guide', 29: 'credit-policy-guide',
-    30: 'ai-video-onboarding-blog', 41: 'flex-board-guide', 42: 'blocking-board-guide',
-    43: 'mcp-guide', 44: 'mcp-guide', 45: 'workspace-guide', 46: 'workspace-guide',
+    6: 'getting-started', 7: 'library-assets-guide', 8: 'turn-guide', 9: 'turn-guide',
+    10: 'image-generator-guide', 11: 'image-generator-guide', 12: 'image-generator-guide',
+    13: 'video-generator-guide', 14: 'video-generator-guide', 15: 'workspace-guide',
+    16: 'video-extend-guide', 17: 'audio-guide', 18: 'library-assets-guide',
+    19: 'library-assets-guide', 20: 'video-model-pricing', 21: 'credit-policy-guide',
+    22: 'ai-video-onboarding-blog', 24: 'getting-started', 25: 'video-model-pricing',
+    26: 'video-generator-guide', 27: 'video-generator-guide', 28: 'image-generator-guide',
+    29: 'library-assets-guide', 30: 'getting-started', 41: 'flex-board-guide',
+    42: 'blocking-board-guide', 43: 'mcp-guide', 44: 'mcp-guide',
+    45: 'workspace-guide', 46: 'workspace-guide',
   },
   pc: {
     6: 'getting-started', 7: 'library-assets-guide', 8: 'turn-guide', 9: 'turn-guide',
@@ -236,13 +236,13 @@ export const HUB_CONTEXT_BY_SCREEN: Record<'pc' | 'ta' | 'mo', Record<number, st
 }
 
 export const HUB_TUTORIAL_RELATED: Record<string, string[]> = {
-  'mo-15': ['video-generator-guide', 'video-model-pricing'],
-  'mo-16': ['video-model-pricing', 'video-generator-guide'],
-  'mo-17': ['video-generator-guide', 'reference-images-qna'],
-  'mo-18': ['draft-1080p-guide', 'draft-retention-qna'],
-  'mo-19': ['image-generator-guide', 'seedream-layers-guide'],
-  'mo-20': ['getting-started', 'flex-board-guide'],
-  'mo-21': ['library-assets-guide', 'workspace-guide'],
+  'mo-26': ['video-generator-guide', 'video-model-pricing'],
+  'mo-25': ['video-model-pricing', 'video-generator-guide'],
+  'mo-27': ['video-generator-guide', 'reference-images-qna'],
+  'mo-30': ['draft-1080p-guide', 'draft-retention-qna'],
+  'mo-28': ['image-generator-guide', 'seedream-layers-guide'],
+  'mo-24': ['getting-started', 'flex-board-guide'],
+  'mo-29': ['library-assets-guide', 'workspace-guide'],
   'pc-24': ['getting-started', 'flex-board-guide'],
   'pc-25': ['video-model-pricing', 'video-generator-guide'],
   'pc-26': ['video-generator-guide', 'reference-images-qna'],

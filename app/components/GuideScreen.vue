@@ -2,6 +2,9 @@
 import { computed, ref } from 'vue'
 import { ArrowRight, Globe, Menu } from '@lucide/vue'
 import { GUIDE_TOOLS, guideToolBySlug } from '~/data/guide-content'
+// 목업: 허브 가이드 영상 번호가 확정되지 않아 샘플 영상으로 실제 재생만 확인한다.
+// guide-content의 videoSrc에 허브 URL이 채워지면 그 영상이 재생된다.
+import sampleGuideVideo from '~/assets/media/sample-result.mp4'
 
 const props = withDefaults(
   defineProps<{ device?: 'pc' | 'ta' | 'mo'; initialTool?: string }>(),
@@ -13,13 +16,13 @@ const tool = computed(() => guideToolBySlug(selectedSlug.value))
 // 허브는 외부 링크만 (정책 제49조, Cha 결정 2026-12-12)
 const hubHref = 'https://hub.xconda.ai'
 const menuHref = computed(() =>
-  props.device === 'mo' ? '#mo-02' : props.device === 'ta' ? '#screen-ta-04' : '#screen-04')
+  props.device === 'mo' ? '#mo-04' : props.device === 'ta' ? '#screen-ta-04' : '#screen-04')
 const loginHref = computed(() =>
-  props.device === 'mo' ? '#mo-22' : props.device === 'ta' ? '#screen-ta-02' : '#screen-02')
+  props.device === 'mo' ? '#mo-02' : props.device === 'ta' ? '#screen-ta-02' : '#screen-02')
 const homeHref = computed(() =>
   props.device === 'mo' ? '#mo-01' : props.device === 'ta' ? '#screen-ta-01' : '#screen-01')
 const guideHref = computed(() =>
-  props.device === 'mo' ? '#mo-15' : props.device === 'ta' ? '#screen-ta-24' : '#screen-24')
+  props.device === 'mo' ? '#mo-26' : props.device === 'ta' ? '#screen-ta-24' : '#screen-24')
 const mcpHref = computed(() =>
   props.device === 'mo' ? '#mo-43' : props.device === 'ta' ? '#screen-ta-43' : '#screen-43')
 
@@ -31,7 +34,7 @@ function selectTool(slug: string) {
 <template>
   <div class="guide" :class="`guide-${props.device}`">
     <!-- 운영 상단: 로고 · 가이드·허브·MCP · 햄버거 · 지구본 · 로그인 -->
-    <XHeader device="pc" class="guide-top">
+    <XHeader :device="props.device" class="guide-top">
       <a :href="homeHref" class="guide-logo" aria-label="Xconda 홈">
         <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda">
       </a>
@@ -60,6 +63,17 @@ function selectTool(slug: string) {
       <p class="guide-eyebrow">{{ tool.eyebrow }}</p>
       <h1 class="guide-title">{{ tool.heading.replace('FlexBoard', 'Flex Board') }}</h1>
       <p v-if="tool.subtitle" class="guide-subtitle">{{ tool.subtitle }}</p>
+
+      <!-- 가이드 영상: 운영 GuideVideo 방식(플레이스홀더 → 클릭 재생).
+           허브 영상 번호 미확정이라 샘플 영상 목업으로 연결돼 있다. -->
+      <GuideVideo
+        :key="tool.slug"
+        class="guide-video-wrap"
+        :src="tool.videoSrc ?? sampleGuideVideo"
+        :title="tool.heading.replace('FlexBoard', 'Flex Board')"
+        :meta="tool.videoSrc ? '가이드 영상' : '가이드 영상 · 샘플 영상(목업)'"
+        :duration-label="tool.videoSrc ? '' : '0:05'"
+      />
 
       <!-- 설명 카드: 실제 가이드 영상이 없어 빈 영상 상자 대신 공통 카드로 -->
       <XCard class="guide-card">
@@ -105,8 +119,8 @@ function selectTool(slug: string) {
 
 <style scoped>
 .guide { box-sizing:border-box; width:100%; background:var(--x-bg); color:var(--x-text); text-align:left; }
-.guide-top { display:flex; align-items:center; gap:8px; padding:18px 16px 14px; }
-.guide-logo { flex-shrink:0; } .guide-logo img { display:block; animation:none; -webkit-mask-image:none; mask-image:none; }
+.guide-top { display:flex; align-items:center; gap:8px; height:56px; box-sizing:border-box; padding:0 var(--x-space-16); }
+.guide-logo { display:inline-flex; align-items:center; height:44px; flex-shrink:0; } .guide-logo img { display:block; height:22px; width:auto; animation:none; -webkit-mask-image:none; mask-image:none; }
 .guide-nav { display:flex; align-items:center; gap:2px; margin-left:10px; }
 .guide-nav-link { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; border-radius:var(--x-radius-md); color:var(--x-text-2); font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
 .guide-nav-link:hover { background:var(--x-elevated); color:var(--x-text); }
@@ -115,17 +129,18 @@ function selectTool(slug: string) {
 /* 모바일은 셸 헤더가 있어 가이드 내비를 겹쳐 보이지 않게 숨긴다 */
 .guide-mo .guide-nav { display:none; }
 .guide-icon-btn { display:flex; width:44px; height:44px; flex-shrink:0; align-items:center; justify-content:center; color:var(--x-text); }
-.guide-globe { display:flex; gap:5px; padding:0 12px; height:48px; font-size:13px; font-weight:700; text-decoration:none; flex-shrink:0; align-items:center; justify-content:center; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); }
-.guide-login { display:flex; height:48px; flex-shrink:0; align-items:center; padding:0 16px; white-space:nowrap; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); font-size:16px; font-weight:650; text-decoration:none; }
+.guide-globe { display:flex; gap:var(--x-space-6); padding:0 var(--x-space-12); height:44px; min-height:44px; box-sizing:border-box; font-size:13px; font-weight:700; text-decoration:none; flex-shrink:0; align-items:center; justify-content:center; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); }
+.guide-login { display:flex; height:44px; min-height:44px; box-sizing:border-box; flex-shrink:0; align-items:center; padding:0 16px; white-space:nowrap; border:1px solid var(--x-border-strong); border-radius:var(--x-radius-sm); color:var(--x-text); font-size:16px; font-weight:650; text-decoration:none; }
 .guide-tabs { display:flex; gap:var(--x-space-8); overflow-x:auto; padding:var(--x-space-12) var(--x-space-16); border-bottom:1px solid var(--x-border); scrollbar-width:none; }
 .guide-tabs::-webkit-scrollbar { display:none; }
-.guide-tab { height:40px; min-height:40px; flex-shrink:0; padding:0 var(--x-space-16) !important; border:0; border-radius:var(--x-radius-md); background:var(--x-elevated); color:var(--x-text-2); font-size:var(--x-text-sm); font-weight:600; cursor:pointer; white-space:nowrap; }
+.guide-tab { height:44px; min-height:44px; flex-shrink:0; padding:0 var(--x-space-16) !important; border:0; border-radius:var(--x-radius-md); background:var(--x-elevated); color:var(--x-text-2); font-size:var(--x-text-sm); font-weight:600; cursor:pointer; white-space:nowrap; }
 .guide-tab.active { background:rgba(253,203,29,0.14); color:var(--x-brand); font-weight:800; box-shadow:inset 0 0 0 1px rgba(253,203,29,0.55); }
 .guide-main { padding:var(--x-space-32) var(--x-space-16) var(--x-space-48); }
 .guide-eyebrow { margin:0 0 var(--x-space-8); color:var(--x-text-3); font-size:var(--x-text-sm); font-weight:600; letter-spacing:.14em; }
 .guide-title { margin:0; font-size:var(--x-text-2xl); font-weight:800; line-height:1.12; letter-spacing:-.02em; }
 .guide-subtitle { margin:var(--x-space-12) 0 0; font-size:var(--x-text-lg); font-weight:750; line-height:1.45; }
-.guide-card { margin-top:var(--x-space-24); padding:var(--x-space-20); }
+.guide-video-wrap { margin-top:var(--x-space-24); }
+.guide-card { margin-top:var(--x-space-16); padding:var(--x-space-20); }
 .guide-desc { margin:0; color:var(--x-text-2); font-size:var(--x-text-base); line-height:1.7; }
 .guide-modes { display:flex; flex-wrap:wrap; gap:var(--x-space-8); margin-top:var(--x-space-16); }
 .guide-steps { margin-top:var(--x-space-40); border-top:2px solid var(--x-border-strong); padding-top:var(--x-space-24); }
@@ -139,14 +154,14 @@ function selectTool(slug: string) {
 .guide-step p { margin:0; color:var(--x-text-soft); font-size:var(--x-text-base); line-height:1.7; }
 .guide-tip { margin-top:var(--x-space-32); }
 .guide-tip p { margin:var(--x-space-12) 0 0; color:var(--x-text-2); font-size:var(--x-text-base); line-height:1.75; }
-.guide-cta { display:flex; box-sizing:border-box; width:100%; min-height:48px; align-items:center; justify-content:space-between; gap:var(--x-space-16); margin-top:var(--x-space-40); padding:0 var(--x-space-20); border-radius:var(--x-radius-md); background:var(--x-brand); color:var(--x-on-brand); font-size:var(--x-text-base); font-weight:800; text-decoration:none; }
-.guide-use { display:flex; box-sizing:border-box; width:100%; min-height:48px; align-items:center; justify-content:space-between; gap:var(--x-space-16); margin-top:var(--x-space-8); padding:0 var(--x-space-20); border:1px solid var(--x-border-strong); border-radius:var(--x-radius-md); color:var(--x-text); font-size:var(--x-text-base); font-weight:700; text-decoration:none; }
+.guide-cta { display:flex; box-sizing:border-box; width:100%; min-height:44px; align-items:center; justify-content:space-between; gap:var(--x-space-16); margin-top:var(--x-space-40); padding:0 var(--x-space-20); border-radius:var(--x-radius-md); background:var(--x-brand); color:var(--x-on-brand); font-size:var(--x-text-base); font-weight:800; text-decoration:none; }
+.guide-use { display:flex; box-sizing:border-box; width:100%; min-height:44px; align-items:center; justify-content:space-between; gap:var(--x-space-16); margin-top:var(--x-space-8); padding:0 var(--x-space-20); border:1px solid var(--x-border-strong); border-radius:var(--x-radius-md); color:var(--x-text); font-size:var(--x-text-base); font-weight:700; text-decoration:none; }
 .guide-use-tag { color:var(--x-text-3); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; font-weight:700; letter-spacing:.22em; }
 .guide-source { margin:var(--x-space-24) 0 0; color:var(--x-text-dim); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; }
 .guide button:focus-visible, .guide a:focus-visible { outline:2px solid var(--x-brand); outline-offset:3px; }
 
 /* PC·태블릿: 운영 구조 유지, 본문 칼럼만 넓힘 */
-.guide-pc .guide-top, .guide-ta .guide-top { padding:22px 40px 16px; }
+.guide-pc .guide-top, .guide-ta .guide-top { padding:0 var(--x-space-40); }
 .guide-pc .guide-tabs, .guide-ta .guide-tabs { padding:var(--x-space-12) var(--x-space-40) var(--x-space-16); }
 .guide-pc .guide-main { max-width:920px; margin:0 auto; padding:var(--x-space-48) var(--x-space-40) var(--x-space-64); }
 .guide-ta .guide-main { max-width:760px; margin:0 auto; padding:var(--x-space-40) var(--x-space-32) var(--x-space-64); }
