@@ -19,7 +19,7 @@ const shared = ref(false)
 const title = ref('내 밈 프롬프트')
 const sharePrompt = ref(true)
 const shareRefs = ref(true)
-const communityHref = computed(() => props.device === 'mo' ? '#mo-30' : props.device === 'ta' ? '#screen-ta-22' : '#screen-22')
+const communityHref = computed(() => props.device === 'mo' ? '#mo-22' : props.device === 'ta' ? '#screen-ta-22' : '#screen-22')
 
 function openModal() { shared.value = false; open.value = true }
 function share() {

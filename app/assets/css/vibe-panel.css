@@ -295,3 +295,170 @@
 .vibe-sheet-panel span { font-size: 12px; font-weight: 700; color: var(--x-text-soft); text-align: center; }
 
 .vibe-sheet-panels:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
+
+/* 대화 목록·플로팅 창 (Cha 확정 2026-12-19) */
+.vibe-conv-list { display:flex; flex-direction:column; gap:6px; padding:10px 14px; border-bottom:1px solid var(--x-border); max-height:46%; overflow-y:auto; }
+.vibe-conv-row { display:flex; align-items:center; gap:8px; min-height:44px; padding:8px 10px; border:1px solid var(--x-border); border-radius:var(--x-radius-md); background:var(--x-elevated); color:var(--x-text); text-align:left; cursor:pointer; }
+.vibe-conv-row.active { border-color:var(--x-brand); }
+.vibe-conv-main { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.vibe-conv-main strong { font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vibe-conv-main small { font-size:11px; color:var(--x-text-3); }
+.vibe-conv-detach { flex-shrink:0; min-height:44px; display:inline-flex; align-items:center; padding:0 10px; border-radius:var(--x-radius-md); border:1px solid var(--x-border); font-size:12px; font-weight:700; color:var(--x-brand); }
+.vibe-conv-new { min-height:44px; border:1px dashed var(--x-border-strong); border-radius:var(--x-radius-md); background:transparent; color:var(--x-text); font-size:13px; font-weight:700; cursor:pointer; }
+.vibe-float-win { position:fixed; width:340px; max-width:calc(100vw - 16px); height:420px; max-height:calc(100vh - 24px); display:flex; flex-direction:column; background:var(--x-panel); border:1px solid var(--x-border-strong); border-radius:var(--x-radius-lg); box-shadow:0 20px 56px rgba(0,0,0,.6); overflow:hidden; }
+.vibe-float-head { display:flex; align-items:center; gap:8px; min-height:44px; padding:6px 8px 6px 14px; border-bottom:1px solid var(--x-border); cursor:grab; touch-action:none; user-select:none; }
+.vibe-float-head strong { flex:1; min-width:0; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vibe-float-status { flex-shrink:0; font-size:11px; font-weight:700; color:var(--x-brand); }
+.vibe-float-body { flex:1; overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
+.vibe-float-empty { font-size:12px; color:var(--x-text-3); margin:0; }
+.vibe-float-form { display:flex; gap:6px; padding:10px; border-top:1px solid var(--x-border); }
+.vibe-float-form input { flex:1; min-width:0; height:44px; padding:0 12px; border:1px solid var(--x-border); border-radius:var(--x-radius-md); background:var(--x-elevated); color:var(--x-text); font-size:13px; }
+.vibe-float-form button { min-height:44px; padding:0 14px; border:0; border-radius:var(--x-radius-md); background:var(--x-brand); color:var(--x-on-brand); font-size:13px; font-weight:800; cursor:pointer; }
+@media (max-width:480px) { .vibe-float-win { width:calc(100vw - 16px); height:56vh; } }
+
+/* 모바일 플로팅 대화창 없음 (Cha 확정 2026-12-19): 패널 안에서만 대화 */
+@media (max-width: 480px) {
+  .vibe-float-win, .vibe-conv-detach { display: none !important; }
+}
+
+/* 패널 하단 축소 (Cha 2026-12-19): 입력창만 하단 고정, 레퍼런스·소스·명령·모델은
+   입력창 위 작은 아이콘 한 줄(36px). 모바일 시트는 화면 절반 안팎까지만. */
+.vibe-composer { padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+.vibe-promptbar { flex-wrap: nowrap; gap: 4px; margin-bottom: 6px; overflow-x: auto; scrollbar-width: none; }
+.vibe-promptbar::-webkit-scrollbar { display: none; }
+.vibe-prompt-btn { min-height: 36px; height: 36px; padding: 0 10px; flex-shrink: 0; }
+.vibe-model-picker { flex-shrink: 0; }
+.vibe-model-picker select { min-height: 36px; height: 36px; padding: 0 8px; max-width: 128px; }
+.vibe-hint { margin-top: 4px; }
+.vibe-panel-sheet { max-height: 62dvh; }
+.vibe-settings-backdrop { position: fixed; inset: 0; z-index: 220; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgb(0 0 0 / 55%); }
+.vibe-settings-modal { width: min(340px, 100%); border: 1px solid var(--x-border); border-radius: var(--x-radius-lg); background: var(--x-panel); box-shadow: var(--x-shadow-pop); }
+.vibe-settings-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--x-border); }
+.vibe-fab-settings { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.vibe-fab-settings label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--x-text-3); }
+.vibe-fab-settings input[type="range"] { flex: 1; min-width: 0; accent-color: var(--x-brand); }
+.vibe-fab-settings span { min-width: 36px; color: var(--x-text); }
+
+/* 대화 영역 확대 (Cha 2026-12-19): 헤더 한 줄·푸터 입력 한 줄, 대화가 주로 보이게 */
+.vibe-panel { width: 440px; max-width: 94vw; }
+.vibe-panel-sheet { max-height: 80dvh; height: 80dvh; }
+.vibe-handle { height: 16px; padding: 6px 14px; margin-top: 2px; }
+.vibe-head { padding: 4px 10px; gap: 6px; flex-wrap: nowrap; }
+.vibe-title { font-size: 13px; gap: 6px; white-space: nowrap; min-width: 0; }
+.vibe-title-icon { width: 24px; height: 24px; flex-shrink: 0; aspect-ratio: 1; }
+.vibe-conn { display: none; }
+.vibe-head-btns { gap: 4px; }
+.vibe-mini { min-height: 40px; padding: 2px 9px; white-space: nowrap; }
+.vibe-mini-icon { width: 40px; aspect-ratio: 1; flex-shrink: 0; }
+.vibe-modebar { padding: 4px 10px; gap: 8px; }
+.vibe-mode button { min-height: 36px; min-width: 56px; padding: 0 12px; }
+.vibe-mode-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vibe-body { padding: 10px 12px; gap: 8px; }
+.vibe-context { padding: 8px 10px; }
+.vibe-context-label { display: none; }
+.vibe-context-title { font-size: 13px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vibe-chips { margin-top: 4px; }
+.vibe-composer { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
+.vibe-promptbar { margin-bottom: 4px; }
+.vibe-prompt-btn { min-height: 32px; height: 32px; padding: 0 8px; font-size: 11px; }
+.vibe-model-picker select { min-height: 32px; height: 32px; }
+.vibe-input { height: 40px; }
+.vibe-send { width: 40px; height: 40px; aspect-ratio: 1; }
+.vibe-hint { margin-top: 2px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vibe-float-win { height: 520px; }
+
+/* 길게 누르기 질문 대화창: X 버튼이 대화창으로 커지는 모션 (Cha 확정 2026-12-19) */
+@keyframes vibe-morph-in {
+  from { transform: scale(0.18); opacity: 0.4; border-radius: 999px; }
+  60% { opacity: 1; }
+  to { transform: scale(1); opacity: 1; }
+}
+.vibe-float-question {
+  transform-origin: bottom right;
+  animation: vibe-morph-in 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 480px) {
+  .vibe-float-win.vibe-float-question { display: flex !important; width: calc(100vw - 16px); height: 62dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vibe-float-question { animation: none; }
+}
+
+/* 질문 대화창 게임 대화창 형태 (Cha 2026-12-19):
+   X 로고 버튼이 옆으로 길어지면서 대화창으로 바뀌고, 배경은 오파시티
+   그라데이션 50% 반투명(위쪽으로 갈수록 옅어짐), 대화는 최근 3줄만,
+   입력창은 하단. 닫으면 X 버튼으로 다시 줄어든다. */
+@keyframes vibe-question-stretch {
+  from { width: var(--q-from-w, 84px); height: var(--q-from-h, 84px); border-radius: 24px; opacity: 0.85; }
+  55% { opacity: 1; }
+  to { width: min(560px, calc(100vw - 16px)); height: 216px; border-radius: var(--x-radius-lg); opacity: 1; }
+}
+@keyframes vibe-question-shrink {
+  from { width: min(560px, calc(100vw - 16px)); height: 216px; opacity: 1; }
+  to { width: var(--q-from-w, 84px); height: var(--q-from-h, 84px); border-radius: 24px; opacity: 0.4; }
+}
+.vibe-float-win.vibe-float-question {
+  width: min(560px, calc(100vw - 16px));
+  height: 216px;
+  background: linear-gradient(to bottom, rgb(10 10 11 / 0%) 0%, rgb(10 10 11 / 38%) 52%, rgb(10 10 11 / 88%) 100%);
+  border: 0;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 58%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 58%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transform-origin: bottom right;
+  animation: vibe-question-stretch 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vibe-float-win.vibe-float-question.is-closing {
+  animation: vibe-question-shrink 0.28s cubic-bezier(0.55, 0, 0.55, 0.2) forwards;
+}
+.vibe-float-question .vibe-float-head {
+  min-height: 36px; padding: 4px 8px 0 14px; border-bottom: 0; background: transparent;
+}
+.vibe-float-question .vibe-float-body {
+  flex: 1; overflow: hidden; justify-content: flex-end;
+  padding: 4px 14px 8px; gap: 4px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 72%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 72%);
+}
+.vibe-float-question .vibe-msg p {
+  margin: 0; font-size: 14px; line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 60%);
+}
+.vibe-float-question .vibe-float-form {
+  border-top: 0;
+  background: transparent;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 480px) {
+  .vibe-float-win.vibe-float-question { display: flex !important; width: calc(100vw - 16px); height: 216px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vibe-float-win.vibe-float-question, .vibe-float-win.vibe-float-question.is-closing { animation: none; }
+}
+
+/* A6: 질문 대화창 아웃라인 아예 없음 — 입력창 테두리 포함 (Cha 2026-12-19) */
+.vibe-float-question .vibe-float-form { background: rgb(10 10 11 / 72%); border-radius: var(--x-radius-lg); }
+.vibe-float-question .vibe-float-form input { border: 0; background: rgb(255 255 255 / 12%); }
+.vibe-float-question .vibe-float-head .vibe-mini { border: 0; background: transparent; }
+
+/* 질문 대화창 상단 진하게 (Cha 2026-12-19 22:14): 창 전체 마스크가 헤더까지
+   옅게 만들었다. 마스크는 본문(채팅 위로 사라짐)에만 두고 헤더 글자는 선명하게. */
+.vibe-float-win.vibe-float-question {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.vibe-float-question .vibe-float-head strong {
+  color: var(--x-text); font-weight: 800; opacity: 1;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 90%), 0 0 2px rgb(0 0 0 / 95%);
+}
+.vibe-float-question .vibe-float-status {
+  color: var(--x-brand); font-size: 12px; font-weight: 800; opacity: 1;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 90%), 0 0 2px rgb(0 0 0 / 95%);
+}
+.vibe-float-question .vibe-float-head .vibe-mini {
+  color: var(--x-text); opacity: 1;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 90%);
+}

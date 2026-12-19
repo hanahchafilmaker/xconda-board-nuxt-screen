@@ -11,7 +11,7 @@ import poster from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.w
 const props = defineProps({ device: { type: String, default: 'pc' } })
 const mo = computed(() => props.device === 'mo')
 const ta = computed(() => props.device === 'ta')
-const videoGenHref = computed(() => props.device === 'mo' ? '#mo-06' : props.device === 'ta' ? '#screen-ta-13' : '#screen-13')
+const videoGenHref = computed(() => props.device === 'mo' ? '#mo-13' : props.device === 'ta' ? '#screen-ta-13' : '#screen-13')
 const blockingHref = computed(() => props.device === 'mo' ? '#mo-42' : props.device === 'ta' ? '#screen-ta-42' : '#screen-42')
 
 const tab = ref('meme') // meme | asset
@@ -128,7 +128,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
             </span>
             <span class="block px-3 py-2.5">
               <span class="flex items-center justify-between gap-2"><strong class="text-[14px]">{{ m.name }}</strong><span class="shrink-0 text-[12px] text-(--x-text-3)">{{ m.uses }}회 사용</span></span>
-              <span class="mt-1 line-clamp-2 block text-[12px] leading-relaxed text-(--x-text-3)">{{ m.prompt }}</span>
+              <span class="mt-1 line-clamp-2 block min-h-10 text-[12px] leading-relaxed text-(--x-text-3)">{{ m.prompt }}</span>
             </span>
           </button>
         </div>

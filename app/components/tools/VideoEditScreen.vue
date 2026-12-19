@@ -36,7 +36,6 @@ function openMode(m) {
     <div class="relative shrink-0"><XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)" @click="videoOpen = !videoOpen">영상 ▾</XButton><div v-show="videoOpen" @click="videoOpen = false" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-md border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-13" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">영상 생성</a><a href="#screen-16" class="block rounded px-3 py-2 text-[12px] text-(--x-text) hover:bg-white/5">립싱크</a></div></div>
     <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">오디오</XButton>
     <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">커뮤니티</XButton>
-    <XButton variant="outline" as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <div class="flex-1" />
     <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</XButton>
     <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</XButton>
@@ -189,7 +188,6 @@ function openMode(m) {
       </div>
     </details>
     <div class="flex-1" />
-    <XButton variant="outline" as="a" href="#screen-ta-13" class="h-10 shrink-0 whitespace-nowrap border border-(--x-brand)/60 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <a href="#screen-ta-20" class="contents"><span class="shrink-0 whitespace-nowrap text-[13px] text-(--x-text)"><XCreditBadge /></span></a>
     <a href="#screen-ta-05" class="contents"><div class="flex size-8 shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-[13px] text-(--x-text)">J</div></a>
   </XHeader>
@@ -271,7 +269,7 @@ function openMode(m) {
   <template v-else-if="device === 'mo'">
 <div class="bg-(--x-bg) font-['Noto_Sans_KR',sans-serif]">
 <XHeader device="mo" class="h-[72px] gap-2 px-3.5">
-<XButton as="a" href="#mo-06" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 px-0 text-[20px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)">‹</XButton>
+<XButton as="a" href="#mo-13" variant="ghost" aria-label="뒤로" class="h-11 w-11 shrink-0 px-0 text-[20px] text-(--x-text-strong) hover:bg-transparent hover:text-(--x-text-strong)">‹</XButton>
 <span class="ml-2 min-w-0 flex-1 whitespace-nowrap text-[14px] font-extrabold text-(--x-text-strong)">영상 다듬기</span>
 <span class="flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) bg-(--x-elevated) px-[12px] text-[13px] text-(--x-text-strong)"><XCreditBadge variant="balance" /></span>
 </XHeader>
@@ -281,7 +279,7 @@ function openMode(m) {
 </div>
 <p class="mb-0 mt-3 px-1 text-[13px] font-bold text-(--x-text-strong)">다른 다듬기 도구</p>
 <div class="mt-[8px] flex flex-col gap-2">
-<XButton as="a" href="#mo-09" variant="ghost" class="flex h-auto min-h-[90px] w-full items-center gap-3 whitespace-normal border bg-(--x-card-muted) p-3 text-left text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">
+<XButton as="a" href="#mo-16" variant="ghost" class="flex h-auto min-h-[90px] w-full items-center gap-3 whitespace-normal border bg-(--x-card-muted) p-3 text-left text-(--x-text-strong) hover:bg-(--x-elevated) hover:text-(--x-text-strong)">
 <img src="~/assets/img/1208/dd2564ca46659b79241cad80e13f180dbd120107.webp" alt="립싱크 일러스트" class="h-[54px] w-[72px] shrink-0 object-cover" loading="lazy" decoding="async">
 <span class="min-w-0 flex-1"><strong class="block text-[14px]">립싱크</strong><span class="mt-[4px] block text-[12px] leading-6 text-(--x-text-2)">오디오에 입 모양 맞추기 · 크레딧 확인 중 × 오디오 초(최대 30초)</span></span>
 <span class="shrink-0 text-lg text-(--x-text-2)">›</span>
@@ -293,11 +291,11 @@ function openMode(m) {
 </div>
 </div>
 <nav aria-label="하단 메뉴" class="flex border-t border-(--x-border) px-0.5 py-[8px]">
-<XButton as="a" href="#mo-03" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><House :size="18" /></span>스튜디오</XButton>
-<XButton as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><ImageIcon :size="18" /></span>이미지</XButton>
-<XButton as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><Play :size="18" /></span>영상</XButton>
-<XButton as="a" href="#mo-11" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><Folder :size="18" /></span>프로젝트</XButton>
-<XButton as="a" href="#mo-14" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><Ellipsis :size="18" aria-hidden="true" class="mx-auto shrink-0" /></span>더보기</XButton>
+<XButton as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><House :size="18" /></span>스튜디오</XButton>
+<XButton as="a" href="#mo-10" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><ImageIcon :size="18" /></span>이미지</XButton>
+<XButton as="a" href="#mo-13" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><Play :size="18" /></span>영상</XButton>
+<XButton as="a" href="#mo-18" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><Folder :size="18" /></span>프로젝트</XButton>
+<XButton as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0 whitespace-nowrap px-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="block text-lg leading-[1.3]"><Ellipsis :size="18" aria-hidden="true" class="mx-auto shrink-0" /></span>더보기</XButton>
 </nav>
 </div>
   </template>

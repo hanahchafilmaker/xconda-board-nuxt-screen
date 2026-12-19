@@ -3,7 +3,7 @@
 // 상태·옵션·클릭 위임(onFlexClick, data-act)을 여기서 공유한다.
 import { computed, ref } from 'vue'
 import { toast } from 'vue-sonner'
-import { buildScenePackage, useFlexBlockingLink, useFlexBlockingProjectLink } from '~/composables/useFlexBlockingLink'
+import { buildScenePackage, saveFlexBlockingProjectLink, sendCutToBlocking, useFlexBlockingLink, useFlexBlockingProjectLink, validateScenePackage } from '~/composables/useFlexBlockingLink'
 import { parseVoiceCommand } from '~/composables/useVoiceCommands'
 import { useReferenceReorder } from '~/composables/useReferenceReorder'
 import cut1 from '~/assets/img/1208/dc6fd0a1d9c236caeea17caab072fe6226f9534f.webp'
@@ -75,14 +75,14 @@ export function useFlexBoard() {
   const textModelOptions = opts(['Gemini 3.8', 'Sonnet 5'])
   const viewMode = ref('sheet')
   const viewModeOptions = [
-    { value: 'sheet', label: '시트' },
-    { value: 'panel', label: '패널' },
+    { value: 'sheet', label: 'Sheet' },
+    { value: 'panel', label: 'Panel' },
   ]
   const step = ref(1)
   const stepOptions = [
-    { value: '1', label: '1 프로젝트 설정' },
-    { value: '2', label: '2 씬 세팅' },
-    { value: '3', label: '3 패널 편집' },
+    { value: '1', label: '1 Project settings' },
+    { value: '2', label: '2 Scene Settings' },
+    { value: '3', label: '3 Edit Panel' },
   ]
   const stepModel = computed({
     get: () => String(step.value),
@@ -92,11 +92,11 @@ export function useFlexBoard() {
   // Scene 설정 (단계 1)
   const scenes = ref([
     {
-      id: 1, name: '씬 1', genre: '드라마', tone: '따뜻한', panelCount: 6, shotLength: '5초', promptMode: 'auto',
+      id: 1, name: 'Scene 1', genre: '드라마', tone: '따뜻한', panelCount: 6, shotLength: '5초', promptMode: 'auto',
       scenario: '아침 카페. 창가에 앉은 주인공이 떠나기로 한 결심을 상대에게 말하려 한다. 상대가 문을 열고 들어온다.',
     },
     {
-      id: 2, name: '씬 2', genre: '드라마', tone: '서정적인', panelCount: 4, shotLength: '5초', promptMode: 'auto',
+      id: 2, name: 'Scene 2', genre: '드라마', tone: '서정적인', panelCount: 4, shotLength: '5초', promptMode: 'auto',
       scenario: '카페를 나온 두 사람이 골목을 천천히 걷는다. 말없이 걷다 주인공이 먼저 입을 연다.',
     },
   ])
@@ -108,8 +108,8 @@ export function useFlexBoard() {
   // 샷 길이는 1분(60초)까지 (Cha 2026-12-17). 값은 초 단위 문자열이라 parseInt 그대로 쓴다.
   const shotLengthOptions = [...opts(['3초', '5초', '10초', '15초', '30초']), { value: '60초', label: '1분' }]
   const promptModeOptions = [
-    { value: 'auto', label: '✓ 자동 다듬기' },
-    { value: 'instant', label: '그대로 적용' },
+    { value: 'auto', label: '✓ Auto Refine' },
+    { value: 'instant', label: 'Instant Apply' },
   ]
   const promptModeDesc = computed(() => scene.value.promptMode === 'auto'
     ? '입력한 장면을 AI가 연출 프롬프트로 다듬어 적용해요.'
@@ -117,9 +117,9 @@ export function useFlexBoard() {
 
   // 참조 자산 (단계 2): 캐스트/배경 칩 + 등장인물·배경 추가 폼
   const refChips = ref([
-    { id: 1, text: '등장인물 · 주인공', label: '주인공', kind: '인물', type: '등장인물', img: cut1 },
-    { id: 2, text: '등장인물 · 상대', label: '상대', kind: '인물', type: '등장인물', img: cut2 },
-    { id: 3, text: '배경 · 카페', label: '카페', kind: '배경', type: '배경', img: cut4 },
+    { id: 1, text: '캐스트 · 주인공', label: '주인공', kind: '인물', type: 'Cast', img: cut1 },
+    { id: 2, text: '캐스트 · 상대', label: '상대', kind: '인물', type: 'Cast', img: cut2 },
+    { id: 3, text: '배경 · 카페', label: '카페', kind: '배경', type: 'Background', img: cut4 },
   ])
   const castForm = ref({ name: '', role: '', look: '', pose: '', face: '' })
   const bgForm = ref({ desc: '' })
@@ -134,12 +134,12 @@ export function useFlexBoard() {
 
   // CUT 결과 (시트/패널 보기)
   const cuts = ref([
-    { id: 1, img: cut1, durationSec: 5, desc: '창가에 앉은 주인공, 아침 빛이 얼굴에 닿는다', dialogue: '오늘은 꼭 말해야 해.', sound: '새소리, 찻잔 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: '1차', img: cut5 }, { id: 'v2', label: '2차', img: cut6 }, { id: 'v3', label: '3차', img: cut1 }] },
-    { id: 2, img: cut2, durationSec: 4, desc: '문을 열고 들어오는 상대, 주인공이 고개를 든다', dialogue: '왔어? 앉아.', sound: '문 여는 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: '1차', img: cut6 }, { id: 'v2', label: '2차', img: cut1 }, { id: 'v3', label: '3차', img: cut2 }] },
-    { id: 3, img: cut3, durationSec: 6, desc: '두 사람이 마주 앉은 미디엄 투샷, 침묵이 흐른다', dialogue: '…할 말이 있어.', sound: '시계 초침', currentVersionId: 'v3', versions: [{ id: 'v1', label: '1차', img: cut1 }, { id: 'v2', label: '2차', img: cut2 }, { id: 'v3', label: '3차', img: cut3 }] },
-    { id: 4, img: cut4, durationSec: 4, desc: '주인공 클로즈업, 결심한 표정으로 입을 연다', dialogue: '나, 떠나기로 했어.', sound: '—', currentVersionId: 'v3', versions: [{ id: 'v1', label: '1차', img: cut2 }, { id: 'v2', label: '2차', img: cut3 }, { id: 'v3', label: '3차', img: cut4 }] },
-    { id: 5, img: cut5, durationSec: 5, desc: '상대의 반응 클로즈업, 놀란 눈빛', dialogue: '뭐라고?', sound: '의자 끄는 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: '1차', img: cut3 }, { id: 'v2', label: '2차', img: cut4 }, { id: 'v3', label: '3차', img: cut5 }] },
-    { id: 6, img: cut6, durationSec: 6, desc: '창밖으로 시선을 돌리는 두 사람, 와이드 샷', dialogue: '—', sound: '바람 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: '1차', img: cut4 }, { id: 'v2', label: '2차', img: cut5 }, { id: 'v3', label: '3차', img: cut6 }] },
+    { id: 1, img: cut1, durationSec: 5, desc: '창가에 앉은 주인공, 아침 빛이 얼굴에 닿는다', dialogue: '오늘은 꼭 말해야 해.', sound: '새소리, 찻잔 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut5 }, { id: 'v2', label: 'v2', img: cut6 }, { id: 'v3', label: 'v3', img: cut1 }] },
+    { id: 2, img: cut2, durationSec: 4, desc: '문을 열고 들어오는 상대, 주인공이 고개를 든다', dialogue: '왔어? 앉아.', sound: '문 여는 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut6 }, { id: 'v2', label: 'v2', img: cut1 }, { id: 'v3', label: 'v3', img: cut2 }] },
+    { id: 3, img: cut3, durationSec: 6, desc: '두 사람이 마주 앉은 미디엄 투샷, 침묵이 흐른다', dialogue: '…할 말이 있어.', sound: '시계 초침', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut1 }, { id: 'v2', label: 'v2', img: cut2 }, { id: 'v3', label: 'v3', img: cut3 }] },
+    { id: 4, img: cut4, durationSec: 4, desc: '주인공 클로즈업, 결심한 표정으로 입을 연다', dialogue: '나, 떠나기로 했어.', sound: '—', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut2 }, { id: 'v2', label: 'v2', img: cut3 }, { id: 'v3', label: 'v3', img: cut4 }] },
+    { id: 5, img: cut5, durationSec: 5, desc: '상대의 반응 클로즈업, 놀란 눈빛', dialogue: '뭐라고?', sound: '의자 끄는 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut3 }, { id: 'v2', label: 'v2', img: cut4 }, { id: 'v3', label: 'v3', img: cut5 }] },
+    { id: 6, img: cut6, durationSec: 6, desc: '창밖으로 시선을 돌리는 두 사람, 와이드 샷', dialogue: '—', sound: '바람 소리', currentVersionId: 'v3', versions: [{ id: 'v1', label: 'v1', img: cut4 }, { id: 'v2', label: 'v2', img: cut5 }, { id: 'v3', label: 'v3', img: cut6 }] },
   ])
   const selectedId = ref(1)
   // cuts는 초기 6개이고 마지막 컷 삭제가 차단돼(delete-cut) 비지 않는다.
@@ -147,7 +147,7 @@ export function useFlexBoard() {
   const selectedIndex = computed(() => cuts.value.findIndex((c) => c.id === selectedId.value))
   const cutLightboxIndex = ref<number | null>(null)
   const cutItems = computed(() => cuts.value.map((cut, i) => ({
-    src: cut.img, label: `컷 ${i + 1}`, kind: '이미지', meta: cut.desc,
+    src: cut.img, label: `CUT ${i + 1}`, kind: '이미지', meta: cut.desc,
   })))
 
   // 편집 패널 (단계 3): 빠른 편집·리터치·재생성 확인
@@ -174,7 +174,7 @@ export function useFlexBoard() {
       else toast('그 번호의 컷이 없어요.')
     } else if (cmd.type === 'add-cut') {
       const id = Math.max(0, ...cuts.value.map((c) => c.id)) + 1
-      cuts.value.push({ id, img: cuts.value[cuts.value.length - 1]?.img ?? cut1, durationSec: 5, desc: '새 컷 설명을 적어 주세요', dialogue: '—', sound: '—', currentVersionId: 'v1', versions: [{ id: 'v1', label: '1차', img: cuts.value[cuts.value.length - 1]?.img ?? cut1 }] })
+      cuts.value.push({ id, img: cuts.value[cuts.value.length - 1]?.img ?? cut1, durationSec: 5, desc: '새 컷 설명을 적어 주세요', dialogue: '—', sound: '—', currentVersionId: 'v1', versions: [{ id: 'v1', label: 'v1', img: cuts.value[cuts.value.length - 1]?.img ?? cut1 }] })
       selectedId.value = id
       toast('컷을 추가했어요.')
     } else if (cmd.type === 'delete-cut') {
@@ -192,20 +192,35 @@ export function useFlexBoard() {
   // 장면 패키지: 컷 길이 누적·총 길이. 보내기 검사: 길이 없음 차단, 범위 밖 경고 후 진행.
   const scenePackage = computed(() => buildScenePackage(cuts.value))
   const projectLink = useFlexBlockingProjectLink()
-
+  function sendToBlocking(event: Event | undefined) {
+    const check = validateScenePackage(scenePackage.value, parseInt(scene.value.shotLength, 10))
+    if (check.errors.length) {
+      event?.preventDefault()
+      check.errors.forEach((m) => toast.error(m))
+      return
+    }
+    check.warnings.forEach((m) => toast.warning(m))
+    const i = cuts.value.findIndex((c) => c.id === selectedId.value)
+    const cutToSend = cuts.value[i]
+    if (cutToSend) sendCutToBlocking(bbLink.value, cutToSend, i + 1)
+    // 프로젝트 1:1 연결 저장
+    projectLink.value = { flexProjectId: 'flex-cafe-scene', blockingProjectId: 'blocking-cafe-scene', linkedAt: new Date().toISOString() }
+    saveFlexBlockingProjectLink(projectLink.value)
+  }
 
   // ── 클릭 위임: 화면당 @click 1개, data-act/data-arg 로 분기 ─────────
   const mockToast: Record<string, string> = {
     'preview-gen': '텍스트 프리뷰를 생성해요 · ✦ 100 (목업)',
     'image-gen': '이미지를 생성해요 · 새 그림은 장당 별도예요 (목업)',
     'sheet-download': '시트를 다운로드해요 (목업)',
-    'all-download': '전체 컷을 다운로드해요 (목업)',
+    'all-download': '전체 CUT을 다운로드해요 (목업)',
     'prompt-fix': '프롬프트를 자동 보정했어요 (목업)',
-    'upload-cut': '컷 이미지를 업로드해요 (목업)',
-    'download-cut': '컷 이미지를 다운로드해요 (목업)',
+    'upload-cut': 'CUT 이미지를 업로드해요 (목업)',
+    'download-cut': 'CUT 이미지를 다운로드해요 (목업)',
     'face-upload': '얼굴 원본을 업로드해요 (목업)',
     'bg-upload': '배경 이미지를 업로드해요 (목업)',
     'clear-sheet': '시트를 비워요 (목업)',
+    'save-project': '프로젝트를 저장했어요 (목업)',
     'add-reference': '참조 자산을 추가해요 (목업)',
   }
   function onFlexClick(event: MouseEvent) {
@@ -236,12 +251,6 @@ export function useFlexBoard() {
       case 'back-list':
         screen.value = 'list'
         break
-      // 저장하면 2단계(씬 세팅)로 넘어간다 (Cha 제보 2026-12-18)
-      case 'save-project':
-        toast('프로젝트를 저장했어요. 씬 세팅으로 넘어가요 (목업)')
-        markSaved()
-        step.value = 2
-        break
       case 'clear-search':
         searchQuery.value = ''
         genreFilter.value = '전체 장르'
@@ -261,15 +270,23 @@ export function useFlexBoard() {
         break
       case 'scene-add': {
         const id = Math.max(0, ...scenes.value.map((s) => s.id)) + 1
-        scenes.value.push({ id, name: `씬 ${id}`, genre: '드라마', tone: '따뜻한', panelCount: 6, shotLength: '5초', promptMode: 'auto', scenario: '' })
+        scenes.value.push({ id, name: `Scene ${id}`, genre: '드라마', tone: '따뜻한', panelCount: 6, shotLength: '5초', promptMode: 'auto', scenario: '' })
         activeSceneId.value = id
         markSaved()
         break
       }
       case 'scene-delete':
-        if (scenes.value.length <= 1) { toast('마지막 씬은 삭제할 수 없어요.'); break }
+        if (scenes.value.length <= 1) { toast('마지막 Scene은 삭제할 수 없어요.'); break }
         scenes.value = scenes.value.filter((s) => s.id !== activeSceneId.value)
         activeSceneId.value = scenes.value[0]?.id ?? activeSceneId.value
+        markSaved()
+        break
+      case 'panel-minus':
+        scene.value.panelCount = Math.max(1, scene.value.panelCount - 1)
+        markSaved()
+        break
+      case 'panel-plus':
+        scene.value.panelCount = Math.min(36, scene.value.panelCount + 1) // 패널 수 최대 36개 (Cha 2026-12-17)
         markSaved()
         break
       case 'ref-open':
@@ -277,7 +294,7 @@ export function useFlexBoard() {
         break
       case 'cast-add': {
         const name = castForm.value.name.trim() || '새 인물'
-        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `등장인물 · ${name}`, label: name, kind: '인물', type: '등장인물', img: cut3 })
+        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `캐스트 · ${name}`, label: name, kind: '인물', type: 'Cast', img: cut3 })
         castForm.value = { name: '', role: '', look: '', pose: '', face: '' }
         toast(`등장인물 ${name}을(를) 참조에 추가했어요 (목업)`)
         markSaved()
@@ -285,7 +302,7 @@ export function useFlexBoard() {
       }
       case 'bg-add': {
         const name = bgForm.value.desc.trim() || '새 배경'
-        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `배경 · ${name}`, label: name, kind: '배경', type: '배경', img: cut5 })
+        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `배경 · ${name}`, label: name, kind: '배경', type: 'Background', img: cut5 })
         bgForm.value = { desc: '' }
         toast(`배경 ${name}을(를) 참조에 추가했어요 (목업)`)
         markSaved()
@@ -308,7 +325,7 @@ export function useFlexBoard() {
         if (version) {
           selectedCut.value.currentVersionId = version.id
           selectedCut.value.img = version.img
-          toast(`컷 ${selectedIndex.value + 1} ${version.label} 버전을 선택했어요 (목업)`)
+          toast(`CUT ${selectedIndex.value + 1} ${version.label} 버전을 선택했어요 (목업)`)
           markSaved()
         }
         break
@@ -331,12 +348,18 @@ export function useFlexBoard() {
       case 'regen-confirm': {
         regenAsk.value = false
         const nextNo = selectedCut.value.versions.length + 1
-        selectedCut.value.versions.push({ id: `v${nextNo}`, label: `${nextNo}차`, img: selectedCut.value.img })
+        selectedCut.value.versions.push({ id: `v${nextNo}`, label: `v${nextNo}`, img: selectedCut.value.img })
         selectedCut.value.currentVersionId = `v${nextNo}`
-        toast(`컷 ${selectedIndex.value + 1}을(를) 다시 생성해요 · ✦ 50 (목업)`)
+        toast(`CUT ${selectedIndex.value + 1}을(를) 다시 생성해요 · ✦ 50 (목업)`)
         markSaved()
         break
       }
+      case 'continuity':
+        continuity.value = !continuity.value
+        break
+      case 'blocking':
+        sendToBlocking(event)
+        break
       default:
         break
     }
@@ -366,7 +389,7 @@ export function useFlexBoard() {
     refChips, refItems, refLightboxIndex, refReorder, castForm, bgForm,
     // CUT·편집 패널
     cuts, selectedId, selectedCut, selectedIndex, cutItems, cutLightboxIndex,
-    quickEdits, retouch, regenAsk, continuity, quickEditOpen, linkPanelOpen, selectCut, markSaved,
+    quickEdits, retouch, regenAsk, continuity, quickEditOpen, linkPanelOpen, selectCut,
     // 기존 동작 유지
     onVoiceCommand, bbLink, scenePackage, projectLink,
     // 위임 핸들러

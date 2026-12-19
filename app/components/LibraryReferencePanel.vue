@@ -4,7 +4,7 @@
      external=true면 슬롯 표시는 부모 화면의 기존 칩이 맡고, 이 컴포넌트는
      가져오기 버튼·피커·전달 수신만 담당한다(@add로 부모에 넘김). -->
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { Check, FolderOpen, GripVertical, Play, Search, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { createLibraryCatalog } from '~/data/library-assets'
@@ -72,7 +72,43 @@ onMounted(() => {
   // 라이브러리에서 넘어온 에셋을 슬롯에 꽂는다.
   const pending = store.consume(props.target)
   if (pending.length) deliver(pending)
+  window.addEventListener('paste', onPasteImage)
 })
+onUnmounted(() => window.removeEventListener('paste', onPasteImage))
+
+// 썸네일 클릭: 큰 화면 라이트박스 (Cha 2026-12-19)
+const lightboxIndex = ref(null)
+const lightboxItems = computed(() => slots.value.map(a => ({ src: a.thumb, label: a.name, kind: a.type || a.kind })))
+
+// 복사·붙여넣기로 참조 이미지 넣기 (Cha 2026-12-19): Ctrl+V / 붙여넣기 버튼
+let pasteSeq = 0
+function addPastedFiles(files) {
+  const images = [...files].filter(f => f.type?.startsWith('image/'))
+  if (!images.length) return false
+  deliver(images.map(f => ({
+    id: `paste-${Date.now()}-${++pasteSeq}`,
+    name: f.name && f.name !== 'image.png' ? f.name : '붙여넣은 이미지',
+    kind: 'image', type: '이미지', thumb: URL.createObjectURL(f), origin: '', project: '',
+  })))
+  return true
+}
+function onPasteImage(e) {
+  const files = e.clipboardData?.files
+  if (files?.length && addPastedFiles(files)) e.preventDefault()
+}
+async function pasteFromClipboard() {
+  try {
+    const items = await navigator.clipboard.read()
+    const files = []
+    for (const item of items) {
+      const type = item.types.find(t => t.startsWith('image/'))
+      if (type) files.push(await item.getType(type))
+    }
+    if (!addPastedFiles(files)) toast('클립보드에 이미지가 없어요. 이미지를 복사한 뒤 Ctrl+V로 붙여넣어 주세요')
+  } catch {
+    toast('붙여넣기 권한이 없어요. Ctrl+V로 붙여넣어 주세요')
+  }
+}
 
 const pickerRef = ref(null)
 function openPicker() {
@@ -117,55 +153,31 @@ const reorder = useReferenceReorder({
   setItems: list => { slots.value = list },
   label: (asset, i, list) => `${asset.name} ${referenceTags(list, a => a.kind)[i]}`,
 })
-// 붙여넣기·끌어 놓기로 들어온 이미지 (허PD 요청 2026-12-18).
-// 붙여넣기는 composables/useReferenceClipboard.ts가 'x-ref-fill' 이벤트로 보낸다.
-let pasteSeq = 0
-function placeImage(src) {
-  if (!src) return
-  pasteSeq += 1
-  deliver([{ id: `paste-${Date.now()}-${pasteSeq}`, name: '붙여 넣은 이미지', kind: 'image', type: '이미지', origin: '붙여넣기', project: '', thumb: src }], { silent: true })
-}
-const dropOver = ref(false)
-function onDragOver(e) {
-  e.preventDefault()
-  if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'
-  dropOver.value = true
-}
-function onDrop(e) {
-  e.preventDefault()
-  dropOver.value = false
-  const dt = e.dataTransfer
-  if (!dt) return
-  const files = [...dt.files].filter(f => f.type.startsWith('image/'))
-  if (files.length) { files.forEach(f => placeImage(URL.createObjectURL(f))); return }
-  const url = (dt.getData('text/uri-list') || dt.getData('text/plain') || '').split('\n')[0].trim()
-  if (/^(https?:|blob:|data:image\/|\/)/.test(url)) placeImage(url)
-}
-function onFill(e) { placeImage(e.detail?.src) }
 function onPickerKey(e) {
   if (e.key === 'Escape') pickerOpen.value = false
 }
 </script>
 
 <template>
-  <div class="library-ref-panel" @x-ref-fill.stop="onFill" @dragover="onDragOver" @dragleave="dropOver = false" @drop="onDrop">
+  <div class="library-ref-panel">
     <div v-if="!external && slots.length" class="mb-2 flex flex-wrap gap-2">
       <div
         v-for="(asset, i) in slots" :key="asset.id" v-bind="reorder.bind(asset, i)"
         tabindex="0" :aria-label="`${slotTags[i]} ${asset.name}, 전체 ${slots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`"
-        class="relative w-[124px] shrink-0 rounded-xl border border-(--x-border) bg-(--x-card-muted) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        class="relative w-[176px] max-w-full shrink-0 rounded-xl border border-(--x-border) bg-(--x-card-muted) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
         :class="limit > 0 && i >= limit ? 'opacity-40 grayscale' : ''"
       >
         <div class="relative aspect-video overflow-hidden bg-(--x-elevated)">
-          <img :src="asset.thumb" :alt="asset.name" class="h-full w-full object-cover">
+          <button type="button" data-ref-nodrag :aria-label="`${asset.name} 크게 보기`" class="block h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="lightboxIndex = i">
+            <img :src="asset.thumb" :alt="asset.name" class="h-full w-full object-cover">
+          </button>
           <span v-if="asset.kind === 'video'" class="absolute inset-0 flex items-center justify-center text-white"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/55"><Play :size="13" /></span></span>
           <span class="absolute bottom-1 left-1 rounded bg-black/70 px-1 py-px text-[11px] font-semibold text-white">역할 · {{ asset.type }}</span>
           <span class="absolute left-1 top-1 rounded bg-(--x-brand) px-1 py-px text-[11px] font-bold text-black">{{ slotTags[i] }}</span>
           <span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute bottom-1 right-1 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white"><GripVertical :size="13" /></span>
         </div>
         <div class="p-1.5">
-          <p class="truncate text-[11px] font-semibold text-(--x-text)" :title="asset.name">{{ asset.name }}</p>
-          <p class="mt-0.5 flex items-center gap-1 whitespace-nowrap"><span class="shrink-0 text-[11px] text-(--x-text-3)">만든 도구</span><span class="truncate rounded bg-white/[0.06] px-1 py-px text-[11px] font-semibold text-(--x-text-soft)">{{ asset.origin }}</span></p>
+          <p class="truncate text-[12px] font-semibold text-(--x-text)" :title="asset.name">{{ asset.name }}</p>
         </div>
         <button type="button" data-ref-nodrag :aria-label="`${asset.name} 빼기`" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="removeSlot(asset.id)"><X :size="12" /></button>
       </div>
@@ -182,8 +194,8 @@ function onPickerKey(e) {
       <XReferenceSlot label="@Image2" hint="이미지 넣기" @click="openPicker" />
       <XReferenceSlot label="@Image3" hint="이미지 넣기" @click="openPicker" />
     </div>
-    <div class="rounded-xl border-[1.5px] border-dashed p-3 text-center transition-colors" :class="dropOver ? 'border-(--x-brand) bg-(--x-brand)/10' : 'border-(--x-border-strong) bg-white/[0.02]'">
-      <p class="mb-2 text-[12px] font-semibold text-(--x-text-2)">참조 이미지를 여기에 넣어요 · 끌어 놓거나 붙여 넣어도 돼요</p>
+    <div class="rounded-xl border-[1.5px] border-dashed border-(--x-border-strong) bg-white/[0.02] p-3 text-center">
+      <p class="mb-2 text-[12px] font-semibold text-(--x-text-2)">참조 이미지를 여기에 넣어요 · 복사한 이미지는 Ctrl+V로 붙여넣기</p>
       <button
         type="button"
         class="flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border-[1.5px] border-(--x-brand) bg-(--x-brand)/10 px-4 text-[14px] font-extrabold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
@@ -192,6 +204,12 @@ function onPickerKey(e) {
       >
         <FolderOpen :size="16" />라이브러리에서 가져오기
       </button>
+      <button
+        type="button"
+        class="mt-2 flex h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) px-4 text-[13px] font-bold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        :class="compact ? 'w-full justify-center' : ''"
+        @click="pasteFromClipboard"
+      >붙여넣기</button>
     </div>
 
     <!-- 가져오기 피커: 라이브러리와 같은 검색·종류 필터·그리드 -->
@@ -223,7 +241,7 @@ function onPickerKey(e) {
             <span class="sr-only">라이브러리 불러오는 중</span>
             <div v-for="n in 8" :key="n" class="picker-skeleton-card"><div class="picker-skeleton-thumb" /><div class="picker-skeleton-line" /></div>
           </div>
-          <div v-else-if="pickerItems.length" class="grid grid-cols-3 items-start gap-2.5 [grid-auto-rows:max-content] sm:grid-cols-4">
+          <div v-else-if="pickerItems.length" class="grid grid-cols-2 items-start gap-2.5 [grid-auto-rows:max-content] sm:grid-cols-3">
             <button
               v-for="item in pickerItems" :key="item.id" type="button" :aria-pressed="picked.has(item.id)"
               class="overflow-hidden rounded-xl border bg-(--x-card-muted) text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
@@ -237,7 +255,7 @@ function onPickerKey(e) {
               </span>
               <span class="block p-2">
                 <span class="block truncate text-[12px] font-semibold text-(--x-text)">{{ item.name }}</span>
-                <span class="mt-0.5 block truncate text-[11px] text-(--x-text-3)"><span>{{ item.project }}</span><span> · </span><span>{{ item.origin }}</span></span>
+                <span class="mt-0.5 block truncate text-[11px] text-(--x-text-3)">{{ item.project }}</span>
               </span>
             </button>
           </div>
@@ -251,6 +269,7 @@ function onPickerKey(e) {
         </div>
       </div>
     </XModal>
+    <ReferenceLightbox v-model="lightboxIndex" :items="lightboxItems" />
   </div>
 </template>
 

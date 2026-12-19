@@ -19,7 +19,6 @@ defineProps({
           <p class="mt-0 max-w-[720px] text-[12px] leading-relaxed text-(--x-text-3)">사진 1장(방향별 최대 4장)으로 360° 공간을 만들고, 원하는 시점을 프레임으로 저장합니다.</p>
           <FreeToolNotice />
         </div>
-        <XButton as="a" href="#screen-24" variant="outline" class="h-[40px] shrink-0 whitespace-nowrap px-4 text-[12px] text-(--x-text)">사용법</XButton>
       </div>
       <div class="mt-0 flex h-[46px] flex-wrap items-center gap-[8px] pt-[16px] text-[12px]">
         <span class="font-medium">사용법</span><span class="flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-black"><Check :size="11" /></span><span>레퍼런스</span><span class="flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-black"><Check :size="11" /></span><span>360° 만들기</span><span class="flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-black"><Check :size="11" /></span>

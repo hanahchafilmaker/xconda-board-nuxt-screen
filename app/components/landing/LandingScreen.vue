@@ -26,9 +26,9 @@ const taStartCards = [
   { title: '이미지 만들기', description: '설명과 참조 이미지로 바로 생성', href: '#screen-ta-10', riseIndex: 4, linkClass: 'x-rise x-lift block cursor-pointer', cardClass: 'gap-1 h-[76px] px-4 py-3.5' },
 ]
 const moStartCards = [
-  { icon: 'play', title: '영상 한 컷 만들기', description: '참조 이미지와 설명으로 바로 생성', href: '#mo-06', buttonClass: 'mb-2.5 mt-6 flex h-auto min-h-[52px] w-full items-center justify-start gap-3 whitespace-normal px-4 py-3 text-left font-bold', iconWrapClass: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/10', descriptionClass: 'text-[13px] font-normal opacity-75' },
-  { icon: 'pencil', title: '작품 시작하기', description: '시나리오부터 컷까지, 스튜디오에서', href: '#mo-03', buttonVariant: 'outline', buttonClass: 'mb-2.5 flex h-auto min-h-[52px] w-full items-center justify-start gap-3 whitespace-normal bg-(--x-card) px-4 py-3 text-left text-(--x-text)', iconWrapClass: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--x-hover)', descriptionClass: 'text-[13px] font-normal text-(--x-text-3)' },
-  { icon: 'image', title: '이미지 만들기', href: '#mo-05', buttonVariant: 'outline', buttonClass: 'flex min-h-[52px] w-full items-center justify-start gap-3 whitespace-normal bg-(--x-card) px-4 py-3 text-left text-[14px] text-(--x-text)', iconWrapClass: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--x-hover)' },
+  { icon: 'play', title: '영상 한 컷 만들기', description: '참조 이미지와 설명으로 바로 생성', href: '#mo-02', buttonClass: 'mb-2.5 mt-6 flex h-auto min-h-[52px] w-full items-center justify-start gap-3 whitespace-normal px-4 py-3 text-left font-bold', iconWrapClass: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/10', descriptionClass: 'text-[13px] font-normal opacity-75' },
+  { icon: 'pencil', title: '작품 시작하기', description: '시나리오부터 컷까지, 스튜디오에서', href: '#mo-02', buttonVariant: 'outline', buttonClass: 'mb-2.5 flex h-auto min-h-[52px] w-full items-center justify-start gap-3 whitespace-normal bg-(--x-card) px-4 py-3 text-left text-(--x-text)', iconWrapClass: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--x-hover)', descriptionClass: 'text-[13px] font-normal text-(--x-text-3)' },
+  { icon: 'image', title: '이미지 만들기', href: '#mo-10', buttonVariant: 'outline', buttonClass: 'flex min-h-[52px] w-full items-center justify-start gap-3 whitespace-normal bg-(--x-card) px-4 py-3 text-left text-[14px] text-(--x-text)', iconWrapClass: 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--x-hover)' },
 ]
 </script>
 
@@ -41,7 +41,6 @@ const moStartCards = [
     <XButton as="a" href="#screen-13" variant="outline" class="h-8 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">영상 ▾</XButton>
     <XButton as="a" href="#screen-17" variant="outline" class="h-8 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">오디오</XButton>
     <XButton as="a" href="#screen-22" variant="outline" class="h-8 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">커뮤니티</XButton>
-    <XButton variant="outline" as="a" href="#screen-13" class="h-8 shrink-0 whitespace-nowrap border border-(--x-brand)/50 px-3 text-[13px] font-semibold text-(--x-brand) hover:bg-(--x-brand)/10">AI 제작 맡기기</XButton>
     <div class="flex-1" />
     <XButton as="a" href="#screen-45" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">Workspace</XButton>
     <XButton as="a" href="#screen-24" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2.5 text-[13px] text-(--x-text)">가이드</XButton>
@@ -52,15 +51,15 @@ const moStartCards = [
     <XButton as="a" href="#screen-02" class="h-8 shrink-0 whitespace-nowrap px-3.5 text-[13px] font-semibold">가입하고 시작하기</XButton>
   </XHeader>
 
-  <main class="mx-auto flex w-full max-w-[1280px] flex-1 items-center gap-12 px-10 py-8">
-    <div class="flex w-[520px] shrink-0 flex-col">
+  <main class="landing-hero mx-auto flex w-full max-w-[1280px] flex-1 items-center gap-12 px-10 py-8">
+    <div class="landing-hero-left flex w-[520px] shrink-0 flex-col">
       <p class="x-eyebrow x-rise" style="--i:0">AI로 영상 한 컷부터 작품까지</p>
       <h1 class="x-rise mt-2 text-[40px] leading-[1.15] font-bold tracking-[-1px] text-(--x-text-strong)" style="--i:1">무엇부터 만들까요?</h1>
       <BlocksStartCardGrid variant="icon" :items="pcStartCards" grid-class="mt-8 grid grid-cols-2 gap-3" card-class="x-rise x-lift flex h-full h-[88px] flex-row items-center justify-start gap-3.5 px-4 py-0 text-left" title-class="text-[14px] font-semibold" description-class="mt-0.5 text-[12px] leading-snug text-(--x-text-3)" />
       <p class="x-aux x-rise pt-5" style="--i:6">만들기는 가입 후 바로 이어져요.</p>
     </div>
 
-    <div class="x-rise min-w-0 flex-1" style="--i:2">
+    <div class="landing-hero-right x-rise min-w-0 flex-1" style="--i:2">
       <BlocksHeroCutCard device="pc" />
     </div>
   </main>
@@ -78,7 +77,6 @@ const moStartCards = [
   <template v-else-if="device === 'ta'">
   <XHeader device="ta" class="gap-2 px-8">
     <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
-    <XButton variant="outline" as="a" href="#screen-ta-13" class="h-8 shrink-0 whitespace-nowrap border border-(--x-brand)/50 text-[11px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <details class="relative shrink-0"><summary class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) text-[14px] text-(--x-text)"><Menu :size="14" /></summary><div class="absolute right-0 top-[40px] z-20 w-[280px] rounded-md border border-(--x-border) bg-(--x-card) p-2 shadow-xl"><XButton as="a" href="#screen-ta-06" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">스튜디오 ▾</XButton><XButton as="a" href="#screen-ta-10" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">이미지 ▾</XButton><XButton as="a" href="#screen-ta-13" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">영상 ▾</XButton><XButton as="a" href="#screen-ta-17" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">오디오</XButton><XButton as="a" href="#screen-ta-22" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">커뮤니티</XButton><XButton as="a" href="#screen-ta-45" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">Workspace</XButton><XButton as="a" href="#screen-ta-20" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">요금</XButton></div></details>
     <XButton as="a" href="#screen-ta-24" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">가이드</XButton>
     <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">허브</XButton>
@@ -120,8 +118,8 @@ const moStartCards = [
 <XHeader device="mo" class="gap-2">
 <a href="#mo-01" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0 object-left" loading="eager" decoding="async"></a>
 <span class="flex-1" />
-<XButton as="a" href="#mo-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(--x-text)">로그인</XButton>
-<XButton as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-9 w-9 shrink-0 px-3 text-(--x-text)"><Menu :size="15" /></XButton>
+<XButton as="a" href="#mo-02" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(--x-text)">로그인</XButton>
+<XButton as="a" href="#mo-04" variant="outline" aria-label="메뉴 열기" class="h-9 w-9 shrink-0 px-3 text-(--x-text)"><Menu :size="15" /></XButton>
 </XHeader>
 <main class="px-5 pb-6 pt-6">
 <p class="mb-0 text-[13px] text-(--x-text-3)">AI로 영상 한 컷부터 작품까지</p>

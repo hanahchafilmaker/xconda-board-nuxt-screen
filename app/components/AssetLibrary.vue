@@ -2,6 +2,7 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
+import { useMediaQuery } from '@vueuse/core'
 import {
   ArrowUpDown, AudioLines, Box, Building2, Check, ChevronDown, Clapperboard, CopyPlus, Download, Film,
   Copy, FolderOpen, Image as ImageIcon, Info, LayoutGrid, List, Lock, MoreHorizontal, Orbit, Pencil, Play, RefreshCw,
@@ -19,9 +20,8 @@ const props = defineProps({
 const pad = n => String(n).padStart(2, '0')
 const href = n => props.device === 'mo' ? `#mo-${pad(n)}` : props.device === 'ta' ? `#screen-ta-${pad(n)}` : `#screen-${pad(n)}`
 // 툴별 화면 번호 (기기마다 다름)
-const toolScreens = computed(() => props.device === 'mo'
-  ? { image: 5, video: 6, flex: 41, blocking: 42, turn: 4, create: 5 }
-  : { image: 10, video: 13, flex: 41, blocking: 42, turn: 9, create: 10 })
+// 화면 번호는 기기 공통 정본 (2026-12-19 통일)
+const toolScreens = computed(() => ({ image: 10, video: 13, flex: 41, blocking: 42, turn: 9, create: 10 }))
 const tools = computed(() => [
   { id: 'video', label: '영상 생성', desc: 'Ref-to-video', icon: Clapperboard, screen: toolScreens.value.video },
   { id: 'image', label: '이미지 생성', desc: '레퍼런스로 이미지 만들기', icon: ImageIcon, screen: toolScreens.value.image },
@@ -169,6 +169,10 @@ const copyScope = ref('assets') // assets | settings
 const copySwitch = ref(true)
 const renameName = ref('')
 const canManageProject = computed(() => currentProject.value !== '프로젝트 없음')
+// 프로젝트 종류: 영상 / 블로킹보드 등. 원본은 서버 라이브러리.
+const PROJECT_KINDS = { '디비전 제로': '블로킹보드', '판타지 숲': '블로킹보드' }
+const projectKind = computed(() => PROJECT_KINDS[currentProject.value] || '영상')
+const cardEditOpen = ref(false)
 function openCopy() {
   projMenuOpen.value = false
   copyName.value = `${currentProject.value} 복사본`
@@ -224,7 +228,7 @@ function doRenameProject() {
 const detail = ref(null)
 const toolScreenByOrigin = computed(() => ({
   '영상 생성': toolScreens.value.video, '이미지 생성': toolScreens.value.image,
-  'Flex Board': toolScreens.value.flex, 'Blocking Board': toolScreens.value.blocking, '오디오': props.device === 'mo' ? 10 : 17,
+  'Flex Board': toolScreens.value.flex, 'Blocking Board': toolScreens.value.blocking, '오디오': 17,
 }))
 async function copyPrompt(item) {
   try { await navigator.clipboard.writeText(item.prompt || '') } catch { /* 클립보드 불가 환경에서도 안내는 띄운다 */ }
@@ -257,14 +261,18 @@ function onUpload(e) {
   if (files.length) { switchTab('assets'); scope.value = 'project' }
   e.target.value = ''
 }
-const gridCols = computed(() => props.device === 'pc' ? 'repeat(4,minmax(0,1fr))' : props.device === 'ta' ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))')
+// PC 정본 반응형: 기기가 아니라 폭으로 열 수를 정한다 (모바일 2열)
+const narrow = useMediaQuery('(max-width: 640px)')
+const medium = useMediaQuery('(max-width: 1023px)')
+const colCount = computed(() => narrow.value ? 2 : medium.value ? 3 : 4)
+const gridCols = computed(() => `repeat(${colCount.value},minmax(0,1fr))`)
 const isMo = computed(() => props.device === 'mo')
 
 // ---- 가상 스크롤(TanStack Virtual) ----
 // 그리드는 열 개수만큼 묶은 행 단위, 리스트는 항목 단위로 가상화한다.
 // 보이는 행 + 오버스캔만 DOM에 있어 에셋이 수백 개여도 스크롤이 부드럽다.
 // 행 높이는 measureElement로 실측하므로 가져오기 버튼 등으로 카드가 커져도 맞는다.
-const cols = computed(() => props.device === 'pc' ? 4 : props.device === 'ta' ? 3 : 2)
+const cols = colCount
 const rows = computed(() => {
   if (view.value === 'list') return visible.value.map(item => [item])
   const out = []
@@ -308,9 +316,9 @@ watch([tab, scope, currentProject, view], () => {
     </p>
     <!-- 프로젝트 선택 -->
     <div class="mt-4 flex flex-wrap items-center gap-2">
-      <SelectMenu v-model="projectValue" :options="projectOptions" aria-label="프로젝트 선택" searchable>
+      <SelectMenu v-model="projectValue" :options="projectOptions" aria-label="프로젝트 선택" searchable :class="isMo ? 'w-full basis-full' : ''">
         <template #default="{ selected }">
-          <button type="button" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-[13px] font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'min-w-0 flex-1' : 'min-w-[220px]'">
+          <button type="button" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-[13px] font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'w-full min-w-0' : 'min-w-[220px]'">
             <FolderOpen :size="16" class="shrink-0 text-(--x-brand)" />
             <span class="min-w-0 flex-1 truncate text-left">{{ selected?.label }}</span>
             <XChip class="shrink-0 px-1.5 py-px text-[11px] font-semibold text-(--x-text-2)">{{ selected?.badge }}</XChip>
@@ -327,7 +335,10 @@ watch([tab, scope, currentProject, view], () => {
           <button type="button" role="menuitem" class="flex min-h-[44px] w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-2.5 text-left text-[13px] font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openRename"><Pencil :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 이름 변경</button>
         </div>
       </div>
-      <p class="flex items-center gap-2 text-[12px] text-(--x-text-3)"><Lock :size="13" />프로젝트 멤버만 볼 수 있어요</p>
+      <span class="flex h-11 items-center rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 text-[12px] font-bold text-(--x-text-2)">{{ projectKind }} 프로젝트</span>
+      <a v-if="projectKind === '블로킹보드'" :href="href(42)" class="flex h-11 items-center gap-2 rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) no-underline hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><FolderOpen :size="15" />블로킹보드에서 열기</a>
+      <button v-else type="button" :disabled="!canManageProject" class="flex h-11 items-center gap-2 rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) disabled:opacity-40" @click="cardEditOpen = true"><FolderOpen :size="15" />프로젝트 불러오기</button>
+      <p class="flex items-center gap-2 text-[12px] text-(--x-text-3)"><Lock :size="13" />서버 라이브러리가 원본 · 프로젝트 멤버만 볼 수 있어요</p>
       <a :href="href(45)" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-[13px] font-semibold text-(--x-text) no-underline transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Building2 :size="16" class="text-(--x-brand)" />워크스페이스</a>
       <p v-if="scope === 'all'" class="flex items-center gap-2 text-[12px] text-(--x-text-2)">
         <span>현재 프로젝트</span><span class="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-semibold text-(--x-text)">{{ currentProject }}</span><span>가져오기 대상</span>
@@ -355,7 +366,7 @@ watch([tab, scope, currentProject, view], () => {
       </label>
       <label class="relative flex items-center">
         <ArrowUpDown :size="14" class="pointer-events-none absolute left-3 text-(--x-text-3)" />
-        <select v-model="sort" aria-label="정렬" style="padding-left:34px" class="h-11 appearance-none rounded-xl border border-(--x-border) bg-(--x-elevated) pr-8 text-[13px] text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
+        <select v-model="sort" aria-label="정렬" style="padding-left:var(--x-space-32)" class="h-11 appearance-none rounded-xl border border-(--x-border) bg-(--x-elevated) pr-8 text-[13px] text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
           <option value="recent">최신순</option>
           <option value="name">이름순</option>
         </select>
@@ -416,9 +427,9 @@ watch([tab, scope, currentProject, view], () => {
           <span v-if="item.duration" class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] text-white">{{ item.duration }}</span>
         </div>
         <div class="p-3">
-          <p class="truncate text-[13px] font-semibold text-(--x-text)" :title="item.name">{{ item.name }}</p>
+          <p class="line-clamp-2 break-keep text-[13px] font-semibold leading-snug text-(--x-text)" :title="item.name">{{ item.name }}</p>
           <p class="mt-0.5 truncate text-[11px] text-(--x-text-3)"><span>{{ item.project }}</span> › <span>{{ item.type }}</span> · <span>{{ item.meta }}</span><span v-if="item.dateLabel"> · </span><span v-if="item.dateLabel">{{ item.dateLabel }}</span></p>
-          <p class="mt-1.5 flex flex-wrap items-center gap-2"><span class="text-[11px] text-(--x-text-3)">만든 도구</span><span class="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[11px] font-semibold text-(--x-text-soft)">{{ item.origin }}</span><span v-if="item.sourceProject" class="text-[11px] text-(--x-text-3)">원본 프로젝트</span><span v-if="item.sourceProject" class="rounded-md bg-(--x-brand)/15 px-1.5 py-0.5 text-[11px] font-semibold text-(--x-brand)">{{ item.sourceProject }}</span></p>
+          <p class="mt-1.5 flex flex-wrap items-center gap-2"><span v-if="item.sourceProject" class="text-[11px] text-(--x-text-3)">원본 프로젝트</span><span v-if="item.sourceProject" class="rounded-md bg-(--x-brand)/15 px-1.5 py-0.5 text-[11px] font-semibold text-(--x-brand)">{{ item.sourceProject }}</span></p>
           <p v-if="item.expired" class="mt-1.5 text-[11px] text-(--x-error)">다운로드 링크가 만료됐어요</p>
           <div class="mt-2.5 flex flex-wrap gap-2">
             <button type="button" class="flex h-11 min-w-[140px] flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-(--x-brand) px-2 text-[12px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="openSend(item)">
@@ -596,7 +607,6 @@ watch([tab, scope, currentProject, view], () => {
 
         <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-[13px]">
           <div><dt class="text-[11px] font-bold text-(--x-text-3)">모델</dt><dd class="mt-0.5 font-semibold text-(--x-text)">{{ detail.model }}</dd></div>
-          <div><dt class="text-[11px] font-bold text-(--x-text-3)">만든 도구</dt><dd class="mt-0.5 font-semibold text-(--x-text)">{{ detail.origin }}</dd></div>
           <div><dt class="text-[11px] font-bold text-(--x-text-3)">옵션</dt><dd class="mt-0.5 font-semibold text-(--x-text)">{{ detail.options || detail.meta }}</dd></div>
           <div><dt class="text-[11px] font-bold text-(--x-text-3)">크레딧</dt><dd class="mt-0.5 font-semibold text-(--x-text)">{{ detail.credit }}</dd></div>
           <div><dt class="text-[11px] font-bold text-(--x-text-3)">생성 일시</dt><dd class="mt-0.5 font-semibold text-(--x-text)">{{ detail.createdAt }}</dd></div>
@@ -624,6 +634,7 @@ watch([tab, scope, currentProject, view], () => {
       </div>
     </div>
   </XModal>
+  <CardEditScreen v-if="cardEditOpen" :project="currentProject" :kind="projectKind" :thumbs="thumbs" :device="device" @close="cardEditOpen = false" />
 </div>
 </template>
 

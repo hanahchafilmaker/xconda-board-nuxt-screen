@@ -76,12 +76,12 @@ const taDirectCards = [
 const moHeroCards = [
   { tool: "Flex Board", eyebrow: "01 · 스토리보드", title: "Flex Board", description: "시나리오를 컷으로 나누고 컷마다 고칩니다.", href: "#mo-41" },
   { tool: "Blocking Board", eyebrow: "02 · 3D 리허설", title: "Blocking Board", description: "GPU·블렌더 없이 동선과 카메라를 미리 봅니다.", href: "#mo-42" },
-  { tool: "Turn", eyebrow: "03 · 가상 세트", title: "Turn", description: "사진 한 장으로 360° 세트를 만듭니다.", href: "#mo-04" },
+  { tool: "Turn", eyebrow: "03 · 가상 세트", title: "Turn", description: "사진 한 장으로 360° 세트를 만듭니다.", href: "#mo-09" },
 ]
 const moDirectCards = [
   { tool: "Flex Board", title: "Flex Board", description: "시나리오 → 6~36컷 스토리보드", href: "#mo-41" },
   { tool: "Blocking Board", title: "Blocking Board", badge: "BETA", description: "동선을 그리고 3D로 미리 보기", href: "#mo-42" },
-  { tool: "Turn", title: "Turn", badge: "신규", description: "사진 한 장 → 360° 세트", href: "#mo-04" },
+  { tool: "Turn", title: "Turn", badge: "신규", description: "사진 한 장 → 360° 세트", href: "#mo-09" },
 ]
 
 // ── ta-03 (ta) ──
@@ -125,37 +125,37 @@ const taMoreTools = [
 // ── mo-23 (mo) ──
 // 공통 블록 데이터 (docs/common-blocks.md) — 마크업 대신 데이터만 둔다.
 const moRecentAssets = [
-  { kind: "인물", name: "아빠", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-06" }] },
-  { kind: "인물", name: "엄마", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-06" }] },
-  { kind: "인물", name: "아들", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-06" }] },
-  { kind: "인물", name: "아기", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-06" }] },
-  { kind: "배경", name: "집 앞 정면", meta: "안3 가족 SUV 광고 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-06" }] },
-  { kind: "배경", name: "차 실내 전체", meta: "안3 가족 SUV 광고 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-06" }] },
-  { kind: "배경", name: "차 실내 운전석", meta: "프로젝트 없음", actions: [{ label: "프로젝트로 옮기기", href: "#mo-11" }, { label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-06" }] },
-  { kind: "소품", name: "아기 카시트·쪽쪽이", meta: "안3 가족 SUV 광고 › 소품", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-06" }] },
-  { kind: "배경", name: "소금 사막 · 흩날리는 사진(가로)", nameClass: "mb-0 mt-1 text-[13px] font-bold", meta: "Seedream 배너 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-06" }] },
-  { kind: "배경", name: "소금 사막 · 흩날리는 사진(세로)", nameClass: "mb-0 mt-1 text-[13px] font-bold", meta: "Seedream 배너 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-06" }] },
+  { kind: "인물", name: "아빠", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-13" }] },
+  { kind: "인물", name: "엄마", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-13" }] },
+  { kind: "인물", name: "아들", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-13" }] },
+  { kind: "인물", name: "아기", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-13" }] },
+  { kind: "배경", name: "집 앞 정면", meta: "안3 가족 SUV 광고 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-13" }] },
+  { kind: "배경", name: "차 실내 전체", meta: "안3 가족 SUV 광고 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-13" }] },
+  { kind: "배경", name: "차 실내 운전석", meta: "프로젝트 없음", actions: [{ label: "프로젝트로 옮기기", href: "#mo-18" }, { label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-13" }] },
+  { kind: "소품", name: "아기 카시트·쪽쪽이", meta: "안3 가족 SUV 광고 › 소품", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-13" }] },
+  { kind: "배경", name: "소금 사막 · 흩날리는 사진(가로)", nameClass: "mb-0 mt-1 text-[13px] font-bold", meta: "Seedream 배너 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-13" }] },
+  { kind: "배경", name: "소금 사막 · 흩날리는 사진(세로)", nameClass: "mb-0 mt-1 text-[13px] font-bold", meta: "Seedream 배너 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#mo-41" }, { label: "영상 만들기", href: "#mo-13" }] },
 ]
 const moMoreTools = [
-  { tool: "이미지 생성", title: "이미지 생성", description: "Seedream 5.5 · GPT Image 2 · Nano Banana 등", href: "#mo-05" },
-  { tool: "Director's Cut", title: "Director's Cut", description: "그림체 + 대본 → 9컷 스토리보드", href: "#mo-05" },
-  { tool: "Art Director Pro", title: "Art Director Pro", description: "이미지 1장에서 키프레임 6장", href: "#mo-05" },
-  { tool: "SceneSnap", title: "SceneSnap", description: "모든 컷에서 같은 인물", href: "#mo-05" },
-  { tool: "YouTube Ref", title: "YouTube Ref", description: "유튜브 영상의 느낌으로 스토리보드", href: "#mo-05" },
-  { tool: "Director's Sequence", title: "Director's Sequence", description: "키프레임 + 줄거리 → 8장면", href: "#mo-05" },
-  { tool: "Face Swap", title: "Face Swap", description: "원래 얼굴을 다른 얼굴로 정확히", href: "#mo-27" },
-  { tool: "Expression Transformer", title: "Expression Transformer", description: "표정·시점·크기를 바꿔요", href: "#mo-27" },
-  { tool: "ClothSwap", title: "ClothSwap", description: "옷 부분을 칠하면 참고 옷으로", href: "#mo-27" },
-  { tool: "이미지 업스케일", title: "이미지 업스케일", description: "저화질 사진 → 4K (Topaz)", href: "#mo-27" },
-  { tool: "배경 지우기", title: "배경 지우기", description: "인물만 남기고 배경은 투명하게", href: "#mo-27" },
-  { tool: "CineGrade · AI 색보정", title: "CineGrade · AI 색보정", description: "영화 장면의 색을 AI가 그대로", href: "#mo-27" },
-  { tool: "Cinematic Image Blender", title: "Cinematic Image Blender", description: "인물 + 배경 합치기", href: "#mo-27" },
-  { tool: "Auto Angle Generator", title: "Auto Angle Generator", description: "이미지 1장에서 최대 34각도", href: "#mo-27" },
-  { tool: "SpinAngle", title: "SpinAngle", description: "원 위에서 카메라 자리 고르기", href: "#mo-27" },
-  { tool: "Arrow View", title: "Arrow View", description: "화살표를 그리면 그 시점으로", href: "#mo-27" },
-  { tool: "영상 생성", title: "영상 생성", description: "Seedance 2.5 · Kling 4.0 · Veo 3.1 등", href: "#mo-06" },
-  { tool: "Lip Sync", title: "Lip Sync", description: "어떤 목소리에도 입 모양 맞추기", href: "#mo-09" },
-  { tool: "SeedAudio", title: "SeedAudio", description: "스튜디오 · 보이스 · 드라마 · 템플릿", href: "#mo-10" },
+  { tool: "이미지 생성", title: "이미지 생성", description: "Seedream 5.5 · GPT Image 2 · Nano Banana 등", href: "#mo-10" },
+  { tool: "Director's Cut", title: "Director's Cut", description: "그림체 + 대본 → 9컷 스토리보드", href: "#mo-10" },
+  { tool: "Art Director Pro", title: "Art Director Pro", description: "이미지 1장에서 키프레임 6장", href: "#mo-10" },
+  { tool: "SceneSnap", title: "SceneSnap", description: "모든 컷에서 같은 인물", href: "#mo-10" },
+  { tool: "YouTube Ref", title: "YouTube Ref", description: "유튜브 영상의 느낌으로 스토리보드", href: "#mo-10" },
+  { tool: "Director's Sequence", title: "Director's Sequence", description: "키프레임 + 줄거리 → 8장면", href: "#mo-10" },
+  { tool: "Face Swap", title: "Face Swap", description: "원래 얼굴을 다른 얼굴로 정확히", href: "#mo-12" },
+  { tool: "Expression Transformer", title: "Expression Transformer", description: "표정·시점·크기를 바꿔요", href: "#mo-12" },
+  { tool: "ClothSwap", title: "ClothSwap", description: "옷 부분을 칠하면 참고 옷으로", href: "#mo-12" },
+  { tool: "이미지 업스케일", title: "이미지 업스케일", description: "저화질 사진 → 4K (Topaz)", href: "#mo-12" },
+  { tool: "배경 지우기", title: "배경 지우기", description: "인물만 남기고 배경은 투명하게", href: "#mo-12" },
+  { tool: "CineGrade · AI 색보정", title: "CineGrade · AI 색보정", description: "영화 장면의 색을 AI가 그대로", href: "#mo-12" },
+  { tool: "Cinematic Image Blender", title: "Cinematic Image Blender", description: "인물 + 배경 합치기", href: "#mo-12" },
+  { tool: "Auto Angle Generator", title: "Auto Angle Generator", description: "이미지 1장에서 최대 34각도", href: "#mo-12" },
+  { tool: "SpinAngle", title: "SpinAngle", description: "원 위에서 카메라 자리 고르기", href: "#mo-12" },
+  { tool: "Arrow View", title: "Arrow View", description: "화살표를 그리면 그 시점으로", href: "#mo-12" },
+  { tool: "영상 생성", title: "영상 생성", description: "Seedance 2.5 · Kling 4.0 · Veo 3.1 등", href: "#mo-13" },
+  { tool: "Lip Sync", title: "Lip Sync", description: "어떤 목소리에도 입 모양 맞추기", href: "#mo-16" },
+  { tool: "SeedAudio", title: "SeedAudio", description: "스튜디오 · 보이스 · 드라마 · 템플릿", href: "#mo-17" },
 ]
 </script>
 
@@ -168,7 +168,6 @@ const moMoreTools = [
     <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">영상 ▾</XButton>
     <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">오디오</XButton>
     <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">커뮤니티</XButton>
-    <XButton variant="outline" as="a" href="#screen-13" class="h-9 shrink-0 whitespace-nowrap border border-(--x-brand)/60 px-3 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Workspace</XButton>
     <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[13px] text-(--x-text)">Hub</XButton>
     <XButton as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-[12px] text-(--x-text)">요금</XButton>
@@ -247,7 +246,6 @@ const moMoreTools = [
   <template v-else-if="device === 'ta'">
   <XHeader device="ta" variant="plain" class="flex h-[56px] items-center gap-2 border-b border-(--x-border) px-[32px]">
     <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
-    <XButton variant="outline" as="a" href="#screen-ta-13" class="h-10 shrink-0 whitespace-nowrap border border-(--x-brand)/60 text-[12px] font-semibold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
     <details class="relative shrink-0"><summary class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) text-[14px] text-(--x-text)"><Menu :size="14" /></summary><div class="absolute right-0 top-[40px] z-20 w-[280px] rounded-md border border-(--x-border) bg-(--x-card) p-2 shadow-xl"><XButton as="a" href="#screen-ta-06" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">스튜디오 ▾</XButton><XButton as="a" href="#screen-ta-10" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">이미지 ▾</XButton><XButton as="a" href="#screen-ta-13" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">영상 ▾</XButton><XButton as="a" href="#screen-ta-17" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">오디오</XButton><XButton as="a" href="#screen-ta-22" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">커뮤니티</XButton><XButton as="a" href="#screen-ta-45" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">Workspace</XButton><XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">Hub</XButton><XButton as="a" href="#screen-ta-20" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">요금</XButton><XButton as="a" href="#screen-ta-43" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">MCP</XButton>
     <XButton as="a" href="#screen-ta-46" variant="ghost" class="h-[32px] w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">이용 신청</XButton><XButton as="a" href="#screen-ta-04" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)"><Compass :size="15" aria-hidden="true" class="shrink-0" />페이지 네비게이션</XButton><XButton as="a" href="#screen-ta-03" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</XButton><div class="flex items-center justify-between px-2 py-1.5"><span class="text-[13px]">프로젝트</span><span class="text-[12px] text-(--x-text-3)">29</span></div><XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-[13px] text-(--x-text)">새 소식</XButton></div></details>
     <div class="flex-1" />
@@ -318,17 +316,16 @@ const moMoreTools = [
   <template v-else-if="device === 'mo'">
 <div class="rounded-lg mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
 <XHeader device="mo" class="gap-2 px-3.5 py-3">
-<XButton as="a" href="#mo-02" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><Menu :size="15" /></XButton>
+<XButton as="a" href="#mo-04" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><Menu :size="15" /></XButton>
 <strong class="ml-1 whitespace-nowrap text-[14px]">홈</strong>
 <span class="flex-1" />
-<a href="#mo-12" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)"><XCreditBadge /></span></a>
-<a href="#mo-14" class="contents"><span class="flex h-9 w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
+<a href="#mo-20" class="contents"><span class="whitespace-nowrap text-[13px] text-(--x-text)"><XCreditBadge /></span></a>
+<a href="#mo-05" class="contents"><span class="flex h-9 w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-[13px]">J</span></a>
 </XHeader>
 <main class="x-page-mo pb-10 pt-6">
 <details class="mb-4 rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
 <summary class="cursor-pointer py-1.5 text-sm font-bold"><Menu :size="16" aria-hidden="true" class="shrink-0 mr-1" />메뉴 찾기</summary>
 <div class="pb-2 pt-1">
-<XButton variant="outline" as="a" href="#mo-06" class="mb-2 flex h-12 w-full items-center justify-center whitespace-nowrap border border-(--x-brand)/60 text-[14px] font-bold text-(--x-brand) hover:border border-(--x-brand)/60 bg-transparent/90">AI 제작 맡기기</XButton>
 <p class="mb-0 mt-2 text-[12px] leading-6 text-(--x-text-3)">홈 · 프로젝트 29</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">스튜디오 — 어떻게 시작할까요?</p>
 <p class="mb-0 text-[12px] leading-6 text-(--x-text-3)">인물·공간 준비 — 캐릭터 시트 · 배경 시트 · Turn</p>
@@ -341,13 +338,13 @@ const moMoreTools = [
 </details>
 <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
 <h1 class="x-h1">무엇을 만들까요?</h1>
-<XButton as="a" href="#mo-15" variant="outline" class="h-[32px] shrink-0 whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">▶ 사용법 따라 하기</XButton>
+<XButton as="a" href="#mo-26" variant="outline" class="h-[32px] shrink-0 whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">▶ 사용법 따라 하기</XButton>
 </div>
 <p class="x-subtitle mb-6 mt-2">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
 <BlocksStartCardGrid variant="tool" :items="moHeroCards" grid-class="flex flex-col gap-3" card-class="gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none" eyebrow-class="x-eyebrow m-0 mt-3" title-class="mt-1.5 text-[20px] font-bold tracking-[-0.3px] text-(--x-text-strong)" description-class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-2)" />
 <BlocksScreenSection title="프로젝트 · 최근 에셋" head-class="x-section-head mb-4 mt-10">
 <template #action>
-<XButton as="a" href="#mo-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">모두 보기 →</XButton>
+<XButton as="a" href="#mo-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-chip) text-[12px] text-(--x-text)">모두 보기 →</XButton>
 </template>
 </BlocksScreenSection>
 <BlocksAssetCardGrid :items="moRecentAssets" grid-class="grid grid-cols-2 gap-3" card-class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-3 text-(--x-text) shadow-none" content-class="" kind-class="m-0 text-[12px] text-(--x-text-3)" name-class="mb-0 mt-1 text-[14px] font-bold" meta-class="mb-0 mt-1 text-[12px] text-(--x-text-3)" actions-class="mt-3 flex flex-col gap-2" action-class="h-8 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-[12px] text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)" pencil-class="ml-0.5 shrink-0 text-(--x-text-3)" />
@@ -356,17 +353,17 @@ const moMoreTools = [
 <BlocksStartCardGrid variant="tool" title-row spacer-tag="span" :items="moDirectCards" grid-class="flex flex-col gap-3" card-class="gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none" title-class="text-[14px] text-(--x-text)" description-class="mb-0 mt-2 text-[13px] italic text-(--x-text-3)" />
 <BlocksScreenSection title="더 많은 도구" description="이미지·영상·오디오 도구 19개" layout="stacked" head-class="mb-3 mt-8 flex items-start justify-between gap-3" description-class="m-0 mt-1 text-[12px] leading-[17px] text-(--x-text-3)">
 <template #action>
-<XButton as="a" href="#mo-27" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-chip) px-3 text-[12px] text-(--x-text)">전체 도구 보기 →</XButton>
+<XButton as="a" href="#mo-12" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-chip) px-3 text-[12px] text-(--x-text)">전체 도구 보기 →</XButton>
 </template>
 </BlocksScreenSection>
 <BlocksToolCardGrid :items="moMoreTools" grid-class="grid grid-cols-2 gap-3" card-class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-3 text-(--x-text) shadow-none" content-class="" title-class="m-0 text-[13px] font-bold" description-class="mb-0 mt-1 text-[12px] italic text-(--x-text-3)" />
 </main>
 <nav class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 pb-2 pt-[8px]">
-<XButton as="a" href="#mo-03" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><House :size="12" /><span>스튜디오</span></XButton>
-<XButton as="a" href="#mo-05" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><ImageIcon :size="12" /><span>이미지</span></XButton>
-<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
-<XButton as="a" href="#mo-11" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
-<XButton as="a" href="#mo-14" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
+<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><House :size="12" /><span>스튜디오</span></XButton>
+<XButton as="a" href="#mo-10" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><ImageIcon :size="12" /><span>이미지</span></XButton>
+<XButton as="a" href="#mo-13" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
+<XButton as="a" href="#mo-18" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
+<XButton as="a" href="#mo-05" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
 </nav>
 </div>
   </template>

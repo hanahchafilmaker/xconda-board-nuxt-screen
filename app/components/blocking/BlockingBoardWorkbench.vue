@@ -104,7 +104,7 @@ const menus = computed(() => ({
       { label: '새 씬 · 프롬프트', act: 'go-create' },
       { label: 'JSON 불러오기', act: 'toast:JSON 불러오기 — 목업이라 파일은 열지 않아요' },
       { label: 'XCONDA 씬', act: 'toast:XCONDA 씬 — 목업이에요' },
-      { label: '저장', act: 'save' },
+      { label: '라이브러리에 저장', act: 'save' },
       { label: 'Blender JSON 내보내기', act: 'toast:Blender JSON 내보내기 — 목업이라 파일은 만들지 않아요' },
       { label: '오류 보고 복사', act: 'toast:오류 보고를 복사했어요 — 목업이에요' },
       { label: '오픈소스 고지', act: 'toast:오픈소스 고지 — 목업이에요' },
@@ -209,7 +209,7 @@ function runAction(a, v, el, e) {
   else if (a === 'go-space') { s.viewState = 'start'; s.createStep = 1; s.exportOpen = false }
   else if (a === 'go-export') { s.viewState = 'workbench'; s.exportOpen = true; s.step = 5 }
   else if (a === 'go-workbench') { s.viewState = 'workbench'; s.exportOpen = false; s.step = 3 }
-  else if (a === 'save') { s.saved = true; toast.success('저장했어요') }
+  else if (a === 'save') { s.saved = true; toast.success('서버 라이브러리에 저장했어요 — 라이브러리에서 다시 열 수 있어요') }
   else if (a === 'help') s.helpOpen = true
   else if (a === 'help-close') { if (!el || e.target === el || el.dataset.val === 'btn') s.helpOpen = false }
   else if (a === 'step') goStep(Number(v))
@@ -348,9 +348,6 @@ function onFocusout(e) {
         </label>
 
         <div v-if="filteredProjects.length" class="mt-4 grid gap-3" :class="isMo ? 'grid-cols-1' : isTa ? 'grid-cols-2' : 'grid-cols-3'">
-          <button type="button" class="flex min-h-[132px] flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-transparent text-[13px] font-bold text-(--x-text-2) hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="project-new">
-            <FolderPlus :size="22" />새 프로젝트
-          </button>
           <article v-for="p in filteredProjects" :key="p.id" class="flex min-h-[132px] flex-col rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) p-4">
             <button type="button" class="truncate text-left text-[15px] font-bold text-(--x-text) hover:text-(--x-brand)" data-act="project-open" :data-val="p.id">{{ p.title }}</button>
             <p class="m-0 mt-1.5 text-[12px] text-(--x-text-3)">{{ p.parts }}파트&nbsp;&nbsp;수정 {{ p.updated }}</p>

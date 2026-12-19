@@ -262,7 +262,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
           <div class="mt-4 flex items-start gap-2.5 rounded-(--x-radius-lg) border border-[rgba(253,203,29,0.4)] bg-(--x-brand)/[0.07] px-4 py-3.5" role="note">
             <ShieldCheck :size="18" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
             <p class="m-0 text-[13px] leading-relaxed text-(--x-text)">
-              신청만으로 워크스페이스가 바로 열리지는 않아요. 심사에서 승인된 뒤에 워크스페이스를 열어 드려요. <span>구독 없이 신청할 수 있어요.</span>
+              조직 워크스페이스 신청 화면이에요(Enterprise 포함). 신청만으로 워크스페이스가 바로 열리지는 않아요. 심사에서 승인된 뒤에 워크스페이스를 열어 드려요. <span>조직 결제는 준비 중이라 지금은 결제 없이 신청할 수 있어요.</span>
             </p>
           </div>
 
