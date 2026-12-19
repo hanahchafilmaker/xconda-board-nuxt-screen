@@ -183,8 +183,8 @@ function onPickerKey(e) {
       </div>
     </div>
     <div v-if="!external && (slots.length || undoStack.length)" class="mb-2 flex items-center gap-2">
-      <button type="button" class="h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-(length:--x-text-xs) text-(--x-text) disabled:opacity-40" :disabled="!undoStack.length" @click="undoSlots">되돌리기</button>
-      <button type="button" class="ml-auto h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-(length:--x-text-xs) text-(--x-text) disabled:opacity-40" :disabled="!slots.length" @click="clearSlots">참조 모두 빼기</button>
+      <button type="button" class="h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40" :disabled="!undoStack.length" @click="undoSlots">되돌리기</button>
+      <button type="button" class="ml-auto h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40" :disabled="!slots.length" @click="clearSlots">참조 모두 빼기</button>
     </div>
     <p v-if="!external && slots.length" class="mb-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">프롬프트에서 <span class="font-semibold text-(--x-text)">{{ slotOrderText }}</span>로 불러요{{ slots.length > 1 ? ' · 끌어서 순서 바꾸기' : '' }}</p>
     <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
@@ -198,7 +198,7 @@ function onPickerKey(e) {
       <p class="mb-2 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">참조 이미지를 여기에 넣어요 · 복사한 이미지는 Ctrl+V로 붙여넣기</p>
       <button
         type="button"
-        class="flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border-[1.5px] border-(--x-brand) bg-(--x-brand)/10 px-4 text-(length:--x-text-sm) font-extrabold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        class="flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border-[1.5px] border-(--x-brand) bg-(--x-brand)/10 px-4 text-(length:--x-text-sm) font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
         :class="compact ? 'w-full justify-center' : ''"
         @click="openPicker"
       >
@@ -264,7 +264,7 @@ function onPickerKey(e) {
         <div class="flex items-center gap-2 border-t border-(--x-chip) p-3">
           <span class="px-1 text-(length:--x-text-sm) font-bold text-(--x-text)"><span>{{ picked.size }}</span><span>개 선택됨</span></span>
           <span class="flex-1" />
-          <button type="button" class="flex h-11 items-center rounded-xl border border-(--x-border) px-4 text-(length:--x-text-sm) font-semibold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false">취소</button>
+          <button type="button" class="flex h-11 items-center rounded-xl border border-(--x-border) px-4 text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false">취소</button>
           <button type="button" :disabled="!picked.size" class="flex h-11 items-center rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40 x-btn-primary" @click="confirmPick">{{ confirmText }}</button>
         </div>
       </div>

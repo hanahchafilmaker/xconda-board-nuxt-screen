@@ -101,7 +101,7 @@ function exportPremiere() {
 <template>
   <div class="fixed inset-0 z-[60] flex flex-col bg-(--x-bg)" role="dialog" aria-label="카드 편집">
     <div class="flex min-h-[56px] flex-wrap items-center gap-2 border-b border-(--x-border) px-4 py-2">
-      <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="emit('close')">
+      <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="emit('close')">
         <ArrowLeft :size="15" />라이브러리
       </button>
       <div class="min-w-0">
@@ -151,7 +151,7 @@ function exportPremiere() {
               <div class="mt-2 flex gap-1.5">
                 <button type="button" :aria-label="`${i + 1}번 컷 앞으로`" class="flex h-11 w-11 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click.stop="move(cut.id, -1)"><ArrowUp :size="15" /></button>
                 <button type="button" :aria-label="`${i + 1}번 컷 뒤로`" class="flex h-11 w-11 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click.stop="move(cut.id, 1)"><ArrowDown :size="15" /></button>
-                <button type="button" class="flex h-11 flex-1 items-center justify-center gap-1 rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-xs) font-semibold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click.stop="selectedId = cut.id; regenerate(cut)"><RefreshCw :size="13" />재생성</button>
+                <button type="button" class="flex h-11 flex-1 items-center justify-center gap-1 rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click.stop="selectedId = cut.id; regenerate(cut)"><RefreshCw :size="13" />재생성</button>
               </div>
             </div>
           </article>

@@ -482,8 +482,8 @@
 .service .screen main > div:has(> h1) + p + div { margin-top:var(--x-space-16); }
 /* 오른쪽 프로젝트 영역: 이름과 결과 썸네일만 */
 .service-project-area {
-  padding:20px; border: 1px solid var(--x-border);
-  border-radius: var(--x-radius-md); background: var(--x-card);
+  padding:var(--x-space-20); border: 1px solid var(--x-border);
+  border-radius: var(--x-radius-lg); background: var(--x-card);
 }
 .service-project-area-label { font-size: var(--x-text-xs); font-weight: 700; color: var(--x-text-3); }
 .service-project-area-name { margin-top:4px; font-size: var(--x-text-base); font-weight: 800; color: var(--x-text-strong); }
@@ -1305,12 +1305,12 @@ main[class*="overflow-y-auto"] > .service-site-footer { margin-left:-40px; margi
 .service-studio-mode {
   box-sizing: border-box; display: inline-flex; align-items: center; flex-shrink: 0; white-space: nowrap; height: 36px; padding:0 12px;
   border: 1px solid var(--x-border); border-radius: var(--x-radius-pill);
-  background: transparent; color: var(--x-text-2); font-size: var(--x-text-xs); font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--x-text-2); font-size: var(--x-text-xs); font-weight: 500; cursor: pointer;
 }
 .service-studio-mode:hover { color: var(--x-text); border-color: var(--x-border-strong); }
 .service-studio-mode.is-on {
   background: var(--x-brand); border-color: var(--x-brand);
-  color: var(--x-on-brand, #111); font-weight: 800;
+  color: var(--x-on-brand, #111); font-weight: 700;
 }
 /* 프롬프트 패널 안 연출 선택지: 패널 폭에 맞춘다 */
 main .service-studio-modes { padding:8px 0; border-bottom: 0; background: transparent; }
@@ -1561,7 +1561,9 @@ main .service-studio-modes { padding:8px 0; border-bottom: 0; background: transp
 }
 .service-tool-layout:has(> .service-tool-refcol) > .service-tool-refcol { grid-column: 1; }
 .service-tool-layout:has(> .service-tool-refcol) > .service-tool-panel { grid-column: 2; }
-.service-tool-layout:has(> .service-tool-refcol) > .service-tool-results { grid-column: 3; }
+.service-tool-layout:has(> .service-tool-refcol) > .service-tool-results { grid-column: 3; width: auto !important; max-width: 100%; }
+/* 결과 열 안의 고정폭 자리표시(482px 등)가 열 밖으로 나가지 않게 */
+.service-tool-results [style*="width:482px"], .service-tool-results [class*="w-[482px]"] { max-width: 100%; }
 
 /* X 플로팅 버튼 정사각형 고정 (Cha 2026-12-19): 세로로 눌린 모양 방지.
    크기 조절(--fab-scale) 시에도 가로=세로, 로고 원본 비율 유지. */
@@ -1713,7 +1715,7 @@ body:has(.generic-menu) .service-ai-fab {
   .screen .panel-grid, .screen .faq-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .screen .panel-grid > *, .screen .faq-grid > * { min-width: 0; }
   /* 영상 생성 상태 화면: 왼쪽 제목 열 + 오른쪽 520px 열이 넘치던 행 */
-  .screen .flex:has(> [class*="w-[520px]"]) { flex-direction: column !important; }
+  .screen .flex:has(> [class*="w-[520px]"]) { flex-direction: column !important; flex-wrap: nowrap !important; }
   .screen .flex:has(> [class*="w-[520px]"]) > * { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
   /* 고정 px 열 그리드(요금제 비교표 등) 쌓기 */
   .screen [class*="grid-cols-["][class*="px_"] { grid-template-columns: minmax(0, 1fr) !important; }
@@ -1773,7 +1775,7 @@ body:has(.generic-menu) .service-ai-fab {
 }
 @media (max-width: 1023px) {
   /* s11 레이어 열(w-[638px])처럼 큰 고정폭 열이 화면 밖으로 밀리는 행 */
-  .screen .flex:not(.flex-col):has(> [class*="w-[638px]"], > [class*="w-[560px]"], > [class*="w-[520px]"]) { flex-direction: column !important; }
+  .screen .flex:not(.flex-col):has(> [class*="w-[638px]"], > [class*="w-[560px]"], > [class*="w-[520px]"]) { flex-direction: column !important; flex-wrap: nowrap !important; }
   .screen [class*="w-[638px]"], .screen [class*="w-[560px]"] { width: 100% !important; max-width: 100% !important; flex-shrink: 1 !important; }
 }
 @media (max-width: 1023px) {
@@ -1860,3 +1862,25 @@ body:has(.generic-menu) .service-ai-fab {
   pointer-events: none;
 }
 .service-ai-fab.is-docked .service-ai-fab-label { display: none !important; }
+
+/* 로그인 전 모바일 헤더가 390px에서 34px 넘쳐 메뉴 버튼이 화면 밖으로 밀리던 것
+   (2026-12-19 반응형 전수조사): 좁은 폭에서 로고·버튼 여백을 줄인다. */
+@media (max-width: 480px) {
+  .service-common-header .service-common-logo img { height: 16px !important; width: auto !important; }
+  .service-common-header .service-common-join,
+  .service-common-header .service-common-login { padding-left: var(--x-space-8) !important; padding-right: var(--x-space-8) !important; font-size: var(--x-text-xs) !important; margin-left: 0; }
+  .service-common-header { gap: var(--x-space-4); }
+}
+/* 큰 고정폭 열(520·560·638px)을 세로로 쌓은 행은 줄바꿈(wrap)을 끈다.
+   세로 방향 + wrap + 높이 제한이 겹치면 열이 오른쪽 화면 밖으로 새로 생겨
+   태블릿·모바일에서 가로 스크롤이 났다(s11·s15, 2026-12-19). */
+@media (max-width: 1023px) {
+  .service .screen .flex.flex:not(.flex-col):has(> [class*="w-[638px]"], > [class*="w-[560px]"], > [class*="w-[520px]"]) { flex-wrap: nowrap !important; flex-direction: column !important; height: auto; }
+  .service .screen .flex.flex:not(.flex-col):has(> [class*="w-[638px]"], > [class*="w-[560px]"], > [class*="w-[520px]"]) > * { flex: none !important; height: auto !important; max-height: none !important; overflow-y: visible !important; }
+}
+@media (max-width: 480px) {
+  .service .screen .service-common-header { padding-left: var(--x-space-8); padding-right: var(--x-space-8); }
+  .service .screen .service-common-header .service-common-logo img,
+  .service .screen .service-common-header > a:first-child img { height: 16px !important; width: auto !important; max-width: 88px; }
+  .service .screen .service-common-header .service-common-ko { padding-left: var(--x-space-4); padding-right: var(--x-space-4); }
+}

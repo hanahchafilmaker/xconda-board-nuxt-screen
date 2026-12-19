@@ -34,7 +34,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
 
 <template>
   <button type="button" data-community-share
-    class="flex h-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-(--x-brand)/70 px-3 text-(length:--x-text-xs) font-bold text-(--x-brand) hover:bg-(--x-brand)/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+    class="flex h-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-(--x-brand)/70 px-3 text-(length:--x-text-sm) font-bold text-(--x-brand) hover:bg-(--x-brand)/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
     :class="[wide ? 'h-11 w-full text-(length:--x-text-sm)' : '', attrs.class]"
     @click="openModal">
     <Share2 :size="13" aria-hidden="true" />커뮤니티에 공유하기
@@ -70,7 +70,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
 
       <div class="mt-5 flex gap-2">
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-md border border-(--x-border) text-(length:--x-text-sm) font-bold text-(--x-text)" @click="open = false">취소</button>
-        <button type="button" class="flex h-11 flex-[2] items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-extrabold text-(--x-on-brand) x-btn-primary" @click="share">
+        <button type="button" class="flex h-11 flex-[2] items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary" @click="share">
           <Share2 :size="14" aria-hidden="true" />커뮤니티에 공유하기
         </button>
       </div>

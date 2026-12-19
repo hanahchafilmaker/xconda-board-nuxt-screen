@@ -5,7 +5,7 @@ import { ArrowUpRight, Library } from '@lucide/vue'
 </script>
 
 <template>
-  <section aria-label="허브" class="mx-auto flex w-full max-w-[560px] flex-col items-start gap-4 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-6 text-(--x-text)">
+  <section aria-label="허브" class="mx-auto flex w-full max-w-[560px] flex-col items-start gap-4 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5 text-(--x-text)">
     <span class="flex h-11 w-11 items-center justify-center rounded-full bg-(--x-brand) text-black">
       <Library :size="20" aria-hidden="true" />
     </span>

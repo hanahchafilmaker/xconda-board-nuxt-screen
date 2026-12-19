@@ -223,7 +223,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
       <a :href="href(43)" :class="navBtn">MCP</a>
       <a :href="href(46)" aria-current="page" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 px-3 text-(length:--x-text-xs) font-semibold text-(--x-brand) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이용 신청</a>
       <a :href="href(46)" class="ml-1 flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) font-bold text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="KO 언어 선택"><Globe :size="15" aria-hidden="true" />KO</a>
-      <a :href="href(5)" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="프로필 메뉴">J</a>
+      <a :href="href(5)" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="프로필 메뉴">J</a>
     </XHeader>
 
     <!-- 상단 바 (태블릿) -->
@@ -235,7 +235,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
       <span class="flex-1" />
       <a :href="href(46)" aria-current="page" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 px-3 text-(length:--x-text-xs) font-semibold text-(--x-brand) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이용 신청</a>
       <a :href="pricingHref" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) px-2 text-(length:--x-text-sm) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><XCreditBadge /></a>
-      <a :href="href(5)" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="프로필 메뉴">J</a>
+      <a :href="href(5)" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="프로필 메뉴">J</a>
     </XHeader>
 
     <!-- 상단 바 (모바일) -->
@@ -267,7 +267,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
           </div>
 
           <!-- 완료 상태 -->
-          <div v-if="submitted" class="mt-6 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-6" aria-live="polite">
+          <div v-if="submitted" class="mt-6 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5" aria-live="polite">
             <CircleCheck :size="40" class="text-(--x-brand)" aria-hidden="true" />
             <h2 ref="successHeadingRef" tabindex="-1" class="m-0 mt-3 text-(length:--x-text-xl) font-bold outline-none">신청이 접수됐어요</h2>
             <p class="m-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-soft)">
@@ -325,7 +325,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
           </div>
 
           <!-- 신청 폼 -->
-          <form v-else class="mt-6 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5 sm:p-6" novalidate @submit.prevent="onSubmit">
+          <form v-else class="mt-6 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5" novalidate @submit.prevent="onSubmit">
             <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">* 표시는 필수 입력이에요</p>
 
             <div class="mt-5 grid gap-5" :class="{ 'grid-cols-2': isPc }">
@@ -420,7 +420,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                       :aria-labelledby="uid('plan-label')"
                       :aria-invalid="!!errors.plan"
                       :aria-describedby="errors.plan ? `${uid('plan-hint')} ${uid('plan-error')}` : uid('plan-hint')"
-                      class="flex h-12 w-full items-center justify-between gap-2 rounded-(--x-radius-md) border bg-(--x-panel) px-3.5 text-left text-(length:--x-text-sm) outline-none transition focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
+                      class="flex h-12 w-full items-center justify-between gap-2 rounded-(--x-radius-md) border bg-(--x-panel) px-3 text-left text-(length:--x-text-sm) outline-none transition focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
                       :class="[inputBorder('plan'), form.plan ? 'text-(--x-text)' : 'text-(--x-text-dim)']"
                     >
                       <span class="min-w-0 truncate">{{ selected?.label }}</span>
@@ -445,7 +445,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                     <button
                       :id="uid('usage')" type="button" :disabled="submitting"
                       :aria-labelledby="uid('usage-label')"
-                      class="flex h-12 w-full items-center justify-between gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3.5 text-left text-(length:--x-text-sm) outline-none transition focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
+                      class="flex h-12 w-full items-center justify-between gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-left text-(length:--x-text-sm) outline-none transition focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
                       :class="form.usage ? 'text-(--x-text)' : 'text-(--x-text-dim)'"
                     >
                       <span class="min-w-0 truncate">{{ selected?.label }}</span>
@@ -537,7 +537,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                   </label>
                   <button
                     type="button" :aria-expanded="showConsentDetail" :aria-controls="uid('consent-detail')"
-                    class="flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-(--x-radius-md) px-2 text-(length:--x-text-xs) font-medium text-(--x-text-soft) underline decoration-(--x-disabled) underline-offset-4 outline-none transition hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+                    class="flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-(--x-radius-md) px-3 text-(length:--x-text-sm) font-medium text-(--x-text-soft) underline decoration-(--x-disabled) underline-offset-4 outline-none transition hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-(--x-brand)"
                     @click="showConsentDetail = !showConsentDetail"
                   >
                     <span>{{ showConsentDetail ? '접기' : '자세히 보기' }}</span>

@@ -133,10 +133,10 @@ onBeforeUnmount(() => {
             autoplay
             class="aspect-video w-full overflow-hidden rounded-(--x-radius-lg) border border-(--x-border)"
           />
-          <aside class="rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-panel) p-4" aria-label="프롬프트와 레퍼런스">
+          <aside class="rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-panel) p-5" aria-label="프롬프트와 레퍼런스">
             <p class="m-0 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">프롬프트</p>
             <p class="m-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text)">{{ promptText }}</p>
-            <button type="button" class="mt-3 h-9 rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text)" @click="copyPrompt">{{ copied ? '복사됨' : '프롬프트 복사' }}</button>
+            <button type="button" class="mt-3 h-9 rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) font-bold text-(--x-text)" @click="copyPrompt">{{ copied ? '복사됨' : '프롬프트 복사' }}</button>
             <p class="m-0 mt-5 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">레퍼런스</p>
             <div class="mt-2 flex flex-wrap gap-2">
               <figure v-for="r in refs" :key="r.label" class="m-0 w-[120px]">

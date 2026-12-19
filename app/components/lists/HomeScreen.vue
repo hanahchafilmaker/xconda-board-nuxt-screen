@@ -163,21 +163,21 @@ const moMoreTools = [
   <template v-if="device === 'pc'">
   <XHeader device="pc" variant="plain" class="flex h-16 items-center gap-2 px-6">
     <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
-    <XButton as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">스튜디오 ▾</XButton>
-    <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">이미지 ▾</XButton>
-    <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">영상 ▾</XButton>
-    <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">오디오</XButton>
-    <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">커뮤니티</XButton>
-    <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton>
-    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-sm) text-(--x-text)">Hub</XButton>
-    <XButton as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">요금</XButton>
-    <XButton as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
-    <XButton as="a" href="#screen-46" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-sm) text-(--x-text)">이용 신청</XButton>
+    <XButton as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton>
+    <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이미지 ▾</XButton>
+    <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">영상 ▾</XButton>
+    <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">오디오</XButton>
+    <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton>
+    <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton>
+    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">Hub</XButton>
+    <XButton as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">요금</XButton>
+    <XButton as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
+    <XButton as="a" href="#screen-46" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이용 신청</XButton>
     <div class="flex-1" />
-    <XButton as="a" href="#screen-04" variant="outline" class="h-9 shrink-0 whitespace-nowrap w-9 px-0 justify-center text-(length:--x-text-xs) text-(--x-text)" aria-label="페이지 네비게이션" title="페이지 네비게이션"><Compass :size="15" aria-hidden="true" class="shrink-0" /><span class="sr-only">페이지 네비게이션</span></XButton>
-    <XButton as="a" href="#screen-03" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</XButton>
-    <XButton as="a" href="#screen-18" variant="outline" class="h-9 w-[108px] shrink-0 justify-between whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">프로젝트 <span>29</span></XButton>
-    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">새 소식</XButton>
+    <XButton as="a" href="#screen-04" variant="outline" class="h-9 shrink-0 whitespace-nowrap w-9 px-0 justify-center text-(length:--x-text-sm) text-(--x-text)" aria-label="페이지 네비게이션" title="페이지 네비게이션"><Compass :size="15" aria-hidden="true" class="shrink-0" /><span class="sr-only">페이지 네비게이션</span></XButton>
+    <XButton as="a" href="#screen-03" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</XButton>
+    <XButton as="a" href="#screen-18" variant="outline" class="h-9 w-[108px] shrink-0 justify-between whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">프로젝트 <span>29</span></XButton>
+    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">새 소식</XButton>
     <a href="#screen-20" class="contents"><span class="shrink-0 whitespace-nowrap text-(length:--x-text-sm)"><XCreditBadge /></span></a>
     <a href="#screen-05" class="contents"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm)">J</span></a>
   </XHeader>
@@ -189,28 +189,28 @@ const moMoreTools = [
       <div class="flex h-9 items-center rounded-lg border border-(--x-border) bg-(--x-card) px-2">
         <span class="px-2 text-(length:--x-text-sm)">홈</span>
       </div>
-      <XButton as="a" href="#screen-18" variant="ghost" class="h-9 px-3 justify-between whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">프로젝트 <span>29</span></XButton>
+      <XButton as="a" href="#screen-18" variant="ghost" class="h-9 px-3 justify-between whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프로젝트 <span>29</span></XButton>
       <p class="px-2 pt-3 pb-1 x-aux">스튜디오</p>
-      <XButton as="a" href="#screen-06" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">어떻게 시작할까요?</XButton>
+      <XButton as="a" href="#screen-06" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">어떻게 시작할까요?</XButton>
       <p class="px-2 pt-3 pb-1 x-aux">인물·공간 준비</p>
-      <XButton as="a" href="#screen-07" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">캐릭터 시트</XButton>
-      <XButton as="a" href="#screen-08" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">배경 시트</XButton>
+      <XButton as="a" href="#screen-07" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">캐릭터 시트</XButton>
+      <XButton as="a" href="#screen-08" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경 시트</XButton>
       <XButton as="a" href="#screen-09" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Turn</XButton>
       <p class="px-2 pt-3 pb-1 x-aux">보드</p>
-      <XButton as="a" href="#screen-41" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">Flex Board</XButton>
+      <XButton as="a" href="#screen-41" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Flex Board</XButton>
       <XButton as="a" href="#screen-42" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Blocking Board</XButton>
       <p class="px-2 pt-3 pb-1 x-aux">이미지</p>
-      <XButton as="a" href="#screen-10" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이미지 생성</XButton>
-      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이미지 업스케일</XButton>
-      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">배경 지우기</XButton>
-      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">옷 바꾸기</XButton>
+      <XButton as="a" href="#screen-10" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 생성</XButton>
+      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 업스케일</XButton>
+      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경 지우기</XButton>
+      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">옷 바꾸기</XButton>
       <p class="px-2 pt-3 pb-1 x-aux">영상</p>
-      <XButton as="a" href="#screen-13" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">영상 생성</XButton>
-      <XButton as="a" href="#screen-16" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">립싱크</XButton>
+      <XButton as="a" href="#screen-13" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">영상 생성</XButton>
+      <XButton as="a" href="#screen-16" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">립싱크</XButton>
       <p class="px-2 pt-3 pb-1 x-aux">오디오 · 커뮤니티</p>
-      <XButton as="a" href="#screen-17" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">오디오</XButton>
-      <XButton as="a" href="#screen-22" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">커뮤니티</XButton>
-      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">전체 도구 보기</XButton>
+      <XButton as="a" href="#screen-17" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">오디오</XButton>
+      <XButton as="a" href="#screen-22" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton>
+      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기</XButton>
       <div class="flex-1" />
       <XButton variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap x-aux" @click="sidebarOpen = false">« 메뉴 접기</XButton>
     </aside>
@@ -218,7 +218,7 @@ const moMoreTools = [
     <main class="min-w-0 flex-1 x-page-pc pt-10 pb-16">
       <div class="flex items-center gap-4">
         <h1 class="x-h1">무엇을 만들까요?</h1>
-        <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+        <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
       </div>
       <p class="x-subtitle mt-2">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
 
@@ -236,7 +236,7 @@ const moMoreTools = [
 
       <BlocksScreenSection title="더 많은 도구" description="이미지·영상·오디오 도구 19개" head-class="x-section-head mt-12">
         <template #action>
-          <XButton as="a" href="#screen-12" variant="outline" class="h-8 w-[120px] whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">전체 도구 보기 →</XButton>
+          <XButton as="a" href="#screen-12" variant="outline" class="h-8 w-[120px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기 →</XButton>
         </template>
       </BlocksScreenSection>
       <BlocksToolCardGrid :items="pcMoreTools" grid-class="mt-5 flex flex-wrap gap-5 pb-4" card-class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)" />
@@ -258,28 +258,28 @@ const moMoreTools = [
     <a href="#screen-ta-03" class="contents"><div class="flex items-center rounded-lg border border-(--x-border) bg-(--x-card) px-2 py-1.5">
       <span class="px-2 text-(length:--x-text-sm)">홈</span>
     </div></a>
-    <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-10 justify-between whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">프로젝트 <span>29</span></XButton>
+    <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-10 justify-between whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프로젝트 <span>29</span></XButton>
     <p class="shrink-0 whitespace-nowrap px-1 x-aux">스튜디오</p>
-    <XButton as="a" href="#screen-ta-06" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">어떻게 시작할까요?</XButton>
+    <XButton as="a" href="#screen-ta-06" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">어떻게 시작할까요?</XButton>
     <p class="shrink-0 whitespace-nowrap px-1 x-aux">인물·공간 준비</p>
-    <XButton as="a" href="#screen-ta-07" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">캐릭터 시트</XButton>
-    <XButton as="a" href="#screen-ta-08" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">배경 시트</XButton>
+    <XButton as="a" href="#screen-ta-07" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">캐릭터 시트</XButton>
+    <XButton as="a" href="#screen-ta-08" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경 시트</XButton>
     <XButton as="a" href="#screen-ta-09" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Turn</XButton>
     <p class="shrink-0 whitespace-nowrap px-1 x-aux">보드</p>
-    <XButton as="a" href="#screen-ta-41" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">Flex Board</XButton>
+    <XButton as="a" href="#screen-ta-41" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Flex Board</XButton>
     <XButton as="a" href="#screen-ta-42" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Blocking Board</XButton>
     <p class="shrink-0 whitespace-nowrap px-1 x-aux">이미지</p>
-    <XButton as="a" href="#screen-ta-10" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이미지 생성</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이미지 업스케일</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">배경 지우기</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">옷 바꾸기</XButton>
+    <XButton as="a" href="#screen-ta-10" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 생성</XButton>
+    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 업스케일</XButton>
+    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경 지우기</XButton>
+    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">옷 바꾸기</XButton>
     <p class="shrink-0 whitespace-nowrap px-1 x-aux">영상</p>
-    <XButton as="a" href="#screen-ta-13" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">영상 생성</XButton>
-    <XButton as="a" href="#screen-ta-16" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">립싱크</XButton>
+    <XButton as="a" href="#screen-ta-13" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">영상 생성</XButton>
+    <XButton as="a" href="#screen-ta-16" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">립싱크</XButton>
     <p class="shrink-0 whitespace-nowrap px-1 x-aux">오디오 · 커뮤니티</p>
-    <XButton as="a" href="#screen-ta-17" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">오디오</XButton>
-    <XButton as="a" href="#screen-ta-22" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">커뮤니티</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-9 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">전체 도구 보기</XButton>
+    <XButton as="a" href="#screen-ta-17" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">오디오</XButton>
+    <XButton as="a" href="#screen-ta-22" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton>
+    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-9 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기</XButton>
     <XButton @click="showNav = !showNav" variant="ghost" class="h-9 justify-start whitespace-nowrap x-aux">« 메뉴 접기</XButton>
   <span aria-hidden="true" class="w-4 shrink-0" /></nav>
 
@@ -288,7 +288,7 @@ const moMoreTools = [
     <main class="min-w-0 flex-1">
       <div class="flex items-center gap-3">
         <h1 class="x-h1">무엇을 만들까요?</h1>
-        <XButton as="a" href="#screen-ta-24" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+        <XButton as="a" href="#screen-ta-24" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
       </div>
       <p class="mt-2 x-aux">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
 
@@ -296,7 +296,7 @@ const moMoreTools = [
 
       <BlocksScreenSection title="프로젝트 · 최근 에셋" head-class="mt-3 flex items-center gap-3" title-class="x-h3">
         <template #action>
-          <XButton as="a" href="#screen-ta-19" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">모두 보기 →</XButton>
+          <XButton as="a" href="#screen-ta-19" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">모두 보기 →</XButton>
         </template>
       </BlocksScreenSection>
       <BlocksAssetCardGrid :items="taRecentAssets" grid-class="mt-3 grid grid-cols-2 gap-3" card-class="gap-2 border-(--x-border) bg-(--x-card) text-(--x-text) py-0" content-class="p-4" actions-class="mt-1 flex flex-col gap-1" action-class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)" />
@@ -306,7 +306,7 @@ const moMoreTools = [
 
       <BlocksScreenSection title="더 많은 도구" description="이미지·영상·오디오 도구 19개" head-class="mt-3 flex items-center gap-3" title-class="x-h3">
         <template #action>
-          <XButton as="a" href="#screen-ta-12" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">전체 도구 보기 →</XButton>
+          <XButton as="a" href="#screen-ta-12" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기 →</XButton>
         </template>
       </BlocksScreenSection>
       <BlocksToolCardGrid :items="taMoreTools" grid-class="mt-3 grid grid-cols-2 gap-3 pb-4" card-class="gap-2 border-(--x-border) bg-(--x-card) text-(--x-text) py-0" content-class="p-4" title-class="text-(length:--x-text-xs) font-bold" />
@@ -338,13 +338,13 @@ const moMoreTools = [
 </details>
 <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
 <h1 class="x-h1">무엇을 만들까요?</h1>
-<XButton as="a" href="#mo-26" variant="outline" class="h-8 shrink-0 whitespace-nowrap bg-(--x-chip) text-(length:--x-text-xs) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+<XButton as="a" href="#mo-26" variant="outline" class="h-8 shrink-0 whitespace-nowrap bg-(--x-chip) text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
 </div>
 <p class="x-subtitle mb-6 mt-2">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
 <BlocksStartCardGrid variant="tool" :items="moHeroCards" grid-class="flex flex-col gap-3" card-class="gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none" eyebrow-class="x-eyebrow m-0 mt-3" title-class="mt-1.5 text-(length:--x-text-xl) font-bold tracking-[-0.3px] text-(--x-text-strong)" description-class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)" />
 <BlocksScreenSection title="프로젝트 · 최근 에셋" head-class="x-section-head mb-4 mt-10">
 <template #action>
-<XButton as="a" href="#mo-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-chip) text-(length:--x-text-xs) text-(--x-text)">모두 보기 →</XButton>
+<XButton as="a" href="#mo-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-chip) text-(length:--x-text-sm) text-(--x-text)">모두 보기 →</XButton>
 </template>
 </BlocksScreenSection>
 <BlocksAssetCardGrid :items="moRecentAssets" grid-class="grid grid-cols-2 gap-3" card-class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-3 text-(--x-text) shadow-none" content-class="" kind-class="m-0 text-(length:--x-text-xs) text-(--x-text-3)" name-class="mb-0 mt-1 text-(length:--x-text-sm) font-bold" meta-class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)" actions-class="mt-3 flex flex-col gap-2" action-class="h-8 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-(length:--x-text-xs) text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)" pencil-class="ml-0.5 shrink-0 text-(--x-text-3)" />
@@ -353,17 +353,17 @@ const moMoreTools = [
 <BlocksStartCardGrid variant="tool" title-row spacer-tag="span" :items="moDirectCards" grid-class="flex flex-col gap-3" card-class="gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none" title-class="text-(length:--x-text-sm) text-(--x-text)" description-class="mb-0 mt-2 text-(length:--x-text-sm) italic text-(--x-text-3)" />
 <BlocksScreenSection title="더 많은 도구" description="이미지·영상·오디오 도구 19개" layout="stacked" head-class="mb-3 mt-8 flex items-start justify-between gap-3" description-class="m-0 mt-1 text-(length:--x-text-xs) leading-[17px] text-(--x-text-3)">
 <template #action>
-<XButton as="a" href="#mo-12" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-xs) text-(--x-text)">전체 도구 보기 →</XButton>
+<XButton as="a" href="#mo-12" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기 →</XButton>
 </template>
 </BlocksScreenSection>
 <BlocksToolCardGrid :items="moMoreTools" grid-class="grid grid-cols-2 gap-3" card-class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-3 text-(--x-text) shadow-none" content-class="" title-class="m-0 text-(length:--x-text-sm) font-bold" description-class="mb-0 mt-1 text-(length:--x-text-xs) italic text-(--x-text-3)" />
 </main>
 <nav class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 pb-2 pt-2">
-<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><House :size="12" /><span>스튜디오</span></XButton>
-<XButton as="a" href="#mo-10" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><ImageIcon :size="12" /><span>이미지</span></XButton>
-<XButton as="a" href="#mo-13" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
-<XButton as="a" href="#mo-18" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
-<XButton as="a" href="#mo-05" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
+<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><House :size="12" /><span>스튜디오</span></XButton>
+<XButton as="a" href="#mo-10" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><ImageIcon :size="12" /><span>이미지</span></XButton>
+<XButton as="a" href="#mo-13" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
+<XButton as="a" href="#mo-18" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
+<XButton as="a" href="#mo-05" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
 </nav>
 </div>
   </template>

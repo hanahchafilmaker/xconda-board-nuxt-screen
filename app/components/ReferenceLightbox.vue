@@ -278,7 +278,7 @@ function onPointerCancel(e) {
         <span class="mr-1 text-(length:--x-text-xs) tabular-nums text-(--x-text-3)">{{ Math.round(scale * 100) }}%</span>
         <button
           type="button"
-          class="flex h-10 items-center gap-2 rounded-lg border border-(--x-border) bg-(--x-elevated)/90 px-3 text-(length:--x-text-xs) text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          class="flex h-10 items-center gap-2 rounded-lg border border-(--x-border) bg-(--x-elevated)/90 px-3 text-(length:--x-text-sm) text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
           @click="resetZoom"
         >
           <RotateCcw :size="14" />확대 초기화

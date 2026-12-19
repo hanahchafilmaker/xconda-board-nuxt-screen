@@ -25,7 +25,7 @@ const total = computed(() => payable.value.length * (Number(amount.value) || 0))
   <div class="fixed inset-0 z-[70] overflow-y-auto bg-(--x-bg)" role="dialog" aria-label="어드민 크레딧 일괄 지급">
     <div class="mx-auto max-w-[880px] px-4 py-6">
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="emit('close')"><ArrowLeft :size="15" />돌아가기</button>
+        <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="emit('close')"><ArrowLeft :size="15" />돌아가기</button>
         <div class="min-w-0 flex-1">
           <h2 class="flex items-center gap-2 text-(length:--x-text-xl) font-bold text-(--x-text)"><ShieldCheck :size="20" class="text-(--x-brand)" />어드민 · 크레딧 일괄 지급</h2>
           <p class="text-(length:--x-text-xs) text-(--x-text-3)">목업 화면이에요. 실제로 지급되지 않아요.</p>
@@ -67,12 +67,12 @@ const total = computed(() => payable.value.length * (Number(amount.value) || 0))
           </table>
         </div>
         <div class="mt-5 flex flex-wrap gap-2">
-          <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-sm) font-semibold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="step = 'input'">목록 수정</button>
+          <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="step = 'input'">목록 수정</button>
           <button type="button" :disabled="!payable.length" class="flex h-11 flex-1 items-center justify-center rounded-xl bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) disabled:opacity-40 x-btn-primary" @click="step = 'done'">지급 확정 (목업)</button>
         </div>
       </div>
 
-      <div v-else class="mt-6 rounded-2xl border border-(--x-border) bg-(--x-card-muted) p-6 text-center">
+      <div v-else class="mt-6 rounded-2xl border border-(--x-border) bg-(--x-card-muted) p-5 text-center">
         <CheckCircle2 :size="36" class="mx-auto text-(--x-brand)" />
         <p class="mt-3 text-(length:--x-text-base) font-bold text-(--x-text)">지급 완료 (목업)</p>
         <p class="mt-1 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">{{ payable.length }}명에게 총 {{ total.toLocaleString() }}크레딧 · 미가입 {{ rows.filter(r => r.status === '미가입').length }}명 제외 · 이미 지급됨 {{ rows.filter(r => r.status === '이미 지급됨').length }}명 제외</p>

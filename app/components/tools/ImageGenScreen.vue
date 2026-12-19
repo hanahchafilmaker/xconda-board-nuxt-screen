@@ -180,21 +180,21 @@ const onLayerKeydown = (event, layer) => {
   <template v-if="device === 'pc'">
   <XHeader device="pc" variant="plain" class="flex h-16 items-center gap-2 px-6">
     <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
-    <XButton as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">스튜디오 ▾</XButton>
-    <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">이미지 ▾</XButton>
-    <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">영상 ▾</XButton>
-    <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">오디오</XButton>
-    <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">커뮤니티</XButton>
-    <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton>
-    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-sm) text-(--x-text)">Hub</XButton>
-    <XButton as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">요금</XButton>
-    <XButton as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
-    <XButton as="a" href="#screen-46" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-sm) text-(--x-text)">이용 신청</XButton>
+    <XButton as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton>
+    <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이미지 ▾</XButton>
+    <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">영상 ▾</XButton>
+    <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">오디오</XButton>
+    <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton>
+    <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton>
+    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">Hub</XButton>
+    <XButton as="a" href="#screen-20" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">요금</XButton>
+    <XButton as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
+    <XButton as="a" href="#screen-46" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이용 신청</XButton>
     <div class="flex-1" />
-    <XButton as="a" href="#screen-04" variant="outline" class="h-9 shrink-0 whitespace-nowrap w-9 px-0 justify-center text-(length:--x-text-xs) text-(--x-text)" aria-label="페이지 네비게이션" title="페이지 네비게이션"><Compass :size="18" :stroke-width="2" class="size-[18px] shrink-0" /><span class="sr-only">페이지 네비게이션</span></XButton>
-    <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)"><Globe :size="18" :stroke-width="2" class="size-[18px] shrink-0" />KO</XButton>
-    <XButton as="a" href="#screen-18" variant="outline" class="h-9 w-[108px] shrink-0 justify-between whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">프로젝트 <span>29</span></XButton>
-    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">새 소식</XButton>
+    <XButton as="a" href="#screen-04" variant="outline" class="h-9 shrink-0 whitespace-nowrap w-9 px-0 justify-center text-(length:--x-text-sm) text-(--x-text)" aria-label="페이지 네비게이션" title="페이지 네비게이션"><Compass :size="18" :stroke-width="2" class="size-[18px] shrink-0" /><span class="sr-only">페이지 네비게이션</span></XButton>
+    <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><Globe :size="18" :stroke-width="2" class="size-[18px] shrink-0" />KO</XButton>
+    <XButton as="a" href="#screen-18" variant="outline" class="h-9 w-[108px] shrink-0 justify-between whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">프로젝트 <span>29</span></XButton>
+    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">새 소식</XButton>
     <a href="#screen-20" class="contents"><span class="shrink-0 whitespace-nowrap text-(length:--x-text-sm)"><XCreditBadge /></span></a>
     <a href="#screen-05" class="contents"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm)">J</span></a>
   </XHeader>
@@ -206,28 +206,28 @@ const onLayerKeydown = (event, layer) => {
       <div class="flex h-9 items-center rounded-lg border border-(--x-border) bg-(--x-card) px-2">
         <span class="px-2 text-(length:--x-text-sm)">홈</span>
       </div>
-      <XButton as="a" href="#screen-18" variant="ghost" class="h-9 px-3 justify-between whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">프로젝트 <span>29</span></XButton>
+      <XButton as="a" href="#screen-18" variant="ghost" class="h-9 px-3 justify-between whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프로젝트 <span>29</span></XButton>
       <p class="px-2 pt-3 pb-1 x-aux">스튜디오</p>
-      <XButton as="a" href="#screen-06" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">어떻게 시작할까요?</XButton>
+      <XButton as="a" href="#screen-06" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">어떻게 시작할까요?</XButton>
       <p class="px-2 pt-3 pb-1 x-aux">인물·공간 준비</p>
-      <XButton as="a" href="#screen-07" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">캐릭터 시트</XButton>
-      <XButton as="a" href="#screen-08" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">배경 시트</XButton>
+      <XButton as="a" href="#screen-07" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">캐릭터 시트</XButton>
+      <XButton as="a" href="#screen-08" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경 시트</XButton>
       <XButton as="a" href="#screen-09" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Turn</XButton>
       <p class="px-2 pt-3 pb-1 x-aux">보드</p>
-      <XButton as="a" href="#screen-41" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">Flex Board</XButton>
+      <XButton as="a" href="#screen-41" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Flex Board</XButton>
       <XButton as="a" href="#screen-42" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Blocking Board</XButton>
       <p class="px-2 pt-3 pb-1 x-aux">이미지</p>
-      <XButton as="a" href="#screen-10" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이미지 생성</XButton>
-      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이미지 업스케일</XButton>
-      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">배경 지우기</XButton>
-      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">옷 바꾸기</XButton>
+      <XButton as="a" href="#screen-10" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 생성</XButton>
+      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 업스케일</XButton>
+      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경 지우기</XButton>
+      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">옷 바꾸기</XButton>
       <p class="px-2 pt-3 pb-1 x-aux">영상</p>
-      <XButton as="a" href="#screen-13" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">영상 생성</XButton>
-      <XButton as="a" href="#screen-16" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">립싱크</XButton>
+      <XButton as="a" href="#screen-13" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">영상 생성</XButton>
+      <XButton as="a" href="#screen-16" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">립싱크</XButton>
       <p class="px-2 pt-3 pb-1 x-aux">오디오 · 커뮤니티</p>
-      <XButton as="a" href="#screen-17" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">오디오</XButton>
-      <XButton as="a" href="#screen-22" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">커뮤니티</XButton>
-      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">전체 도구 보기</XButton>
+      <XButton as="a" href="#screen-17" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">오디오</XButton>
+      <XButton as="a" href="#screen-22" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton>
+      <XButton as="a" href="#screen-12" variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기</XButton>
       <div class="flex-1" />
       <XButton variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap x-aux" @click="sidebarOpen = false">« 메뉴 접기</XButton>
     </aside>
@@ -237,7 +237,7 @@ const onLayerKeydown = (event, layer) => {
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-3">
             <p class="text-(length:--x-text-xs) text-(--x-text-3)">만들기 / 이미지 생성</p>
-            <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+            <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
           </div>
           <div class="mt-0 flex items-center gap-3">
             <h1 class="x-h1">이미지 생성</h1>
@@ -259,12 +259,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">9:16</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" data-copy-index="0">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
+                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-copy-index="0">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -283,12 +283,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">9:16</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" data-copy-index="1">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
+                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-copy-index="1">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -307,12 +307,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">16:9</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" data-copy-index="2">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
+                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-copy-index="2">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -331,12 +331,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">16:9</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" data-copy-index="3">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
+                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-copy-index="3">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -355,12 +355,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">4:3</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" data-copy-index="4">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
+                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-copy-index="4">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -379,12 +379,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">16:9</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2장</span>
-                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" data-copy-index="5">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
+                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-copy-index="5">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -403,12 +403,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">9:16</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" data-copy-index="6">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-35" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
+                <XButton as="a" href="#screen-18" variant="ghost" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-copy-index="6">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-38" variant="outline" class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -420,7 +420,7 @@ const onLayerKeydown = (event, layer) => {
             <XImageSheetTabs />
             <div>
               <p class="text-(length:--x-text-xs) font-medium">모델</p>
-              <SelectMenu v-model="imageModel" searchable aria-label="모델" :options="imageModels"><template #default="{ selected }"><XButton variant="outline" class="mt-1 h-9 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span> · </span><span>{{ spec.desc }}</span></XButton></template></SelectMenu>
+              <SelectMenu v-model="imageModel" searchable aria-label="모델" :options="imageModels"><template #default="{ selected }"><XButton variant="outline" class="mt-1 h-9 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
             </div>
             <div>
               <p v-if="spec.refImage" class="text-(length:--x-text-xs) font-medium">{{ spec.refNote }}</p>
@@ -437,13 +437,13 @@ const onLayerKeydown = (event, layer) => {
             </div>
             <div v-if="spec.refImage" class="flex items-center justify-between">
               <span class="text-(length:--x-text-xs)">→</span>
-              <XButton as="a" href="#screen-19" variant="ghost" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">에셋 관리 ›</XButton>
+              <XButton as="a" href="#screen-19" variant="ghost" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
             </div>
             <div v-if="spec.refImage">
               <p class="text-(length:--x-text-xs)">컴퓨터에서 올린 그림은</p>
               <div class="mt-2 flex gap-2">
-                <XButton as="a" href="#screen-10" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">이번만 쓰기</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">프로젝트에도 저장</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이번만 쓰기</XButton>
+                <XButton as="a" href="#screen-10" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">프로젝트에도 저장</XButton>
               </div>
             </div>
             <div>
@@ -452,15 +452,15 @@ const onLayerKeydown = (event, layer) => {
               <div class="x-prompt-meta"><p class="min-w-0 flex-1 leading-relaxed x-aux">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><span class="shrink-0 pt-0.5 tabular-nums x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutions"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
-<SelectMenu v-if="backgrounds.length" v-model="background" aria-label="배경" :options="backgrounds"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">배경: {{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-model="count" aria-label="장수" :options="counts"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutions"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
+<SelectMenu v-if="backgrounds.length" v-model="background" aria-label="배경" :options="backgrounds"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">배경: {{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-model="count" aria-label="장수" :options="counts"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
             </div>
             <div class="x-storage-row"><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 위치</p></div>
             <div>
-              <XButton as="a" href="#screen-11" class="h-11 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-semibold">{{ ctaText }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ priceText }}</span></XButton>
+              <XButton as="a" href="#screen-11" class="h-11 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">{{ ctaText }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ priceText }}</span></XButton>
             </div>
             <div class="flex items-center justify-between text-(length:--x-text-xs)"><span><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span><span class="text-(--x-text-3)">개인 지갑 잔액 <XCreditBadge variant="amount" /></span></div>
             <!-- 레이어 분해·분리는 Seedream 5.5 전용 — 다른 모델에서는 노출하지 않는다 (Cha 지시) -->
@@ -469,7 +469,7 @@ const onLayerKeydown = (event, layer) => {
               <p class="mt-1 leading-relaxed x-aux">모델 · Seedream 5.5 · [이미지 생성] · [레이어 분해 NEW] 한 장의 이미지를 배경, 오브젝트, 텍스트 레이어로 분리하세요.</p>
               <p class="mt-2 leading-relaxed x-aux">분해할 이미지 1장 · 정적 PNG/JPEG · 최대 20MiB thank-you-poster.png · 1776×998 · [이미지 교체]</p>
               <p class="mt-2 leading-relaxed x-aux">프롬프트 (선택 사항) · 최대 2000자 분리할 대상을 설명하세요. 비워두면 이미지의 요소를 자동으로 분해합니다.</p>
-              <XButton as="a" href="#screen-11" variant="outline" class="mt-3 h-10 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">레이어 분해</XButton>
+              <XButton as="a" href="#screen-11" variant="outline" class="mt-3 h-10 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">레이어 분해</XButton>
               <p class="mt-2 leading-relaxed x-aux">선택한 이미지 1장을 분해합니다. 실제 결과는 최대 출력 수보다 적을 수 있습니다. 실측 설정 불러오기 · 1K / 최대 15장 / OCR 켜기</p>
               <p class="mt-2 leading-relaxed x-aux">Options · 레이어 모드 Resolution · 1K / 1.5K / 2K · 기본값 1K 최대 출력 수 · 30 · 2–100 · 베이스 포함 텍스트 인식 · 꺼짐 · 텍스트와 글꼴·색상 정보를 함께 받기 파일 형식 · PNG · 레이어 투명 배경</p>
               <div class="mt-4 border-t border-(--x-border) pt-4">
@@ -477,7 +477,7 @@ const onLayerKeydown = (event, layer) => {
                   <p class="text-(length:--x-text-sm) font-bold">레이어 분리</p>
                   <XChip v-if="layerEnabled" class="border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-brand)">Seedream 5.5</XChip>
                   <span class="flex-1" />
-                  <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-(length:--x-text-xs) text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
+                  <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
                 </div>
                 <p v-if="layerEnabled" class="mt-1.5 leading-5 x-aux">생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요.</p>
                 <div>
@@ -529,29 +529,29 @@ const onLayerKeydown = (event, layer) => {
     <a href="#screen-ta-03" class="contents"><div class="flex items-center rounded-lg border border-(--x-border) bg-(--x-card) px-2 py-1.5">
       <span class="px-2 text-(length:--x-text-sm)">홈</span>
     </div></a>
-    <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-10 justify-between whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">프로젝트 <span>29</span></XButton>
+    <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-10 justify-between whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프로젝트 <span>29</span></XButton>
     <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">스튜디오</p>
-    <XButton as="a" href="#screen-ta-06" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">어떻게 시작할까요?</XButton>
+    <XButton as="a" href="#screen-ta-06" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">어떻게 시작할까요?</XButton>
     <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">인물·공간 준비</p>
-    <XButton as="a" href="#screen-ta-07" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">캐릭터 시트</XButton>
-    <XButton as="a" href="#screen-ta-08" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">배경 시트</XButton>
+    <XButton as="a" href="#screen-ta-07" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">캐릭터 시트</XButton>
+    <XButton as="a" href="#screen-ta-08" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경 시트</XButton>
     <XButton as="a" href="#screen-ta-09" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Turn</XButton>
     <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">보드</p>
-    <XButton as="a" href="#screen-ta-41" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">Flex Board</XButton>
+    <XButton as="a" href="#screen-ta-41" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Flex Board</XButton>
     <XButton as="a" href="#screen-ta-42" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Blocking Board</XButton>
     <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">이미지</p>
-    <XButton as="a" href="#screen-ta-10" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이미지 생성</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이미지 업스케일</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">배경 지우기</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">옷 바꾸기</XButton>
+    <XButton as="a" href="#screen-ta-10" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 생성</XButton>
+    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 업스케일</XButton>
+    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경 지우기</XButton>
+    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">옷 바꾸기</XButton>
     <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">영상</p>
-    <XButton as="a" href="#screen-ta-13" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">영상 생성</XButton>
-    <XButton as="a" href="#screen-ta-16" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">립싱크</XButton>
+    <XButton as="a" href="#screen-ta-13" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">영상 생성</XButton>
+    <XButton as="a" href="#screen-ta-16" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">립싱크</XButton>
     <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">오디오 · 커뮤니티</p>
-    <XButton as="a" href="#screen-ta-17" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">오디오</XButton>
-    <XButton as="a" href="#screen-ta-22" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">커뮤니티</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-9 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">전체 도구 보기</XButton>
-    <XButton @click="showNav = !showNav" variant="ghost" class="h-9 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">« 메뉴 접기</XButton>
+    <XButton as="a" href="#screen-ta-17" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">오디오</XButton>
+    <XButton as="a" href="#screen-ta-22" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton>
+    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-9 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기</XButton>
+    <XButton @click="showNav = !showNav" variant="ghost" class="h-9 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text-3)">« 메뉴 접기</XButton>
   <span aria-hidden="true" class="w-4 shrink-0" /></nav>
 
   <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-8 py-4">
@@ -562,7 +562,7 @@ const onLayerKeydown = (event, layer) => {
           <p class="text-(length:--x-text-xs) text-(--x-text-3)">만들기 / 이미지 생성</p>
           <div class="mt-2 flex items-center gap-3">
             <h1 class="text-(length:--x-text-xl) font-semibold">이미지 생성</h1>
-            <XButton as="a" href="#screen-ta-24" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+            <XButton as="a" href="#screen-ta-24" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
             <span class="text-(length:--x-text-xs) text-(--x-text-3)">생성 기록 · 7개</span>
           </div>
           <div class="mt-2 space-y-3 pb-4" @click="onPromptListClick">
@@ -581,12 +581,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">9:16</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="0" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
+                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton data-copy-index="0" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -605,12 +605,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">9:16</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="1" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
+                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton data-copy-index="1" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -629,12 +629,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">16:9</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="2" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
+                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton data-copy-index="2" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -653,12 +653,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">16:9</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="3" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
+                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton data-copy-index="3" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -677,12 +677,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">4:3</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="4" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
+                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton data-copy-index="4" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -701,12 +701,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">16:9</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="5" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
+                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton data-copy-index="5" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -725,12 +725,12 @@ const onLayerKeydown = (event, layer) => {
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">9:16</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
                 <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="6" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
+                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
+                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
+                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+                <XButton data-copy-index="6" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
+                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
               </div>
             </div>
           </div>
@@ -742,7 +742,7 @@ const onLayerKeydown = (event, layer) => {
             <XImageSheetTabs />
             <div>
               <p class="text-(length:--x-text-xs) font-medium">모델</p>
-              <SelectMenu v-model="imageModel" searchable aria-label="모델" :options="imageModels"><template #default="{ selected }"><XButton variant="outline" class="mt-1 h-9 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span> · </span><span>{{ spec.desc }}</span></XButton></template></SelectMenu>
+              <SelectMenu v-model="imageModel" searchable aria-label="모델" :options="imageModels"><template #default="{ selected }"><XButton variant="outline" class="mt-1 h-9 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
             </div>
             <div>
               <p v-if="spec.refImage" class="text-(length:--x-text-xs) font-medium">{{ spec.refNote }}</p>
@@ -759,13 +759,13 @@ const onLayerKeydown = (event, layer) => {
             </div>
             <div v-if="spec.refImage" class="flex items-center justify-between">
               <span class="text-(length:--x-text-xs)">→</span>
-              <XButton as="a" href="#screen-ta-19" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">에셋 관리 ›</XButton>
+              <XButton as="a" href="#screen-ta-19" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
             </div>
             <div v-if="spec.refImage">
               <p class="text-(length:--x-text-xs)">컴퓨터에서 올린 그림은</p>
               <div class="mt-2 flex gap-2">
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이번만 쓰기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">프로젝트에도 저장</XButton>
+                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이번만 쓰기</XButton>
+                <XButton as="a" href="#screen-ta-18" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프로젝트에도 저장</XButton>
               </div>
             </div>
             <div>
@@ -774,15 +774,15 @@ const onLayerKeydown = (event, layer) => {
               <div class="x-prompt-meta"><p class="min-w-0 flex-1 leading-relaxed x-aux">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><span class="shrink-0 pt-0.5 tabular-nums x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutions"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
-<SelectMenu v-if="backgrounds.length" v-model="background" aria-label="배경" :options="backgrounds"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">배경: {{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-model="count" aria-label="장수" :options="counts"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutions"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
+<SelectMenu v-if="backgrounds.length" v-model="background" aria-label="배경" :options="backgrounds"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경: {{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-model="count" aria-label="장수" :options="counts"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
             </div>
             <div class="x-storage-row"><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 위치</p></div>
             <div class="flex items-center gap-3">
-              <XButton as="a" href="#screen-ta-11" class="h-9 whitespace-nowrap text-(length:--x-text-sm) font-semibold">{{ ctaText }}</XButton>
+              <XButton as="a" href="#screen-ta-11" class="h-9 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
               <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ priceText }}</span>
             </div>
             <div class="flex items-center justify-between text-(length:--x-text-xs)"><span><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span><span class="text-(--x-text-3)">개인 지갑 잔액 <XCreditBadge variant="amount" /></span></div>
@@ -792,7 +792,7 @@ const onLayerKeydown = (event, layer) => {
               <p class="mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">모델 · Seedream 5.5 · [이미지 생성] · [레이어 분해 NEW] 한 장의 이미지를 배경, 오브젝트, 텍스트 레이어로 분리하세요.</p>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">분해할 이미지 1장 · 정적 PNG/JPEG · 최대 20MiB thank-you-poster.png · 1776×998 · [이미지 교체]</p>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">프롬프트 (선택 사항) · 최대 2000자 분리할 대상을 설명하세요. 비워두면 이미지의 요소를 자동으로 분해합니다.</p>
-              <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 mt-3 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">레이어 분해</XButton>
+              <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 mt-3 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">레이어 분해</XButton>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">선택한 이미지 1장을 분해합니다. 실제 결과는 최대 출력 수보다 적을 수 있습니다. 실측 설정 불러오기 · 1K / 최대 15장 / OCR 켜기</p>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">Options · 레이어 모드 Resolution · 1K / 1.5K / 2K · 기본값 1K 최대 출력 수 · 30 · 2–100 · 베이스 포함 텍스트 인식 · 꺼짐 · 텍스트와 글꼴·색상 정보를 함께 받기 파일 형식 · PNG · 레이어 투명 배경</p>
               <div class="mt-4 border-t border-(--x-border) pt-4">
@@ -800,7 +800,7 @@ const onLayerKeydown = (event, layer) => {
                   <p class="text-(length:--x-text-sm) font-bold">레이어 분리</p>
                   <XChip v-if="layerEnabled" class="border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-brand)">Seedream 5.5</XChip>
                   <span class="flex-1" />
-                  <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-(length:--x-text-xs) text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
+                  <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
                 </div>
                 <p v-if="layerEnabled" class="mt-1.5 text-(length:--x-text-xs) leading-5 text-(--x-text-3)">생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요.</p>
                 <div>

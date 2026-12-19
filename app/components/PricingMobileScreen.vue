@@ -90,7 +90,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <XButton variant="outline" role="tab" :aria-selected="wsTab === 'org'" @click="wsTab = 'org'" class="h-10 w-[100px] shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm)" :class="wsTab === 'org' ? 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">조직</XButton>
 <XButton variant="outline" role="tab" :aria-selected="wsTab === 'ent'" @click="wsTab = 'ent'" class="h-10 w-[140px] shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm)" :class="wsTab === 'ent' ? 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'bg-transparent text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text)'">Enterprise</XButton>
 </div>
-<XCard v-show="wsTab === 'org'" class="mb-6 gap-0 p-4 shadow-none">
+<XCard v-show="wsTab === 'org'" class="mb-6 gap-0 p-5 shadow-none">
 <CardContent class="p-0">
 <p class="mb-1 text-(length:--x-text-sm) text-(--x-text-2)">조직 구독 연간 계약 · 연 1회 일시불</p>
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">워크스페이스 인원(본인 포함)</span><strong class="text-right text-(length:--x-text-sm)">Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</strong></div>
@@ -104,7 +104,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">가격</span><strong class="text-right text-(length:--x-text-sm)">플랜별 월 요금 × 12 / 년(연 1회 일시불)</strong></div>
 </CardContent>
 </XCard>
-<XCard v-show="wsTab === 'personal'" class="mb-6 gap-0 p-4 shadow-none">
+<XCard v-show="wsTab === 'personal'" class="mb-6 gap-0 p-5 shadow-none">
 <CardContent class="p-0">
 <p class="mb-1 text-(length:--x-text-sm) text-(--x-text-2)">개인 구독 · 매월 자동 결제</p>
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">워크스페이스</span><strong class="text-right text-(length:--x-text-sm)">없음</strong></div>
@@ -113,7 +113,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">가격</span><strong class="text-right text-(length:--x-text-sm)">₩9,900 / 월부터</strong></div>
 </CardContent>
 </XCard>
-<XCard v-show="wsTab === 'ent'" class="mb-6 gap-0 p-4 shadow-none">
+<XCard v-show="wsTab === 'ent'" class="mb-6 gap-0 p-5 shadow-none">
 <CardContent class="p-0">
 <p class="mb-1 text-(length:--x-text-sm) text-(--x-text-2)">Enterprise · 신청 후 심사</p>
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">워크스페이스 인원(본인 포함)</span><strong class="text-right text-(length:--x-text-sm)">무제한</strong></div>
@@ -145,11 +145,11 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="mt-3 text-(length:--x-text-sm)">생성이 실패하면 쓴 크레딧은 자동으로 돌아와요(결제 환불과 별개).</p>
 </main>
 <nav aria-label="하단 메뉴" class="flex border-t border-(--x-border) bg-(--x-bg) px-0.5 py-2">
-<XButton as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-(length:--x-text-xs) text-(--x-text-2) hover:bg-transparent"><span class="text-(length:--x-text-xl) leading-none"><House :size="18" /></span>스튜디오</XButton>
-<XButton as="a" href="#mo-10" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-(length:--x-text-xs) text-(--x-text-2) hover:bg-transparent"><span class="text-(length:--x-text-xl) leading-none"><ImageIcon :size="18" /></span>이미지</XButton>
-<XButton as="a" href="#mo-13" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-(length:--x-text-xs) text-(--x-text-2) hover:bg-transparent"><span class="text-(length:--x-text-xl) leading-none"><Clapperboard :size="18" /></span>영상</XButton>
-<XButton as="a" href="#mo-18" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-(length:--x-text-xs) text-(--x-text-2) hover:bg-transparent"><span class="text-(length:--x-text-xl) leading-none"><Folder :size="18" /></span>프로젝트</XButton>
-<XButton as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-(length:--x-text-xs) text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><span class="text-(length:--x-text-xl) leading-none"><Ellipsis :size="18" /></span>더보기</XButton>
+<XButton as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-(length:--x-text-sm) text-(--x-text-2) hover:bg-transparent"><span class="text-(length:--x-text-xl) leading-none"><House :size="18" /></span>스튜디오</XButton>
+<XButton as="a" href="#mo-10" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-(length:--x-text-sm) text-(--x-text-2) hover:bg-transparent"><span class="text-(length:--x-text-xl) leading-none"><ImageIcon :size="18" /></span>이미지</XButton>
+<XButton as="a" href="#mo-13" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-(length:--x-text-sm) text-(--x-text-2) hover:bg-transparent"><span class="text-(length:--x-text-xl) leading-none"><Clapperboard :size="18" /></span>영상</XButton>
+<XButton as="a" href="#mo-18" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-(length:--x-text-sm) text-(--x-text-2) hover:bg-transparent"><span class="text-(length:--x-text-xl) leading-none"><Folder :size="18" /></span>프로젝트</XButton>
+<XButton as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap rounded-none px-0 text-(length:--x-text-sm) text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><span class="text-(length:--x-text-xl) leading-none"><Ellipsis :size="18" /></span>더보기</XButton>
 </nav>
   </template>
   <template v-else-if="state === 'checkout'">
@@ -188,7 +188,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <span class="text-(length:--x-text-xs) text-(--x-text-3)">연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)</span>
 </div>
 <div v-show="planTab === 'sub'" class="mt-4 flex flex-col gap-3">
-<XCard v-for="p in plans" :key="p.name" class="relative gap-0 rounded-2xl p-4 shadow-none" :class="[p.popular ? 'border-(--x-brand)/60' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
+<XCard v-for="p in plans" :key="p.name" class="relative gap-0 rounded-2xl p-5 shadow-none" :class="[p.popular ? 'border-(--x-brand)/60' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
 <XChip active v-if="p.popular" class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 text-(length:--x-text-xs) font-semibold">가장 많이 고름</XChip>
 <CardTitle class="text-(length:--x-text-xl) text-(--x-text)">{{ p.name }}</CardTitle>
 <p class="mb-0 mt-1 text-(length:--x-text-xl) font-bold">₩{{ fmt(billing === 'yearly' ? p.price * 12 : p.price) }} <span class="text-(length:--x-text-sm) font-normal text-(--x-text-3)">{{ billing === 'yearly' ? '/년' : '/월' }}</span></p>
@@ -203,7 +203,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 </XCard>
 </div>
 <div v-show="planTab === 'pack'" class="mt-4 flex flex-col gap-3">
-<XCard v-for="p in packs" :key="p.name" class="gap-0 rounded-2xl p-4 shadow-none">
+<XCard v-for="p in packs" :key="p.name" class="gap-0 rounded-2xl p-5 shadow-none">
 <CardTitle class="text-(length:--x-text-xl) text-(--x-text)">{{ p.name }}</CardTitle>
 <p class="mb-0 mt-1 text-(length:--x-text-xl) font-bold">₩{{ fmt(p.price) }}</p>
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">부가세 포함</p>
@@ -222,7 +222,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <h2 class="mb-1 mt-8 text-base font-bold">워크스페이스</h2>
 <p class="mb-0 mt-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">조직 구독·Enterprise 전용이에요.</p>
 <div class="mt-3 flex flex-col gap-2">
-<XCard class="gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none">
+<XCard class="gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
 <p class="m-0 text-(length:--x-text-sm) font-bold">개인 구독 · Lite</p>
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">워크스페이스 없음</p>
 <div class="mt-3 space-y-2 border-t border-(--x-border) pt-3 text-(length:--x-text-sm)">
@@ -237,7 +237,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <div class="flex justify-between"><span>가격</span><span>₩9,900 / 월부터</span></div>
 </div>
 </XCard>
-<XCard class="gap-0 rounded-2xl border-(--x-brand)/60 bg-(--x-card-muted) p-4 shadow-none">
+<XCard class="gap-0 rounded-2xl border-(--x-brand)/60 bg-(--x-card-muted) p-5 shadow-none">
 <p class="m-0 text-(length:--x-text-sm) font-bold">조직 구독 · Plus</p>
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">연간 계약 · 연 1회 일시불</p>
 <div class="mt-3 space-y-2 border-t border-(--x-border) pt-3 text-(length:--x-text-sm)">
@@ -252,7 +252,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <div class="flex justify-between gap-3"><span>가격</span><span class="text-right">플랜별 월 요금 × 12 / 년(연 1회 일시불)</span></div>
 </div>
 </XCard>
-<XCard class="gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none">
+<XCard class="gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
 <p class="m-0 text-(length:--x-text-sm) font-bold">Enterprise</p>
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">신청 후 심사 · 이용 신청</p>
 <div class="mt-3 space-y-2 border-t border-(--x-border) pt-3 text-(length:--x-text-sm)">
@@ -310,12 +310,12 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <div role="dialog" aria-modal="true" aria-label="구독 결제" class="x-modal sticky top-4 w-full rounded-t-(--x-radius-lg) bg-(--x-card-muted) px-4 pb-6 pt-4">
 <div class="flex items-center justify-between gap-2">
 <strong class="whitespace-nowrap text-(length:--x-text-xl)">{{ selected.name }} 구독</strong>
-<button type="button" @click="showPay = false" class="min-h-10 shrink-0 cursor-pointer px-2 text-(length:--x-text-sm) text-(--x-text-3)">닫기</button>
+<button type="button" @click="showPay = false" class="min-h-10 shrink-0 cursor-pointer px-3 text-(length:--x-text-sm) text-(--x-text-3)">닫기</button>
 </div>
 <div class="mt-4 space-y-3 text-(length:--x-text-sm)">
 <div class="flex gap-2">
-        <XButton variant="outline" class="h-9 flex-1 bg-white/[0.03] text-(length:--x-text-xs)" :class="{ 'border-(--x-brand) text-(--x-brand)': payMode === 'personal' }" @click="payMode = 'personal'">개인 월간</XButton>
-        <XButton variant="outline" class="h-9 flex-1 bg-white/[0.03] text-(length:--x-text-xs)" :class="{ 'border-(--x-brand) text-(--x-brand)': payMode === 'org' }" @click="payMode = 'org'">조직 연간</XButton>
+        <XButton variant="outline" class="h-9 flex-1 bg-white/[0.03] text-(length:--x-text-sm)" :class="{ 'border-(--x-brand) text-(--x-brand)': payMode === 'personal' }" @click="payMode = 'personal'">개인 월간</XButton>
+        <XButton variant="outline" class="h-9 flex-1 bg-white/[0.03] text-(length:--x-text-sm)" :class="{ 'border-(--x-brand) text-(--x-brand)': payMode === 'org' }" @click="payMode = 'org'">조직 연간</XButton>
       </div>
       <div class="flex items-center justify-between gap-2"><span class="text-(--x-text-3)">이번 결제</span><span>₩{{ fmt(payAmount) }} · 부가세 포함{{ payMode === 'org' ? ' · 연 1회 일시불' : ' · 매월 자동결제' }}</span></div>
       <div class="flex items-center justify-between gap-2"><span class="text-(--x-text-3)">크레딧 지급</span><span v-if="payMode === 'org'">매월 {{ fmt(selected.credits) }} 크레딧 지급(지급일부터 1년)</span><span v-else>결제 즉시 {{ fmt(selected.credits) }} 크레딧 · 이월 없음</span></div>
@@ -325,8 +325,8 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
       <p v-if="payMode === 'personal'" class="text-(length:--x-text-sm) text-(--x-brand)">요금제를 바꾸면 지금 남은 구독 크레딧 <XCreditBadge variant="amount" />개는 사라져요</p>
 </div>
 <div class="mt-5 flex justify-end gap-2">
-<XButton @click="showPay = false" variant="outline" class="h-10 bg-white/[0.03] px-5 text-(length:--x-text-sm) text-(--x-text)">취소</XButton>
-<XButton as="a" href="#mo-03" class="h-10 px-5 text-(length:--x-text-sm) font-bold">결제하기</XButton>
+<XButton @click="showPay = false" variant="outline" class="h-10 bg-white/[0.03] px-4 text-(length:--x-text-sm) text-(--x-text)">취소</XButton>
+<XButton as="a" href="#mo-03" class="h-10 px-4 text-(length:--x-text-sm) font-bold">결제하기</XButton>
 </div>
 </div>
 </XModal>
@@ -368,7 +368,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <XButton @click="planTab = 'pack'" variant="ghost" role="tab" :aria-selected="planTab === 'pack'" :class="planTab === 'pack' ? 'h-10 flex-1 whitespace-nowrap px-0 text-(length:--x-text-sm) font-bold hover:bg-(--x-brand)/90' : 'h-10 flex-1 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text-2)'">크레딧 팩</XButton>
 </div>
 <div v-show="planTab === 'sub'">
-<XCard v-for="p in plans" :key="p.name" class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none" :class="[p.popular ? 'border-(--x-brand)' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
+<XCard v-for="p in plans" :key="p.name" class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none" :class="[p.popular ? 'border-(--x-brand)' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
 <div class="flex items-center justify-between">
 <strong class="text-(length:--x-text-sm)">{{ p.name }}</strong>
 <XChip active v-if="p.popular" class="px-2.5 py-1 text-(length:--x-text-xs) font-bold">가장 많이 고름</XChip>
@@ -385,7 +385,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 </XCard>
 </div>
 <div v-show="planTab === 'pack'">
-<XCard v-for="p in packs" :key="p.name" class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none">
+<XCard v-for="p in packs" :key="p.name" class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
 <strong class="text-(length:--x-text-sm)">{{ p.name }}</strong>
 <p class="mb-0.5 mt-2 text-(length:--x-text-xl) font-extrabold">₩{{ fmt(p.price) }}</p>
 <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">부가세 포함</p>
@@ -403,7 +403,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="mb-6 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">480p 초안으로 먼저 확인하세요.</p>
 <h2 class="mb-1.5 text-(length:--x-text-base) font-bold">워크스페이스</h2>
 <p class="mb-4 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">조직 구독·Enterprise 전용이에요.</p>
-<XCard class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none">
+<XCard class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
 <strong class="text-(length:--x-text-sm)">개인 구독</strong>
 <p class="mb-3 mt-1 text-(length:--x-text-sm) text-(--x-text-3)">Lite · 워크스페이스 없음</p>
 <div class="space-y-2 text-(length:--x-text-sm)">
@@ -418,7 +418,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">가격</span><strong>₩9,900 / 월부터</strong></p>
 </div>
 </XCard>
-<XCard class="mb-3 gap-0 rounded-2xl border-(--x-brand)/40 bg-(--x-card-muted) p-4 shadow-none">
+<XCard class="mb-3 gap-0 rounded-2xl border-(--x-brand)/40 bg-(--x-card-muted) p-5 shadow-none">
 <strong class="text-(length:--x-text-sm)">조직 구독</strong>
 <p class="mb-3 mt-1 text-(length:--x-text-sm) text-(--x-text-3)">Plus · 연간 계약 · 연 1회 일시불</p>
 <div class="space-y-2 text-(length:--x-text-sm)">
@@ -433,7 +433,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">가격</span><strong class="text-right">플랜별 월 요금 × 12 / 년(연 1회 일시불)</strong></p>
 </div>
 </XCard>
-<XCard class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none">
+<XCard class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
 <strong class="text-(length:--x-text-sm)">Enterprise</strong>
 <p class="mb-3 mt-1 text-(length:--x-text-sm) text-(--x-text-3)">신청 후 심사</p>
 <div class="space-y-2 text-(length:--x-text-sm)">
@@ -453,7 +453,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <h2 class="mb-1.5 text-(length:--x-text-base) font-bold">기능별 단가</h2>
 <p class="mb-4 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">Seedance 영상 길이별 차감 크레딧이에요.</p>
 <p class="mb-2 text-(length:--x-text-xs) text-(--x-text-3)">해상도</p>
-<XCard class="mb-2 gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none">
+<XCard class="mb-2 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
 <strong class="text-(length:--x-text-sm)">480p</strong>
 <div class="mt-2 space-y-2 text-(length:--x-text-sm)">
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">1초</span><strong>41</strong></p>
@@ -463,7 +463,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">영상 레퍼런스 입력 시 1초</span><strong>24</strong></p>
 </div>
 </XCard>
-<XCard class="mb-2 gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none">
+<XCard class="mb-2 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
 <strong class="text-(length:--x-text-sm)">720p</strong>
 <div class="mt-2 space-y-2 text-(length:--x-text-sm)">
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">1초</span><strong>92</strong></p>
@@ -473,7 +473,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">영상 레퍼런스 입력 시 1초</span><strong>55</strong></p>
 </div>
 </XCard>
-<XCard class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-4 shadow-none">
+<XCard class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
 <strong class="text-(length:--x-text-sm)">1080p</strong>
 <div class="mt-2 space-y-2 text-(length:--x-text-sm)">
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">1초</span><strong>226</strong></p>
@@ -507,11 +507,11 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 </details>
 </main>
 <nav aria-label="하단 메뉴" class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 pb-2 pt-2">
-<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="text-lg leading-none"><House :size="18" /></span>스튜디오</XButton>
-<XButton as="a" href="#mo-10" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="text-lg leading-none"><ImageIcon :size="18" /></span>이미지</XButton>
-<XButton as="a" href="#mo-13" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="text-lg leading-none"><Clapperboard :size="18" /></span>영상</XButton>
-<XButton as="a" href="#mo-18" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="text-lg leading-none"><Folder :size="18" /></span>프로젝트</XButton>
-<XButton as="a" href="#mo-05" variant="ghost" aria-current="page" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><span class="text-lg leading-none"><Ellipsis :size="18" /></span>더보기</XButton>
+<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="text-lg leading-none"><House :size="18" /></span>스튜디오</XButton>
+<XButton as="a" href="#mo-10" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="text-lg leading-none"><ImageIcon :size="18" /></span>이미지</XButton>
+<XButton as="a" href="#mo-13" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="text-lg leading-none"><Clapperboard :size="18" /></span>영상</XButton>
+<XButton as="a" href="#mo-18" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="text-lg leading-none"><Folder :size="18" /></span>프로젝트</XButton>
+<XButton as="a" href="#mo-05" variant="ghost" aria-current="page" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><span class="text-lg leading-none"><Ellipsis :size="18" /></span>더보기</XButton>
 </nav>
 <XModal v-show="showFail" @close="showFail = false" class="z-10">
 <XCard role="dialog" aria-modal="true" aria-label="결제를 승인하지 못했어요" class="x-modal sticky top-4 w-full gap-0 rounded-b-none rounded-t-(--x-radius-lg) p-5 shadow-none">

@@ -30,7 +30,7 @@ function onCardClick(event) {
     <p class="m-0 line-clamp-2 px-2 py-1.5 text-(length:--x-text-xs) leading-snug text-(--x-text-soft)">{{ confirmed ? bbDesc : cut.desc }}</p>
   </article>
   <!-- 모바일: 가로 행 -->
-  <article v-else-if="variant === 'mo'" class="flex gap-3 rounded-(--x-radius-md) border bg-(--x-card-muted) p-2.5" :class="selected ? 'border-(--x-brand)' : 'border-(--x-border)'" @click="onCardClick">
+  <article v-else-if="variant === 'mo'" class="flex gap-3 rounded-(--x-radius-lg) border bg-(--x-card-muted) p-2.5" :class="selected ? 'border-(--x-brand)' : 'border-(--x-border)'" @click="onCardClick">
     <span class="cut-drag-handle flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center text-(--x-text-3)" role="button" aria-label="CUT 순서 바꾸기"><GripVertical :size="14" /></span>
     <div class="relative shrink-0 self-center"><img :src="cut.img" :alt="`CUT ${index + 1}`" class="block aspect-[3/2] h-[64px] w-[96px] rounded-(--x-radius-sm) object-cover" loading="lazy"><button type="button" data-act="expand" aria-label="크게 보기" title="크게 보기" class="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-md bg-(--x-black)/55 text-(--x-white)/90 backdrop-blur transition hover:bg-(--x-black)/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Expand :size="13" /></button></div>
     <div class="min-w-0 flex-1">
@@ -49,7 +49,7 @@ function onCardClick(event) {
     </div>
   </article>
   <!-- 패널 보기: 세로 카드 (PC·태블릿) -->
-  <article v-else class="min-h-max overflow-hidden rounded-(--x-radius-md) border bg-(--x-card-muted)" :class="selected ? 'border-(--x-brand)' : 'border-(--x-border)'" @click="onCardClick">
+  <article v-else class="min-h-max overflow-hidden rounded-(--x-radius-lg) border bg-(--x-card-muted)" :class="selected ? 'border-(--x-brand)' : 'border-(--x-border)'" @click="onCardClick">
     <div class="relative"><img :src="cut.img" :alt="`CUT ${index + 1}`" class="block aspect-video w-full object-cover" :class="variant === 'ta' ? 'h-[110px]' : 'h-[150px]'" loading="lazy"><button type="button" data-act="expand" aria-label="크게 보기" title="크게 보기" class="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-md bg-(--x-black)/55 text-(--x-white)/90 backdrop-blur transition hover:bg-(--x-black)/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Expand :size="13" /></button></div>
     <div class="p-2.5">
       <div class="flex items-center justify-between gap-1">

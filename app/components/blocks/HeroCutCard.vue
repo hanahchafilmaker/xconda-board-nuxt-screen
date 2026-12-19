@@ -115,15 +115,15 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
       <div class="flex items-center gap-3">
         <p class="text-(length:--x-text-sm) font-medium">{{ heroSlides[selectedIndex].title }}</p>
         <div class="flex-1" />
-        <XButton v-if="device === 'pc'" variant="outline" class="h-8 w-auto justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" @click="playCut(heroSlides[selectedIndex])"><Play :size="14" />예시 보기</XButton>
-        <XButton v-else variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)" @click="playCut(heroSlides[selectedIndex])">예시 보기</XButton>
+        <XButton v-if="device === 'pc'" variant="outline" class="h-8 w-auto justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="playCut(heroSlides[selectedIndex])"><Play :size="14" />예시 보기</XButton>
+        <XButton v-else variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="playCut(heroSlides[selectedIndex])">예시 보기</XButton>
       </div>
       <p :class="device === 'pc' ? 'mt-0 text-(length:--x-text-xs) text-(--x-text-3)' : 'mt-1 text-(length:--x-text-xs) text-(--x-text-3)'">{{ heroSlides[selectedIndex].sub }}</p>
       <p class="mt-2 text-(length:--x-text-xs) font-medium">이 컷의 설명</p>
       <p v-if="device === 'pc'" class="mt-1.5 line-clamp-2 min-h-[42px] text-(length:--x-text-xs) leading-relaxed">{{ heroSlides[selectedIndex].desc || heroSlides[selectedIndex].sub }}</p>
       <p v-else class="mt-2 text-(length:--x-text-xs) leading-relaxed">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
-      <XButton v-if="device === 'pc'" variant="outline" class="mt-2.5 h-8 w-auto whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" @click="copyText(heroSlides[selectedIndex].desc || heroSlides[selectedIndex].sub)">프롬프트 복사</XButton>
-      <XButton v-else variant="outline" class="h-8 mt-2.5 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)" @click="copyText(promptText)">프롬프트 복사</XButton>
+      <XButton v-if="device === 'pc'" variant="outline" class="mt-2.5 h-8 w-auto whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="copyText(heroSlides[selectedIndex].desc || heroSlides[selectedIndex].sub)">프롬프트 복사</XButton>
+      <XButton v-else variant="outline" class="h-8 mt-2.5 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="copyText(promptText)">프롬프트 복사</XButton>
     </CardContent>
   </XCard>
   <PublicCutLightbox v-model="playingCut" />

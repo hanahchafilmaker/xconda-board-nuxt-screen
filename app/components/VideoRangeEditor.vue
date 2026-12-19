@@ -395,7 +395,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
         <button
           type="button"
           :aria-pressed="mode === 'extend'"
-          class="flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border px-2 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          class="flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
           :class="mode === 'extend' ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated)'"
           @click="setMode('extend')"
         >
@@ -405,7 +405,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
       </div>
 
       <!-- 모드 패널 -->
-      <div v-if="mode" class="mt-3 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3.5">
+      <div v-if="mode" class="mt-3 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3">
         <div class="flex items-start gap-2">
           <div class="min-w-0 flex-1">
             <p class="m-0 text-(length:--x-text-sm) font-bold text-(--x-text-strong)">영상 늘리기</p>

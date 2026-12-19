@@ -246,7 +246,7 @@ const onLayerKeydown = (event, layer) => {
 <p v-if="(refLimits.image || refLimits.video) && spec.refNote" class="mb-2 text-(length:--x-text-xs) leading-5 text-(--x-text-3)">{{ spec.refNote }}</p>
 <div v-if="chipStates.length" class="mb-2 flex flex-wrap gap-2">
 <div v-for="(chip, i) in chipStates" :key="chip.id" v-bind="reorder.bind(chip, i)" class="relative h-[76px] w-[76px] shrink-0 rounded-xl" :class="chip.excess ? 'opacity-40 grayscale' : ''">
-<button type="button" :aria-label="`${chip.tag} ${chipLabel(chip)}, 전체 ${chipStates.length}개 중 ${i + 1}번째. 크게 보기, 방향키로 순서 바꾸기`" data-ref-focus class="relative flex h-11 w-[76px] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-xs) text-(--x-text)" @click="lightboxIndex = i">
+<button type="button" :aria-label="`${chip.tag} ${chipLabel(chip)}, 전체 ${chipStates.length}개 중 ${i + 1}번째. 크게 보기, 방향키로 순서 바꾸기`" data-ref-focus class="relative flex h-11 w-[76px] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-sm) text-(--x-text)" @click="lightboxIndex = i">
 <img v-if="chip.src" :src="chip.src" :alt="chipLabel(chip)" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async"><ImageIcon v-else-if="chip.kind === 'image'" :size="20" />
 <Video v-else :size="20" />
 <span class="max-w-full truncate px-1">{{ chipLabel(chip) }}</span><span v-if="chip.origin" class="absolute bottom-1 right-1 max-w-[44px] truncate rounded-sm bg-black/85 px-1 py-px text-(length:--x-text-xs)">{{ chip.origin }}</span>
@@ -325,7 +325,7 @@ const onLayerKeydown = (event, layer) => {
     <p class="text-sm font-bold">레이어 분리</p>
     <XChip v-if="layerEnabled" class="border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-brand)">Seedream 5.5</XChip>
     <span class="flex-1" />
-    <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-(length:--x-text-xs) text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
+    <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
   </div>
   <p v-if="layerEnabled" class="mt-1.5 text-(length:--x-text-xs) leading-5 text-(--x-text-3)">생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요.</p>
   <div>

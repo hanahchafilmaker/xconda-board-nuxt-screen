@@ -96,7 +96,7 @@ function onChange(e) {
       <!-- ✦ 촬영 -->
       <div v-if="sec.key === 'shoot' && s.openSec.shoot" class="px-3 pb-3">
         <div class="flex rounded-lg border border-(--x-border) bg-(--x-card-muted) p-0.5" role="tablist" aria-label="촬영 탭">
-          <button v-for="t in [{ v: 'camera', label: '카메라' }, { v: 'lens', label: '렌즈 · 컷 무빙' }]" :key="t.v" type="button" role="tab" :aria-selected="s.shootTab === t.v" class="flex-1 rounded-sm px-2 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.shootTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="shoot-tab" :data-val="t.v">{{ t.label }}</button>
+          <button v-for="t in [{ v: 'camera', label: '카메라' }, { v: 'lens', label: '렌즈 · 컷 무빙' }]" :key="t.v" type="button" role="tab" :aria-selected="s.shootTab === t.v" class="flex-1 rounded-sm px-3 text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.shootTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="shoot-tab" :data-val="t.v">{{ t.label }}</button>
         </div>
         <template v-if="s.shootTab === 'camera'">
           <p :class="lab" class="mt-2.5">카메라 슬롯</p>
@@ -165,12 +165,12 @@ function onChange(e) {
       <!-- 목록 · 검증 -->
       <div v-else-if="sec.key === 'list' && s.openSec.list" class="px-3 pb-3">
         <div class="flex rounded-lg border border-(--x-border) bg-(--x-card-muted) p-0.5" role="tablist" aria-label="목록 탭">
-          <button v-for="t in [{ v: 'objects', label: '오브젝트' }, { v: 'verify', label: '검증' }, { v: 'raw', label: '원문' }]" :key="t.v" type="button" role="tab" :aria-selected="s.listTab === t.v" class="flex-1 rounded-sm px-2 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.listTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="list-tab" :data-val="t.v">{{ t.label }}</button>
+          <button v-for="t in [{ v: 'objects', label: '오브젝트' }, { v: 'verify', label: '검증' }, { v: 'raw', label: '원문' }]" :key="t.v" type="button" role="tab" :aria-selected="s.listTab === t.v" class="flex-1 rounded-sm px-3 text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.listTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="list-tab" :data-val="t.v">{{ t.label }}</button>
         </div>
         <div v-if="s.listTab === 'objects'" class="mt-2">
           <template v-for="g in tree" :key="g.group">
             <p class="m-0 mt-2 font-bold text-(--x-text-3) first:mt-0">{{ g.group }}</p>
-            <button v-for="item in g.items" :key="item.name" type="button" class="flex w-full items-center gap-2 rounded-md px-2 text-left text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.selected.name === item.name ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="select" :data-val="`${item.type}:${item.name}`">
+            <button v-for="item in g.items" :key="item.name" type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.selected.name === item.name ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="select" :data-val="`${item.type}:${item.name}`">
               <span aria-hidden="true" class="text-(--x-text-3)">└</span>{{ item.name }}
             </button>
           </template>

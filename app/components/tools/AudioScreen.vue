@@ -51,11 +51,11 @@ const kinds = [
         <p class="mb-2 mt-6 text-sm font-bold">목소리</p>
         <SegmentControl v-model="voice" variant="chips" aria-label="목소리" :options="voiceOptions" />
         <XButton as="a" href="#screen-16" class="mt-6 h-12 w-full justify-center whitespace-nowrap text-(length:--x-text-sm) font-bold sm:w-auto sm:px-8">만들기</XButton>
-        <XCard class="mt-6 gap-2 p-4">
+        <XCard class="mt-6 gap-2 p-5">
           <p class="m-0 text-sm font-semibold">미리듣기</p>
           <LazyAudioWavePlayer />
         </XCard>
-        <XButton as="a" href="#screen-16" variant="outline" class="mt-4 h-10 whitespace-nowrap text-(length:--x-text-xs)">영상 › 립싱크로 가기 →</XButton>
+        <XButton as="a" href="#screen-16" variant="outline" class="mt-4 h-10 whitespace-nowrap text-(length:--x-text-sm)">영상 › 립싱크로 가기 →</XButton>
       </section>
 
       <section aria-label="SeedAudio 종류" class="grid content-start gap-3 sm:grid-cols-2 lg:grid-cols-1">

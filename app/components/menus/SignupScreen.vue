@@ -40,12 +40,12 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
     <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">오디오</XButton>
     <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton>
     <div class="flex-1" />
-    <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton>
-    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-(length:--x-text-sm) text-(--x-text)">Hub</XButton>
-    <XButton as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-2.5 text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
+    <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton>
+    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">Hub</XButton>
+    <XButton as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
     <XButton as="a" href="#screen-02" variant="outline" class="ml-2 h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" aria-label="KO 언어 선택"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</XButton>
-    <XButton as="a" href="#screen-02" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3.5 text-(length:--x-text-sm) text-(--x-text)">로그인</XButton>
-    <XButton class="h-9 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-semibold" @click="pcShowSignup = true">가입하고 시작하기</XButton>
+    <XButton as="a" href="#screen-02" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">로그인</XButton>
+    <XButton class="h-9 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold" @click="pcShowSignup = true">가입하고 시작하기</XButton>
   </XHeader>
 
   <div class="flex items-start gap-12 px-24 pt-14">
@@ -90,7 +90,7 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
           <div class="flex items-center gap-3">
             <p class="text-(length:--x-text-sm) font-medium">Division 0</p>
             <div class="flex-1" />
-            <XButton variant="outline" class="h-10 w-[111px] justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" @click="pcPlayingCut = pcHeroCut"><span class="text-(length:--x-text-xl) leading-none"><Play :size="22" /></span>예시 보기</XButton>
+            <XButton variant="outline" class="h-10 w-[111px] justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcPlayingCut = pcHeroCut"><span class="text-(length:--x-text-xl) leading-none"><Play :size="22" /></span>예시 보기</XButton>
           </div>
           <p class="mt-0 text-(length:--x-text-xs) text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
           <p class="mt-3 text-(length:--x-text-xs) font-medium">이 컷의 설명</p>
@@ -101,10 +101,10 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
   </div>
 
   <XFooter variant="plain"><div class="mt-10 flex items-center gap-2 px-24">
-    <XButton as="a" href="#screen-22" variant="outline" class="h-10 w-[137px] whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">커뮤니티 갤러리 →</XButton>
+    <XButton as="a" href="#screen-22" variant="outline" class="h-10 w-[137px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">커뮤니티 갤러리 →</XButton>
     <div class="flex-1" />
-    <XButton as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">이용약관</XButton>
-    <XButton as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)">개인정보 처리방침</XButton>
+    <XButton as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이용약관</XButton>
+    <XButton as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">개인정보 처리방침</XButton>
   </div>
   <p class="ml-24 max-w-[659px] pt-10 text-(length:--x-text-sm) text-(--x-text-3)">Cubeberry Co., Ltd. (주식회사 큐브베리) · 대표 Jin Seo Lee · 사업자등록번호 480-88-03079 · 통신판매업 2026-광주동구-0289<br>전남광주통합특별시 동구 충장로 69-12, 2층 (충장로3가) (61482) · +82-70-8095-2302 · cubeberry@cuberry.kr · 업무 시간 10:00~17:00(한국 시간)<br>Xconda는 주식회사 큐브베리가 개발·운영합니다.</p></XFooter>
 
@@ -113,13 +113,13 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
       <div class="flex items-start gap-3">
         <CardTitle class="text-(length:--x-text-base) text-(--x-text)">가입하고 시작하기</CardTitle>
         <div class="flex-1" />
-        <XButton variant="outline" class="h-10 w-[55px] whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" @click="pcShowSignup = false">닫기</XButton>
+        <XButton variant="outline" class="h-10 w-[55px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcShowSignup = false">닫기</XButton>
       </div>
       <p class="mt-3 text-(length:--x-text-xs) text-(--x-text-3)">가입하면 고른 화면으로 바로 돌아가요.</p>
       <p class="mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">신규 회원은 이메일 또는 휴대폰 Verify 인증 후 웰컴 500 크레딧이 자동 지급돼요.</p>
       <div class="signup-actions mt-4 flex gap-2">
-        <XButton as="a" href="#screen-03" class="h-10 w-[184px] whitespace-nowrap px-3 text-(length:--x-text-xs) font-semibold">가입하고 계속</XButton>
-        <XButton variant="outline" class="h-10 w-[186px] whitespace-nowrap px-3 text-(length:--x-text-xs) text-(--x-text)" @click="pcShowSignup = false">이미 계정이 있어요</XButton>
+        <XButton as="a" href="#screen-03" class="h-10 w-[184px] whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">가입하고 계속</XButton>
+        <XButton variant="outline" class="h-10 w-[186px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcShowSignup = false">이미 계정이 있어요</XButton>
       </div>
       <p class="mt-2 text-center text-(length:--x-text-xs) text-(--x-text-3)">이용약관 · 개인정보 처리방침</p>
     </XCard>
@@ -131,20 +131,20 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
     <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
     <details class="relative shrink-0"><summary class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) text-(length:--x-text-sm) text-(--x-text)"><Menu :size="14" /></summary><div class="absolute right-0 top-[40px] z-20 w-[280px] rounded-lg border border-(--x-border) bg-(--x-card) p-2 shadow-xl"><XButton as="a" href="#screen-ta-06" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton><XButton as="a" href="#screen-ta-10" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 ▾</XButton><XButton as="a" href="#screen-ta-13" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">영상 ▾</XButton><XButton as="a" href="#screen-ta-17" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">오디오</XButton><XButton as="a" href="#screen-ta-22" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton><XButton as="a" href="#screen-ta-45" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton><XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Hub</XButton><XButton as="a" href="#screen-ta-20" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">요금</XButton><XButton as="a" href="#screen-ta-43" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">MCP</XButton></div></details>
     <div class="flex-1" />
-    <XButton as="a" href="#screen-ta-02" variant="outline" class="h-10 shrink-0 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">로그인</XButton>
-    <XButton as="a" href="#screen-ta-03" class="h-10 shrink-0 whitespace-nowrap text-(length:--x-text-xs) font-semibold">가입하고 시작하기</XButton>
+    <XButton as="a" href="#screen-ta-02" variant="outline" class="h-10 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">로그인</XButton>
+    <XButton as="a" href="#screen-ta-03" class="h-10 shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">가입하고 시작하기</XButton>
   </XHeader>
 
   <nav class="flex h-[48px] shrink-0 items-center gap-2 overflow-x-auto border-b border-(--x-border) px-8 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-    <XButton as="a" href="#screen-ta-06" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">스튜디오 ▾</XButton>
-    <XButton as="a" href="#screen-ta-10" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이미지 ▾</XButton>
-    <XButton as="a" href="#screen-ta-13" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">영상 ▾</XButton>
-    <XButton as="a" href="#screen-ta-17" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">오디오</XButton>
-    <XButton as="a" href="#screen-ta-22" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">커뮤니티</XButton>
-    <XButton as="a" href="#screen-ta-45" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">Workspace</XButton>
-    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">Hub</XButton>
-    <XButton as="a" href="#screen-ta-20" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">요금</XButton>
-    <XButton as="a" href="#screen-ta-43" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">MCP</XButton>
+    <XButton as="a" href="#screen-ta-06" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton>
+    <XButton as="a" href="#screen-ta-10" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 ▾</XButton>
+    <XButton as="a" href="#screen-ta-13" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">영상 ▾</XButton>
+    <XButton as="a" href="#screen-ta-17" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">오디오</XButton>
+    <XButton as="a" href="#screen-ta-22" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton>
+    <XButton as="a" href="#screen-ta-45" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton>
+    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Hub</XButton>
+    <XButton as="a" href="#screen-ta-20" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">요금</XButton>
+    <XButton as="a" href="#screen-ta-43" variant="ghost" class="h-8 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
   <span aria-hidden="true" class="w-4 shrink-0" /></nav>
 
   <div class="min-h-0 flex-1 overflow-y-auto">
@@ -153,19 +153,19 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
       <p class="text-(length:--x-text-xs) text-(--x-text)">AI로 영상 한 컷부터 작품까지</p>
       <h1 class="mt-2 text-[34px] leading-tight font-semibold">무엇부터 만들까요?</h1>
       <div class="mt-3 flex gap-3">
-        <a href="#screen-ta-13" class="block min-w-0 flex-1 cursor-pointer"><XCard class="gap-2 h-full p-4">
+        <a href="#screen-ta-13" class="block min-w-0 flex-1 cursor-pointer"><XCard class="gap-2 h-full p-5">
           <p class="text-(length:--x-text-sm) font-medium">AI 제작 맡기기</p>
         </XCard></a>
-        <a href="#screen-ta-13" class="block min-w-0 flex-1 cursor-pointer"><XCard class="gap-2 h-full p-4">
+        <a href="#screen-ta-13" class="block min-w-0 flex-1 cursor-pointer"><XCard class="gap-2 h-full p-5">
           <p class="text-(length:--x-text-sm) font-medium">영상 한 컷 만들기</p>
           <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">참조 이미지와 설명으로 바로 생성</p>
         </XCard></a>
       </div>
-      <a href="#screen-ta-06" class="mt-3 block cursor-pointer"><XCard class="gap-2 w-full p-4">
+      <a href="#screen-ta-06" class="mt-3 block cursor-pointer"><XCard class="gap-2 w-full p-5">
         <p class="text-(length:--x-text-sm) font-medium">작품 시작하기</p>
         <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">시나리오부터 컷까지, 스튜디오에서</p>
       </XCard></a>
-      <a href="#screen-ta-10" class="mt-3 block cursor-pointer"><XCard class="gap-2 p-4">
+      <a href="#screen-ta-10" class="mt-3 block cursor-pointer"><XCard class="gap-2 p-5">
         <p class="text-(length:--x-text-xs)">이미지 만들기</p>
       </XCard></a>
       <p class="mt-3 text-(length:--x-text-xs) text-(--x-text-3)">만들기는 가입 후 바로 이어져요.</p>
@@ -182,7 +182,7 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
           <div class="flex items-center gap-3">
             <p class="text-(length:--x-text-sm) font-medium">Division 0</p>
             <div class="flex-1" />
-            <XButton variant="outline" class="h-10 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)" @click="taPlayingCut = taHeroCut">예시 보기</XButton>
+            <XButton variant="outline" class="h-10 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="taPlayingCut = taHeroCut">예시 보기</XButton>
           </div>
           <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
           <p class="mt-2 text-(length:--x-text-xs) font-medium">이 컷의 설명</p>
@@ -193,26 +193,26 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
   </div>
 
   <XFooter variant="plain"><div class="mt-3 flex items-center gap-2 px-8">
-    <XButton as="a" href="#screen-ta-22" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">커뮤니티 갤러리 →</XButton>
+    <XButton as="a" href="#screen-ta-22" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티 갤러리 →</XButton>
     <div class="flex-1" />
-    <XButton as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이용약관</XButton>
-    <XButton as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">개인정보 처리방침</XButton>
+    <XButton as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이용약관</XButton>
+    <XButton as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">개인정보 처리방침</XButton>
   </div>
   <p class="px-8 pt-3 text-(length:--x-text-sm) text-(--x-text-3)">Cubeberry Co., Ltd. (주식회사 큐브베리) · 대표 Jin Seo Lee ·</p></XFooter>
 
   </div>
   <XModal class="z-10" v-show="taShowSignup" @close="taShowSignup = false">
-    <XCard role="dialog" aria-modal="true" aria-label="가입하고 시작하기" class="x-modal gap-2 w-[400px] p-6">
+    <XCard role="dialog" aria-modal="true" aria-label="가입하고 시작하기" class="x-modal gap-2 w-[400px] p-5">
       <div class="flex items-start gap-3">
         <CardTitle class="text-(length:--x-text-base) text-(--x-text)">가입하고 시작하기</CardTitle>
         <div class="flex-1" />
-        <XButton @click="taShowSignup = false" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">닫기</XButton>
+        <XButton @click="taShowSignup = false" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">닫기</XButton>
       </div>
       <p class="mt-3 text-(length:--x-text-xs) text-(--x-text-3)">가입하면 고른 화면으로 바로 돌아가요.</p>
       <p class="mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">신규 회원은 이메일 또는 휴대폰 Verify 인증 후 웰컴 500 크레딧이 자동 지급돼요.</p>
       <div class="mt-2 flex gap-2">
-        <XButton as="a" href="#screen-ta-03" class="h-9 flex-1 whitespace-nowrap text-(length:--x-text-xs) font-semibold">가입하고 계속</XButton>
-        <XButton as="a" href="#screen-ta-02" variant="outline" class="h-9 flex-1 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">이미 계정이 있어요</XButton>
+        <XButton as="a" href="#screen-ta-03" class="h-9 flex-1 whitespace-nowrap text-(length:--x-text-sm) font-bold">가입하고 계속</XButton>
+        <XButton as="a" href="#screen-ta-02" variant="outline" class="h-9 flex-1 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미 계정이 있어요</XButton>
       </div>
       <p class="mt-2 text-center text-(length:--x-text-xs) text-(--x-text-3)">이용약관 · 개인정보 처리방침</p>
     </XCard>
@@ -253,8 +253,8 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
 <XFooter variant="plain"><div class="mt-5 flex items-center gap-2">
 <XButton as="a" href="#mo-22" variant="outline" class="h-10 shrink-0 whitespace-nowrap bg-(--x-chip) text-(length:--x-text-sm) text-(--x-text)">커뮤니티 밈 →</XButton>
 <span class="flex-1" />
-<XButton as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-10 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-sm) text-(--x-text) hover:bg-transparent">이용약관</XButton>
-<XButton as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-10 shrink-0 whitespace-nowrap px-2 text-(length:--x-text-sm) text-(--x-text) hover:bg-transparent">개인정보 처리방침</XButton>
+<XButton as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-10 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) hover:bg-transparent">이용약관</XButton>
+<XButton as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-10 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) hover:bg-transparent">개인정보 처리방침</XButton>
 </div>
 <p class="mt-4 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">Cubeberry Co., Ltd. (주식회사 큐브베리) · 대표 Jin Seo Lee ·</p></XFooter>
 </main>

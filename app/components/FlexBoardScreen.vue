@@ -46,20 +46,20 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
           <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ filteredProjects.length }}개 프로젝트</span>
         </div>
         <div v-if="loading" class="mt-4 grid grid-cols-4 gap-4" aria-busy="true" aria-label="프로젝트 불러오는 중">
-          <div v-for="n in 8" :key="n" class="animate-pulse rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) p-3"><div class="h-[130px] rounded-(--x-radius-sm) bg-(--x-chip)" /><div class="mt-3 h-3 w-2/3 rounded-sm bg-(--x-chip)" /><div class="mt-2 h-3 w-1/3 rounded-sm bg-(--x-chip)" /></div>
+          <div v-for="n in 8" :key="n" class="animate-pulse rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3"><div class="h-[130px] rounded-(--x-radius-sm) bg-(--x-chip)" /><div class="mt-3 h-3 w-2/3 rounded-sm bg-(--x-chip)" /><div class="mt-2 h-3 w-1/3 rounded-sm bg-(--x-chip)" /></div>
         </div>
         <div v-else-if="!filteredProjects.length" class="mt-4 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) px-6 py-14 text-center">
           <p class="m-0 text-(length:--x-text-sm) font-semibold">조건에 맞는 프로젝트가 없어요</p>
           <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">검색어나 장르 필터를 바꿔 보세요.</p>
-          <button type="button" data-act="clear-search" class="mt-4 h-9 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) px-4 text-(length:--x-text-xs) font-semibold text-(--x-text)">검색 초기화</button>
+          <button type="button" data-act="clear-search" class="mt-4 h-9 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-bold text-(--x-text)">검색 초기화</button>
         </div>
         <div v-else class="mt-4 grid grid-cols-4 gap-4" v-auto-animate>
-          <button type="button" data-act="new-project" class="flex min-h-11 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-card-muted) text-(length:--x-text-sm) font-semibold text-(--x-text-2) transition hover:border-(--x-brand) hover:text-(--x-brand)"><Plus :size="22" />새 프로젝트</button>
-          <article v-for="p in pagedProjects" :key="p.id" data-act="open-project" :data-arg="p.id" class="cursor-pointer overflow-hidden rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) transition hover:border-(--x-border-strong)">
+          <button type="button" data-act="new-project" class="flex min-h-11 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-card-muted) text-(length:--x-text-sm) font-bold text-(--x-text-2) transition hover:border-(--x-brand) hover:text-(--x-brand)"><Plus :size="22" />새 프로젝트</button>
+          <article v-for="p in pagedProjects" :key="p.id" data-act="open-project" :data-arg="p.id" class="cursor-pointer overflow-hidden rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) transition hover:border-(--x-border-strong)">
             <img :src="p.thumb" :alt="`${p.name} 썸네일`" class="block h-[130px] w-full object-cover" loading="lazy">
             <div class="p-3">
               <div class="flex items-start justify-between gap-2">
-                <button type="button" data-act="open-project" :data-arg="p.id" :aria-label="`${p.name} 열기`" class="m-0 min-w-0 truncate bg-transparent p-0 text-left text-(length:--x-text-sm) font-semibold text-(--x-text)">{{ p.name }}</button>
+                <button type="button" data-act="open-project" :data-arg="p.id" :aria-label="`${p.name} 열기`" class="m-0 min-w-0 truncate bg-transparent p-0 text-left text-(length:--x-text-sm) font-bold text-(--x-text)">{{ p.name }}</button>
                 <button type="button" data-act="delete-project" :data-arg="p.id" :aria-label="`${p.name} 삭제`" title="프로젝트 삭제" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:text-(--x-error)"><Trash2 :size="14" /></button>
               </div>
               <p class="m-0 mt-1 flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><XChip class="px-2 py-0.5">{{ p.genre }}</XChip>CUT {{ p.cuts }}개 · 수정 {{ p.updatedLabel }}</p>
@@ -68,7 +68,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
         </div>
   <nav v-if="totalPages > 1" aria-label="프로젝트 페이지" class="mt-5 flex items-center justify-center gap-2 pb-2">
     <button type="button" data-act="page-prev" :disabled="projectPage <= 1" aria-label="이전 페이지" class="flex h-9 w-9 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40">‹</button>
-    <button v-for="n in pageNumbers" :key="n" type="button" data-act="page" :data-arg="n" :aria-current="n === projectPage ? 'page' : undefined" class="h-9 min-w-9 rounded-(--x-radius-md) border px-2 text-(length:--x-text-xs)" :class="n === projectPage ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text)'">{{ n }}</button>
+    <button v-for="n in pageNumbers" :key="n" type="button" data-act="page" :data-arg="n" :aria-current="n === projectPage ? 'page' : undefined" class="h-9 min-w-9 rounded-(--x-radius-md) border px-3 text-(length:--x-text-sm)" :class="n === projectPage ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text)'">{{ n }}</button>
     <span class="px-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ projectPage }} / {{ totalPages }}</span>
     <button type="button" data-act="page-next" :disabled="projectPage >= totalPages" aria-label="다음 페이지" class="flex h-9 w-9 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40">›</button>
   </nav>
@@ -77,7 +77,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
       <!-- ── 상태 2: 워크스페이스(편집) ── -->
       <template v-else>
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-(--x-border) px-5 py-3">
-          <button type="button" data-act="back-list" class="flex h-9 shrink-0 items-center gap-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-2.5 text-(length:--x-text-xs) text-(--x-text)"><ArrowLeft :size="14" />프로젝트 목록</button>
+          <button type="button" data-act="back-list" class="flex h-9 shrink-0 items-center gap-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)"><ArrowLeft :size="14" />프로젝트 목록</button>
           <input v-model="projectName" aria-label="프로젝트 이름" class="h-9 w-[200px] rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) outline-none focus:border-(--x-brand)">
           <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ cuts.length }}개 CUT</span>
           <div class="flex-1" />
@@ -123,7 +123,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <button type="button" data-act="save-project" class="mt-3 h-11 w-full rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">Save project ✦</button>
             </template>
             <template v-else-if="step === 2">
-              <div class="mt-4 flex items-center justify-between gap-2"><h3 class="m-0 text-(length:--x-text-base) font-bold">Reference Assets</h3><button type="button" data-act="add-reference" class="h-9 shrink-0 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-(length:--x-text-xs) font-bold text-(--x-on-brand) x-btn-primary">+ Add Reference</button></div>
+              <div class="mt-4 flex items-center justify-between gap-2"><h3 class="m-0 text-(length:--x-text-base) font-bold">Reference Assets</h3><button type="button" data-act="add-reference" class="h-9 shrink-0 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">+ Add Reference</button></div>
               <div class="mt-3">
                 <div class="flex items-center justify-between gap-2"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">Cast + Background</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ refChips.length }}개 참조</span></div>
                 <div class="mt-2 flex gap-2 overflow-x-auto pb-1" role="list" aria-label="Cast와 Background 참조">
@@ -147,14 +147,14 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <input v-model="castForm.pose" aria-label="위치 / 포즈" placeholder="위치 / 포즈" :class="input">
               </div>
               <div class="mt-2 flex gap-2">
-                <button type="button" data-act="face-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)"><Upload :size="13" />얼굴 원본</button>
-                <button type="button" data-act="cast-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-xs) font-semibold text-(--x-text)">참조 추가</button>
+                <button type="button" data-act="face-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)"><Upload :size="13" />얼굴 원본</button>
+                <button type="button" data-act="cast-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text)">참조 추가</button>
               </div>
               <label :class="label">배경 추가</label>
               <input v-model="bgForm.desc" aria-label="배경 묘사" placeholder="배경 묘사 (예: 비 오는 골목)" :class="input" class="mt-1.5">
               <div class="mt-2 flex gap-2">
-                <button type="button" data-act="bg-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)"><Upload :size="13" />배경 이미지</button>
-                <button type="button" data-act="bg-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-xs) font-semibold text-(--x-text)">참조 추가</button>
+                <button type="button" data-act="bg-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)"><Upload :size="13" />배경 이미지</button>
+                <button type="button" data-act="bg-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text)">참조 추가</button>
               </div>
             
               <div class="sticky bottom-0 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-3" aria-label="장면 생성 설정">
@@ -176,8 +176,8 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ viewMode === 'sheet' ? '시트' : '패널' }} 보기 · {{ cuts.length }}개 CUT</span>
               <div class="flex-1" />
               <XButton variant="outline" data-act="upload-cut" :class="btn"><Upload :size="13" />이미지 업로드</XButton>
-              <button type="button" data-act="link-toggle" :aria-pressed="linkPanelOpen" class="flex h-9 shrink-0 items-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)">블로킹 연계<XChip class="px-1.5 py-px text-(length:--x-text-xs) font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip></button>
-              <XButton as="a" href="#screen-42" data-act="blocking" class="h-9 shrink-0 whitespace-nowrap bg-(--x-brand) px-3 text-(length:--x-text-xs) font-bold text-(--x-on-brand)">Send to Blocking Board</XButton>
+              <button type="button" data-act="link-toggle" :aria-pressed="linkPanelOpen" class="flex h-9 shrink-0 items-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">블로킹 연계<XChip class="px-1.5 py-px text-(length:--x-text-xs) font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip></button>
+              <XButton as="a" href="#screen-42" data-act="blocking" class="h-9 shrink-0 whitespace-nowrap bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand)">Send to Blocking Board</XButton>
             </div>
             <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">버튼 순서: 텍스트 프리뷰 → 이미지 생성 → Seedance · 스토리보드 검토에는 크레딧이 들지 않습니다 · 편집할 CUT을 선택해 이미지 설정을 수정하세요 · 끌어서 순서 바꾸기</p>
             <VueDraggableNext v-model="cuts" tag="div" class="mt-3 grid shrink-0 auto-rows-max content-start gap-3 pr-1" :class="viewMode === 'sheet' ? 'grid-cols-4' : 'grid-cols-3'" handle=".cut-drag-handle" :animation="150" ghost-class="cut-drag-ghost" chosen-class="cut-drag-chosen" v-auto-animate>
@@ -189,8 +189,8 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <h3 class="m-0 text-(length:--x-text-sm) font-bold">CUT {{ selectedIndex + 1 }} 빠른 수정</h3>
                 <XChip class="px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">{{ selectedCut.currentVersionId }} 버전</XChip>
                 <div class="flex-1" />
-                <button type="button" data-act="quick-expand" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)">상세 편집</button>
-                <button type="button" data-act="quick-close" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)">닫기</button>
+                <button type="button" data-act="quick-expand" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">상세 편집</button>
+                <button type="button" data-act="quick-close" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">닫기</button>
               </div>
               <div class="mt-3 flex flex-wrap items-center gap-2" aria-label="컷 버전">
                 <span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">버전</span>
@@ -214,18 +214,18 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               </div>
               <label class="mt-3 block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">리터치</span><textarea v-model="retouch" rows="2" aria-label="리터치 지시" placeholder="고치고 싶은 부분을 적어 주세요" :class="input" class="mt-1 resize-none" /></label>
               <button v-if="!regenAsk" type="button" data-act="regen-ask" class="mt-3 h-10 w-full rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">이 CUT 다시 생성 · ✦ 50</button>
-              <div v-else class="mt-3 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-card-muted) p-3">
+              <div v-else class="mt-3 rounded-(--x-radius-lg) border border-(--x-border-strong) bg-(--x-card-muted) p-3">
                 <p class="m-0 text-(length:--x-text-xs) leading-snug text-(--x-text-2)">CUT {{ selectedIndex + 1 }}을(를) 다시 생성할까요? 수정 재실행으로 ✦ 50이 차감돼요.</p>
                 <div class="mt-2.5 flex gap-2">
-                  <button type="button" data-act="regen-cancel" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)">취소</button>
-                  <button type="button" data-act="regen-confirm" class="h-9 flex-1 rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-xs) font-bold text-(--x-on-brand) x-btn-primary">다시 생성</button>
+                  <button type="button" data-act="regen-cancel" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)">취소</button>
+                  <button type="button" data-act="regen-confirm" class="h-9 flex-1 rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">다시 생성</button>
                 </div>
               </div>
             </section>
             <div class="mt-3 shrink-0 border-t border-(--x-border) pt-3">
               <div class="flex flex-wrap items-center gap-2">
                 <XButton variant="outline" data-act="prompt-fix" :class="btn"><Sparkles :size="13" />프롬프트 자동 보정</XButton>
-                <button type="button" data-act="continuity" :aria-pressed="continuity" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-soft)"><span class="flex h-5 w-9 items-center rounded-full px-0.5 transition-colors" :class="continuity ? 'bg-(--x-brand)' : 'bg-(--x-border)'"><span class="h-4 w-4 rounded-full transition-transform" :class="continuity ? 'translate-x-4 bg-(--x-on-brand)' : 'translate-x-0 bg-(--x-text)'" /></span>연속성 참조</button>
+                <button type="button" data-act="continuity" :aria-pressed="continuity" class="flex items-center gap-2 text-(length:--x-text-sm) text-(--x-text-soft)"><span class="flex h-5 w-9 items-center rounded-full px-0.5 transition-colors" :class="continuity ? 'bg-(--x-brand)' : 'bg-(--x-border)'"><span class="h-4 w-4 rounded-full transition-transform" :class="continuity ? 'translate-x-4 bg-(--x-on-brand)' : 'translate-x-0 bg-(--x-text)'" /></span>연속성 참조</button>
                 <span class="text-(length:--x-text-xs) text-(--x-text-3)">장면 패키지 총 {{ scenePackage.totalSec }}초 · 컷 {{ scenePackage.items.length }}개<span v-if="projectLink"> · 프로젝트 연결됨</span></span>
                 <div class="flex-1" />
                 <EditCommandBar @command="onVoiceCommand" />
@@ -239,7 +239,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                   <h3 class="m-0 text-(length:--x-text-base) font-bold">블로킹 연계</h3>
                   <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ cuts.length }}개 CUT을 Blocking Board로 보내요.</p>
                 </div>
-                <button type="button" data-act="link-close" class="h-8 shrink-0 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-2.5 text-(length:--x-text-xs) text-(--x-text)">닫기</button>
+                <button type="button" data-act="link-close" class="h-8 shrink-0 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">닫기</button>
               </div>
               <p class="m-0 mt-3 flex items-center gap-2 text-(length:--x-text-xs)"><XChip class="px-2 py-0.5 font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip><span class="text-(--x-text-2)">{{ projectLink ? '프로젝트 연결됨' : '아직 연결되지 않았어요' }}</span></p>
               <dl class="mt-3 space-y-1.5 text-(length:--x-text-xs)">
@@ -284,20 +284,20 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
     <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ filteredProjects.length }}개 프로젝트</span>
   </div>
   <div v-if="loading" class="mt-4 grid grid-cols-3 gap-4" aria-busy="true" aria-label="프로젝트 불러오는 중">
-    <div v-for="n in 8" :key="n" class="animate-pulse rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) p-3"><div class="h-[130px] rounded-(--x-radius-sm) bg-(--x-chip)" /><div class="mt-3 h-3 w-2/3 rounded-sm bg-(--x-chip)" /><div class="mt-2 h-3 w-1/3 rounded-sm bg-(--x-chip)" /></div>
+    <div v-for="n in 8" :key="n" class="animate-pulse rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3"><div class="h-[130px] rounded-(--x-radius-sm) bg-(--x-chip)" /><div class="mt-3 h-3 w-2/3 rounded-sm bg-(--x-chip)" /><div class="mt-2 h-3 w-1/3 rounded-sm bg-(--x-chip)" /></div>
   </div>
   <div v-else-if="!filteredProjects.length" class="mt-4 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) px-6 py-14 text-center">
     <p class="m-0 text-(length:--x-text-sm) font-semibold">조건에 맞는 프로젝트가 없어요</p>
     <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">검색어나 장르 필터를 바꿔 보세요.</p>
-    <button type="button" data-act="clear-search" class="mt-4 h-9 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) px-4 text-(length:--x-text-xs) font-semibold text-(--x-text)">검색 초기화</button>
+    <button type="button" data-act="clear-search" class="mt-4 h-9 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-bold text-(--x-text)">검색 초기화</button>
   </div>
   <div v-else class="mt-4 grid grid-cols-3 gap-4" v-auto-animate>
-    <button type="button" data-act="new-project" class="flex min-h-11 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-card-muted) text-(length:--x-text-sm) font-semibold text-(--x-text-2) transition hover:border-(--x-brand) hover:text-(--x-brand)"><Plus :size="22" />새 프로젝트</button>
-    <article v-for="p in pagedProjects" :key="p.id" data-act="open-project" :data-arg="p.id" class="cursor-pointer overflow-hidden rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) transition hover:border-(--x-border-strong)">
+    <button type="button" data-act="new-project" class="flex min-h-11 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-card-muted) text-(length:--x-text-sm) font-bold text-(--x-text-2) transition hover:border-(--x-brand) hover:text-(--x-brand)"><Plus :size="22" />새 프로젝트</button>
+    <article v-for="p in pagedProjects" :key="p.id" data-act="open-project" :data-arg="p.id" class="cursor-pointer overflow-hidden rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) transition hover:border-(--x-border-strong)">
       <img :src="p.thumb" :alt="`${p.name} 썸네일`" class="block h-[130px] w-full object-cover" loading="lazy">
       <div class="p-3">
         <div class="flex items-start justify-between gap-2">
-          <button type="button" data-act="open-project" :data-arg="p.id" :aria-label="`${p.name} 열기`" class="m-0 min-w-0 truncate bg-transparent p-0 text-left text-(length:--x-text-sm) font-semibold text-(--x-text)">{{ p.name }}</button>
+          <button type="button" data-act="open-project" :data-arg="p.id" :aria-label="`${p.name} 열기`" class="m-0 min-w-0 truncate bg-transparent p-0 text-left text-(length:--x-text-sm) font-bold text-(--x-text)">{{ p.name }}</button>
           <button type="button" data-act="delete-project" :data-arg="p.id" :aria-label="`${p.name} 삭제`" title="프로젝트 삭제" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:text-(--x-error)"><Trash2 :size="14" /></button>
         </div>
         <p class="m-0 mt-1 flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><XChip class="px-2 py-0.5">{{ p.genre }}</XChip>CUT {{ p.cuts }}개 · 수정 {{ p.updatedLabel }}</p>
@@ -306,7 +306,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
   </div>
   <nav v-if="totalPages > 1" aria-label="프로젝트 페이지" class="mt-5 flex items-center justify-center gap-2 pb-2">
     <button type="button" data-act="page-prev" :disabled="projectPage <= 1" aria-label="이전 페이지" class="flex h-9 w-9 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40">‹</button>
-    <button v-for="n in pageNumbers" :key="n" type="button" data-act="page" :data-arg="n" :aria-current="n === projectPage ? 'page' : undefined" class="h-9 min-w-9 rounded-(--x-radius-md) border px-2 text-(length:--x-text-xs)" :class="n === projectPage ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text)'">{{ n }}</button>
+    <button v-for="n in pageNumbers" :key="n" type="button" data-act="page" :data-arg="n" :aria-current="n === projectPage ? 'page' : undefined" class="h-9 min-w-9 rounded-(--x-radius-md) border px-3 text-(length:--x-text-sm)" :class="n === projectPage ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text)'">{{ n }}</button>
     <span class="px-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ projectPage }} / {{ totalPages }}</span>
     <button type="button" data-act="page-next" :disabled="projectPage >= totalPages" aria-label="다음 페이지" class="flex h-9 w-9 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40">›</button>
   </nav>
@@ -314,7 +314,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
 
     <div v-else class="px-8 py-5">
 <div class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-(--x-radius-md) border border-(--x-border) p-3">
-  <button type="button" data-act="back-list" class="flex h-9 shrink-0 items-center gap-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-2.5 text-(length:--x-text-xs) text-(--x-text)"><ArrowLeft :size="14" />프로젝트 목록</button>
+  <button type="button" data-act="back-list" class="flex h-9 shrink-0 items-center gap-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)"><ArrowLeft :size="14" />프로젝트 목록</button>
   <input v-model="projectName" aria-label="프로젝트 이름" class="h-9 w-[200px] rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) outline-none focus:border-(--x-brand)">
   <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ cuts.length }}개 CUT</span>
   <div class="flex-1" />
@@ -358,7 +358,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
 <button type="button" data-act="save-project" class="mt-3 h-11 w-full rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">Save project ✦</button>
 </template>
 <template v-else-if="step === 2">
-  <div class="mt-4 flex items-center justify-between gap-2"><h3 class="m-0 text-(length:--x-text-base) font-bold">Reference Assets</h3><button type="button" data-act="add-reference" class="h-9 shrink-0 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-(length:--x-text-xs) font-bold text-(--x-on-brand) x-btn-primary">+ Add Reference</button></div>
+  <div class="mt-4 flex items-center justify-between gap-2"><h3 class="m-0 text-(length:--x-text-base) font-bold">Reference Assets</h3><button type="button" data-act="add-reference" class="h-9 shrink-0 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">+ Add Reference</button></div>
               <div class="mt-3">
                 <div class="flex items-center justify-between gap-2"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">Cast + Background</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ refChips.length }}개 참조</span></div>
                 <div class="mt-2 flex gap-2 overflow-x-auto pb-1" role="list" aria-label="Cast와 Background 참조">
@@ -382,14 +382,14 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
     <input v-model="castForm.pose" aria-label="위치 / 포즈" placeholder="위치 / 포즈" :class="input">
   </div>
   <div class="mt-2 flex gap-2">
-    <button type="button" data-act="face-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)"><Upload :size="13" />얼굴 원본</button>
-    <button type="button" data-act="cast-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-xs) font-semibold text-(--x-text)">참조 추가</button>
+    <button type="button" data-act="face-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)"><Upload :size="13" />얼굴 원본</button>
+    <button type="button" data-act="cast-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text)">참조 추가</button>
   </div>
   <label :class="label">배경 추가</label>
   <input v-model="bgForm.desc" aria-label="배경 묘사" placeholder="배경 묘사 (예: 비 오는 골목)" :class="input" class="mt-1.5">
   <div class="mt-2 flex gap-2">
-    <button type="button" data-act="bg-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)"><Upload :size="13" />배경 이미지</button>
-    <button type="button" data-act="bg-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-xs) font-semibold text-(--x-text)">참조 추가</button>
+    <button type="button" data-act="bg-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)"><Upload :size="13" />배경 이미지</button>
+    <button type="button" data-act="bg-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text)">참조 추가</button>
   </div>
 
               <div class="sticky bottom-0 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-3" aria-label="장면 생성 설정">
@@ -409,8 +409,8 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
   <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ viewMode === 'sheet' ? '시트' : '패널' }} 보기 · {{ cuts.length }}개 CUT</span>
   <div class="flex-1" />
   <XButton variant="outline" data-act="upload-cut" :class="btn"><Upload :size="13" />이미지 업로드</XButton>
-              <button type="button" data-act="link-toggle" :aria-pressed="linkPanelOpen" class="flex h-9 shrink-0 items-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)">블로킹 연계<XChip class="px-1.5 py-px text-(length:--x-text-xs) font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip></button>
-  <XButton as="a" href="#screen-ta-42" data-act="blocking" class="h-9 shrink-0 whitespace-nowrap bg-(--x-brand) px-3 text-(length:--x-text-xs) font-bold text-(--x-on-brand)">Send to Blocking Board</XButton>
+              <button type="button" data-act="link-toggle" :aria-pressed="linkPanelOpen" class="flex h-9 shrink-0 items-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">블로킹 연계<XChip class="px-1.5 py-px text-(length:--x-text-xs) font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip></button>
+  <XButton as="a" href="#screen-ta-42" data-act="blocking" class="h-9 shrink-0 whitespace-nowrap bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand)">Send to Blocking Board</XButton>
 </div>
 <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">버튼 순서: 텍스트 프리뷰 → 이미지 생성 → Seedance · 스토리보드 검토에는 크레딧이 들지 않습니다 · 편집할 CUT을 선택해 이미지 설정을 수정하세요 · 끌어서 순서 바꾸기</p>
 <VueDraggableNext v-model="cuts" tag="div" class="mt-3 grid auto-rows-max content-start gap-3" :class="viewMode === 'sheet' ? 'grid-cols-4' : 'grid-cols-3'" handle=".cut-drag-handle" :animation="150" ghost-class="cut-drag-ghost" chosen-class="cut-drag-chosen" v-auto-animate>
@@ -422,8 +422,8 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <h3 class="m-0 text-(length:--x-text-sm) font-bold">CUT {{ selectedIndex + 1 }} 빠른 수정</h3>
                 <XChip class="px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">{{ selectedCut.currentVersionId }} 버전</XChip>
                 <div class="flex-1" />
-                <button type="button" data-act="quick-expand" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)">상세 편집</button>
-                <button type="button" data-act="quick-close" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)">닫기</button>
+                <button type="button" data-act="quick-expand" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">상세 편집</button>
+                <button type="button" data-act="quick-close" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">닫기</button>
               </div>
               <div class="mt-3 flex flex-wrap items-center gap-2" aria-label="컷 버전">
                 <span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">버전</span>
@@ -447,18 +447,18 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               </div>
               <label class="mt-3 block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">리터치</span><textarea v-model="retouch" rows="2" aria-label="리터치 지시" placeholder="고치고 싶은 부분을 적어 주세요" :class="input" class="mt-1 resize-none" /></label>
               <button v-if="!regenAsk" type="button" data-act="regen-ask" class="mt-3 h-10 w-full rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">이 CUT 다시 생성 · ✦ 50</button>
-              <div v-else class="mt-3 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-card-muted) p-3">
+              <div v-else class="mt-3 rounded-(--x-radius-lg) border border-(--x-border-strong) bg-(--x-card-muted) p-3">
                 <p class="m-0 text-(length:--x-text-xs) leading-snug text-(--x-text-2)">CUT {{ selectedIndex + 1 }}을(를) 다시 생성할까요? 수정 재실행으로 ✦ 50이 차감돼요.</p>
                 <div class="mt-2.5 flex gap-2">
-                  <button type="button" data-act="regen-cancel" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)">취소</button>
-                  <button type="button" data-act="regen-confirm" class="h-9 flex-1 rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-xs) font-bold text-(--x-on-brand) x-btn-primary">다시 생성</button>
+                  <button type="button" data-act="regen-cancel" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)">취소</button>
+                  <button type="button" data-act="regen-confirm" class="h-9 flex-1 rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">다시 생성</button>
                 </div>
               </div>
             </section>
 <div class="mt-3 shrink-0 border-t border-(--x-border) pt-3">
   <div class="flex flex-wrap items-center gap-2">
     <XButton variant="outline" data-act="prompt-fix" :class="btn"><Sparkles :size="13" />프롬프트 자동 보정</XButton>
-    <button type="button" data-act="continuity" :aria-pressed="continuity" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-soft)"><span class="flex h-5 w-9 items-center rounded-full px-0.5 transition-colors" :class="continuity ? 'bg-(--x-brand)' : 'bg-(--x-border)'"><span class="h-4 w-4 rounded-full transition-transform" :class="continuity ? 'translate-x-4 bg-(--x-on-brand)' : 'translate-x-0 bg-(--x-text)'" /></span>연속성 참조</button>
+    <button type="button" data-act="continuity" :aria-pressed="continuity" class="flex items-center gap-2 text-(length:--x-text-sm) text-(--x-text-soft)"><span class="flex h-5 w-9 items-center rounded-full px-0.5 transition-colors" :class="continuity ? 'bg-(--x-brand)' : 'bg-(--x-border)'"><span class="h-4 w-4 rounded-full transition-transform" :class="continuity ? 'translate-x-4 bg-(--x-on-brand)' : 'translate-x-0 bg-(--x-text)'" /></span>연속성 참조</button>
     <span class="text-(length:--x-text-xs) text-(--x-text-3)">장면 패키지 총 {{ scenePackage.totalSec }}초 · 컷 {{ scenePackage.items.length }}개<span v-if="projectLink"> · 프로젝트 연결됨</span></span>
     <div class="flex-1" />
     <EditCommandBar @command="onVoiceCommand" />
@@ -466,13 +466,13 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
   </div>
 
 </div>
-            <aside v-if="linkPanelOpen" aria-label="Blocking Board 연계" class="mt-4 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) p-4">
+            <aside v-if="linkPanelOpen" aria-label="Blocking Board 연계" class="mt-4 w-full rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-5">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <h3 class="m-0 text-(length:--x-text-base) font-bold">블로킹 연계</h3>
                   <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ cuts.length }}개 CUT을 Blocking Board로 보내요.</p>
                 </div>
-                <button type="button" data-act="link-close" class="h-8 shrink-0 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-2.5 text-(length:--x-text-xs) text-(--x-text)">닫기</button>
+                <button type="button" data-act="link-close" class="h-8 shrink-0 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">닫기</button>
               </div>
               <p class="m-0 mt-3 flex items-center gap-2 text-(length:--x-text-xs)"><XChip class="px-2 py-0.5 font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip><span class="text-(--x-text-2)">{{ projectLink ? '프로젝트 연결됨' : '아직 연결되지 않았어요' }}</span></p>
               <dl class="mt-3 space-y-1.5 text-(length:--x-text-xs)">
@@ -522,20 +522,20 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
     <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ filteredProjects.length }}개 프로젝트</span>
   </div>
   <div v-if="loading" class="mt-4 grid grid-cols-1 gap-4" aria-busy="true" aria-label="프로젝트 불러오는 중">
-    <div v-for="n in 3" :key="n" class="animate-pulse rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) p-3"><div class="h-[130px] rounded-(--x-radius-sm) bg-(--x-chip)" /><div class="mt-3 h-3 w-2/3 rounded-sm bg-(--x-chip)" /><div class="mt-2 h-3 w-1/3 rounded-sm bg-(--x-chip)" /></div>
+    <div v-for="n in 3" :key="n" class="animate-pulse rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-3"><div class="h-[130px] rounded-(--x-radius-sm) bg-(--x-chip)" /><div class="mt-3 h-3 w-2/3 rounded-sm bg-(--x-chip)" /><div class="mt-2 h-3 w-1/3 rounded-sm bg-(--x-chip)" /></div>
   </div>
   <div v-else-if="!filteredProjects.length" class="mt-4 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) px-6 py-14 text-center">
     <p class="m-0 text-(length:--x-text-sm) font-semibold">조건에 맞는 프로젝트가 없어요</p>
     <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">검색어나 장르 필터를 바꿔 보세요.</p>
-    <button type="button" data-act="clear-search" class="mt-4 h-9 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) px-4 text-(length:--x-text-xs) font-semibold text-(--x-text)">검색 초기화</button>
+    <button type="button" data-act="clear-search" class="mt-4 h-9 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-bold text-(--x-text)">검색 초기화</button>
   </div>
   <div v-else class="mt-4 grid grid-cols-1 gap-4" v-auto-animate>
-    <button type="button" data-act="new-project" class="flex min-h-11 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-card-muted) text-(length:--x-text-sm) font-semibold text-(--x-text-2) transition hover:border-(--x-brand) hover:text-(--x-brand)"><Plus :size="22" />새 프로젝트</button>
-    <article v-for="p in pagedProjects" :key="p.id" data-act="open-project" :data-arg="p.id" class="cursor-pointer overflow-hidden rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) transition hover:border-(--x-border-strong)">
+    <button type="button" data-act="new-project" class="flex min-h-11 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-card-muted) text-(length:--x-text-sm) font-bold text-(--x-text-2) transition hover:border-(--x-brand) hover:text-(--x-brand)"><Plus :size="22" />새 프로젝트</button>
+    <article v-for="p in pagedProjects" :key="p.id" data-act="open-project" :data-arg="p.id" class="cursor-pointer overflow-hidden rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) transition hover:border-(--x-border-strong)">
       <img :src="p.thumb" :alt="`${p.name} 썸네일`" class="block h-[130px] w-full object-cover" loading="lazy">
       <div class="p-3">
         <div class="flex items-start justify-between gap-2">
-          <button type="button" data-act="open-project" :data-arg="p.id" :aria-label="`${p.name} 열기`" class="m-0 min-w-0 truncate bg-transparent p-0 text-left text-(length:--x-text-sm) font-semibold text-(--x-text)">{{ p.name }}</button>
+          <button type="button" data-act="open-project" :data-arg="p.id" :aria-label="`${p.name} 열기`" class="m-0 min-w-0 truncate bg-transparent p-0 text-left text-(length:--x-text-sm) font-bold text-(--x-text)">{{ p.name }}</button>
           <button type="button" data-act="delete-project" :data-arg="p.id" :aria-label="`${p.name} 삭제`" title="프로젝트 삭제" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:text-(--x-error)"><Trash2 :size="14" /></button>
         </div>
         <p class="m-0 mt-1 flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><XChip class="px-2 py-0.5">{{ p.genre }}</XChip>CUT {{ p.cuts }}개 · 수정 {{ p.updatedLabel }}</p>
@@ -544,7 +544,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
   </div>
   <nav v-if="totalPages > 1" aria-label="프로젝트 페이지" class="mt-5 flex items-center justify-center gap-2 pb-2">
     <button type="button" data-act="page-prev" :disabled="projectPage <= 1" aria-label="이전 페이지" class="flex h-9 w-9 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40">‹</button>
-    <button v-for="n in pageNumbers" :key="n" type="button" data-act="page" :data-arg="n" :aria-current="n === projectPage ? 'page' : undefined" class="h-9 min-w-9 rounded-(--x-radius-md) border px-2 text-(length:--x-text-xs)" :class="n === projectPage ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text)'">{{ n }}</button>
+    <button v-for="n in pageNumbers" :key="n" type="button" data-act="page" :data-arg="n" :aria-current="n === projectPage ? 'page' : undefined" class="h-9 min-w-9 rounded-(--x-radius-md) border px-3 text-(length:--x-text-sm)" :class="n === projectPage ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text)'">{{ n }}</button>
     <span class="px-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ projectPage }} / {{ totalPages }}</span>
     <button type="button" data-act="page-next" :disabled="projectPage >= totalPages" aria-label="다음 페이지" class="flex h-9 w-9 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40">›</button>
   </nav>
@@ -556,7 +556,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
 <p class="m-0 mt-1 mb-3 text-(length:--x-text-sm) text-(--x-text-3)">{{ cuts.length }} CUTs · 모델 자동</p>
 <p class="m-0 mb-3 text-(length:--x-text-xs) text-(--x-text-3)">버튼 순서: 텍스트 프리뷰 → <strong class="text-(--x-brand)">이미지 생성</strong> → Seedance</p>
 <div class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-(--x-radius-md) border border-(--x-border) p-3">
-  <button type="button" data-act="back-list" class="flex h-9 shrink-0 items-center gap-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-2.5 text-(length:--x-text-xs) text-(--x-text)"><ArrowLeft :size="14" />프로젝트 목록</button>
+  <button type="button" data-act="back-list" class="flex h-9 shrink-0 items-center gap-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)"><ArrowLeft :size="14" />프로젝트 목록</button>
   <input v-model="projectName" aria-label="프로젝트 이름" class="h-9 min-w-0 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) outline-none focus:border-(--x-brand)">
   <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ cuts.length }}개 CUT</span>
   <div class="flex-1" />
@@ -600,7 +600,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
 <button type="button" data-act="save-project" class="mt-3 h-11 w-full rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">Save project ✦</button>
 </template>
 <template v-else-if="step === 2">
-  <div class="mt-4 flex items-center justify-between gap-2"><h3 class="m-0 text-(length:--x-text-base) font-bold">Reference Assets</h3><button type="button" data-act="add-reference" class="h-9 shrink-0 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-(length:--x-text-xs) font-bold text-(--x-on-brand) x-btn-primary">+ Add Reference</button></div>
+  <div class="mt-4 flex items-center justify-between gap-2"><h3 class="m-0 text-(length:--x-text-base) font-bold">Reference Assets</h3><button type="button" data-act="add-reference" class="h-9 shrink-0 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">+ Add Reference</button></div>
               <div class="mt-3">
                 <div class="flex items-center justify-between gap-2"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">Cast + Background</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ refChips.length }}개 참조</span></div>
                 <div class="mt-2 flex gap-2 overflow-x-auto pb-1" role="list" aria-label="Cast와 Background 참조">
@@ -624,14 +624,14 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
     <input v-model="castForm.pose" aria-label="위치 / 포즈" placeholder="위치 / 포즈" :class="input">
   </div>
   <div class="mt-2 flex gap-2">
-    <button type="button" data-act="face-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)"><Upload :size="13" />얼굴 원본</button>
-    <button type="button" data-act="cast-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-xs) font-semibold text-(--x-text)">참조 추가</button>
+    <button type="button" data-act="face-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)"><Upload :size="13" />얼굴 원본</button>
+    <button type="button" data-act="cast-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text)">참조 추가</button>
   </div>
   <label :class="label">배경 추가</label>
   <input v-model="bgForm.desc" aria-label="배경 묘사" placeholder="배경 묘사 (예: 비 오는 골목)" :class="input" class="mt-1.5">
   <div class="mt-2 flex gap-2">
-    <button type="button" data-act="bg-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)"><Upload :size="13" />배경 이미지</button>
-    <button type="button" data-act="bg-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-xs) font-semibold text-(--x-text)">참조 추가</button>
+    <button type="button" data-act="bg-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)"><Upload :size="13" />배경 이미지</button>
+    <button type="button" data-act="bg-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text)">참조 추가</button>
   </div>
 
               <div class="sticky bottom-0 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-3" aria-label="장면 생성 설정">
@@ -651,8 +651,8 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
   <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ viewMode === 'sheet' ? '시트' : '패널' }} 보기 · {{ cuts.length }}개 CUT</span>
   <div class="flex-1" />
   <XButton variant="outline" data-act="upload-cut" :class="btn"><Upload :size="13" />이미지 업로드</XButton>
-              <button type="button" data-act="link-toggle" :aria-pressed="linkPanelOpen" class="flex h-9 shrink-0 items-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)">블로킹 연계<XChip class="px-1.5 py-px text-(length:--x-text-xs) font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip></button>
-  <XButton as="a" href="#mo-42" data-act="blocking" class="h-9 shrink-0 whitespace-nowrap bg-(--x-brand) px-3 text-(length:--x-text-xs) font-bold text-(--x-on-brand)">Send to Blocking Board</XButton>
+              <button type="button" data-act="link-toggle" :aria-pressed="linkPanelOpen" class="flex h-9 shrink-0 items-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">블로킹 연계<XChip class="px-1.5 py-px text-(length:--x-text-xs) font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip></button>
+  <XButton as="a" href="#mo-42" data-act="blocking" class="h-9 shrink-0 whitespace-nowrap bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand)">Send to Blocking Board</XButton>
 </div>
 <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">스토리보드 검토에는 크레딧이 들지 않습니다 · 편집할 CUT을 선택해 이미지 설정을 수정하세요 · 끌어서 순서 바꾸기</p>
 <VueDraggableNext v-model="cuts" tag="div" class="mt-3 grid auto-rows-max content-start gap-2" :class="viewMode === 'sheet' ? 'grid-cols-3' : 'grid-cols-1'" handle=".cut-drag-handle" :animation="150" ghost-class="cut-drag-ghost" chosen-class="cut-drag-chosen" v-auto-animate>
@@ -664,8 +664,8 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <h3 class="m-0 text-(length:--x-text-sm) font-bold">CUT {{ selectedIndex + 1 }} 빠른 수정</h3>
                 <XChip class="px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">{{ selectedCut.currentVersionId }} 버전</XChip>
                 <div class="flex-1" />
-                <button type="button" data-act="quick-expand" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)">상세 편집</button>
-                <button type="button" data-act="quick-close" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)">닫기</button>
+                <button type="button" data-act="quick-expand" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">상세 편집</button>
+                <button type="button" data-act="quick-close" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">닫기</button>
               </div>
               <div class="mt-3 flex flex-wrap items-center gap-2" aria-label="컷 버전">
                 <span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">버전</span>
@@ -689,32 +689,32 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               </div>
               <label class="mt-3 block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">리터치</span><textarea v-model="retouch" rows="2" aria-label="리터치 지시" placeholder="고치고 싶은 부분을 적어 주세요" :class="input" class="mt-1 resize-none" /></label>
               <button v-if="!regenAsk" type="button" data-act="regen-ask" class="mt-3 h-10 w-full rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">이 CUT 다시 생성 · ✦ 50</button>
-              <div v-else class="mt-3 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-card-muted) p-3">
+              <div v-else class="mt-3 rounded-(--x-radius-lg) border border-(--x-border-strong) bg-(--x-card-muted) p-3">
                 <p class="m-0 text-(length:--x-text-xs) leading-snug text-(--x-text-2)">CUT {{ selectedIndex + 1 }}을(를) 다시 생성할까요? 수정 재실행으로 ✦ 50이 차감돼요.</p>
                 <div class="mt-2.5 flex gap-2">
-                  <button type="button" data-act="regen-cancel" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)">취소</button>
-                  <button type="button" data-act="regen-confirm" class="h-9 flex-1 rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-xs) font-bold text-(--x-on-brand) x-btn-primary">다시 생성</button>
+                  <button type="button" data-act="regen-cancel" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)">취소</button>
+                  <button type="button" data-act="regen-confirm" class="h-9 flex-1 rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">다시 생성</button>
                 </div>
               </div>
             </section>
     <div class="mt-4 border-t border-(--x-border) pt-3">
       <div class="flex flex-wrap items-center gap-2">
         <XButton variant="outline" data-act="prompt-fix" :class="btn"><Sparkles :size="13" />프롬프트 자동 보정</XButton>
-        <button type="button" data-act="continuity" :aria-pressed="continuity" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-soft)"><span class="flex h-5 w-9 items-center rounded-full px-0.5 transition-colors" :class="continuity ? 'bg-(--x-brand)' : 'bg-(--x-border)'"><span class="h-4 w-4 rounded-full transition-transform" :class="continuity ? 'translate-x-4 bg-(--x-on-brand)' : 'translate-x-0 bg-(--x-text)'" /></span>연속성 참조</button>
+        <button type="button" data-act="continuity" :aria-pressed="continuity" class="flex items-center gap-2 text-(length:--x-text-sm) text-(--x-text-soft)"><span class="flex h-5 w-9 items-center rounded-full px-0.5 transition-colors" :class="continuity ? 'bg-(--x-brand)' : 'bg-(--x-border)'"><span class="h-4 w-4 rounded-full transition-transform" :class="continuity ? 'translate-x-4 bg-(--x-on-brand)' : 'translate-x-0 bg-(--x-text)'" /></span>연속성 참조</button>
       </div>
       <p class="m-0 mt-3 text-(length:--x-text-xs) text-(--x-text-3)">장면 패키지 총 {{ scenePackage.totalSec }}초 · 컷 {{ scenePackage.items.length }}개<span v-if="projectLink"> · 프로젝트 연결됨</span></p>
       <div class="mt-2 min-w-0 basis-full"><EditCommandBar @command="onVoiceCommand" /></div>
       <div class="mt-2 flex gap-2">
-        <XButton as="a" href="#mo-42" data-act="blocking" variant="outline" class="h-11 min-w-0 flex-1 whitespace-nowrap px-2 text-(length:--x-text-xs) text-(--x-text)">Blocking Board로 보내기 (컷 그림→3D 위치)</XButton>
+        <XButton as="a" href="#mo-42" data-act="blocking" variant="outline" class="h-11 min-w-0 flex-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">Blocking Board로 보내기 (컷 그림→3D 위치)</XButton>
       </div>
     </div>
-            <aside v-if="linkPanelOpen" aria-label="Blocking Board 연계" class="mt-4 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) p-4">
+            <aside v-if="linkPanelOpen" aria-label="Blocking Board 연계" class="mt-4 w-full rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) p-5">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <h3 class="m-0 text-(length:--x-text-base) font-bold">블로킹 연계</h3>
                   <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ cuts.length }}개 CUT을 Blocking Board로 보내요.</p>
                 </div>
-                <button type="button" data-act="link-close" class="h-8 shrink-0 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-2.5 text-(length:--x-text-xs) text-(--x-text)">닫기</button>
+                <button type="button" data-act="link-close" class="h-8 shrink-0 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">닫기</button>
               </div>
               <p class="m-0 mt-3 flex items-center gap-2 text-(length:--x-text-xs)"><XChip class="px-2 py-0.5 font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip><span class="text-(--x-text-2)">{{ projectLink ? '프로젝트 연결됨' : '아직 연결되지 않았어요' }}</span></p>
               <dl class="mt-3 space-y-1.5 text-(length:--x-text-xs)">
@@ -736,11 +736,11 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
     </div>
 </main>
 <nav class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 py-2">
-<XButton as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><House :size="12" /><span>스튜디오</span></XButton>
-<XButton as="a" href="#mo-10" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><ImageIcon :size="12" /><span>이미지</span></XButton>
-<XButton as="a" href="#mo-13" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
-<XButton as="a" href="#mo-18" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
-<XButton as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-xs font-normal text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
+<XButton as="a" href="#mo-06" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-(length:--x-text-sm) font-medium text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><House :size="12" /><span>스튜디오</span></XButton>
+<XButton as="a" href="#mo-10" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><ImageIcon :size="12" /><span>이미지</span></XButton>
+<XButton as="a" href="#mo-13" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
+<XButton as="a" href="#mo-18" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
+<XButton as="a" href="#mo-05" variant="ghost" class="h-12 flex-1 flex-col gap-0.5 whitespace-nowrap px-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
 </nav>
 </div>
 <ReferenceLightbox v-model="refLightboxIndex" :items="refItems" />
