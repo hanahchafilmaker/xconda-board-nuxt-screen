@@ -67,6 +67,6 @@ function toggle() {
       <Play v-else :size="19" fill="currentColor" class="ml-0.5" />
     </button>
     <div ref="container" class="min-w-0 flex-1 cursor-pointer" />
-    <span class="shrink-0 text-[11px] tabular-nums text-(--x-text-2)">{{ timeLabel }}</span>
+    <span class="shrink-0 text-(length:--x-text-xs) tabular-nums text-(--x-text-2)">{{ timeLabel }}</span>
   </div>
 </template>

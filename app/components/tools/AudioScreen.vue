@@ -34,8 +34,8 @@ const kinds = [
 <template>
   <main class="x-responsive-tool mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8">
     <p class="text-xs text-(--x-text-3)">오디오</p>
-    <h2 class="mt-2 text-[28px] font-bold leading-tight tracking-[-0.02em]">오디오</h2>
-    <p class="mt-2 max-w-[720px] text-[13px] leading-relaxed text-(--x-text-2)">
+    <h2 class="mt-2 text-(length:--x-text-2xl) font-bold leading-tight tracking-[-0.02em]">오디오</h2>
+    <p class="mt-2 max-w-[720px] text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">
       음성·효과음·음악은 기존 SeedAudio에서 만들어요. 립싱크는 영상 › 다듬기에 있어요.
     </p>
 
@@ -46,23 +46,23 @@ const kinds = [
         <textarea
           aria-label="읽을 글"
           rows="4"
-          class="w-full resize-y rounded-xl border border-(--x-border) bg-(--x-elevated) p-3 text-[13px] leading-6 text-(--x-text) placeholder:text-(--x-text-2)"
+          class="w-full resize-y rounded-xl border border-(--x-border) bg-(--x-elevated) p-3 text-(length:--x-text-sm) leading-6 text-(--x-text) placeholder:text-(--x-text-2)"
         >비가 그친 새벽, 경비실의 불은 아직 꺼지지 않았다.</textarea>
         <p class="mb-2 mt-6 text-sm font-bold">목소리</p>
         <SegmentControl v-model="voice" variant="chips" aria-label="목소리" :options="voiceOptions" />
-        <XButton as="a" href="#screen-16" class="mt-6 h-12 w-full justify-center whitespace-nowrap text-[14px] font-bold sm:w-auto sm:px-8">만들기</XButton>
-        <XCard class="mt-6 gap-2 p-4">
+        <XButton as="a" href="#screen-16" class="mt-6 h-12 w-full justify-center whitespace-nowrap text-(length:--x-text-sm) font-bold sm:w-auto sm:px-8">만들기</XButton>
+        <XCard class="mt-6 gap-2 p-5">
           <p class="m-0 text-sm font-semibold">미리듣기</p>
           <LazyAudioWavePlayer />
         </XCard>
-        <XButton as="a" href="#screen-16" variant="outline" class="mt-4 h-10 whitespace-nowrap text-[12px]">영상 › 립싱크로 가기 →</XButton>
+        <XButton as="a" href="#screen-16" variant="outline" class="mt-4 h-10 whitespace-nowrap text-(length:--x-text-sm)">영상 › 립싱크로 가기 →</XButton>
       </section>
 
       <section aria-label="SeedAudio 종류" class="grid content-start gap-3 sm:grid-cols-2 lg:grid-cols-1">
         <XCard v-for="kind in kinds" :key="kind.title" class="gap-2 p-5">
           <span class="text-xs text-(--x-text-3)">SeedAudio</span>
           <span class="text-sm font-semibold">{{ kind.title }}</span>
-          <span class="text-[12px] text-(--x-text-2)">{{ kind.desc }}</span>
+          <span class="text-(length:--x-text-xs) text-(--x-text-2)">{{ kind.desc }}</span>
         </XCard>
       </section>
     </div>

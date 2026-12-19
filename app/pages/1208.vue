@@ -470,21 +470,21 @@ function onPanelKey(e: KeyboardEvent) {
 
 <style>
 /* main.css의 .screen{display:none}은 구 뷰어(한 번에 한 화면)용이라 핸드오프 페이지에서는 전 화면 표시로 덮어쓴다. */
-.handoff { background: var(--x-bg); color: var(--x-text); padding: 40px 24px 80px; }
-.handoff .device { margin-bottom: 72px; }
-.handoff .device-title { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+.handoff { background: var(--x-bg); color: var(--x-text); padding: 40px 24px 96px; }
+.handoff .device { margin-bottom: 64px; }
+.handoff .device-title { font-size: var(--x-text-xl); font-weight: 700; margin: 0 0 8px; }
 .handoff .screen-wrap { width: 100%; overflow-x: auto; padding: 24px 0 32px; border-top: 1px solid var(--x-border); }
 .handoff .screen-label-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; cursor: pointer; }
-.handoff .screen-label { font-size: 13px; color: var(--x-text-3); margin: 0; flex: 1; min-width: 0; }
-.handoff .zoom-btn { flex-shrink: 0; background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border); border-radius: var(--x-radius-sm); padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.handoff .screen-label { font-size: var(--x-text-sm); color: var(--x-text-3); margin: 0; flex: 1; min-width: 0; }
+.handoff .zoom-btn { flex-shrink: 0; background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border); border-radius: var(--x-radius-sm); padding: 4px 10px; font-size: var(--x-text-xs); cursor: pointer; }
 .handoff .zoom-btn:hover { border-color: var(--x-brand); color: var(--x-brand); }
 /* Panzoom "크게 보기" 오버레이 */
 .zoom-overlay { position: fixed; inset: 0; background: var(--x-black); z-index: 120; display: flex; flex-direction: column; cursor: pointer; }
 .zoom-head { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--x-border); flex-shrink: 0; }
-.zoom-title { font-size: 14px; font-weight: 600; color: var(--x-text); margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.zoom-scale { font-size: 13px; color: var(--x-brand); margin: 0; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.zoom-title { font-size: var(--x-text-sm); font-weight: 600; color: var(--x-text); margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zoom-scale { font-size: var(--x-text-sm); color: var(--x-brand); margin: 0; flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .zoom-head-btns { display: flex; gap: 6px; flex-shrink: 0; }
-.zoom-mini { background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border); border-radius: var(--x-radius-sm); padding: 5px 9px; font-size: 12px; cursor: pointer; }
+.zoom-mini { background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border); border-radius: var(--x-radius-sm); padding: 6px 10px; font-size: var(--x-text-xs); cursor: pointer; }
 .zoom-mini:hover { border-color: var(--x-brand); color: var(--x-brand); }
 .zoom-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
 .zoom-frame { flex-shrink: 0; background: var(--x-panel); }

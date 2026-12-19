@@ -95,7 +95,7 @@ function shareMyAsset() {
   toast.success('내 에셋을 커뮤니티에 공유했어요 (목업)')
 }
 
-const chip = 'flex h-9 items-center gap-2 whitespace-nowrap rounded-md border px-2.5 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'
+const chip = 'flex h-9 items-center gap-2 whitespace-nowrap rounded-md border px-2.5 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'
 const chipOn = 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)'
 const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:text-(--x-text)'
 </script>
@@ -103,10 +103,10 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
 <template>
   <div>
     <div class="flex flex-wrap items-center gap-3">
-      <h1 :class="mo ? 'text-[20px] font-extrabold' : 'text-[28px] font-semibold leading-[36px]'">커뮤니티</h1>
-      <XChip class="bg-white/[0.03] px-2.5 py-1 text-[12px] text-(--x-text-3)">밈 프롬프트 · 에셋</XChip>
+      <h1 :class="mo ? 'text-(length:--x-text-xl) font-extrabold' : 'text-(length:--x-text-2xl) font-semibold leading-[36px]'">커뮤니티</h1>
+      <XChip class="bg-white/[0.03] px-2.5 py-1 text-(length:--x-text-xs) text-(--x-text-3)">밈 프롬프트 · 에셋</XChip>
     </div>
-    <p class="mt-1 text-[13px] text-(--x-text-3)">밈 프롬프트나 에셋을 눌러 보고, 영상 만들기를 누르면 비디오 제너레이터로 이동해요.</p>
+    <p class="mt-1 text-(length:--x-text-sm) text-(--x-text-3)">밈 프롬프트나 에셋을 눌러 보고, 영상 만들기를 누르면 비디오 제너레이터로 이동해요.</p>
 
     <!-- 에셋 탭: 오른쪽 밈 패널 없이 전체 폭 (Cha 2026-12-17) -->
     <div :class="tab === 'asset' || mo ? 'mt-4' : 'mt-5 grid grid-cols-[1fr_380px] items-start gap-5'">
@@ -123,12 +123,12 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
             @click="openMeme(m)">
             <span class="relative block">
               <img :src="poster" :alt="m.name + ' 예시 영상'" class="h-[104px] w-full object-cover" loading="lazy" decoding="async">
-              <span class="absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded bg-black/60 px-1.5 py-0.5 text-[11px] text-white"><Play :size="11" aria-hidden="true" />예시</span>
-              <span v-if="selected.id === m.id" class="absolute left-1.5 top-1.5 flex items-center gap-1 rounded bg-(--x-brand) px-1.5 py-0.5 text-[11px] font-bold text-(--x-on-brand)"><Check :size="11" aria-hidden="true" />선택됨</span>
+              <span class="absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded-sm bg-black/60 px-1.5 py-0.5 text-(length:--x-text-xs) text-white"><Play :size="11" aria-hidden="true" />예시</span>
+              <span v-if="selected.id === m.id" class="absolute left-1.5 top-1.5 flex items-center gap-1 rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-(--x-on-brand)"><Check :size="11" aria-hidden="true" />선택됨</span>
             </span>
             <span class="block px-3 py-2.5">
-              <span class="flex items-center justify-between gap-2"><strong class="text-[14px]">{{ m.name }}</strong><span class="shrink-0 text-[12px] text-(--x-text-3)">{{ m.uses }}회 사용</span></span>
-              <span class="mt-1 line-clamp-2 block min-h-10 text-[12px] leading-relaxed text-(--x-text-3)">{{ m.prompt }}</span>
+              <span class="flex items-center justify-between gap-2"><strong class="text-(length:--x-text-sm)">{{ m.name }}</strong><span class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">{{ m.uses }}회 사용</span></span>
+              <span class="mt-1 line-clamp-2 block min-h-10 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ m.prompt }}</span>
             </span>
           </button>
         </div>
@@ -142,15 +142,15 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           </div>
 
           <div v-if="shareOpen" class="mt-3 rounded-xl border border-(--x-border) bg-(--x-card) p-3">
-            <label class="text-[12px] font-bold" for="my-asset-name">내 에셋 이름</label>
+            <label class="text-(length:--x-text-xs) font-bold" for="my-asset-name">내 에셋 이름</label>
             <div class="mt-1.5 flex flex-wrap gap-2">
               <input id="my-asset-name" v-model="myAssetName" type="text" placeholder="예: 우리 주인공 시트"
-                class="h-9 min-w-[180px] flex-1 rounded-md border border-(--x-border) bg-(--x-panel) px-2.5 text-[13px] text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
+                class="h-9 min-w-[180px] flex-1 rounded-md border border-(--x-border) bg-(--x-panel) px-2.5 text-(length:--x-text-sm) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
               <button v-for="c in ['캐릭터', '배경', '소품']" :key="c" type="button" :aria-pressed="myAssetCat === c"
                 :class="[chip, myAssetCat === c ? chipOn : chipOff]" @click="myAssetCat = c">{{ c }}</button>
-              <button type="button" class="flex h-9 items-center gap-2 rounded-md bg-(--x-brand) px-3 text-[12px] font-bold text-(--x-on-brand)" @click="shareMyAsset"><Share2 :size="13" aria-hidden="true" />공유하기</button>
+              <button type="button" class="flex h-9 items-center gap-2 rounded-md bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary" @click="shareMyAsset"><Share2 :size="13" aria-hidden="true" />공유하기</button>
             </div>
-            <p class="mb-0 mt-2 text-[12px] text-(--x-text-3)">가격·판매 정책은 확정 전이라 무료로만 공유돼요. (확인 필요)</p>
+            <p class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-text-3)">가격·판매 정책은 확정 전이라 무료로만 공유돼요. (확인 필요)</p>
           </div>
 
           <!-- 카드: 썸네일 + 프로젝트로 가져오기만. 나머지는 모달에서 (Cha 2026-12-17) -->
@@ -163,18 +163,18 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
                   <Package v-else :size="44" aria-hidden="true" />
                   <span>{{ a.name }}</span>
                 </span>
-                <span class="absolute right-1.5 top-1.5 rounded bg-black/60 px-1.5 py-0.5 text-[11px] text-white">{{ a.paid ? '유료' : '무료' }}</span>
-                <span class="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded bg-black/60 px-1.5 py-0.5 text-[11px] text-white">
+                <span class="absolute right-1.5 top-1.5 rounded-sm bg-black/60 px-1.5 py-0.5 text-(length:--x-text-xs) text-white">{{ a.paid ? '유료' : '무료' }}</span>
+                <span class="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-sm bg-black/60 px-1.5 py-0.5 text-(length:--x-text-xs) text-white">
                   <User v-if="a.cat === '캐릭터'" :size="11" aria-hidden="true" />
                   <Home v-else-if="a.cat === '배경'" :size="11" aria-hidden="true" />
                   <Package v-else :size="11" aria-hidden="true" />{{ a.cat }} 3D
                 </span>
               </button>
               <div class="p-3">
-                <strong class="block truncate text-[14px]">{{ a.name }}</strong>
-                <p class="mb-0 mt-0.5 text-[12px] text-(--x-text-3)"><span v-if="a.mine">내가 공유함 · </span>{{ imported.has(a.id) ? '프로젝트에 있음' : '블로킹보드·블렌더 연동' }}</p>
+                <strong class="block truncate text-(length:--x-text-sm)">{{ a.name }}</strong>
+                <p class="mb-0 mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)"><span v-if="a.mine">내가 공유함 · </span>{{ imported.has(a.id) ? '프로젝트에 있음' : '블로킹보드·블렌더 연동' }}</p>
                 <div class="mt-2.5 flex gap-2">
-                  <button type="button" class="flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-(--x-brand) px-2 text-[12px] font-bold text-(--x-on-brand)" @click="importAsset(a)">
+                  <button type="button" class="flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary" @click="importAsset(a)">
                     <FolderOpen :size="13" aria-hidden="true" />프로젝트로 가져오기
                   </button>
                   <button type="button" :class="[chip, chipOff]" @click="openAsset(a)">자세히</button>
@@ -182,19 +182,19 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
               </div>
             </div>
           </div>
-          <p class="mt-2 text-[12px] leading-relaxed text-(--x-text-3)">카드를 누르면 프롬프트·레퍼런스 역할과 블로킹보드 배치, 블렌더 JSON을 볼 수 있어요. 유료 에셋 가격은 정책 확정 후 표시돼요. (확인 필요)</p>
+          <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">카드를 누르면 프롬프트·레퍼런스 역할과 블로킹보드 배치, 블렌더 JSON을 볼 수 있어요. 유료 에셋 가격은 정책 확정 후 표시돼요. (확인 필요)</p>
         </div>
       </div>
 
       <!-- 오른쪽: 밈 탭에서만. 영상 만들기는 비디오 제너레이터로 이동 -->
-      <div v-if="tab === 'meme' && !mo" class="rounded-xl border border-(--x-border) bg-(--x-card) p-4">
-        <p class="text-[12px] font-bold text-(--x-text-3)">1 · 밈 프롬프트</p>
-        <p class="mt-1 text-[14px] font-bold">{{ selected.name }}</p>
+      <div v-if="tab === 'meme' && !mo" class="rounded-xl border border-(--x-border) bg-(--x-card) p-5">
+        <p class="text-(length:--x-text-xs) font-bold text-(--x-text-3)">1 · 밈 프롬프트</p>
+        <p class="mt-1 text-(length:--x-text-sm) font-bold">{{ selected.name }}</p>
         <label class="sr-only" for="meme-prompt">프롬프트</label>
         <textarea id="meme-prompt" v-model="prompt" rows="3"
-          class="mt-1.5 w-full resize-none rounded-md border border-(--x-border) bg-(--x-panel) px-2.5 py-2 text-[13px] leading-relaxed text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" />
+          class="mt-1.5 w-full resize-none rounded-md border border-(--x-border) bg-(--x-panel) px-2.5 py-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" />
 
-        <p class="mt-4 text-[12px] font-bold text-(--x-text-3)">2 · 레퍼런스 넣기</p>
+        <p class="mt-4 text-(length:--x-text-xs) font-bold text-(--x-text-3)">2 · 레퍼런스 넣기</p>
         <div class="mt-1.5 flex flex-wrap gap-2">
           <button type="button" :class="[chip, chipOff]" @click="fileInput?.click()"><Upload :size="13" aria-hidden="true" />파일 올리기</button>
           <input ref="fileInput" type="file" accept="image/*" class="hidden" aria-label="레퍼런스 파일 올리기" @change="onFile">
@@ -202,21 +202,21 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           <button type="button" :class="[chip, reference === '인물 시트' ? chipOn : chipOff]" @click="setRef('인물 시트')"><User :size="13" aria-hidden="true" />인물 시트</button>
           <button type="button" :class="[chip, reference === '공간 시트' ? chipOn : chipOff]" @click="setRef('공간 시트')"><Home :size="13" aria-hidden="true" />공간 시트</button>
         </div>
-        <p class="mb-0 mt-1.5 text-[12px]" :class="reference ? 'text-(--x-brand)' : 'text-(--x-text-3)'">
+        <p class="mb-0 mt-1.5 text-(length:--x-text-xs)" :class="reference ? 'text-(--x-brand)' : 'text-(--x-text-3)'">
           {{ reference ? '@Image1 · 역할 ' + selected.refRole + ' — ' + reference : '레퍼런스를 넣어야 만들 수 있어요. 추천: ' + selected.refHint }}
         </p>
 
-        <p class="mt-4 text-[12px] font-bold text-(--x-text-3)">3 · 영상 만들기</p>
+        <p class="mt-4 text-(length:--x-text-xs) font-bold text-(--x-text-3)">3 · 영상 만들기</p>
         <a v-if="reference" :href="videoGenHref"
-          class="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand)"
+          class="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand)"
           @click="handoff(selected.name, prompt, reference)">
           <Play :size="15" aria-hidden="true" />영상 만들기
         </a>
         <button v-else type="button" disabled
-          class="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) opacity-50">
+          class="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) opacity-50 x-btn-primary">
           <Play :size="15" aria-hidden="true" />영상 만들기
         </button>
-        <p class="mb-0 mt-1.5 text-[12px] text-(--x-text-3)">누르면 프롬프트·레퍼런스를 들고 비디오 제너레이터로 이동해요. 견적·생성은 거기서 해요.</p>
+        <p class="mb-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">누르면 프롬프트·레퍼런스를 들고 비디오 제너레이터로 이동해요. 견적·생성은 거기서 해요.</p>
       </div>
     </div>
 
@@ -233,23 +233,23 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
         <button type="button" aria-label="닫기" class="absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-md bg-black/60 text-white" @click="detail = null">
           <X :size="16" aria-hidden="true" />
         </button>
-        <span class="absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded bg-black/60 px-2 py-1 text-[11px] text-white">
+        <span class="absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs) text-white">
           <Play :size="11" aria-hidden="true" />{{ detail.kind === 'meme' ? '밈 프롬프트 · ' + detail.item.uses + '회 사용' : detail.item.cat + ' 3D · ' + (detail.item.paid ? '유료' : '무료') }}
         </span>
       </div>
       <div class="p-4">
-        <h2 class="text-[18px] font-extrabold leading-snug">{{ detail.item.name }}</h2>
+        <h2 class="text-(length:--x-text-lg) font-extrabold leading-snug">{{ detail.item.name }}</h2>
 
-        <p class="mb-0 mt-3 text-[12px] font-bold text-(--x-text-3)">프롬프트</p>
+        <p class="mb-0 mt-3 text-(length:--x-text-xs) font-bold text-(--x-text-3)">프롬프트</p>
         <div class="mt-1.5 rounded-md border border-(--x-border) bg-(--x-panel) px-3 py-2.5">
-          <p class="mb-0 text-[13px] leading-relaxed">{{ detailPrompt }}</p>
-          <button type="button" class="mt-2 flex items-center gap-1 text-[12px] font-bold text-(--x-brand)" @click="copyPrompt">
+          <p class="mb-0 text-(length:--x-text-sm) leading-relaxed">{{ detailPrompt }}</p>
+          <button type="button" class="mt-2 flex items-center gap-1 text-(length:--x-text-sm) font-bold text-(--x-brand)" @click="copyPrompt">
             <Check v-if="copied" :size="12" aria-hidden="true" /><Copy v-else :size="12" aria-hidden="true" />{{ copied ? '복사됨' : '프롬프트 복사' }}
           </button>
         </div>
 
-        <p class="mb-0 mt-3 text-[12px] font-bold text-(--x-text-3)">레퍼런스</p>
-        <p class="mb-0 mt-1.5 text-[13px] leading-relaxed text-(--x-text-2)">
+        <p class="mb-0 mt-3 text-(length:--x-text-xs) font-bold text-(--x-text-3)">레퍼런스</p>
+        <p class="mb-0 mt-1.5 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">
           <template v-if="detail.kind === 'meme'">@Image1 · 역할 {{ detail.item.refRole }} — {{ reference || detail.item.refHint + '를 넣어 주세요' }}</template>
           <template v-else>@Image1 · 역할 {{ detail.item.cat }} — 이 에셋이 레퍼런스로 들어가요</template>
         </p>
@@ -268,15 +268,15 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
         </div>
 
         <a v-if="detail.kind === 'asset' || reference" :href="videoGenHref"
-          class="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-[14px] font-extrabold text-(--x-on-brand)"
+          class="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-extrabold text-(--x-on-brand)"
           @click="handoff(detail.item.name, detailPrompt, detail.kind === 'asset' ? '에셋 · ' + detail.item.name : reference)">
           <Play :size="15" aria-hidden="true" />영상 만들기
         </a>
         <button v-else type="button" disabled
-          class="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-[14px] font-extrabold text-(--x-on-brand) opacity-50">
+          class="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) opacity-50 x-btn-primary">
           <Play :size="15" aria-hidden="true" />레퍼런스를 먼저 넣어 주세요
         </button>
-        <p class="mb-0 mt-2 text-center text-[12px] text-(--x-text-3)">비디오 제너레이터로 이동해요. 실제 생성·차감은 거기서 확인해요.</p>
+        <p class="mb-0 mt-2 text-center text-(length:--x-text-xs) text-(--x-text-3)">비디오 제너레이터로 이동해요. 실제 생성·차감은 거기서 확인해요.</p>
       </div>
     </XModal>
   </div>
@@ -288,7 +288,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
 .community-asset-thumb {
   display: flex; aspect-ratio: 16 / 9; width: 100%;
   flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  color: rgba(255,255,255,.82); font-size: 13px; font-weight: 700;
+  color: rgba(255,255,255,.82); font-size: var(--x-text-sm); font-weight: 700;
   background:
     linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
@@ -298,5 +298,5 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
 .community-asset-thumb[data-cat="캐릭터"] { background-color: #23201a; }
 .community-asset-thumb[data-cat="배경"] { background-color: #182028; }
 .community-asset-thumb[data-cat="소품"] { background-color: #201a24; }
-.community-asset-thumb--large { font-size: 15px; }
+.community-asset-thumb--large { font-size: var(--x-text-base); }
 </style>

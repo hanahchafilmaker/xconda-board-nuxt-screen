@@ -742,7 +742,7 @@ function mergeSidebarCategories(screen: HTMLElement) {
       el.classList.add('service-side-item')
       if (top) el.classList.add('service-side-top')
       el.innerHTML = item.label === '프로젝트' && projectCount
-        ? `프로젝트<span class="ml-auto text-[12px] text-(--x-text-3)">${projectCount}</span>`
+        ? `프로젝트<span class="ml-auto text-(length:--x-text-xs) text-(--x-text-3)">${projectCount}</span>`
         : item.label
       return el
     }

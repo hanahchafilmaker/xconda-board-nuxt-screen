@@ -61,7 +61,7 @@ const toolStyle = computed(() => ({
   <span
     v-if="variant === 'thumb'"
     aria-hidden="true"
-    class="tool-icon tool-icon-box flex h-[60px] w-[80px] shrink-0 items-center justify-center rounded border"
+    class="tool-icon tool-icon-box flex h-[60px] w-[80px] shrink-0 items-center justify-center rounded-sm border"
     :data-tool="tool"
     :style="toolStyle"
   >
@@ -84,7 +84,7 @@ const toolStyle = computed(() => ({
       <component :is="icon" :size="18" :stroke-width="1.8" />
     </span>
     <XChip
-      class="tool-icon-badge px-2 py-0.5 text-[11px] font-bold leading-[14px]"
+      class="tool-icon-badge px-2 py-0.5 text-(length:--x-text-xs) font-bold leading-[14px]"
     >{{ catLabel }}</XChip>
   </span>
 </template>

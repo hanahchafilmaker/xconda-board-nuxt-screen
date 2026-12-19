@@ -347,7 +347,7 @@ watch(previewRole, (value) => {
       <!-- 상단 바 -->
       <XHeader device="pc"
         class="shrink-0 gap-2"
-        :class="isPc ? 'h-[64px] px-5' : isMo ? 'h-[72px] px-3.5' : 'h-[60px] px-[32px]'"
+        :class="isPc ? 'h-[64px] px-5' : isMo ? 'h-[72px] px-3.5' : 'h-[60px] px-8'"
       >
         <a v-if="isMo" :href="hrefs.more" class="ws-icon-btn" aria-label="뒤로">
           <ArrowLeft :size="17" />
@@ -355,7 +355,7 @@ watch(previewRole, (value) => {
         <a v-else :href="hrefs.home" class="flex min-h-[44px] shrink-0 items-center rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="Xconda 홈">
           <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda">
         </a>
-        <strong v-if="isMo" class="ml-1 whitespace-nowrap text-[14px]">워크스페이스</strong>
+        <strong v-if="isMo" class="ml-1 whitespace-nowrap text-(length:--x-text-sm)">워크스페이스</strong>
         <nav v-if="isPc" class="ml-3 flex items-center gap-1" aria-label="주요 메뉴">
           <a :href="hrefs.home" class="ws-nav-link">스튜디오</a>
           <a :href="hrefs.image" class="ws-nav-link">이미지</a>
@@ -366,14 +366,14 @@ watch(previewRole, (value) => {
           <a :href="hrefs.mcp" class="ws-nav-link">MCP</a>
         </nav>
         <span class="flex-1" />
-        <a v-if="isPc" :href="hrefs.workspace ?? '#screen-45'" class="flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-(--x-border) bg-transparent px-3 text-[12px] font-bold text-(--x-text)" aria-label="KO 언어 선택"><Globe :size="15" aria-hidden="true" />KO</a>
-        <span class="flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card) px-3 text-[13px]" aria-label="개인 크레딧과 조직 크레딧 잔액">
+        <a v-if="isPc" :href="hrefs.workspace ?? '#screen-45'" class="flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) font-bold text-(--x-text)" aria-label="KO 언어 선택"><Globe :size="15" aria-hidden="true" />KO</a>
+        <span class="flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card) px-3 text-(length:--x-text-sm)" aria-label="개인 크레딧과 조직 크레딧 잔액">
           <Wallet :size="15" class="text-(--x-brand)" aria-hidden="true" />
           <span class="text-(--x-text-2)">개인 <strong class="text-(--x-text)"><XCreditBadge variant="amount" /></strong></span>
           <span aria-hidden="true" class="text-(--x-text-3)">·</span>
           <XChip class="bg-(--x-brand)/15 px-2 py-0.5 font-semibold text-(--x-brand)" title="지금 조직 프로젝트 예산에서 차감돼요">조직 {{ fmt(orgBalance) }} · 차감 중</XChip>
         </span>
-        <span v-if="!isMo" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--x-border) bg-(--x-card) text-[13px] font-bold" aria-hidden="true">준</span>
+        <span v-if="!isMo" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm) font-bold" aria-hidden="true">준</span>
       </XHeader>
 
       <!-- 본문 (내부 스크롤) -->
@@ -386,7 +386,7 @@ watch(previewRole, (value) => {
           <!-- 제목 + 권한 미리보기 -->
           <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
             <div class="min-w-0">
-              <p class="m-0 inline-flex items-center gap-1.5 rounded-full border border-(--x-border) bg-(--x-card) px-2.5 py-1 text-[12px] font-semibold text-(--x-text-2)">
+              <p class="m-0 inline-flex items-center gap-1.5 rounded-full border border-(--x-border) bg-(--x-card) px-2.5 py-1 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">
                 <Building2 :size="13" class="text-(--x-brand)" aria-hidden="true" />
                 큐브베리 스튜디오
                 <span class="text-(--x-text-3)">·</span>
@@ -403,7 +403,7 @@ watch(previewRole, (value) => {
             v-if="notice"
             role="status"
             aria-live="polite"
-            class="mt-4 flex min-h-[44px] items-center gap-2 rounded-(--x-radius-md) border px-3.5 py-2 text-[13px]"
+            class="mt-4 flex min-h-[44px] items-center gap-2 rounded-(--x-radius-md) border px-3.5 py-2 text-(length:--x-text-sm)"
             :class="noticeKind === 'error'
               ? 'border-(--x-error-bg) bg-(--x-error-bg) text-(--x-error-soft)'
               : 'border-(--x-warning-bg) bg-(--x-warning-bg) text-(--x-warning-soft)'"
@@ -424,23 +424,23 @@ watch(previewRole, (value) => {
             <div class="grid gap-2.5" :class="isMo ? 'grid-cols-2' : 'grid-cols-4'">
               <div class="ws-stat">
                 <p class="m-0 x-aux">자리</p>
-                <p class="m-0 mt-1 text-[20px] font-extrabold leading-none text-(--x-text-strong)">{{ usedSeats }}<span v-if="seatLimit !== null" class="text-[13px] font-semibold text-(--x-text-3)"> / {{ seatLimit }}명</span><span v-else class="text-[13px] font-semibold text-(--x-text-3)">명</span></p>
-                <p class="m-0 mt-1.5 text-[12px]" :class="overBy > 0 ? 'text-(--x-error-soft)' : seatsLeft === 0 ? 'text-(--x-warning-soft)' : 'text-(--x-text-3)'">{{ overBy > 0 ? `한도 ${overBy}명 초과` : seatsLeft === 0 ? '인원 가득' : seatsLeft !== null ? `남은 자리 ${seatsLeft}명` : '제한 없음' }}</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xl) font-extrabold leading-none text-(--x-text-strong)">{{ usedSeats }}<span v-if="seatLimit !== null" class="text-(length:--x-text-sm) font-semibold text-(--x-text-3)"> / {{ seatLimit }}명</span><span v-else class="text-(length:--x-text-sm) font-semibold text-(--x-text-3)">명</span></p>
+                <p class="m-0 mt-1.5 text-(length:--x-text-xs)" :class="overBy > 0 ? 'text-(--x-error-soft)' : seatsLeft === 0 ? 'text-(--x-warning-soft)' : 'text-(--x-text-3)'">{{ overBy > 0 ? `한도 ${overBy}명 초과` : seatsLeft === 0 ? '인원 가득' : seatsLeft !== null ? `남은 자리 ${seatsLeft}명` : '제한 없음' }}</p>
               </div>
               <div class="ws-stat">
                 <p class="m-0 x-aux">플랜</p>
-                <p class="m-0 mt-1 text-[20px] font-extrabold leading-none text-(--x-text-strong)">{{ plan.label }}</p>
-                <p class="m-0 mt-1.5 text-[12px] text-(--x-text-3)">{{ plan.limitText }}</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xl) font-extrabold leading-none text-(--x-text-strong)">{{ plan.label }}</p>
+                <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ plan.limitText }}</p>
               </div>
               <div class="ws-stat">
                 <p class="m-0 x-aux">조직 잔액</p>
-                <p class="m-0 mt-1 text-[20px] font-extrabold leading-none text-(--x-brand)">{{ fmt(orgBalance) }}<span class="ml-1 text-[12px] font-semibold text-(--x-text-3)">크레딧</span></p>
-                <p class="m-0 mt-1.5 text-[12px] text-(--x-text-3)">이번 달 사용 {{ fmt(projects.reduce((a, pr) => a + pr.spent, 0)) }}</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xl) font-extrabold leading-none text-(--x-brand)">{{ fmt(orgBalance) }}<span class="ml-1 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">크레딧</span></p>
+                <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">이번 달 사용 {{ fmt(projects.reduce((a, pr) => a + pr.spent, 0)) }}</p>
               </div>
               <div class="ws-stat">
                 <p class="m-0 x-aux">프로젝트</p>
-                <p class="m-0 mt-1 text-[20px] font-extrabold leading-none text-(--x-text-strong)">{{ projects.length }}<span class="text-[13px] font-semibold text-(--x-text-3)">개</span></p>
-                <p class="m-0 mt-1.5 text-[12px] text-(--x-text-3)">배정 {{ fmt(totalAlloc) }} 크레딧</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xl) font-extrabold leading-none text-(--x-text-strong)">{{ projects.length }}<span class="text-(length:--x-text-sm) font-semibold text-(--x-text-3)">개</span></p>
+                <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">배정 {{ fmt(totalAlloc) }} 크레딧</p>
               </div>
             </div>
             <!-- 대시보드: 프로젝트 사용 현황 + 최근 활동 -->
@@ -450,8 +450,8 @@ watch(previewRole, (value) => {
                 <ul class="m-0 mt-3 list-none p-0">
                   <li v-for="pr in projects" :key="pr.id" class="mb-3 last:mb-0">
                     <div class="flex items-baseline justify-between gap-2">
-                      <span class="min-w-0 truncate text-[13px] font-semibold">{{ pr.name }}</span>
-                      <span class="shrink-0 text-[12px] text-(--x-text-3)">{{ fmt(pr.spent) }} / {{ fmt(pr.alloc) }}</span>
+                      <span class="min-w-0 truncate text-(length:--x-text-sm) font-semibold">{{ pr.name }}</span>
+                      <span class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">{{ fmt(pr.spent) }} / {{ fmt(pr.alloc) }}</span>
                     </div>
                     <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-(--x-chip)" role="progressbar" :aria-label="`${pr.name} 예산 사용률`" :aria-valuenow="Math.round((pr.spent / pr.alloc) * 100)" aria-valuemin="0" aria-valuemax="100">
                       <div class="h-full rounded-full bg-(--x-brand)" :style="{ width: `${Math.min(100, (pr.spent / pr.alloc) * 100)}%` }" />
@@ -461,10 +461,10 @@ watch(previewRole, (value) => {
               </div>
               <div>
                 <h3 class="m-0 x-h3">최근 활동</h3>
-                <ul class="m-0 mt-3 list-none p-0 text-[13px]">
-                  <li class="flex items-center gap-2.5 border-b border-(--x-chip) py-2.5"><span class="ws-sec-icon !h-7 !w-7"><UserPlus :size="13" aria-hidden="true" /></span><span class="min-w-0 flex-1 truncate">정우성 초대 발송</span><span class="shrink-0 text-[12px] text-(--x-text-3)">오늘</span></li>
-                  <li class="flex items-center gap-2.5 border-b border-(--x-chip) py-2.5"><span class="ws-sec-icon !h-7 !w-7"><Wallet :size="13" aria-hidden="true" /></span><span class="min-w-0 flex-1 truncate">숏드라마 EP01 크레딧 사용</span><span class="shrink-0 text-[12px] text-(--x-text-3)">어제</span></li>
-                  <li class="flex items-center gap-2.5 py-2.5"><span class="ws-sec-icon !h-7 !w-7"><Users :size="13" aria-hidden="true" /></span><span class="min-w-0 flex-1 truncate">최하늘 멤버 합류</span><span class="shrink-0 text-[12px] text-(--x-text-3)">12/02</span></li>
+                <ul class="m-0 mt-3 list-none p-0 text-(length:--x-text-sm)">
+                  <li class="flex items-center gap-2.5 border-b border-(--x-chip) py-2.5"><span class="ws-sec-icon !h-7 !w-7"><UserPlus :size="13" aria-hidden="true" /></span><span class="min-w-0 flex-1 truncate">정우성 초대 발송</span><span class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">오늘</span></li>
+                  <li class="flex items-center gap-2.5 border-b border-(--x-chip) py-2.5"><span class="ws-sec-icon !h-7 !w-7"><Wallet :size="13" aria-hidden="true" /></span><span class="min-w-0 flex-1 truncate">숏드라마 EP01 크레딧 사용</span><span class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">어제</span></li>
+                  <li class="flex items-center gap-2.5 py-2.5"><span class="ws-sec-icon !h-7 !w-7"><Users :size="13" aria-hidden="true" /></span><span class="min-w-0 flex-1 truncate">최하늘 멤버 합류</span><span class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">12/02</span></li>
                 </ul>
               </div>
             </div>
@@ -489,12 +489,12 @@ watch(previewRole, (value) => {
                         <button type="button" class="ws-chip !border-(--x-brand) !text-(--x-brand)">{{ selected?.label }}<ChevronDown :size="14" aria-hidden="true" /></button>
                       </template>
                     </SelectMenu>
-                    <span class="text-[12px] text-(--x-text-2)">{{ plan.limitText }} · 멤버 {{ members.length }}명 · 대기 초대 {{ invites.length }}명</span>
+                    <span class="text-(length:--x-text-xs) text-(--x-text-2)">{{ plan.limitText }} · 멤버 {{ members.length }}명 · 대기 초대 {{ invites.length }}명</span>
                   </div>
                 </div>
               </div>
-              <p v-if="overBy > 0" role="alert" class="m-0 mt-2 text-[12px] leading-relaxed text-(--x-error-soft)">한도를 넘으면 최근 가입자부터 빠져요(소유자 제외). 효력일: 다음 결제일</p>
-              <p class="m-0 mt-2 text-[12px] leading-relaxed text-(--x-text-3)">대기 중인 초대도 인원 한도에 포함돼요. 플랜이 없으면 소유자 1명만 쓸 수 있어요.</p>
+              <p v-if="overBy > 0" role="alert" class="m-0 mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-error-soft)">한도를 넘으면 최근 가입자부터 빠져요(소유자 제외). 효력일: 다음 결제일</p>
+              <p class="m-0 mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">대기 중인 초대도 인원 한도에 포함돼요. 플랜이 없으면 소유자 1명만 쓸 수 있어요.</p>
               <a :href="hrefs.apply" class="ws-outline-btn mt-3">조직 워크스페이스 신청</a>
             </details>
           </section>
@@ -505,11 +505,11 @@ watch(previewRole, (value) => {
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 :id="id('members-title')" class="m-0 flex items-center gap-2.5 x-h3">
                   <span class="ws-sec-icon"><Users :size="15" aria-hidden="true" /></span>구성원
-                  <span class="text-[13px] font-semibold text-(--x-text-3)">{{ members.length }}명</span>
+                  <span class="text-(length:--x-text-sm) font-semibold text-(--x-text-3)">{{ members.length }}명</span>
                 </h2>
                 <SelectMenu v-model="memberFilter" aria-label="역할로 거르기" :options="memberFilterOptions">
                   <template #default="{ selected }">
-                    <button type="button" class="flex h-11 items-center gap-2 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 text-[13px] text-(--x-text) hover:bg-(--x-chip)">
+                    <button type="button" class="flex h-11 items-center gap-2 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-chip)">
                       {{ selected?.label }}<ChevronDown :size="14" class="text-(--x-text-2)" aria-hidden="true" />
                     </button>
                   </template>
@@ -527,7 +527,7 @@ watch(previewRole, (value) => {
                 >
               </div>
 
-              <p v-if="!isAdmin" :id="id('rename-denied')" class="m-0 mt-3 flex items-start gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-[12px] leading-relaxed text-(--x-text-soft)">
+              <p v-if="!isAdmin" :id="id('rename-denied')" class="m-0 mt-3 flex items-start gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-soft)">
                 <Lock :size="14" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
                 <span>일반 멤버는 구성원 이름을 바꿀 수 없어요. 소유자에게 요청하세요. 본인 이름은 직접 바꿀 수 없어요.</span>
               </p>
@@ -539,13 +539,13 @@ watch(previewRole, (value) => {
                   class="border-b border-(--x-chip) py-3 last:border-b-0 last:pb-1"
                 >
                   <div class="flex items-center gap-3">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[14px] font-bold" :class="member.role === 'owner' ? 'bg-(--x-brand)/15 text-(--x-brand)' : 'bg-(--x-chip) text-(--x-text-soft)'" aria-hidden="true">{{ member.name.slice(0, 1) }}</span>
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-(length:--x-text-sm) font-bold" :class="member.role === 'owner' ? 'bg-(--x-brand)/15 text-(--x-brand)' : 'bg-(--x-chip) text-(--x-text-soft)'" aria-hidden="true">{{ member.name.slice(0, 1) }}</span>
                     <div class="min-w-0 flex-1">
-                      <p class="m-0 flex flex-wrap items-center gap-2 text-[14px] font-semibold">
+                      <p class="m-0 flex flex-wrap items-center gap-2 text-(length:--x-text-sm) font-semibold">
                         <span>{{ member.name }}</span>
-                        <XChip active v-if="member.me" class="px-1.5 py-px text-[11px] font-bold">나</XChip>
+                        <XChip active v-if="member.me" class="px-1.5 py-px text-(length:--x-text-xs) font-bold">나</XChip>
                         <span
-                          class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-px text-[11px] font-semibold"
+                          class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-px text-(length:--x-text-xs) font-semibold"
                           :class="member.role === 'owner'
                             ? 'border-(--x-warning-bg) bg-(--x-warning-bg) text-(--x-brand)'
                             : 'border-(--x-border) bg-transparent text-(--x-text-2)'"
@@ -554,7 +554,7 @@ watch(previewRole, (value) => {
                           {{ roleLabel[member.role] }}
                         </span>
                       </p>
-                      <p class="m-0 mt-0.5 truncate text-[12px] text-(--x-text-3)">{{ member.email }} · {{ member.joined }} 가입</p>
+                      <p class="m-0 mt-0.5 truncate text-(length:--x-text-xs) text-(--x-text-3)">{{ member.email }} · {{ member.joined }} 가입</p>
                     </div>
                     <SelectMenu
                       v-if="member.role !== 'owner'"
@@ -590,7 +590,7 @@ watch(previewRole, (value) => {
                         @keydown.esc.prevent="cancelRename"
                         @input="renameError = ''"
                       >
-                      <p v-if="renameError" :id="id('rename-error')" role="alert" class="m-0 mt-1.5 text-[12px] text-(--x-error-soft)">{{ renameError }}</p>
+                      <p v-if="renameError" :id="id('rename-error')" role="alert" class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-error-soft)">{{ renameError }}</p>
                     </div>
                     <button type="submit" class="ws-outline-btn" :aria-label="`${member.name} 이름 저장`">
                       <Check :size="15" aria-hidden="true" />저장
@@ -600,7 +600,7 @@ watch(previewRole, (value) => {
 
                   <!-- 제거 확인 -->
                   <div v-if="confirmRemoveId === member.id" class="mt-2.5 flex flex-wrap items-center gap-2 rounded-(--x-radius-md) border border-(--x-error-bg) bg-(--x-error-bg) px-3 py-2.5 pl-3">
-                    <p class="m-0 min-w-0 flex-1 text-[12px] text-(--x-error-soft)">{{ member.name }}님을 조직에서 제거할까요? 프로젝트 접근 권한이 바로 사라져요.</p>
+                    <p class="m-0 min-w-0 flex-1 text-(length:--x-text-xs) text-(--x-error-soft)">{{ member.name }}님을 조직에서 제거할까요? 프로젝트 접근 권한이 바로 사라져요.</p>
                     <button type="button" class="ws-danger-btn" :aria-label="`${member.name} 제거 확정`" @click="removeMember(member)">제거</button>
                     <button type="button" class="ws-outline-btn" @click="confirmRemoveId = ''">취소</button>
                   </div>
@@ -608,8 +608,8 @@ watch(previewRole, (value) => {
               </ul>
               <div v-else class="px-2 py-8 text-center">
                 <Search :size="22" class="mx-auto text-(--x-disabled)" aria-hidden="true" />
-                <p class="m-0 mt-2 text-[13px] font-semibold">검색 결과가 없어요</p>
-                <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">검색어나 역할 필터를 바꿔 보세요.</p>
+                <p class="m-0 mt-2 text-(length:--x-text-sm) font-semibold">검색 결과가 없어요</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">검색어나 역할 필터를 바꿔 보세요.</p>
                 <button type="button" class="ws-outline-btn mt-3" @click="resetMemberFilter">필터 초기화</button>
               </div>
             </section>
@@ -619,10 +619,10 @@ watch(previewRole, (value) => {
               <h2 :id="id('invite-title')" class="m-0 flex items-center gap-2.5 x-h3">
                 <span class="ws-sec-icon"><UserPlus :size="15" aria-hidden="true" /></span>멤버 초대
               </h2>
-              <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">적은 이름은 수락 후에도 유지돼요.</p>
+              <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">적은 이름은 수락 후에도 유지돼요.</p>
 
               <form class="mt-3.5" novalidate @submit.prevent="sendInvite">
-                <label :for="id('invite-name')" class="text-[12px] font-semibold text-(--x-text-soft)">초대할 이름</label>
+                <label :for="id('invite-name')" class="text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">초대할 이름</label>
                 <input
                   :id="id('invite-name')"
                   ref="inviteNameRef"
@@ -637,9 +637,9 @@ watch(previewRole, (value) => {
                   :aria-describedby="inviteErrors.name ? id('invite-name-error') : undefined"
                   @input="inviteErrors.name = ''; inviteErrors.form = ''"
                 >
-                <p v-if="inviteErrors.name" :id="id('invite-name-error')" role="alert" class="m-0 mt-1.5 text-[12px] text-(--x-error-soft)">{{ inviteErrors.name }}</p>
+                <p v-if="inviteErrors.name" :id="id('invite-name-error')" role="alert" class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-error-soft)">{{ inviteErrors.name }}</p>
 
-                <label :for="id('invite-email')" class="mt-3.5 block text-[12px] font-semibold text-(--x-text-soft)">이메일 주소</label>
+                <label :for="id('invite-email')" class="mt-3.5 block text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">이메일 주소</label>
                 <input
                   :id="id('invite-email')"
                   ref="inviteEmailRef"
@@ -653,12 +653,12 @@ watch(previewRole, (value) => {
                   :aria-describedby="inviteErrors.email ? id('invite-email-error') : undefined"
                   @input="inviteErrors.email = ''; inviteErrors.form = ''"
                 >
-                <p v-if="inviteErrors.email" :id="id('invite-email-error')" role="alert" class="m-0 mt-1.5 text-[12px] text-(--x-error-soft)">{{ inviteErrors.email }}</p>
-                <p v-if="inviteErrors.form" role="alert" class="m-0 mt-2.5 flex items-start gap-2 rounded-(--x-radius-md) border border-(--x-error-bg) bg-(--x-error-bg) px-3 py-2.5 text-[12px] leading-relaxed text-(--x-error-soft)">
+                <p v-if="inviteErrors.email" :id="id('invite-email-error')" role="alert" class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-error-soft)">{{ inviteErrors.email }}</p>
+                <p v-if="inviteErrors.form" role="alert" class="m-0 mt-2.5 flex items-start gap-2 rounded-(--x-radius-md) border border-(--x-error-bg) bg-(--x-error-bg) px-3 py-2.5 text-(length:--x-text-xs) leading-relaxed text-(--x-error-soft)">
                   <TriangleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" />
                   <span>{{ inviteErrors.form }}</span>
                 </p>
-                <p v-if="!isAdmin" class="m-0 mt-2.5 flex items-start gap-2 text-[12px] leading-relaxed text-(--x-text-soft)">
+                <p v-if="!isAdmin" class="m-0 mt-2.5 flex items-start gap-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-soft)">
                   <Lock :size="14" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
                   <span>일반 멤버는 초대할 수 없어요. 소유자에게 요청하세요.</span>
                 </p>
@@ -668,23 +668,23 @@ watch(previewRole, (value) => {
               </form>
 
               <div class="mt-4 border-t border-(--x-chip) pt-3.5">
-                <p class="m-0 text-[12px] text-(--x-text-3)">조직 초대 {{ sentInviteCount }}/{{ ORG_INVITE_CAP }}건 · 링크 72시간 · 같은 이메일 24시간 3회까지</p>
+                <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">조직 초대 {{ sentInviteCount }}/{{ ORG_INVITE_CAP }}건 · 링크 72시간 · 같은 이메일 24시간 3회까지</p>
               </div>
 
               <h3 class="m-0 mt-4 x-h3">
                 대기 중인 초대
-                <span class="ml-1 text-[12px] font-semibold text-(--x-text-3)">{{ invites.length }}건</span>
+                <span class="ml-1 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">{{ invites.length }}건</span>
               </h3>
               <ul v-if="invites.length" class="m-0 mt-1 list-none p-0">
                 <li v-for="invite in invites" :key="invite.id" class="border-b border-(--x-chip) py-3 last:border-b-0 last:pb-1">
                   <div class="flex items-center gap-3">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-dashed border-(--x-border-strong) bg-(--x-elevated) text-[14px] font-bold text-(--x-text-soft)" aria-hidden="true">{{ invite.name.slice(0, 1) }}</span>
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-dashed border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text-soft)" aria-hidden="true">{{ invite.name.slice(0, 1) }}</span>
                     <div class="min-w-0 flex-1">
-                      <p class="m-0 flex flex-wrap items-center gap-2 text-[14px] font-semibold">
+                      <p class="m-0 flex flex-wrap items-center gap-2 text-(length:--x-text-sm) font-semibold">
                         <span>{{ invite.name }}</span>
-                        <XChip class="px-2 py-px text-[11px] font-semibold text-(--x-text-2)">대기 중</XChip>
+                        <XChip class="px-2 py-px text-(length:--x-text-xs) font-semibold text-(--x-text-2)">대기 중</XChip>
                       </p>
-                      <p class="m-0 mt-0.5 truncate text-[12px] text-(--x-text-3)">{{ invite.email }}</p>
+                      <p class="m-0 mt-0.5 truncate text-(length:--x-text-xs) text-(--x-text-3)">{{ invite.email }}</p>
                       <p class="m-0 mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 x-aux">
                         <span class="inline-flex items-center gap-1"><Clock :size="12" aria-hidden="true" />링크 만료까지 {{ invite.expiresInHours }}시간</span>
                         <span>오늘 {{ invite.sends }} / {{ EMAIL_SEND_CAP }}회 보냄</span>
@@ -721,7 +721,7 @@ watch(previewRole, (value) => {
                         @keydown.esc.prevent="cancelRename"
                         @input="renameError = ''"
                       >
-                      <p v-if="renameError" :id="id('rename-error')" role="alert" class="m-0 mt-1.5 text-[12px] text-(--x-error-soft)">{{ renameError }}</p>
+                      <p v-if="renameError" :id="id('rename-error')" role="alert" class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-error-soft)">{{ renameError }}</p>
                     </div>
                     <button type="submit" class="ws-outline-btn" :aria-label="`${invite.name} 이름 저장`">
                       <Check :size="15" aria-hidden="true" />저장
@@ -733,8 +733,8 @@ watch(previewRole, (value) => {
               </ul>
               <div v-else class="px-2 py-8 text-center">
                 <Mail :size="22" class="mx-auto text-(--x-disabled)" aria-hidden="true" />
-                <p class="m-0 mt-2 text-[13px] font-semibold">대기 중인 초대가 없어요</p>
-                <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">위에서 이름과 이메일을 적어 초대해 보세요.</p>
+                <p class="m-0 mt-2 text-(length:--x-text-sm) font-semibold">대기 중인 초대가 없어요</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">위에서 이름과 이메일을 적어 초대해 보세요.</p>
               </div>
             </section>
           </div>
@@ -747,7 +747,7 @@ watch(previewRole, (value) => {
                 <h2 :id="id('budget-title')" class="m-0 flex items-center gap-2.5 x-h3">
                   <span class="ws-sec-icon"><FolderKanban :size="15" aria-hidden="true" /></span>프로젝트 예산
                 </h2>
-                <p class="m-0 mt-1 flex items-start gap-2 text-[12px] leading-relaxed text-(--x-text-2)">
+                <p class="m-0 mt-1 flex items-start gap-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">
                   <Sparkles :size="14" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
                   <span>Flex Board를 실행하면 프로젝트 예산에서 차감돼요. 개인 크레딧은 쓰지 않아요.</span>
                 </p>
@@ -759,12 +759,12 @@ watch(previewRole, (value) => {
               <div class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5">
                 <dt class="font-semibold x-aux">개인 크레딧</dt>
                 <dd class="m-0 mt-0.5 x-h2"><XCreditBadge variant="amount" /><span class="ml-1 font-semibold x-aux">크레딧</span></dd>
-                <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">조직에서 작업해도 개인 잔액은 그대로예요</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">조직에서 작업해도 개인 잔액은 그대로예요</p>
               </div>
               <div class="rounded-(--x-radius-md) border border-(--x-brand) bg-(--x-brand)/10 px-3 py-2.5">
                 <dt class="font-semibold x-aux">조직 프로젝트 예산 · 지금 차감처</dt>
                 <dd class="m-0 mt-0.5 x-h2">{{ fmt(orgBalance) }}<span class="ml-1 font-semibold x-aux">크레딧</span></dd>
-                <p class="m-0 mt-1 text-[12px] text-(--x-text-3)">Flex Board 실행은 여기서 차감돼요</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Flex Board 실행은 여기서 차감돼요</p>
               </div>
             </dl>
             <dl class="m-0 mt-4 grid grid-cols-3 gap-2">
@@ -780,13 +780,13 @@ watch(previewRole, (value) => {
                 class="rounded-(--x-radius-md) border px-3 py-2.5"
                 :class="overBudget ? 'border-(--x-error-bg) bg-(--x-error-bg)' : 'border-(--x-border) bg-(--x-elevated)'"
               >
-                <dt class="text-[12px] font-semibold" :class="overBudget ? 'text-(--x-error-soft)' : 'text-(--x-text-3)'">남은 예산</dt>
+                <dt class="text-(length:--x-text-xs) font-semibold" :class="overBudget ? 'text-(--x-error-soft)' : 'text-(--x-text-3)'">남은 예산</dt>
                 <dd class="m-0 mt-0.5 x-h2" :class="overBudget ? 'text-(--x-error-soft)' : 'text-(--x-brand)'">
-                  {{ fmt(remainingBudget) }}<span class="ml-1 text-[12px] font-semibold opacity-75">크레딧</span>
+                  {{ fmt(remainingBudget) }}<span class="ml-1 text-(length:--x-text-xs) font-semibold opacity-75">크레딧</span>
                 </dd>
               </div>
             </dl>
-            <p v-if="overBudget" role="alert" class="m-0 mt-2.5 flex items-start gap-2 text-[13px] leading-relaxed text-(--x-error-soft)">
+            <p v-if="overBudget" role="alert" class="m-0 mt-2.5 flex items-start gap-2 text-(length:--x-text-sm) leading-relaxed text-(--x-error-soft)">
               <TriangleAlert :size="15" class="mt-0.5 shrink-0" aria-hidden="true" />
               <span>배정 합계가 조직 잔액을 {{ fmt(-remainingBudget) }}크레딧 넘었어요. 어느 프로젝트든 줄여야 저장할 수 있어요.</span>
             </p>
@@ -796,12 +796,12 @@ watch(previewRole, (value) => {
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <a
                     :href="hrefs.projects"
-                    class="flex min-h-[44px] items-center gap-2 rounded-lg px-1 text-[14px] font-bold text-(--x-text) no-underline hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+                    class="flex min-h-[44px] items-center gap-2 rounded-lg px-1 text-(length:--x-text-sm) font-bold text-(--x-text) no-underline hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
                     :aria-label="`${project.name} 프로젝트 열기`"
                   >
                     <Folder :size="16" class="text-(--x-text-2)" aria-hidden="true" />{{ project.name }}
                   </a>
-                  <p class="m-0 text-[12px] text-(--x-text-3)">
+                  <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">
                     사용 {{ fmt(project.spent) }} / 배정 {{ fmt(project.alloc) }} 크레딧
                   </p>
                 </div>
@@ -831,10 +831,10 @@ watch(previewRole, (value) => {
                       @input="allocDraft = { ...allocDraft, [project.id]: $event.target.value }; setAlloc(project, $event.target.value)"
                       @blur="allocDraft = { ...allocDraft, [project.id]: undefined }"
                     >
-                    <span class="text-[12px] text-(--x-text-3)">크레딧</span>
+                    <span class="text-(length:--x-text-xs) text-(--x-text-3)">크레딧</span>
                   </div>
                 </div>
-                <p v-if="project.alloc < project.spent" class="m-0 mt-1.5 flex items-start gap-2 text-[12px] leading-relaxed text-(--x-warning-soft)">
+                <p v-if="project.alloc < project.spent" class="m-0 mt-1.5 flex items-start gap-2 text-(length:--x-text-xs) leading-relaxed text-(--x-warning-soft)">
                   <Info :size="13" class="mt-0.5 shrink-0" aria-hidden="true" />
                   <span>배정 예산이 이미 사용한 크레딧보다 적어요.</span>
                 </p>
@@ -852,7 +852,7 @@ watch(previewRole, (value) => {
                 <Check :size="15" aria-hidden="true" />예산 저장
               </button>
               <button type="button" class="ws-outline-btn" :disabled="!isAdmin || !budgetDirty" :title="!isAdmin ? '일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.' : !budgetDirty ? '되돌릴 변경이 없어요.' : undefined" @click="resetBudget">되돌리기</button>
-              <p class="m-0 min-w-0 flex-1 text-[12px] text-(--x-text-3)" role="status" aria-live="polite">
+              <p class="m-0 min-w-0 flex-1 text-(length:--x-text-xs) text-(--x-text-3)" role="status" aria-live="polite">
                 <template v-if="!isAdmin">일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.</template>
                 <template v-else-if="overBudget">조직 잔액을 넘어서 저장할 수 없어요.</template>
                 <template v-else-if="budgetDirty">저장되지 않은 변경이 있어요.</template>
@@ -870,7 +870,7 @@ watch(previewRole, (value) => {
           <!-- 관리: 조직 설정·사용량·결제·환불·감사 로그·운영자 콘솔·Enterprise 신청 -->
           <details class="ws-fold-card mt-4"><summary>조직 설정</summary>
             <section class="ws-card mt-2" aria-label="조직 설정">
-              <ul class="m-0 list-none p-0 text-[13px]">
+              <ul class="m-0 list-none p-0 text-(length:--x-text-sm)">
                 <li class="border-b border-(--x-chip) py-3">조직 이름 · 큐브베리 스튜디오</li>
                 <li class="border-b border-(--x-chip) py-3">기본 저장 위치 · 프로젝트 출력물</li>
                 <li class="py-3">로그인 유지 · 자동 연장</li>
@@ -879,18 +879,18 @@ watch(previewRole, (value) => {
           </details>
           <details class="ws-fold-card mt-4"><summary>사용량</summary>
             <section class="ws-card mt-2" aria-label="사용량">
-              <p class="m-0 text-[13px] text-(--x-text-2)">이번 달 조직 지갑 사용 <strong class="text-(--x-text)">{{ fmt(projects.reduce((a, p) => a + p.spent, 0)) }}크레딧</strong> · 조직 잔액 {{ fmt(orgBalance) }}크레딧</p>
+              <p class="m-0 text-(length:--x-text-sm) text-(--x-text-2)">이번 달 조직 지갑 사용 <strong class="text-(--x-text)">{{ fmt(projects.reduce((a, p) => a + p.spent, 0)) }}크레딧</strong> · 조직 잔액 {{ fmt(orgBalance) }}크레딧</p>
             </section>
           </details>
           <details class="ws-fold-card mt-4"><summary>결제 · 환불</summary>
             <section class="ws-card mt-2" aria-label="결제">
-              <p class="m-0 text-[13px] leading-relaxed text-(--x-text-2)">조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요. 환불은 결제 취소가 먼저 확인돼야 기록할 수 있어요.</p>
+              <p class="m-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요. 환불은 결제 취소가 먼저 확인돼야 기록할 수 있어요.</p>
               <button type="button" class="ws-outline-btn mt-3" disabled>조직 결제 (준비 중)</button>
             </section>
           </details>
           <details class="ws-fold-card mt-4"><summary>감사 로그</summary>
             <section class="ws-card mt-2" aria-label="감사 로그">
-              <ul class="m-0 list-none p-0 text-[13px] text-(--x-text-2)">
+              <ul class="m-0 list-none p-0 text-(length:--x-text-sm) text-(--x-text-2)">
                 <li class="border-b border-(--x-chip) py-3">멤버 초대 · 오늘</li>
                 <li class="border-b border-(--x-chip) py-3">크레딧 배분 · 어제</li>
                 <li class="py-3">프로젝트 공유 상태 변경 · 어제</li>
@@ -903,31 +903,31 @@ watch(previewRole, (value) => {
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="min-w-0">
                 <h2 :id="id('cohort-title')" class="m-0 x-h2">회차 조직 · 종료일 자동 정리</h2>
-                <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">드라마협회 2차 수강생 조직 · 수강생 {{ members.length }}명 · 종료일 {{ cohortEndDate }}</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">드라마협회 2차 수강생 조직 · 수강생 {{ members.length }}명 · 종료일 {{ cohortEndDate }}</p>
               </div>
-              <XChip class="px-2.5 py-1 text-[12px] font-semibold">{{ cohortCleaned ? '정리 완료' : '진행 중' }}</XChip>
+              <XChip class="px-2.5 py-1 text-(length:--x-text-xs) font-semibold">{{ cohortCleaned ? '정리 완료' : '진행 중' }}</XChip>
             </div>
             <div class="mt-3 flex flex-wrap items-center gap-3">
-              <label class="flex items-center gap-2 text-[13px] font-medium">
+              <label class="flex items-center gap-2 text-(length:--x-text-sm) font-medium">
                 <XToggle v-model="cohortAutoClean" label="종료일 자동 정리" :disabled="cohortCleaned" />
                 종료일 자동 정리
               </label>
-              <label class="flex items-center gap-2 text-[13px]">종료일
-                <input v-model="cohortEndDate" type="date" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-2 text-[13px] text-(--x-text)" :disabled="cohortCleaned" aria-label="회차 종료일">
+              <label class="flex items-center gap-2 text-(length:--x-text-sm)">종료일
+                <input v-model="cohortEndDate" type="date" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-2 text-(length:--x-text-sm) text-(--x-text)" :disabled="cohortCleaned" aria-label="회차 종료일">
               </label>
               <button v-if="!cohortCleaned" type="button" class="ws-primary-btn" :disabled="!cohortAutoClean" @click="simulateCohortEnd">종료 시뮬레이션 미리보기</button>
               <button v-else type="button" class="ws-outline-btn" @click="resetCohort">미리보기 되돌리기</button>
             </div>
-            <ol class="m-0 mt-4 list-none space-y-2 p-0 text-[13px] leading-relaxed">
+            <ol class="m-0 mt-4 list-none space-y-2 p-0 text-(length:--x-text-sm) leading-relaxed">
               <li>{{ cohortCleaned ? '✓' : '1.' }} 수강생 접근 종료{{ cohortCleaned ? ' — 완료' : '' }}</li>
               <li class="rounded-(--x-radius-md) border border-(--x-brand)/50 bg-(--x-brand)/10 px-3 py-2 font-semibold">{{ cohortCleaned ? '✓' : '2.' }} 남은 크레딧은 협회 조직 지갑으로 회수돼 다음 회차에 다시 써요{{ cohortCleaned ? ' — 회수 완료' : '' }}</li>
               <li>{{ cohortCleaned ? '✓' : '3.' }} 프로젝트는 읽기 전용으로 아카이브돼요{{ cohortCleaned ? ' — 완료' : '' }}</li>
               <li>{{ cohortCleaned ? '✓' : '4.' }} 정리 리포트 생성 (사용/남은 크레딧 · 수강생 수){{ cohortCleaned ? ' — 생성됨' : '' }}</li>
             </ol>
-            <p v-if="cohortCleaned" class="m-0 mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-[12px] leading-relaxed text-(--x-text-2)">
+            <p v-if="cohortCleaned" class="m-0 mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">
               정리 리포트: 수강생 {{ members.length }}명 · 남은 크레딧 조직 지갑으로 회수됨 · 프로젝트 읽기 전용 아카이브. 수강생 결과물은 개인 계정으로 복사해 갈 수 있어요.
             </p>
-            <p v-else class="m-0 mt-3 text-[12px] leading-relaxed text-(--x-text-3)">수강생 결과물은 종료 후에도 개인 계정으로 복사해 갈 수 있어요.</p>
+            <p v-else class="m-0 mt-3 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">수강생 결과물은 종료 후에도 개인 계정으로 복사해 갈 수 있어요.</p>
           </section>
 
           </details>
@@ -938,13 +938,13 @@ watch(previewRole, (value) => {
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="min-w-0">
                 <h2 :id="id('session-title')" class="m-0 x-h2">조직 로그인 유지</h2>
-                <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">활동 중에는 조직 로그인이 자동 연장돼요. 만료가 가까우면 미리 알려드려요.</p>
-                <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">만료돼도 작업 내용과 조직 컨텍스트는 그대로예요. 다시 로그인하면 원래 화면으로 돌아와요. 생성 중 만료돼도 차감과 결과는 끊기지 않아요.</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">활동 중에는 조직 로그인이 자동 연장돼요. 만료가 가까우면 미리 알려드려요.</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">만료돼도 작업 내용과 조직 컨텍스트는 그대로예요. 다시 로그인하면 원래 화면으로 돌아와요. 생성 중 만료돼도 차감과 결과는 끊기지 않아요.</p>
               </div>
-              <span class="rounded-full border border-(--x-border) bg-(--x-chip) px-2.5 py-1 text-[12px] font-semibold">{{ orgSessionState === 'active' ? '로그인 유지 중' : orgSessionState === 'expiring' ? '만료 임박 · 자동 연장' : orgSessionState === 'expired' ? '만료됨 · 작업 보존' : '재로그인 · 화면 복귀' }}</span>
+              <span class="rounded-full border border-(--x-border) bg-(--x-chip) px-2.5 py-1 text-(length:--x-text-xs) font-semibold">{{ orgSessionState === 'active' ? '로그인 유지 중' : orgSessionState === 'expiring' ? '만료 임박 · 자동 연장' : orgSessionState === 'expired' ? '만료됨 · 작업 보존' : '재로그인 · 화면 복귀' }}</span>
             </div>
             <div class="mt-3 flex flex-wrap items-center gap-3">
-              <label class="flex items-center gap-2 text-[13px] font-medium">
+              <label class="flex items-center gap-2 text-(length:--x-text-sm) font-medium">
                 <XToggle v-model="orgSessionKeep" label="조직 로그인 유지" />
                 활동 중 자동 연장
               </label>
@@ -952,7 +952,7 @@ watch(previewRole, (value) => {
               <button type="button" class="ws-outline-btn" @click="simulateSession('expired')">만료 미리보기</button>
               <button v-if="orgSessionState === 'expired'" type="button" class="ws-primary-btn" @click="simulateSession('restored')">다시 로그인하고 원래 화면으로</button>
             </div>
-            <p v-if="orgSessionState === 'expired'" class="m-0 mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-[12px] leading-relaxed text-(--x-text-2)">조직 로그인이 만료됐어요. 작성 중이던 내용과 조직 컨텍스트는 보존돼 있고, 진행 중이던 생성의 차감·결과도 끊기지 않아요.</p>
+            <p v-if="orgSessionState === 'expired'" class="m-0 mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">조직 로그인이 만료됐어요. 작성 중이던 내용과 조직 컨텍스트는 보존돼 있고, 진행 중이던 생성의 차감·결과도 끊기지 않아요.</p>
           </section>
 
           </details>
@@ -961,23 +961,23 @@ watch(previewRole, (value) => {
           <!-- 운영자 콘솔 (단순화) -->
           <section class="ws-card mt-2" :aria-labelledby="id('ops-title')">
             <h2 :id="id('ops-title')" class="m-0 x-h2">운영자 콘솔</h2>
-            <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">처리할 일만 보여요. 조직을 고르면 상세가 열려요.</p>
+            <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">처리할 일만 보여요. 조직을 고르면 상세가 열려요.</p>
             <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-[13px]" @click="opsOrg = '한국드라마제작사협회'">신청 승인 대기 <strong class="block text-[16px]">3건</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-[13px]" @click="opsOrg = '마인드풀'">조직 검색 <strong class="block text-[16px]">12개</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-[13px]" @click="opsOrg = '큐브베리'">크레딧 발행 <strong class="block text-[16px]">2건</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-[13px]" @click="opsOrg = '한국드라마제작사협회'">엔터프라이즈 설정 <strong class="block text-[16px]">3개 조직</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-[13px]" @click="opsOrg = '큐브베리'">환불 기록 <strong class="block text-[16px]">1건</strong></button>
+              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-(length:--x-text-sm)" @click="opsOrg = '한국드라마제작사협회'">신청 승인 대기 <strong class="block text-(length:--x-text-base)">3건</strong></button>
+              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-(length:--x-text-sm)" @click="opsOrg = '마인드풀'">조직 검색 <strong class="block text-(length:--x-text-base)">12개</strong></button>
+              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-(length:--x-text-sm)" @click="opsOrg = '큐브베리'">크레딧 발행 <strong class="block text-(length:--x-text-base)">2건</strong></button>
+              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-(length:--x-text-sm)" @click="opsOrg = '한국드라마제작사협회'">엔터프라이즈 설정 <strong class="block text-(length:--x-text-base)">3개 조직</strong></button>
+              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-(length:--x-text-sm)" @click="opsOrg = '큐브베리'">환불 기록 <strong class="block text-(length:--x-text-base)">1건</strong></button>
             </div>
-            <div v-if="opsOrg" class="mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2.5 text-[13px] leading-relaxed">
+            <div v-if="opsOrg" class="mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2.5 text-(length:--x-text-sm) leading-relaxed">
               <p class="m-0 font-semibold">{{ opsOrg }} 상세</p>
-              <p class="m-0 mt-1 text-[12px] text-(--x-text-2)">멤버 {{ members.length }}명 · 조직 잔액 {{ fmt(orgBalance) }}크레딧 · 플랜 Enterprise 신청제</p>
+              <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-2)">멤버 {{ members.length }}명 · 조직 잔액 {{ fmt(orgBalance) }}크레딧 · 플랜 Enterprise 신청제</p>
               <div class="mt-2 flex flex-wrap gap-2">
                 <button type="button" class="ws-outline-btn" @click="opsAction('refund')">{{ opsConfirm === 'refund' ? '결제 취소 확인됨 — 환불 기록 확정' : '환불 기록' }}</button>
                 <button type="button" class="ws-outline-btn" @click="opsAction('enterprise')">{{ opsConfirm === 'enterprise' ? '엔터프라이즈 전환 확정' : '엔터프라이즈 전환' }}</button>
                 <button type="button" class="ws-outline-btn" @click="opsAction('recover')">{{ opsConfirm === 'recover' ? '크레딧 회수 확정' : '크레딧 회수' }}</button>
               </div>
-              <p class="m-0 mt-2 text-[12px] text-(--x-text-3)">순서 안내: 환불은 결제사(Stripe·포트원) 취소가 먼저예요. 취소 없이 기록하면 막혀요. 위험한 동작은 한 번 더 눌러 확정해요.</p>
+              <p class="m-0 mt-2 text-(length:--x-text-xs) text-(--x-text-3)">순서 안내: 환불은 결제사(Stripe·포트원) 취소가 먼저예요. 취소 없이 기록하면 막혀요. 위험한 동작은 한 번 더 눌러 확정해요.</p>
             </div>
           </section>
           </details>
@@ -988,9 +988,9 @@ watch(previewRole, (value) => {
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="min-w-0">
                 <h2 :id="id('apply-title')" class="m-0 x-h2">조직 구독과 Enterprise</h2>
-                <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급. 크레딧은 다음 주기로 넘어가고, 지급일부터 1년 동안 써요.</p>
-                <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">Enterprise는 신청 후 심사하며, 멤버 수와 생성 크레딧은 따로 정해져요.</p>
-                <p class="m-0 mt-1 text-[12px] leading-relaxed text-(--x-text-2)">개인 지갑과 조직 지갑은 분리돼요. 조직에 할당한 크레딧은 개인 지갑으로 되돌릴 수 없고, 조직이 직접 크레딧 팩을 살 수 없어요(개인 지갑을 거쳐 조직으로 옮겨요). 삭제한 조직·프로젝트는 30일 안에 원래 소유자만 복원할 수 있고, 개인 지갑으로 자동 이관되지 않아요.</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급. 크레딧은 다음 주기로 넘어가고, 지급일부터 1년 동안 써요.</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">Enterprise는 신청 후 심사하며, 멤버 수와 생성 크레딧은 따로 정해져요.</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">개인 지갑과 조직 지갑은 분리돼요. 조직에 할당한 크레딧은 개인 지갑으로 되돌릴 수 없고, 조직이 직접 크레딧 팩을 살 수 없어요(개인 지갑을 거쳐 조직으로 옮겨요). 삭제한 조직·프로젝트는 30일 안에 원래 소유자만 복원할 수 있고, 개인 지갑으로 자동 이관되지 않아요.</p>
               </div>
               <div class="flex shrink-0 flex-wrap gap-2">
                 <a :href="hrefs.pricing" class="ws-outline-btn">조직 플랜 보기</a>
@@ -1006,7 +1006,7 @@ watch(previewRole, (value) => {
       </main>
 
       <!-- 모바일 하단 내비 -->
-      <nav v-if="isMo" aria-label="하단 메뉴" class="flex shrink-0 border-t border-(--x-border) bg-(--x-bg) px-0.5 py-[8px]">
+      <nav v-if="isMo" aria-label="하단 메뉴" class="flex shrink-0 border-t border-(--x-border) bg-(--x-bg) px-0.5 py-2">
         <a :href="hrefs.home" class="ws-bottom-link">
           <House :size="18" aria-hidden="true" />스튜디오
         </a>
@@ -1030,14 +1030,14 @@ watch(previewRole, (value) => {
 <style scoped>
 .ws-fold > summary, .ws-fold-card > summary {
   min-height: 44px; display: flex; align-items: center; cursor: pointer;
-  font-size: 13px; font-weight: 700; color: var(--x-text-2); list-style: none;
+  font-size: var(--x-text-sm); font-weight: 700; color: var(--x-text-2); list-style: none;
 }
 .ws-fold > summary::-webkit-details-marker, .ws-fold-card > summary::-webkit-details-marker { display: none; }
 .ws-fold:not([open]) > :not(summary), .ws-fold-card:not([open]) > :not(summary) { display: none; }
 .ws-fold > summary::after, .ws-fold-card > summary::after { content: '▾'; margin-left: 6px; color: var(--x-text-3); }
 .ws-fold[open] > summary::after, .ws-fold-card[open] > summary::after { content: '▴'; }
 .ws-fold-card > summary {
-  padding: 0 var(--x-space-16); font-size: 15px; color: var(--x-text);
+  padding: 0 var(--x-space-16); font-size: var(--x-text-base); color: var(--x-text);
   border: 1px solid var(--x-border); border-radius: var(--x-radius-lg);
   background: var(--x-card);
 }
@@ -1064,7 +1064,7 @@ watch(previewRole, (value) => {
   min-height: 44px;
   padding: 0 12px;
   border-radius: var(--x-radius-md);
-  font-size: 13px;
+  font-size: var(--x-text-sm);
   color: var(--x-text);
   text-decoration: none;
   white-space: nowrap;
@@ -1077,7 +1077,7 @@ watch(previewRole, (value) => {
   border-radius: var(--x-radius-pill);
   background: var(--x-card);
   color: var(--x-text);
-  font-size: 12px;
+  font-size: var(--x-text-xs);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -1093,7 +1093,7 @@ watch(previewRole, (value) => {
   min-height: 44px;
   padding: 0 16px;
   border-radius: var(--x-radius-md);
-  font-size: 13px;
+  font-size: var(--x-text-sm);
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
@@ -1113,7 +1113,7 @@ watch(previewRole, (value) => {
   border: 0;
   background: transparent;
   color: var(--x-brand);
-  font-size: 13px;
+  font-size: var(--x-text-sm);
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -1137,16 +1137,17 @@ watch(previewRole, (value) => {
 .ws-icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .ws-input {
   width: 100%;
-  height: 48px;
+  height: var(--x-input-height);
   padding: 0 12px;
   border: 1px solid var(--x-border);
   border-radius: var(--x-radius-md);
   background: var(--x-panel);
   color: var(--x-text);
-  font-size: 14px;
+  font-size: var(--x-text-sm);
   outline: none;
 }
 .ws-input::placeholder { color: var(--x-text-3); }
+@media (max-width: 767px) { .ws-input { height: var(--x-touch-min); } }
 .ws-input:focus { border-color: rgba(253, 203, 29, 0.65); box-shadow: 0 0 0 2px rgba(253, 203, 29, 0.35); }
 .ws-input[aria-invalid='true'] { border-color: var(--x-error-soft); }
 .ws-input:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -1158,7 +1159,7 @@ watch(previewRole, (value) => {
   justify-content: center;
   gap: 2px;
   min-height: 48px;
-  font-size: 12px;
+  font-size: var(--x-text-xs);
   color: var(--x-text-2);
   text-decoration: none;
   white-space: nowrap;

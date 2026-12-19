@@ -58,7 +58,7 @@ function onClick() {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   background: var(--x-elevated); border: 1px solid var(--x-border);
   color: var(--x-text-soft); border-radius: var(--x-radius-pill); padding: 6px 10px;
-  font-size: 12px; font-weight: 700; cursor: pointer;
+  font-size: var(--x-text-xs); font-weight: 700; cursor: pointer;
   transition: border-color .15s ease, color .15s ease, background .15s ease;
 }
 .mic-btn:hover { border-color: var(--x-brand); color: var(--x-brand); }
@@ -68,7 +68,7 @@ function onClick() {
   color: var(--x-error, var(--x-error));
   animation: mic-pulse 1.2s ease-in-out infinite;
 }
-.mic-live { font-size: 12px; font-weight: 700; white-space: nowrap; }
+.mic-live { font-size: var(--x-text-xs); font-weight: 700; white-space: nowrap; }
 .mic-sr {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;

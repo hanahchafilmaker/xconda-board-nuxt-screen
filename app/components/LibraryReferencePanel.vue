@@ -172,33 +172,33 @@ function onPickerKey(e) {
             <img :src="asset.thumb" :alt="asset.name" class="h-full w-full object-cover">
           </button>
           <span v-if="asset.kind === 'video'" class="absolute inset-0 flex items-center justify-center text-white"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/55"><Play :size="13" /></span></span>
-          <span class="absolute bottom-1 left-1 rounded bg-black/70 px-1 py-px text-[11px] font-semibold text-white">역할 · {{ asset.type }}</span>
-          <span class="absolute left-1 top-1 rounded bg-(--x-brand) px-1 py-px text-[11px] font-bold text-black">{{ slotTags[i] }}</span>
+          <span class="absolute bottom-1 left-1 rounded-sm bg-black/70 px-1 py-px text-(length:--x-text-xs) font-semibold text-white">역할 · {{ asset.type }}</span>
+          <span class="absolute left-1 top-1 rounded-sm bg-(--x-brand) px-1 py-px text-(length:--x-text-xs) font-bold text-black">{{ slotTags[i] }}</span>
           <span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute bottom-1 right-1 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white"><GripVertical :size="13" /></span>
         </div>
         <div class="p-1.5">
-          <p class="truncate text-[12px] font-semibold text-(--x-text)" :title="asset.name">{{ asset.name }}</p>
+          <p class="truncate text-(length:--x-text-xs) font-semibold text-(--x-text)" :title="asset.name">{{ asset.name }}</p>
         </div>
         <button type="button" data-ref-nodrag :aria-label="`${asset.name} 빼기`" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="removeSlot(asset.id)"><X :size="12" /></button>
       </div>
     </div>
     <div v-if="!external && (slots.length || undoStack.length)" class="mb-2 flex items-center gap-2">
-      <button type="button" class="h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-[12px] text-(--x-text) disabled:opacity-40" :disabled="!undoStack.length" @click="undoSlots">되돌리기</button>
-      <button type="button" class="ml-auto h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-[12px] text-(--x-text) disabled:opacity-40" :disabled="!slots.length" @click="clearSlots">참조 모두 빼기</button>
+      <button type="button" class="h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40" :disabled="!undoStack.length" @click="undoSlots">되돌리기</button>
+      <button type="button" class="ml-auto h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40" :disabled="!slots.length" @click="clearSlots">참조 모두 빼기</button>
     </div>
-    <p v-if="!external && slots.length" class="mb-2 text-[11px] leading-relaxed text-(--x-text-3)">프롬프트에서 <span class="font-semibold text-(--x-text)">{{ slotOrderText }}</span>로 불러요{{ slots.length > 1 ? ' · 끌어서 순서 바꾸기' : '' }}</p>
+    <p v-if="!external && slots.length" class="mb-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">프롬프트에서 <span class="font-semibold text-(--x-text)">{{ slotOrderText }}</span>로 불러요{{ slots.length > 1 ? ' · 끌어서 순서 바꾸기' : '' }}</p>
     <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
-    <p v-if="overLimit" class="mb-2 text-[12px] font-semibold text-(--x-error-soft)">모델 한도를 넘어요. 넘은 레퍼런스는 비활성으로 남아요</p>
+    <p v-if="overLimit" class="mb-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)">모델 한도를 넘어요. 넘은 레퍼런스는 비활성으로 남아요</p>
     <div v-if="emptySlots && !external && !slots.length" class="mb-2 grid grid-cols-3 gap-2">
       <XReferenceSlot label="@Image1" hint="이미지 넣기" @click="openPicker" />
       <XReferenceSlot label="@Image2" hint="이미지 넣기" @click="openPicker" />
       <XReferenceSlot label="@Image3" hint="이미지 넣기" @click="openPicker" />
     </div>
     <div class="rounded-xl border-[1.5px] border-dashed border-(--x-border-strong) bg-white/[0.02] p-3 text-center">
-      <p class="mb-2 text-[12px] font-semibold text-(--x-text-2)">참조 이미지를 여기에 넣어요 · 복사한 이미지는 Ctrl+V로 붙여넣기</p>
+      <p class="mb-2 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">참조 이미지를 여기에 넣어요 · 복사한 이미지는 Ctrl+V로 붙여넣기</p>
       <button
         type="button"
-        class="flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border-[1.5px] border-(--x-brand) bg-(--x-brand)/10 px-4 text-[14px] font-extrabold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        class="flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border-[1.5px] border-(--x-brand) bg-(--x-brand)/10 px-4 text-(length:--x-text-sm) font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
         :class="compact ? 'w-full justify-center' : ''"
         @click="openPicker"
       >
@@ -206,7 +206,7 @@ function onPickerKey(e) {
       </button>
       <button
         type="button"
-        class="mt-2 flex h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) px-4 text-[13px] font-bold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        class="mt-2 flex h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) px-4 text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
         :class="compact ? 'w-full justify-center' : ''"
         @click="pasteFromClipboard"
       >붙여넣기</button>
@@ -217,8 +217,8 @@ function onPickerKey(e) {
       <div ref="pickerRef" role="dialog" aria-modal="true" aria-label="라이브러리에서 가져오기" class="x-modal flex max-h-[86dvh] w-full max-w-[680px] flex-col rounded-2xl border border-(--x-border) bg-(--x-card) shadow-2xl">
         <div class="flex items-center gap-2 px-4 pb-2 pt-4">
           <div class="min-w-0 flex-1">
-            <p class="text-[14px] font-bold text-(--x-text)">라이브러리에서 가져오기</p>
-            <p class="mt-0.5 text-[12px] text-(--x-text-3)">{{ limitText }}</p>
+            <p class="text-(length:--x-text-sm) font-bold text-(--x-text)">라이브러리에서 가져오기</p>
+            <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ limitText }}</p>
           </div>
           <button type="button" aria-label="닫기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false"><X :size="18" /></button>
         </div>
@@ -230,7 +230,7 @@ function onPickerKey(e) {
           <div class="mt-2.5 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="종류 필터">
             <button
               v-for="chip in kindChips" :key="chip.id" type="button" :aria-pressed="kindFilter === chip.id"
-              class="flex h-11 shrink-0 items-center rounded-full border px-3.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+              class="flex h-11 shrink-0 items-center rounded-full border px-3.5 text-(length:--x-text-sm) font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
               :class="kindFilter === chip.id ? 'border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand)' : 'border-(--x-border) bg-(--x-elevated) text-(--x-text-soft) hover:bg-(--x-hover)'"
               @click="kindFilter = chip.id"
             >{{ chip.label }}</button>
@@ -251,21 +251,21 @@ function onPickerKey(e) {
               <span class="relative block aspect-video overflow-hidden bg-(--x-elevated)">
                 <img :src="item.thumb" :alt="item.name" class="h-full w-full object-cover" loading="lazy">
                 <span v-if="picked.has(item.id)" class="absolute left-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-brand) text-black"><Check :size="15" stroke-width="3" /></span>
-                <span class="absolute bottom-1.5 left-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold text-white">{{ item.type }}</span>
+                <span class="absolute bottom-1.5 left-1.5 rounded-sm bg-black/70 px-1.5 py-0.5 text-(length:--x-text-xs) font-semibold text-white">{{ item.type }}</span>
               </span>
               <span class="block p-2">
-                <span class="block truncate text-[12px] font-semibold text-(--x-text)">{{ item.name }}</span>
-                <span class="mt-0.5 block truncate text-[11px] text-(--x-text-3)">{{ item.project }}</span>
+                <span class="block truncate text-(length:--x-text-xs) font-semibold text-(--x-text)">{{ item.name }}</span>
+                <span class="mt-0.5 block truncate text-(length:--x-text-xs) text-(--x-text-3)">{{ item.project }}</span>
               </span>
             </button>
           </div>
-          <p v-else class="py-14 text-center text-[13px] text-(--x-text-3)">검색 결과가 없어요</p>
+          <p v-else class="py-14 text-center text-(length:--x-text-sm) text-(--x-text-3)">검색 결과가 없어요</p>
         </div>
         <div class="flex items-center gap-2 border-t border-(--x-chip) p-3">
-          <span class="px-1 text-[13px] font-bold text-(--x-text)"><span>{{ picked.size }}</span><span>개 선택됨</span></span>
+          <span class="px-1 text-(length:--x-text-sm) font-bold text-(--x-text)"><span>{{ picked.size }}</span><span>개 선택됨</span></span>
           <span class="flex-1" />
-          <button type="button" class="flex h-11 items-center rounded-xl border border-(--x-border) px-4 text-[13px] font-semibold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false">취소</button>
-          <button type="button" :disabled="!picked.size" class="flex h-11 items-center rounded-xl bg-(--x-brand) px-4 text-[13px] font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40" @click="confirmPick">{{ confirmText }}</button>
+          <button type="button" class="flex h-11 items-center rounded-xl border border-(--x-border) px-4 text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false">취소</button>
+          <button type="button" :disabled="!picked.size" class="flex h-11 items-center rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40 x-btn-primary" @click="confirmPick">{{ confirmText }}</button>
         </div>
       </div>
     </XModal>

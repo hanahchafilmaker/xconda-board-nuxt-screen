@@ -196,7 +196,7 @@ function fullscreen() {
         class="h-11 min-w-0 flex-1 cursor-pointer accent-(--x-brand)"
         @input="seek"
       >
-      <span class="shrink-0 text-[11px] tabular-nums text-white/90">{{ timeLabel }}</span>
+      <span class="shrink-0 text-(length:--x-text-xs) tabular-nums text-white/90">{{ timeLabel }}</span>
       <button
         type="button"
         :aria-label="muted ? '소리 켜기' : '음소거'"

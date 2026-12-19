@@ -105,11 +105,11 @@ function confirmPhone() {
       aria-modal="true"
       aria-label="인증하기"
       class="w-full bg-(--x-card-muted) px-5 pb-6 pt-5 text-(--x-text)"
-      :class="sheet ? 'x-sheet rounded-t-[16px] pt-3' : 'x-modal max-w-[420px] rounded-(--x-radius-lg) border border-(--x-border)'"
+      :class="sheet ? 'x-sheet rounded-t-lg pt-3' : 'x-modal max-w-[420px] rounded-(--x-radius-lg) border border-(--x-border)'"
     >
       <div v-if="sheet" class="x-sheet-handle" aria-hidden="true" />
       <div class="flex items-start gap-3">
-        <strong class="text-[16px]">인증하기</strong>
+        <strong class="text-(length:--x-text-base)">인증하기</strong>
         <span class="flex-1" />
         <button
           type="button"
@@ -122,8 +122,8 @@ function confirmPhone() {
       </div>
 
       <template v-if="step < 3">
-        <p class="mb-0 mt-2 text-[13px] leading-relaxed text-(--x-text-3)">이메일 인증을 마친 뒤 휴대폰 인증까지 마치면 무료 도구 하루 1회 제한이 풀려요.</p>
-        <ol class="mb-0 mt-4 flex list-none gap-2 p-0 text-[12px] font-semibold">
+        <p class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">이메일 인증을 마친 뒤 휴대폰 인증까지 마치면 무료 도구 하루 1회 제한이 풀려요.</p>
+        <ol class="mb-0 mt-4 flex list-none gap-2 p-0 text-(length:--x-text-xs) font-semibold">
           <li
             class="flex-1 rounded-(--x-radius-md) border px-3 py-2 text-center"
             :class="step === 1 ? 'border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3)'"
@@ -139,7 +139,7 @@ function confirmPhone() {
         </ol>
 
         <form v-if="step === 1" class="mt-4" novalidate @submit.prevent="confirmEmail">
-          <label class="flex items-center gap-2 text-[12px] font-semibold text-(--x-text-soft)">
+          <label class="flex items-center gap-2 text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">
             <Mail :size="13" aria-hidden="true" />이메일 주소
           </label>
           <div class="mt-1.5 flex gap-2">
@@ -149,41 +149,41 @@ function confirmPhone() {
               autocomplete="email"
               placeholder="name@example.com"
               aria-label="이메일 주소"
-              class="h-11 min-w-0 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
+              class="h-11 min-w-0 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)"
               @input="error = ''"
             >
             <button
               type="button"
               :disabled="resendLeft > 0"
-              class="h-11 shrink-0 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 text-[13px] font-semibold text-(--x-text) hover:bg-(--x-border) disabled:opacity-50"
+              class="h-11 shrink-0 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:bg-(--x-border) disabled:opacity-50"
               @click="sendEmailCode"
             >
               {{ emailSent ? '재발송' : '인증번호 보내기' }}
             </button>
           </div>
           <template v-if="emailSent">
-            <label class="mt-3.5 block text-[12px] font-semibold text-(--x-text-soft)">인증번호</label>
+            <label class="mt-3.5 block text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">인증번호</label>
             <input
               v-model="emailCode"
               type="text"
               inputmode="numeric"
               autocomplete="one-time-code"
               aria-label="이메일 인증번호"
-              class="mt-1.5 h-11 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
+              class="mt-1.5 h-11 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)"
               @input="error = ''"
             >
           </template>
-          <p v-if="error" role="alert" class="mb-0 mt-2 text-[12px] text-(--x-error-soft)">{{ error }}</p>
+          <p v-if="error" role="alert" class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-error-soft)">{{ error }}</p>
           <button
             type="submit"
-            class="mt-4 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"
+            class="mt-4 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90 x-btn-primary"
           >
             {{ emailSent ? '이메일 인증 확인' : '인증번호 보내기' }}
           </button>
         </form>
 
         <form v-else class="mt-4" novalidate @submit.prevent="confirmPhone">
-          <label class="flex items-center gap-2 text-[12px] font-semibold text-(--x-text-soft)">
+          <label class="flex items-center gap-2 text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">
             <Phone :size="13" aria-hidden="true" />휴대폰 번호
           </label>
           <div class="mt-1.5 flex gap-2">
@@ -193,49 +193,49 @@ function confirmPhone() {
               autocomplete="tel"
               placeholder="010-0000-0000"
               aria-label="휴대폰 번호"
-              class="h-11 min-w-0 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
+              class="h-11 min-w-0 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)"
               @input="error = ''"
             >
             <button
               type="button"
               :disabled="resendLeft > 0"
-              class="h-11 shrink-0 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 text-[13px] font-semibold text-(--x-text) hover:bg-(--x-border) disabled:opacity-50"
+              class="h-11 shrink-0 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:bg-(--x-border) disabled:opacity-50"
               @click="sendPhoneCode"
             >
               {{ phoneSent ? '재발송' : '인증번호 보내기' }}
             </button>
           </div>
           <template v-if="phoneSent">
-            <label class="mt-3.5 block text-[12px] font-semibold text-(--x-text-soft)">인증번호</label>
+            <label class="mt-3.5 block text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">인증번호</label>
             <input
               v-model="phoneCode"
               type="text"
               inputmode="numeric"
               autocomplete="one-time-code"
               aria-label="휴대폰 인증번호"
-              class="mt-1.5 h-11 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-[14px] text-(--x-text) outline-none focus:border-(--x-brand)"
+              class="mt-1.5 h-11 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)"
               @input="error = ''"
             >
           </template>
-          <p v-if="error" role="alert" class="mb-0 mt-2 text-[12px] text-(--x-error-soft)">{{ error }}</p>
+          <p v-if="error" role="alert" class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-error-soft)">{{ error }}</p>
           <button
             type="submit"
-            class="mt-4 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"
+            class="mt-4 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90 x-btn-primary"
           >
             {{ phoneSent ? '휴대폰 인증 확인' : '인증번호 보내기' }}
           </button>
         </form>
 
-        <p class="mb-0 mt-3.5 text-[12px] leading-relaxed text-(--x-text-3)">인증번호는 10분 동안 유효하고, 5회까지 입력할 수 있어요. 재발송은 30초 뒤에 할 수 있어요.<span v-if="resendLeft > 0"> 재발송까지 {{ resendLeft }}초 남았어요.</span></p>
+        <p class="mb-0 mt-3.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">인증번호는 10분 동안 유효하고, 5회까지 입력할 수 있어요. 재발송은 30초 뒤에 할 수 있어요.<span v-if="resendLeft > 0"> 재발송까지 {{ resendLeft }}초 남았어요.</span></p>
       </template>
 
       <div v-else class="mt-4 text-center">
         <CircleCheck :size="40" class="mx-auto text-(--x-brand)" aria-hidden="true" />
-        <p class="mb-0 mt-3 text-[16px] font-bold">인증이 완료됐어요</p>
-        <p class="mb-0 mt-1.5 text-[13px] leading-relaxed text-(--x-text-3)">무료 도구 하루 1회 제한이 풀렸어요. 이제 제한 없이 쓸 수 있어요.</p>
+        <p class="mb-0 mt-3 text-(length:--x-text-base) font-bold">인증이 완료됐어요</p>
+        <p class="mb-0 mt-1.5 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">무료 도구 하루 1회 제한이 풀렸어요. 이제 제한 없이 쓸 수 있어요.</p>
         <button
           type="button"
-          class="mt-5 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-[14px] font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90"
+          class="mt-5 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90 x-btn-primary"
           @click="emit('close')"
         >
           닫기

@@ -38,8 +38,8 @@ watch(plan, (p) => { recommended.value = p ? p.name : 'Enterprise' }, { immediat
     class="text-(--x-text)"
   >
     <div class="flex items-baseline justify-between gap-3">
-      <strong class="text-[14px]">한 달에 만들 영상</strong>
-      <span class="whitespace-nowrap text-[14px]"><strong class="text-[20px] text-(--x-brand)">{{ fmt(seconds) }}</strong> <span class="text-(--x-text-2)">초</span></span>
+      <strong class="text-(length:--x-text-sm)">한 달에 만들 영상</strong>
+      <span class="whitespace-nowrap text-(length:--x-text-sm)"><strong class="text-(length:--x-text-xl) text-(--x-brand)">{{ fmt(seconds) }}</strong> <span class="text-(--x-text-2)">초</span></span>
     </div>
     <USlider
       v-model="seconds"
@@ -51,12 +51,12 @@ watch(plan, (p) => { recommended.value = p ? p.name : 'Enterprise' }, { immediat
       class="mt-3"
       :ui="{ thumb: 'bg-(--x-brand) ring-black/20 shadow-[0_2px_8px_rgba(253,203,29,0.45)] focus-visible:ring-2 focus-visible:ring-(--x-brand)/60' }"
     />
-    <div class="mt-1 flex justify-between text-[12px] text-(--x-text-3)">
+    <div class="mt-1 flex justify-between text-(length:--x-text-xs) text-(--x-text-3)">
       <span>0초</span><span>300초</span>
     </div>
 
     <div class="mt-3 flex items-center gap-2">
-      <span class="shrink-0 text-[13px] text-(--x-text-2)">해상도</span>
+      <span class="shrink-0 text-(length:--x-text-sm) text-(--x-text-2)">해상도</span>
       <div class="flex flex-1 gap-2" role="radiogroup" aria-label="해상도">
         <UButton
           v-for="r in rates"
@@ -67,33 +67,33 @@ watch(plan, (p) => { recommended.value = p ? p.name : 'Enterprise' }, { immediat
           block
           color="neutral"
           variant="outline"
-          class="h-11 min-w-0 flex-1 flex-col gap-0 whitespace-nowrap rounded-(--x-radius-md) px-1 text-[13px] leading-tight"
+          class="h-11 min-w-0 flex-1 flex-col gap-0 whitespace-nowrap rounded-(--x-radius-md) px-1 text-(length:--x-text-sm) leading-tight"
           :class="resolution === r.value ? 'border border-(--x-brand)/60 bg-(--x-brand)/10 font-bold text-(--x-brand) ring-(--x-brand)/60 hover:bg-(--x-brand)/15 active:bg-(--x-brand)/15' : 'bg-(--x-elevated) text-(--x-text-2) ring-(--x-border) hover:bg-(--x-chip) hover:text-(--x-text)'"
           @click="resolution = r.value"
         >
-          {{ r.label }} <span class="text-[12px] font-medium">초당 {{ r.rate }}cr</span>
+          {{ r.label }} <span class="text-(length:--x-text-xs) font-medium">초당 {{ r.rate }}cr</span>
         </UButton>
       </div>
     </div>
 
     <div class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-(--x-border) pt-3.5">
       <div>
-        <p class="text-[12px] text-(--x-text-3)">필요 크레딧</p>
-        <p class="text-[16px] font-bold">{{ fmt(needed) }}<span class="text-[12px] font-normal text-(--x-text-2)"> cr</span></p>
+        <p class="text-(length:--x-text-xs) text-(--x-text-3)">필요 크레딧</p>
+        <p class="text-(length:--x-text-base) font-bold">{{ fmt(needed) }}<span class="text-(length:--x-text-xs) font-normal text-(--x-text-2)"> cr</span></p>
       </div>
       <div>
-        <p class="text-[12px] text-(--x-text-3)">추천 플랜</p>
-        <p class="text-[16px] font-bold text-(--x-brand)">{{ plan ? plan.name : 'Enterprise 상담' }}</p>
+        <p class="text-(length:--x-text-xs) text-(--x-text-3)">추천 플랜</p>
+        <p class="text-(length:--x-text-base) font-bold text-(--x-brand)">{{ plan ? plan.name : 'Enterprise 상담' }}</p>
       </div>
       <div>
-        <p class="text-[12px] text-(--x-text-3)">월 요금</p>
-        <p v-if="plan" class="text-[16px] font-bold">₩{{ fmt(plan.price) }}</p>
-        <p v-else class="text-[16px] font-bold">상담 후 안내</p>
+        <p class="text-(length:--x-text-xs) text-(--x-text-3)">월 요금</p>
+        <p v-if="plan" class="text-(length:--x-text-base) font-bold">₩{{ fmt(plan.price) }}</p>
+        <p v-else class="text-(length:--x-text-base) font-bold">상담 후 안내</p>
       </div>
       <div>
-        <p class="text-[12px] text-(--x-text-3)">남는 크레딧</p>
-        <p v-if="plan" class="text-[16px] font-bold">{{ fmt(leftover) }}<span class="text-[12px] font-normal text-(--x-text-2)"> cr</span></p>
-        <p v-else class="text-[16px] font-bold text-(--x-text-2)">—</p>
+        <p class="text-(length:--x-text-xs) text-(--x-text-3)">남는 크레딧</p>
+        <p v-if="plan" class="text-(length:--x-text-base) font-bold">{{ fmt(leftover) }}<span class="text-(length:--x-text-xs) font-normal text-(--x-text-2)"> cr</span></p>
+        <p v-else class="text-(length:--x-text-base) font-bold text-(--x-text-2)">—</p>
       </div>
     </div>
   </UCard>

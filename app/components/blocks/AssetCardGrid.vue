@@ -23,10 +23,10 @@ withDefaults(defineProps<{
   cardClass: 'gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)',
   contentClass: 'p-3',
   kindClass: 'x-aux',
-  nameClass: 'mt-1 text-[14px] font-medium',
+  nameClass: 'mt-1 text-(length:--x-text-sm) font-medium',
   metaClass: 'mt-1 x-aux',
   actionsClass: 'mt-3 flex flex-row flex-wrap items-center gap-2',
-  actionClass: 'h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-[11px] text-(--x-text)',
+  actionClass: 'h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)',
   pencilClass: 'ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)',
 })
 </script>

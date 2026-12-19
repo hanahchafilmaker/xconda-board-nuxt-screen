@@ -78,7 +78,7 @@ function start() {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: var(--x-space-16, 16px);
   min-height: 44px; max-height: none;
-  padding: var(--x-space-24, 24px) var(--x-space-20, 20px) 52px;
+  padding: var(--x-space-24, 24px) var(--x-space-20, 20px) var(--x-space-48, 48px);
   border: 0; background:
     radial-gradient(120% 140% at 50% 0%, rgba(253, 203, 29, 0.14), transparent 55%),
     var(--x-panel);
@@ -105,16 +105,16 @@ function start() {
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
 }
 .guide-video-track {
-  position: relative; flex: 1; height: 4px; border-radius: 999px;
+  position: relative; flex: 1; height: 4px; border-radius: var(--x-radius-pill);
   background: rgba(255, 255, 255, 0.28);
 }
 .guide-video-fill {
   position: absolute; left: 0; top: 0; bottom: 0; width: 0;
-  border-radius: 999px; background: var(--x-brand);
+  border-radius: var(--x-radius-pill); background: var(--x-brand);
 }
 .guide-video-time {
   color: var(--x-text-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px; font-weight: 700; white-space: nowrap;
+  font-size: var(--x-text-sm); font-weight: 700; white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) { .guide-video * { transition: none !important; } }
 </style>

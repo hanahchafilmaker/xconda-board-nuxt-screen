@@ -96,7 +96,7 @@ function onSearchKeydown(e: KeyboardEvent) {
       <slot :selected="selected">
         <button
           type="button"
-          class="flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-[13px] text-(--x-text-strong) hover:bg-(--x-hover)"
+          class="flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) text-(--x-text-strong) hover:bg-(--x-hover)"
         >
           <span>{{ selected?.label }}</span>
           <ChevronDown :size="14" class="text-(--x-text-2)" />
@@ -119,20 +119,20 @@ function onSearchKeydown(e: KeyboardEvent) {
             type="text"
             placeholder="검색"
             aria-label="검색"
-            class="h-9 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-2.5 text-[13px] text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-[rgba(253,203,29,0.55)]"
+            class="h-9 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-2.5 text-(length:--x-text-sm) text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-[rgba(253,203,29,0.55)]"
             @keydown="onSearchKeydown"
           >
         </div>
         <div
           v-if="searchable && filteredOptions.length === 0"
-          class="px-2.5 py-3 text-center text-[13px] text-(--x-text-3)"
+          class="px-2.5 py-3 text-center text-(length:--x-text-sm) text-(--x-text-3)"
         >
           검색 결과가 없어요
         </div>
         <DropdownMenuItem
           v-for="opt in filteredOptions"
           :key="opt.value"
-          class="flex min-h-[36px] cursor-pointer items-center gap-2 break-keep rounded-(--x-radius-md) px-3 py-2 text-left text-[13px] outline-none transition-colors data-[highlighted]:bg-(--x-hover) active:bg-(--x-border)"
+          class="flex min-h-[36px] cursor-pointer items-center gap-2 break-keep rounded-(--x-radius-md) px-3 py-2 text-left text-(length:--x-text-sm) outline-none transition-colors data-[highlighted]:bg-(--x-hover) active:bg-(--x-border)"
           :class="opt.value === modelValue ? 'font-bold text-(--x-brand)' : 'text-(--x-text)'"
           @select="emit('update:modelValue', opt.value)"
         >
@@ -144,10 +144,10 @@ function onSearchKeydown(e: KeyboardEvent) {
               <span class="min-w-0 truncate whitespace-nowrap">{{ opt.label }}</span>
               <XChip
                 v-if="opt.badge"
-                class="px-1.5 py-px text-[11px] font-normal text-(--x-text-2)"
+                class="px-1.5 py-px text-(length:--x-text-xs) font-normal text-(--x-text-2)"
               >{{ opt.badge }}</XChip>
             </span>
-            <span v-if="opt.desc" class="mt-0.5 block break-keep text-[11px] font-normal text-(--x-text-3)">{{ opt.desc }}</span>
+            <span v-if="opt.desc" class="mt-0.5 block break-keep text-(length:--x-text-xs) font-normal text-(--x-text-3)">{{ opt.desc }}</span>
           </span>
         </DropdownMenuItem>
       </DropdownMenuContent>

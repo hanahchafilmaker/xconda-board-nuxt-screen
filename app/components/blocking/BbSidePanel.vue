@@ -11,12 +11,12 @@ const props = defineProps({
 })
 const s = props.s
 const ctl = props.device === 'mo' ? 'h-11' : 'h-8'
-const chip = 'rounded-md border px-2 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'
+const chip = 'rounded-md border px-2 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'
 const chipOn = 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)'
 const chipOff = 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)'
-const sel = 'w-full rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-[12px] text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'
-const inp = 'w-full rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-[12px] text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)'
-const lab = 'm-0 text-[12px] font-semibold text-(--x-text-3)'
+const sel = 'w-full rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-(length:--x-text-xs) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'
+const inp = 'w-full rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-(length:--x-text-xs) text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)'
+const lab = 'm-0 text-(length:--x-text-xs) font-semibold text-(--x-text-3)'
 
 const sections = [
   { key: 'shoot', title: '✦ 촬영', icon: Camera },
@@ -86,17 +86,17 @@ function onChange(e) {
 </script>
 
 <template>
-  <div class="flex flex-col text-[12px]" @click="onClick" @change="onChange">
+  <div class="flex flex-col text-(length:--x-text-xs)" @click="onClick" @change="onChange">
     <section v-for="sec in sections" :key="sec.key" class="border-b border-(--x-border)">
-      <button type="button" class="flex w-full items-center gap-2 px-3 text-[13px] font-bold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-9'" :aria-expanded="s.openSec[sec.key]" data-act="sec" :data-val="sec.key">
+      <button type="button" class="flex w-full items-center gap-2 px-3 text-(length:--x-text-sm) font-bold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-9'" :aria-expanded="s.openSec[sec.key]" data-act="sec" :data-val="sec.key">
         <component :is="sec.icon" :size="14" class="text-(--x-brand)" />{{ sec.title }}
         <ChevronDown :size="14" class="ml-auto text-(--x-text-3) transition-transform" :class="s.openSec[sec.key] ? '' : '-rotate-90'" />
       </button>
 
       <!-- ✦ 촬영 -->
       <div v-if="sec.key === 'shoot' && s.openSec.shoot" class="px-3 pb-3">
-        <div class="flex rounded-md border border-(--x-border) bg-(--x-card-muted) p-0.5" role="tablist" aria-label="촬영 탭">
-          <button v-for="t in [{ v: 'camera', label: '카메라' }, { v: 'lens', label: '렌즈 · 컷 무빙' }]" :key="t.v" type="button" role="tab" :aria-selected="s.shootTab === t.v" class="flex-1 rounded px-2 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.shootTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="shoot-tab" :data-val="t.v">{{ t.label }}</button>
+        <div class="flex rounded-lg border border-(--x-border) bg-(--x-card-muted) p-0.5" role="tablist" aria-label="촬영 탭">
+          <button v-for="t in [{ v: 'camera', label: '카메라' }, { v: 'lens', label: '렌즈 · 컷 무빙' }]" :key="t.v" type="button" role="tab" :aria-selected="s.shootTab === t.v" class="flex-1 rounded-sm px-3 text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.shootTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="shoot-tab" :data-val="t.v">{{ t.label }}</button>
         </div>
         <template v-if="s.shootTab === 'camera'">
           <p :class="lab" class="mt-2.5">카메라 슬롯</p>
@@ -164,13 +164,13 @@ function onChange(e) {
 
       <!-- 목록 · 검증 -->
       <div v-else-if="sec.key === 'list' && s.openSec.list" class="px-3 pb-3">
-        <div class="flex rounded-md border border-(--x-border) bg-(--x-card-muted) p-0.5" role="tablist" aria-label="목록 탭">
-          <button v-for="t in [{ v: 'objects', label: '오브젝트' }, { v: 'verify', label: '검증' }, { v: 'raw', label: '원문' }]" :key="t.v" type="button" role="tab" :aria-selected="s.listTab === t.v" class="flex-1 rounded px-2 text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.listTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="list-tab" :data-val="t.v">{{ t.label }}</button>
+        <div class="flex rounded-lg border border-(--x-border) bg-(--x-card-muted) p-0.5" role="tablist" aria-label="목록 탭">
+          <button v-for="t in [{ v: 'objects', label: '오브젝트' }, { v: 'verify', label: '검증' }, { v: 'raw', label: '원문' }]" :key="t.v" type="button" role="tab" :aria-selected="s.listTab === t.v" class="flex-1 rounded-sm px-3 text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.listTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="list-tab" :data-val="t.v">{{ t.label }}</button>
         </div>
         <div v-if="s.listTab === 'objects'" class="mt-2">
           <template v-for="g in tree" :key="g.group">
             <p class="m-0 mt-2 font-bold text-(--x-text-3) first:mt-0">{{ g.group }}</p>
-            <button v-for="item in g.items" :key="item.name" type="button" class="flex w-full items-center gap-2 rounded-md px-2 text-left text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.selected.name === item.name ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="select" :data-val="`${item.type}:${item.name}`">
+            <button v-for="item in g.items" :key="item.name" type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.selected.name === item.name ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="select" :data-val="`${item.type}:${item.name}`">
               <span aria-hidden="true" class="text-(--x-text-3)">└</span>{{ item.name }}
             </button>
           </template>
@@ -182,12 +182,12 @@ function onChange(e) {
             <span class="min-w-0"><strong class="font-semibold text-(--x-text)">{{ r.label }}</strong><span class="block leading-snug text-(--x-text-3)">{{ r.desc }}</span></span>
           </li>
         </ul>
-        <pre v-else class="m-0 mt-2 overflow-x-auto rounded-md border border-(--x-border) bg-(--x-card-muted) p-2.5 font-mono text-[12px] leading-relaxed text-(--x-text-soft)" aria-label="원문">{{ `{\n  "scene": "${s.sceneInput || '사무실, 낮'}",\n  "shot": "${s.shotInput || '미디엄 투샷'}",\n  "camera": ${s.camera},\n  "lens": "${s.lens}",\n  "move": "${s.move}"\n}` }}</pre>
+        <pre v-else class="m-0 mt-2 overflow-x-auto rounded-md border border-(--x-border) bg-(--x-card-muted) p-2.5 font-mono text-(length:--x-text-xs) leading-relaxed text-(--x-text-soft)" aria-label="원문">{{ `{\n  "scene": "${s.sceneInput || '사무실, 낮'}",\n  "shot": "${s.shotInput || '미디엄 투샷'}",\n  "camera": ${s.camera},\n  "lens": "${s.lens}",\n  "move": "${s.move}"\n}` }}</pre>
       </div>
     </section>
     <!-- ④에서 ⑤ 내보내기 서랍으로 -->
     <div class="p-3">
-      <button type="button" class="w-full rounded-full bg-(--x-brand) text-[13px] font-bold text-(--x-on-brand) shadow-[var(--x-shadow-pop)] hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-9'" data-act="next-export">다음 →</button>
+      <button type="button" class="w-full rounded-full bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) shadow-[var(--x-shadow-pop)] hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-9'" data-act="next-export">다음 →</button>
     </div>
   </div>
 </template>

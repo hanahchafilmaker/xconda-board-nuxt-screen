@@ -19,7 +19,7 @@ withDefaults(defineProps<{
   gridClass: 'grid grid-cols-3 gap-5',
   cardClass: 'gap-0 py-0 border-(--x-border) bg-(--x-card) text-(--x-text)',
   contentClass: 'p-3',
-  titleClass: 'text-[14px] font-bold text-(--x-text-strong)',
+  titleClass: 'text-(length:--x-text-sm) font-bold text-(--x-text-strong)',
   descriptionClass: 'mt-1 italic x-aux',
 })
 </script>
