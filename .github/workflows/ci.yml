@@ -60,6 +60,10 @@ jobs:
       - name: 접근성 검사 (axe-core)
         run: npm run axe
 
+      # 화면 제목 위치·크기 규칙 (doc/ui-layout-guide.md): 47개 화면 × PC·모바일을 실제로 잰다.
+      - name: 화면 위치 검사
+        run: npm run check:layout
+
       # Playwright 기준선은 있다: visual-tests/baseline-pages/ 35장
       # (pc 12·ta 12·mo 11, 스펙 기대 수와 일치). 다만 기준선 생성
       # (2026-12-13) 이후 UI가 바뀌어 지금은 stale하다 — 2026-12-14

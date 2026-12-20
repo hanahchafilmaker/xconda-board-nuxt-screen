@@ -247,19 +247,21 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
       <span class="flex-1" />
     </XHeader>
 
-    <main class="min-h-0 flex-1 overflow-y-auto" :class="isPc ? 'px-10 py-10' : isTa ? 'px-6 py-8' : 'px-4 py-5'">
-      <div class="app-layout" :class="isPc ? 'mx-auto grid w-full max-w-[1008px] grid-cols-[minmax(0,1fr)] items-start gap-5' : 'mx-auto w-full max-w-[680px]'">
+    <main class="min-h-0 flex-1 overflow-y-auto">
+      <div class="app-layout x-page" :class="isPc ? 'grid grid-cols-[minmax(0,1fr)] items-start gap-5' : ''">
         <!-- 본문 열 -->
         <div class="min-w-0">
-          <p class="x-eyebrow m-0 flex items-center gap-2">
-            <Building2 :size="14" aria-hidden="true" />
-            <span>Enterprise · 워크스페이스</span>
-          </p>
-          <h1 class="x-h1 m-0 mt-2">워크스페이스 이용 신청</h1>
-          <p class="x-subtitle m-0 mt-2">
-            팀과 함께 쓸 워크스페이스를 신청해 주세요. 신청 내용을 심사한 뒤 담당자 이메일로 결과를 안내해 드려요.
-          </p>
-          <div class="mt-4 flex items-start gap-2.5 rounded-(--x-radius-lg) border border-[rgba(253,203,29,0.4)] bg-(--x-brand)/[0.07] px-4 py-3.5" role="note">
+          <div class="x-page-head">
+            <p class="x-eyebrow flex items-center gap-2">
+              <Building2 :size="14" aria-hidden="true" />
+              <span>Enterprise · 워크스페이스</span>
+            </p>
+            <h1 class="x-h1">워크스페이스 이용 신청</h1>
+            <p class="x-subtitle">
+              팀과 함께 쓸 워크스페이스를 신청해 주세요. 신청 내용을 심사한 뒤 담당자 이메일로 결과를 안내해 드려요.
+            </p>
+          </div>
+          <div class="flex items-start gap-2.5 rounded-(--x-radius-lg) border border-[rgba(253,203,29,0.4)] bg-(--x-brand)/[0.07] px-4 py-3.5" role="note">
             <ShieldCheck :size="18" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
             <p class="m-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text)">
               조직 워크스페이스 신청 화면이에요(Enterprise 포함). 신청만으로 워크스페이스가 바로 열리지는 않아요. 심사에서 승인된 뒤에 워크스페이스를 열어 드려요. <span>조직 결제는 준비 중이라 지금은 결제 없이 신청할 수 있어요.</span>

@@ -402,6 +402,11 @@
   --x-page-pad-pc: 24px;
   --x-page-pad-ta: 20px;
   --x-page-pad-mo: 20px;
+  /* 화면 위치 규칙 (2026-12-20, doc/ui-layout-guide.md): 일반 페이지 = 가운데 1120 틀, 좌우 40, 제목 위 48.
+     작업 도구 화면 = 왼쪽 24, 위 24. 모바일(≤767) = 좌우 16, 위 24. */
+  --x-page-max: 1120px; --x-page-gutter: 40px; --x-page-top: 48px;
+  --x-tool-gutter: 24px; --x-tool-top: 24px;
+  --x-page-gutter-mo: 16px; --x-page-top-mo: 24px;
   --x-card-pad: 20px;
   --x-card-pad-lg: 24px;
   /* 로고 크기 정본 (2026-12-16 Cha "로고 크기 통일"): 전 화면 104×22 하나.
@@ -452,6 +457,21 @@
   .x-section-head { display: flex; align-items: baseline; gap:12px; }
   .x-section-head > :last-child:not(:first-child) { margin-left:auto; }
 
+  /* 화면 틀: 제목 위치를 정하는 유일한 클래스. 화면 머리말(눈썹·제목·부제)은 이 틀의 첫 자식으로 둔다.
+     셸(/service)의 main 여백 규칙보다 우선해야 해서 !important. */
+  .x-page { box-sizing: border-box !important; width: 100% !important; max-width: calc(var(--x-page-max) + 2 * var(--x-page-gutter)) !important; margin-left: auto !important; margin-right: auto !important; padding: var(--x-page-top) var(--x-page-gutter) 64px !important; }
+  .x-page-side { box-sizing: border-box !important; min-width: 0; padding: var(--x-page-top) var(--x-page-gutter) 64px !important; } /* 사이드바 옆 본문 */
+  /* 틀을 감싼 스크롤 영역의 여백은 비운다 (위치는 틀 하나가 정한다) */
+  :where(main, div):has(> .x-page, > .x-page-side) { padding: 0 !important; }
+  /* 화면 머리말 묶음: 눈썹→제목 8, 제목→부제 8, 머리말→본문 32 */
+  .x-page-head { margin: 0 0 32px !important; }
+  .x-page-head > * { margin: 0 !important; }
+  .x-page-head > * + * { margin-top: 8px !important; }
+  .x-page-tool { box-sizing: border-box !important; padding: var(--x-tool-top) var(--x-tool-gutter) !important; } /* 작업 도구 화면 머리말 */
+  @media (max-width: 767px) {
+    .x-page, .x-page-side { padding: var(--x-page-top-mo) var(--x-page-gutter-mo) 48px !important; }
+    .x-page-tool { padding: var(--x-page-top-mo) var(--x-page-gutter-mo) !important; }
+  }
   .x-page-pc { padding-left:var(--x-page-pad-pc); padding-right:var(--x-page-pad-pc); }
   .x-page-ta { padding-left:var(--x-page-pad-ta); padding-right:var(--x-page-pad-ta); }
   .x-page-mo { padding-left:var(--x-page-pad-mo); padding-right:var(--x-page-pad-mo); }

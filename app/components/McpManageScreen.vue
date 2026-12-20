@@ -212,14 +212,16 @@ const connectSteps = [
     <div class="mcp-body">
     <McpSidebar v-if="device === 'pc'" />
     <main class="mcp-scroll" :class="`dev-${device}`">
-      <div class="wrap">
-        <p class="breadcrumb"><a :href="href(3)">홈</a><span aria-hidden="true">/</span><span aria-current="page">MCP 연결</span></p>
-        <div class="title-row">
-          <h1 class="x-h1">MCP 연결</h1><span class="beta-badge">베타</span>
-          <span class="title-spacer" />
-          <a class="intro-link" :href="href(43)">MCP 소개 보기</a>
+      <div class="wrap x-page">
+        <div class="x-page-head">
+          <p class="breadcrumb x-eyebrow"><a :href="href(3)">홈</a><span aria-hidden="true">/</span><span aria-current="page">MCP 연결</span></p>
+          <div class="title-row">
+            <h1 class="x-h1">MCP 연결</h1><span class="beta-badge">베타</span>
+            <span class="title-spacer" />
+            <a class="intro-link" :href="href(43)">MCP 소개 보기</a>
+          </div>
+          <p class="x-subtitle lead-claude"><ClaudeLogo :size="18" /><span>Claude에서 Xconda 사용 · 연결 상태와 사용량 관리</span></p>
         </div>
-        <p class="lead lead-claude"><ClaudeLogo :size="18" /><span>Claude에서 Xconda 사용 · 연결 상태와 사용량 관리</span></p>
 
         <div class="tabs" role="tablist" aria-label="MCP 연결 관리 탭" @keydown="onTabKeydown">
           <button
@@ -478,11 +480,8 @@ const connectSteps = [
 .mcp-root { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .mcp-body { display: flex; flex: 1; min-height: 0; }
 .mcp-scroll { flex: 1; min-width: 0; overflow-y: auto; overflow-x: hidden; background: var(--x-bg); color: var(--x-text); }
-.wrap { max-width: 1200px; margin: 0 auto; padding: var(--x-space-16) var(--x-space-40) var(--x-space-40); }
-.dev-ta .wrap { padding: var(--x-space-32) 32px 56px; }
-.dev-mo .wrap { padding: var(--x-space-24) var(--x-page-pad-mo) 48px; }
 .breadcrumb { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--x-text-dim); font-size: var(--x-text-xs); }
-.breadcrumb a { display: inline-flex; align-items: center; min-height: 32px; color: var(--x-text-2); text-decoration: none; border-radius: var(--x-radius-md); }
+.breadcrumb a { display: inline-flex; align-items: center; color: var(--x-text-2); text-decoration: none; border-radius: var(--x-radius-md); }
 .breadcrumb a:hover { color: var(--x-white); text-decoration: underline; }
 .title-row { display: flex; align-items: center; gap: 10px; }
 .title-spacer { flex: 1; }
@@ -493,7 +492,7 @@ h1 { font-size: var(--x-text-2xl); font-weight: 900; letter-spacing: -0.015em; m
 .dev-mo h1 { font-size: var(--x-text-xl); }
 h2 { font-size: var(--x-text-xl); font-weight: 900; margin: 6px 0 0; }
 .lead { margin: 8px 0 0; color: var(--x-text-2); font-size: var(--x-text-sm); }
-.tabs { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.tabs { display: flex; align-items: center; gap: 8px; margin-top: 0; }
 .tab-btn {
   box-sizing: border-box; flex: 1; height: 44px; min-height: 44px; padding: 0 16px; border: 1px solid var(--x-border); border-radius: var(--x-radius-pill);
   background: var(--x-card-muted); color: var(--x-text-2); font-size: var(--x-text-sm); line-height: 20px; font-weight: 800; cursor: pointer; white-space: nowrap;

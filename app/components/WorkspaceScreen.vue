@@ -380,20 +380,19 @@ watch(previewRole, (value) => {
       <main
         ref="mainRef"
         class="min-h-0 flex-1 overflow-y-auto"
-        :class="isPc ? 'x-page-pc py-8' : isMo ? 'x-page-mo py-6' : 'x-page-ta py-8'"
       >
-        <div class="mx-auto w-full" :class="isPc ? 'max-w-[1120px]' : ''">
-          <!-- 제목 + 권한 미리보기 -->
-          <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-            <div class="min-w-0">
-              <p class="x-eyebrow m-0 inline-flex items-center gap-1.5">
+        <div class="x-page">
+          <!-- 제목 + 권한 미리보기 (머리말 오른쪽에 묶음 전환) -->
+          <div class="mb-8 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+            <div class="x-page-head mb-0! min-w-0">
+              <p class="x-eyebrow inline-flex items-center gap-1.5">
                 <Building2 :size="13" class="text-(--x-brand)" aria-hidden="true" />
                 큐브베리 스튜디오
                 <span class="text-(--x-text-3)">·</span>
                 <span class="text-(--x-brand)">{{ plan.label }}</span>
               </p>
-              <h1 class="m-0 mt-2.5 x-h1">워크스페이스</h1>
-              <p class="x-subtitle m-0 mt-1.5">구성원 · 초대 · 프로젝트 예산 관리</p>
+              <h1 class="x-h1">워크스페이스</h1>
+              <p class="x-subtitle">구성원 · 초대 · 프로젝트 예산 관리</p>
             </div>
             <SegmentControl v-model="group" tone="neutral" size="sm" :class="isMo ? 'w-full' : 'w-[208px] shrink-0'" aria-label="워크스페이스 묶음" :options="groupOptions" />
           </div>

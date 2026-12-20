@@ -1044,11 +1044,13 @@ watch(videoModel, (id, prevId) => {
     <XButton as="a" :href="cfg.selfHref" variant="ghost" class="h-10 font-medium text-(--x-text) hover:bg-white/[0.06] w-full justify-start text-(length:--x-text-sm) border">« 메뉴 접기</XButton>
     </div>
   </aside>
-    <main class="flex min-w-0 flex-1 flex-col overflow-hidden px-6 pt-6">
-      <p class="x-eyebrow">영상 / 영상 생성</p>
-      <h1 class="x-h1 mt-2">영상 생성</h1>
+    <main class="x-page-tool flex min-w-0 flex-1 flex-col overflow-hidden">
+      <div class="x-page-head mb-0!">
+        <p class="x-eyebrow">영상 / 영상 생성</p>
+        <h1 class="x-h1">영상 생성</h1>
+      </div>
       <!-- 크레딧 부족은 첫 화면 맨 위에서 바로 알린다 (UX F4 2026-12-20) -->
-      <div v-if="state === 'credit-short'" role="alert" class="x-short-banner mt-3">
+      <div v-if="state === 'credit-short'" role="alert" class="x-short-banner mt-4">
         <p class="min-w-0 flex-1 text-(length:--x-text-sm) text-(--x-text)">1080p 최종에 608 크레딧이 부족해요</p>
         <XButton as="a" :href="device === 'ta' ? '#screen-ta-20' : '#screen-20'" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">크레딧 구매</XButton>
       </div>

@@ -1667,7 +1667,7 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', spec.title)
   el.innerHTML = `<div class="service-shell-screen-inner service-uiux-inner">
     <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
-    <h2>${spec.title}</h2><p class="service-shell-screen-desc">${spec.desc}</p>
+    <h2 class="x-h1">${spec.title}</h2><p class="service-shell-screen-desc x-subtitle">${spec.desc}</p>
     ${spec.tabs.length > 1 ? `<div class="service-uiux-tabs" role="tablist">${spec.tabs.map(([label], i) => `<button type="button" role="tab" aria-selected="${i === tab}" class="${i === tab ? 'is-on' : ''}" data-uiux-tab="${i}">${label}</button>`).join('')}</div>` : ''}
     <div class="service-uiux-body">${spec.tabs[tab]?.[1] ?? ''}</div></div>`
   // 인증하기는 개인 지갑 화면에만, 인증 완료 후에는 숨긴다 (Cha 2026-12-19)
@@ -1719,8 +1719,11 @@ function uiuxActionBar(screen: HTMLElement, items: [string, UiuxKind, number?][]
   })
   const main = screen.querySelector('main') || screen
   if (place === 'top') {
+    // 화면 머리말(.x-page-head) 아래에 둔다 — 제목 위치가 화면마다 같게 (2026-12-20)
+    const pageHead = screen.querySelector('.x-page-head')
     const header = screen.querySelector('.service-common-header, header')
-    if (header && main.contains(header)) header.after(bar); else main.prepend(bar)
+    if (pageHead) pageHead.after(bar)
+    else if (header && main.contains(header)) header.after(bar); else main.prepend(bar)
     return
   }
   bar.classList.add('is-result')
@@ -1828,15 +1831,15 @@ function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
   el.innerHTML = kind === 'qna' ? `
     <div class="service-shell-screen-inner">
       <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
-      <h2>Q&A</h2>
-      <p class="service-shell-screen-desc">허브(hub.xconda.ai) Q&A에서 가져온 질문이에요. 답을 못 찾으면 상담 신청으로 이어져요.</p>
+      <h2 class="x-h1">Q&A</h2>
+      <p class="service-shell-screen-desc x-subtitle">허브(hub.xconda.ai) Q&A에서 가져온 질문이에요. 답을 못 찾으면 상담 신청으로 이어져요.</p>
       ${qa.map(([q, a]) => `<details class="service-qna-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}
       <a class="service-shell-screen-cta" href="${prefix}46">상담 신청하기</a>
     </div>` : `
     <div class="service-shell-screen-inner">
       <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
-      <h2>체험 선택</h2>
-      <p class="service-shell-screen-desc">가입 없이 먼저 눌러 볼 수 있어요. 로그인해도 고른 체험이 이어져요.</p>
+      <h2 class="x-h1">체험 선택</h2>
+      <p class="service-shell-screen-desc x-subtitle">가입 없이 먼저 눌러 볼 수 있어요. 로그인해도 고른 체험이 이어져요.</p>
       <div class="service-trial-grid">
         <a class="service-trial-card" href="${prefix}41"><strong>Flex Board 체험</strong><span>대본을 컷으로 나누고 컷마다 그림을 고쳐요</span></a>
         <a class="service-trial-card" href="${prefix}42"><strong>Blocking Board 체험</strong><span>인물 위치와 카메라를 3D로 먼저 잡아요</span></a>
@@ -1861,8 +1864,11 @@ function ensureOrgBillingNotice(screen: HTMLElement) {
   const banner = document.createElement('p')
   banner.className = 'service-org-billing-notice'
   banner.textContent = '조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요.'
+  // 화면 머리말 아래에 둔다 — 제목 위치는 모든 화면이 같다 (doc/ui-layout-guide.md)
+  const pageHead = screen.querySelector('.x-page-head')
   const hdr = screen.querySelector('header')
-  if (hdr) hdr.after(banner); else main.prepend(banner)
+  if (pageHead) pageHead.after(banner)
+  else if (hdr) hdr.after(banner); else main.prepend(banner)
   screen.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
     const label = normalizeKey(el.textContent || '')
     if (/조직.*(결제|구독|시작하기)/.test(label)) {
@@ -1878,7 +1884,7 @@ function ensureDeductionLine(screen: HTMLElement) {
   // 도구 패널 안에는 같은 안내(.service-op-quote)가 이미 있어 중복으로 넣지 않는다.
   screen.querySelectorAll('.service-op-tool .service-deduction-line').forEach(el => el.remove())
   if (screen.querySelector('.service-deduction-line')) return
-  if ([18, 19, 22, 47].includes(screenN.value)) return // 프로젝트 탭(생성 기록)에 붙으면 탭이 눌린다. 47 어드민은 '생성 오류 알림' 메뉴가 생성 버튼으로 오인된다
+  if ([18, 19, 22, 31, 32, 33, 47].includes(screenN.value)) return // 프로젝트(18·19·31~33)의 '생성 기록' 탭에 붙으면 탭이 눌린다. 47 어드민은 '생성 오류 알림' 메뉴가 생성 버튼으로 오인된다
   const btn = [...screen.querySelectorAll<HTMLElement>('a, button')]
     .find(el => !el.closest('.x-scrim, .service-op-tool') && el.getAttribute('role') !== 'tab' && /^(생성|영상 만들기|장면 만들기)/.test(normalizeKey(el.textContent || '')))
   if (!btn || !btn.parentElement) return

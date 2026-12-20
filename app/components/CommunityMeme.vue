@@ -101,15 +101,15 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
 </script>
 
 <template>
-  <div>
-    <div class="flex flex-wrap items-center gap-3">
-      <h1 class="x-h1 m-0">커뮤니티</h1>
-      <XChip class="bg-white/[0.03] px-2.5 py-1 text-(length:--x-text-xs) text-(--x-text-3)">밈 프롬프트 · 에셋</XChip>
+  <div class="x-page">
+    <div class="x-page-head">
+      <p class="x-eyebrow">밈 프롬프트 · 에셋</p>
+      <h1 class="x-h1">커뮤니티</h1>
+      <p class="x-subtitle">밈 프롬프트나 에셋을 눌러 보고, 영상 만들기를 누르면 비디오 제너레이터로 이동해요.</p>
     </div>
-    <p class="x-subtitle mt-1">밈 프롬프트나 에셋을 눌러 보고, 영상 만들기를 누르면 비디오 제너레이터로 이동해요.</p>
 
     <!-- 에셋 탭: 오른쪽 밈 패널 없이 전체 폭 (Cha 2026-12-17) -->
-    <div :class="tab === 'asset' || mo ? 'mt-4' : 'mt-5 grid grid-cols-[1fr_380px] items-start gap-5'">
+    <div :class="tab === 'asset' || mo ? '' : 'grid grid-cols-[1fr_380px] items-start gap-5'">
       <div class="min-w-0">
         <div class="flex gap-2" role="tablist" aria-label="커뮤니티 둘러보기">
           <button type="button" role="tab" :aria-selected="tab === 'meme'" :class="[chip, tab === 'meme' ? chipOn : chipOff]" @click="tab = 'meme'">밈 프롬프트</button>
