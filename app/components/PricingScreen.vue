@@ -141,13 +141,6 @@ function onFaqClick(e) {
       <div class="w-full shrink-0 x-table rounded-xl border border-(--x-border) bg-(--x-card) p-5"><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) pb-2"><span></span><span>개인 구독<br><span class="text-(--x-text-3)">워크스페이스 없음</span></span><span>조직 구독<br><span class="text-(--x-text-3)">연간 계약 · 연 1회 일시불</span></span><span>Enterprise<br><span class="text-(--x-text-3)">신청 후 심사</span></span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>워크스페이스 인원(본인 포함)</span><span>—</span><span>Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</span><span>무제한</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>멤버 초대</span><span>✕</span><span>Plus 이상</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>조직 프로젝트별 크레딧 배분·회수</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>조직 프로젝트 예산 요청·승인</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>내 크레딧을 워크스페이스로 옮기기</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>만료 예정 크레딧 확인·7일 전 알림</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>크레딧 추가 요청</span><span>✕</span><span>✕</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>크레딧 기한</span><span>다음 결제일에 사라짐</span><span>지급일부터 1년</span><span>별도 협의</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>가격</span><span>₩9,900 / 월부터</span><span>플랜별 월 요금 × 12 / 년(연 1회 일시불)</span><span>별도 협의</span></div></div>
       <p class="w-full leading-relaxed x-aux">신청 후 심사해 안내해요.</p>
       <XButton as="a" href="#screen-46" class="h-11 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">이용 신청</XButton>
-      <div class="flex flex-wrap items-center gap-2"><h2 class="x-h2 mt-8 shrink-0">기능별 단가</h2></div>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">Seedance 영상 길이별 차감 크레딧이에요.</p></div>
-      <XCard class="w-full shrink-0 gap-2 p-5"><div class="flex flex-wrap items-center gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">해상도</span><span class="text-(length:--x-text-xs) leading-relaxed">1초</span><span class="text-(length:--x-text-xs) leading-relaxed">5초</span><span class="text-(length:--x-text-xs) leading-relaxed">10초</span><span class="text-(length:--x-text-xs) leading-relaxed">15초</span><span class="text-(length:--x-text-xs) leading-relaxed">영상 레퍼런스 입력 시 1초</span></div>
-      <div class="flex flex-wrap items-center gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">480p</span><span class="text-(length:--x-text-xs) leading-relaxed">41</span><span class="text-(length:--x-text-xs) leading-relaxed">205</span><span class="text-(length:--x-text-xs) leading-relaxed">410</span><span class="text-(length:--x-text-xs) leading-relaxed">615</span><span class="text-(length:--x-text-xs) leading-relaxed">24</span></div>
-      <div class="flex flex-wrap items-center gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">720p</span><span class="text-(length:--x-text-xs) leading-relaxed">92</span><span class="text-(length:--x-text-xs) leading-relaxed">460</span><span class="text-(length:--x-text-xs) leading-relaxed">920</span><span class="text-(length:--x-text-xs) leading-relaxed">1,380</span><span class="text-(length:--x-text-xs) leading-relaxed">55</span></div>
-      <div class="flex flex-wrap items-center gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">1080p</span><span class="text-(length:--x-text-xs) leading-relaxed">226</span><span class="text-(length:--x-text-xs) leading-relaxed">1,130</span><span class="text-(length:--x-text-xs) leading-relaxed">2,260</span><span class="text-(length:--x-text-xs) leading-relaxed">3,390</span><span class="text-(length:--x-text-xs) leading-relaxed">135</span></div></XCard>
-      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">영상 레퍼런스 할인 단가 적용</p>
       <div class="flex flex-wrap items-center gap-2"><h2 class="x-h2 mt-8 shrink-0">자주 묻는 것</h2></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) font-semibold text-(--x-text-strong)">▼ 남은 크레딧은 다음 달로 넘어가나요?</p></div>
       <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩은 구매일로부터 1년 동안 쓸 수 있고, 조직 구독 크레딧은 지급일부터 1년 동안 이월돼요.</p>
@@ -354,31 +347,6 @@ function onFaqClick(e) {
         </div>
       </XCard>
       <p class="w-full break-keep text-(length:--x-text-xs) text-(--x-text-3)">신청 후 심사해 안내해요.</p>
-      <h2 class="pt-6 text-(length:--x-text-sm) font-medium leading-[26px] text-(--x-text)">기능별 단가</h2>
-      <p class="text-xs text-(--x-text-3)">Seedance 영상 길이별 차감 크레딧이에요.</p>
-      <XCard class="gap-0 p-0">
-<div class="grid grid-cols-[165.1px_132.9px_132.9px_134.8px_134.8px_417.4px] border-b border-(--x-border) pb-3 pt-2">
-          <p class="pl-4 text-(length:--x-text-xs) text-(--x-text-3)">해상도</p>
-          <p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text-3)">1초</p>
-          <p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text-3)">5초</p>
-          <p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text-3)">10초</p>
-          <p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text-3)">15초</p>
-          <p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text-3)">영상 레퍼런스 입력 시 1초</p>
-        </div>
-<div class="grid grid-cols-[165.1px_132.9px_132.9px_134.8px_134.8px_417.4px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">480p</p>
-          <p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">41</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">205</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">410</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">615</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">24</p>
-        </div>
-<div class="grid grid-cols-[165.1px_132.9px_132.9px_134.8px_134.8px_417.4px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">720p</p>
-          <p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">92</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">460</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">920</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">1,380</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">55</p>
-        </div>
-<div class="grid grid-cols-[165.1px_132.9px_132.9px_134.8px_134.8px_417.4px] border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">1080p</p>
-          <p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">226</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">1,130</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">2,260</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">3,390</p><p class="pr-4 text-right text-(length:--x-text-xs) text-(--x-text)">135</p>
-        </div>
-      </XCard>
-      <p class="w-full break-keep text-(length:--x-text-sm) text-(--x-text-3)">영상 레퍼런스 할인 단가 적용</p>
       <h2 class="pt-6 text-sm font-medium leading-[26px] text-(--x-text)">자주 묻는 것</h2>
       <div class="flex w-[760px] flex-col gap-2 pb-4 pt-3" @click="onFaqClick">
 <div class="pb-3 pt-3">
@@ -608,31 +576,6 @@ function onFaqClick(e) {
         </div>
       </XCard>
       <p class="text-(length:--x-text-xs) text-(--x-text-3)">신청 후 심사해 안내해요.</p>
-      <h2 class="mt-6 text-(length:--x-text-sm) font-medium text-(--x-text)">기능별 단가</h2>
-      <p class="mt-3 text-xs text-(--x-text-3)">Seedance 영상 길이별 차감 크레딧이에요.</p>
-      <XCard class="gap-0 p-0">
-<div class="grid grid-cols-[165px_133px_133px_135px_135px_417px] gap-0 border-b border-(--x-border) py-2">
-          <p class="text-(length:--x-text-xs) text-(--x-text-3)">해상도</p>
-          <p class="text-(length:--x-text-xs) text-(--x-text-3)">1초</p>
-          <p class="text-(length:--x-text-xs) text-(--x-text-3)">5초</p>
-          <p class="text-(length:--x-text-xs) text-(--x-text-3)">10초</p>
-          <p class="text-(length:--x-text-xs) text-(--x-text-3)">15초</p>
-          <p class="text-(length:--x-text-xs) text-(--x-text-3)">영상 레퍼런스 입력 시 1초</p>
-        </div>
-<div class="grid grid-cols-[165px_133px_133px_135px_135px_417px] gap-0 border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="text-(length:--x-text-xs) text-(--x-text)">480p</p>
-          <p class="text-(length:--x-text-xs) text-(--x-text)">41</p><p class="text-(length:--x-text-xs) text-(--x-text)">205</p><p class="text-(length:--x-text-xs) text-(--x-text)">410</p><p class="text-(length:--x-text-xs) text-(--x-text)">615</p><p class="text-(length:--x-text-xs) text-(--x-text)">24</p>
-        </div>
-<div class="grid grid-cols-[165px_133px_133px_135px_135px_417px] gap-0 border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="text-(length:--x-text-xs) text-(--x-text)">720p</p>
-          <p class="text-(length:--x-text-xs) text-(--x-text)">92</p><p class="text-(length:--x-text-xs) text-(--x-text)">460</p><p class="text-(length:--x-text-xs) text-(--x-text)">920</p><p class="text-(length:--x-text-xs) text-(--x-text)">1,380</p><p class="text-(length:--x-text-xs) text-(--x-text)">55</p>
-        </div>
-<div class="grid grid-cols-[165px_133px_133px_135px_135px_417px] gap-0 border-b border-(--x-border) py-2.5 last:border-b-0">
-          <p class="text-(length:--x-text-xs) text-(--x-text)">1080p</p>
-          <p class="text-(length:--x-text-xs) text-(--x-text)">226</p><p class="text-(length:--x-text-xs) text-(--x-text)">1,130</p><p class="text-(length:--x-text-xs) text-(--x-text)">2,260</p><p class="text-(length:--x-text-xs) text-(--x-text)">3,390</p><p class="text-(length:--x-text-xs) text-(--x-text)">135</p>
-        </div>
-      </XCard>
-      <p class="text-(length:--x-text-sm) text-(--x-text-3)">영상 레퍼런스 할인 단가 적용</p>
       <h2 class="mt-6 text-sm font-medium text-(--x-text)">자주 묻는 것</h2>
       <div class="flex w-[760px] flex-col gap-2">
 <div>
