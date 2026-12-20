@@ -1199,7 +1199,9 @@ main[class*="overflow-y-auto"] > .service-site-footer { margin-left:-40px; margi
 .service-stage.device-mo main[class*="overflow-y-auto"] > .service-site-footer { margin-left:-16px; margin-right:-16px; }
 
 /* 공통 타이포그래피 위계 (Cha 2026-12-17, 가이드 Turn 화면 기준):
-   눈썹 12/700 · 제목 32/800 · 부제 20/700 · 본문 15/1.65 · 보조 13.
+   눈썹 12/700 · 제목 32/800 · 부제 15/400 text-2 · 본문 15/1.65 · 보조 13.
+   (2026-12-20 통일: 부제는 토큰 .x-subtitle 15/400으로 단일화 — 가이드만
+   20/700을 쓰던 예외 제거. 히어로 문구는 .x-display.)
    화면마다 제각각인 인라인 크기(text-[12px] 등)를 한 스케일로 맞춘다. */
 .service .screen h1, .service .screen .x-h1 { font-size: 32px; line-height: 1.25; font-weight: 800; letter-spacing: -0.03em; }
 .service .screen h2, .service .screen .x-h2 { font-size: var(--x-text-xl); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
@@ -1228,8 +1230,14 @@ main[class*="overflow-y-auto"] > .service-site-footer { margin-left:-40px; margi
 /* 언어별 텍스트 크기 통일 (Cha 2026-12-17): KO·EN·JA·ZH 같은 위계 */
 .service-stage[class*="lang-"] .screen h1, .service-stage[class*="lang-"] .screen .x-h1 { font-size: 32px; }
 .service-stage.device-mo[class*="lang-"] .screen h1, .service-stage.device-mo[class*="lang-"] .screen .x-h1 { font-size: var(--x-text-2xl); }
-.service .screen .mcp-scroll h1 { font-size: 46px; }
-.service-stage.device-mo .screen .mcp-scroll h1 { font-size: var(--x-text-2xl); }
+/* 히어로 문구(.x-display)는 일반 화면 제목보다 한 단계 크게 */
+.service .screen h1.x-display, .service-stage[class*="lang-"] .screen h1.x-display { font-size: 36px; line-height: 1.2; letter-spacing: -0.8px; }
+/* 모바일 폭: 모바일 전용 화면이 없어(device-pc 반응형) device-mo 대신 화면 폭으로 줄인다 */
+@media (max-width: 767px) {
+  .service .screen h1, .service .screen .x-h1,
+  .service-stage[class*="lang-"] .screen h1, .service-stage[class*="lang-"] .screen .x-h1 { font-size: 26px; line-height: 1.25; }
+  .service .screen h1.x-display, .service-stage[class*="lang-"] .screen h1.x-display { font-size: var(--x-text-2xl); }
+}
 .service-common-ko { font-size: var(--x-text-sm); font-weight: 700; white-space: nowrap; }
 
 /* 글자 안 보임 수정 (Cha 2026-12-17): 노란 버튼 글자는 검정,
@@ -1772,9 +1780,9 @@ body:has(.generic-menu) .service-ai-fab {
   .screen [role="tablist"] { overflow-x: auto; scrollbar-width: none; }
   .screen [role="tablist"] > button { flex: 0 0 auto; white-space: nowrap; }
 }
-@media (max-width: 640px) {
-  .screen h1 { font-size: clamp(26px, 8.4vw, 38px) !important; line-height: 1.18 !important; }
-}
+/* (2026-12-20) 640px 이하 .screen h1 clamp(26px, 8.4vw, 38px) !important 제거 —
+   역할 구분 없이 폭 따라 커져 390px에서 32.76px(PC와 같음)이 됐다.
+   모바일 크기는 '공통 타이포그래피 위계' 블록의 767px 미디어 쿼리가 정한다. */
 @media (max-width: 1023px) {
   .screen button.service-model-btn { width: 100% !important; box-sizing: border-box; justify-content: flex-start; text-align: left; }
 }

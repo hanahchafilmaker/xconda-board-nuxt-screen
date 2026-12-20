@@ -9,8 +9,8 @@ import { ArrowUpRight, Library } from '@lucide/vue'
     <span class="flex h-11 w-11 items-center justify-center rounded-full bg-(--x-brand) text-black">
       <Library :size="20" aria-hidden="true" />
     </span>
-    <h1 class="m-0 text-(length:--x-text-xl) font-extrabold tracking-[-0.3px]">허브</h1>
-    <p class="m-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">가이드 영상·Q&amp;A·공지는 외부 허브에서 볼 수 있어요.</p>
+    <h2 class="x-h2 m-0">허브</h2>
+    <p class="x-subtitle m-0">가이드 영상·Q&amp;A·공지는 외부 허브에서 볼 수 있어요.</p>
     <a
       href="https://hub.xconda.ai"
       target="_blank"

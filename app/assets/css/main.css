@@ -575,6 +575,25 @@ button.rounded-full.h-6.w-6 { min-height: 24px; height: 24px; width: 24px; }
   background: var(--x-panel, #111);
   border-top: 1px solid var(--x-border);
 }
+/* 모바일 폭에서는 생성 바를 화면 하단에 고정한다 (UX F4 보정 2026-12-20).
+   sticky는 작업 패널이 화면에 들어와야 붙는데, 모바일은 레퍼런스 영역이 위에
+   길게 있어 첫 화면에 바가 보이지 않았다. 모바일 전용 화면이 없어(device-pc
+   반응형) device-mo 클래스가 아니라 화면 폭으로 판단한다. 가려지는 끝부분은
+   화면 아래 여백으로 비운다. AI 제작 맡기기 버튼은 service.vue 회피 로직이
+   .x-gen-bar 위로 비킨다. */
+@media (max-width: 767px) {
+  .x-gen-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    margin: 0;
+    padding: var(--x-space-8, 8px) var(--x-space-16, 16px) calc(var(--x-space-8, 8px) + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 0.35);
+  }
+  .screen:has(.x-gen-bar) { padding-bottom: 160px; }
+}
 /* 모드 칩: 빈 썸네일 박스 대신 다른 모드와 같은 칩 */
 .x-mode-chip {
   display: inline-flex; align-items: center; justify-content: center;

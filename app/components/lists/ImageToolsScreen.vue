@@ -741,9 +741,9 @@ const moFilterOptions = [
 <p class="m-0 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">전체 도구 보기 · « 메뉴 접기</p>
 </div>
 </details>
-<p class="mb-0 text-(length:--x-text-xs) text-(--x-text-3)">전체 도구</p>
-<h1 class="mb-0 mt-1 text-(length:--x-text-xl) font-extrabold tracking-[-0.3px]">전체 도구</h1>
-<p class="mb-0 mt-2 text-(length:--x-text-sm) text-(--x-text-3)">22개 · 하고 싶은 일로 찾으세요</p>
+<p class="x-eyebrow mb-0">전체 도구</p>
+<h1 class="x-h1 mb-0 mt-1">전체 도구</h1>
+<p class="x-subtitle mb-0 mt-2">22개 · 하고 싶은 일로 찾으세요</p>
 <BlocksSearchFilterBar v-model="filter" :options="moFilterOptions" search-type="search" search-placeholder="예: 얼굴, 4K, 각도, 립싱크" search-class="mb-3 mt-4 h-11 rounded-xl border-(--x-border) bg-(--x-elevated) text-sm text-(--x-text) placeholder:text-(--x-text-3)" filter-class="mb-4 flex gap-2 overflow-x-auto pb-1" button-variant="outline" active-class="h-10 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold hover:bg-(--x-brand)/90" inactive-class="h-10 shrink-0 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text) hover:text-(--x-text)" />
 <h2 class="mb-2 mt-8 text-base font-bold">스튜디오</h2>
 <BlocksThumbnailCardGrid :items="moStudioTools" variant="stacked-p" grid-class="flex flex-col gap-2" card-class="gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none" title-class="mb-0 mt-1 text-(length:--x-text-sm) font-bold" description-class="mb-0 mt-1 text-(length:--x-text-sm) text-(--x-text-3)" />

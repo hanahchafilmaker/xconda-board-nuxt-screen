@@ -531,7 +531,7 @@ const onLayerKeydown = (event, layer) => {
         <div class="min-w-0 flex-1">
           <p class="text-(length:--x-text-xs) text-(--x-text-3)">만들기 / 이미지 생성</p>
           <div class="mt-2 flex items-center gap-3">
-            <h1 class="text-(length:--x-text-xl) font-semibold">이미지 생성</h1>
+            <h1 class="x-h1">이미지 생성</h1>
             <XButton as="a" href="#screen-ta-24" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
             <span class="text-(length:--x-text-xs) text-(--x-text-3)">생성 기록 · 7개</span>
           </div>

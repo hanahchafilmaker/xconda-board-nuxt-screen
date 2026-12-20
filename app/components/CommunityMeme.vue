@@ -103,10 +103,10 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
 <template>
   <div>
     <div class="flex flex-wrap items-center gap-3">
-      <h1 :class="mo ? 'text-(length:--x-text-xl) font-extrabold' : 'text-(length:--x-text-2xl) font-semibold leading-[36px]'">커뮤니티</h1>
+      <h1 class="x-h1 m-0">커뮤니티</h1>
       <XChip class="bg-white/[0.03] px-2.5 py-1 text-(length:--x-text-xs) text-(--x-text-3)">밈 프롬프트 · 에셋</XChip>
     </div>
-    <p class="mt-1 text-(length:--x-text-sm) text-(--x-text-3)">밈 프롬프트나 에셋을 눌러 보고, 영상 만들기를 누르면 비디오 제너레이터로 이동해요.</p>
+    <p class="x-subtitle mt-1">밈 프롬프트나 에셋을 눌러 보고, 영상 만들기를 누르면 비디오 제너레이터로 이동해요.</p>
 
     <!-- 에셋 탭: 오른쪽 밈 패널 없이 전체 폭 (Cha 2026-12-17) -->
     <div :class="tab === 'asset' || mo ? 'mt-4' : 'mt-5 grid grid-cols-[1fr_380px] items-start gap-5'">

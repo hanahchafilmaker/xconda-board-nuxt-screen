@@ -82,7 +82,7 @@ const moShowVerify = ref(false)
 
     <main class="min-w-0 flex-1 px-14 py-6">
       <div class="flex items-center gap-4">
-        <h1 class="text-(length:--x-text-xl) font-semibold">무엇을 만들까요?</h1>
+        <h1 class="x-h1">무엇을 만들까요?</h1>
         <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
       </div>
       <p class="mt-0 text-(length:--x-text-xs) text-(--x-text-3)">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
@@ -234,7 +234,7 @@ const moShowVerify = ref(false)
 
     <main class="min-w-0 flex-1">
       <div class="flex items-center gap-3">
-        <h1 class="text-(length:--x-text-xl) font-semibold">무엇을 만들까요?</h1>
+        <h1 class="x-h1">무엇을 만들까요?</h1>
         <XButton as="a" href="#screen-ta-24" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
       </div>
       <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>

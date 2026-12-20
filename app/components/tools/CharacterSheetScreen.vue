@@ -11,7 +11,7 @@ defineProps({
     <main class="x-responsive-tool mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8">
       <p class="text-(length:--x-text-xs) text-(--x-text-3)">스튜디오 / 이미지 생성 / 캐릭터 시트</p>
       <div class="mt-0 flex items-center gap-2 pt-2">
-        <h1 class="text-(length:--x-text-xl) font-semibold">캐릭터 시트</h1>
+        <h1 class="x-h1">캐릭터 시트</h1>
         <span class="rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-black">차기</span>
       </div>
       <p class="mt-0 max-w-[885px] text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">회색 배경에 정면 전신 · 후면 전신 · 얼굴 클로즈업 3패널로 만들어요. 항상 이 템플릿 형태예요.</p>

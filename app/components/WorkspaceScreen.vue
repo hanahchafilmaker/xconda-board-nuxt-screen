@@ -386,7 +386,7 @@ watch(previewRole, (value) => {
           <!-- 제목 + 권한 미리보기 -->
           <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
             <div class="min-w-0">
-              <p class="m-0 inline-flex items-center gap-1.5 rounded-full border border-(--x-border) bg-(--x-card) px-2.5 py-1 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">
+              <p class="x-eyebrow m-0 inline-flex items-center gap-1.5">
                 <Building2 :size="13" class="text-(--x-brand)" aria-hidden="true" />
                 큐브베리 스튜디오
                 <span class="text-(--x-text-3)">·</span>

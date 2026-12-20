@@ -51,7 +51,7 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
   <div class="flex items-start gap-12 px-24 pt-14">
     <div class="flex w-[558px] shrink-0 flex-col pt-2">
       <p class="x-eyebrow x-rise" style="--i:0">AI로 영상 한 컷부터 작품까지</p>
-      <h1 class="x-rise mt-3 text-[42px] leading-[1.15] font-bold tracking-[-1px] text-(--x-text-strong)" style="--i:1">무엇부터 만들까요?</h1>
+      <h1 class="x-display x-rise mt-3" style="--i:1">무엇부터 만들까요?</h1>
       <div class="mt-8 grid grid-cols-2 gap-3">
         <a href="#screen-13" class="block cursor-pointer"><XCard class="x-rise x-lift flex h-[88px] flex-row items-center justify-start gap-3 px-5 py-0 text-left" style="--i:2">
           <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><Sparkles :size="22" /></span>
@@ -150,8 +150,8 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
   <div class="min-h-0 flex-1 overflow-y-auto">
   <div class="flex flex-col gap-3 px-8 pt-3">
     <div class="flex w-full shrink-0 flex-col">
-      <p class="text-(length:--x-text-xs) text-(--x-text)">AI로 영상 한 컷부터 작품까지</p>
-      <h1 class="mt-2 text-[34px] leading-tight font-semibold">무엇부터 만들까요?</h1>
+      <p class="x-eyebrow">AI로 영상 한 컷부터 작품까지</p>
+      <h1 class="x-display mt-2">무엇부터 만들까요?</h1>
       <div class="mt-3 flex gap-3">
         <a href="#screen-ta-13" class="block min-w-0 flex-1 cursor-pointer"><XCard class="gap-2 h-full p-5">
           <p class="text-(length:--x-text-sm) font-medium">AI 제작 맡기기</p>
@@ -228,8 +228,8 @@ const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
 <XButton as="a" href="#mo-04" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><Menu :size="15" /></XButton>
 </XHeader>
 <main class="px-4 pb-6 pt-4">
-<p class="mb-1.5 text-(length:--x-text-sm) text-(--x-text-3)">AI로 영상 한 컷부터 작품까지</p>
-<h1 class="mb-4 text-(length:--x-text-xl) font-extrabold tracking-[-0.3px]">무엇부터 만들까요?</h1>
+<p class="x-eyebrow mb-1.5">AI로 영상 한 컷부터 작품까지</p>
+<h1 class="x-display mb-4">무엇부터 만들까요?</h1>
 <div class="flex flex-col gap-2">
 <XButton @click="moShowSignup = true" variant="ghost" class="flex h-auto min-h-11 w-full items-center gap-3 whitespace-normal border bg-(--x-card-muted) p-3 text-left text-(--x-text) hover:bg-(--x-elevated)"><span class="min-w-0 flex-1"><strong class="text-sm">AI 제작 맡기기</strong></span><span aria-hidden="true" class="faq-chevron shrink-0">›</span></XButton>
 <XButton @click="moShowSignup = true" variant="ghost" class="flex h-auto min-h-11 w-full items-center gap-3 whitespace-normal border bg-(--x-card-muted) p-3 text-left text-(--x-text) hover:bg-(--x-elevated)"><span class="min-w-0 flex-1"><strong class="text-sm">영상 한 컷 만들기</strong><br><span class="text-(length:--x-text-sm) font-normal text-(--x-text-3)">참조 이미지와 설명으로 바로 생성</span></span><span aria-hidden="true" class="faq-chevron shrink-0">›</span></XButton>

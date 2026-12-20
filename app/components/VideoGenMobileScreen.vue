@@ -474,7 +474,7 @@ const examples = [
 </details>
 <p class="mb-0 text-(length:--x-text-xs) text-(--x-text-3)">만들기 / 영상 생성</p>
 <XButton as="a" href="#mo-26" variant="outline" class="mt-2 h-8 whitespace-nowrap bg-(--x-chip) text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
-<h1 class="mb-0 mt-3 text-(length:--x-text-xl) font-extrabold tracking-[-0.3px]">영상 생성</h1>
+<h1 class="x-h1 mb-0 mt-3">영상 생성</h1>
 <p class="mb-0 mt-4 text-(length:--x-text-sm)">모델</p>
 <XButton as="a" href="#mo-15" variant="outline" class="mt-2 h-10 w-full justify-start whitespace-normal bg-(--x-chip) text-(length:--x-text-sm) text-(--x-text)">Seedance 2.5 · 최대 30초 · 1080p</XButton>
 <p class="mb-0 mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">Ref-to-video · Video edit · Video extend · First/last frame · 480p~1080p · 4~30초 · 초안 지원</p>
@@ -789,7 +789,7 @@ const examples = [
 </details>
 <p class="text-(length:--x-text-sm) text-(--x-text-3)">영상 / 영상 생성</p>
 <p class="mt-2 text-(length:--x-text-sm) text-(--x-text-3)">모델 · Seedance 2.5</p>
-<h1 class="mb-4 mt-1.5 text-(length:--x-text-xl) font-extrabold leading-snug tracking-[-0.3px]">Ref-to-video · 최대 30초 · 1080p</h1>
+<h1 class="x-h1 mb-4 mt-1.5">Ref-to-video · 최대 30초 · 1080p</h1>
 <div class="mb-2 flex items-center justify-between">
 <strong class="text-sm">레퍼런스 입력</strong>
 <span class="text-(length:--x-text-sm) text-(--x-text-3)">3 / 30장</span>

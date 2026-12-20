@@ -182,7 +182,7 @@ const moStartRows = [
 
     <main class="min-w-0 flex-1">
       <div class="flex items-center gap-3">
-        <h1 class="x-rise text-(length:--x-text-xl) font-semibold">스튜디오</h1>
+        <h1 class="x-h1 x-rise">스튜디오</h1>
         <XButton as="a" href="#screen-ta-24" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
       </div>
       <h2 class="mt-2 text-(length:--x-text-base) font-semibold">어떻게 시작할까요?</h2>
@@ -211,7 +211,7 @@ const moStartRows = [
 <main class="x-page-mo pb-10 pt-6">
 <div class="mb-1 flex items-center justify-between gap-2"><p class="x-eyebrow">한 편을 처음부터 끝까지</p><button type="button" data-studio-tour-replay class="flex h-11 shrink-0 items-center rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) font-bold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">스튜디오 둘러보기</button></div>
 <h1 data-tour="studio-start" class="x-h1 mb-5">어떻게 시작할까요?</h1>
-<p class="mb-4 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">아래 네 단계를 따라가면 영상 생성까지 끝나요.</p>
+<p class="x-subtitle mb-4">아래 네 단계를 따라가면 영상 생성까지 끝나요.</p>
 <XStartFlow generate-href="#mo-13" class="mb-6" />
 <p class="mb-3 text-(length:--x-text-sm) font-semibold">직접 도구로 시작하기</p>
 <BlocksThumbnailRowList :items="moStartRows" />

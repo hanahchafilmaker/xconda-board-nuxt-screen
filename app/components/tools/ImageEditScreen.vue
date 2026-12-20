@@ -633,7 +633,7 @@ const layerRows = ref([
 <XButton as="a" href="#mo-26" variant="outline" class="mb-3 h-8 whitespace-nowrap bg-(--x-chip) text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
 <p class="mb-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">만들기 / 이미지 생성</p>
 <p class="mb-3 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">thank-you-poster.png · 1K · 최대 출력 15장 · 텍스트 인식 켜짐 · 프롬프트 없음 · [입력 설정으로]</p>
-<h1 class="mb-0 text-(length:--x-text-xl) font-extrabold tracking-[-0.3px]">이미지 생성</h1>
+<h1 class="x-h1 mb-0">이미지 생성</h1>
 <h2 class="mb-0 mt-1 text-(length:--x-text-xl) font-extrabold tracking-[-0.3px]">레이어 분해 완료</h2>
 <p class="mb-0 mt-4 text-(length:--x-text-sm)">모델</p>
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">전체 합성 · 선택 레이어 · 원본 · ✓ 선택 영역</p>

@@ -83,8 +83,8 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
     <!-- 히어로 -->
     <section ref="heroSection" class="wrap hero" :aria-labelledby="`mcp-hero-title-${device}`">
       <!-- 피그마 1:2 히어로에는 베타·MCP 표기가 없다 (Cha 2026-12-17 다시 반영) -->
-      <h1 :id="`mcp-hero-title-${device}`">Claude에서 바로 이미지·영상 생성</h1>
-      <p class="lead center">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 Library에 자동 저장.</p>
+      <h1 :id="`mcp-hero-title-${device}`" class="x-display">Claude에서 바로 이미지·영상 생성</h1>
+      <p class="x-subtitle center">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 Library에 자동 저장.</p>
       <div class="hero-copy"><McpCopyField :value="SERVER_URL" :primary="false" /></div>
       <div class="hero-links">
         <a class="text-link" href="https://claude.ai/settings" target="_blank" rel="noopener">
@@ -188,9 +188,8 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
 .dev-mo .wrap { padding-left: var(--x-page-pad-mo); padding-right: var(--x-page-pad-mo); }
 .section { padding-top: var(--x-space-96); }
 .dev-mo .section { padding-top: 48px; }
-h1 { font-size: 54px; line-height: 1.15; font-weight: 900; letter-spacing: -0.02em; margin: 14px 0 0; text-align: center; }
-.dev-ta h1 { font-size: 40px; }
-.dev-mo h1 { font-size: var(--x-text-2xl); }
+/* 크기·굵기는 공통 .x-display (위계 통일 2026-12-20) — 여기서는 간격·정렬만 */
+h1 { margin: 14px 0 0; text-align: center; }
 h2 { font-size: 34px; font-weight: 900; letter-spacing: -0.015em; margin: 10px 0 0; }
 .dev-mo h2 { font-size: var(--x-text-2xl); }
 h3 { margin: 0; }

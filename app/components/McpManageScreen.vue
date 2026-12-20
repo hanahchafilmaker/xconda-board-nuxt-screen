@@ -215,7 +215,7 @@ const connectSteps = [
       <div class="wrap">
         <p class="breadcrumb"><a :href="href(3)">홈</a><span aria-hidden="true">/</span><span aria-current="page">MCP 연결</span></p>
         <div class="title-row">
-          <h1>MCP 연결</h1><span class="beta-badge">베타</span>
+          <h1 class="x-h1">MCP 연결</h1><span class="beta-badge">베타</span>
           <span class="title-spacer" />
           <a class="intro-link" :href="href(43)">MCP 소개 보기</a>
         </div>

@@ -54,7 +54,7 @@ const moStartCards = [
   <main class="landing-hero mx-auto flex w-full max-w-[1280px] flex-1 items-center gap-12 px-10 py-8">
     <div class="landing-hero-left flex w-[520px] shrink-0 flex-col">
       <p class="x-eyebrow x-rise" style="--i:0">AI로 영상 한 컷부터 작품까지</p>
-      <h1 class="x-rise mt-2 text-[40px] leading-[1.15] font-bold tracking-[-1px] text-(--x-text-strong)" style="--i:1">무엇부터 만들까요?</h1>
+      <h1 class="x-display x-rise mt-2" style="--i:1">무엇부터 만들까요?</h1>
       <BlocksStartCardGrid variant="icon" :items="pcStartCards" grid-class="mt-8 grid grid-cols-2 gap-3" card-class="x-rise x-lift flex h-full h-[88px] flex-row items-center justify-start gap-3.5 px-5 py-0 text-left" title-class="text-(length:--x-text-sm) font-semibold" description-class="mt-0.5 text-(length:--x-text-xs) leading-snug text-(--x-text-3)" />
       <p class="x-aux x-rise pt-5" style="--i:6">만들기는 가입 후 바로 이어져요.</p>
     </div>
@@ -90,8 +90,8 @@ const moStartCards = [
   <main class="min-h-0 flex-1 overflow-y-auto">
   <div class="flex flex-col gap-5 px-8 pt-8">
     <div class="flex w-full shrink-0 flex-col">
-      <p class="text-(length:--x-text-xs) text-(--x-text)">AI로 영상 한 컷부터 작품까지</p>
-      <h1 class="x-rise mt-2 text-(length:--x-text-2xl) leading-tight font-semibold tracking-[-0.5px]">무엇부터 만들까요?</h1>
+      <p class="x-eyebrow">AI로 영상 한 컷부터 작품까지</p>
+      <h1 class="x-display x-rise mt-2">무엇부터 만들까요?</h1>
       <BlocksStartCardGrid variant="text" :items="taStartCards" grid-class="mt-6 grid grid-cols-2 gap-3" title-class="text-(length:--x-text-sm) font-semibold" description-class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)" />
       <p class="mt-4 text-(length:--x-text-xs) text-(--x-text-3)">만들기는 가입 후 바로 이어져요.</p>
     </div>
@@ -122,8 +122,8 @@ const moStartCards = [
 <XButton as="a" href="#mo-04" variant="outline" aria-label="메뉴 열기" class="h-9 w-9 shrink-0 px-3 text-(--x-text)"><Menu :size="15" /></XButton>
 </XHeader>
 <main class="px-5 pb-6 pt-6">
-<p class="mb-0 text-(length:--x-text-sm) text-(--x-text-3)">AI로 영상 한 컷부터 작품까지</p>
-<h1 class="mb-0 mt-1 text-(length:--x-text-xl) font-bold tracking-[-0.3px]">무엇부터 만들까요?</h1>
+<p class="x-eyebrow mb-0">AI로 영상 한 컷부터 작품까지</p>
+<h1 class="x-display mb-0 mt-1">무엇부터 만들까요?</h1>
 <BlocksStartCardGrid variant="button" :items="moStartCards" />
 <BlocksHeroCutCard device="mo" />
 </main>
