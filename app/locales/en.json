@@ -4856,5 +4856,14 @@
   "초안 · 5초 · 480p · 예상 차감 205 크레딧": "Draft · 5s · 480p · Estimated charge 205 credits",
   "5초 · 초안 480p": "5s · Draft 480p",
   "초안 · 480p · 길이를 고르면 예상 차감이 보여요": "Draft · 480p · Pick a length to see the estimated charge",
-  "초안 · 480p · 16:9 · 소리 켬 · 길이를 고르면 예상 차감이 보여요": "Draft · 480p · 16:9 · Audio on · Pick a length to see the estimated charge"
+  "초안 · 480p · 16:9 · 소리 켬 · 길이를 고르면 예상 차감이 보여요": "Draft · 480p · 16:9 · Audio on · Pick a length to see the estimated charge",
+  "1080p 최종에 608 크레딧이 부족해요": "608 credits short for the 1080p final",
+  "레퍼런스 영상 · 최대 30초 · 1080p": "Ref-to-video · up to 30s · 1080p",
+  "최근 결과": "Latest result",
+  "G1 파트1 — SUV 앞 장면 초안 미리보기": "G1 Part 1 — SUV front shot draft preview",
+  "초안 · {v}초 · 소리 켬 · 예상 차감 {n} 크레딧": "Draft · {v}s · Sound on · Estimated cost {n} credits",
+  "초안 · {v}초 · 소리 끔 · 예상 차감 {n} 크레딧": "Draft · {v}s · Sound off · Estimated cost {n} credits",
+  "초안 · {v}초 · 소리 포함 · 예상 차감 {n} 크레딧": "Draft · {v}s · Audio included · Estimated cost {n} credits",
+  "초안 · {v} · 길이를 고르면 예상 차감이 보여요": "Draft · {v} · Pick a length to see the estimated cost",
+  "생성 · 205 크레딧": "Generate · 205 credits"
 }
