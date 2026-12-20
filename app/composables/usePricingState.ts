@@ -33,7 +33,11 @@ export function usePricingState(state: string) {
     else d.setMonth(d.getMonth() + 1)
     return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`
   })
-  const openPay = (p: typeof plans[number]) => { selected.value = p; showPay.value = true }
+  const openPay = (p: typeof plans[number], mode?: 'personal' | 'org') => {
+    selected.value = p
+    if (mode) payMode.value = mode
+    showPay.value = true
+  }
 
   return {
     planTab, recommended, billing, plans, packs, fmt, secs,

@@ -8,7 +8,7 @@
 
 | # | 후보 | 지금 상태 | 영향 | 제안 |
 |---|---|---|---|---|
-| 1 | **요금 화면 3벌 × 3기기** | `PricingScreen`·`PricingTabletScreen`·`PricingMobileScreen` 각각 요금제(20)·결제 확인(21)·승인 실패(37)를 **페이지 전체를 3번 복사**. 21·37은 20과 같은 페이지에 모달만 다름 | 9벌 (부가세 포함 32곳, 워크스페이스 비교표 문구 13곳씩, 머리말·안내 문구 8~9곳씩) | 페이지 본문 1개(`PricingPage`) + 상태별 모달(`PayConfirmModal`·`PayFailedModal`)로 분리. 비교표 행은 `pricing.ts` 데이터로 |
+| 1 | ✅ **요금 화면 3벌 × 3기기** (PricingPage로 통합) | `PricingScreen`·`PricingTabletScreen`·`PricingMobileScreen` 각각 요금제(20)·결제 확인(21)·승인 실패(37)를 **페이지 전체를 3번 복사**. 21·37은 20과 같은 페이지에 모달만 다름 | 9벌 (부가세 포함 32곳, 워크스페이스 비교표 문구 13곳씩, 머리말·안내 문구 8~9곳씩) | 페이지 본문 1개(`PricingPage`) + 상태별 모달(`PayConfirmModal`·`PayFailedModal`)로 분리. 비교표 행은 `pricing.ts` 데이터로 |
 | 2 | **좌측 사이드바(메뉴 찾기)** | 18개 화면이 사이드바를 손으로 다시 그림(67곳). 셸 CSS가 `aside[class*="w-[206px]"]` 같은 폭 클래스로 맞춰 덮어쓰는 중 | 18파일 | `XSidebar` 1개 + 메뉴 데이터(`data/nav.ts`). 셸의 폭 셀렉터 해킹 제거 |
 | 3 | **모바일 하단 메뉴** | 12곳이 같은 5칸 nav를 손으로 작성. `McpBottomNav`는 MCP 2곳만 사용 | 10파일 | `XBottomNav`(현재 탭만 prop)로 통일 |
 | 4 | **모바일 스튜디오 메뉴 트리** | "스튜디오 — 어떻게 시작할까요?", "이미지 — 이미지 생성 · …" 등 7줄이 6개 화면에 8벌 | 6파일 | 2번 메뉴 데이터 재사용(`XMobileMenu`) |
