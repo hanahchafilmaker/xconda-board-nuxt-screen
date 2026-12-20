@@ -47,8 +47,12 @@ import Pc43 from '~/components/viewer-1208/pc-43.vue'
 import Pc44 from '~/components/viewer-1208/pc-44.vue'
 import Pc45 from '~/components/viewer-1208/pc-45.vue'
 import Pc46 from '~/components/viewer-1208/pc-46.vue'
+import Pc47 from '~/components/viewer-1208/pc-47.vue'
 
 export type Device = 'pc' | 'ta' | 'mo'
+// 화면 수 정본. 47 = 어드민(서비스 안 한 페이지, 2026-12-20).
+export const SCREEN_COUNT = 47
+
 export const FRAME_W: Record<Device, number> = { pc: 1440, ta: 768, mo: 390 }
 export const FRAME_H: Record<Device, number> = { pc: 890, ta: 1024, mo: 844 }
 
@@ -58,7 +62,7 @@ export function screenId(device: Device, n: number): string {
 }
 
 export const knownIds = new Set<string>()
-for (let n = 1; n <= 46; n++) {
+for (let n = 1; n <= SCREEN_COUNT; n++) {
   knownIds.add(screenId('pc', n))
   knownIds.add(screenId('ta', n))
   knownIds.add(screenId('mo', n))
@@ -69,7 +73,7 @@ export function parseScreenId(id: string): number | null {
   const m = id.match(/^(?:screen-ta-|screen-|mo-)(\d+)$/)
   if (!m) return null
   const n = parseInt(m[1] ?? '', 10)
-  return n >= 1 && n <= 46 ? n : null
+  return n >= 1 && n <= SCREEN_COUNT ? n : null
 }
 
 export interface ScreenEntry { n: number; title: string; comp: Component }
@@ -128,6 +132,7 @@ const screenDefs: ScreenDef[] = [
   { n: 44, title: "MCP 연결 관리", pc: Pc44 },
   { n: 45, title: "워크스페이스", pc: Pc45 },
   { n: 46, title: "Enterprise·워크스페이스 이용 신청", pc: Pc46 },
+  { n: 47, title: "어드민", pc: Pc47 },
 ]
 
 export const pcScreens: ScreenEntry[] = screenDefs.map(d => ({ n: d.n, title: d.title, comp: d.pc }))

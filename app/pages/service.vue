@@ -106,7 +106,6 @@
       <source src="/logo-motion/chat-open.mp4" type="video/mp4">
       <source src="/logo-motion/chat-open.webm" type="video/webm">
     </video>
-    <AdminScreen v-if="adminOpen" :device="device" @close="adminOpen = false" />
     <VibePanel :open="sidePanelOpen" :context="currentTitle" :initial-mode="sidePanelMode" :open-nonce="sidePanelNonce" @close="closeSidePanel" @navigate="onVibeNavigate" />
     <!-- 토스트(vue-sonner): 다크 테마, 하단 내비·언어 FAB 위쪽에 띄운다. -->
     <Toaster
@@ -122,12 +121,10 @@
 </template>
 
 <script setup lang="ts">
-import { FRAME_W, findScreenEntry, parseScreenId, screensFor } from '~/data/viewer-screens'
+import { FRAME_W, SCREEN_COUNT, findScreenEntry, parseScreenId, screensFor } from '~/data/viewer-screens'
 import type { Device } from '~/data/viewer-screens'
 // 큰 패널은 필요할 때만 불러온다 (고도화 ④ 동적 로드).
 const VibePanel = defineAsyncComponent(() => import('~/components/VibePanel.vue'))
-const AdminScreen = defineAsyncComponent(() => import('~/components/AdminScreen.vue'))
-const adminOpen = ref(false) // 어드민(목업) 오버레이
 import { HUB_CONTEXT_BY_SCREEN, hubItemBySlug } from '~/data/hub-content'
 import { CREDIT_BALANCE_LABEL, CREDIT_BALANCE_TEXT } from '~/data/wallet'
 import { GraduationCap, MonitorSmartphone } from '@lucide/vue'
@@ -509,7 +506,7 @@ if (typeof window !== 'undefined') {
   const n = s ? parseInt(s, 10) : NaN
   const l = params.get('lang')
   const lang0: Lang = l === 'en' || l === 'ja' || l === 'zh' ? l : 'ko'
-  if ((d === 'pc' || d === 'ta' || d === 'mo') && Number.isFinite(n) && n >= 1 && n <= 46) {
+  if ((d === 'pc' || d === 'ta' || d === 'mo') && Number.isFinite(n) && n >= 1 && n <= SCREEN_COUNT) {
     const article = params.get('article')
     const legacy = legacyStudioTarget(d, n, params.get('mode'))
     lastGood.value = { device: d, n: legacy.n, lang: lang0, article: hubItemBySlug(article) ? article : null, mode: legacy.mode }
@@ -559,7 +556,7 @@ function readQuery(): { device: Device; n: number; lang: Lang; article: string |
   const raw = q.s
   const parsed = typeof raw === 'string' ? parseInt(raw, 10) : NaN
   const rawMode = typeof q.mode === 'string' ? q.mode : null
-  const legacy = legacyStudioTarget(resolved, Number.isFinite(parsed) && parsed >= 1 && parsed <= 46 ? parsed : 1, rawMode)
+  const legacy = legacyStudioTarget(resolved, Number.isFinite(parsed) && parsed >= 1 && parsed <= SCREEN_COUNT ? parsed : 1, rawMode)
   const n = legacy.n
   // lang은 선택 항목: 없으면 ko, en/ja/zh만 인정한다(그 외 값은 ko로 본다).
   const l = q.lang
@@ -1881,7 +1878,7 @@ function ensureDeductionLine(screen: HTMLElement) {
   // 도구 패널 안에는 같은 안내(.service-op-quote)가 이미 있어 중복으로 넣지 않는다.
   screen.querySelectorAll('.service-op-tool .service-deduction-line').forEach(el => el.remove())
   if (screen.querySelector('.service-deduction-line')) return
-  if ([18, 19, 22].includes(screenN.value)) return // 프로젝트 탭(생성 기록)에 붙으면 탭이 눌린다
+  if ([18, 19, 22, 47].includes(screenN.value)) return // 프로젝트 탭(생성 기록)에 붙으면 탭이 눌린다. 47 어드민은 '생성 오류 알림' 메뉴가 생성 버튼으로 오인된다
   const btn = [...screen.querySelectorAll<HTMLElement>('a, button')]
     .find(el => !el.closest('.x-scrim, .service-op-tool') && el.getAttribute('role') !== 'tab' && /^(생성|영상 만들기|장면 만들기)/.test(normalizeKey(el.textContent || '')))
   if (!btn || !btn.parentElement) return
@@ -2190,7 +2187,7 @@ function accountAvatar(prefix: string) {
     const groups: [string, [string, string][]][] = currentAccount === 'org'
       ? [['조직 · 큐브베리', [['워크스페이스', `${prefix}45`]]]]
       : [
-          ['내 계정', [['프로젝트', `${prefix}18`], ['어드민 (목업)', '#admin']]],
+          ['내 계정', [['프로젝트', `${prefix}18`], ['어드민', `${prefix}47`]]],
           ['', [['로그아웃', `${prefix}01`]]],
         ]
     groups.forEach(([group, items]) => {
@@ -2205,9 +2202,6 @@ function accountAvatar(prefix: string) {
         a.href = href
         a.textContent = t(label)
         if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener' }
-        if (href === '#admin') {
-          a.addEventListener('click', (e) => { e.preventDefault(); adminOpen.value = true })
-        }
         if (href === '#personal-wallet') {
           a.addEventListener('click', (e) => {
             e.preventDefault()
@@ -2552,7 +2546,6 @@ function ensureFooterNav(screen: HTMLElement) {
         a.href = href
         if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener' }
         a.textContent = t(label)
-        if (href === '#admin') a.addEventListener('click', (e) => { e.preventDefault(); adminOpen.value = true })
         div.appendChild(a)
       })
       return div
@@ -2560,7 +2553,7 @@ function ensureFooterNav(screen: HTMLElement) {
     nav.append(
       col('회사', [['회사 소개', 'https://www.xconda.ai/']]),
       col('커뮤니티', [['커뮤니티 갤러리', `${prefix}22`]]),
-      col('어드민', [['어드민 (목업)', '#admin']]),
+      col('어드민', [['어드민', `${prefix}47`]]),
       col('약관 및 정책', [
         ['이용약관', 'https://www.xconda.ai/legal/terms'],
         ['개인정보처리방침', 'https://www.xconda.ai/legal/privacy'],
@@ -3660,7 +3653,7 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
     }))
   }
   // 튜토리얼 화살표: 다음/이전 단계 화면으로
-  if (raw === '→' && screenN.value < 46) return done(() => goTo(screenN.value + 1))
+  if (raw === '→' && screenN.value < SCREEN_COUNT) return done(() => goTo(screenN.value + 1))
   if (raw === '‹' && screenN.value > 1) return done(() => goTo(screenN.value - 1))
   // 크레딧 잔액: 안내 토스트
   if (/^개인 ✦/.test(raw)) return done(() => toast(raw))

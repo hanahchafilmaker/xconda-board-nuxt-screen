@@ -1,4 +1,4 @@
-// 화면 레지스트리 정합 테스트 — PC 46화면.
+// 화면 레지스트리 정합 테스트 — PC 47화면.
 // viewer-screens.ts는 .vue를 import하므로 직접 실행하지 않고 텍스트로 검증한다.
 //
 // 태블릿·모바일 전용 화면은 삭제됐다 (Cha 2026-12-19): PC 화면을 반응형으로 쓴다.
@@ -12,7 +12,7 @@ import { describe, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const COUNT = 46
+const COUNT = 47
 const pad = (n) => String(n).padStart(2, '0')
 
 const files = readdirSync(join(root, 'app/components/viewer-1208')).filter((f) =>
@@ -34,7 +34,7 @@ function screenDefs() {
 }
 
 describe('화면 파일', () => {
-  test('46개 = pc-01~46, 그 밖의 화면 파일 없음', () => {
+  test('47개 = pc-01~47, 그 밖의 화면 파일 없음', () => {
     assert.equal(files.length, COUNT)
     for (let n = 1; n <= COUNT; n++) {
       assert.ok(files.includes(`pc-${pad(n)}.vue`), `pc-${pad(n)}.vue`)
@@ -43,7 +43,7 @@ describe('화면 파일', () => {
 })
 
 describe('레지스트리', () => {
-  test('46개 화면을 중복 없이 import한다', () => {
+  test('47개 화면을 중복 없이 import한다', () => {
     const imports = [
       ...registry.matchAll(/from '~\/components\/viewer-1208\/((?:pc|ta|mo)-\d{2})\.vue'/g),
     ].map((m) => m[1])
@@ -64,7 +64,7 @@ describe('레지스트리', () => {
     assert.match(registry, /export const moScreens[^=]*=\s*pcScreens\b/, 'moScreens = pcScreens')
   })
 
-  test('screenDefs가 1~46 순서에 제목과 PC 컴포넌트가 맞다', () => {
+  test('screenDefs가 1~47 순서에 제목과 PC 컴포넌트가 맞다', () => {
     const defs = screenDefs()
     assert.equal(defs.length, COUNT)
     defs.forEach((d, i) => {

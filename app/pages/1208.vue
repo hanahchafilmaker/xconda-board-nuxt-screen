@@ -42,7 +42,7 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 import Panzoom from '@panzoom/panzoom'
-import { pcScreens, screenId, knownIds, findScreenEntry, screenTitleById } from '~/data/viewer-screens'
+import { SCREEN_COUNT, pcScreens, screenId, knownIds, findScreenEntry, screenTitleById } from '~/data/viewer-screens'
 import type { Device } from '~/data/viewer-screens'
 import VibePanel from '~/components/VibePanel.vue'
 import { X } from '@lucide/vue'
@@ -102,7 +102,7 @@ async function goToScreen(id: string) {
     const prefix = id.startsWith('screen-ta-') ? 'screen-ta-' : id.startsWith('screen-') ? 'screen-' : 'mo-'
     for (let d = -2; d <= 2; d++) {
       const nn = n + d
-      if (nn >= 1 && nn <= 46) ensureVisible(prefix + String(nn).padStart(2, '0'))
+      if (nn >= 1 && nn <= SCREEN_COUNT) ensureVisible(prefix + String(nn).padStart(2, '0'))
     }
   }
   await nextTick()
@@ -141,7 +141,7 @@ function onHandoffClick(e: MouseEvent) {
         const device = wrap.getAttribute('data-device') as Device | null
         const id = wrap.getAttribute('data-screen-id') || ''
         const n = Number(id.replace(/^(screen-|screen-ta-|mo-)/, ''))
-        if (device && Number.isFinite(n) && n >= 1 && n <= 46) {
+        if (device && Number.isFinite(n) && n >= 1 && n <= SCREEN_COUNT) {
           void openOverlay(device, n)
           return
         }
@@ -232,7 +232,7 @@ function setupLazyObserver() {
   wrapEls.value = Array.from(root.querySelectorAll<HTMLElement>('.screen-wrap'))
   if (!ioSupported.value) {
     // IntersectionObserver 미지원(구형 브라우저): 전부 렌더링해서 기능 유지
-    for (let n = 1; n <= 46; n++) {
+    for (let n = 1; n <= SCREEN_COUNT; n++) {
       visibleIds.value.add(screenId('pc', n))
       visibleIds.value.add(screenId('ta', n))
       visibleIds.value.add(screenId('mo', n))
