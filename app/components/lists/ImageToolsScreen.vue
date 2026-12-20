@@ -23,7 +23,7 @@ const toolFilter = ref('all')
 const pcTools = [
   {
     "tool": "Flex Board",
-    "title": "Flex Board",
+    "title": "플렉스보드",
     "category": "스튜디오",
     "description": "같은 인물·공간으로 컷마다 스토리보드",
     "href": "#screen-41",
@@ -32,7 +32,7 @@ const pcTools = [
   },
   {
     "tool": "Blocking Board",
-    "title": "Blocking Board",
+    "title": "블로킹보드",
     "category": "스튜디오",
     "description": "프롬프트로 3D 동선·카메라, Seedance로 바로",
     "titleClass": "text-sm leading-relaxed font-semibold",
@@ -40,7 +40,7 @@ const pcTools = [
   },
   {
     "tool": "Turn",
-    "title": "Turn",
+    "title": "턴",
     "category": "스튜디오",
     "description": "사진 1장으로 360° 가상 세트",
     "href": "#screen-09",
@@ -58,7 +58,7 @@ const pcTools = [
   },
   {
     "tool": "Director's Cut",
-    "title": "Director's Cut",
+    "title": "디렉터스 컷",
     "category": "이미지",
     "description": "그림체 + 대본 → 9컷 스토리보드",
     "href": "#screen-16",
@@ -67,7 +67,7 @@ const pcTools = [
   },
   {
     "tool": "Art Director Pro",
-    "title": "Art Director Pro",
+    "title": "아트 디렉터 프로",
     "category": "이미지",
     "description": "이미지 1장에서 키프레임 6장",
     "titleClass": "text-xs leading-relaxed font-semibold",
@@ -75,7 +75,7 @@ const pcTools = [
   },
   {
     "tool": "SceneSnap",
-    "title": "SceneSnap",
+    "title": "씬 스냅",
     "category": "이미지",
     "description": "모든 컷에서 같은 인물",
     "href": "#screen-10",
@@ -84,7 +84,7 @@ const pcTools = [
   },
   {
     "tool": "YouTube Ref",
-    "title": "YouTube Ref",
+    "title": "유튜브 레퍼런스",
     "category": "이미지",
     "description": "유튜브 영상의 느낌으로 스토리보드",
     "href": "#screen-10",
@@ -93,7 +93,7 @@ const pcTools = [
   },
   {
     "tool": "Director's Sequence",
-    "title": "Director's Sequence",
+    "title": "디렉터스 시퀀스",
     "category": "이미지",
     "description": "키프레임 + 줄거리 → 8장면",
     "href": "#screen-10",
@@ -102,7 +102,7 @@ const pcTools = [
   },
   {
     "tool": "Face Swap",
-    "title": "Face Swap",
+    "title": "얼굴 바꾸기",
     "category": "이미지",
     "description": "원래 얼굴을 다른 얼굴로 정확히",
     "href": "#screen-11",
@@ -111,7 +111,7 @@ const pcTools = [
   },
   {
     "tool": "Expression Transformer",
-    "title": "Expression Transformer",
+    "title": "표정 변환",
     "category": "이미지",
     "description": "표정·시점·크기를 바꿔요",
     "href": "#screen-11",
@@ -120,7 +120,7 @@ const pcTools = [
   },
   {
     "tool": "ClothSwap",
-    "title": "ClothSwap",
+    "title": "의상 바꾸기",
     "category": "이미지",
     "description": "옷 부분을 칠하면 참고 옷으로",
     "href": "#screen-11",
@@ -146,7 +146,7 @@ const pcTools = [
   },
   {
     "tool": "CineGrade · AI 색보정",
-    "title": "CineGrade · AI 색보정",
+    "title": "색보정",
     "category": "이미지",
     "description": "영화 장면의 색을 AI가 그대로",
     "titleClass": "text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold",
@@ -154,7 +154,7 @@ const pcTools = [
   },
   {
     "tool": "Cinematic Image Blender",
-    "title": "Cinematic Image Blender",
+    "title": "이미지 블렌드",
     "category": "이미지",
     "description": "인물 + 배경 합치기",
     "titleClass": "text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold",
@@ -162,7 +162,7 @@ const pcTools = [
   },
   {
     "tool": "Auto Angle Generator",
-    "title": "Auto Angle Generator",
+    "title": "자동 앵글",
     "category": "이미지",
     "description": "이미지 1장에서 최대 34각도",
     "href": "#screen-11",
@@ -171,7 +171,7 @@ const pcTools = [
   },
   {
     "tool": "SpinAngle",
-    "title": "SpinAngle",
+    "title": "스핀 앵글",
     "category": "이미지",
     "description": "원 위에서 카메라 자리 고르기",
     "href": "#screen-11",
@@ -180,7 +180,7 @@ const pcTools = [
   },
   {
     "tool": "Arrow View",
-    "title": "Arrow View",
+    "title": "화살표 시점",
     "category": "이미지",
     "description": "화살표를 그리면 그 시점으로",
     "href": "#screen-11",
@@ -198,7 +198,7 @@ const pcTools = [
   },
   {
     "tool": "Lip Sync",
-    "title": "Lip Sync",
+    "title": "립싱크",
     "category": "영상",
     "description": "어떤 목소리에도 입 모양 맞추기",
     "href": "#screen-16",
@@ -244,19 +244,19 @@ const toolFilterOptions = [
 const taTools = [
   {
     "tool": "Flex Board",
-    "title": "Flex Board",
+    "title": "플렉스보드",
     "description": "같은 인물·공간으로 컷마다 스토리보드",
     "href": "#screen-ta-41"
   },
   {
     "tool": "Blocking Board",
-    "title": "Blocking Board",
+    "title": "블로킹보드",
     "description": "프롬프트로 3D 동선·카메라, Seedance로 바로",
     "href": "#screen-ta-42"
   },
   {
     "tool": "Turn",
-    "title": "Turn",
+    "title": "턴",
     "description": "사진 1장으로 360° 가상 세트",
     "href": "#screen-ta-09"
   },
@@ -268,49 +268,49 @@ const taTools = [
   },
   {
     "tool": "Director's Cut",
-    "title": "Director's Cut",
+    "title": "디렉터스 컷",
     "description": "그림체 + 대본 → 9컷 스토리보드",
     "href": "#screen-ta-12"
   },
   {
     "tool": "Art Director Pro",
-    "title": "Art Director Pro",
+    "title": "아트 디렉터 프로",
     "description": "이미지 1장에서 키프레임 6장",
     "href": "#screen-ta-12"
   },
   {
     "tool": "SceneSnap",
-    "title": "SceneSnap",
+    "title": "씬 스냅",
     "description": "모든 컷에서 같은 인물",
     "href": "#screen-ta-12"
   },
   {
     "tool": "YouTube Ref",
-    "title": "YouTube Ref",
+    "title": "유튜브 레퍼런스",
     "description": "유튜브 영상의 느낌으로 스토리보드",
     "href": "#screen-ta-12"
   },
   {
     "tool": "Director's Sequence",
-    "title": "Director's Sequence",
+    "title": "디렉터스 시퀀스",
     "description": "키프레임 + 줄거리 → 8장면",
     "href": "#screen-ta-12"
   },
   {
     "tool": "Face Swap",
-    "title": "Face Swap",
+    "title": "얼굴 바꾸기",
     "description": "원래 얼굴을 다른 얼굴로 정확히",
     "href": "#screen-ta-12"
   },
   {
     "tool": "Expression Transformer",
-    "title": "Expression Transformer",
+    "title": "표정 변환",
     "description": "표정·시점·크기를 바꿔요",
     "href": "#screen-ta-12"
   },
   {
     "tool": "ClothSwap",
-    "title": "ClothSwap",
+    "title": "의상 바꾸기",
     "description": "옷 부분을 칠하면 참고 옷으로",
     "href": "#screen-ta-12"
   },
@@ -328,31 +328,31 @@ const taTools = [
   },
   {
     "tool": "CineGrade · AI 색보정",
-    "title": "CineGrade · AI 색보정",
+    "title": "색보정",
     "description": "영화 장면의 색을 AI가 그대로",
     "href": "#screen-ta-12"
   },
   {
     "tool": "Cinematic Image Blender",
-    "title": "Cinematic Image Blender",
+    "title": "이미지 블렌드",
     "description": "인물 + 배경 합치기",
     "href": "#screen-ta-12"
   },
   {
     "tool": "Auto Angle Generator",
-    "title": "Auto Angle Generator",
+    "title": "자동 앵글",
     "description": "이미지 1장에서 최대 34각도",
     "href": "#screen-ta-12"
   },
   {
     "tool": "SpinAngle",
-    "title": "SpinAngle",
+    "title": "스핀 앵글",
     "description": "원 위에서 카메라 자리 고르기",
     "href": "#screen-ta-12"
   },
   {
     "tool": "Arrow View",
-    "title": "Arrow View",
+    "title": "화살표 시점",
     "description": "화살표를 그리면 그 시점으로",
     "href": "#screen-ta-12"
   },
@@ -364,7 +364,7 @@ const taTools = [
   },
   {
     "tool": "Lip Sync",
-    "title": "Lip Sync",
+    "title": "립싱크",
     "description": "어떤 목소리에도 입 모양 맞추기",
     "href": "#screen-ta-16"
   },
@@ -417,19 +417,19 @@ const filter = ref('all')
 const moStudioTools = [
   {
     "tool": "Flex Board",
-    "title": "Flex Board",
+    "title": "플렉스보드",
     "description": "같은 인물·공간으로 컷마다 스토리보드",
     "href": "#mo-41"
   },
   {
     "tool": "Blocking Board",
-    "title": "Blocking Board",
+    "title": "블로킹보드",
     "description": "프롬프트로 3D 동선·카메라, Seedance로 바로",
     "href": "#mo-42"
   },
   {
     "tool": "Turn",
-    "title": "Turn",
+    "title": "턴",
     "description": "사진 1장으로 360° 가상 세트",
     "href": "#mo-09"
   }
@@ -445,49 +445,49 @@ const moImageTools = [
   },
   {
     "tool": "Director's Cut",
-    "title": "Director's Cut",
+    "title": "디렉터스 컷",
     "description": "그림체 + 대본 → 9컷 스토리보드",
     "href": "#mo-10"
   },
   {
     "tool": "Art Director Pro",
-    "title": "Art Director Pro",
+    "title": "아트 디렉터 프로",
     "description": "이미지 1장에서 키프레임 6장",
     "href": "#mo-10"
   },
   {
     "tool": "SceneSnap",
-    "title": "SceneSnap",
+    "title": "씬 스냅",
     "description": "모든 컷에서 같은 인물",
     "href": "#mo-10"
   },
   {
     "tool": "YouTube Ref",
-    "title": "YouTube Ref",
+    "title": "유튜브 레퍼런스",
     "description": "유튜브 영상의 느낌으로 스토리보드",
     "href": "#mo-10"
   },
   {
     "tool": "Director's Sequence",
-    "title": "Director's Sequence",
+    "title": "디렉터스 시퀀스",
     "description": "키프레임 + 줄거리 → 8장면",
     "href": "#mo-10"
   },
   {
     "tool": "Face Swap",
-    "title": "Face Swap",
+    "title": "얼굴 바꾸기",
     "description": "원래 얼굴을 다른 얼굴로 정확히",
     "href": "#mo-11"
   },
   {
     "tool": "Expression Transformer",
-    "title": "Expression Transformer",
+    "title": "표정 변환",
     "description": "표정·시점·크기를 바꿔요",
     "href": "#mo-11"
   },
   {
     "tool": "ClothSwap",
-    "title": "ClothSwap",
+    "title": "의상 바꾸기",
     "description": "옷 부분을 칠하면 참고 옷으로",
     "href": "#mo-11"
   },
@@ -505,31 +505,31 @@ const moImageTools = [
   },
   {
     "tool": "CineGrade · AI 색보정",
-    "title": "CineGrade · AI 색보정",
+    "title": "색보정",
     "description": "영화 장면의 색을 AI가 그대로",
     "href": "#mo-11"
   },
   {
     "tool": "Cinematic Image Blender",
-    "title": "Cinematic Image Blender",
+    "title": "이미지 블렌드",
     "description": "인물 + 배경 합치기",
     "href": "#mo-10"
   },
   {
     "tool": "Auto Angle Generator",
-    "title": "Auto Angle Generator",
+    "title": "자동 앵글",
     "description": "이미지 1장에서 최대 34각도",
     "href": "#mo-11"
   },
   {
     "tool": "SpinAngle",
-    "title": "SpinAngle",
+    "title": "스핀 앵글",
     "description": "원 위에서 카메라 자리 고르기",
     "href": "#mo-11"
   },
   {
     "tool": "Arrow View",
-    "title": "Arrow View",
+    "title": "화살표 시점",
     "description": "화살표를 그리면 그 시점으로",
     "href": "#mo-11"
   }
@@ -545,7 +545,7 @@ const moVideoTools = [
   },
   {
     "tool": "Lip Sync",
-    "title": "Lip Sync",
+    "title": "립싱크",
     "description": "어떤 목소리에도 입 모양 맞추기",
     "href": "#mo-16"
   }

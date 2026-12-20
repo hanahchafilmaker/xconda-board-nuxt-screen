@@ -414,42 +414,42 @@ const STUDIO_SCREENS: StudioScreen[] = [
   { id: 'sheet', head: '이미지', stage: '준비', label: '시트', en: 'Prepare · Sheets', screen: 7, moScreen: 7, screens: [7, 8, 9], moScreens: [7, 8, 9], modes: [
     { id: 'character', label: '인물 시트', en: 'Character Sheet', screen: 7, moScreen: 7 },
     { id: 'background', label: '공간 시트', en: 'Background Sheet', screen: 8, moScreen: 8 },
-    { id: 'turn', label: '360° 공간 Turn', en: 'Turn', screen: 9, moScreen: 9 },
+    { id: 'turn', label: '360° 공간 턴', en: 'Turn', screen: 9, moScreen: 9 },
   ] },
   { id: 'image-create', head: '이미지', stage: '제작', label: '이미지 생성', en: 'Create · Image Generator', screen: 10, moScreen: 10, screens: [10], moScreens: [10], modes: [
     { id: 'generate', label: '이미지 생성', en: 'Image Generator', screen: 10, moScreen: 10 },
   ] },
   { id: 'image-polish', head: '이미지', stage: '다듬기', label: '이미지 다듬기', en: 'Polish · Image', screen: 12, moScreen: 12, screens: [12], moScreens: [12], modes: [
-    { id: 'face-swap', label: '얼굴 바꾸기 Face Swap', en: 'Face Swap', tool: 'face-swap' },
-    { id: 'cloth-swap', label: '얼굴 바꾸기 ClothSwap', en: 'ClothSwap', tool: 'cloth-swap' },
-    { id: 'expression', label: '보정 Expression Transformer', en: 'Expression Transformer', tool: 'expression' },
-    { id: 'art-director', label: '보정 Art Director Pro', en: 'Art Director Pro', tool: 'art-director' },
-    { id: 'background-blend', label: '블렌드 Cinematic Image Blender', en: 'Cinematic Image Blender', tool: 'background-blend' },
-    { id: 'auto-angle', label: '앵글 Auto Angle Generator', en: 'Auto Angle Generator', tool: 'auto-angle' },
-    { id: 'spin-angle', label: '앵글 SpinAngle', en: 'SpinAngle', tool: 'spin-angle' },
-    { id: 'arw-view', label: '앵글 Arrow View', en: 'Arrow View', tool: 'arw-view' },
+    { id: 'face-swap', label: '얼굴 바꾸기', en: 'Face Swap', tool: 'face-swap' },
+    { id: 'cloth-swap', label: '의상 바꾸기', en: 'ClothSwap', tool: 'cloth-swap' },
+    { id: 'expression', label: '표정 변환', en: 'Expression Transformer', tool: 'expression' },
+    { id: 'art-director', label: '아트 디렉터 프로', en: 'Art Director Pro', tool: 'art-director' },
+    { id: 'background-blend', label: '이미지 블렌드', en: 'Cinematic Image Blender', tool: 'background-blend' },
+    { id: 'auto-angle', label: '자동 앵글', en: 'Auto Angle Generator', tool: 'auto-angle' },
+    { id: 'spin-angle', label: '스핀 앵글', en: 'SpinAngle', tool: 'spin-angle' },
+    { id: 'arw-view', label: '화살표 시점', en: 'Arrow View', tool: 'arw-view' },
   ] },
   { id: 'board', head: '영상', stage: '준비', label: '스토리보드', en: 'Prepare · Storyboard', screen: 41, moScreen: 41, screens: [41, 42], moScreens: [41, 42], modes: [
-    { id: 'flex', label: 'Flex Board', en: 'Flex Board', screen: 41, moScreen: 41 },
-    { id: 'blocking', label: 'Blocking Board', en: 'Blocking Board', screen: 42, moScreen: 42 },
+    { id: 'flex', label: '플렉스보드', en: 'Flex Board', screen: 41, moScreen: 41 },
+    { id: 'blocking', label: '블로킹보드', en: 'Blocking Board', screen: 42, moScreen: 42 },
   ] },
   { id: 'video', head: '영상', stage: '제작', label: '영상', en: 'Create · Video', screen: 13, moScreen: 13, screens: [13, 14], moScreens: [13, 14], modes: [
     { id: 'general', label: '일반', en: 'General', screen: 13, moScreen: 13 },
-    { id: 'directors-cut', label: "컷 Director's Cut", en: "Director's Cut", tool: 'directors-cut' },
-    { id: 'drct-seq', label: "시퀀스 Director's Sequence", en: "Director's Sequence", tool: 'drct-seq' },
+    { id: 'directors-cut', label: '디렉터스 컷', en: "Director's Cut", tool: 'directors-cut' },
+    { id: 'drct-seq', label: '디렉터스 시퀀스', en: "Director's Sequence", tool: 'drct-seq' },
   ] },
   { id: 'post', head: '영상', stage: '다듬기', label: '', en: 'Polish', screen: 16, moScreen: 16, screens: [16], moScreens: [16], modes: [
-    { id: 'cine-grade', label: '색보정 CineGrade AI', en: 'CineGrade AI', tool: 'cine-grade' },
-    { id: 'upscale-image', label: '업스케일 이미지 Upscaler', en: 'Upscaler', tool: 'upscale' },
-    { id: 'upscale-video', label: '업스케일 영상 Video Upscaler', en: 'Video Upscaler', tool: 'video-upscale' },
-    { id: 'lipsync', label: '오디오 Lip Sync', en: 'Audio · Lip Sync', tool: 'lipsync' },
-    { id: 'bgm', label: '오디오 배경음악 생성', en: 'Audio · Background Music', tool: 'bgm' },
+    { id: 'cine-grade', label: '색보정', en: 'CineGrade AI', tool: 'cine-grade' },
+    { id: 'upscale-image', label: '이미지 업스케일', en: 'Upscaler', tool: 'upscale' },
+    { id: 'upscale-video', label: '영상 업스케일', en: 'Video Upscaler', tool: 'video-upscale' },
+    { id: 'lipsync', label: '립싱크', en: 'Audio · Lip Sync', tool: 'lipsync' },
+    { id: 'bgm', label: '배경음악 생성', en: 'Audio · Background Music', tool: 'bgm' },
   ] },
 ]
 // 레퍼런스 소스로 흡수된 도구(독립 화면 없음): 검색에서만 찾고 만들기 화면에서 연다.
 const STUDIO_ABSORBED: (StudioMode & { screenId: string })[] = [
-  { id: 'scene-snap', label: 'SceneSnap', en: 'SceneSnap', tool: 'scene-snap', screenId: 'video' },
-  { id: 'youtube-ref', label: 'YouTube Ref', en: 'YouTube Ref', tool: 'youtube-ref', screenId: 'video' },
+  { id: 'scene-snap', label: '씬 스냅', en: 'SceneSnap', tool: 'scene-snap', screenId: 'video' },
+  { id: 'youtube-ref', label: '유튜브 레퍼런스', en: 'YouTube Ref', tool: 'youtube-ref', screenId: 'video' },
 ]
 function studioScreenFor(d: Device, n: number): StudioScreen | null {
   return STUDIO_SCREENS.find(s => (d === 'mo' ? s.moScreens : s.screens).includes(n)) || null
@@ -799,7 +799,7 @@ function mergeSidebarCategories(screen: HTMLElement) {
 type OpField = { label: string, kind: 'upload' | 'select' | 'text' | 'textarea' | 'chips', hint?: string, options?: string[] }
 const OPERATING_TOOLS: Record<string, { desc: string, fields: OpField[] }> = {
   'face-swap': { desc: '원본 이미지의 얼굴을 다른 얼굴로 교체하세요. 브러시로 교체할 얼굴의 영역을 선택한 뒤, 새로운 얼굴 이미지를 업로드하면 얼굴이 교체됩니다.', fields: [
-    { label: 'Models', kind: 'select' },
+    { label: '모델', kind: 'select' },
     { label: '원본 이미지', kind: 'upload', hint: '교체하고자 하는 영역을 브러시로 색칠' },
     { label: '교체할 이미지', kind: 'upload' },
   ] },
@@ -815,7 +815,7 @@ const OPERATING_TOOLS: Record<string, { desc: string, fields: OpField[] }> = {
     { label: '참조 의상', kind: 'upload' },
   ] },
   'upscale': { desc: '저해상도 이미지를 4K 화질로 변환하세요. AI가 디테일을 높여, 더 선명하고 또렷한 결과물을 만듭니다.', fields: [
-    { label: 'Models', kind: 'select' },
+    { label: '모델', kind: 'select' },
     { label: '원본 이미지', kind: 'upload' },
     { label: '보정 모델', kind: 'select' },
     { label: '보정 기준', kind: 'select' },
@@ -824,8 +824,8 @@ const OPERATING_TOOLS: Record<string, { desc: string, fields: OpField[] }> = {
     { label: '변형 정도', kind: 'chips' },
   ] },
   'cine-grade': { desc: '참조할 영화 스틸 이미지를 업로드하면 AI가 색보정, 대비, 분위기를 당신의 사진에 즉시 적용합니다.', fields: [
-    { label: 'Your Photo', kind: 'upload', hint: '편집할 사진 업로드' },
-    { label: 'Reference Movie Still', kind: 'upload', hint: '참조할 사진 업로드' },
+    { label: '내 사진', kind: 'upload', hint: '편집할 사진 업로드' },
+    { label: '참조할 영화 스틸', kind: 'upload', hint: '참조할 사진 업로드' },
   ] },
   'background-blend': { desc: '인물과 배경을 하나의 이미지로 자연스럽게 합성하여 시네마틱한 분위기를 연출합니다.', fields: [
     { label: '인물 이미지 업로드', kind: 'upload' },
@@ -834,11 +834,11 @@ const OPERATING_TOOLS: Record<string, { desc: string, fields: OpField[] }> = {
   ] },
   'auto-angle': { desc: '이미지 한 장으로 최대 34개의 카메라 앵글을 자동으로 생성하세요.', fields: [
     { label: '원본 이미지', kind: 'upload' },
-    { label: '카메라 앵글', kind: 'chips', hint: 'Select All / Deselect All' },
+    { label: '카메라 앵글', kind: 'chips', hint: '전체 선택 / 전체 해제' },
   ] },
   'spin-angle': { desc: '원을 그려 카메라 위치를 지정하고 화살표로 방향을 표시하세요. AI가 해당 시점의 이미지를 생성합니다.', fields: [
     { label: '원본 이미지', kind: 'upload', hint: '시작하려면 이미지를 업로드하세요.' },
-    { label: 'Circle = Camera · Arrow = Direction', kind: 'chips', options: ['Circle', 'Arrow', 'Clear', 'New Image'] },
+    { label: '원 = 카메라 · 화살표 = 방향', kind: 'chips', options: ['원', '화살표', '지우기', '새 이미지'] },
   ] },
   'arw-view': { desc: '이미지를 업로드한 뒤, 화살표를 그려 원하는 시점을 지정하면 AI가 해당 시점의 장면을 생성합니다.', fields: [
     { label: '원본 이미지', kind: 'upload', hint: '시작하려면 이미지를 업로드하세요.' },
@@ -857,20 +857,20 @@ const OPERATING_TOOLS: Record<string, { desc: string, fields: OpField[] }> = {
     { label: '시나리오', kind: 'textarea', hint: '시나리오 입력.' },
     { label: '배경 이미지', kind: 'upload', hint: '배경 이미지를 업로드하면 모든 컷에서 건축 구조, 가구, 조명, 소품 배치가 동일하게 유지됩니다.' },
     { label: '배역 이름', kind: 'text' },
-    { label: 'Face ID', kind: 'upload' },
+    { label: '얼굴 ID', kind: 'upload' },
     { label: '의상 참조', kind: 'upload' },
   ] },
   'scene-snap': { desc: '참조 이미지를 업로드하면 AI가 이를 분석해 6개의 키프레임으로 구성된 시네마틱 스토리보드를 생성합니다.', fields: [
     { label: '참조 이미지', kind: 'upload' },
   ] },
   'youtube-ref': { desc: '영상 링크를 붙여넣으면 AI가 영상의 비주얼 스타일을 분석해 9컷 시네마틱 스토리보드를 생성합니다.', fields: [
-    { label: 'YouTube URL', kind: 'text' },
-    { label: 'Character References (선택 사항)', kind: 'upload', hint: '신체/ 의상 · 얼굴' },
+    { label: '유튜브 주소', kind: 'text' },
+    { label: '인물 레퍼런스 (선택 사항)', kind: 'upload', hint: '신체/ 의상 · 얼굴' },
   ] },
   'drct-seq': { desc: '키프레임을 업로드해 캐릭터를 고정하고 시놉시스를 작성하면 AI가 하나의 이야기로 이어지는 8컷을 생성합니다.', fields: [
     { label: '키프레임', kind: 'upload', hint: '시작하려면 키프레임을 업로드하세요.' },
     { label: '시놉시스 (선택 사항)', kind: 'textarea', hint: '스토리, 분위기, 배경을 작성하세요.' },
-    { label: "Director's Note", kind: 'textarea', hint: '다음 장면은 시네마틱한 긴장감을 강조해 연출하세요.' },
+    { label: '연출 노트', kind: 'textarea', hint: '다음 장면은 시네마틱한 긴장감을 강조해 연출하세요.' },
   ] },
   'video-upscale': { desc: '영상의 해상도를 최대 4K까지 높입니다. 만든 영상을 고르거나 직접 올리세요.', fields: [
     { label: '원본 영상', kind: 'upload' },
@@ -890,10 +890,10 @@ const OPERATING_TOOLS: Record<string, { desc: string, fields: OpField[] }> = {
     { label: '길이', kind: 'chips', options: ['15초', '30초', '1분'] },
     { label: '프롬프트', kind: 'textarea', hint: '원하는 악기와 분위기를 적어 주세요' },
   ] },
-  'seed-audio': { desc: 'SeedAudio Studio', fields: [
-    { label: 'Configure Studio', kind: 'select' },
-    { label: 'Voice', kind: 'select' },
-    { label: 'Duration', kind: 'chips' },
+  'seed-audio': { desc: '시드오디오 스튜디오', fields: [
+    { label: '스튜디오 설정', kind: 'select' },
+    { label: '목소리', kind: 'select' },
+    { label: '길이', kind: 'chips' },
   ] },
 }
 const TOOL_KO_LABEL: Record<string, string> = {
@@ -1677,7 +1677,7 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
   }
   const toolsHost = el.querySelector('[data-uiux-tools]')
   if (toolsHost) {
-    ;[['Face Swap','face-swap'],['Expression Transformer','expression'],['ClothSwap','cloth-swap'],['Upscaler','upscale'],['CineGrade AI','cine-grade'],['Cinematic Image Blender','background-blend'],['Auto Angle Generator','auto-angle'],['SpinAngle','spin-angle'],['Arrow View','arw-view']].forEach(([label, key]) => {
+    ;[['얼굴 바꾸기','face-swap'],['표정 변환','expression'],['의상 바꾸기','cloth-swap'],['이미지 업스케일','upscale'],['색보정','cine-grade'],['이미지 블렌드','background-blend'],['자동 앵글','auto-angle'],['스핀 앵글','spin-angle'],['화살표 시점','arw-view']].forEach(([label, key]) => {
       const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<strong>${label}</strong>`
       b.addEventListener('click', () => { el.remove(); openStudioTool(screen, key, label) })
       toolsHost.appendChild(b)

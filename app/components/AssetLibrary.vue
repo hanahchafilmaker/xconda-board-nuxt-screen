@@ -23,7 +23,7 @@ const href = n => props.device === 'mo' ? `#mo-${pad(n)}` : props.device === 'ta
 // 화면 번호는 기기 공통 정본 (2026-12-19 통일)
 const toolScreens = computed(() => ({ image: 10, video: 13, flex: 41, blocking: 42, turn: 9, create: 10 }))
 const tools = computed(() => [
-  { id: 'video', label: '영상 생성', desc: 'Ref-to-video', icon: Clapperboard, screen: toolScreens.value.video },
+  { id: 'video', label: '영상 생성', desc: '레퍼런스 영상', icon: Clapperboard, screen: toolScreens.value.video },
   { id: 'image', label: '이미지 생성', desc: '레퍼런스로 이미지 만들기', icon: ImageIcon, screen: toolScreens.value.image },
   { id: 'flex', label: 'Flex Board', desc: '컷에 에셋 연결하기', icon: LayoutGrid, screen: toolScreens.value.flex },
   { id: 'blocking', label: 'Blocking Board', desc: '장면에 에셋 배치하기', icon: Box, screen: toolScreens.value.blocking },
@@ -622,7 +622,7 @@ watch([tab, scope, currentProject, view], () => {
 
         <div v-if="detail.kind === 'video'" class="mt-5 rounded-xl border border-(--x-border) bg-(--x-panel) p-3">
           <p class="text-(length:--x-text-xs) font-bold text-(--x-text)">1080p 최종 생성</p>
-          <p class="mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">Draft 결과는 1080p 최종으로 올릴 수 있어요. 전환 기한 D-11 · 기한이 지나면 최종 생성 버튼이 사라지고 Draft만 남아요.</p>
+          <p class="mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 결과는 1080p 최종으로 올릴 수 있어요. 전환 기한 D-11 · 기한이 지나면 최종 생성 버튼이 사라지고 초안만 남아요.</p>
           <a :href="href(14)" class="mt-2.5 flex h-11 items-center justify-center rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="detail = null">1080p 최종 생성</a>
         </div>
 

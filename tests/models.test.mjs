@@ -114,8 +114,9 @@ describe('imagePrice', () => {
     assert.equal(imagePrice(image('gpt-image-2.5'), '2K', 1, { refImages: 0 }), null)
   })
 
-  test('미확정 단가 모델은 null', () => {
-    assert.equal(imagePrice(image('seedream-5.5'), '2K', 1, { refImages: 0 }), null)
+  test('Seedream 5.5 별표5 단가 · 참조 장당 +3', () => {
+    assert.equal(imagePrice(image('seedream-5.5'), '2K', 1, { refImages: 0 }), 14)
+    assert.equal(imagePrice(image('seedream-5.5'), '1K', 2, { refImages: 1 }), 8 * 2 + 3)
   })
 
   test('Seedream 5.0 Pro 참조 2장째부터 장당 +1', () => {

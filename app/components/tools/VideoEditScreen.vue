@@ -87,7 +87,7 @@ function openMode(m) {
       <div class="flex flex-wrap items-center gap-2"><h2 class="text-(length:--x-text-2xl) font-bold leading-tight tracking-[-0.02em]">영상 생성</h2></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">1080p 최종 생성 8초 1,808cr</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="mt-4 shrink-0 text-(length:--x-text-base) font-semibold leading-relaxed">모델</p></div>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">확인 · 진행 중 · FINAL · 1080p</p></div>
+      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">확인 · 진행 중 · 최종 · 1080p</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton as="a" href="#screen-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Seedance 2.5 · 최대 30초 · 1080p</XButton>
       </div>
@@ -117,7 +117,7 @@ function openMode(m) {
       <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Draft</XButton>
+        <XButton as="a" href="#screen-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">초안</XButton>
         <XButton as="a" href="#screen-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p<Lock :size="13" aria-hidden="true" class="shrink-0" /></XButton>
         <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">16:9 ▾</XButton>
         <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">길이 ▾</XButton>
@@ -132,7 +132,7 @@ function openMode(m) {
         <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프롬프트로 가기 →</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✕ 프롬프트가 비어 있어요. 만들 장면을 적으면 생성할 수 있어요</p></div>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✓ Draft 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</p></div>
+      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✓ 초안 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton as="a" href="#screen-14" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">길이 고르기 →</XButton>
       </div>
@@ -145,7 +145,7 @@ function openMode(m) {
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">5초 추천</XButton>
       </div>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">Draft · 480p · 길이를 고르면 예상 차감이 보여요</p></div>
+      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 480p · 길이를 고르면 예상 차감이 보여요</p></div>
       <XButton as="a" href="#screen-14" class="h-12 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">길이를 골라 주세요</XButton>
       <div class="flex w-full shrink-0 flex-col gap-2"><CommunityShareButton device="pc" wide /><span class="w-full text-left text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 크레딧 확인 중</span></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
@@ -215,7 +215,7 @@ function openMode(m) {
       <div class="flex flex-wrap items-center gap-2"><h2 class="text-(length:--x-text-2xl) font-bold leading-tight tracking-[-0.02em]">영상 생성</h2></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">1080p 최종 생성 8초 1,808cr</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="mt-4 shrink-0 text-(length:--x-text-base) font-semibold leading-relaxed">모델</p></div>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">확인 · 진행 중 · FINAL · 1080p</p></div>
+      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">확인 · 진행 중 · 최종 · 1080p</p></div>
       <XButton as="a" href="#screen-ta-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Seedance 2.5 · 최대 30초 · 1080p</XButton>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">글</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">첫/끝 프레임</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">늘리기</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">· 480p~1080p</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">· 4~30초</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">· 초안 지원</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">참조: 이미지 30 · 영상 10 · 오디오 10 (최대 50개)</p></div>
@@ -240,7 +240,7 @@ function openMode(m) {
       <XButton as="a" href="#screen-ta-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">A+</XButton>
       <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p></div>
-      <XButton as="a" href="#screen-ta-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Draft</XButton>
+      <XButton as="a" href="#screen-ta-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">초안</XButton>
       <XButton as="a" href="#screen-ta-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p<Lock :size="13" aria-hidden="true" class="shrink-0" /></XButton>
       <XButton as="a" href="#screen-ta-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">16:9 ▾</XButton>
       <XButton as="a" href="#screen-ta-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">길이 ▾</XButton>
@@ -250,14 +250,14 @@ function openMode(m) {
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✕ 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</p></div>
       <XButton as="a" href="#screen-ta-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프롬프트로 가기 →</XButton>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✕ 프롬프트가 비어 있어요. 만들 장면을 적으면 생성할 수 있어요</p></div>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✓ Draft 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</p></div>
+      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✓ 초안 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</p></div>
       <XButton as="a" href="#screen-ta-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">길이 고르기 →</XButton>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✕ 길이를 골라 주세요. 고르면 예상 차감이 보여요</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">생성이 꺼진 이유 · 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</p></div>
       
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
       <XButton as="a" href="#screen-ta-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">5초 추천</XButton>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">Draft · 480p · 길이를 고르면 예상 차감이 보여요</p></div>
+      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 480p · 길이를 고르면 예상 차감이 보여요</p></div>
       <XButton as="a" href="#screen-ta-16" class="h-12 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">길이를 골라 주세요</XButton>
       <div class="flex w-full shrink-0 flex-col gap-2"><CommunityShareButton device="ta" wide /><span class="w-full text-left text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 크레딧 확인 중</span></div>
       <XButton as="a" href="#screen-ta-16" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Bell :size="14" aria-hidden="true" class="shrink-0" />끝나면 알림</XButton>
