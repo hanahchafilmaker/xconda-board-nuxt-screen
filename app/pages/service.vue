@@ -2224,7 +2224,7 @@ function accountAvatar(prefix: string) {
   btn.setAttribute('aria-expanded', 'false')
   const menu = document.createElement('nav')
   menu.className = 'service-account-menu'
-  menu.setAttribute('aria-label', '계정 전환 메뉴')
+  menu.setAttribute('aria-label', t('계정 전환 메뉴'))
   menu.hidden = true
   const mo = prefix === '#mo-'
   const renderMenu = () => {

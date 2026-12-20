@@ -367,7 +367,7 @@ const statusTone = (v: string | number) => {
         </template>
       </main>
     </div>
-    <Teleport to="body"><AdminScreen v-if="grantOpen" device="pc" @close="grantOpen = false" /></Teleport>
+    <Teleport to=".service"><AdminScreen v-if="grantOpen" device="pc" @close="grantOpen = false" /></Teleport>
   </div>
 </template>
 
