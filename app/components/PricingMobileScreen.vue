@@ -175,9 +175,9 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="m-0 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">전체 도구 보기 · « 메뉴 접기</p>
 </div>
 </details>
-<p class="mb-0 text-(length:--x-text-xs) text-(--x-text-3)">요금제</p>
-<h1 class="mb-0 mt-1 text-(length:--x-text-xl) font-extrabold leading-tight tracking-[-0.3px]">모든 기능을 하나의 구독으로</h1>
-<p class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
+<p class="x-eyebrow mb-0">요금제</p>
+<h1 class="x-h1 mb-0 mt-1">모든 기능을 하나의 구독으로</h1>
+<p class="x-subtitle mb-0 mt-2">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
 <div class="mt-4 flex items-center gap-2">
 <span @click="planTab = 'sub'" :class="planTab === 'sub' ? 'rounded-md border border-(--x-border) bg-white/[0.03] px-3 py-1.5 text-(length:--x-text-sm) font-medium' : 'rounded-md px-3 py-1.5 text-(length:--x-text-sm) text-(--x-text-3)'">구독</span>
 <span @click="planTab = 'pack'" :class="planTab === 'pack' ? 'rounded-md border border-(--x-border) bg-white/[0.03] px-3 py-1.5 text-(length:--x-text-sm) font-medium' : 'rounded-md px-3 py-1.5 text-(length:--x-text-sm) text-(--x-text-3)'">크레딧 팩</span>
@@ -355,8 +355,8 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="m-0 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">전체 도구 보기 · « 메뉴 접기</p>
 </div>
 </details>
-<h1 class="text-(length:--x-text-xl) font-extrabold tracking-[-0.3px]">요금제</h1>
-<p class="mb-1.5 mt-1 text-(length:--x-text-sm) font-medium">모든 기능을 하나의 구독으로</p>
+<h1 class="x-h1">요금제</h1>
+<p class="x-subtitle mb-1.5 mt-1">모든 기능을 하나의 구독으로</p>
 <p class="mb-4 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
 <div role="tablist" aria-label="결제 주기" class="mb-2 flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
 <XButton @click="billing = 'monthly'" role="tab" :aria-selected="billing === 'monthly'" :class="billing === 'monthly' ? 'h-10 flex-1 whitespace-nowrap px-0 text-(length:--x-text-sm) font-bold hover:bg-(--x-brand)/90' : 'h-10 flex-1 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text-2)'">월간 결제</XButton>

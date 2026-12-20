@@ -60,9 +60,9 @@ function selectTool(slug: string) {
     </nav>
 
     <main class="guide-main">
-      <p class="guide-eyebrow">{{ tool.eyebrow }}</p>
-      <h1 class="guide-title">{{ tool.heading.replace('FlexBoard', 'Flex Board') }}</h1>
-      <p v-if="tool.subtitle" class="guide-subtitle">{{ tool.subtitle }}</p>
+      <p class="x-eyebrow guide-eyebrow">{{ tool.eyebrow }}</p>
+      <h1 class="x-h1 guide-title">{{ tool.heading.replace('FlexBoard', 'Flex Board') }}</h1>
+      <p v-if="tool.subtitle" class="x-subtitle guide-subtitle">{{ tool.subtitle }}</p>
 
       <!-- 가이드 영상: 운영 GuideVideo 방식(플레이스홀더 → 클릭 재생).
            허브 영상 번호 미확정이라 샘플 영상 목업으로 연결돼 있다. -->
@@ -136,9 +136,10 @@ function selectTool(slug: string) {
 .guide-tab { height:44px; min-height:44px; flex-shrink:0; padding:0 var(--x-space-16) !important; border:0; border-radius:var(--x-radius-md); background:var(--x-elevated); color:var(--x-text-2); font-size:var(--x-text-sm); font-weight:600; cursor:pointer; white-space:nowrap; }
 .guide-tab.active { background:rgba(253,203,29,0.14); color:var(--x-brand); font-weight:800; box-shadow:inset 0 0 0 1px rgba(253,203,29,0.55); }
 .guide-main { padding:var(--x-space-32) var(--x-space-16) var(--x-space-48); }
-.guide-eyebrow { margin:0 0 var(--x-space-8); color:var(--x-text-3); font-size:var(--x-text-sm); font-weight:600; letter-spacing:.14em; }
-.guide-title { margin:0; font-size:var(--x-text-2xl); font-weight:800; line-height:1.12; letter-spacing:-.02em; }
-.guide-subtitle { margin:var(--x-space-12) 0 0; font-size:var(--x-text-lg); font-weight:750; line-height:1.45; }
+/* 타이포는 공통 .x-eyebrow/.x-h1/.x-subtitle (위계 통일 2026-12-20) — 여기서는 간격만 */
+.guide-eyebrow { margin:0 0 var(--x-space-8); }
+.guide-title { margin:0; }
+.guide-subtitle { margin:var(--x-space-12) 0 0; }
 .guide-video-wrap { margin-top:var(--x-space-24); }
 .guide-card { margin-top:var(--x-space-16); padding:var(--x-space-20); }
 .guide-desc { margin:0; color:var(--x-text-2); font-size:var(--x-text-base); line-height:1.7; }
@@ -165,9 +166,6 @@ function selectTool(slug: string) {
 .guide-pc .guide-tabs, .guide-ta .guide-tabs { padding:var(--x-space-12) var(--x-space-40) var(--x-space-16); }
 .guide-pc .guide-main { max-width:920px; margin:0 auto; padding:var(--x-space-48) var(--x-space-40) var(--x-space-64); }
 .guide-ta .guide-main { max-width:760px; margin:0 auto; padding:var(--x-space-40) var(--x-space-32) var(--x-space-64); }
-.guide-pc .guide-title { font-size:36px; }
-.guide-ta .guide-title { font-size:32px; }
-.guide-pc .guide-subtitle { font-size:var(--x-text-xl); }
 
 @media (prefers-reduced-motion: reduce) { .guide * { transition:none !important; } }
 </style>

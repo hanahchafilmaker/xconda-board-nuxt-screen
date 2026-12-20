@@ -251,12 +251,12 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
       <div class="app-layout" :class="isPc ? 'mx-auto grid w-full max-w-[1008px] grid-cols-[minmax(0,1fr)] items-start gap-5' : 'mx-auto w-full max-w-[680px]'">
         <!-- 본문 열 -->
         <div class="min-w-0">
-          <p class="m-0 flex items-center gap-2 text-(length:--x-text-xs) font-semibold text-(--x-brand)">
+          <p class="x-eyebrow m-0 flex items-center gap-2">
             <Building2 :size="14" aria-hidden="true" />
             <span>Enterprise · 워크스페이스</span>
           </p>
-          <h1 class="m-0 mt-2 font-bold leading-tight" :class="isMo ? 'text-(length:--x-text-xl)' : 'text-(length:--x-text-2xl)'">워크스페이스 이용 신청</h1>
-          <p class="m-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-soft)">
+          <h1 class="x-h1 m-0 mt-2">워크스페이스 이용 신청</h1>
+          <p class="x-subtitle m-0 mt-2">
             팀과 함께 쓸 워크스페이스를 신청해 주세요. 신청 내용을 심사한 뒤 담당자 이메일로 결과를 안내해 드려요.
           </p>
           <div class="mt-4 flex items-start gap-2.5 rounded-(--x-radius-lg) border border-[rgba(253,203,29,0.4)] bg-(--x-brand)/[0.07] px-4 py-3.5" role="note">

@@ -169,8 +169,8 @@ onMounted(async () => {
 
 <template>
   <main class="mx-auto max-w-3xl px-5 py-10 text-white">
-    <h1 class="text-2xl font-bold">라이브러리 시험실</h1>
-    <p class="mt-2 text-sm text-white/60">신규 라이브러리 8종을 실제 화면에 붙인 시험 페이지야. 본체 서비스 화면과는 분리돼 있어.</p>
+    <h1 class="x-h1">라이브러리 시험실</h1>
+    <p class="x-subtitle mt-2">신규 라이브러리 8종을 실제 화면에 붙인 시험 페이지야. 본체 서비스 화면과는 분리돼 있어.</p>
 
     <section class="mt-10">
       <h2 class="text-lg font-semibold">Yjs · 실시간 공동 편집</h2>

@@ -353,10 +353,11 @@
 }
 
 /* ---- 정보 위계·정렬 통일 (2026-12-12 Cha "전체적으로 정렬 안맞고 정보 위계도 안맞음") ----
- * 타입 스케일 (토큰 --x-text-* 12/13/15/18/22/30 위에 역할 고정):
- *   .x-display 36/800 히어로·랜딩 전용 (일반 화면 제목에 쓰지 않음)
- *   .x-h1      28/700 화면 제목 (기기 공통, 한 화면 1개)
- *   .x-h2      20/700 큰 섹션 제목
+ * 사용 규칙 정본: doc/ui-typography-guide.md (2026-12-20). <h1>은 lint가 x-h1/x-display를 강제.
+ * 타입 스케일 (토큰 --x-text-* 12/13/15/18/22/30 위에 역할 고정, 모바일 ≤767px 값은 괄호):
+ *   .x-display 36/800 (30) 히어로·랜딩 전용 (일반 화면 제목에 쓰지 않음)
+ *   .x-h1      32/800 (26) 화면 제목 (기기 공통, 한 화면 1개)
+ *   .x-h2      22/700 큰 섹션 제목
  *   .x-h3      16/700 섹션·카드 제목
  *   .x-eyebrow 12/700 브랜드 눈썹 라벨 (제목 위 섹션 표시)
  *   .x-subtitle 15/400 text-2 제목 아래 설명 한 줄
@@ -440,6 +441,11 @@
   .x-table-head { font-size: var(--x-text-sm); line-height: 1.5; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); }
   .x-badge { display: inline-flex; align-items: center; gap:4px; white-space: nowrap; font-size: var(--x-text-xs); line-height: 1.35; font-weight: 600; }
 
+  /* 모바일 폭에서 제목 한 단계 축소 (/service 밖 화면 포함) */
+  @media (max-width: 767px) {
+    .x-display { font-size: var(--x-text-2xl); }
+    .x-h1 { font-size: 26px; }
+  }
   /* 섹션 눈썹 라벨: 제목 위 작은 브랜드 라벨로 섹션 시작을 또렷하게 */
   .x-eyebrow { font-size: var(--x-text-xs); line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; color: var(--x-brand); }
   /* 섹션 헤더 행: 제목 왼쪽 정렬선 고정, 액션은 오른쪽 끝으로 */

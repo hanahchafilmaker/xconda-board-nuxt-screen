@@ -131,6 +131,14 @@ for (const file of vueFiles) {
     }
   }
 
+  // 화면 제목 위계 (2026-12-20 통일): <h1>은 공통 .x-h1(화면 제목) 또는
+  // .x-display(히어로)만 쓴다. 크기·굵기를 직접 주면 화면마다 위계가 어긋난다.
+  for (const m of text.matchAll(/<h1\b([^>]*)>/g)) {
+    if (!/(?<![:\w-])class="[^"]*\bx-(?:h1|display)\b/.test(m[1])) {
+      errors.push(`${rel(file)}:${lineOf(text, m.index)} <h1>에 x-h1/x-display 클래스 없음 (화면 제목 위계 통일)`)
+    }
+  }
+
   const colors = text.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []
   if (colors.length) {
     hardColorTotal += colors.length

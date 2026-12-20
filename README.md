@@ -58,6 +58,14 @@ npm run preview    # 빌드 결과 미리보기
   Actions 탭에서 수동 실행(workflow_dispatch)도 된다. 저장소 Secrets에
   `CLOUDFLARE_API_TOKEN`(Pages: Edit 권한), `CLOUDFLARE_ACCOUNT_ID`가 필요하다.
 
+## UI 규칙 문서
+
+새 화면을 만들거나 고치기 전에 읽는다. 이 문서대로 쓰면 디자인 검수 없이 같은 모양이 나온다.
+
+- [doc/ui-typography-guide.md](doc/ui-typography-guide.md) — 텍스트 위계(눈썹·제목·부제·본문). `<h1>`은 lint가 강제
+- [doc/ui-button-card-guide.md](doc/ui-button-card-guide.md) — 버튼·카드
+- [doc/ui-notice.md](doc/ui-notice.md) — 안내문
+
 ## 검사 스크립트
 
 ```bash
@@ -75,7 +83,7 @@ npm run axe        # 접근성 검사 (generate + Playwright 필요, 아래 참�
 - **오류(실패)**: 화면 파일이 pc/ta/mo 각 01~46이 아닐 때, 레지스트리
   (`app/data/viewer-screens.ts`) import·목록·제목 정합이 깨졌을 때(PC/태블릿
   제목 불일치 포함), `<img>`에 `alt`가 없을 때, 아이콘만 있는 버튼에
-  `aria-label`/`title`이 없을 때, 로케일(en/ja/zh) 키 집합이 다를 때
+  `aria-label`/`title`이 없을 때, `<h1>`에 `x-h1`/`x-display` 클래스가 없을 때, 로케일(en/ja/zh) 키 집합이 다를 때
 - **경고(통과)**: 하드코딩 hex 색상(토큰 `--x-*` 사용 권장), `console.log`.
   CSS 파일(`app/assets/css/*`)은 토큰 정의처라 제외한다.
   `node scripts/check.mjs --strict`를 주면 경고도 실패로 친다.

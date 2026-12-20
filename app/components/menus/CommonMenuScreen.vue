@@ -104,7 +104,7 @@ function moOpenLang() {
 
     <main class="min-w-0 flex-1 px-14 py-6">
       <div class="flex items-center gap-4">
-        <h1 class="text-(length:--x-text-xl) font-semibold">무엇을 만들까요?</h1>
+        <h1 class="x-h1">무엇을 만들까요?</h1>
         <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
       </div>
       <p class="mt-0 text-(length:--x-text-xs) text-(--x-text-3)">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
@@ -268,7 +268,7 @@ function moOpenLang() {
 
     <main class="min-w-0 flex-1">
       <div class="flex items-center gap-3">
-        <h1 class="text-(length:--x-text-xl) font-semibold">무엇을 만들까요?</h1>
+        <h1 class="x-h1">무엇을 만들까요?</h1>
         <XButton as="a" href="#screen-ta-24" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
       </div>
       <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
@@ -394,8 +394,8 @@ function moOpenLang() {
 <XButton variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)" @click="moShowMenu = true"><Menu :size="15" /></XButton>
 </XHeader>
 <main class="px-4 pb-6 pt-4">
-<p class="mb-0 text-(length:--x-text-sm) text-(--x-text-3)">AI로 영상 한 컷부터 작품까지</p>
-<h1 class="mb-0 text-(length:--x-text-xl) font-extrabold tracking-[-0.3px]">무엇부터 만들까요?</h1>
+<p class="x-eyebrow mb-0">AI로 영상 한 컷부터 작품까지</p>
+<h1 class="x-h1 mb-0">무엇부터 만들까요?</h1>
 <XButton as="a" href="#mo-13" class="mb-2.5 mt-3 flex h-auto min-h-16 w-full items-center gap-2 whitespace-normal px-4 py-3 text-left font-bold"><span aria-hidden="true"><Play :size="15" /></span><span><strong class="text-(length:--x-text-sm)">영상 한 컷 만들기</strong><br><span class="text-(length:--x-text-xs) font-normal opacity-75">참조 이미지와 설명으로 바로 생성</span></span></XButton>
 <XButton as="a" href="#mo-06" variant="outline" class="mb-2.5 flex h-auto min-h-16 w-full items-center gap-2 whitespace-normal bg-(--x-chip) px-4 py-3 text-left text-(--x-text)"><span aria-hidden="true"><Pencil :size="15" /></span><span><strong class="text-(length:--x-text-sm)">작품 시작하기</strong><br><span class="text-(length:--x-text-xs) font-normal text-(--x-text-3)">시나리오부터 컷까지, 스튜디오에서</span></span></XButton>
 <XButton as="a" href="#mo-10" variant="outline" class="flex h-12 w-full items-center gap-2 whitespace-normal bg-(--x-chip) px-4 text-left text-(length:--x-text-sm) text-(--x-text)"><span aria-hidden="true"><ImageIcon :size="15" /></span><span>이미지 만들기</span></XButton>

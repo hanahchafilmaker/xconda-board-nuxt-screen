@@ -214,9 +214,9 @@ function onFaqClick(e) {
     <main class="min-w-0 flex-1 px-14 pt-6 pb-5">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="text-(length:--x-text-sm) text-(--x-text-3)">요금제</p>
-          <h1 class="mt-1 text-(length:--x-text-2xl) font-semibold leading-tight">모든 기능을 하나의 구독으로</h1>
-          <p class="mt-1 text-(length:--x-text-sm) text-(--x-text-3)">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
+          <p class="x-eyebrow">요금제</p>
+          <h1 class="x-h1 mt-1">모든 기능을 하나의 구독으로</h1>
+          <p class="x-subtitle mt-1">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
         </div>
         <div class="flex shrink-0 items-center pt-12 text-(length:--x-text-sm)">
           <div class="flex h-[40px] w-[139px] items-center gap-0.5 rounded-full border border-(--x-border) bg-white/[0.03] p-1">
@@ -478,9 +478,9 @@ function onFaqClick(e) {
     </div>
   </aside>
 <main class="min-w-0 flex-1 px-14 pb-10 pt-6">
-      <p class="text-xs text-(--x-text-3)">요금제</p>
-      <h1 class="mt-2 text-xl font-medium text-(--x-text)">모든 기능을 하나의 구독으로</h1>
-      <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
+      <p class="x-eyebrow">요금제</p>
+      <h1 class="x-h1 mt-2">모든 기능을 하나의 구독으로</h1>
+      <p class="x-subtitle mt-2">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
       <div class="mt-8 flex items-center gap-2">
         <XButton variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="planTab === 'sub' ? 'border-(--x-brand) bg-white/[0.06]' : ''" @click="planTab = 'sub'">구독</XButton>
         <XButton variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="planTab === 'pack' ? 'border-(--x-brand) bg-white/[0.06]' : ''" @click="planTab = 'pack'">크레딧 팩</XButton>
