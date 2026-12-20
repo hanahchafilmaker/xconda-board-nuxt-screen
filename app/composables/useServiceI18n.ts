@@ -135,6 +135,8 @@ export function useServiceI18n(
     if (lang.value !== l) return
     stopLangObserver()
     translateSubtree(root, dict)
+    // body에 직접 붙는 메뉴(계정 전환 등)도 같은 사전으로 맞춘다
+    ;[...document.body.children].forEach((el) => { if (!el.contains(root) && !/^(SCRIPT|STYLE)$/.test(el.tagName)) translateSubtree(el, dict) })
     if (l !== 'ko') startLangObserver()
   }
 

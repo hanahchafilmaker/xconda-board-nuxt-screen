@@ -9,7 +9,7 @@ const emit = defineEmits(['close'])
 
 const emails = ref('user1@example.com\nuser2@example.com\nnew-member@example.com\nalready@example.com')
 const amount = ref(1500)
-const reason = ref('SIADAFF 참가 크레딧 추가 지급')
+const reason = ref('')
 const step = ref('input') // input | preview | done
 
 // 목업 판정: 실제로는 서버가 가입·기지급 여부를 확인한다
@@ -46,7 +46,7 @@ const total = computed(() => payable.value.length * (Number(amount.value) || 0))
           </label>
           <label class="block">
             <span class="text-(length:--x-text-sm) font-bold text-(--x-text)">지급 사유</span>
-            <input v-model="reason" type="text" class="mt-2 h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="지급 사유">
+            <input v-model="reason" type="text" class="mt-2 h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" placeholder="예: SIADAFF 참가 크레딧 추가 지급" aria-label="지급 사유">
           </label>
         </div>
         <button type="button" class="flex h-11 w-full items-center justify-center rounded-xl bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" @click="step = 'preview'">미리보기</button>
@@ -54,7 +54,7 @@ const total = computed(() => payable.value.length * (Number(amount.value) || 0))
 
       <div v-else-if="step === 'preview'" class="mt-6 rounded-2xl border border-(--x-border) bg-(--x-card-muted) p-5">
         <p class="text-(length:--x-text-sm) font-bold text-(--x-text)">미리보기 — 지급 가능 {{ payable.length }}명 · 총 {{ total.toLocaleString() }}크레딧</p>
-        <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ reason }} · 1인당 {{ Number(amount).toLocaleString() }}크레딧</p>
+        <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ reason || '지급 사유 미입력' }} · 1인당 {{ Number(amount).toLocaleString() }}크레딧</p>
         <div class="mt-4 overflow-x-auto">
           <table class="w-full text-left text-(length:--x-text-sm)">
             <thead><tr class="border-b border-(--x-border) text-(--x-text-3)"><th class="py-2 pr-3 font-semibold">이메일</th><th class="py-2 pr-3 font-semibold">상태</th><th class="py-2 font-semibold">지급액</th></tr></thead>
