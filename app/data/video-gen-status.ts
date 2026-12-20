@@ -1,5 +1,5 @@
 // 영상 생성 상태 화면(34·35·36·38·39·40) 문구·CTA·크레딧 표시 설정.
-// VideoGenScreen(pc·ta)과 VideoGenMobileScreen(mo)이 공유한다.
+// VideoGenScreen이 쓴다.
 import { PERSONAL_CREDIT_LABEL } from '~/data/wallet'
 
 const STATUS_CFG: Record<string, any> = {

@@ -2,12 +2,11 @@
      중앙 히어로+연결 다이어그램 · 3단계 연결(단계별 Claude 화면) ·
      요청해보세요(도구 카드 18종) · FAQ · 마무리 CTA. -->
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { ArrowDown, ArrowRight, ExternalLink, Play } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import McpTopBar from '~/components/McpTopBar.vue'
 import McpCopyField from '~/components/McpCopyField.vue'
-import McpBottomNav from '~/components/McpBottomNav.vue'
 import ClaudeLogo from '~/components/ClaudeLogo.vue'
 import heroVideo from '~/assets/video/mcp/hero.mp4'
 import heroVideoWebm from '~/assets/video/mcp/hero.webm'
@@ -36,7 +35,6 @@ function toggleEl(el: HTMLVideoElement | null) { if (!el) return; if (el.paused)
 function evPlay(e: Event) { playEl(e.currentTarget as HTMLVideoElement) }
 function evPause(e: Event) { pauseEl(e.currentTarget as HTMLVideoElement) }
 function evToggle(e: Event) { toggleEl(e.currentTarget as HTMLVideoElement) }
-
 
 const faqs = [
   { q: 'Continue 후 다음 화면이 안 나와요', a: '서버 URL 확인. 앞뒤 공백, 마지막 /mcp 누락이 가장 흔한 원인. 직접 입력하지 말고 복사·붙여넣기.' },
@@ -173,7 +171,6 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
     </section>
 
   </main>
-  <McpBottomNav v-if="device === 'mo'" />
 </template>
 
 <style scoped>

@@ -4,7 +4,7 @@
      <section> 껍데기(id·class·data-title·style)는 viewer-1208 래퍼 파일에 남겼다. -->
 <script setup>
 import { ref } from 'vue'
-import { Compass, Globe, Menu, Ellipsis, Folder, House, Image as ImageIcon, Play } from '@lucide/vue'
+import { Compass, Globe } from '@lucide/vue'
 import BlocksAssetCardGrid from '~/components/blocks/AssetCardGrid.vue'
 import BlocksScreenSection from '~/components/blocks/ScreenSection.vue'
 import BlocksStartCardGrid from '~/components/blocks/StartCardGrid.vue'
@@ -85,7 +85,6 @@ const moDirectCards = [
 ]
 
 // ── ta-03 (ta) ──
-const showNav = ref(true)
 
 // 공통 블록 데이터 (docs/common-blocks.md) — 마크업 대신 데이터만 둔다.
 const taRecentAssets = [
@@ -160,7 +159,7 @@ const moMoreTools = [
 </script>
 
 <template>
-  <template v-if="device === 'pc'">
+  
   <XHeader device="pc" variant="plain" class="flex h-16 items-center gap-2 px-6">
     <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
     <XButton as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton>
@@ -214,101 +213,5 @@ const moMoreTools = [
       <BlocksToolCardGrid :items="pcMoreTools" grid-class="mt-5 flex flex-wrap gap-5 pb-4" card-class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)" />
     </main>
   </div>
-  </template>
-  <template v-else-if="device === 'ta'">
-  <XHeader device="ta" variant="plain" class="flex h-[56px] items-center gap-2 border-b border-(--x-border) px-8">
-    <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
-    <details class="relative shrink-0"><summary class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) text-(length:--x-text-sm) text-(--x-text)"><Menu :size="14" /></summary><div class="absolute right-0 top-[40px] z-20 w-[280px] rounded-lg border border-(--x-border) bg-(--x-card) p-2 shadow-xl"><XButton as="a" href="#screen-ta-06" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton><XButton as="a" href="#screen-ta-10" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 ▾</XButton><XButton as="a" href="#screen-ta-13" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">영상 ▾</XButton><XButton as="a" href="#screen-ta-17" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">오디오</XButton><XButton as="a" href="#screen-ta-22" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton><XButton as="a" href="#screen-ta-45" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton><XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Hub</XButton><XButton as="a" href="#screen-ta-20" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">요금</XButton><XButton as="a" href="#screen-ta-43" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
-    <XButton as="a" href="#screen-ta-46" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이용 신청</XButton><XButton as="a" href="#screen-ta-04" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Compass :size="15" aria-hidden="true" class="shrink-0" />페이지 네비게이션</XButton><XButton as="a" href="#screen-ta-03" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</XButton><div class="flex items-center justify-between px-2 py-1.5"><span class="text-(length:--x-text-sm)">프로젝트</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">29</span></div><XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">새 소식</XButton></div></details>
-    <div class="flex-1" />
-    <a href="#screen-ta-20" class="contents"><span class="shrink-0 whitespace-nowrap text-(length:--x-text-sm)"><XCreditBadge /></span></a>
-    <a href="#screen-ta-05" class="contents"><span class="flex h-9 w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm)">J</span></a>
-  </XHeader>
 
-  <XSideNav layout="strip" device="ta" v-show="showNav" />
-
-  <div class="flex min-h-0 flex-1 flex-col overflow-y-auto x-page-ta py-6">
-
-    <main class="min-w-0 flex-1">
-      <div class="flex items-center gap-3">
-        <h1 class="x-h1">무엇을 만들까요?</h1>
-        <XButton as="a" href="#screen-ta-24" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
-      </div>
-      <p class="mt-2 x-aux">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
-
-      <BlocksStartCardGrid variant="tool" link-mode="none" :items="taHeroCards" grid-class="mt-2 grid grid-cols-2 gap-3" card-class="gap-2 py-0" content-class="p-4" eyebrow-class="x-aux" title-class="mt-1 " description-class="mt-2 x-aux" />
-
-      <BlocksScreenSection title="프로젝트 · 최근 에셋" head-class="mt-3 flex items-center gap-3" title-class="x-h3">
-        <template #action>
-          <XButton as="a" href="#screen-ta-19" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">모두 보기 →</XButton>
-        </template>
-      </BlocksScreenSection>
-      <BlocksAssetCardGrid :items="taRecentAssets" grid-class="mt-3 grid grid-cols-2 gap-3" card-class="gap-2 border-(--x-border) bg-(--x-card) text-(--x-text) py-0" content-class="p-4" actions-class="mt-1 flex flex-col gap-1" action-class="h-[32px] whitespace-nowrap border-(--x-border) bg-transparent text-(length:--x-text-xs) text-(--x-text)" />
-
-      <BlocksScreenSection title="모든 컷을 연출하세요" description="컷을 나누고, 동선을 리허설하고, 세트를 만든 뒤 영상으로 보냅니다." head-class="mt-3 flex items-baseline gap-3" title-class="x-h3" />
-      <BlocksStartCardGrid variant="tool" title-row link-mode="open" :items="taDirectCards" grid-class="mt-3 grid grid-cols-2 gap-3" card-class="gap-2 py-0" content-class="p-4" title-class="" description-class="mt-2 italic x-aux" />
-
-      <BlocksScreenSection title="더 많은 도구" description="이미지·영상·오디오 도구 19개" head-class="mt-3 flex items-center gap-3" title-class="x-h3">
-        <template #action>
-          <XButton as="a" href="#screen-ta-12" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기 →</XButton>
-        </template>
-      </BlocksScreenSection>
-      <BlocksToolCardGrid :items="taMoreTools" grid-class="mt-3 grid grid-cols-2 gap-3 pb-4" card-class="gap-2 border-(--x-border) bg-(--x-card) text-(--x-text) py-0" content-class="p-4" title-class="text-(length:--x-text-xs) font-bold" />
-    </main>
-  </div>
-  </template>
-  <template v-else-if="device === 'mo'">
-<div class="rounded-lg mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
-<XHeader device="mo" class="gap-2 px-3.5 py-3">
-<XButton as="a" href="#mo-04" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><Menu :size="15" /></XButton>
-<strong class="ml-1 whitespace-nowrap text-(length:--x-text-sm)">홈</strong>
-<span class="flex-1" />
-<a href="#mo-20" class="contents"><span class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><XCreditBadge /></span></a>
-<a href="#mo-05" class="contents"><span class="flex h-9 w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm)">J</span></a>
-</XHeader>
-<main class="x-page-mo pb-10 pt-6">
-<details class="mb-4 rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
-<summary class="cursor-pointer py-1.5 text-sm font-bold"><Menu :size="16" aria-hidden="true" class="shrink-0 mr-1" />메뉴 찾기</summary>
-<div class="pb-2 pt-1">
-<p class="mb-0 mt-2 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">홈 · 프로젝트 29</p>
-<p class="mb-0 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">스튜디오 — 어떻게 시작할까요?</p>
-<p class="mb-0 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">인물·공간 준비 — 캐릭터 시트 · 배경 시트 · Turn</p>
-<p class="mb-0 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">연출 — 둘 중 하나 — Flex Board · Blocking Board</p>
-<p class="mb-0 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">이미지 — 이미지 생성 · 이미지 업스케일 · 배경 지우기 · 옷 바꾸기</p>
-<p class="mb-0 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">영상 — 영상 생성 · 립싱크</p>
-<p class="mb-0 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">오디오 · 커뮤니티 — 오디오 · 커뮤니티</p>
-<p class="m-0 text-(length:--x-text-xs) leading-6 text-(--x-text-3)">전체 도구 보기 · « 메뉴 접기</p>
-</div>
-</details>
-<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-<h1 class="x-h1">무엇을 만들까요?</h1>
-<XButton as="a" href="#mo-26" variant="outline" class="h-8 shrink-0 whitespace-nowrap bg-(--x-chip) text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
-</div>
-<p class="x-subtitle mb-6 mt-2">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
-<BlocksStartCardGrid variant="tool" :items="moHeroCards" grid-class="flex flex-col gap-3" card-class="gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none" eyebrow-class="x-eyebrow m-0 mt-3" title-class="mt-1.5 text-(length:--x-text-xl) font-bold tracking-[-0.3px] text-(--x-text-strong)" description-class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)" />
-<BlocksScreenSection title="프로젝트 · 최근 에셋" head-class="x-section-head mb-4 mt-10">
-<template #action>
-<XButton as="a" href="#mo-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-chip) text-(length:--x-text-sm) text-(--x-text)">모두 보기 →</XButton>
-</template>
-</BlocksScreenSection>
-<BlocksAssetCardGrid :items="moRecentAssets" grid-class="grid grid-cols-2 gap-3" card-class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-3 text-(--x-text) shadow-none" content-class="" kind-class="m-0 text-(length:--x-text-xs) text-(--x-text-3)" name-class="mb-0 mt-1 text-(length:--x-text-sm) font-bold" meta-class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)" actions-class="mt-3 flex flex-col gap-2" action-class="h-8 whitespace-nowrap border-(--x-border) bg-(--x-elevated) px-2 text-(length:--x-text-xs) text-(--x-text) hover:bg-(--x-hover) hover:text-(--x-text)" pencil-class="ml-0.5 shrink-0 text-(--x-text-3)" />
-<h2 class="x-h2 mb-4 mt-10">모든 컷을 연출하세요</h2>
-<p class="mb-3 mt-0 text-(length:--x-text-sm) text-(--x-text-3)">컷을 나누고, 동선을 리허설하고, 세트를 만든 뒤 영상으로 보냅니다.</p>
-<BlocksStartCardGrid variant="tool" title-row spacer-tag="span" :items="moDirectCards" grid-class="flex flex-col gap-3" card-class="gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none" title-class="text-(length:--x-text-sm) text-(--x-text)" description-class="mb-0 mt-2 text-(length:--x-text-sm) italic text-(--x-text-3)" />
-<BlocksScreenSection title="더 많은 도구" description="이미지·영상·오디오 도구 19개" layout="stacked" head-class="mb-3 mt-8 flex items-start justify-between gap-3" description-class="m-0 mt-1 text-(length:--x-text-xs) leading-[17px] text-(--x-text-3)">
-<template #action>
-<XButton as="a" href="#mo-12" variant="outline" class="h-9 shrink-0 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기 →</XButton>
-</template>
-</BlocksScreenSection>
-<BlocksToolCardGrid :items="moMoreTools" grid-class="grid grid-cols-2 gap-3" card-class="gap-0 rounded-2xl border-(--x-border) bg-(--x-card-muted) p-3 text-(--x-text) shadow-none" content-class="" title-class="m-0 text-(length:--x-text-sm) font-bold" description-class="mb-0 mt-1 text-(length:--x-text-xs) italic text-(--x-text-3)" />
-</main>
-<nav class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 pb-2 pt-2">
-<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><House :size="12" /><span>스튜디오</span></XButton>
-<XButton as="a" href="#mo-10" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><ImageIcon :size="12" /><span>이미지</span></XButton>
-<XButton as="a" href="#mo-13" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
-<XButton as="a" href="#mo-18" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
-<XButton as="a" href="#mo-05" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Ellipsis :size="12" /><span>더보기</span></XButton>
-</nav>
-</div>
-  </template>
 </template>

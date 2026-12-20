@@ -10,7 +10,6 @@ import CharacterSheetScreen from '~/components/tools/CharacterSheetScreen.vue'
 import BackgroundSheetScreen from '~/components/tools/BackgroundSheetScreen.vue'
 import TurnScreen from '~/components/tools/TurnScreen.vue'
 import ImageGenScreen from '~/components/tools/ImageGenScreen.vue'
-import ImageGenMobileScreen from '~/components/tools/ImageGenMobileScreen.vue'
 import ImageEditScreen from '~/components/tools/ImageEditScreen.vue'
 import VideoEditScreen from '~/components/tools/VideoEditScreen.vue'
 import AudioScreen from '~/components/tools/AudioScreen.vue'
@@ -28,7 +27,6 @@ defineProps({
   <CharacterSheetScreen v-if="tool === 'character'" :device="device" />
   <BackgroundSheetScreen v-else-if="tool === 'background'" :device="device" />
   <TurnScreen v-else-if="tool === 'turn'" :device="device" />
-  <ImageGenMobileScreen v-else-if="tool === 'image' && device === 'mo'" :device="device" />
   <ImageGenScreen v-else-if="tool === 'image'" :device="device" />
   <ImageEditScreen v-else-if="tool === 'image-edit'" :device="device" />
   <VideoEditScreen v-else-if="tool === 'video-polish'" :device="device" />

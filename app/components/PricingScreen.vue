@@ -1,11 +1,9 @@
 <!-- 요금·결제 화면 — 20·21·37 (모바일 mo-12·29·38). 본문은 PricingPage 하나(Cha 2026-12-20 통합),
-     이 파일은 기기별 겉틀(헤더·사이드바)만 둔다. 태블릿·모바일 겉틀은 PricingTabletScreen/PricingMobileScreen. -->
+     이 파일은 겉틀(헤더·사이드바)만 둔다. 모든 기기가 이 PC 화면을 반응형으로 쓴다. -->
 <script setup>
 import { ref } from 'vue'
 import { Compass, Globe } from '@lucide/vue'
 import PricingPage from '~/components/PricingPage.vue'
-import PricingTabletScreen from '~/components/PricingTabletScreen.vue'
-import PricingMobileScreen from '~/components/PricingMobileScreen.vue'
 
 defineProps({
   device: { type: String, required: true }, // 'pc' | 'ta' | 'mo'
@@ -20,7 +18,6 @@ const sidebarCollapsed = ref(false)
 </script>
 
 <template>
-  <template v-if="device === 'pc'">
   <XHeader device="pc" variant="plain" class="flex h-16 shrink-0 items-center gap-2 border-b border-(--x-border) px-6">
     <a href="#screen-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
     <div class="relative shrink-0"><XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="studioOpen = !studioOpen">스튜디오 ▾</XButton><div v-show="studioOpen" @click="studioOpen = false" class="absolute left-0 top-full z-50 mt-1 w-52 rounded-lg border border-(--x-border) bg-(--x-card) p-1 shadow-xl"><a href="#screen-06" class="block rounded-sm px-3 py-2 text-(length:--x-text-xs) text-(--x-text) hover:bg-white/5">스튜디오</a><a href="#screen-06" class="block rounded-sm px-3 py-2 text-(length:--x-text-xs) text-(--x-text) hover:bg-white/5">어떻게 시작할까요?</a><a href="#screen-41" class="block rounded-sm px-3 py-2 text-(length:--x-text-xs) text-(--x-text) hover:bg-white/5">Flex Board</a><a href="#screen-42" class="block rounded-sm px-3 py-2 text-(length:--x-text-xs) text-(--x-text) hover:bg-white/5">Blocking Board</a><a href="#screen-09" class="block rounded-sm px-3 py-2 text-(length:--x-text-xs) text-(--x-text) hover:bg-white/5">Turn</a></div></div>
@@ -49,7 +46,4 @@ const sidebarCollapsed = ref(false)
     <PricingPage device="pc" :state="state" />
   </div>
   </div>
-  </template>
-  <PricingTabletScreen v-else-if="device === 'ta'" :state="state" />
-  <PricingMobileScreen v-else :state="state" />
 </template>
