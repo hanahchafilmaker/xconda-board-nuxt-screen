@@ -269,19 +269,6 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 </XCard>
 </div>
 <p class="mb-0 mt-3 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">신청 후 심사해 안내해요.</p>
-<h2 class="mb-1 mt-8 text-base font-bold">기능별 단가</h2>
-<p class="mb-0 mt-0 text-(length:--x-text-sm) text-(--x-text-3)">Seedance 영상 길이별 차감 크레딧이에요.</p>
-<div class="mt-3 overflow-x-auto rounded-xl border border-(--x-border)">
-<table class="w-full border-collapse text-(length:--x-text-xs)">
-<thead><tr class="bg-(--x-card) text-left text-(--x-text-3)"><th class="px-3 py-2 font-normal">해상도</th><th class="px-3 py-2 font-normal">1초</th><th class="px-3 py-2 font-normal">5초</th><th class="px-3 py-2 font-normal">10초</th><th class="px-3 py-2 font-normal">15초</th><th class="px-3 py-2 font-normal">영상 레퍼런스 입력 시 1초</th></tr></thead>
-<tbody>
-<tr class="border-t border-(--x-border)"><td class="px-3 py-2">480p</td><td class="px-3 py-2">41</td><td class="px-3 py-2">205</td><td class="px-3 py-2">410</td><td class="px-3 py-2">615</td><td class="px-3 py-2">24</td></tr>
-<tr class="border-t border-(--x-border)"><td class="px-3 py-2">720p</td><td class="px-3 py-2">92</td><td class="px-3 py-2">460</td><td class="px-3 py-2">920</td><td class="px-3 py-2">1,380</td><td class="px-3 py-2">55</td></tr>
-<tr class="border-t border-(--x-border)"><td class="px-3 py-2">1080p</td><td class="px-3 py-2">226</td><td class="px-3 py-2">1,130</td><td class="px-3 py-2">2,260</td><td class="px-3 py-2">3,390</td><td class="px-3 py-2">135</td></tr>
-</tbody>
-</table>
-</div>
-<p class="mb-0 mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">영상 레퍼런스 할인 단가 적용</p>
 <h2 class="mb-3 mt-8 text-base font-bold">자주 묻는 것</h2>
 <div class="flex flex-col gap-2">
 <details open class="rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
@@ -450,40 +437,6 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <XButton as="a" href="#mo-46" variant="outline" class="mt-4 h-8 w-full justify-center whitespace-nowrap bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover)">이용 신청</XButton>
 </XCard>
 <p class="mb-6 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">신청 후 심사해 안내해요.</p>
-<h2 class="mb-1.5 text-(length:--x-text-base) font-bold">기능별 단가</h2>
-<p class="mb-4 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">Seedance 영상 길이별 차감 크레딧이에요.</p>
-<p class="mb-2 text-(length:--x-text-xs) text-(--x-text-3)">해상도</p>
-<XCard class="mb-2 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
-<strong class="text-(length:--x-text-sm)">480p</strong>
-<div class="mt-2 space-y-2 text-(length:--x-text-sm)">
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">1초</span><strong>41</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">5초</span><strong>205</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">10초</span><strong>410</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">15초</span><strong>615</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">영상 레퍼런스 입력 시 1초</span><strong>24</strong></p>
-</div>
-</XCard>
-<XCard class="mb-2 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
-<strong class="text-(length:--x-text-sm)">720p</strong>
-<div class="mt-2 space-y-2 text-(length:--x-text-sm)">
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">1초</span><strong>92</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">5초</span><strong>460</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">10초</span><strong>920</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">15초</span><strong>1,380</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">영상 레퍼런스 입력 시 1초</span><strong>55</strong></p>
-</div>
-</XCard>
-<XCard class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none">
-<strong class="text-(length:--x-text-sm)">1080p</strong>
-<div class="mt-2 space-y-2 text-(length:--x-text-sm)">
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">1초</span><strong>226</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">5초</span><strong>1,130</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">10초</span><strong>2,260</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">15초</span><strong>3,390</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">영상 레퍼런스 입력 시 1초</span><strong>135</strong></p>
-</div>
-</XCard>
-<p class="mb-6 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">영상 레퍼런스 할인 단가 적용</p>
 <h2 class="mb-3 text-(length:--x-text-base) font-bold">자주 묻는 것</h2>
 <details class="border-b border-(--x-border) py-3" open>
 <summary class="tree-summary cursor-pointer text-sm font-bold leading-relaxed">남은 크레딧은 다음 달로 넘어가나요?</summary>
