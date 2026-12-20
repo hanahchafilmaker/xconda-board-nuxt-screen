@@ -13,7 +13,7 @@ CI의 `npm run check:layout`이 모든 화면을 PC·모바일로 열어 실제 
 | 작업 도구 | `.x-page-tool` | 왼쪽 24, 위 24 (작업 공간이 화면 전체를 쓴다) | 좌우 16, 위 24 | 영상 생성 |
 | 전체 화면 창 | (셸이 그림) | 일반 페이지와 같음 | 같음 | Q&A, 체험 선택, 이미지 도구 |
 
-랜딩·가입·MCP 소개처럼 히어로 문구(`.x-display`)를 쓰는 화면은 이 규칙에서 뺀다.
+랜딩·가입처럼 히어로 문구(`.x-display`)를 쓰는 화면만 이 규칙에서 뺀다. MCP 소개는 일반 페이지 틀을 쓴다.
 
 값은 `app/assets/css/tailwind.css`의 토큰 하나에만 있다:
 `--x-page-max` 1120 · `--x-page-gutter` 40 · `--x-page-top` 48 · `--x-tool-gutter` 24 · `--x-tool-top` 24 ·
