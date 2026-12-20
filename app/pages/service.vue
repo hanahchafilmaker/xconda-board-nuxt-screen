@@ -1894,9 +1894,18 @@ function ensureDeductionLine(screen: HTMLElement) {
   const hint = document.createElement('span')
   hint.className = 'x-hint'
   hint.dataset.side = 'top'
-  hint.innerHTML = '<button type="button" class="x-hint-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="x-hint-tip" role="tooltip"></span>'
-  hint.querySelector('button')!.setAttribute('aria-label', detail)
-  hint.querySelector('.x-hint-tip')!.textContent = detail
+  // 버튼은 DOM API로 만든다: 라벨이 생성 시점부터 붙고, 문자열 속 <button>을
+  // lint(아이콘 버튼 aria-label 검사)가 오탐하지 않는다.
+  const hintBtn = document.createElement('button')
+  hintBtn.type = 'button'
+  hintBtn.className = 'x-hint-btn'
+  hintBtn.setAttribute('aria-label', detail)
+  hintBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
+  const hintTip = document.createElement('span')
+  hintTip.className = 'x-hint-tip'
+  hintTip.setAttribute('role', 'tooltip')
+  hintTip.textContent = detail
+  hint.append(hintBtn, hintTip)
   line.appendChild(hint)
   btn.parentElement.insertBefore(line, btn)
 }

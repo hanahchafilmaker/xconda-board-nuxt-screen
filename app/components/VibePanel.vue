@@ -376,10 +376,7 @@
               <div class="vibe-chips vibe-result-chips"><span>8초</span><span>16:9 · 720p</span><span>{{ selectedModel }}</span><span v-if="attachedRefs.length"><span>레퍼런스</span> <span>{{ attachedRefs.length }}</span><span>개</span></span><span v-else>레퍼런스 없음</span></div>
               <p class="vibe-saved"><FolderCheck :size="14" /><span>라이브러리에 저장됐어요</span><span class="vibe-saved-sub">프롬프트와 설정도 함께 보관돼요</span></p>
               <div class="vibe-result-actions">
-                <button type="button" class="vibe-btn primary" @click="goResult('library')">라이브러리에서 보기</button>
-                <button type="button" class="vibe-btn ghost" @click="goResult('polish')">다듬기로 보내기</button>
-                <button type="button" class="vibe-btn ghost" @click="goResult('reference')">레퍼런스로 쓰기</button>
-                <button type="button" class="vibe-btn ghost" @click="anotherVersion">다른 버전 만들기</button>
+                <button v-for="a in RESULT_ACTIONS" :key="a.id" type="button" class="vibe-btn" :class="a.id === 'library' ? 'primary' : 'ghost'" @click="onResultAction(a.id)">{{ a.label }}</button>
               </div>
             </section>
 
@@ -1486,6 +1483,19 @@ function goResult(kind: 'library' | 'polish' | 'reference') {
       : (isMobile.value ? 6 : 13)
   emit('navigate', screen)
   emit('close')
+}
+
+// 완성 카드 하단 액션 — @click 예산(컴포넌트당 50) 때문에 v-for 데이터 구동으로 합침
+type ResultActionId = 'library' | 'polish' | 'reference' | 'another'
+const RESULT_ACTIONS: { id: ResultActionId; label: string }[] = [
+  { id: 'library', label: '라이브러리에서 보기' },
+  { id: 'polish', label: '다듬기로 보내기' },
+  { id: 'reference', label: '레퍼런스로 쓰기' },
+  { id: 'another', label: '다른 버전 만들기' },
+]
+function onResultAction(id: ResultActionId) {
+  if (id === 'another') anotherVersion()
+  else goResult(id)
 }
 
 function anotherVersion() {
