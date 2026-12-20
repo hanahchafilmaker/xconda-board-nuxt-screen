@@ -3,12 +3,18 @@
 # 필요한 저장소 Secrets:
 #   CLOUDFLARE_API_TOKEN  — Cloudflare Pages: Edit 권한 토큰
 #   CLOUDFLARE_ACCOUNT_ID — Cloudflare 계정 ID
+#   NOTION_TOKEN          — (선택) 노션 Q&A 데이터베이스를 읽는 통합 토큰.
+#                           없으면 저장소의 app/data/qna.json으로 배포한다.
+# 노션에서 Q&A를 고치면 매일 새벽(한국 시간 03:17) 자동 배포되고,
+# Actions 탭에서 Deploy → Run workflow로 바로 반영할 수도 있다.
 name: Deploy
 
 "on":
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 18 * * *" # 매일 03:17 KST — 노션 Q&A 변경 반영
 
 permissions:
   contents: read
@@ -34,6 +40,12 @@ jobs:
 
       - name: 의존성 설치
         run: npm ci
+
+      - name: 노션 Q&A 동기화
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_QNA_DB: ${{ vars.NOTION_QNA_DB }}
+        run: node scripts/sync-notion-qna.mjs
 
       - name: 정적 생성 (nuxt generate)
         run: npm run generate
