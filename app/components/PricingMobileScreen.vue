@@ -9,7 +9,7 @@ const props = defineProps({
   state: { type: String, required: true }, // 'pricing' | 'checkout' | 'pay-failed'
 })
 const wsTab = ref('org')
-const { planTab, recommended, billing, plans, packs, fmt, secs, showPay, showFail, payMode, selected, payAmount, renewDate, openPay } = usePricingState(props.state)
+const { planTab, recommended, billing, plans, packs, fmt, secs, rates, priceFrom, orgSeatsLabel, showPay, showFail, payMode, selected, payAmount, renewDate, openPay } = usePricingState(props.state)
 // 조직 구독 워크스페이스 인원 (비교표 기준, 조직 요금제 탭)
 const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 </script>
@@ -46,9 +46,9 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="mt-1"><strong class="text-[32px] font-extrabold tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(billing === 'yearly' ? p.price * 12 : p.price) }}</strong> <span class="text-(length:--x-text-sm) text-(--x-text-2)">{{ billing === 'yearly' ? '/년' : '/월' }}</span></p>
 <p class="mt-0 text-(length:--x-text-xs) text-(--x-text-3)">부가세 포함</p>
 <p class="mb-4 mt-2 text-(length:--x-text-sm)"><strong>매달 {{ fmt(p.credits) }} 크레딧</strong></p>
-<div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">Seedance 2.5 · 480p</span><strong class="whitespace-nowrap text-(length:--x-text-sm)">약 {{ fmt(secs(p.credits, 41)) }}초</strong></div>
-<div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">Seedance 2.5 · 720p</span><strong class="whitespace-nowrap text-(length:--x-text-sm)">약 {{ fmt(secs(p.credits, 92)) }}초</strong></div>
-<div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">Seedance 2.5 · 1080p</span><strong class="whitespace-nowrap text-(length:--x-text-sm)">약 {{ fmt(secs(p.credits, 226)) }}초</strong></div>
+<div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">Seedance 2.5 · 480p</span><strong class="whitespace-nowrap text-(length:--x-text-sm)">약 {{ fmt(secs(p.credits, rates.p480)) }}초</strong></div>
+<div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">Seedance 2.5 · 720p</span><strong class="whitespace-nowrap text-(length:--x-text-sm)">약 {{ fmt(secs(p.credits, rates.p720)) }}초</strong></div>
+<div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">Seedance 2.5 · 1080p</span><strong class="whitespace-nowrap text-(length:--x-text-sm)">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</strong></div>
 <UButton href="#mo-21" block :color="p.popular ? 'primary' : 'neutral'" class="mt-5 h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) text-(length:--x-text-sm) font-bold" :class="p.popular ? 'bg-(--x-brand) text-black [&_*]:text-black hover:bg-(--x-brand)/90' : 'bg-(--x-elevated) text-(--x-text) [&_*]:text-(--x-text)'">{{ p.name }} 시작하기</UButton>
 </CardContent>
 </XCard>
@@ -73,7 +73,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="mt-1"><strong class="text-[32px] font-extrabold tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(p.price) }}</strong></p>
 <p class="mt-0 text-(length:--x-text-xs) text-(--x-text-3)">부가세 포함</p>
 <p class="mb-4 mt-2 text-(length:--x-text-sm)"><strong>{{ fmt(p.credits) }} 크레딧</strong></p>
-<div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">Seedance 2.5 · 1080p</span><strong class="whitespace-nowrap text-(length:--x-text-sm)">약 {{ fmt(secs(p.credits, 226)) }}초</strong></div>
+<div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">Seedance 2.5 · 1080p</span><strong class="whitespace-nowrap text-(length:--x-text-sm)">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</strong></div>
 <UButton href="#mo-21" block color="neutral" class="mt-5 h-12 w-full whitespace-nowrap rounded-(--x-radius-lg) text-(length:--x-text-sm) font-bold text-(--x-text)">구매하기</UButton>
 </CardContent>
 </XCard>
@@ -93,7 +93,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <XCard v-show="wsTab === 'org'" class="mb-6 gap-0 p-5 shadow-none">
 <CardContent class="p-0">
 <p class="mb-1 text-(length:--x-text-sm) text-(--x-text-2)">조직 구독 연간 계약 · 연 1회 일시불</p>
-<div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">워크스페이스 인원(본인 포함)</span><strong class="text-right text-(length:--x-text-sm)">Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</strong></div>
+<div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">워크스페이스 인원(본인 포함)</span><strong class="text-right text-(length:--x-text-sm)">{{ orgSeatsLabel }}</strong></div>
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">멤버 초대</span><strong class="whitespace-nowrap text-right text-(length:--x-text-sm)">Plus 이상</strong></div>
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">조직 프로젝트별 크레딧 배분·회수</span><strong class="text-(length:--x-text-sm)">✓</strong></div>
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">조직 프로젝트 예산 요청·승인</span><strong class="text-(length:--x-text-sm)">✓</strong></div>
@@ -110,7 +110,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">워크스페이스</span><strong class="text-right text-(length:--x-text-sm)">없음</strong></div>
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">멤버 초대</span><strong class="text-(length:--x-text-sm)">✕</strong></div>
 <div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">크레딧 기한</span><strong class="text-right text-(length:--x-text-sm)">다음 결제일에 사라짐</strong></div>
-<div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">가격</span><strong class="text-right text-(length:--x-text-sm)">₩9,900 / 월부터</strong></div>
+<div class="flex items-center justify-between gap-3 border-t border-(--x-border) py-2"><span class="text-(length:--x-text-sm) text-(--x-text-soft)">가격</span><strong class="text-right text-(length:--x-text-sm)">{{ priceFrom }}</strong></div>
 </CardContent>
 </XCard>
 <XCard v-show="wsTab === 'ent'" class="mb-6 gap-0 p-5 shadow-none">
@@ -196,9 +196,9 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">부가세 포함</p>
 <p class="mb-0 mt-3 text-(length:--x-text-sm)">매달 {{ fmt(p.credits) }} 크레딧</p>
 <div class="mt-3 space-y-2 border-t border-(--x-border) pt-3 text-(length:--x-text-sm)">
-<div class="flex justify-between"><span>Seedance 2.5 · 480p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, 41)) }}초</span></div>
-<div class="flex justify-between"><span>Seedance 2.5 · 720p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, 92)) }}초</span></div>
-<div class="flex justify-between"><span>Seedance 2.5 · 1080p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
+<div class="flex justify-between"><span>Seedance 2.5 · 480p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, rates.p480)) }}초</span></div>
+<div class="flex justify-between"><span>Seedance 2.5 · 720p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, rates.p720)) }}초</span></div>
+<div class="flex justify-between"><span>Seedance 2.5 · 1080p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</span></div>
 </div>
 <XButton @click="openPay(p)" class="mt-4 h-10 w-full justify-center whitespace-nowrap text-(length:--x-text-sm) font-bold" :class="p.popular ? 'bg-(--x-brand) text-(--x-on-brand) hover:bg-(--x-brand)/90' : 'border border-(--x-border) bg-white/[0.03] text-(--x-text) hover:bg-white/[0.06]'">{{ p.name }} 시작하기</XButton>
 </XCard>
@@ -210,7 +210,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">부가세 포함</p>
 <p class="mb-0 mt-3 text-(length:--x-text-sm)">{{ fmt(p.credits) }} 크레딧</p>
 <div class="mt-3 space-y-2 border-t border-(--x-border) pt-3 text-(length:--x-text-sm)">
-<div class="flex justify-between"><span>Seedance 2.5 · 1080p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
+<div class="flex justify-between"><span>Seedance 2.5 · 1080p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</span></div>
 </div>
 <XButton @click="showPay = true" class="mt-4 h-10 w-full justify-center whitespace-nowrap border bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover)">구매하기</XButton>
 </XCard>
@@ -234,14 +234,14 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <div class="flex justify-between"><span>만료 예정 크레딧 확인·7일 전 알림</span><span>✕</span></div>
 <div class="flex justify-between"><span>크레딧 추가 요청</span><span>✕</span></div>
 <div class="flex justify-between"><span>크레딧 기한</span><span class="text-right">다음 결제일에 사라짐</span></div>
-<div class="flex justify-between"><span>가격</span><span>₩9,900 / 월부터</span></div>
+<div class="flex justify-between"><span>가격</span><span>{{ priceFrom }}</span></div>
 </div>
 </XCard>
 <XCard class="gap-0 rounded-2xl border-(--x-brand)/60 bg-(--x-card-muted) p-5 shadow-none">
 <p class="m-0 text-(length:--x-text-sm) font-bold">조직 구독 · Plus</p>
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">연간 계약 · 연 1회 일시불</p>
 <div class="mt-3 space-y-2 border-t border-(--x-border) pt-3 text-(length:--x-text-sm)">
-<div class="flex justify-between gap-3"><span>워크스페이스 인원(본인 포함)</span><span class="text-right">Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</span></div>
+<div class="flex justify-between gap-3"><span>워크스페이스 인원(본인 포함)</span><span class="text-right">{{ orgSeatsLabel }}</span></div>
 <div class="flex justify-between"><span>멤버 초대</span><span>Plus 이상</span></div>
 <div class="flex justify-between"><span>조직 프로젝트별 크레딧 배분·회수</span><span>✓</span></div>
 <div class="flex justify-between"><span>조직 프로젝트 예산 요청·승인</span><span>✓</span></div>
@@ -269,29 +269,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 </XCard>
 </div>
 <p class="mb-0 mt-3 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">신청 후 심사해 안내해요.</p>
-<h2 class="mb-3 mt-8 text-base font-bold">자주 묻는 것</h2>
-<div class="flex flex-col gap-2">
-<details open class="rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
-<summary class="tree-summary cursor-pointer py-1.5 text-sm font-bold">남은 크레딧은 다음 달로 넘어가나요?</summary>
-<p class="mb-0 mt-1 pb-1 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩은 구매일로부터 1년 동안 쓸 수 있고, 조직 구독 크레딧은 지급일부터 1년 동안 이월돼요.</p>
-</details>
-<details class="rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
-<summary class="tree-summary cursor-pointer py-1.5 text-sm font-bold">요금제마다 쓸 수 있는 모델이 다른가요?</summary>
-<p class="mb-0 mt-1 pb-1 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">아니요. 모든 요금제에서 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
-</details>
-<details class="rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
-<summary class="tree-summary cursor-pointer py-1.5 text-sm font-bold">생성이 실패하면 크레딧은요?</summary>
-<p class="mb-0 mt-1 pb-1 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">생성이 실패하면 쓴 크레딧은 자동으로 돌려받아요. 사용 내역에 + 로 남고 바로 다시 실행할 수 있어요.</p>
-</details>
-<details class="rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
-<summary class="tree-summary cursor-pointer py-1.5 text-sm font-bold">환불은 어떻게 하나요?</summary>
-<p class="mb-0 mt-1 pb-1 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">결제 후 7일 이내라면, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</p>
-</details>
-<details class="rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 py-2">
-<summary class="tree-summary cursor-pointer py-1.5 text-sm font-bold">해지하면 어떻게 되나요?</summary>
-<p class="mb-0 mt-1 pb-1 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 연간 계약을 중도 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요.</p>
-</details>
-</div>
+<XFaq class="mt-8" />
 </main>
 <XModal v-show="showPay" @close="showPay = false" >
 <div role="dialog" aria-modal="true" aria-label="구독 결제" class="x-modal sticky top-4 w-full rounded-t-(--x-radius-lg) bg-(--x-card-muted) px-4 pb-6 pt-4">
@@ -365,9 +343,9 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">부가세 포함</p>
 <p class="mb-3 mt-2 text-sm font-medium">매달 {{ fmt(p.credits) }} 크레딧</p>
 <div class="space-y-2 border-t border-(--x-border) pt-3 text-(length:--x-text-sm) text-(--x-text-3)">
-<p class="m-0 flex justify-between"><span>Seedance 2.5 · 480p</span><strong class="text-(--x-text)">약 {{ fmt(secs(p.credits, 41)) }}초</strong></p>
-<p class="m-0 flex justify-between"><span>Seedance 2.5 · 720p</span><strong class="text-(--x-text)">약 {{ fmt(secs(p.credits, 92)) }}초</strong></p>
-<p class="m-0 flex justify-between"><span>Seedance 2.5 · 1080p</span><strong class="text-(--x-text)">약 {{ fmt(secs(p.credits, 226)) }}초</strong></p>
+<p class="m-0 flex justify-between"><span>Seedance 2.5 · 480p</span><strong class="text-(--x-text)">약 {{ fmt(secs(p.credits, rates.p480)) }}초</strong></p>
+<p class="m-0 flex justify-between"><span>Seedance 2.5 · 720p</span><strong class="text-(--x-text)">약 {{ fmt(secs(p.credits, rates.p720)) }}초</strong></p>
+<p class="m-0 flex justify-between"><span>Seedance 2.5 · 1080p</span><strong class="text-(--x-text)">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</strong></p>
 </div>
 <XButton as="a" href="#mo-21" class="mt-4 h-10 w-full justify-center whitespace-nowrap font-bold" :class="p.popular ? 'bg-(--x-brand) text-(--x-on-brand) hover:bg-(--x-brand)/90' : 'border border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover)'">{{ p.name }} 시작하기</XButton>
 </XCard>
@@ -379,7 +357,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">부가세 포함</p>
 <p class="mb-3 mt-2 text-sm font-medium">{{ fmt(p.credits) }} 크레딧</p>
 <div class="space-y-2 border-t border-(--x-border) pt-3 text-(length:--x-text-sm) text-(--x-text-3)">
-<p class="m-0 flex justify-between"><span>Seedance 2.5 · 1080p</span><strong class="text-(--x-text)">약 {{ fmt(secs(p.credits, 226)) }}초</strong></p>
+<p class="m-0 flex justify-between"><span>Seedance 2.5 · 1080p</span><strong class="text-(--x-text)">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</strong></p>
 </div>
 <XButton as="a" href="#mo-21" class="mt-4 h-10 w-full justify-center whitespace-nowrap border bg-(--x-elevated) font-bold text-(--x-text) hover:bg-(--x-hover)">구매하기</XButton>
 </XCard>
@@ -402,14 +380,14 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">만료 예정 크레딧 확인·7일 전 알림</span><strong>✕</strong></p>
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">크레딧 추가 요청</span><strong>✕</strong></p>
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">크레딧 기한</span><strong>다음 결제일에 사라짐</strong></p>
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">가격</span><strong>₩9,900 / 월부터</strong></p>
+<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">가격</span><strong>{{ priceFrom }}</strong></p>
 </div>
 </XCard>
 <XCard class="mb-3 gap-0 rounded-2xl border-(--x-brand)/40 bg-(--x-card-muted) p-5 shadow-none">
 <strong class="text-(length:--x-text-sm)">조직 구독</strong>
 <p class="mb-3 mt-1 text-(length:--x-text-sm) text-(--x-text-3)">Plus · 연간 계약 · 연 1회 일시불</p>
 <div class="space-y-2 text-(length:--x-text-sm)">
-<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">워크스페이스 인원(본인 포함)</span><strong class="text-right">Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</strong></p>
+<p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">워크스페이스 인원(본인 포함)</span><strong class="text-right">{{ orgSeatsLabel }}</strong></p>
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">멤버 초대</span><strong>Plus 이상</strong></p>
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">조직 프로젝트별 크레딧 배분·회수</span><strong>✓</strong></p>
 <p class="m-0 flex justify-between gap-2"><span class="text-(--x-text-3)">조직 프로젝트 예산 요청·승인</span><strong>✓</strong></p>
@@ -437,27 +415,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <XButton as="a" href="#mo-46" variant="outline" class="mt-4 h-8 w-full justify-center whitespace-nowrap bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover)">이용 신청</XButton>
 </XCard>
 <p class="mb-6 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">신청 후 심사해 안내해요.</p>
-<h2 class="mb-3 text-(length:--x-text-base) font-bold">자주 묻는 것</h2>
-<details class="border-b border-(--x-border) py-3" open>
-<summary class="tree-summary cursor-pointer text-sm font-bold leading-relaxed">남은 크레딧은 다음 달로 넘어가나요?</summary>
-<p class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩은 구매일로부터 1년 동안 쓸 수 있고, 조직 구독 크레딧은 지급일부터 1년 동안 이월돼요.</p>
-</details>
-<details class="border-b border-(--x-border) py-3">
-<summary class="tree-summary cursor-pointer text-sm font-bold leading-relaxed">요금제마다 쓸 수 있는 모델이 다른가요?</summary>
-<p class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">아니요. 모든 요금제에서 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
-</details>
-<details class="border-b border-(--x-border) py-3">
-<summary class="tree-summary cursor-pointer text-sm font-bold leading-relaxed">생성이 실패하면 크레딧은요?</summary>
-<p class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">생성이 실패하면 쓴 크레딧은 자동으로 돌려받아요. 사용 내역에 + 로 남고 바로 다시 실행할 수 있어요.</p>
-</details>
-<details class="border-b border-(--x-border) py-3">
-<summary class="tree-summary cursor-pointer text-sm font-bold leading-relaxed">환불은 어떻게 하나요?</summary>
-<p class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">결제 후 7일 이내라면, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</p>
-</details>
-<details class="border-b border-(--x-border) py-3">
-<summary class="tree-summary cursor-pointer text-sm font-bold leading-relaxed">해지하면 어떻게 되나요?</summary>
-<p class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 연간 계약을 중도 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요.</p>
-</details>
+<XFaq class="mt-8" />
 </main>
 <nav aria-label="하단 메뉴" class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 pb-2 pt-2">
 <XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text-2) hover:bg-transparent hover:text-(--x-text-2)"><span class="text-lg leading-none"><House :size="18" /></span>스튜디오</XButton>

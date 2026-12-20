@@ -1,3 +1,4 @@
+import { PRICING_PLANS, fmt as fmtPrice } from '~/data/pricing'
 // 관리자 화면(/admin) 목업 데이터 — 기존 어드민 UI(2026-12-20)의 항목·값을 그대로 옮겼다.
 // API·백엔드 없음. 화면 구조는 components/admin/AdminConsole.vue.
 
@@ -84,12 +85,13 @@ export const CREDIT_POLICY: AdminTable = {
   columns: ['항목', '크레딧'],
   rows: [['이미지 생성', 10], ['이미지 업스케일', 15], ['앵글 변경', 20], ['배경 블렌더', 20], ['표정 교체', 15], ['얼굴 교체', 15], ['유튜브 스토리', 30], ['비디오 생성', 100]],
 }
+// 가격 정책 표는 요금 정본(app/data/pricing.ts)에서 만든다 — 월간 = 월 요금, 연간 = 월 요금 × 12
 export const PRICE_POLICY: AdminTable = {
   columns: ['기간', '상품', '표시 가격', '실결제 금액', '충전 크레딧'],
-  rows: [
-    ['월간', 'Lite', '₩9,900', '9,900', '1,000'], ['월간', 'Plus', '₩19,900', '19,900', '2,200'], ['월간', 'Pro', '₩39,900', '39,900', '4,800'],
-    ['연간', 'Lite', '₩99,000', '99,000', '12,000'], ['연간', 'Plus', '₩199,000', '199,000', '26,400'], ['연간', 'Pro', '₩399,000', '399,000', '57,600'],
-  ],
+  rows: (['월간', '연간'] as const).flatMap(period => PRICING_PLANS.map((p) => {
+    const m = period === '연간' ? 12 : 1
+    return [period, p.name, `₩${fmtPrice(p.price * m)}`, fmtPrice(p.price * m), fmtPrice(p.credits * m)]
+  })),
 }
 
 export const PAID_SUM: AdminTable = {
