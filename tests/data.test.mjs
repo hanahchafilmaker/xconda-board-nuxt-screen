@@ -89,3 +89,23 @@ describe('blender-bridge', () => {
     assert.deepEqual(toBlocking(toBlender([1, 2, 3])), [1, 2, 3])
   })
 })
+
+// 요금 정본(app/data/pricing.ts)의 문구는 화면에서 한국어 키로 번역된다.
+// 정본 문구를 고치면 en/ja/zh 사전도 같이 고쳐야 하므로, 빠지면 여기서 실패한다.
+describe('요금 정본 번역', async () => {
+  const { PRICING_FAQ, PRICE_FROM_LABEL } = await import('../app/data/pricing.ts')
+  const here = dirname(fileURLToPath(import.meta.url))
+  for (const lang of ['en', 'ja', 'zh']) {
+    const dict = JSON.parse(readFileSync(join(here, `../app/locales/${lang}.json`), 'utf8'))
+    test(`${lang}: FAQ 질문·답 번역이 모두 있다`, () => {
+      for (const { q, a } of PRICING_FAQ) {
+        assert.ok(dict[q], `${lang} 번역 없음: ${q}`)
+        assert.ok(dict[a], `${lang} 번역 없음: ${a}`)
+      }
+    })
+    test(`${lang}: 시작 가격 표기 패턴이 있다`, () => {
+      assert.match(PRICE_FROM_LABEL, /^₩[0-9,]+ \/ 월부터$/)
+      assert.ok(dict['₩{n} / 월부터'], `${lang} 번역 없음: ₩{n} / 월부터`)
+    })
+  }
+})
