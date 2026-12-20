@@ -5,7 +5,7 @@
      모바일 섹션 헤더는 원문 마크업(span) 그대로 둔다 — ScreenSection(p)으로
      바꾸면 기준선 안티앨리어싱이 4px 달라져 픽셀 동일을 우선했다. -->
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Play } from '@lucide/vue'
 import CardContent from '~/components/ui/card/CardContent.vue'
 import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
@@ -38,6 +38,8 @@ const cutSlides = [
 ]
 const { emblaRef, selectedIndex, scrollSnaps, scrollTo, onDragPointerDown, onDragClickCapture } = useCutCarousel()
 // 공개 컷 재생 라이트박스: 카드/중앙 재생/예시 보기 클릭 시 연다.
+// selectedIndex는 캐러셀 스냅 범위 안이지만 타입상 undefined 가능 — 첫 컷으로 대체
+const currentSlide = computed(() => heroSlides[selectedIndex.value] ?? heroSlides[0]!)
 const playingCut = ref<{ title: string, sub: string, poster: string } | null>(null)
 const heroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공개 영상 중 한 컷', poster: hero0 }
 const playCut = (slide: { title: string, sub: string, img: string }) => { playingCut.value = { title: slide.title, sub: slide.sub, poster: slide.img } }
@@ -103,7 +105,7 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
         </div>
       </div>
       <span class="pointer-events-none absolute top-3 left-3 rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">방송급 웹드라마</span>
-      <button type="button" :aria-label="`${heroSlides[selectedIndex].title} 영상 재생`" :class="device === 'pc' ? 'absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center x-play-pulse rounded-full bg-black/60 text-(length:--x-text-xl) leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)' : 'absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-(length:--x-text-xl) leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'" @click="playCut(heroSlides[selectedIndex])"><Play :size="22" /></button>
+      <button type="button" :aria-label="`${currentSlide.title} 영상 재생`" :class="device === 'pc' ? 'absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center x-play-pulse rounded-full bg-black/60 text-(length:--x-text-xl) leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)' : 'absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-(length:--x-text-xl) leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'" @click="playCut(currentSlide)"><Play :size="22" /></button>
       <div v-if="device === 'pc'" class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
         <button v-for="(_, i) in scrollSnaps" :key="i" type="button" aria-label="슬라이드로 이동" class="flex h-6 items-center justify-center border-0 bg-transparent p-0" :class="i === selectedIndex ? 'w-8' : 'w-6'" @click="scrollTo(i)"><span class="block h-1.5 rounded-full transition-[width,background-color]" :class="i === selectedIndex ? 'w-4 bg-(--x-brand)' : 'w-1.5 bg-white/40'" /></button>
       </div>
@@ -113,16 +115,16 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
     </div>
     <CardContent :class="device === 'pc' ? 'px-5 py-4' : 'p-4'">
       <div class="flex items-center gap-3">
-        <p class="text-(length:--x-text-sm) font-medium">{{ heroSlides[selectedIndex].title }}</p>
+        <p class="text-(length:--x-text-sm) font-medium">{{ currentSlide.title }}</p>
         <div class="flex-1" />
-        <XButton v-if="device === 'pc'" variant="outline" class="h-8 w-auto justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="playCut(heroSlides[selectedIndex])"><Play :size="14" />예시 보기</XButton>
-        <XButton v-else variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="playCut(heroSlides[selectedIndex])">예시 보기</XButton>
+        <XButton v-if="device === 'pc'" variant="outline" class="h-8 w-auto justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="playCut(currentSlide)"><Play :size="14" />예시 보기</XButton>
+        <XButton v-else variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="playCut(currentSlide)">예시 보기</XButton>
       </div>
-      <p :class="device === 'pc' ? 'mt-0 text-(length:--x-text-xs) text-(--x-text-3)' : 'mt-1 text-(length:--x-text-xs) text-(--x-text-3)'">{{ heroSlides[selectedIndex].sub }}</p>
+      <p :class="device === 'pc' ? 'mt-0 text-(length:--x-text-xs) text-(--x-text-3)' : 'mt-1 text-(length:--x-text-xs) text-(--x-text-3)'">{{ currentSlide.sub }}</p>
       <p class="mt-2 text-(length:--x-text-xs) font-medium">이 컷의 설명</p>
-      <p v-if="device === 'pc'" class="mt-1.5 line-clamp-2 min-h-[42px] text-(length:--x-text-xs) leading-relaxed">{{ heroSlides[selectedIndex].desc || heroSlides[selectedIndex].sub }}</p>
+      <p v-if="device === 'pc'" class="mt-1.5 line-clamp-2 min-h-[42px] text-(length:--x-text-xs) leading-relaxed">{{ currentSlide.desc || currentSlide.sub }}</p>
       <p v-else class="mt-2 text-(length:--x-text-xs) leading-relaxed">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
-      <XButton v-if="device === 'pc'" variant="outline" class="mt-2.5 h-8 w-auto whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="copyText(heroSlides[selectedIndex].desc || heroSlides[selectedIndex].sub)">프롬프트 복사</XButton>
+      <XButton v-if="device === 'pc'" variant="outline" class="mt-2.5 h-8 w-auto whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="copyText(currentSlide.desc || currentSlide.sub)">프롬프트 복사</XButton>
       <XButton v-else variant="outline" class="h-8 mt-2.5 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="copyText(promptText)">프롬프트 복사</XButton>
     </CardContent>
   </XCard>

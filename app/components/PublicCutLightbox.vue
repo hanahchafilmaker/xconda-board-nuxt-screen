@@ -11,7 +11,7 @@ import { X } from '@lucide/vue'
 import ResultVideoPlayer from '~/components/ResultVideoPlayer.vue'
 
 const props = defineProps({
-  modelValue: { type: Object, default: null },
+  modelValue: { type: /** @type {import('vue').PropType<Record<string, any> | null>} */ (Object), default: null },
 })
 const emit = defineEmits(['update:modelValue'])
 
