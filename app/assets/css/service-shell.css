@@ -1698,8 +1698,9 @@ body:has(.generic-menu) .service-ai-fab {
   .service-tool-panel [class*="h-[46px]"], .service-tool-panel [class*="h-[42px]"] {
     height: auto !important; min-height: 44px;
   }
-  .screen [role="radiogroup"] { flex-wrap: wrap !important; height: auto !important; }
-  .screen [role="radiogroup"] > button { flex: 1 1 42% !important; width: auto !important; min-height: 52px; }
+  /* .x-seg-keep: 한 줄로 두는 짧은 세그먼트(요금 종류·결제 주기 등)는 접지 않는다 */
+  .screen [role="radiogroup"]:not(.x-seg-keep) { flex-wrap: wrap !important; height: auto !important; }
+  .screen [role="radiogroup"]:not(.x-seg-keep) > button { flex: 1 1 42% !important; width: auto !important; min-height: 52px; }
   /* 모델 선택 버튼: 한 줄 말줄임, 겹침 금지 */
   .service-tool-panel button { max-width: 100%; }
   .service-tool-panel button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
