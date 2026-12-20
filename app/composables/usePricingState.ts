@@ -2,7 +2,7 @@
 // 기기별 하위 컴포넌트(PricingScreen pc · PricingTabletScreen · PricingMobileScreen)가
 // 같은 초기값·계산으로 각자 인스턴스를 만든다 — 화면당 한 기기만 렌더되므로 동작은 같다.
 import { computed, onMounted, ref } from 'vue'
-import { CREDIT_PACKS, PRICING_PLANS, fmt, secs } from '~/data/pricing'
+import { CREDIT_PACKS, ORG_SEATS_LABEL, PRICE_FROM_LABEL, PRICING_PLANS, VIDEO_RATES, fmt, secs } from '~/data/pricing'
 
 export function usePricingState(state: string) {
   // 요금 공통 상태: 기본 화면은 월간, 결제 확인·승인 실패 화면은 연간이 초기값 (원본 그대로)
@@ -37,6 +37,7 @@ export function usePricingState(state: string) {
 
   return {
     planTab, recommended, billing, plans, packs, fmt, secs,
+    rates: VIDEO_RATES, priceFrom: PRICE_FROM_LABEL, orgSeatsLabel: ORG_SEATS_LABEL,
     showPay, showFail, payMode, selected, payAmount, renewDate, openPay,
   }
 }

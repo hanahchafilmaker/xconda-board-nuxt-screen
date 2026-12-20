@@ -19,16 +19,8 @@ const imageOpen = ref(false)
 const videoOpen = ref(false)
 const sidebarCollapsed = ref(false)
 const sidebarOpen = ref(true)
-const { planTab, recommended, billing, plans, packs, fmt, secs, showPay, showFail, payMode, selected, payAmount, renewDate, openPay } = usePricingState(props.state)
+const { planTab, recommended, billing, plans, packs, fmt, secs, rates, priceFrom, orgSeatsLabel, showPay, showFail, payMode, selected, payAmount, renewDate, openPay } = usePricingState(props.state)
 // 조직 구독 워크스페이스 인원 (비교표 기준, 4cb9603 조직 요금제 탭 재반영)
-const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
-
-// PC 결제 확인 화면 FAQ (원본 그대로)
-const faqOpen = ref(0)
-function onFaqClick(e) {
-  const el = e.target.closest('[data-faq]')
-  if (el) faqOpen.value = Number(el.dataset.faq)
-}
 </script>
 
 <template>
@@ -108,15 +100,15 @@ function onFaqClick(e) {
 <div class="flex flex-wrap items-baseline gap-2"><span class="text-[32px] font-extrabold leading-none tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(billing === 'yearly' ? p.price * 12 : p.price) }}</span><span class="leading-relaxed x-aux">{{ billing === 'yearly' ? '/년' : '/월' }}</span></div>
 <div class="flex flex-wrap items-center gap-2"><span class="leading-relaxed x-aux">부가세 포함</span></div>
 <div class="flex flex-wrap items-center gap-2"><span class="text-(length:--x-text-sm) font-semibold text-(--x-text)">매달 {{ fmt(p.credits) }} 크레딧</span></div>
-<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">Seedance 2.5 · 480p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 41)) }}초</span></div>
-<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">Seedance 2.5 · 720p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 92)) }}초</span></div>
-<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">Seedance 2.5 · 1080p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">Seedance 2.5 · 480p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, rates.p480)) }}초</span></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">Seedance 2.5 · 720p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, rates.p720)) }}초</span></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">Seedance 2.5 · 1080p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</span></div>
 <XButton as="a" href="#screen-21" class="mt-2 h-12 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold" :class="recommended === p.name ? 'border border-(--x-brand)/60 bg-(--x-brand)/10 text-(--x-brand) hover:bg-(--x-brand)/15' : 'border border-(--x-border-strong) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover)'">{{ p.name }} 시작하기</XButton>
 </XCard></div>
 <p v-show="planTab === 'org'" class="x-notice">조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요.</p>
 <div v-show="planTab === 'org'" class="mt-4 grid shrink-0 grid-cols-3 gap-5">
 <XCard v-for="p in plans" :key="'org-' + p.name" class="flex flex-col gap-3 rounded-2xl p-5 border-(--x-border)">
-<div class="flex flex-wrap items-center gap-2"><span class="text-(length:--x-text-xl) font-bold tracking-[-0.2px] text-(--x-text-strong)">{{ p.name }}</span><span class="x-eyebrow ml-auto">워크스페이스 {{ orgSeats[p.name] }}명</span></div>
+<div class="flex flex-wrap items-center gap-2"><span class="text-(length:--x-text-xl) font-bold tracking-[-0.2px] text-(--x-text-strong)">{{ p.name }}</span><span class="x-eyebrow ml-auto">워크스페이스 {{ p.seats }}명</span></div>
 <div class="flex flex-wrap items-baseline gap-2"><span class="text-[32px] font-extrabold leading-none tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(p.price * 12) }}</span><span class="leading-relaxed x-aux">/년 · 연 1회 일시불</span></div>
 <div class="flex flex-wrap items-center gap-2"><span class="leading-relaxed x-aux">부가세 포함 · 월 요금 × 12</span></div>
 <div class="flex flex-wrap items-center gap-2"><span class="text-(length:--x-text-sm) font-semibold text-(--x-text)">매달 {{ fmt(p.credits) }} 크레딧 지급 (지급일부터 1년)</span></div>
@@ -128,7 +120,7 @@ function onFaqClick(e) {
 <div class="flex flex-wrap items-baseline gap-2"><span class="text-[32px] font-extrabold leading-none tracking-[-0.8px] text-(--x-text-strong)">₩{{ fmt(p.price) }}</span></div>
 <div class="flex flex-wrap items-center gap-2"><span class="leading-relaxed x-aux">부가세 포함</span></div>
 <div class="flex flex-wrap items-center gap-2"><span class="text-(length:--x-text-sm) font-semibold text-(--x-text)">{{ fmt(p.credits) }} 크레딧</span></div>
-<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">Seedance 2.5 · 1080p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-(length:--x-text-xs) leading-relaxed">Seedance 2.5 · 1080p</span><span class="text-xs leading-relaxed font-semibold">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</span></div>
 <XButton as="a" href="#screen-21" class="mt-2 h-12 w-full shrink-0 whitespace-nowrap border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover)">구매하기</XButton>
 </XCard>
 <p class="col-span-2 w-full leading-relaxed x-aux">크레딧 팩은 구매일로부터 1년 동안 쓸 수 있어요. 오래된 크레딧부터 차감돼요. 조직은 크레딧 팩을 직접 구매할 수 없고, 개인이 구매해 조직 워크스페이스로 할당하는 방식으로만 쓸 수 있어요.</p>
@@ -138,20 +130,10 @@ function onFaqClick(e) {
       <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">480p 초안으로 먼저 확인하세요. </p>
       <div class="flex flex-wrap items-center gap-2"><h2 class="x-h2 mt-8 shrink-0">워크스페이스</h2></div>
       <p class="x-subtitle w-full max-w-[860px]">조직 구독·Enterprise 전용이에요.</p>
-      <div class="w-full shrink-0 x-table rounded-xl border border-(--x-border) bg-(--x-card) p-5"><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) pb-2"><span></span><span>개인 구독<br><span class="text-(--x-text-3)">워크스페이스 없음</span></span><span>조직 구독<br><span class="text-(--x-text-3)">연간 계약 · 연 1회 일시불</span></span><span>Enterprise<br><span class="text-(--x-text-3)">신청 후 심사</span></span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>워크스페이스 인원(본인 포함)</span><span>—</span><span>Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</span><span>무제한</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>멤버 초대</span><span>✕</span><span>Plus 이상</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>조직 프로젝트별 크레딧 배분·회수</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>조직 프로젝트 예산 요청·승인</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>내 크레딧을 워크스페이스로 옮기기</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>만료 예정 크레딧 확인·7일 전 알림</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>크레딧 추가 요청</span><span>✕</span><span>✕</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>크레딧 기한</span><span>다음 결제일에 사라짐</span><span>지급일부터 1년</span><span>별도 협의</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>가격</span><span>₩9,900 / 월부터</span><span>플랜별 월 요금 × 12 / 년(연 1회 일시불)</span><span>별도 협의</span></div></div>
+      <div class="w-full shrink-0 x-table rounded-xl border border-(--x-border) bg-(--x-card) p-5"><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) pb-2"><span></span><span>개인 구독<br><span class="text-(--x-text-3)">워크스페이스 없음</span></span><span>조직 구독<br><span class="text-(--x-text-3)">연간 계약 · 연 1회 일시불</span></span><span>Enterprise<br><span class="text-(--x-text-3)">신청 후 심사</span></span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>워크스페이스 인원(본인 포함)</span><span>—</span><span>{{ orgSeatsLabel }}</span><span>무제한</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>멤버 초대</span><span>✕</span><span>Plus 이상</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>조직 프로젝트별 크레딧 배분·회수</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>조직 프로젝트 예산 요청·승인</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>내 크레딧을 워크스페이스로 옮기기</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>만료 예정 크레딧 확인·7일 전 알림</span><span>✕</span><span>✓</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>크레딧 추가 요청</span><span>✕</span><span>✕</span><span>✓</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>크레딧 기한</span><span>다음 결제일에 사라짐</span><span>지급일부터 1년</span><span>별도 협의</span></div><div class="grid grid-cols-[2fr_1fr_2fr_1fr] gap-3 border-b border-(--x-border) py-2 last:border-b-0"><span>가격</span><span>{{ priceFrom }}</span><span>플랜별 월 요금 × 12 / 년(연 1회 일시불)</span><span>별도 협의</span></div></div>
       <p class="w-full leading-relaxed x-aux">신청 후 심사해 안내해요.</p>
       <XButton as="a" href="#screen-46" class="h-11 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">이용 신청</XButton>
-      <div class="flex flex-wrap items-center gap-2"><h2 class="x-h2 mt-8 shrink-0">자주 묻는 것</h2></div>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) font-semibold text-(--x-text-strong)">▼ 남은 크레딧은 다음 달로 넘어가나요?</p></div>
-      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩은 구매일로부터 1년 동안 쓸 수 있고, 조직 구독 크레딧은 지급일부터 1년 동안 이월돼요.</p>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) font-semibold text-(--x-text-strong)">▶ 요금제마다 쓸 수 있는 모델이 다른가요?</p></div>
-      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">아니요. 모든 요금제에서 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) font-semibold text-(--x-text-strong)">▶ 생성이 실패하면 크레딧은요?</p></div>
-      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">생성이 실패하면 쓴 크레딧은 자동으로 돌려받아요. 사용 내역에 + 로 남고 바로 다시 실행할 수 있어요.</p>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) font-semibold text-(--x-text-strong)">▶ 환불은 어떻게 하나요?</p></div>
-      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">결제 후 7일 이내라면, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</p>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) font-semibold text-(--x-text-strong)">▶ 해지하면 어떻게 되나요?</p></div>
-      <p class="x-body-sm w-full max-w-[860px] text-(--x-text-2)">개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 연간 계약을 중도 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요. </p>
+      <XFaq class="mt-10" />
     </div>
   </div>
   </div>
@@ -242,9 +224,9 @@ function onFaqClick(e) {
           <CardContent class="flex flex-col gap-2 px-0 text-(length:--x-text-sm)">
             <p class="leading-[21px]">매달 {{ fmt(p.credits) }} 크레딧</p>
             <div class="flex flex-col gap-2">
-            <div class="flex h-[34.5px] items-center justify-between border-t border-(--x-border) pt-2"><span>Seedance 2.5 · 480p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, 41)) }}초</span></div>
-            <div class="flex h-[34.5px] items-center justify-between"><span>Seedance 2.5 · 720p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, 92)) }}초</span></div>
-            <div class="flex h-[34.5px] items-center justify-between"><span>Seedance 2.5 · 1080p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
+            <div class="flex h-[34.5px] items-center justify-between border-t border-(--x-border) pt-2"><span>Seedance 2.5 · 480p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, rates.p480)) }}초</span></div>
+            <div class="flex h-[34.5px] items-center justify-between"><span>Seedance 2.5 · 720p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, rates.p720)) }}초</span></div>
+            <div class="flex h-[34.5px] items-center justify-between"><span>Seedance 2.5 · 1080p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</span></div>
             </div>
           </CardContent>
           <CardFooter class="px-0"><XButton class="h-10 w-full font-bold" :class="p.popular ? 'bg-(--x-brand) text-black hover:bg-(--x-brand)/90' : 'border border-(--x-border) bg-white/[0.03] text-(--x-text) hover:bg-white/[0.06]'" @click="openPay(p)">{{ p.name }} 시작하기</XButton></CardFooter>
@@ -259,7 +241,7 @@ function onFaqClick(e) {
           </CardHeader>
           <CardContent class="flex flex-col gap-2 px-0 text-(length:--x-text-sm)">
             <p class="leading-[21px]">{{ fmt(p.credits) }} 크레딧</p>
-            <div class="flex h-[34.5px] items-center justify-between border-t border-(--x-border) pt-2"><span>Seedance 2.5 · 1080p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
+            <div class="flex h-[34.5px] items-center justify-between border-t border-(--x-border) pt-2"><span>Seedance 2.5 · 1080p</span><span class="text-(--x-text-3)">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</span></div>
           </CardContent>
           <CardFooter class="px-0"><XButton class="h-10 w-full border bg-(--x-elevated) font-bold text-(--x-text) hover:bg-(--x-hover)" @click="showPay = true">구매하기</XButton></CardFooter>
         </XCard>
@@ -294,7 +276,7 @@ function onFaqClick(e) {
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
           <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">워크스페이스 인원(본인 포함)</p>
           <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">—</p>
-          <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</p>
+          <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">{{ orgSeatsLabel }}</p>
           <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">무제한</p>
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
@@ -341,35 +323,13 @@ function onFaqClick(e) {
         </div>
 <div class="grid grid-cols-[390.4px_255.6px_271.4px_188.6px] border-b border-(--x-border) py-2.5 last:border-b-0">
           <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">가격</p>
-          <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">₩9,900 / 월부터</p>
+          <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">{{ priceFrom }}</p>
           <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">플랜별 월 요금 × 12 / 년(연 1회 일시불)</p>
           <p class="px-4 text-(length:--x-text-xs) text-(--x-text)">별도 협의</p>
         </div>
       </XCard>
       <p class="w-full break-keep text-(length:--x-text-xs) text-(--x-text-3)">신청 후 심사해 안내해요.</p>
-      <h2 class="pt-6 text-sm font-medium leading-[26px] text-(--x-text)">자주 묻는 것</h2>
-      <div class="flex w-[760px] flex-col gap-2 pb-4 pt-3" @click="onFaqClick">
-<div class="pb-3 pt-3">
-          <p class="cursor-pointer text-xs font-medium text-(--x-text)" data-faq="0">▼ 남은 크레딧은 다음 달로 넘어가나요?</p>
-          <p v-show="faqOpen === 0" class="mt-2 text-sm leading-relaxed text-(--x-text-3)">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩은 구매일로부터 1년 동안 쓸 수 있고, 조직 구독 크레딧은 지급일부터 1년 동안 이월돼요.</p>
-        </div>
-<div class="pb-3 pt-3">
-          <p class="cursor-pointer text-xs font-medium text-(--x-text)" data-faq="1">▶ 요금제마다 쓸 수 있는 모델이 다른가요?</p>
-          <p v-show="faqOpen === 1" class="mt-2 text-sm leading-relaxed text-(--x-text-3)">아니요. 모든 요금제에서 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
-        </div>
-<div class="pb-3 pt-3">
-          <p class="cursor-pointer text-xs font-medium text-(--x-text)" data-faq="2">▶ 생성이 실패하면 크레딧은요?</p>
-          <p v-show="faqOpen === 2" class="mt-2 text-sm leading-relaxed text-(--x-text-3)">생성이 실패하면 쓴 크레딧은 자동으로 돌려받아요. 사용 내역에 + 로 남고 바로 다시 실행할 수 있어요.</p>
-        </div>
-<div class="pb-3 pt-3">
-          <p class="cursor-pointer text-xs font-medium text-(--x-text)" data-faq="3">▶ 환불은 어떻게 하나요?</p>
-          <p v-show="faqOpen === 3" class="mt-2 text-sm leading-relaxed text-(--x-text-3)">결제 후 7일 이내라면, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</p>
-        </div>
-<div class="pb-3 pt-3">
-          <p class="cursor-pointer text-xs font-medium text-(--x-text)" data-faq="4">▶ 해지하면 어떻게 되나요?</p>
-          <p v-show="faqOpen === 4" class="mt-2 text-sm leading-relaxed text-(--x-text-3)">개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 연간 계약을 중도 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요.</p>
-        </div>
-      </div>
+      <XFaq class="mt-10" />
     </main>
   </div>
   <XModal v-show="showPay" class="z-10" @close="showPay = false">
@@ -378,21 +338,23 @@ function onFaqClick(e) {
       <CardTitle class="text-(length:--x-text-xl) leading-[27px]">{{ selected.name }} 구독</CardTitle>
       <button type="button" class="flex h-10 w-[55px] shrink-0 cursor-pointer items-center justify-center text-(length:--x-text-sm) text-(--x-text-3)" @click="showPay = false">닫기</button>
     </CardHeader>
-    <CardContent class="space-y-2 px-0 pt-4 text-(length:--x-text-sm)">
+    <CardContent class="px-0 pt-5 text-(length:--x-text-sm)">
       <div class="flex gap-2">
         <XButton variant="outline" class="h-9 flex-1 bg-white/[0.03] text-(length:--x-text-sm)" :class="{ 'border-(--x-brand) text-(--x-brand)': payMode === 'personal' }" @click="payMode = 'personal'">개인 월간</XButton>
         <XButton variant="outline" class="h-9 flex-1 bg-white/[0.03] text-(length:--x-text-sm)" :class="{ 'border-(--x-brand) text-(--x-brand)': payMode === 'org' }" @click="payMode = 'org'">조직 연간</XButton>
       </div>
+      <div class="pay-rows">
       <div class="pay-row"><span class="pay-row-label">이번 결제</span><span>₩{{ fmt(payAmount) }} · 부가세 포함{{ payMode === 'org' ? ' · 연 1회 일시불' : ' · 매월 자동결제' }}</span></div>
       <div class="pay-row"><span class="pay-row-label">크레딧 지급</span><span v-if="payMode === 'org'">매월 {{ fmt(selected.credits) }} 크레딧 지급(지급일부터 1년)</span><span v-else>결제 즉시 {{ fmt(selected.credits) }} 크레딧 · 이월 없음</span></div>
       <div class="pay-row"><span class="pay-row-label">{{ payMode === 'org' ? '다음 갱신일' : '다음 결제일' }}</span><span>{{ renewDate }}</span></div>
       <div class="pay-row"><span class="pay-row-label">해지하면</span><span v-if="payMode === 'org'" class="pay-row-value">해지한 달 말일까지 유지되고 그 뒤 종료돼요</span><span v-else class="pay-row-value">다음 결제일부터 자동 결제가 멈춰요 · 일할 환불은 없어요 · 쓰지 않은 크레딧은 다음 결제일에 사라져요</span></div>
-      <p class="border-t border-(--x-border) pt-3 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><span v-if="payMode === 'org'">계약 총액: ₩{{ fmt(payAmount) }} (연간 일시불) 실제 청구 금액: ₩{{ fmt(payAmount) }} · 부가세 포함 크레딧은 매월 지급되고 지급일부터 1년 동안 쓸 수 있어요. 다음 갱신일: {{ renewDate }} 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</span><span v-else>실제 청구 금액: ₩{{ fmt(payAmount) }} · 부가세 포함 매월 자동결제돼요. 다음 결제일: {{ renewDate }} 쓰지 않은 구독 크레딧은 다음 결제일에 사라지고 이월되지 않아요. 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요.</span></p>
-      <p v-if="payMode === 'personal'" class="text-(length:--x-text-sm) text-(--x-brand)">요금제를 바꾸면 지금 남은 구독 크레딧 <XCreditBadge variant="amount" />개는 사라져요</p>
+      </div>
+      <p class="m-0 mt-5 border-t border-(--x-border) pt-4 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><span v-if="payMode === 'org'">계약 총액: ₩{{ fmt(payAmount) }} (연간 일시불) 실제 청구 금액: ₩{{ fmt(payAmount) }} · 부가세 포함 크레딧은 매월 지급되고 지급일부터 1년 동안 쓸 수 있어요. 다음 갱신일: {{ renewDate }} 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</span><span v-else>실제 청구 금액: ₩{{ fmt(payAmount) }} · 부가세 포함 매월 자동결제돼요. 다음 결제일: {{ renewDate }} 쓰지 않은 구독 크레딧은 다음 결제일에 사라지고 이월되지 않아요. 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요.</span></p>
+      <p v-if="payMode === 'personal'" class="m-0 mt-3 text-(length:--x-text-sm) text-(--x-brand)">요금제를 바꾸면 지금 남은 구독 크레딧 <XCreditBadge variant="amount" />개는 사라져요</p>
     </CardContent>
-    <CardFooter class="flex justify-end gap-2 px-0">
-      <XButton variant="outline" class="h-10 bg-white/[0.03]" @click="showPay = false">취소</XButton>
-      <XButton as="a" href="#screen-03" class="h-10 font-bold">결제하기</XButton>
+    <CardFooter class="mt-6 flex justify-end gap-2 px-0 pb-0">
+      <XButton variant="outline" class="h-11 min-w-[88px] bg-white/[0.03] px-5" @click="showPay = false">취소</XButton>
+      <XButton as="a" href="#screen-03" class="h-11 min-w-[120px] px-6 font-bold">결제하기</XButton>
     </CardFooter>
   </XCard>
   </XModal>
@@ -476,9 +438,9 @@ function onFaqClick(e) {
         <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">부가세 포함</p>
         <p class="mt-2 text-xs text-(--x-text)">매달 {{ fmt(p.credits) }} 크레딧</p>
         <div class="mt-2 flex flex-col gap-2">
-          <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-xs text-(--x-text)">Seedance 2.5 · 480p</span><span class="text-xs font-bold text-(--x-text)">약 {{ fmt(secs(p.credits, 41)) }}초</span></div>
-          <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-xs text-(--x-text)">Seedance 2.5 · 720p</span><span class="text-xs font-bold text-(--x-text)">약 {{ fmt(secs(p.credits, 92)) }}초</span></div>
-          <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-xs text-(--x-text)">Seedance 2.5 · 1080p</span><span class="text-xs font-bold text-(--x-text)">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
+          <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-xs text-(--x-text)">Seedance 2.5 · 480p</span><span class="text-xs font-bold text-(--x-text)">약 {{ fmt(secs(p.credits, rates.p480)) }}초</span></div>
+          <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-xs text-(--x-text)">Seedance 2.5 · 720p</span><span class="text-xs font-bold text-(--x-text)">약 {{ fmt(secs(p.credits, rates.p720)) }}초</span></div>
+          <div class="flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-xs text-(--x-text)">Seedance 2.5 · 1080p</span><span class="text-xs font-bold text-(--x-text)">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</span></div>
         </div>
         <XButton as="a" href="#screen-21" class="mt-2 h-10 w-full whitespace-nowrap font-bold" :class="p.popular ? 'bg-(--x-brand) text-black hover:bg-(--x-brand)/90' : 'border border-(--x-border) bg-white/[0.03] text-(--x-text) hover:bg-white/[0.06]'">{{ p.name }} 시작하기</XButton>
       </XCard>
@@ -489,7 +451,7 @@ function onFaqClick(e) {
         <p class="mt-2"><span class="text-(length:--x-text-2xl) text-(--x-text)">₩{{ fmt(p.price) }}</span></p>
         <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">부가세 포함</p>
         <p class="mt-2 text-xs text-(--x-text)">{{ fmt(p.credits) }} 크레딧</p>
-        <div class="mt-2 flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-xs text-(--x-text)">Seedance 2.5 · 1080p</span><span class="text-xs font-bold text-(--x-text)">약 {{ fmt(secs(p.credits, 226)) }}초</span></div>
+        <div class="mt-2 flex items-center justify-between border-t border-(--x-border) py-2"><span class="text-xs text-(--x-text)">Seedance 2.5 · 1080p</span><span class="text-xs font-bold text-(--x-text)">약 {{ fmt(secs(p.credits, rates.p1080)) }}초</span></div>
         <XButton as="a" href="#screen-21" class="mt-2 h-10 w-full whitespace-nowrap border bg-(--x-elevated) font-bold text-(--x-text) hover:bg-(--x-hover)">구매하기</XButton>
       </XCard>
       <p class="col-span-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">크레딧 팩은 구매일로부터 1년 동안 쓸 수 있어요. 오래된 크레딧부터 차감돼요. 조직은 크레딧 팩을 직접 구매할 수 없고, 개인이 구매해 조직 워크스페이스로 할당하는 방식으로만 쓸 수 있어요.</p>
@@ -523,7 +485,7 @@ function onFaqClick(e) {
 <div class="grid grid-cols-[390px_256px_271px_189px] gap-0 border-b border-(--x-border) py-2.5 last:border-b-0">
           <p class="text-(length:--x-text-xs) text-(--x-text)">워크스페이스 인원(본인 포함)</p>
           <p class="text-(length:--x-text-xs) text-(--x-text)">—</p>
-          <p class="text-(length:--x-text-xs) text-(--x-text)">Lite 1 · Plus 3 · Pro 5 · Studio 10 · Max 20</p>
+          <p class="text-(length:--x-text-xs) text-(--x-text)">{{ orgSeatsLabel }}</p>
           <p class="text-(length:--x-text-xs) text-(--x-text)">무제한</p>
         </div>
 <div class="grid grid-cols-[390px_256px_271px_189px] gap-0 border-b border-(--x-border) py-2.5 last:border-b-0">
@@ -570,35 +532,13 @@ function onFaqClick(e) {
         </div>
 <div class="grid grid-cols-[390px_256px_271px_189px] gap-0 border-b border-(--x-border) py-2.5 last:border-b-0">
           <p class="text-(length:--x-text-xs) text-(--x-text)">가격</p>
-          <p class="text-(length:--x-text-xs) text-(--x-text)">₩9,900 / 월부터</p>
+          <p class="text-(length:--x-text-xs) text-(--x-text)">{{ priceFrom }}</p>
           <p class="text-(length:--x-text-xs) text-(--x-text)">플랜별 월 요금 × 12 / 년(연 1회 일시불)</p>
           <p class="text-(length:--x-text-xs) text-(--x-text)">별도 협의</p>
         </div>
       </XCard>
       <p class="text-(length:--x-text-xs) text-(--x-text-3)">신청 후 심사해 안내해요.</p>
-      <h2 class="mt-6 text-sm font-medium text-(--x-text)">자주 묻는 것</h2>
-      <div class="flex w-[760px] flex-col gap-2">
-<div>
-          <p class="text-xs font-medium text-(--x-text)">▼ 남은 크레딧은 다음 달로 넘어가나요?</p>
-          <p class="mt-1 text-sm leading-relaxed text-(--x-text-3)">개인 구독은 넘어가지 않아요. 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요. 크레딧 팩은 구매일로부터 1년 동안 쓸 수 있고, 조직 구독 크레딧은 지급일부터 1년 동안 이월돼요.</p>
-        </div>
-<div>
-          <p class="text-xs font-medium text-(--x-text)">▶ 요금제마다 쓸 수 있는 모델이 다른가요?</p>
-          <p class="mt-1 text-sm leading-relaxed text-(--x-text-3)">아니요. 모든 요금제에서 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
-        </div>
-<div>
-          <p class="text-xs font-medium text-(--x-text)">▶ 생성이 실패하면 크레딧은요?</p>
-          <p class="mt-1 text-sm leading-relaxed text-(--x-text-3)">생성이 실패하면 쓴 크레딧은 자동으로 돌려받아요. 사용 내역에 + 로 남고 바로 다시 실행할 수 있어요.</p>
-        </div>
-<div>
-          <p class="text-xs font-medium text-(--x-text)">▶ 환불은 어떻게 하나요?</p>
-          <p class="mt-1 text-sm leading-relaxed text-(--x-text-3)">결제 후 7일 이내라면, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</p>
-        </div>
-<div>
-          <p class="text-xs font-medium text-(--x-text)">▶ 해지하면 어떻게 되나요?</p>
-          <p class="mt-1 text-sm leading-relaxed text-(--x-text-3)">개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 연간 계약을 중도 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요. </p>
-        </div>
-      </div>
+      <XFaq class="mt-10" />
     </main>
   </div>
   <XModal v-show="showFail" class="z-10" @close="showFail = false">
@@ -645,6 +585,7 @@ function onFaqClick(e) {
 <style scoped>
 .toggle-active { background-color: rgba(255,255,255,0.14) !important; border-color: var(--x-brand) !important; }
 /* F5: 결제 확인 행 — PC는 라벨 왼쪽·값 오른쪽, 모바일은 라벨 위·값 아래 1열 */
+.pay-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
 .pay-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .pay-row-label { flex-shrink: 0; color: var(--x-text-3); white-space: nowrap; }
 .pay-row-value { text-align: right; }

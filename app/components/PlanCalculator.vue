@@ -1,9 +1,9 @@
 <!-- 요금 계산기 — 슬라이더(월 영상 길이) + 해상도 칩 → 필요 크레딧·추천 플랜 실시간 계산.
-     단가: Seedance 2.5 480p 41cr/초 · 720p 92cr/초 · 1080p 226cr/초.
-     플랜: 정책 확정값. 추천 = 필요 크레딧을 충족하는 가장 저렴한 플랜, Max 초과 시 Enterprise 상담.
+     단가·플랜: app/data/pricing.ts 정본 (VIDEO_RATES · PRICING_PLANS). 추천 = 필요 크레딧을 충족하는 가장 저렴한 플랜, Max 초과 시 Enterprise 상담.
      Nuxt UI 시험 도입: UCard·USlider·UButton (테마 토큰은 tailwind.css .dark --ui-* 오버라이드). -->
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { PRICING_PLANS, VIDEO_RATES } from '~/data/pricing'
 
 const recommended = defineModel('recommended', { type: String, default: '' })
 // F6: cta=true면 추천 플랜 옆에 [플랜 시작하기] 주 버튼 — 화면의 유일한 강조 버튼
@@ -12,18 +12,13 @@ const props = defineProps({ cta: { type: Boolean, default: false } })
 const seconds = ref(60)
 const resolution = ref(720)
 
+// 단가·플랜은 정본(app/data/pricing.ts)에서 가져온다
 const rates = [
-  { value: 480, label: '480p', rate: 41 },
-  { value: 720, label: '720p', rate: 92 },
-  { value: 1080, label: '1080p', rate: 226 },
+  { value: 480, label: '480p', rate: VIDEO_RATES.p480 },
+  { value: 720, label: '720p', rate: VIDEO_RATES.p720 },
+  { value: 1080, label: '1080p', rate: VIDEO_RATES.p1080 },
 ]
-const plans = [
-  { name: 'Lite', price: 9900, credits: 2000 },
-  { name: 'Plus', price: 24900, credits: 5100 },
-  { name: 'Pro', price: 49900, credits: 10500 },
-  { name: 'Studio', price: 99900, credits: 22500 },
-  { name: 'Max', price: 199000, credits: 46800 },
-]
+const plans = PRICING_PLANS
 
 const rate = computed(() => rates.find((r) => r.value === resolution.value).rate)
 const needed = computed(() => seconds.value * rate.value)

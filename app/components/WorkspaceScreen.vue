@@ -6,6 +6,7 @@
      본인 이름은 직접 변경 불가, 기존 결과물에는 당시 이름 유지.
      결정 67 Flex Board 실행 시 프로젝트 예산에서 차감. -->
 <script setup>
+import { PRICING_PLANS } from '~/data/pricing'
 import { computed, nextTick, ref, useId, watch } from 'vue'
 import {
   ArrowLeft, ArrowRight, Building2, Check, ChevronDown, CircleCheck, Clapperboard,
@@ -36,13 +37,10 @@ const hrefs = computed(() => {
 const fmt = (n) => Number(n || 0).toLocaleString('ko-KR')
 
 // ---------- 조직 · 플랜 (결정 61) ----------
+// 플랜별 인원은 요금 정본(app/data/pricing.ts)의 seats를 쓴다
 const plans = [
   { value: 'none', label: '플랜 없음', limit: 1, limitText: '소유자 1명만' },
-  { value: 'lite', label: 'Lite', limit: 1, limitText: '멤버 1명까지' },
-  { value: 'plus', label: 'Plus', limit: 3, limitText: '멤버 3명까지' },
-  { value: 'pro', label: 'Pro', limit: 5, limitText: '멤버 5명까지' },
-  { value: 'studio', label: 'Studio', limit: 10, limitText: '멤버 10명까지' },
-  { value: 'max', label: 'Max', limit: 20, limitText: '멤버 20명까지' },
+  ...PRICING_PLANS.map((p) => ({ value: p.name.toLowerCase(), label: p.name, limit: p.seats, limitText: `멤버 ${p.seats}명까지` })),
   { value: 'enterprise', label: 'Enterprise', limit: null, limitText: '인원 무제한' },
 ]
 const planValue = ref('pro')
