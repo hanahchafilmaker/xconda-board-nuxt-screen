@@ -602,6 +602,7 @@ function scheduleCanonicalize() {
 }
 
 function syncFromRoute() {
+  syncWorkspaceFlag(route.query.ws)
   const { device: d, n, lang: l, article, mode, valid, removed } = readQuery()
   if (valid || removed) {
     lastGood.value = { device: d, n, lang: l, article, mode }
@@ -643,7 +644,27 @@ function isGuest(): boolean {
 function setGuest(on: boolean) {
   try { if (on) sessionStorage.setItem(GUEST_KEY, '1'); else { sessionStorage.removeItem(GUEST_KEY) } } catch { /* noop */ }
 }
+// 워크스페이스 소속 여부 (Cha 2026-12-20): 소속이 없는 사람이 워크스페이스(45)를 누르면
+// 빈 화면 대신 이용 신청(46)으로 보낸다. 둘러보기(비로그인)도 소속 없음이다.
+// 미리보기: 주소에 ?ws=none 을 붙이면 소속 없음, ?ws=on 이면 되돌린다.
+const WS_KEY = 'xconda-workspace'
+const WS_SCREEN = 45
+const WS_APPLY_SCREEN = 46
+function hasWorkspace(): boolean {
+  if (isGuest()) return false
+  try { return localStorage.getItem(WS_KEY) !== 'none' } catch { return true }
+}
+function syncWorkspaceFlag(v: unknown) {
+  try {
+    if (v === 'none') localStorage.setItem(WS_KEY, 'none')
+    else if (v === 'on') localStorage.removeItem(WS_KEY)
+  } catch { /* noop */ }
+}
 function goTo(rawN: number, article: string | null = null, mode: string | null = null) {
+  if (rawN === WS_SCREEN && !hasWorkspace()) {
+    rawN = WS_APPLY_SCREEN
+    toast(t('아직 소속된 워크스페이스가 없어요. 이용 신청부터 해 주세요.'))
+  }
   const legacy = legacyStudioTarget(device.value, rawN, mode)
   const n = legacy.n
   if (n === screenN.value && article === currentArticle() && legacy.mode === studioMode.value) return
@@ -2216,7 +2237,8 @@ function accountAvatar(prefix: string) {
       ['personal', 'J · 개인 계정', CREDIT_BALANCE_LABEL],
       ['org', '큐 · 조직 · 큐브베리', ORG_CREDIT_LABEL],
     ]
-    rows.forEach(([kind, label, credit]) => {
+    // 워크스페이스 소속이 없으면 조직 계정 행을 보이지 않는다
+    rows.filter(([kind]) => kind !== 'org' || hasWorkspace()).forEach(([kind, label, credit]) => {
       const a = document.createElement('a')
       a.href = '#'
       a.textContent = `${currentAccount === kind ? '✓ ' : ''}${t(label)} · ${credit}`

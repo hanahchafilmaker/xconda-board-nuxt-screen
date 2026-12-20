@@ -88,6 +88,10 @@ const groupOptions = [
 ]
 const previewRole = ref('owner')
 const isAdmin = computed(() => previewRole.value === 'owner')
+// 플랜 업그레이드 → 요금제 화면의 '조직 요금제' 탭으로 연다
+function toOrgPricing() {
+  try { sessionStorage.setItem('xconda-pricing-tab', 'org') } catch { /* noop */ }
+}
 const roleOptions = [
   { value: 'owner', label: '소유자' },
   { value: 'member', label: '일반 멤버' },
@@ -481,7 +485,10 @@ watch(previewRole, (value) => {
               <div class="ws-stat">
                 <p class="m-0 x-aux">플랜</p>
                 <p class="m-0 mt-1 text-(length:--x-text-xl) font-extrabold leading-none text-(--x-text-strong)">{{ plan.label }}</p>
-                <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ plan.limitText }}</p>
+                <p class="m-0 mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-(length:--x-text-xs) text-(--x-text-3)">
+                  <span>{{ plan.limitText }}</span>
+                  <a v-if="isAdmin && plan.value !== 'enterprise'" :href="hrefs.pricing" class="ws-upgrade-link" data-pricing-tab="org" @click="toOrgPricing">플랜 업그레이드<ArrowRight :size="13" aria-hidden="true" /></a>
+                </p>
               </div>
               <div class="ws-stat">
                 <p class="m-0 x-aux">조직 잔액</p>
@@ -523,7 +530,6 @@ watch(previewRole, (value) => {
               <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-(--x-chip)" role="progressbar" aria-label="인원 한도 사용량" :aria-valuemin="0" :aria-valuemax="seatLimit ?? usedSeats" :aria-valuenow="seatLimit === null ? usedSeats : Math.min(usedSeats, seatLimit)" :aria-valuetext="gaugeValueText">
                 <div class="h-full rounded-full transition-[width] duration-300" :class="overBy > 0 ? 'bg-(--x-error-soft)' : seatsLeft === 0 ? 'bg-(--x-warning)' : 'bg-(--x-brand)'" :style="{ width: `${gaugePct}%` }" />
               </div>
-              <a :href="hrefs.pricing" class="ws-outline-btn shrink-0">요금제 보기<ArrowRight :size="15" aria-hidden="true" /></a>
             </div>
             <details class="ws-fold mt-2">
               <summary>더보기 · 권한·플랜 미리보기</summary>
@@ -1315,6 +1321,12 @@ watch(previewRole, (value) => {
 .ws-primary-btn:disabled,
 .ws-outline-btn:disabled,
 .ws-danger-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ws-upgrade-link {
+  display: inline-flex; align-items: center; gap: 2px; min-height: 24px;
+  font-weight: 700; color: var(--x-brand); text-decoration: none;
+}
+.ws-upgrade-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ws-upgrade-link:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; border-radius: 4px; }
 .ws-text-btn {
   min-height: 44px;
   padding: 0 10px;
