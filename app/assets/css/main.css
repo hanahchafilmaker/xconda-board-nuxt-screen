@@ -612,3 +612,13 @@ button.rounded-full.h-6.w-6 { min-height: 24px; height: 24px; width: 24px; }
   border-radius: var(--x-radius-md, 8px);
   background: color-mix(in srgb, var(--x-brand) 8%, transparent);
 }
+
+/* UX F3 모바일: 생성 완료 카드가 입력 폼 아래로 밀리지 않게 결과 열을 먼저 */
+@media (max-width: 767px) {
+  div:has(> div > .x-done-card) { order: -1; }
+}
+@media (max-width: 767px) {
+  .x-done-card > .flex { flex-direction: column; }
+  .x-done-card > .flex > img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .x-done-card .flex-wrap > a { flex: 1 1 auto; }
+}

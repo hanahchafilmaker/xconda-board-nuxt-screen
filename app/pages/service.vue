@@ -1308,7 +1308,7 @@ function setupSidebar(screen: HTMLElement) {
 // 도구 화면 배치 (Cha 2026-12-16): 왼쪽=작업 패널, 오른쪽=결과.
 // 프로젝트 선행 선택은 필요 없다 (Cha 2026-12-17): 바로 생성 화면으로 들어가고,
 // 프로젝트 연결은 선택, 기본 저장은 개인 라이브러리 자동 저장이다.
-const TOOL_TITLE = /이미지 생성|영상 생성|오디오|립싱크/
+const TOOL_TITLE = /이미지 생성|영상 생성|오디오|립싱크|조직 결제 보류/
 function setupToolLayout(screen: HTMLElement) {
   const title = screen.dataset.title || ''
   if (!TOOL_TITLE.test(title)) return
