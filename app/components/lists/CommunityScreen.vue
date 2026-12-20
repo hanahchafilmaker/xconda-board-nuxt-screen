@@ -46,32 +46,7 @@ const navOpen = ref(true)
     </div>
   </XHeader>
   <div class="flex min-h-0 flex-1">
-    <aside class="flex w-[206px] shrink-0 flex-col overflow-hidden border-r border-(--x-border) px-2.5 py-3 text-(length:--x-text-sm)" v-show="sidebarOpen">
-      <div class="px-2 py-1 text-(length:--x-text-xs) text-(--x-text-3)">메뉴 찾기</div>
-      <div class="px-2 pb-0.5 pt-2 text-(length:--x-text-xs) text-(--x-text-3)">홈</div>
-      <a href="#screen-03" class="contents"><div class="rounded-md px-2.5 py-1.5">홈</div></a>
-      <a href="#screen-18" class="contents"><div class="flex items-center justify-between rounded-md px-2.5 py-1.5"><span>프로젝트</span><span class="text-(length:--x-text-xs)">29</span></div></a>
-      <div class="px-2 pb-0.5 pt-3 text-(length:--x-text-xs) text-(--x-text-3)">스튜디오</div>
-      <a href="#screen-06" class="contents"><div class="rounded-md px-2.5 py-1.5">어떻게 시작할까요?</div></a>
-      <div class="px-2 pb-0.5 pt-2 text-(length:--x-text-xs) text-(--x-text-3)">인물·공간 준비</div>
-      <a href="#screen-09" class="contents"><div class="rounded-md px-2.5 py-1.5">Turn</div></a>
-      <div class="px-2 pb-0.5 pt-2 text-(length:--x-text-xs) text-(--x-text-3)">보드</div>
-      <a href="#screen-41" class="contents"><div class="rounded-md px-2.5 py-1.5">Flex Board</div></a>
-      <a href="#screen-42" class="contents"><div class="rounded-md px-2.5 py-1.5">Blocking Board</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-(length:--x-text-xs) text-(--x-text-3)">이미지</div>
-      <a href="#screen-10" class="contents"><div class="rounded-md px-2.5 py-1.5">이미지 생성</div></a>
-      <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">이미지 업스케일</div></a>
-      <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">배경 지우기</div></a>
-      <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">옷 바꾸기</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-(length:--x-text-xs) text-(--x-text-3)">영상</div>
-      <a href="#screen-13" class="contents"><div class="rounded-md px-2.5 py-1.5">영상 생성</div></a>
-      <a href="#screen-16" class="contents"><div class="rounded-md px-2.5 py-1.5">립싱크</div></a>
-      <div class="px-2 pb-0.5 pt-3 text-(length:--x-text-xs) text-(--x-text-3)">오디오 · 커뮤니티</div>
-      <a href="#screen-17" class="contents"><div class="rounded-md px-2.5 py-1.5">오디오</div></a>
-      <a href="#screen-22" class="contents"><div class="rounded-md border border-(--x-border) bg-white/[0.03] px-2.5 py-1.5">커뮤니티</div></a>
-      <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">전체 도구 보기</div></a>
-      <div class="cursor-pointer rounded-md px-2.5 py-1.5 text-(length:--x-text-xs)" @click="sidebarOpen = false">« 메뉴 접기</div>
-    </aside>
+    <XSideNav v-show="sidebarOpen" />
     <main class="min-w-0 flex-1 overflow-y-auto px-10 pb-10">
       <CommunityMeme device="pc" />
     </main>
@@ -113,34 +88,7 @@ const navOpen = ref(true)
       </div>
     </details>
   </XHeader>
-  <nav class="flex h-[48px] shrink-0 items-center gap-2 overflow-x-auto border-b border-(--x-border) px-8 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-    <span v-show="navOpen" class="contents">
-    <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">메뉴 찾기</p>
-    <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">홈</p>
-    <XButton as="a" href="#screen-ta-03" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">홈</XButton>
-    <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-10 justify-between whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프로젝트 <span>29</span></XButton>
-    <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">스튜디오</p>
-    <XButton as="a" href="#screen-ta-06" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">어떻게 시작할까요?</XButton>
-    <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">인물·공간 준비</p>
-    <XButton as="a" href="#screen-ta-09" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Turn</XButton>
-    <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">보드</p>
-    <XButton as="a" href="#screen-ta-41" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Flex Board</XButton>
-    <XButton as="a" href="#screen-ta-42" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Blocking Board</XButton>
-    <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">이미지</p>
-    <XButton as="a" href="#screen-ta-10" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 생성</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 업스케일</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경 지우기</XButton>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">옷 바꾸기</XButton>
-    <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">영상</p>
-    <XButton as="a" href="#screen-ta-13" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">영상 생성</XButton>
-    <XButton as="a" href="#screen-ta-16" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">립싱크</XButton>
-    <p class="shrink-0 whitespace-nowrap px-1 text-(length:--x-text-xs) text-(--x-text-3)">오디오 · 커뮤니티</p>
-    <XButton as="a" href="#screen-ta-17" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">오디오</XButton>
-    <a href="#screen-ta-22" class="contents"><div class="flex items-center rounded-lg border border-(--x-border) bg-(--x-card) px-2 py-1.5"><span class="px-2 text-(length:--x-text-xs)">커뮤니티</span></div></a>
-    <XButton as="a" href="#screen-ta-12" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기</XButton>
-    </span>
-    <XButton @click="navOpen = !navOpen" variant="ghost" class="h-10 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text-3)">« 메뉴 접기</XButton>
-  <span aria-hidden="true" class="w-4 shrink-0" /></nav>
+  <XSideNav layout="strip" device="ta" />
   <main class="min-h-0 min-w-0 flex-1 overflow-y-auto px-8 py-4">
       <CommunityMeme device="ta" />
     </main>
