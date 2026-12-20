@@ -4894,5 +4894,8 @@
   "가입하고 만들기": "Sign up to create",
   "만들려면 크레딧이 필요해요. 가입하면 지금 화면으로 돌아와 바로 이어서 만들 수 있어요.": "Creating needs credits. Sign up and you'll come right back here to continue.",
   "플랜 업그레이드": "Upgrade plan",
-  "아직 소속된 워크스페이스가 없어요. 이용 신청부터 해 주세요.": "You're not in a workspace yet. Start by applying for one."
+  "아직 소속된 워크스페이스가 없어요. 이용 신청부터 해 주세요.": "You're not in a workspace yet. Start by applying for one.",
+  "480p~1080p · 4~30초 · 초안 지원": "480p–1080p · 4–30s · Draft supported",
+  "결제 수정하기": "Fix payment",
+  "조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요": "Organization billing is on hold, so you can't generate. Your work is still viewable"
 }
