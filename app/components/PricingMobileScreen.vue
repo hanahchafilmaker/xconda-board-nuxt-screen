@@ -187,6 +187,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <span @click="billing = 'yearly'" :class="billing === 'yearly' ? 'font-medium' : 'text-(--x-text-3)'">연간 결제</span>
 <span class="text-(length:--x-text-xs) text-(--x-text-3)">연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)</span>
 </div>
+<PlanCalculator v-model:recommended="recommended" class="mt-5" />
 <div v-show="planTab === 'sub'" class="mt-4 flex flex-col gap-3">
 <XCard v-for="p in plans" :key="p.name" class="relative gap-0 rounded-2xl p-5 shadow-none" :class="[p.popular ? 'border-(--x-brand)/60' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
 <XChip active v-if="p.popular" class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 text-(length:--x-text-xs) font-semibold">가장 많이 고름</XChip>
@@ -217,7 +218,6 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 </div>
 <p class="mb-0 mt-4 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">예상치예요. 실제 차감은 생성 화면에 표시돼요.</p>
 <p class="mb-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
-<PlanCalculator v-model:recommended="recommended" class="mt-5" />
 <p class="mb-0 mt-3 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">480p 초안으로 먼저 확인하세요.</p>
 <h2 class="mb-1 mt-8 text-base font-bold">워크스페이스</h2>
 <p class="mb-0 mt-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">조직 구독·Enterprise 전용이에요.</p>
@@ -367,6 +367,7 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 <XButton @click="planTab = 'sub'" role="tab" :aria-selected="planTab === 'sub'" :class="planTab === 'sub' ? 'h-10 flex-1 whitespace-nowrap px-0 text-(length:--x-text-sm) font-bold hover:bg-(--x-brand)/90' : 'h-10 flex-1 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text-2)'">구독</XButton>
 <XButton @click="planTab = 'pack'" variant="ghost" role="tab" :aria-selected="planTab === 'pack'" :class="planTab === 'pack' ? 'h-10 flex-1 whitespace-nowrap px-0 text-(length:--x-text-sm) font-bold hover:bg-(--x-brand)/90' : 'h-10 flex-1 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text-2) hover:bg-(--x-elevated) hover:text-(--x-text-2)'">크레딧 팩</XButton>
 </div>
+<PlanCalculator v-model:recommended="recommended" class="mb-6" />
 <div v-show="planTab === 'sub'">
 <XCard v-for="p in plans" :key="p.name" class="mb-3 gap-0 rounded-2xl bg-(--x-card-muted) p-5 shadow-none" :class="[p.popular ? 'border-(--x-brand)' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
 <div class="flex items-center justify-between">
@@ -399,7 +400,6 @@ const orgSeats = { Lite: 1, Plus: 3, Pro: 5, Studio: 10, Max: 20 }
 </div>
 <p class="mb-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">예상치예요. 실제 차감은 생성 화면에 표시돼요.</p>
 <p class="mb-6 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
-<PlanCalculator v-model:recommended="recommended" class="mb-6" />
 <p class="mb-6 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">480p 초안으로 먼저 확인하세요.</p>
 <h2 class="mb-1.5 text-(length:--x-text-base) font-bold">워크스페이스</h2>
 <p class="mb-4 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">조직 구독·Enterprise 전용이에요.</p>

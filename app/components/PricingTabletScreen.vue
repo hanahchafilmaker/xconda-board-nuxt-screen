@@ -212,6 +212,7 @@ const { planTab, recommended, billing, plans, packs, fmt, secs, showPay, showFai
       <span @click="billing = 'yearly'" :class="billing === 'yearly' ? 'font-medium' : 'text-(--x-text-3)'">연간 결제</span>
       <span class="text-(length:--x-text-xs) text-(--x-text-3)">연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)</span>
     </div>
+    <PlanCalculator v-model:recommended="recommended" class="mt-3" />
     <div v-show="planTab === 'sub'" class="mt-3 grid grid-cols-3 gap-3 pt-3">
       <XCard v-for="p in plans" :key="p.name" class="relative gap-2" :class="[p.popular ? 'border-(--x-brand)/60' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
         <XChip active v-if="p.popular" class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 text-(length:--x-text-xs) font-semibold">가장 많이 고름</XChip>
@@ -246,10 +247,7 @@ const { planTab, recommended, billing, plans, packs, fmt, secs, showPay, showFai
     </div>
     <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">예상치예요. 실제 차감은 생성 화면에 표시돼요.</p>
     <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
-    <XCard class="gap-2 mt-3">
-      <PlanCalculator v-model:recommended="recommended" class="mt-3" />
     <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">480p 초안으로 먼저 확인하세요.</p>
-    </XCard>
     <!-- PC의 결제 확인 모달: 태블릿에서는 화면 흐름 안에 전폭 카드로 -->
     <XCard v-show="showPay" class="mt-3 border-(--x-brand)/60 shadow-xl">
       <CardHeader class="flex flex-row items-center justify-between gap-2 px-4">

@@ -172,14 +172,9 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
         <h2 :id="`mcp-final-title-${device}`">지금 Claude에<br>Xconda를 연결하세요.</h2>
       </div>
       <div class="final-side">
-        
-        
-        <div class="cta-row">
-          <XButton as="a" :href="href(44)" class="cta-btn">
-            <span>연결 화면으로</span><ArrowRight :size="15" aria-hidden="true" />
-          </XButton>
-          
-        </div>
+        <XButton as="a" :href="href(44)" class="cta-btn">
+          <span>연결 화면으로</span><ArrowRight :size="15" aria-hidden="true" />
+        </XButton>
       </div>
     </section>
   </main>
@@ -315,7 +310,9 @@ h3 { margin: 0; }
 .dev-ta .final-cta, .dev-mo .final-cta { grid-template-columns: 1fr; gap: var(--x-space-24); }
 .final-cta h2 { font-size: 38px; line-height: 1.3; }
 .dev-mo .final-cta h2 { font-size: var(--x-text-2xl); }
-.final-side { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+/* 마무리 CTA (Cha 2026-12-20): 제목 왼쪽 · 버튼 오른쪽 끝, 세로 가운데 */
+.final-side { display: flex; align-items: center; justify-content: flex-end; }
+.dev-ta .final-side, .dev-mo .final-side { justify-content: flex-start; }
 .final-side .mcp-copy { width: 100%; }
 .final-side .cta-row { margin-top: 14px; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
