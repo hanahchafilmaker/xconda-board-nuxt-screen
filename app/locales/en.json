@@ -4892,5 +4892,7 @@
   "워크스페이스 {n}명": "Workspace for {n}",
   "매달 {n} 크레딧 지급 (지급일부터 1년)": "{n} credits every month (valid 1 year from grant)",
   "가입하고 만들기": "Sign up to create",
-  "만들려면 크레딧이 필요해요. 가입하면 지금 화면으로 돌아와 바로 이어서 만들 수 있어요.": "Creating needs credits. Sign up and you'll come right back here to continue."
+  "만들려면 크레딧이 필요해요. 가입하면 지금 화면으로 돌아와 바로 이어서 만들 수 있어요.": "Creating needs credits. Sign up and you'll come right back here to continue.",
+  "플랜 업그레이드": "Upgrade plan",
+  "아직 소속된 워크스페이스가 없어요. 이용 신청부터 해 주세요.": "You're not in a workspace yet. Start by applying for one."
 }

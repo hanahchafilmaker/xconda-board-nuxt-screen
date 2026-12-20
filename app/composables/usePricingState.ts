@@ -7,6 +7,12 @@ import { CREDIT_PACKS, PRICING_PLANS, fmt, secs } from '~/data/pricing'
 export function usePricingState(state: string) {
   // 요금 공통 상태: 기본 화면은 월간, 결제 확인·승인 실패 화면은 연간이 초기값 (원본 그대로)
   const planTab = ref('sub')
+  // 다른 화면(워크스페이스 '플랜 업그레이드')에서 시작 탭을 넘겨받는다 (한 번 쓰고 지움)
+  try {
+    const tab = sessionStorage.getItem('xconda-pricing-tab')
+    if (tab === 'org' || tab === 'pack' || tab === 'sub') planTab.value = tab
+    sessionStorage.removeItem('xconda-pricing-tab')
+  } catch { /* SSR·차단 환경은 기본 탭 */ }
   const recommended = ref('Pro')
   const billing = ref(state === 'pricing' ? 'monthly' : 'yearly')
   const plans = PRICING_PLANS
