@@ -316,6 +316,92 @@ function saveBudget() {
   showNotice('프로젝트 예산을 저장했어요')
 }
 
+// ---------- 관리 대시보드 (2026-12-20: 숫자 카드 · 일별 사용량 · 멤버별 소비 · 좌석 · 멤버 한도 · 그룹) ----------
+// 목업 데이터. 최근 30일(11.21–12.20) 일별 조직 지갑 사용량, 12월분 합계 = 멤버 사용 합계.
+const usageMember = ref([
+  { id: 'm1', used: 9800, sessions: 46, lastActive: '오늘', limit: { amount: 15000, period: 'month' } },
+  { id: 'm2', used: 8200, sessions: 38, lastActive: '오늘', limit: { amount: 2000, period: 'week' } },
+  { id: 'm3', used: 5400, sessions: 22, lastActive: '어제', limit: { amount: 500, period: 'day' } },
+  { id: 'm4', used: 1400, sessions: 6, lastActive: '12.09', limit: null },
+])
+const periodLabel = { day: '일', week: '주', month: '월' }
+const limitPeriodOptions = [
+  { value: 'day', label: '일' },
+  { value: 'week', label: '주' },
+  { value: 'month', label: '월' },
+]
+const memberUsageRows = computed(() => members.value.map((m) => {
+  const u = usageMember.value.find((x) => x.id === m.id) ?? { used: 0, sessions: 0, lastActive: '—', limit: null }
+  return { ...m, ...u, member: m, usage: u }
+}).sort((a, b) => b.used - a.used))
+const monthUsed = computed(() => usageMember.value.filter((u) => members.value.some((m) => m.id === u.id)).reduce((a, u) => a + u.used, 0))
+const activeUsers = computed(() => memberUsageRows.value.filter((r) => r.lastActive === '오늘' || r.lastActive === '어제').length)
+const groupRows = computed(() => projects.value.map((p) => ({
+  id: p.id, name: p.name, alloc: p.savedAlloc, spent: p.spent,
+  left: Math.max(0, p.savedAlloc - p.spent),
+  pct: p.savedAlloc ? Math.min(100, Math.round((p.spent / p.savedAlloc) * 100)) : 0,
+})))
+
+const usageRange = ref('7')
+const usageRangeOptions = [
+  { value: '7', label: '최근 7일' },
+  { value: '30', label: '최근 30일' },
+]
+const dailyUsage = (() => {
+  const w = [6, 4, 3, 7, 9, 5, 2, 3, 8, 10, 6, 7, 4, 2, 5, 9, 12, 8, 6, 3, 4, 11, 13, 9, 7, 5, 8, 14, 12, 10]
+  const decIdx = 10 // 30일 중 12.01부터 마지막 20일
+  const decW = w.slice(decIdx).reduce((a, b) => a + b, 0)
+  const unit = 24800 / decW
+  const vals = w.map((x) => Math.round((x * unit) / 10) * 10)
+  const diff = 24800 - vals.slice(decIdx).reduce((a, b) => a + b, 0)
+  vals[vals.length - 1] += diff
+  return vals.map((v, i) => {
+    const d = new Date(2026, 10, 21 + i)
+    return { label: `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`, value: v }
+  })
+})()
+const usageSeries = computed(() => dailyUsage.slice(-Number(usageRange.value)))
+const usageMax = computed(() => {
+  const m = Math.max(...usageSeries.value.map((d) => d.value))
+  return Math.ceil(m / 1000) * 1000
+})
+const usageRangeTotal = computed(() => usageSeries.value.reduce((a, d) => a + d.value, 0))
+const usageHover = ref(-1)
+const usageTableOpen = ref(false)
+
+// 멤버별 크레딧 한도 (소유자만 설정)
+const limitEditId = ref('')
+const limitDraft = ref({ amount: '', period: 'month' })
+const limitError = ref('')
+function startLimitEdit(row) {
+  limitEditId.value = row.id
+  limitDraft.value = { amount: row.limit ? String(row.limit.amount) : '', period: row.limit?.period ?? 'month' }
+  limitError.value = ''
+}
+function saveLimit(row) {
+  const raw = String(limitDraft.value.amount).replace(/[^0-9]/g, '')
+  const u = usageMember.value.find((x) => x.id === row.id)
+  if (!u) return
+  if (!raw) {
+    u.limit = null
+    showNotice(`${row.name}님의 한도를 없앴어요`)
+  } else {
+    const amount = Number(raw)
+    if (amount < 100) { limitError.value = '한도는 100크레딧 이상으로 정하세요.'; return }
+    u.limit = { amount, period: limitDraft.value.period }
+    showNotice(`${row.name}님 한도: ${periodLabel[u.limit.period]} ${fmt(amount)}크레딧`)
+  }
+  limitEditId.value = ''
+}
+
+// 좌석: 초대는 일상 탭의 초대 폼 하나만 쓴다 (중복 폼 없음)
+async function goInvite() {
+  group.value = 'daily'
+  await nextTick()
+  sectionRefs.invite?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  sectionRefs.invite?.querySelector('input')?.focus({ preventScroll: true })
+}
+
 // ---------- 섹션 이동 ----------
 const mainRef = ref(null)
 const sectionRefs = {}
@@ -383,7 +469,7 @@ watch(previewRole, (value) => {
       >
         <div class="x-page">
           <!-- 제목 + 권한 미리보기 (머리말 오른쪽에 묶음 전환) -->
-          <div class="mb-8 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+          <div class="mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
             <div class="x-page-head mb-0! min-w-0">
               <p class="x-eyebrow inline-flex items-center gap-1.5">
                 <Building2 :size="13" class="text-(--x-brand)" aria-hidden="true" />
@@ -394,7 +480,7 @@ watch(previewRole, (value) => {
               <h1 class="x-h1">워크스페이스</h1>
               <p class="x-subtitle">구성원 · 초대 · 프로젝트 예산 관리</p>
             </div>
-            <SegmentControl v-model="group" tone="neutral" size="sm" :class="isMo ? 'w-full' : 'w-[208px] shrink-0'" aria-label="워크스페이스 묶음" :options="groupOptions" />
+            <SegmentControl v-model="group" tone="neutral" size="sm" class="w-full shrink-0 md:w-[208px]" aria-label="워크스페이스 묶음" :options="groupOptions" />
           </div>
 
           <!-- 알림 -->
@@ -866,25 +952,157 @@ watch(previewRole, (value) => {
                     </template>
 
           <template v-else>
-          <!-- 관리: 조직 설정·사용량·결제·환불·감사 로그·운영자 콘솔·Enterprise 신청 -->
-          <details class="ws-fold-card mt-4"><summary>조직 설정</summary>
+          <!-- 관리: 대시보드(숫자 카드 → 일별 사용량 → 멤버별 소비·한도 → 좌석 · 그룹) 다음에 세부 설정 접힘.
+               강조 CTA는 좌석의 '멤버 초대' 하나. 2026-12-20 -->
+          <section class="mt-5" aria-label="이번 달 요약">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="ws-stat">
+                <p class="m-0 x-aux">조직 잔액</p>
+                <p class="ws-kpi">{{ fmt(orgBalance) }}</p>
+                <p class="m-0 x-aux">프로젝트 배정 {{ fmt(totalAlloc) }} 포함</p>
+              </div>
+              <div class="ws-stat">
+                <p class="m-0 x-aux">좌석 사용</p>
+                <p class="ws-kpi">{{ usedSeats }}<span class="ws-kpi-unit">/ {{ seatLimit === null ? '무제한' : `${seatLimit}명` }}</span></p>
+                <p class="m-0 x-aux">소유자 · 대기 중 초대 {{ invites.length }}명 포함</p>
+              </div>
+              <div class="ws-stat">
+                <p class="m-0 x-aux">활성 사용자</p>
+                <p class="ws-kpi">{{ activeUsers }}<span class="ws-kpi-unit">/ {{ members.length }}명</span></p>
+                <p class="m-0 x-aux">최근 2일 안에 생성 <span class="ws-tbd">정의 확인 필요</span></p>
+              </div>
+              <div class="ws-stat">
+                <p class="m-0 x-aux">이번 달 사용량</p>
+                <p class="ws-kpi">{{ fmt(monthUsed) }}</p>
+                <p class="m-0 x-aux">12.01 – 12.20 크레딧</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 일별 사용량 -->
+          <section class="ws-card mt-4" :aria-labelledby="id('usage-title')">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0">
+                <h2 :id="id('usage-title')" class="m-0 x-h3">일별 사용량</h2>
+                <p class="m-0 mt-1 x-aux">{{ usageRange === '7' ? '최근 7일' : '최근 30일' }} 합계 {{ fmt(usageRangeTotal) }}크레딧</p>
+              </div>
+              <SegmentControl v-model="usageRange" tone="neutral" size="sm" class="w-full shrink-0 md:w-[208px]" aria-label="사용량 기간" :options="usageRangeOptions" />
+            </div>
+            <div class="ws-chart mt-4" role="img" :aria-label="`일별 사용량 막대 그래프, ${usageSeries[0].label}부터 ${usageSeries[usageSeries.length - 1].label}까지, 최대 ${fmt(Math.max(...usageSeries.map((d) => d.value)))}크레딧`" @mouseleave="usageHover = -1">
+              <div class="ws-chart-grid" aria-hidden="true">
+                <span v-for="t in [1, 0.5, 0]" :key="t" class="ws-chart-tick"><em>{{ fmt(usageMax * t) }}</em></span>
+              </div>
+              <div class="ws-chart-bars" :style="{ '--n': usageSeries.length }">
+                <div
+                  v-for="(d, i) in usageSeries" :key="d.label" class="ws-chart-col"
+                  @mouseenter="usageHover = i"
+                >
+                  <div class="ws-chart-bar" :class="{ 'is-hover': usageHover === i }" :style="{ height: `${(d.value / usageMax) * 100}%` }" />
+                  <div v-if="usageHover === i" class="ws-chart-tip" :class="{ 'is-right': i > usageSeries.length / 2 }">
+                    <strong>{{ fmt(d.value) }}</strong> 크레딧<br><span>{{ d.label }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ws-chart-x" :style="{ '--n': usageSeries.length }" aria-hidden="true">
+                <span v-for="(d, i) in usageSeries" :key="d.label">{{ usageSeries.length <= 7 || i % 5 === 4 ? d.label : '' }}</span>
+              </div>
+            </div>
+            <button type="button" class="ws-text-btn mt-2 -ml-2.5" :aria-expanded="usageTableOpen" @click="usageTableOpen = !usageTableOpen">{{ usageTableOpen ? '표 닫기' : '표로 보기' }}</button>
+            <table v-if="usageTableOpen" class="ws-table mt-2">
+              <caption class="sr-only">일별 사용량</caption>
+              <thead><tr><th scope="col">날짜</th><th scope="col" class="text-right">크레딧</th></tr></thead>
+              <tbody><tr v-for="d in usageSeries" :key="d.label"><td>{{ d.label }}</td><td class="text-right tabular-nums">{{ fmt(d.value) }}</td></tr></tbody>
+            </table>
+          </section>
+
+          <!-- 멤버별 소비 · 한도 -->
+          <section class="ws-card mt-4" :aria-labelledby="id('member-usage-title')">
+            <h2 :id="id('member-usage-title')" class="m-0 x-h3">멤버별 소비 · 한도</h2>
+            <p class="m-0 mt-1 x-aux">이번 달 기준. 한도는 소유자만 바꿀 수 있어요. <span class="ws-tbd">멤버 한도 · 세션 정의는 정책 확인 필요</span></p>
+            <table class="ws-table is-stackable mt-3">
+              <caption class="sr-only">멤버별 사용 크레딧, 세션 수, 크레딧 한도</caption>
+              <thead>
+                <tr>
+                  <th scope="col">이름</th>
+                  <th scope="col">역할</th>
+                  <th scope="col" class="text-right">사용 크레딧</th>
+                  <th scope="col" class="text-right">세션</th>
+                  <th scope="col">한도</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in memberUsageRows" :key="row.id">
+                  <th scope="row" data-label="이름">
+                    <span class="font-semibold text-(--x-text)">{{ row.name }}</span>
+                    <span class="block x-aux font-normal">마지막 활동 {{ row.lastActive }}</span>
+                  </th>
+                  <td data-label="역할">{{ roleLabel[row.role] }}</td>
+                  <td data-label="사용 크레딧" class="text-right tabular-nums font-semibold text-(--x-text)">{{ fmt(row.used) }}</td>
+                  <td data-label="세션" class="text-right tabular-nums">{{ row.sessions }}</td>
+                  <td data-label="한도">
+                    <form v-if="limitEditId === row.id" class="flex flex-wrap items-center gap-2" @submit.prevent="saveLimit(row)">
+                      <SegmentControl v-model="limitDraft.period" tone="neutral" size="sm" class="w-[132px]" :aria-label="`${row.name} 한도 기간`" :options="limitPeriodOptions" />
+                      <input v-model="limitDraft.amount" inputmode="numeric" class="ws-limit-input" :aria-label="`${row.name} 한도 크레딧, 비우면 한도 없음`" placeholder="한도 없음" :aria-invalid="!!limitError" :aria-describedby="limitError ? id(`limit-err-${row.id}`) : undefined">
+                      <button type="submit" class="ws-outline-btn">저장</button>
+                      <button type="button" class="ws-text-btn" @click="limitEditId = ''">취소</button>
+                      <p v-if="limitError" :id="id(`limit-err-${row.id}`)" class="m-0 w-full x-aux text-(--x-error-soft)" role="alert">{{ limitError }}</p>
+                    </form>
+                    <div v-else class="flex items-center gap-2">
+                      <span class="tabular-nums">{{ row.limit ? `${periodLabel[row.limit.period]} ${fmt(row.limit.amount)}` : '한도 없음' }}</span>
+                      <button v-if="isAdmin" type="button" class="ws-icon-btn" :aria-label="`${row.name} 한도 변경`" @click="startLimitEdit(row)"><Pencil :size="15" aria-hidden="true" /></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <!-- 좌석 관리 -->
+            <section class="ws-card" :aria-labelledby="id('seat-title')">
+              <h2 :id="id('seat-title')" class="m-0 x-h3">좌석</h2>
+              <p class="m-0 mt-1 x-aux">{{ plan.label }} 플랜 · {{ seatLimit === null ? '인원 무제한' : `${seatLimit}명까지` }} (소유자 · 대기 중 초대 포함)</p>
+              <div class="mt-4 flex items-baseline justify-between gap-2">
+                <span class="ws-kpi m-0">{{ usedSeats }}<span class="ws-kpi-unit">/ {{ seatLimit === null ? '무제한' : `${seatLimit}명` }}</span></span>
+                <span class="x-aux">{{ seatsLeft === null ? '제한 없음' : seatsLeft > 0 ? `${seatsLeft}자리 남음` : '빈자리 없음' }}</span>
+              </div>
+              <div class="ws-meter mt-2" role="progressbar" aria-label="좌석 사용" :aria-valuemin="0" :aria-valuemax="seatLimit ?? usedSeats" :aria-valuenow="seatLimit === null ? usedSeats : Math.min(usedSeats, seatLimit)" :aria-valuetext="gaugeValueText">
+                <span :style="{ width: `${gaugePct}%` }" />
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-2">
+                <button type="button" class="ws-primary-btn" :disabled="!isAdmin || (seatsLeft !== null && seatsLeft <= 0)" :title="!isAdmin ? '초대는 소유자만 할 수 있어요.' : seatsLeft !== null && seatsLeft <= 0 ? '빈자리가 없어요. 플랜을 올리거나 대기 중인 초대를 취소하세요.' : undefined" @click="goInvite"><UserPlus :size="16" aria-hidden="true" />멤버 초대</button>
+                <a :href="hrefs.pricing" class="ws-text-btn inline-flex items-center">플랜 비교<ArrowRight :size="14" class="ml-1" aria-hidden="true" /></a>
+              </div>
+              <p class="m-0 mt-3 rounded-(--x-radius-md) bg-(--x-chip) px-3 py-2 x-aux">조직 결제는 준비 중이에요. 결제가 열리면 소유자가 플랜을 올려 자리를 늘릴 수 있어요(차액 일시불).</p>
+            </section>
+
+            <!-- 프로젝트별 배정 · 소비 · 잔여 (정책: 조직 크레딧은 프로젝트에 배정, 제13조의2 · 결정 67) -->
+            <section class="ws-card" :aria-labelledby="id('group-title')">
+              <h2 :id="id('group-title')" class="m-0 x-h3">프로젝트별 크레딧</h2>
+              <p class="m-0 mt-1 x-aux">배정 · 소비 · 잔여. 배정은 일상 탭 프로젝트 예산에서 바꿔요.</p>
+              <ul class="m-0 mt-3 list-none space-y-3 p-0">
+                <li v-for="g in groupRows" :key="g.id">
+                  <div class="flex items-baseline justify-between gap-2 text-(length:--x-text-sm)">
+                    <span class="font-semibold">{{ g.name }}</span>
+                    <span class="tabular-nums text-(--x-text-2)"><strong class="text-(--x-text)">{{ fmt(g.spent) }}</strong> / {{ fmt(g.alloc) }}</span>
+                  </div>
+                  <div class="ws-meter mt-1.5" role="progressbar" :aria-label="`${g.name} 소비`" :aria-valuemin="0" :aria-valuemax="g.alloc" :aria-valuenow="Math.min(g.spent, g.alloc)" :aria-valuetext="`배정 ${fmt(g.alloc)} 중 ${fmt(g.spent)} 사용, ${fmt(g.left)} 남음`">
+                    <span :style="{ width: `${g.pct}%` }" />
+                  </div>
+                  <p class="m-0 mt-1 x-aux">잔여 {{ fmt(g.left) }}크레딧 · {{ g.pct }}% 사용</p>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <h2 class="ws-subhead x-h3">세부 설정</h2>
+          <details class="ws-fold-card mt-3"><summary>조직 설정</summary>
             <section class="ws-card mt-2" aria-label="조직 설정">
               <ul class="m-0 list-none p-0 text-(length:--x-text-sm)">
                 <li class="border-b border-(--x-chip) py-3">조직 이름 · 큐브베리 스튜디오</li>
                 <li class="border-b border-(--x-chip) py-3">기본 저장 위치 · 프로젝트 출력물</li>
                 <li class="py-3">로그인 유지 · 자동 연장</li>
               </ul>
-            </section>
-          </details>
-          <details class="ws-fold-card mt-4"><summary>사용량</summary>
-            <section class="ws-card mt-2" aria-label="사용량">
-              <p class="m-0 text-(length:--x-text-sm) text-(--x-text-2)">이번 달 조직 지갑 사용 <strong class="text-(--x-text)">{{ fmt(projects.reduce((a, p) => a + p.spent, 0)) }}크레딧</strong> · 조직 잔액 {{ fmt(orgBalance) }}크레딧</p>
-            </section>
-          </details>
-          <details class="ws-fold-card mt-4"><summary>결제 · 환불</summary>
-            <section class="ws-card mt-2" aria-label="결제">
-              <p class="m-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요. 환불은 결제 취소가 먼저 확인돼야 기록할 수 있어요.</p>
-              <button type="button" class="ws-outline-btn mt-3" disabled>조직 결제 (준비 중)</button>
             </section>
           </details>
           <details class="ws-fold-card mt-4"><summary>감사 로그</summary>
@@ -1035,12 +1253,87 @@ watch(previewRole, (value) => {
 .ws-fold:not([open]) > :not(summary), .ws-fold-card:not([open]) > :not(summary) { display: none; }
 .ws-fold > summary::after, .ws-fold-card > summary::after { content: '▾'; margin-left: 6px; color: var(--x-text-3); }
 .ws-fold[open] > summary::after, .ws-fold-card[open] > summary::after { content: '▴'; }
-.ws-fold-card > summary {
-  padding: 0 var(--x-space-16); font-size: var(--x-text-base); color: var(--x-text);
+/* 접힘 카드: 머리(summary)와 본문이 한 카드 안에 (2026-12-20) */
+.ws-fold-card {
   border: 1px solid var(--x-border); border-radius: var(--x-radius-lg);
-  background: var(--x-card);
+  background: var(--x-card); overflow: hidden;
 }
-.ws-fold-card[open] > summary { border-color: var(--x-border-strong); }
+.ws-fold-card > summary {
+  min-height: 56px; padding: 0 var(--x-card-pad); justify-content: space-between;
+  font-size: var(--x-text-base); color: var(--x-text);
+}
+.ws-fold-card > summary:hover { background: var(--x-elevated); }
+.ws-fold-card > summary:focus-visible { outline: 2px solid var(--x-brand); outline-offset: -2px; }
+.ws-fold-card > .ws-card {
+  margin-top: 0 !important; border: 0; border-top: 1px solid var(--x-border); border-radius: 0;
+}
+/* 본문 제목이 summary와 같으면 숨김 (머리가 이미 제목) */
+.ws-fold-card > .ws-card h2.x-h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 관리 대시보드 */
+.ws-kpi {
+  margin: 6px 0 2px; font-size: 26px; font-weight: 800; line-height: 1.2;
+  color: var(--x-text); font-variant-numeric: tabular-nums;
+}
+.ws-kpi-unit { margin-left: 4px; font-size: var(--x-text-sm); font-weight: 500; color: var(--x-text-3); }
+.ws-meter { height: 8px; border-radius: 999px; background: var(--x-chip); overflow: hidden; }
+.ws-meter > span { display: block; height: 100%; border-radius: 999px; background: var(--x-brand); }
+.ws-chart { position: relative; padding-left: 52px; }
+.ws-chart-grid {
+  position: absolute; inset: 0 0 22px 52px; display: flex; flex-direction: column; justify-content: space-between;
+  pointer-events: none;
+}
+.ws-chart-tick { position: relative; border-top: 1px solid var(--x-border); }
+.ws-chart-tick:last-child { border-top-color: var(--x-border-strong); }
+.ws-chart-tick em {
+  position: absolute; right: calc(100% + 8px); top: -8px; font-style: normal;
+  font-size: var(--x-text-xs); color: var(--x-text-3); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.ws-chart-bars { position: relative; height: 180px; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; }
+.ws-chart-col { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 100%; }
+.ws-chart-bar {
+  width: min(100%, 28px); min-height: 2px; border-radius: 4px 4px 0 0;
+  background: var(--x-brand); opacity: 0.85; transition: opacity .12s;
+}
+.ws-chart-bar.is-hover { opacity: 1; box-shadow: 0 0 0 2px var(--x-card), 0 0 0 3px var(--x-brand); }
+.ws-chart-tip {
+  position: absolute; bottom: calc(100% - 4px); left: 50%; transform: translate(-50%, 0);
+  z-index: 2; padding: 6px 10px; border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-md);
+  background: var(--x-elevated); font-size: var(--x-text-xs); line-height: 1.4; color: var(--x-text-2);
+  white-space: nowrap; pointer-events: none;
+}
+.ws-chart-tip strong { color: var(--x-text); font-size: var(--x-text-sm); }
+.ws-chart-tip.is-right { left: auto; right: 0; transform: none; }
+.ws-chart-x {
+  display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; height: 22px; padding-top: 6px;
+  font-size: var(--x-text-xs); color: var(--x-text-3); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap;
+}
+.ws-table { width: 100%; border-collapse: collapse; font-size: var(--x-text-sm); color: var(--x-text-2); }
+.ws-table th, .ws-table td { padding: 10px 8px; border: 0; border-bottom: 1px solid var(--x-chip); background: transparent; text-align: left; vertical-align: middle; }
+.ws-table thead th { font-size: var(--x-text-xs); font-weight: 600; color: var(--x-text-3); }
+.ws-table tbody tr:last-child > * { border-bottom: 0; }
+.ws-table .text-right { text-align: right; }
+@media (max-width: 767px) {
+.ws-table.is-stackable, .ws-table.is-stackable tbody { display: block; width: 100%; }
+.ws-table.is-stackable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ws-table.is-stackable tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--x-chip); }
+.ws-table.is-stackable tbody tr:last-child { border-bottom: 0; }
+.ws-table.is-stackable th, .ws-table.is-stackable td {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; border: 0; text-align: right;
+}
+.ws-table.is-stackable th { display: block; text-align: left; }
+.ws-table.is-stackable td::before { content: attr(data-label); color: var(--x-text-3); font-size: var(--x-text-xs); text-align: left; }
+}
+.service .screen .ws-subhead { margin: 40px 0 12px !important; color: var(--x-text-2); }
+.ws-tbd {
+  display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px dashed var(--x-border-strong);
+  border-radius: 999px; font-size: 11px; line-height: 18px; color: var(--x-text-3); white-space: nowrap;
+}
+.ws-limit-input {
+  width: 112px; height: 44px; padding: 0 10px; border: 1px solid var(--x-border); border-radius: var(--x-radius-md);
+  background: var(--x-panel); color: var(--x-text); font-size: var(--x-text-sm); font-variant-numeric: tabular-nums;
+}
+.ws-limit-input:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 1px; }
 .ws-stat {
   border: 1px solid var(--x-border); border-radius: var(--x-radius-md);
   background: var(--x-elevated); padding: var(--x-space-14) var(--x-space-16);
