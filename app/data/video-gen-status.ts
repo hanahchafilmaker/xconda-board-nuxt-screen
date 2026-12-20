@@ -46,7 +46,7 @@ const STATUS_CFG: Record<string, any> = {
   completed: {
     selfHref: { pc: '#screen-39', ta: '#screen-ta-39' },
     creditLabel: PERSONAL_CREDIT_LABEL,
-    ctaLabel: '초안 만들기',
+    ctaLabel: '같은 설정으로 다시 만들기',
     ctaHref: { pc: '#screen-35', ta: '#screen-ta-35' },
     ctaVariant: 'outline',
     deleteAs: 'a',

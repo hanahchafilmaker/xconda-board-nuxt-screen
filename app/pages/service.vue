@@ -328,6 +328,7 @@ function avoidFloatWins(pos: { left: number, top: number }) {
   }
   return pos
 }
+let fabNaturalPos: { left: number, top: number } | null = null
 function updateFabAvoidance() {
   const el = aiFabRef.value
   if (!el || fabDragging.value) return
@@ -348,15 +349,19 @@ function updateFabAvoidance() {
     return
   }
   fabDocked.value = false
-  const panels = [...document.querySelectorAll('.x-scrim > *, .generic-menu, [role="dialog"], [role="alertdialog"], .vibe-float-win')]
+  const panels = [...document.querySelectorAll('.x-scrim > *, .generic-menu, [role="dialog"], [role="alertdialog"], .vibe-float-win, .x-gen-bar')]
     .map(p => p.getBoundingClientRect())
     .filter(p => p.width > 40 && p.height > 40)
   if (!panels.length) { fabAvoidPos.value = null; return }
-  const home = fabPos.value ?? { left: r.left, top: r.top }
+  // 비켜난 상태에서 다시 계산할 때도 원래 자리 기준으로 본다 (제자리 복귀·재회피 반복 방지)
+  if (!fabAvoidPos.value) fabNaturalPos = { left: r.left, top: r.top }
+  const home = fabPos.value ?? fabNaturalPos ?? { left: r.left, top: r.top }
   const hits = (left: number, top: number) => panels.some(p =>
     left < p.right + 8 && left + r.width > p.left - 8 && top < p.bottom + 40 && top + r.height > p.top - 8)
   if (!hits(home.left, home.top)) { fabAvoidPos.value = null; return }
   const candidates = [
+    // 가로로 넓은 하단 바(생성 바 등) 바로 위 오른쪽 가장자리가 가장 덜 가린다
+    ...panels.map(p => ({ left: window.innerWidth - r.width - 16, top: p.top - r.height - 12 })),
     { left: 16, top: home.top },
     { left: window.innerWidth - r.width - 16, top: home.top },
     { left: 16, top: window.innerHeight - r.height - 120 },
@@ -1329,9 +1334,12 @@ function setupToolLayout(screen: HTMLElement) {
     // 오른쪽은 프로젝트 영역으로 단순하게 (Cha 2026-12-16): 생성 기록 카드 목록 제거,
     // 프로젝트 이름과 결과 썸네일만 남긴다.
     if (!results.querySelector('.service-project-area')) {
-      const thumbs = [...results.querySelectorAll('img')]
-        .map(img => img.getAttribute('src') || '')
-        .filter(Boolean)
+      // 결과 썸네일만 (로고·워터마크 제외), 영상은 포스터를 쓴다 (UX F1 2026-12-20)
+      const thumbs = [
+        ...[...results.querySelectorAll('video[poster]')].map(v => v.getAttribute('poster') || ''),
+        ...[...results.querySelectorAll('img')].map(img => img.getAttribute('src') || ''),
+      ]
+        .filter(src => src && !/xconda-logo|logo/i.test(src))
         .filter((src, i, arr) => arr.indexOf(src) === i)
         .slice(0, 6)
       results.innerHTML = `
