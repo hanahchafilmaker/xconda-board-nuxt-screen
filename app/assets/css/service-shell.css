@@ -214,7 +214,7 @@
 .service .x-scrim:has(.shell-dialog), .service .x-scrim:has(.community-detail-modal), .service .x-scrim:has(.community-share-modal) { z-index: 95; }
 .service .x-modal-common:has(> .shell-dialog) { background: transparent; border: 0; box-shadow: none; padding:0; width: auto; max-width: none; display: flex; align-items: center; justify-content: center; }
 .shell-dialog { width: min(400px, calc(100vw - 32px)); border-radius: var(--x-radius-lg); border: 1px solid var(--x-border-strong); background: var(--x-elevated); padding:20px; box-shadow: 0 24px 64px rgba(0,0,0,.6); }
-.shell-dialog-title { margin:0; font-size: var(--x-text-base); font-weight: 800; color: var(--x-text); }
+.shell-dialog-title { margin:0; font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--x-text); } /* 작은 확인 창 제목 = x-h3 */
 .shell-dialog-desc { margin:8px 0 0; font-size: var(--x-text-sm); line-height: 1.55; color: var(--x-text-2); }
 .shell-dialog-input { margin-top:14px; width: 100%; height: var(--x-input-height); border-radius: var(--x-radius-md); border: 1px solid var(--x-border); background: var(--x-bg); color: var(--x-text); padding:0 12px; font-size: var(--x-text-sm); }
 .shell-dialog-actions { display: flex; gap:8px; margin-top:16px; }
@@ -905,8 +905,8 @@
    헤더 아래에서 연다 (도구 목록 패널 포함, Cha 2026-12-17). */
 .service-shell-screen { position: absolute; inset: var(--service-header-bottom, 56px) 0 0; z-index: 55; overflow-y: auto; background: var(--x-bg, #0c0d10); }
 .service-shell-screen-inner { box-sizing: border-box; width: 100%; max-width: 760px; margin:0 auto; padding:48px 24px 64px; position: relative; }
-.service-shell-screen-inner h2 { font-size: var(--x-text-2xl); line-height: 32px; font-weight: 800; margin:0 0 8px; }
-.service-shell-screen-desc { font-size: var(--x-text-sm); line-height: 20px; color: var(--x-text-2); margin:0 0 24px; }
+.service-shell-screen-inner > h2 { margin:0 0 8px; }
+.service-shell-screen-desc { margin:0 0 24px; }
 .service-shell-screen-close { box-sizing: border-box; position: absolute; top: 40px; right: 24px; width: 40px; height: 40px; min-height: 40px; padding:0; border-radius: var(--x-radius-md); border: 1px solid var(--x-border); background: none; color: var(--x-text); font-size: var(--x-text-sm); line-height: 20px; cursor: pointer; }
 .service-qna-item { box-sizing: border-box; min-height: 52px; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg); padding:12px 16px; margin-bottom:8px; }
 .service-qna-item summary { font-size: var(--x-text-base); line-height: 20px; font-weight: 600; cursor: pointer; }
@@ -1205,7 +1205,16 @@ main[class*="overflow-y-auto"] > .service-site-footer { margin-left:-40px; margi
    화면마다 제각각인 인라인 크기(text-[12px] 등)를 한 스케일로 맞춘다. */
 .service .screen h1, .service .screen .x-h1 { font-size: 32px; line-height: 1.25; font-weight: 800; letter-spacing: -0.03em; }
 .service .screen h2, .service .screen .x-h2 { font-size: var(--x-text-xl); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
+/* 전체 화면 창(Q&A·체험 선택·이미지 도구 등 service-shell-screen)도 화면 머리말과 같다:
+   제목 = x-h1(32/800), 설명 = x-subtitle(15/400). 창이라 태그는 h2지만 크기는 화면 제목 (2026-12-20). */
+.service .service-shell-screen-inner > h2 { font-size: 32px; line-height: 1.25; font-weight: 800; letter-spacing: -0.03em; }
+.service .service-shell-screen-desc { font-size: var(--x-text-base); line-height: 1.6; font-weight: 400; letter-spacing: -0.01em; color: var(--x-text-2); }
+@media (max-width: 767px) { .service .service-shell-screen-inner > h2 { font-size: 26px; } }
 .service .screen h3, .service .screen .x-h3 { font-size: var(--x-text-base); line-height: 1.45; font-weight: 700; letter-spacing: -0.01em; }
+/* 역할 클래스가 태그보다 우선: <h2 class="x-h1">은 화면 제목 크기, <h3 class="x-h2">는 섹션 제목 크기 */
+.service .screen .x-h1:is(h2, h3, p, div) { font-size: 32px; line-height: 1.25; font-weight: 800; letter-spacing: -0.03em; }
+.service .screen .x-h2:is(h3, p, div) { font-size: var(--x-text-xl); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
+@media (max-width: 767px) { .service .screen .x-h1:is(h2, h3, p, div) { font-size: 26px; } }
 .service .screen .x-eyebrow { font-size: var(--x-text-xs); font-weight: 700; letter-spacing: 0.08em; }
 .service .screen .x-subtitle, .service .screen .lead { font-size: var(--x-text-base); line-height: 1.65; letter-spacing: -0.01em; }
 .service .screen .x-body { font-size: var(--x-text-base); line-height: 1.65; }

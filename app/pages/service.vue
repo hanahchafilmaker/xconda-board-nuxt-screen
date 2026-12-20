@@ -1667,7 +1667,7 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', spec.title)
   el.innerHTML = `<div class="service-shell-screen-inner service-uiux-inner">
     <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
-    <h2>${spec.title}</h2><p class="service-shell-screen-desc">${spec.desc}</p>
+    <h2 class="x-h1">${spec.title}</h2><p class="service-shell-screen-desc x-subtitle">${spec.desc}</p>
     ${spec.tabs.length > 1 ? `<div class="service-uiux-tabs" role="tablist">${spec.tabs.map(([label], i) => `<button type="button" role="tab" aria-selected="${i === tab}" class="${i === tab ? 'is-on' : ''}" data-uiux-tab="${i}">${label}</button>`).join('')}</div>` : ''}
     <div class="service-uiux-body">${spec.tabs[tab]?.[1] ?? ''}</div></div>`
   // 인증하기는 개인 지갑 화면에만, 인증 완료 후에는 숨긴다 (Cha 2026-12-19)
@@ -1828,15 +1828,15 @@ function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
   el.innerHTML = kind === 'qna' ? `
     <div class="service-shell-screen-inner">
       <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
-      <h2>Q&A</h2>
-      <p class="service-shell-screen-desc">허브(hub.xconda.ai) Q&A에서 가져온 질문이에요. 답을 못 찾으면 상담 신청으로 이어져요.</p>
+      <h2 class="x-h1">Q&A</h2>
+      <p class="service-shell-screen-desc x-subtitle">허브(hub.xconda.ai) Q&A에서 가져온 질문이에요. 답을 못 찾으면 상담 신청으로 이어져요.</p>
       ${qa.map(([q, a]) => `<details class="service-qna-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}
       <a class="service-shell-screen-cta" href="${prefix}46">상담 신청하기</a>
     </div>` : `
     <div class="service-shell-screen-inner">
       <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
-      <h2>체험 선택</h2>
-      <p class="service-shell-screen-desc">가입 없이 먼저 눌러 볼 수 있어요. 로그인해도 고른 체험이 이어져요.</p>
+      <h2 class="x-h1">체험 선택</h2>
+      <p class="service-shell-screen-desc x-subtitle">가입 없이 먼저 눌러 볼 수 있어요. 로그인해도 고른 체험이 이어져요.</p>
       <div class="service-trial-grid">
         <a class="service-trial-card" href="${prefix}41"><strong>Flex Board 체험</strong><span>대본을 컷으로 나누고 컷마다 그림을 고쳐요</span></a>
         <a class="service-trial-card" href="${prefix}42"><strong>Blocking Board 체험</strong><span>인물 위치와 카메라를 3D로 먼저 잡아요</span></a>

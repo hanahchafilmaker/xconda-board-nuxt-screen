@@ -27,8 +27,9 @@ const total = computed(() => payable.value.length * (Number(amount.value) || 0))
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="emit('close')"><ArrowLeft :size="15" />돌아가기</button>
         <div class="min-w-0 flex-1">
-          <h2 class="flex items-center gap-2 text-(length:--x-text-xl) font-bold text-(--x-text)"><ShieldCheck :size="20" class="text-(--x-brand)" />어드민 · 크레딧 일괄 지급</h2>
-          <p class="text-(length:--x-text-xs) text-(--x-text-3)">목업 화면이에요. 실제로 지급되지 않아요.</p>
+          <p class="x-eyebrow m-0 inline-flex items-center gap-1.5"><ShieldCheck :size="14" aria-hidden="true" />어드민</p>
+          <h2 class="x-h1 m-0 mt-2">크레딧 일괄 지급</h2>
+          <p class="x-subtitle m-0 mt-2">목업 화면이에요. 실제로 지급되지 않아요.</p>
         </div>
         <button type="button" aria-label="어드민 닫기" class="flex h-11 w-11 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="emit('close')"><X :size="16" /></button>
       </div>
