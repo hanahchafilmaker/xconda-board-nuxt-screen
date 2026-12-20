@@ -32,10 +32,10 @@ function walk(dir, exts, out = []) {
 const rel = (p) => relative(root, p)
 const lineOf = (text, index) => text.slice(0, index).split('\n').length
 
-// ── 1. 화면 파일: pc × 01~46 = 46 ────────────────────────────────────
+// ── 1. 화면 파일: pc × 01~47 = 47 ────────────────────────────────────
 // 태블릿·모바일 전용 화면은 삭제하고 PC 화면을 반응형으로 쓴다 (Cha 2026-12-19).
 const DEVICES = ['pc']
-const SCREEN_COUNT = 46
+const SCREEN_COUNT = 47
 const screenDir = join(root, 'app/components/viewer-1208')
 const screenFiles = existsSync(screenDir)
   ? readdirSync(screenDir).filter((f) => f.endsWith('.vue'))
@@ -50,8 +50,8 @@ for (const device of DEVICES) {
   }
 }
 for (const f of screenFiles) {
-  if (!/^(pc|ta|mo)-(0[1-9]|[1-3]\d|4[0-6])\.vue$/.test(f)) {
-    errors.push(`규칙 밖 화면 파일: app/components/viewer-1208/${f} (pc-01~46만 허용)`)
+  if (!/^(pc|ta|mo)-(0[1-9]|[1-3]\d|4[0-7])\.vue$/.test(f)) {
+    errors.push(`규칙 밖 화면 파일: app/components/viewer-1208/${f} (pc-01~47만 허용)`)
   }
 }
 notes.push(`화면 파일 ${screenFiles.length}개 (기대 ${DEVICES.length * SCREEN_COUNT}개)`)

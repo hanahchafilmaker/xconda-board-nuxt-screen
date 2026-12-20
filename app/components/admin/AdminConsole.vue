@@ -1,4 +1,4 @@
-<!-- 관리자 화면 (/admin) — 기존 어드민 UI(2026-12-20)를 현재 규칙으로 다시 그림.
+<!-- 어드민 (서비스 s=47, /admin은 여기로 이동) — 서비스 공통 헤더·푸터 안에서 그린다. 기존 어드민 UI(2026-12-20)를 현재 규칙으로 다시 그림.
      · 텍스트 위계: doc/ui-typography-guide.md (눈썹 .x-eyebrow · 제목 .x-h1 · 부제 .x-subtitle,
        섹션 .x-h2, 폼 라벨 .x-label, 보조 .x-aux)
      · 버튼·카드: doc/ui-button-card-guide.md (XButton · XCard · 필터는 SegmentControl chips)
@@ -16,6 +16,7 @@ import XInput from '~/components/common/XInput.vue'
 import XToggle from '~/components/common/XToggle.vue'
 import SegmentControl from '~/components/SegmentControl.vue'
 import AdminTable from '~/components/admin/AdminConsoleTable.vue'
+import AdminScreen from '~/components/AdminScreen.vue'
 import {
   ADMIN_ENV, ADMIN_GROUPS, ADMIN_HEADS, ALERT_RECIPIENTS, BLOCKING_MODES, CREDIT_POLICY, FRAUD, FUNNEL,
   MODEL_GEN, NOTICES, PAID_DETAIL, PAID_SUM, POPUPS, PRICE_POLICY, PROVIDERS, REQUEST_FILTERS, REQUESTS,
@@ -54,6 +55,7 @@ const feedbackUrl = ref('')
 const guideUrl = ref('')
 const flexLink = ref(false)
 const usageFrom = ref('2026-12-01')
+const grantOpen = ref(false) // 크레딧 일괄 지급(AdminScreen) 창
 
 // API 이력
 const requestFilter = ref<string>('전체')
@@ -70,12 +72,6 @@ const statusTone = (v: string | number) => {
 
 <template>
   <div class="admin">
-    <header class="admin-top">
-      <strong class="admin-logo">XCONDA</strong>
-      <span class="x-body-sm admin-top-label">관리자</span>
-      <span class="x-badge admin-mock-badge">목업 데이터</span>
-    </header>
-
     <div class="admin-body">
       <nav class="admin-nav" aria-label="관리 메뉴">
         <div v-for="group in ADMIN_GROUPS" :key="group.label" class="admin-nav-group">
@@ -100,7 +96,10 @@ const statusTone = (v: string | number) => {
             <h1 class="x-h1 m-0 mt-2">{{ head.title }}</h1>
             <p class="x-subtitle m-0 mt-2">{{ head.subtitle }}</p>
           </div>
-          <span v-if="ADMIN_ENV[active]" class="x-badge admin-env">환경 · {{ ADMIN_ENV[active] }}</span>
+          <div class="admin-head-badges">
+            <span class="x-badge admin-mock-badge">목업 데이터</span>
+            <span v-if="ADMIN_ENV[active]" class="x-badge admin-env">환경 · {{ ADMIN_ENV[active] }}</span>
+          </div>
         </div>
 
         <!-- 사용자 관리 -->
@@ -114,6 +113,7 @@ const statusTone = (v: string | number) => {
             <div class="admin-toolbar">
               <SegmentControl v-model="userFilter" variant="chips" size="sm" aria-label="회원 상태" :options="toOptions(USER_FILTERS)" />
               <XInput v-model="userQuery" class="admin-search" placeholder="이메일 앞부분으로 검색" aria-label="이메일 앞부분으로 검색" />
+              <XButton variant="secondary" class="ml-auto" @click="grantOpen = true"><Coins :size="16" aria-hidden="true" />크레딧 일괄 지급</XButton>
             </div>
             <XCard class="p-0 overflow-hidden">
               <div class="admin-scroll">
@@ -367,17 +367,15 @@ const statusTone = (v: string | number) => {
         </template>
       </main>
     </div>
+    <Teleport to="body"><AdminScreen v-if="grantOpen" device="pc" @close="grantOpen = false" /></Teleport>
   </div>
 </template>
 
 <style scoped>
-.admin { min-height: 100dvh; background: var(--x-bg); color: var(--x-text); }
-.admin-top { display: flex; align-items: center; gap: var(--x-space-12); height: 64px; padding: 0 var(--x-space-24); border-bottom: 1px solid var(--x-border); }
-.admin-logo { font-size: var(--x-text-lg); letter-spacing: 0.04em; color: var(--x-text-strong); }
-.admin-top-label { color: var(--x-text-2); }
+.admin { background: var(--x-bg); color: var(--x-text); }
 .admin-mock-badge { padding: var(--x-space-4) var(--x-space-10); border: 1px solid var(--x-brand); border-radius: var(--x-radius-pill); color: var(--x-brand); }
 
-.admin-body { display: flex; min-height: calc(100dvh - 64px); }
+.admin-body { display: flex; min-height: calc(100dvh - 64px); max-width: 1440px; margin: 0 auto; }
 .admin-nav { width: 240px; flex-shrink: 0; padding: var(--x-space-20) var(--x-space-16); border-right: 1px solid var(--x-border); display: flex; flex-direction: column; gap: var(--x-space-20); }
 .admin-nav-group { display: flex; flex-direction: column; gap: var(--x-space-4); }
 .admin-nav-label { margin: 0 0 var(--x-space-4); padding: 0 var(--x-space-12); color: var(--x-text-3); }
@@ -387,6 +385,7 @@ const statusTone = (v: string | number) => {
 .admin-nav-item:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
 
 .admin-main { flex: 1; min-width: 0; padding: var(--x-space-32) var(--x-space-40) var(--x-space-64); display: flex; flex-direction: column; gap: var(--x-space-32); }
+.admin-head-badges { display: flex; flex-wrap: wrap; gap: var(--x-space-8); }
 .admin-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--x-space-16); }
 .admin-env { flex-shrink: 0; padding: var(--x-space-4) var(--x-space-10); border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-pill); color: var(--x-text-2); }
 
@@ -435,7 +434,8 @@ const statusTone = (v: string | number) => {
   .admin-nav { width: auto; flex-direction: row; overflow-x: auto; gap: var(--x-space-16); padding: var(--x-space-12) var(--x-space-16); border-right: 0; border-bottom: 1px solid var(--x-border); }
   .admin-nav-group { flex-direction: row; align-items: center; flex-shrink: 0; }
   .admin-nav-label { display: none; }
-  .admin-nav-item { white-space: nowrap; }
+  .admin-nav-item { white-space: nowrap; flex-shrink: 0; }
+  .admin-nav-group { width: max-content; max-width: none; }
   .admin-main { padding: var(--x-space-20) var(--x-space-16) var(--x-space-48); }
   .admin-head { flex-direction: column; }
   .admin-search, .admin-date { width: 100%; }
