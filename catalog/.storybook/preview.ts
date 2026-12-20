@@ -43,7 +43,6 @@ import AssetLibrary from '../../app/components/AssetLibrary.vue'
 import ApplicationScreen from '../../app/components/ApplicationScreen.vue'
 import CommunityShareButton from '../../app/components/CommunityShareButton.vue'
 import EditCommandBar from '../../app/components/EditCommandBar.vue'
-import FreeToolNotice from '../../app/components/FreeToolNotice.vue'
 import LibraryReferencePanel from '../../app/components/LibraryReferencePanel.vue'
 import MicButton from '../../app/components/MicButton.vue'
 import PlanCalculator from '../../app/components/PlanCalculator.vue'
@@ -104,7 +103,6 @@ setup((app) => {
   app.component('ApplicationScreen', ApplicationScreen)
   app.component('CommunityShareButton', CommunityShareButton)
   app.component('EditCommandBar', EditCommandBar)
-  app.component('FreeToolNotice', FreeToolNotice)
   app.component('LibraryReferencePanel', LibraryReferencePanel)
   app.component('MicButton', MicButton)
   app.component('PlanCalculator', PlanCalculator)
