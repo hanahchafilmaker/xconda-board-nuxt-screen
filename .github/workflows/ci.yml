@@ -31,6 +31,15 @@ jobs:
       - name: 의존성 설치
         run: npm ci
 
+      # 노출 후보(게시 대상 상위 12개, 답변 구역만)를 로그에 출력한다 — 번역할 원문 확인용.
+      # 파일은 쓰지 않는다. 토큰이 없으면 건너뛴다.
+      - name: 노션 Q&A 노출 후보
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_QNA_DB: ${{ vars.NOTION_QNA_DB }}
+          QNA_DUMP: "12"
+        run: node scripts/sync-notion-qna.mjs
+
       - name: 정적 검사 (화면 수·alt·aria-label·로케일)
         run: npm run lint
 
