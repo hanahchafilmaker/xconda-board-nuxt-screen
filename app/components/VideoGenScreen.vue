@@ -67,7 +67,8 @@ const sidebarCollapsed = ref(false)
 const mode = ref('reference')
 const sourceFilled = ref(false) // Video edit·extend 원본 영상 슬롯 (필수)
 const frameFilledPc = ref({ first: false, last: false }) // First/last frame 슬롯
-const duration = ref(props.state === 'ready' ? '5초' : '')
+// F2: 길이 기본값 5초 — 첫 화면에서 바로 견적·생성이 보이게 (길이는 바꿀 수만 있음)
+const duration = ref('5초')
 
 const videoModels = videoModelOptions()
 const videoModel = ref('seedance-2.5')
@@ -175,8 +176,9 @@ watch(videoModel, (id, prevId) => {
   const saved = savedSettings[id]
   quality.value = saved && s.resolutions.includes(saved.quality) ? saved.quality : s.resolutions[0]
   ratio.value = saved && s.ratios.includes(saved.ratio) ? saved.ratio : (s.ratios.includes('16:9') ? '16:9' : s.ratios[0])
-  duration.value = saved ? (saved.duration && s.durationOptions.includes(Number(saved.duration)) ? saved.duration : '')
-    : (duration.value && s.durationOptions.includes(Number(duration.value)) ? duration.value : '')
+  const fallbackDuration = String(s.durationOptions.includes(5) ? 5 : s.durationOptions[0])
+  duration.value = saved ? (saved.duration && s.durationOptions.includes(Number(saved.duration)) ? saved.duration : fallbackDuration)
+    : (duration.value && s.durationOptions.includes(Number(duration.value)) ? duration.value : fallbackDuration)
   sound.value = saved ? saved.sound : (s.audioDefault === false ? 'off' : 'on')
   draftOn.value = saved ? saved.draftOn && !!s.draft : !!s.draft
   const nextMode = saved ? saved.mode : mode.value

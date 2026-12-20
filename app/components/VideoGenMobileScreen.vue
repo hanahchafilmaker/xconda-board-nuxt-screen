@@ -101,7 +101,7 @@ const method = ref('reference')
 const sourceFilledMo = ref(false) // Video edit·extend 원본 영상 슬롯 (필수)
 const moRatio = ref(strOptions(initialSpec.ratios).some((o) => o.value === '16:9') ? '16:9' : strOptions(initialSpec.ratios)[0]?.value ?? '16:9')
 const resolution = ref(strOptions(initialSpec.resolutions).some((o) => o.value === '480p') ? '480p' : strOptions(initialSpec.resolutions)[0]?.value ?? '')
-const moDuration = ref(props.state === 'ready' ? (durationsOf(initialSpec).includes(5) ? '5' : String(durationsOf(initialSpec)[0] ?? '')) : '')
+const moDuration = ref(durationsOf(initialSpec).includes(5) ? '5' : String(durationsOf(initialSpec)[0] ?? '')) // F2: 기본 5초
 const moSound = ref(initialSpec.audioDefault ?? true)
 const draft = ref(false)
 const highQuality = ref(false)
@@ -157,8 +157,9 @@ watch(model, (id, oldId) => {
       resolution.value = resolutions[0].value
     }
     if (moDuration.value && !durationsOf(sp).includes(Number(moDuration.value))) {
-      moDuration.value = ''
-      notices.push('길이는 이 모델에 맞는 값으로 다시 골라 주세요.')
+      const ds = durationsOf(sp)
+      moDuration.value = String(ds.includes(5) ? 5 : (ds[0] ?? ''))
+      notices.push(`길이는 이 모델에 맞게 ${moDuration.value}초로 바꿨어요.`)
     }
     if (sp.audio === 'toggle') moSound.value = sp.audioDefault ?? moSound.value
     draft.value = false; highQuality.value = false; qualityToggle.value = false

@@ -83,10 +83,14 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
     <!-- 히어로 -->
     <!-- 화면 머리말은 다른 화면과 같은 틀·위치 (doc/ui-layout-guide.md, 2026-12-20) -->
     <section ref="heroSection" class="hero x-page" :aria-labelledby="`mcp-hero-title-${device}`">
-      <div class="x-page-head">
-        <p class="x-eyebrow">MCP</p>
-        <h1 :id="`mcp-hero-title-${device}`" class="x-h1">Claude에서 바로 이미지·영상 생성</h1>
-        <p class="x-subtitle">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 Library에 자동 저장.</p>
+      <!-- F12: 대표 행동(연결하기)은 머리말 오른쪽 주 버튼 -->
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div class="x-page-head mb-0!">
+          <p class="x-eyebrow">MCP</p>
+          <h1 :id="`mcp-hero-title-${device}`" class="x-h1">Claude에서 바로 이미지·영상 생성</h1>
+          <p class="x-subtitle">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 Library에 자동 저장.</p>
+        </div>
+        <XButton as="a" :href="href(44)" class="h-11 shrink-0 gap-1.5 px-5 font-bold"><span>연결하기</span><ArrowRight :size="16" aria-hidden="true" /></XButton>
       </div>
       <div class="hero-copy"><McpCopyField :value="SERVER_URL" :primary="false" /></div>
       <div class="hero-links">
@@ -168,18 +172,6 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
       </div>
     </section>
 
-    <!-- 마무리 CTA -->
-    <section class="wrap final-cta" :aria-labelledby="`mcp-final-title-${device}`">
-      <div>
-        <p class="eyebrow"><span>START · 약 1분</span></p>
-        <h2 :id="`mcp-final-title-${device}`">지금 Claude에<br>Xconda를 연결하세요.</h2>
-      </div>
-      <div class="final-side">
-        <XButton as="a" :href="href(44)" class="cta-btn">
-          <span>연결 화면으로</span><ArrowRight :size="15" aria-hidden="true" />
-        </XButton>
-      </div>
-    </section>
   </main>
   <McpBottomNav v-if="device === 'mo'" />
 </template>
@@ -302,18 +294,6 @@ h3 { margin: 0; }
 .help-title { margin: 0; font-size: var(--x-text-base); font-weight: 900; }
 .help-desc { margin: 4px 0 0; color: var(--x-text-2); font-size: var(--x-text-sm); }
 .help-box .cta-row { margin-top: 0; }
-.final-cta {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
-  margin-top: var(--x-space-96); padding-top: 64px; padding-bottom: var(--x-space-96); border-top: 1px solid var(--x-border);
-}
-.dev-ta .final-cta, .dev-mo .final-cta { grid-template-columns: 1fr; gap: var(--x-space-24); }
-.final-cta h2 { font-size: 38px; line-height: 1.3; }
-.dev-mo .final-cta h2 { font-size: var(--x-text-2xl); }
-/* 마무리 CTA (Cha 2026-12-20): 제목 왼쪽 · 버튼 오른쪽 끝, 세로 가운데 */
-.final-side { display: flex; align-items: center; justify-content: flex-end; }
-.dev-ta .final-side, .dev-mo .final-side { justify-content: flex-start; }
-.final-side .mcp-copy { width: 100%; }
-.final-side .cta-row { margin-top: 14px; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .mcp-scroll { scroll-behavior: auto; }

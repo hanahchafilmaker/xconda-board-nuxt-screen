@@ -633,6 +633,16 @@ function syncFromRoute() {
   setTimeout(() => enhanceScreen(), 7000)
 }
 
+// 둘러보기(비로그인) 상태 (Cha 2026-12-20 B8): 랜딩에서 고른 화면으로 바로 이동하고,
+// 크레딧이 필요한 순간(생성)에만 가입을 부른다. 가입하면 하던 화면으로 돌아간다.
+const GUEST_KEY = 'xconda-guest'
+const GUEST_RETURN_KEY = 'xconda-guest-return'
+function isGuest(): boolean {
+  try { return import.meta.client && sessionStorage.getItem(GUEST_KEY) === '1' } catch { return false }
+}
+function setGuest(on: boolean) {
+  try { if (on) sessionStorage.setItem(GUEST_KEY, '1'); else { sessionStorage.removeItem(GUEST_KEY) } } catch { /* noop */ }
+}
 function goTo(rawN: number, article: string | null = null, mode: string | null = null) {
   const legacy = legacyStudioTarget(device.value, rawN, mode)
   const n = legacy.n
@@ -1734,6 +1744,28 @@ function uiuxActionBar(screen: HTMLElement, items: [string, UiuxKind, number?][]
   const footer = main.querySelector('.service-site-footer, .service-footer-wrap')
   if (footer) footer.before(bar); else main.appendChild(bar)
 }
+// ⋯ 더보기 메뉴: 자주 쓰지 않는 화면 단위 작업을 머리말 오른쪽 메뉴 하나로 묶는다 (F7)
+function uiuxMoreMenu(screen: HTMLElement, items: [string, UiuxKind, number?][]) {
+  if (screen.querySelector('.service-uiux-more')) return
+  const anchor = screen.querySelector<HTMLElement>('[data-asset-upload]')
+  if (!anchor?.parentElement) { uiuxActionBar(screen, items, 'top'); return }
+  const wrap = document.createElement('div'); wrap.className = 'service-uiux-more'
+  const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'service-uiux-more-btn'
+  toggle.setAttribute('aria-label', '프로젝트 작업 더보기'); toggle.setAttribute('aria-haspopup', 'menu'); toggle.setAttribute('aria-expanded', 'false')
+  toggle.textContent = '⋯'
+  const menu = document.createElement('div'); menu.className = 'service-uiux-more-menu'; menu.setAttribute('role', 'menu'); menu.hidden = true
+  const close = () => { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false') }
+  items.forEach(([label, kind, tab]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = label
+    b.addEventListener('click', () => { close(); openUiuxScreen(screen, kind, tab || 0) })
+    menu.appendChild(b)
+  })
+  toggle.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; toggle.setAttribute('aria-expanded', String(!menu.hidden)) })
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target as Node)) close() })
+  wrap.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); toggle.focus() } })
+  wrap.append(toggle, menu)
+  anchor.after(wrap)
+}
 // 결과 다음 행동 (Cha 2026-12-17): 영상이 생성되면 결과 카드에서 바로
 // 커뮤니티에 올리거나, 업스케일링하거나, 수정으로 이어지게 한다.
 // 커뮤니티 공유 버튼 옆에 업스케일링·수정하기를 같은 크기로 붙인다.
@@ -1783,7 +1815,8 @@ function ensureUiuxEntries(screen: HTMLElement) {
     if (/SeedAudio|Seed Audio/.test(el.textContent || '') && !el.querySelector('a, button')) el.remove()
   })
   if (n === 46) screen.querySelectorAll('aside').forEach(a => ((a as HTMLElement).style.display = 'none'))
-  if ([18, 19, 31].includes(n)) uiuxActionBar(screen, [['+ 새 프로젝트 만들기', 'project', 0], ['프로젝트 상세·예산·멤버·출력물', 'project', 0], ['공유하기', 'share', 0]], 'top')
+  // F7: 상단 3버튼은 머리말 오른쪽 ⋯ 메뉴 하나로 (시선 분산·결과 카드 밀림 해소)
+  if ([18, 19, 31].includes(n)) uiuxMoreMenu(screen, [['새 프로젝트 만들기', 'project', 0], ['프로젝트 상세·예산·멤버·출력물', 'project', 0], ['공유하기', 'share', 0]])
   // 워크스페이스(45)는 화면 안 일상/관리 2묶음으로 전환 (Cha 2026-12-17), 탭 바 없음
   if ([39, 11, 8].includes(n)) uiuxActionBar(screen, [['저장 위치·공유 상태', 'result-save', 0], ['공유하기', 'share', 0]])
   if (n === 16) uiuxActionBar(screen, [['저장 위치·공유 상태', 'result-save', 0], ['공유하기', 'share', 0]])
@@ -1859,6 +1892,8 @@ function ensureOrgBillingNotice(screen: HTMLElement) {
     return
   }
   if (screen.querySelector('.service-org-billing-notice')) return
+  // F6: 요금제(20)는 조직 탭 안에서만 안내한다 — 첫 화면은 계산기·추천 버튼
+  if (screenN.value === 20) { disableOrgBillingButtons(screen); return }
   const mains = [...screen.querySelectorAll<HTMLElement>('main')]
   const main = mains[mains.length - 1] || screen
   const banner = document.createElement('p')
@@ -1869,9 +1904,12 @@ function ensureOrgBillingNotice(screen: HTMLElement) {
   const hdr = screen.querySelector('header')
   if (pageHead) pageHead.after(banner)
   else if (hdr) hdr.after(banner); else main.prepend(banner)
+  disableOrgBillingButtons(screen)
+}
+function disableOrgBillingButtons(screen: HTMLElement) {
   screen.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
     const label = normalizeKey(el.textContent || '')
-    if (/조직.*(결제|구독|시작하기)/.test(label)) {
+    if (!el.classList.contains('service-disabled') && /조직.*(결제|구독|시작하기)/.test(label)) {
       el.setAttribute('aria-disabled', 'true')
       el.classList.add('service-disabled')
       el.addEventListener('click', e => e.preventDefault())
@@ -2300,7 +2338,7 @@ function ensureCommonHeader(screen: HTMLElement): HTMLElement {
   //             + 언어 + (로그인+가입 | 크레딧+개인/조직 아바타)
   // 모바일     = 로고 + Q&A + 언어 + (로그인 | 개인/조직 아바타) + ≡
   //             빠진 주 메뉴·크레딧·가입은 ≡ 메뉴 안에 같은 항목으로 있다.
-  const loggedOut = screenN.value <= 2
+  const loggedOut = screenN.value <= 2 || isGuest()
   if (mo) {
     const qna = topnavLink('Q&A', '#', 'service-mo-qna-header')
     qna.addEventListener('click', (e) => { e.preventDefault(); openShellScreen(screen, 'qna') })
@@ -2947,7 +2985,23 @@ function flowAction(el: HTMLElement): boolean {
   const inChrome = !!el.closest('header, nav, aside')
   if (labelIs(label, '가입하고 계속')) {
     toast.success(t('가입했어요. 만들던 화면으로 돌아가요'))
-    goTo(S.gen); return true
+    let back = S.gen
+    try { const r = Number(sessionStorage.getItem(GUEST_RETURN_KEY)); if (r > 2) back = r; sessionStorage.removeItem(GUEST_RETURN_KEY) } catch { /* noop */ }
+    setGuest(false)
+    goTo(back); return true
+  }
+  // 둘러보기 중 생성(크레딧 필요) → 가입 창. 가입 후 이 화면으로 돌아온다.
+  if (isGuest() && screenN.value > 2 && !inChrome && /^(생성하기|생성 ·|생성$|영상 만들기|이미지 만들기)/.test(label)) {
+    openShellDialog({
+      title: t('가입하고 만들기'),
+      desc: t('만들려면 크레딧이 필요해요. 가입하면 지금 화면으로 돌아와 바로 이어서 만들 수 있어요.'),
+      confirmLabel: t('가입하고 계속'), danger: false, input: null,
+      onConfirm: () => {
+        try { sessionStorage.setItem(GUEST_RETURN_KEY, String(screenN.value)) } catch { /* noop */ }
+        goTo(S.signup)
+      },
+    })
+    return true
   }
   if (labelIs(label, '가입하고 시작하기')) {
     goTo(screenN.value === S.signup ? S.gen : S.signup); return true
@@ -3058,6 +3112,12 @@ function onServiceClick(e: MouseEvent) {
   if (target?.closest?.('.vibe-panel, .vibe-backdrop')) return
   if (genericMenu.value && !target?.closest?.('.generic-menu')) closeGenericMenu()
   const flowEl = target?.closest?.('a, button') as HTMLElement | null
+  // 랜딩(로그인 전)에서 다른 화면으로 가면 둘러보기 상태로 표시한다 (가입 창으로 가는 것은 제외)
+  if (screenN.value === 1 && flowEl) {
+    const href = flowEl.getAttribute('href') || ''
+    const m = href.match(/#(?:screen-|mo-|screen-ta-)?(\d+)$/)
+    if (m && Number(m[1]) > 2) setGuest(true)
+  }
   if (flowEl && !flowEl.closest('.generic-menu, .shell-dialog, .service-more-menu') && flowAction(flowEl)) {
     e.preventDefault()
     return
