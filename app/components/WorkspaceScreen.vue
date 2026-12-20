@@ -374,6 +374,8 @@ watch(planValue, (value) => {
   showNotice(`${label} 플랜으로 미리 보고 있어요`)
 })
 watch(previewRole, (value) => {
+  // 관리 탭은 소유자(=조직 관리자)만 본다 (2026-12-20 Cha 결정, 일반 멤버 열람 불가)
+  if (value !== 'owner') group.value = 'daily'
   showNotice(value === 'owner' ? '소유자 화면으로 미리 보고 있어요' : '일반 멤버 화면으로 미리 보고 있어요')
 })
 </script>
@@ -440,7 +442,7 @@ watch(previewRole, (value) => {
               <h1 class="x-h1">워크스페이스</h1>
               <p class="x-subtitle">구성원 · 초대 · 프로젝트 예산 관리</p>
             </div>
-            <SegmentControl v-model="group" tone="neutral" size="sm" class="w-full shrink-0 md:w-[208px]" aria-label="워크스페이스 묶음" :options="groupOptions" />
+            <SegmentControl v-if="isAdmin" v-model="group" tone="neutral" size="sm" class="w-full shrink-0 md:w-[208px]" aria-label="워크스페이스 묶음" :options="groupOptions" />
           </div>
 
           <!-- 알림 -->
@@ -911,7 +913,7 @@ watch(previewRole, (value) => {
 
                     </template>
 
-          <template v-else>
+          <template v-else-if="isAdmin">
           <!-- 관리: 대시보드(숫자 카드 → 일별 사용량 → 멤버별 소비·한도 → 좌석 · 그룹) 다음에 세부 설정 접힘.
                강조 CTA는 좌석의 '멤버 초대' 하나. 2026-12-20 -->
           <section class="mt-5" aria-label="이번 달 요약">
@@ -1034,7 +1036,7 @@ watch(previewRole, (value) => {
                     <span :style="{ width: `${g.pct}%` }" />
                   </div>
                   <p class="m-0 mt-1 x-aux">잔여 {{ fmt(g.left) }}크레딧 · {{ g.pct }}% 사용</p>
-                  <p v-if="g.expires" class="m-0 mt-1 flex items-center gap-1 x-aux text-(--x-warning-soft)"><Clock :size="13" aria-hidden="true" />배정분 {{ g.expires }} 만료 · 7일 남음. 만료일에 회수돼요.</p>
+                  <p v-if="g.expires" class="m-0 mt-1 flex items-center gap-1 x-aux text-(--x-warning-soft)"><Clock :size="13" aria-hidden="true" />배정분 {{ g.expires }} 만료 · 7일 남음. 남은 크레딧은 만료일에 조직 지갑으로 돌아가요.</p>
                 </li>
               </ul>
             </section>
