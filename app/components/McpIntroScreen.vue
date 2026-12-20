@@ -81,10 +81,13 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
   <McpTopBar :device="device" :current="43" />
   <main class="mcp-scroll" :class="`dev-${device}`">
     <!-- 히어로 -->
-    <section ref="heroSection" class="wrap hero" :aria-labelledby="`mcp-hero-title-${device}`">
-      <!-- 피그마 1:2 히어로에는 베타·MCP 표기가 없다 (Cha 2026-12-17 다시 반영) -->
-      <h1 :id="`mcp-hero-title-${device}`" class="x-display">Claude에서 바로 이미지·영상 생성</h1>
-      <p class="x-subtitle center">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 Library에 자동 저장.</p>
+    <!-- 화면 머리말은 다른 화면과 같은 틀·위치 (doc/ui-layout-guide.md, 2026-12-20) -->
+    <section ref="heroSection" class="hero x-page" :aria-labelledby="`mcp-hero-title-${device}`">
+      <div class="x-page-head">
+        <p class="x-eyebrow">MCP</p>
+        <h1 :id="`mcp-hero-title-${device}`" class="x-h1">Claude에서 바로 이미지·영상 생성</h1>
+        <p class="x-subtitle">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 Library에 자동 저장.</p>
+      </div>
       <div class="hero-copy"><McpCopyField :value="SERVER_URL" :primary="false" /></div>
       <div class="hero-links">
         <a class="text-link" href="https://claude.ai/settings" target="_blank" rel="noopener">
@@ -183,13 +186,13 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
 
 <style scoped>
 .mcp-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; background: var(--x-bg); color: var(--x-text); scroll-behavior: smooth; }
-.wrap { max-width: 1280px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
+.wrap { box-sizing: border-box; max-width: calc(var(--x-page-max) + 2 * var(--x-page-gutter)); margin: 0 auto; padding-left: var(--x-page-gutter); padding-right: var(--x-page-gutter); } /* = .x-page 좌우 */
 .dev-ta .wrap { padding-left: 32px; padding-right: 32px; }
 .dev-mo .wrap { padding-left: var(--x-page-pad-mo); padding-right: var(--x-page-pad-mo); }
+@media (max-width: 767px) { .wrap { padding-left: var(--x-page-gutter-mo); padding-right: var(--x-page-gutter-mo); } }
 .section { padding-top: var(--x-space-96); }
 .dev-mo .section { padding-top: 48px; }
 /* 크기·굵기는 공통 .x-display (위계 통일 2026-12-20) — 여기서는 간격·정렬만 */
-h1 { margin: 14px 0 0; text-align: center; }
 h2 { font-size: 34px; font-weight: 900; letter-spacing: -0.015em; margin: 10px 0 0; }
 .dev-mo h2 { font-size: var(--x-text-2xl); }
 h3 { margin: 0; }
@@ -201,11 +204,8 @@ h3 { margin: 0; }
 .lead { margin: var(--x-space-16) 0 0; color: var(--x-text-soft); font-size: var(--x-text-lg); line-height: 1.65; }
 .lead.center { text-align: center; }
 .lead.small { font-size: var(--x-text-sm); }
-.hero { padding-top: var(--x-space-96); }
-.dev-mo .hero { padding-top: var(--x-space-48); }
-.wrap.hero h1 { text-align: center; }
-.hero-copy { max-width: 560px; margin: var(--x-space-24) auto 0; }
-.hero-links { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.hero-copy { max-width: 560px; margin: 0; }
+.hero-links { display: flex; align-items: center; justify-content: flex-start; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .dot-sep { color: var(--x-text-dim); }
 .hero-diagram-wrap { position: relative; width: 100%; max-width: 1200px; margin: var(--x-space-48) auto 0; overflow: hidden; border-radius: var(--x-radius-lg); }
 .hero-reveal { position: absolute; top: 0; height: 100%; background: var(--x-bg); pointer-events: none; opacity: 0; }
