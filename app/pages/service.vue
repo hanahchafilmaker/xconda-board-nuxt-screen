@@ -525,8 +525,9 @@ const hasHelpButton = ref(false)
 // 제거 (Cha 2026-12-16 승인): 헤더 스튜디오는 드롭다운만 열고 도구로 바로 간다.
 // 옛 진입 경로(딥링크·홈·가입·결제 등)가 이 화면을 가리키면 도구 화면으로 바꾼다.
 // 3번(로그인 후 홈, 기기 공통 번호) → 영상 생성 도구.
+// 로그인 후 홈(3)은 별도 화면 없이 이미지 생성(10)으로 보낸다 — 정책 제36조·별표2 "로그인 시 /studio/image" (2026-12-20 결정)
 function removedHomeTarget(_d: Device, n: number): number {
-  return n === 3 ? 13 : n
+  return n === 3 ? 10 : n
 }
 
 function readQuery(): { device: Device; n: number; lang: Lang; article: string | null; mode: string | null; valid: boolean; removed: boolean } {
