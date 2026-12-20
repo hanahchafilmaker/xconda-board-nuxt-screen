@@ -135,14 +135,6 @@ function resetCohort() { cohortCleaned.value = false }
 // ---------- 조직 로그인 세션 유지 ----------
 const orgSessionKeep = ref(true)
 const orgSessionState = ref('active') // active | expiring | expired | restored
-// ---------- 운영자 콘솔 (단순화 목업) ----------
-const opsOrg = ref('')
-const opsConfirm = ref('')
-function opsAction(kind) {
-  if (opsConfirm.value !== kind) { opsConfirm.value = kind; return }
-  opsConfirm.value = ''
-  showNotice(kind === 'refund' ? '환불 기록을 남겼어요 — 결제 취소가 먼저 확인됐어요' : kind === 'enterprise' ? '엔터프라이즈로 전환했어요' : '크레딧을 회수했어요')
-}
 function simulateSession(state) {
   orgSessionState.value = state
   if (state === 'expiring') showNotice('조직 로그인이 곧 만료돼요 — 활동 중이라 자동 연장돼요')
@@ -293,7 +285,7 @@ const orgBalance = ref(60000)
 const projects = ref([
   { id: 'p1', name: '브랜드 필름', alloc: 20000, savedAlloc: 20000, spent: 8400 },
   { id: 'p2', name: '숏드라마 EP01', alloc: 25000, savedAlloc: 25000, spent: 15200 },
-  { id: 'p3', name: '제품 광고', alloc: 5000, savedAlloc: 5000, spent: 1200 },
+  { id: 'p3', name: '제품 광고', alloc: 5000, savedAlloc: 5000, spent: 1200, expires: '12.27' },
 ])
 const totalAlloc = computed(() => projects.value.reduce((sum, p) => sum + p.alloc, 0))
 const remainingBudget = computed(() => orgBalance.value - totalAlloc.value)
@@ -316,28 +308,21 @@ function saveBudget() {
   showNotice('프로젝트 예산을 저장했어요')
 }
 
-// ---------- 관리 대시보드 (2026-12-20: 숫자 카드 · 일별 사용량 · 멤버별 소비 · 좌석 · 멤버 한도 · 그룹) ----------
+// ---------- 관리 대시보드 (2026-12-20, 정책시트 v0.9 기준: 크레딧은 프로젝트 예산에서 차감 — 멤버별 한도 없음) ----------
 // 목업 데이터. 최근 30일(11.21–12.20) 일별 조직 지갑 사용량, 12월분 합계 = 멤버 사용 합계.
 const usageMember = ref([
-  { id: 'm1', used: 9800, sessions: 46, lastActive: '오늘', limit: { amount: 15000, period: 'month' } },
-  { id: 'm2', used: 8200, sessions: 38, lastActive: '오늘', limit: { amount: 2000, period: 'week' } },
-  { id: 'm3', used: 5400, sessions: 22, lastActive: '어제', limit: { amount: 500, period: 'day' } },
-  { id: 'm4', used: 1400, sessions: 6, lastActive: '12.09', limit: null },
+  { id: 'm1', used: 9800, lastActive: '오늘' },
+  { id: 'm2', used: 8200, lastActive: '오늘' },
+  { id: 'm3', used: 5400, lastActive: '어제' },
+  { id: 'm4', used: 1400, lastActive: '12.09' },
 ])
-const periodLabel = { day: '일', week: '주', month: '월' }
-const limitPeriodOptions = [
-  { value: 'day', label: '일' },
-  { value: 'week', label: '주' },
-  { value: 'month', label: '월' },
-]
 const memberUsageRows = computed(() => members.value.map((m) => {
-  const u = usageMember.value.find((x) => x.id === m.id) ?? { used: 0, sessions: 0, lastActive: '—', limit: null }
+  const u = usageMember.value.find((x) => x.id === m.id) ?? { used: 0, lastActive: '—' }
   return { ...m, ...u, member: m, usage: u }
 }).sort((a, b) => b.used - a.used))
 const monthUsed = computed(() => usageMember.value.filter((u) => members.value.some((m) => m.id === u.id)).reduce((a, u) => a + u.used, 0))
-const activeUsers = computed(() => memberUsageRows.value.filter((r) => r.lastActive === '오늘' || r.lastActive === '어제').length)
 const groupRows = computed(() => projects.value.map((p) => ({
-  id: p.id, name: p.name, alloc: p.savedAlloc, spent: p.spent,
+  id: p.id, name: p.name, alloc: p.savedAlloc, spent: p.spent, expires: p.expires,
   left: Math.max(0, p.savedAlloc - p.spent),
   pct: p.savedAlloc ? Math.min(100, Math.round((p.spent / p.savedAlloc) * 100)) : 0,
 })))
@@ -368,31 +353,6 @@ const usageMax = computed(() => {
 const usageRangeTotal = computed(() => usageSeries.value.reduce((a, d) => a + d.value, 0))
 const usageHover = ref(-1)
 const usageTableOpen = ref(false)
-
-// 멤버별 크레딧 한도 (소유자만 설정)
-const limitEditId = ref('')
-const limitDraft = ref({ amount: '', period: 'month' })
-const limitError = ref('')
-function startLimitEdit(row) {
-  limitEditId.value = row.id
-  limitDraft.value = { amount: row.limit ? String(row.limit.amount) : '', period: row.limit?.period ?? 'month' }
-  limitError.value = ''
-}
-function saveLimit(row) {
-  const raw = String(limitDraft.value.amount).replace(/[^0-9]/g, '')
-  const u = usageMember.value.find((x) => x.id === row.id)
-  if (!u) return
-  if (!raw) {
-    u.limit = null
-    showNotice(`${row.name}님의 한도를 없앴어요`)
-  } else {
-    const amount = Number(raw)
-    if (amount < 100) { limitError.value = '한도는 100크레딧 이상으로 정하세요.'; return }
-    u.limit = { amount, period: limitDraft.value.period }
-    showNotice(`${row.name}님 한도: ${periodLabel[u.limit.period]} ${fmt(amount)}크레딧`)
-  }
-  limitEditId.value = ''
-}
 
 // 좌석: 초대는 일상 탭의 초대 폼 하나만 쓴다 (중복 폼 없음)
 async function goInvite() {
@@ -967,9 +927,9 @@ watch(previewRole, (value) => {
                 <p class="m-0 x-aux">소유자 · 대기 중 초대 {{ invites.length }}명 포함</p>
               </div>
               <div class="ws-stat">
-                <p class="m-0 x-aux">활성 사용자</p>
-                <p class="ws-kpi">{{ activeUsers }}<span class="ws-kpi-unit">/ {{ members.length }}명</span></p>
-                <p class="m-0 x-aux">최근 2일 안에 생성 <span class="ws-tbd">정의 확인 필요</span></p>
+                <p class="m-0 x-aux">배정 가능</p>
+                <p class="ws-kpi">{{ fmt(Math.max(0, remainingBudget)) }}</p>
+                <p class="m-0 x-aux">조직 잔액 중 프로젝트 미배정</p>
               </div>
               <div class="ws-stat">
                 <p class="m-0 x-aux">이번 달 사용량</p>
@@ -1017,17 +977,15 @@ watch(previewRole, (value) => {
 
           <!-- 멤버별 소비 · 한도 -->
           <section class="ws-card mt-4" :aria-labelledby="id('member-usage-title')">
-            <h2 :id="id('member-usage-title')" class="m-0 x-h3">멤버별 소비 · 한도</h2>
-            <p class="m-0 mt-1 x-aux">이번 달 기준. 한도는 소유자만 바꿀 수 있어요. <span class="ws-tbd">멤버 한도 · 세션 정의는 정책 확인 필요</span></p>
+            <h2 :id="id('member-usage-title')" class="m-0 x-h3">멤버별 사용</h2>
+            <p class="m-0 mt-1 x-aux">이번 달 기준. 크레딧은 멤버가 아니라 프로젝트 예산에서 차감돼요.</p>
             <table class="ws-table is-stackable mt-3">
-              <caption class="sr-only">멤버별 사용 크레딧, 세션 수, 크레딧 한도</caption>
+              <caption class="sr-only">멤버별 이번 달 사용 크레딧</caption>
               <thead>
                 <tr>
                   <th scope="col">이름</th>
                   <th scope="col">역할</th>
                   <th scope="col" class="text-right">사용 크레딧</th>
-                  <th scope="col" class="text-right">세션</th>
-                  <th scope="col">한도</th>
                 </tr>
               </thead>
               <tbody>
@@ -1038,20 +996,6 @@ watch(previewRole, (value) => {
                   </th>
                   <td data-label="역할">{{ roleLabel[row.role] }}</td>
                   <td data-label="사용 크레딧" class="text-right tabular-nums font-semibold text-(--x-text)">{{ fmt(row.used) }}</td>
-                  <td data-label="세션" class="text-right tabular-nums">{{ row.sessions }}</td>
-                  <td data-label="한도">
-                    <form v-if="limitEditId === row.id" class="flex flex-wrap items-center gap-2" @submit.prevent="saveLimit(row)">
-                      <SegmentControl v-model="limitDraft.period" tone="neutral" size="sm" class="w-[132px]" :aria-label="`${row.name} 한도 기간`" :options="limitPeriodOptions" />
-                      <input v-model="limitDraft.amount" inputmode="numeric" class="ws-limit-input" :aria-label="`${row.name} 한도 크레딧, 비우면 한도 없음`" placeholder="한도 없음" :aria-invalid="!!limitError" :aria-describedby="limitError ? id(`limit-err-${row.id}`) : undefined">
-                      <button type="submit" class="ws-outline-btn">저장</button>
-                      <button type="button" class="ws-text-btn" @click="limitEditId = ''">취소</button>
-                      <p v-if="limitError" :id="id(`limit-err-${row.id}`)" class="m-0 w-full x-aux text-(--x-error-soft)" role="alert">{{ limitError }}</p>
-                    </form>
-                    <div v-else class="flex items-center gap-2">
-                      <span class="tabular-nums">{{ row.limit ? `${periodLabel[row.limit.period]} ${fmt(row.limit.amount)}` : '한도 없음' }}</span>
-                      <button v-if="isAdmin" type="button" class="ws-icon-btn" :aria-label="`${row.name} 한도 변경`" @click="startLimitEdit(row)"><Pencil :size="15" aria-hidden="true" /></button>
-                    </div>
-                  </td>
                 </tr>
               </tbody>
             </table>
@@ -1090,6 +1034,7 @@ watch(previewRole, (value) => {
                     <span :style="{ width: `${g.pct}%` }" />
                   </div>
                   <p class="m-0 mt-1 x-aux">잔여 {{ fmt(g.left) }}크레딧 · {{ g.pct }}% 사용</p>
+                  <p v-if="g.expires" class="m-0 mt-1 flex items-center gap-1 x-aux text-(--x-warning-soft)"><Clock :size="13" aria-hidden="true" />배정분 {{ g.expires }} 만료 · 7일 남음. 만료일에 회수돼요.</p>
                 </li>
               </ul>
             </section>
@@ -1099,9 +1044,7 @@ watch(previewRole, (value) => {
           <details class="ws-fold-card mt-3"><summary>조직 설정</summary>
             <section class="ws-card mt-2" aria-label="조직 설정">
               <ul class="m-0 list-none p-0 text-(length:--x-text-sm)">
-                <li class="border-b border-(--x-chip) py-3">조직 이름 · 큐브베리 스튜디오</li>
-                <li class="border-b border-(--x-chip) py-3">기본 저장 위치 · 프로젝트 출력물</li>
-                <li class="py-3">로그인 유지 · 자동 연장</li>
+                <li class="py-3">조직 이름 · 큐브베리 스튜디오</li>
               </ul>
             </section>
           </details>
@@ -1174,30 +1117,6 @@ watch(previewRole, (value) => {
 
           </details>
 
-          <details class="ws-fold-card mt-4"><summary>운영자 콘솔</summary>
-          <!-- 운영자 콘솔 (단순화) -->
-          <section class="ws-card mt-2" :aria-labelledby="id('ops-title')">
-            <h2 :id="id('ops-title')" class="m-0 x-h2">운영자 콘솔</h2>
-            <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">처리할 일만 보여요. 조직을 고르면 상세가 열려요.</p>
-            <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-(length:--x-text-sm)" @click="opsOrg = '한국드라마제작사협회'">신청 승인 대기 <strong class="block text-(length:--x-text-base)">3건</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-(length:--x-text-sm)" @click="opsOrg = '마인드풀'">조직 검색 <strong class="block text-(length:--x-text-base)">12개</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-(length:--x-text-sm)" @click="opsOrg = '큐브베리'">크레딧 발행 <strong class="block text-(length:--x-text-base)">2건</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-(length:--x-text-sm)" @click="opsOrg = '한국드라마제작사협회'">엔터프라이즈 설정 <strong class="block text-(length:--x-text-base)">3개 조직</strong></button>
-              <button type="button" class="rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-left text-(length:--x-text-sm)" @click="opsOrg = '큐브베리'">환불 기록 <strong class="block text-(length:--x-text-base)">1건</strong></button>
-            </div>
-            <div v-if="opsOrg" class="mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2.5 text-(length:--x-text-sm) leading-relaxed">
-              <p class="m-0 font-semibold">{{ opsOrg }} 상세</p>
-              <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-2)">멤버 {{ members.length }}명 · 조직 잔액 {{ fmt(orgBalance) }}크레딧 · 플랜 Enterprise 신청제</p>
-              <div class="mt-2 flex flex-wrap gap-2">
-                <button type="button" class="ws-outline-btn" @click="opsAction('refund')">{{ opsConfirm === 'refund' ? '결제 취소 확인됨 — 환불 기록 확정' : '환불 기록' }}</button>
-                <button type="button" class="ws-outline-btn" @click="opsAction('enterprise')">{{ opsConfirm === 'enterprise' ? '엔터프라이즈 전환 확정' : '엔터프라이즈 전환' }}</button>
-                <button type="button" class="ws-outline-btn" @click="opsAction('recover')">{{ opsConfirm === 'recover' ? '크레딧 회수 확정' : '크레딧 회수' }}</button>
-              </div>
-              <p class="m-0 mt-2 text-(length:--x-text-xs) text-(--x-text-3)">순서 안내: 환불은 결제사(Stripe·포트원) 취소가 먼저예요. 취소 없이 기록하면 막혀요. 위험한 동작은 한 번 더 눌러 확정해요.</p>
-            </div>
-          </section>
-          </details>
 
           <details class="ws-fold-card mt-4"><summary>조직 구독과 Enterprise</summary>
           <!-- 조직 구독 · 신청 -->
@@ -1325,15 +1244,6 @@ watch(previewRole, (value) => {
 .ws-table.is-stackable td::before { content: attr(data-label); color: var(--x-text-3); font-size: var(--x-text-xs); text-align: left; }
 }
 .service .screen .ws-subhead { margin: 40px 0 12px !important; color: var(--x-text-2); }
-.ws-tbd {
-  display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px dashed var(--x-border-strong);
-  border-radius: 999px; font-size: 11px; line-height: 18px; color: var(--x-text-3); white-space: nowrap;
-}
-.ws-limit-input {
-  width: 112px; height: 44px; padding: 0 10px; border: 1px solid var(--x-border); border-radius: var(--x-radius-md);
-  background: var(--x-panel); color: var(--x-text); font-size: var(--x-text-sm); font-variant-numeric: tabular-nums;
-}
-.ws-limit-input:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 1px; }
 .ws-stat {
   border: 1px solid var(--x-border); border-radius: var(--x-radius-md);
   background: var(--x-elevated); padding: var(--x-space-14) var(--x-space-16);
