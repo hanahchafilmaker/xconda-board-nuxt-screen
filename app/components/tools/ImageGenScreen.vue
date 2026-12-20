@@ -1,18 +1,17 @@
-<!-- 이미지 생성 PC/태블릿 — 10 (모바일 mo-05는 ImageGenMobileScreen)
+<!-- 이미지 생성 — 10 (모든 기기 공통, 반응형)
      생성 도구 공통 틀(tools/ToolScreenShell.vue)이 device prop으로 이 본문을 고른다.
      레퍼런스 패널·프롬프트 입력·옵션·결과 영역 본문은 기기별 원문 그대로 보존했고,
      <section> 껍데기(id·class·data-title·style)는 viewer-1208 래퍼 파일에 남겼다. -->
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { IMAGE_MODELS, imageModelOptions, imagePrice } from '~/data/models'
-import { Check, ChevronDown, ChevronUp, Download, Eye, EyeOff, Maximize2, Pencil, Plus, Star, GripVertical, Compass, Globe, Trash2, Bell, Menu } from '@lucide/vue'
+import { Check, ChevronDown, ChevronUp, Download, Eye, EyeOff, Pencil, Plus, Star, Compass, Globe, Trash2, Bell } from '@lucide/vue'
 
 defineProps({
   device: { type: String, required: true }, // 'pc' | 'ta' | 'mo'
 })
 
 const sidebarOpen = ref(true)
-const showNav = ref(true)  // 태블릿 메뉴 토글 (ta-10)
 
 const imageModels = imageModelOptions()
 const imageModel = ref('seedream-5.5')
@@ -170,7 +169,7 @@ const onLayerKeydown = (event, layer) => {
 </script>
 
 <template>
-  <template v-if="device === 'pc'">
+  
   <XHeader device="pc" variant="plain" class="flex h-16 items-center gap-2 px-6">
     <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
     <XButton as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton>
@@ -453,277 +452,5 @@ const onLayerKeydown = (event, layer) => {
     </main>
   </div>
   <ReferenceLightbox v-model="lightboxIndex" :items="refItems" />
-  </template>
-  <template v-else-if="device === 'ta'">
-  <XHeader device="ta" variant="plain" class="flex h-[56px] items-center gap-2 border-b border-(--x-border) px-8">
-    <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
-    <details class="relative shrink-0"><summary class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) text-(length:--x-text-sm) text-(--x-text)"><Menu :size="14" /></summary><div class="absolute right-0 top-[40px] z-20 w-[280px] rounded-lg border border-(--x-border) bg-(--x-card) p-2 shadow-xl"><XButton as="a" href="#screen-ta-06" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton><XButton as="a" href="#screen-ta-10" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 ▾</XButton><XButton as="a" href="#screen-ta-13" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">영상 ▾</XButton><XButton as="a" href="#screen-ta-17" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">오디오</XButton><XButton as="a" href="#screen-ta-22" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton><XButton as="a" href="#screen-ta-45" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton><XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Hub</XButton><XButton as="a" href="#screen-ta-20" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">요금</XButton><XButton as="a" href="#screen-ta-43" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
-    <XButton as="a" href="#screen-ta-46" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이용 신청</XButton><XButton as="a" href="#screen-ta-04" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Compass :size="18" :stroke-width="2" class="size-[18px] shrink-0" />페이지 네비게이션</XButton><XButton as="a" href="#screen-ta-10" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Globe :size="18" :stroke-width="2" class="size-[18px] shrink-0" />KO</XButton><div class="flex items-center justify-between px-2 py-1.5"><span class="text-(length:--x-text-sm)">프로젝트</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">29</span></div><XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">새 소식</XButton></div></details>
-    <div class="flex-1" />
-    <a href="#screen-ta-20" class="contents"><span class="shrink-0 whitespace-nowrap text-(length:--x-text-sm)"><XCreditBadge /></span></a>
-    <a href="#screen-ta-05" class="contents"><span class="flex h-9 w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm)">J</span></a>
-  </XHeader>
 
-  <XSideNav layout="strip" device="ta" v-show="showNav" />
-
-  <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-8 py-4">
-
-    <main class="min-w-0 flex-1">
-      <div class="flex flex-col gap-4">
-        <div class="min-w-0 flex-1">
-          <p class="text-(length:--x-text-xs) text-(--x-text-3)">만들기 / 이미지 생성</p>
-          <div class="mt-2 flex items-center gap-3">
-            <h1 class="x-h1">이미지 생성</h1>
-            <XButton as="a" href="#screen-ta-24" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
-            <span class="text-(length:--x-text-xs) text-(--x-text-3)">생성 기록 · 7개</span>
-          </div>
-          <div class="mt-2 space-y-3 pb-4" @click="onPromptListClick">
-        <XCard class="gap-2 py-0">
-          <div class="flex gap-3 p-4">
-            <img src="~/assets/img/1208/dc2a47acb66531c78e3400c39895132d33ea5a39.webp" alt="카드와 폰 1인칭" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy" decoding="async">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
-              <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">카드와 폰 1인칭</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Seedream 5.5 · 37자 · 오늘 09:52 시작 · 14초</p>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">축제 잔디밭, 한 손에 초록 카드, 다른 손에 폰을 든 1인칭 사진</p>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
-              <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">9:16</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="0" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-              </div>
-            </div>
-          </div>
-        </XCard><XCard class="gap-2 py-0">
-          <div class="flex gap-3 p-4">
-            <img src="~/assets/img/1208/06ff73056ba8fc50521c60223ba914608b0dacf9.webp" alt="회색 카드와 폰" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy" decoding="async">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
-              <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">회색 카드와 폰</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Seedream 5.5 · 31자 · 오늘 10:05 시작 · 12초</p>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진</p>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
-              <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">9:16</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="1" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-              </div>
-            </div>
-          </div>
-        </XCard><XCard class="gap-2 py-0">
-          <div class="flex gap-3 p-4">
-            <img src="~/assets/img/1208/90b3f03be8b6f7c762910752f3560c0e6dc3ace0.webp" alt="집 앞 정면 2K" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy" decoding="async">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
-              <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">집 앞 정면 2K</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">GPT Image 2.5 Flare · 397자 · 11월 11일 10:41 시작 · 10초</p>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Photorealistic exterior photograph, 16:9, eye leve</p>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
-              <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">16:9</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="2" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-              </div>
-            </div>
-          </div>
-        </XCard><XCard class="gap-2 py-0">
-          <div class="flex gap-3 p-4">
-            <img src="~/assets/img/1208/b0a045cd6383480c526572f4c3ed36598c50ac4d.webp" alt="차 실내 전체" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy" decoding="async">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
-              <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">차 실내 전체</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Nano Banana Pro · 445자 · 11월 11일 10:42 시작 · 11초</p>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Photorealistic car interior, 16:9, 24 mm lens, see<span>@Image1</span>. Beige leather seats, black dashboard, steering w<span>@Image1</span>, in the same morning light. No people, no text.</p>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
-              
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">16:9</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="3" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-              </div>
-            </div>
-          </div>
-        </XCard><XCard class="gap-2 py-0">
-          <div class="flex gap-3 p-4">
-            <img src="~/assets/img/1208/fc44887f3f7f72a7e5000ec52a9d48ee639ef132.webp" alt="아기 카시트·쪽쪽이" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy" decoding="async">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
-              <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">아기 카시트·쪽쪽이</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Seedream 5.5 · 331자 · 11월 10일 10:43 시작 · 12초</p>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Photorealistic close-up, 4:3, 50 mm lens. The grey<span>@Image1</span>, shot from the open rear door. A light-blue pacif</p>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
-              
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">4:3</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="4" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-              </div>
-            </div>
-          </div>
-        </XCard><XCard class="gap-2 py-0">
-          <div class="flex gap-3 p-4">
-            <img src="~/assets/img/1208/f060d766a83cfa2d69749870a50667608bb4fdb3.webp" alt="배너 배경(가로)" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy" decoding="async">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 2장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
-              <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">배너 배경(가로)</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Seedream 5.5 · 695자 · 11월 11일 10:41 시작 · 8초</p>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
-              <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">16:9</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트 다시 쓰기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="5" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-              </div>
-            </div>
-          </div>
-        </XCard><XCard class="gap-2 py-0">
-          <div class="flex gap-3 p-4">
-            <img src="~/assets/img/1208/eee1cab2182107935c4b3071fdbb618aa7a7c7f1.webp" alt="배너 배경(세로)" class="h-[150px] w-[120px] shrink-0 rounded-md object-cover" loading="lazy" decoding="async">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
-              <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">배너 배경(세로)</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Seedream 5.5 · 363자 · 11월 11일 10:42 시작 · 9초</p>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Same scene as<span>@Image1</span>, recomposed as a vertical 9:16 mobile banner. Kee<span>@Image1</span>. The model is centred and fills the lower half; t</p>
-              <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
-              
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">9:16</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">2K</span>
-                <span class="rounded-sm border border-(--x-border) px-2 py-0.5 text-(length:--x-text-xs)">1장</span>
-                <XButton as="a" href="#screen-ta-35" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-                <XButton data-copy-index="6" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-                <XButton as="a" href="#screen-ta-38" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-              </div>
-            </div>
-          </div>
-        </XCard>
-          </div>
-        </div>
-        <XCard class="gap-2 h-fit w-full shrink-0 py-0">
-          <CardContent class="space-y-4 p-5">
-            <XImageSheetTabs />
-            <div>
-              <p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">모델<XHint :text="spec.guide" side="bottom" /></p>
-              <SelectMenu v-model="imageModel" searchable aria-label="모델" :options="imageModels"><template #default="{ selected }"><XButton variant="outline" class="mt-1 h-9 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
-            </div>
-            <div v-if="spec.refImage">
-              <div class="flex items-center justify-between"><p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">참조 이미지<XHint :text="refHint" /></p><span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ spec.refImage ? '0 / ' + spec.refImage + '장' : '참조 없음' }}</span></div>
-              <LibraryReferencePanel target="image" compact :accept="['image','character','background']" :limit="spec.refImage || 0" class="mt-2" />
-            </div>
-            <div v-if="spec.refImage" class="flex items-center gap-2">
-              <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" title="컴퓨터에서 올린 그림을 이번 생성에만 써요">이번만 쓰기</XButton>
-              <XButton as="a" href="#screen-ta-18" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" title="컴퓨터에서 올린 그림을 프로젝트 에셋에도 저장해요">프로젝트에도 저장</XButton>
-              <span class="flex-1" />
-              <XButton as="a" href="#screen-ta-19" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
-            </div>
-            <div>
-              <div class="x-prompt-head"><p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">프롬프트<XHint text="@를 치면 내 에셋을 불러와요. 작성하는 동안 프롬프트·레퍼런스가 자동 저장돼요." /></p></div>
-              <div class="x-prompt-box"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-[96px] w-full resize-none rounded-lg border border-(--x-border) bg-[rgba(255,255,255,0.03)] p-3 pb-12 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
-              <div class="x-prompt-meta"><span class="flex-1" /><span class="shrink-0 pt-0.5 tabular-nums x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutions"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
-<SelectMenu v-if="backgrounds.length" v-model="background" aria-label="배경" :options="backgrounds"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경: {{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-model="count" aria-label="장수" :options="counts"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-            </div>
-            <div class="flex items-center gap-3">
-              <XButton as="a" href="#screen-ta-11" class="h-9 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
-              <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ priceText }}</span>
-            </div>
-            <div class="flex items-center justify-between text-(length:--x-text-xs)"><span><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span><span class="text-(--x-text-3)">개인 지갑 잔액 <XCreditBadge variant="amount" /></span></div>
-            <!-- 레이어 분해·분리는 Seedream 5.5 전용 — 다른 모델에서는 노출하지 않는다 (Cha 지시) -->
-            <div v-if="layerEnabled" class="border-t border-(--x-border) pt-4">
-              <div class="flex items-center gap-1">
-                <p class="text-(length:--x-text-sm) font-semibold">레이어 분해</p>
-                <XHint text="한 장의 이미지를 배경·오브젝트·텍스트 레이어로 나눠요. 정적 PNG/JPEG 1장, 최대 20MiB · 프롬프트는 선택(최대 2000자) · 기본 1K, 투명 배경 PNG로 받아요." />
-                <span class="flex-1" />
-                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">레이어 분해</XButton>
-              </div>
-              <div class="mt-4 border-t border-(--x-border) pt-4">
-                <div class="flex items-center gap-2">
-                  <p class="text-(length:--x-text-sm) font-bold">레이어 분리</p>
-                  <XHint text="생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요." />
-                  <XChip v-if="layerEnabled" class="border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-brand)">Seedream 5.5</XChip>
-                  <span class="flex-1" />
-                  <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
-                </div>
-                <div>
-                  <div ref="layerCanvas" role="group" aria-label="레이어 미리보기" class="relative mt-3 aspect-[16/10] w-full select-none overflow-hidden rounded-xl border border-(--x-border) max-w-[560px]" style="background-image:repeating-conic-gradient(var(--x-border) 0% 25%,var(--x-elevated) 0% 50%);background-size:18px 18px">
-                    <div v-for="(layer, index) in layers" v-show="layer.visible" :key="layer.id" tabindex="0" role="button"
-                      :aria-label="`${layer.name} 레이어, 끌어 옮기기`"
-                      class="absolute flex touch-none items-center justify-center overflow-hidden text-center font-bold outline-none"
-                      :class="[layerEnabled ? 'cursor-grab active:cursor-grabbing' : '', selectedLayerId === layer.id ? 'ring-2 ring-inset ring-(--x-brand)' : '']"
-                      :style="layerStyle(layer, index)"
-                      @pointerdown="onLayerPointerDown($event, layer)" @pointermove="onLayerPointerMove" @pointerup="onLayerPointerUp" @pointercancel="onLayerPointerUp" @keydown="onLayerKeydown($event, layer)">
-                      <span class="pointer-events-none px-1 text-(length:--x-text-sm) leading-tight drop-shadow">{{ layer.caption }}</span>
-                    </div>
-                  </div>
-                  <ul class="mt-2.5 space-y-1.5" @click="onLayerListClick">
-                    <li v-for="(layer, index) in layers" :key="layer.id" class="flex items-center gap-2 rounded-xl border px-2 py-1.5" :class="selectedLayerId === layer.id ? 'border-(--x-brand)/60 bg-(--x-elevated)' : 'border-(--x-border) bg-(--x-card-muted)'">
-                      <button type="button" :aria-label="`${layer.name} 레이어 고르기`" class="flex min-w-0 flex-1 items-center gap-2.5 text-left" :data-layer-action="'select'" :data-layer-index="index">
-                        <span aria-hidden="true" class="h-8 w-11 shrink-0 rounded-md border border-(--x-border)" :style="{ background: layer.bg }"></span>
-                        <span class="min-w-0 flex-1 truncate text-(length:--x-text-sm) font-semibold" :class="layer.visible ? 'text-(--x-text)' : 'text-(--x-text-3) line-through'">{{ layer.name }}</span>
-                      </button>
-                      <button type="button" :aria-pressed="layer.visible" :aria-label="layer.visible ? `${layer.name} 레이어 숨기기` : `${layer.name} 레이어 보이기`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" :data-layer-action="'toggle'" :data-layer-index="index"><Eye v-if="layer.visible" :size="18" :stroke-width="2" class="text-(--x-brand)" /><EyeOff v-else :size="18" :stroke-width="2" class="text-(--x-text-dim)" /></button>
-                      <button type="button" :disabled="index === 0" :title="index === 0 ? '이미 맨 앞 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 앞으로`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" :data-layer-action="'up'" :data-layer-index="index"><ChevronUp :size="16" /></button>
-                      <button type="button" :disabled="index === layers.length - 1" :title="index === layers.length - 1 ? '이미 맨 뒤 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 뒤로`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" :data-layer-action="'down'" :data-layer-index="index"><ChevronDown :size="16" /></button>
-                      <button type="button" :aria-label="`${layer.name} 레이어 다운로드`" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) text-(--x-text) hover:bg-(--x-chip) disabled:cursor-not-allowed disabled:text-(--x-disabled)" :data-layer-action="'download'" :data-layer-index="index"><Download :size="16" /></button>
-                    </li>
-                  </ul>
-                  <p v-if="layerStatus" role="status" class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">{{ layerStatus }}</p>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </XCard>
-      </div>
-    </main>
-  </div>
-  <ReferenceLightbox v-model="lightboxIndex" :items="refItems" />
-  </template>
 </template>

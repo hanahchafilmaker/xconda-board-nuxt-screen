@@ -1,6 +1,5 @@
 // 요금·결제 공통 상태 (20 요금제 · 21 결제 확인 창 · 37 승인 실패).
-// 기기별 하위 컴포넌트(PricingScreen pc · PricingTabletScreen · PricingMobileScreen)가
-// 같은 초기값·계산으로 각자 인스턴스를 만든다 — 화면당 한 기기만 렌더되므로 동작은 같다.
+// PricingPage가 쓴다. 모든 기기가 같은 PC 화면을 반응형으로 렌더한다.
 import { computed, onMounted, ref } from 'vue'
 import { CREDIT_PACKS, ORG_SEATS_LABEL, PRICE_FROM_LABEL, PRICING_PLANS, VIDEO_RATES, fmt, secs } from '~/data/pricing'
 

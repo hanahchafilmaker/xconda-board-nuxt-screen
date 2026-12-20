@@ -4,7 +4,7 @@
      blocks/StartCardGrid, 히어로 공개 컷은 blocks/HeroCutCard 공통 블록이다.
      (홈 lists/HomeScreen.vue와 같은 진입 카드 블록을 공유한다) -->
 <script setup>
-import { Globe, Menu, Play } from '@lucide/vue'
+import { Globe, Play } from '@lucide/vue'
 import BlocksHeroCutCard from '~/components/blocks/HeroCutCard.vue'
 import BlocksStartCardGrid from '~/components/blocks/StartCardGrid.vue'
 
@@ -33,7 +33,7 @@ const moStartCards = [
 </script>
 
 <template>
-  <template v-if="device === 'pc'">
+  
   <XHeader device="pc" class="mx-auto w-full max-w-[1280px] gap-1">
     <a href="#screen-01" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="mr-6 shrink-0" loading="eager" decoding="async"></a>
     <XButton as="a" href="#screen-06" variant="outline" class="h-8 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton>
@@ -75,67 +75,5 @@ const moStartCards = [
   </div>
   <p class="mx-auto w-full max-w-[1280px] px-10 pt-3 pb-5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">Cubeberry Co., Ltd. (주식회사 큐브베리) · 대표 Jin Seo Lee · 사업자등록번호 480-88-03079 · 통신판매업 2026-광주동구-0289<br>전남광주통합특별시 동구 충장로 69-12, 2층 (충장로3가) (61482) · +82-70-8095-2302 · cubeberry@cuberry.kr · 업무 시간 10:00~17:00(한국 시간)<br>Xconda는 주식회사 큐브베리가 개발·운영합니다.</p>
   </XFooter>
-  </template>
-  <template v-else-if="device === 'ta'">
-  <XHeader device="ta" class="gap-2 px-8">
-    <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
-    <details class="relative shrink-0"><summary class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) text-(length:--x-text-sm) text-(--x-text)"><Menu :size="14" /></summary><div class="absolute right-0 top-[40px] z-20 w-[280px] rounded-lg border border-(--x-border) bg-(--x-card) p-2 shadow-xl"><XButton as="a" href="#screen-ta-06" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton><XButton as="a" href="#screen-ta-10" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이미지 ▾</XButton><XButton as="a" href="#screen-ta-13" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">영상 ▾</XButton><XButton as="a" href="#screen-ta-17" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">오디오</XButton><XButton as="a" href="#screen-ta-22" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton><XButton as="a" href="#screen-ta-45" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton><XButton as="a" href="#screen-ta-20" variant="ghost" class="h-8 w-full justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">요금</XButton></div></details>
-    <XButton as="a" href="#screen-ta-24" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">가이드</XButton>
-    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">허브</XButton>
-    <XButton as="a" href="#screen-ta-43" variant="ghost" class="h-8 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
-    <div class="flex-1" />
-    <XButton as="a" href="#screen-ta-02" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">로그인</XButton>
-    <XButton as="a" href="#screen-ta-02" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">가입하고 시작하기</XButton>
-  </XHeader>
 
-
-  <main class="min-h-0 flex-1 overflow-y-auto">
-  <div class="flex flex-col gap-5 px-8 pt-8">
-    <div class="flex w-full shrink-0 flex-col">
-      <p class="x-eyebrow">AI로 영상 한 컷부터 작품까지</p>
-      <h1 class="x-display x-rise mt-2">무엇부터 만들까요?</h1>
-      <BlocksStartCardGrid variant="text" :items="taStartCards" grid-class="mt-6 grid grid-cols-2 gap-3" title-class="text-(length:--x-text-sm) font-semibold" description-class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)" />
-      <p class="mt-4 text-(length:--x-text-xs) text-(--x-text-3)">만들기는 가입 후 바로 이어져요.</p>
-    </div>
-
-    <div class="min-w-0 flex-1">
-      <BlocksHeroCutCard device="ta" />
-    </div>
-  </div>
-
-  <XFooter variant="plain">
-  <div class="mt-5 flex items-center gap-2 px-8">
-    <XButton as="a" href="#screen-ta-22" variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">커뮤니티 갤러리 →</XButton>
-    <div class="flex-1" />
-    <XButton as="a" href="#screen-ta-20" variant="ghost" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">요금제 보기</XButton>
-    <XButton as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이용약관</XButton>
-    <XButton as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">개인정보 처리방침</XButton>
-  </div>
-  <p class="px-8 pt-3 pb-6 text-(length:--x-text-xs) text-(--x-text-3)">Cubeberry Co., Ltd. (주식회사 큐브베리) · 대표 Jin Seo Lee ·</p>
-  </XFooter>
-  </main>
-  </template>
-  <template v-else-if="device === 'mo'">
-<div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
-<XHeader device="mo" class="gap-2">
-<a href="#mo-01" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0 object-left" loading="eager" decoding="async"></a>
-<span class="flex-1" />
-<XButton as="a" href="#mo-02" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(--x-text)">로그인</XButton>
-<XButton as="a" href="#mo-04" variant="outline" aria-label="메뉴 열기" class="h-9 w-9 shrink-0 px-3 text-(--x-text)"><Menu :size="15" /></XButton>
-</XHeader>
-<main class="px-5 pb-6 pt-6">
-<p class="x-eyebrow mb-0">AI로 영상 한 컷부터 작품까지</p>
-<h1 class="x-display mb-0 mt-1">무엇부터 만들까요?</h1>
-<BlocksStartCardGrid variant="button" :items="moStartCards" />
-<BlocksHeroCutCard device="mo" />
-</main>
-<XFooter class="mt-auto px-4 pb-6 pt-3.5 text-center">
-<div class="mb-0 flex justify-center gap-4">
-<XButton as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-8 p-0 text-(length:--x-text-sm) text-(--x-text) hover:bg-transparent">이용약관</XButton>
-<XButton as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-8 p-0 text-(length:--x-text-sm) text-(--x-text) hover:bg-transparent">개인정보 처리방침</XButton>
-</div>
-<p class="m-0 text-xs leading-7 text-(--x-text-3)">주식회사 큐브베리 · 대표 Jin Seo Lee · 사업자등록번호 480-88-03079<br>전남광주통합특별시 동구 충장로 69-12, 2층 (충장로3가) (61482) · +82-70-8095-2302 · cubeberry@cuberry.kr · 업무 시간 10:00~17:00(한국 시간)</p>
-</XFooter>
-</div>
-  </template>
 </template>

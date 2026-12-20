@@ -4,7 +4,7 @@
      <section> 껍데기(id·class·data-title·style)는 viewer-1208 래퍼 파일에 남겼다. -->
 <script setup>
 import { ref } from 'vue'
-import { Compass, Globe, Menu, Ellipsis, Folder, House, Image as ImageIcon, Play } from '@lucide/vue'
+import { Compass, Globe } from '@lucide/vue'
 import CommunityMeme from '~/components/CommunityMeme.vue'
 
 defineProps({
@@ -15,11 +15,10 @@ defineProps({
 const sidebarOpen = ref(true)
 
 // ── ta-22 (ta) ──
-const navOpen = ref(true)
 </script>
 
 <template>
-  <template v-if="device === 'pc'">
+  
   <XHeader device="pc" class="h-16 shrink-0 gap-2" style="white-space:nowrap">
     <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
     <nav class="flex items-center gap-1 text-(length:--x-text-xs)">
@@ -51,67 +50,5 @@ const navOpen = ref(true)
       <CommunityMeme device="pc" />
     </main>
   </div>
-  </template>
-  <template v-else-if="device === 'ta'">
-  <XHeader device="ta" class="shrink-0 gap-2 px-8" style="white-space:nowrap">
-    <a href="#screen-ta-03" class="contents" aria-label="Xconda 홈"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
-    <span class="flex-1" />
-    <XButton as="a" href="#screen-ta-02" variant="outline" class="h-10 shrink-0 bg-white/[0.03] text-(length:--x-text-sm)">로그인</XButton>
-    <details class="relative shrink-0">
-      <summary class="flex h-9 w-10 cursor-pointer list-none items-center justify-center rounded-md border border-(--x-border) bg-white/[0.03] text-(length:--x-text-base)"><Menu :size="16" /></summary>
-      <div class="absolute right-0 top-11 z-30 max-h-[560px] w-[340px] overflow-y-auto rounded-lg border border-(--x-border) bg-(--x-card) p-3 text-(length:--x-text-sm) shadow-xl">
-        <p class="px-2 py-1 text-(length:--x-text-xs) text-(--x-text-3)">스튜디오 ▾</p>
-        <a href="#screen-ta-06" class="contents"><p class="rounded-md px-2 py-1.5">작품 만들기</p></a>
-        <a href="#screen-ta-41" class="contents"><p class="rounded-md px-2 py-1.5">Flex Board</p></a>
-        <a href="#screen-ta-42" class="contents"><p class="rounded-md px-2 py-1.5">Blocking Board</p></a>
-        <a href="#screen-ta-09" class="contents"><p class="rounded-md px-2 py-1.5">Turn</p></a>
-        <p class="rounded-md px-2 py-1.5">이미지 ▾</p>
-        <p class="rounded-md px-2 py-1.5">영상 ▾</p>
-        <a href="#screen-ta-17" class="contents"><p class="rounded-md px-2 py-1.5">오디오</p></a>
-        <a href="#screen-ta-22" class="contents"><p class="rounded-md px-2 py-1.5">커뮤니티</p></a>
-        <div class="mt-2 grid grid-cols-2 gap-2">
-          <a href="#screen-ta-45" class="contents"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5 text-center">Workspace</span></a>
-          <a href="https://hub.xconda.ai" class="contents" target="_blank" rel="noopener"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5 text-center">Hub</span></a>
-          <a href="#screen-ta-20" class="contents"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5 text-center">요금</span></a>
-          <a href="#screen-ta-43" class="contents"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5 text-center">MCP</span></a>
-    <a href="#screen-ta-46" class="contents"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5 text-center">이용 신청</span></a>
-        </div>
-        <div class="mt-2 flex flex-wrap gap-2 text-(length:--x-text-xs)">
-          <a href="#screen-ta-18" class="contents"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5">프로젝트 <span>29</span></span></a>
-          <a href="https://hub.xconda.ai" class="contents" target="_blank" rel="noopener"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5">새 소식</span></a>
-          <a href="#screen-ta-20" class="contents"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5"><XCreditBadge /></span></a>
-          <a href="#screen-ta-05" class="contents"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5">J</span></a>
-          <a href="#screen-ta-04" class="contents"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5"><Compass :size="15" aria-hidden="true" class="shrink-0 mr-1" />페이지 네비게이션</span></a>
-          <a href="#screen-ta-22" class="contents"><span class="rounded-md border border-(--x-border) bg-white/[0.03] px-2 py-1.5"><Globe :size="15" aria-hidden="true" class="shrink-0 mr-1" />KO</span></a>
-        </div>
-        <div class="mt-2 flex justify-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><a href="https://www.xconda.ai/legal/terms" class="contents" target="_blank" rel="noopener"><span>이용약관</span></a><a href="https://www.xconda.ai/legal/privacy" class="contents" target="_blank" rel="noopener"><span>개인정보 처리방침</span></a></div>
-      </div>
-    </details>
-  </XHeader>
-  <XSideNav layout="strip" device="ta" />
-  <main class="min-h-0 min-w-0 flex-1 overflow-y-auto px-8 py-4">
-      <CommunityMeme device="ta" />
-    </main>
-  </template>
-  <template v-else-if="device === 'mo'">
-<div class="mx-auto flex min-h-[844px] w-[390px] max-w-full flex-col bg-(--x-bg)">
-<XHeader device="mo" class="gap-2 px-3.5 py-3">
-<XButton as="a" href="#mo-04" variant="outline" aria-label="메뉴 열기" class="h-11 w-11 shrink-0 bg-(--x-chip) px-3 text-(--x-text)"><Menu :size="15" /></XButton>
-<strong class="ml-1 whitespace-nowrap text-(length:--x-text-sm)">커뮤니티</strong>
-<span class="flex-1" />
-<a href="#mo-20" class="contents"><span class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><XCreditBadge /></span></a>
-<a href="#mo-05" class="contents"><span class="flex h-9 w-[34px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm)">J</span></a>
-</XHeader>
-<main class="px-4 pb-6 pt-4">
-      <CommunityMeme device="mo" />
-    </main>
-<nav class="mt-auto flex border-t border-(--x-border) bg-(--x-bg) px-0.5 pb-2 pt-2">
-<XButton as="a" href="#mo-06" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><House :size="12" /><span>스튜디오</span></XButton>
-<XButton as="a" href="#mo-10" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><ImageIcon :size="12" /><span>이미지</span></XButton>
-<XButton as="a" href="#mo-13" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Play :size="12" /><span>영상</span></XButton>
-<XButton as="a" href="#mo-18" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-text) hover:bg-transparent"><Folder :size="12" /><span>프로젝트</span></XButton>
-<XButton as="a" href="#mo-05" variant="ghost" class="h-auto flex-1 flex-col gap-0.5 whitespace-nowrap px-1 py-1 text-(length:--x-text-sm) font-medium text-(--x-brand) hover:bg-transparent hover:text-(--x-brand)"><Ellipsis :size="12" /><span>더보기</span></XButton>
-</nav>
-</div>
-  </template>
+
 </template>

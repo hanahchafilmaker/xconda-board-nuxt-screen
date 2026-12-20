@@ -10,7 +10,6 @@ import {
 import { toast } from 'vue-sonner'
 import McpTopBar from '~/components/McpTopBar.vue'
 import McpCopyField from '~/components/McpCopyField.vue'
-import McpBottomNav from '~/components/McpBottomNav.vue'
 import McpSidebar from '~/components/McpSidebar.vue'
 import ClaudeLogo from '~/components/ClaudeLogo.vue'
 import { CREDIT_BALANCE } from '~/data/wallet'
@@ -441,7 +440,6 @@ const connectSteps = [
       </div>
     </main>
     </div>
-    <McpBottomNav v-if="device === 'mo'" />
 
     <!-- 연결 해제 확인 모달 -->
     <XModal v-if="modalOpen" class="modal-backdrop" @close="closeModal">

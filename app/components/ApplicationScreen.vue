@@ -6,11 +6,7 @@ import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import { z } from 'zod'
-import {
-  ArrowLeft, Building2, Check, ChevronDown, CircleAlert, CircleCheck, ClipboardCheck,
-  Ellipsis, Folder, Globe, House, Image as ImageIcon, LoaderCircle, Mail, Phone, Play,
-  ShieldCheck, Sparkles, User, Users,
-} from '@lucide/vue'
+import { ArrowLeft, Building2, Check, ChevronDown, CircleAlert, CircleCheck, ClipboardCheck, Globe, LoaderCircle, Mail, Phone, ShieldCheck, Sparkles, User, Users } from '@lucide/vue'
 
 const props = defineProps<{ device: 'pc' | 'ta' | 'mo' }>()
 
@@ -661,23 +657,6 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
     </main>
 
     <!-- 모바일 하단 내비 -->
-    <nav v-if="isMo" class="flex shrink-0 border-t border-(--x-border) bg-(--x-bg) px-0.5 py-2" aria-label="하단 메뉴">
-      <a :href="href(3)" class="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-(--x-radius-md) px-1 text-(length:--x-text-xs) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)">
-        <House :size="16" aria-hidden="true" /><span>스튜디오</span>
-      </a>
-      <a :href="href(5)" class="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-(--x-radius-md) px-1 text-(length:--x-text-xs) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)">
-        <ImageIcon :size="16" aria-hidden="true" /><span>이미지</span>
-      </a>
-      <a :href="href(6)" class="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-(--x-radius-md) px-1 text-(length:--x-text-xs) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)">
-        <Play :size="16" aria-hidden="true" /><span>영상</span>
-      </a>
-      <a :href="href(11)" class="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-(--x-radius-md) px-1 text-(length:--x-text-xs) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)">
-        <Folder :size="16" aria-hidden="true" /><span>프로젝트</span>
-      </a>
-      <a :href="href(14)" class="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-(--x-radius-md) px-1 text-(length:--x-text-xs) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)">
-        <Ellipsis :size="16" aria-hidden="true" /><span>더보기</span>
-      </a>
-    </nav>
   </section>
 </template>
 

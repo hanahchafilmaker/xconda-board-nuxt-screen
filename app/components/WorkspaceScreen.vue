@@ -8,12 +8,7 @@
 <script setup>
 import { PRICING_PLANS } from '~/data/pricing'
 import { computed, nextTick, ref, useId, watch } from 'vue'
-import {
-  ArrowLeft, ArrowRight, Building2, Check, ChevronDown, CircleCheck, Clapperboard,
-  Clock, Crown, Ellipsis, Folder, Globe, FolderKanban, House, Image as ImageIcon, Info,
-  Link2, Lock, Mail, Pencil, RotateCcw, Search, Send, Sparkles,
-  Trash2, TriangleAlert, UserPlus, Users, Wallet, X,
-} from '@lucide/vue'
+import { ArrowLeft, ArrowRight, Building2, Check, ChevronDown, CircleCheck, Clock, Crown, Ellipsis, Folder, Globe, FolderKanban, Info, Lock, Mail, Search, Send, Sparkles, TriangleAlert, UserPlus, Users, Wallet, X } from '@lucide/vue'
 
 const props = defineProps({
   device: { type: String, default: 'pc' }, // pc | ta | mo
@@ -469,7 +464,6 @@ watch(previewRole, (value) => {
               <X :size="15" />
             </button>
           </div>
-
 
           <template v-if="group === 'daily'">
           <!-- 일상: 자리·구성원·초대·조직 잔액·프로젝트 예산 -->
@@ -1127,7 +1121,6 @@ watch(previewRole, (value) => {
 
           </details>
 
-
           <details class="ws-fold-card mt-4"><summary>조직 구독과 Enterprise</summary>
           <!-- 조직 구독 · 신청 -->
           <section class="ws-card mt-2" :aria-labelledby="id('apply-title')">
@@ -1152,23 +1145,6 @@ watch(previewRole, (value) => {
       </main>
 
       <!-- 모바일 하단 내비 -->
-      <nav v-if="isMo" aria-label="하단 메뉴" class="flex shrink-0 border-t border-(--x-border) bg-(--x-bg) px-0.5 py-2">
-        <a :href="hrefs.home" class="ws-bottom-link">
-          <House :size="18" aria-hidden="true" />스튜디오
-        </a>
-        <a :href="hrefs.image" class="ws-bottom-link">
-          <ImageIcon :size="18" aria-hidden="true" />이미지
-        </a>
-        <a :href="hrefs.video" class="ws-bottom-link">
-          <Clapperboard :size="18" aria-hidden="true" />영상
-        </a>
-        <a :href="hrefs.projects" class="ws-bottom-link">
-          <Folder :size="18" aria-hidden="true" />프로젝트
-        </a>
-        <a :href="hrefs.more" class="ws-bottom-link !text-(--x-brand)" aria-current="page">
-          <Ellipsis :size="18" aria-hidden="true" />더보기
-        </a>
-      </nav>
     </div>
   </section>
 </template>
