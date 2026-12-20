@@ -52,7 +52,11 @@ npm run preview    # 빌드 결과 미리보기
 - 업로드는 Cloudflare Pages Direct Upload 방식이다
   (예: `npx wrangler pages deploy .output/public --project-name <프로젝트명>`).
   실제 프로젝트명·계정은 운영 담당에게 확인할 것.
-- 이 레포의 CI(`.github/workflows/ci.yml`)는 검사만 하고 **배포하지 않는다.**
+- 이 레포의 CI(`.github/workflows/ci.yml`)는 검사만 하고 배포하지 않는다.
+- 배포는 `.github/workflows/deploy.yml`이 맡는다. `main`에 푸시(머지)되면
+  본체 + 카탈로그를 빌드해 Cloudflare Pages `xconda-ui-preview`에 올린다.
+  Actions 탭에서 수동 실행(workflow_dispatch)도 된다. 저장소 Secrets에
+  `CLOUDFLARE_API_TOKEN`(Pages: Edit 권한), `CLOUDFLARE_ACCOUNT_ID`가 필요하다.
 
 ## 검사 스크립트
 

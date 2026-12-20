@@ -1,0 +1,57 @@
+# main 머지 시 Cloudflare Pages(xconda-ui-preview)로 배포한다.
+# 본체(nuxt generate) + 컴포넌트 카탈로그(Storybook → /catalog/)를 함께 올린다.
+# 필요한 저장소 Secrets:
+#   CLOUDFLARE_API_TOKEN  — Cloudflare Pages: Edit 권한 토큰
+#   CLOUDFLARE_ACCOUNT_ID — Cloudflare 계정 ID
+name: Deploy
+
+"on":
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            catalog/package-lock.json
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 정적 생성 (nuxt generate)
+        run: npm run generate
+
+      - name: 카탈로그 빌드 (Storybook)
+        run: |
+          npm ci --prefix catalog
+          npm run build-storybook --prefix catalog
+          rm -rf .output/public/catalog
+          cp -r catalog/storybook-static .output/public/catalog
+
+      - name: Cloudflare Pages 배포
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          npx --yes wrangler@4 pages deploy .output/public
+          --project-name xconda-ui-preview
+          --branch main
+          --commit-hash "$GITHUB_SHA"
+          --commit-dirty=true
