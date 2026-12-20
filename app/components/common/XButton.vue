@@ -9,7 +9,7 @@ const props = withDefaults(defineProps<{
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'default' | 'outline' | 'destructive' | 'link'
   size?: 'default' | 'sm' | 'lg' | 'icon' | 'icon-sm' | 'icon-lg'
   as?: string
-  class?: string
+  class?: string | string[]
 }>(), { variant: 'primary', size: 'default', as: 'button' })
 
 const mapped = computed(() => ({
@@ -17,7 +17,7 @@ const mapped = computed(() => ({
   secondary: 'outline', outline: 'outline',
   ghost: 'ghost', link: 'link',
   danger: 'destructive', destructive: 'destructive',
-}[props.variant]))
+} as const)[props.variant])
 // 서비스 셸(service-shell.css)과 토큰 파일이 이미 쓰는 클래스명(x-btn-primary 등)에 맞춘다.
 const variantClass = computed(() => ({
   primary: 'x-btn-primary', default: 'x-btn-primary',

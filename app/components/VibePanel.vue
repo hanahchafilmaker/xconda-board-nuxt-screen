@@ -963,7 +963,7 @@ function startWinDrag(w: FloatWin, e: PointerEvent) {
   window.addEventListener('pointerup', up)
 }
 // 최신 대화로 바로 스크롤 (Cha 2026-12-19): 새 메시지가 오면 창 본문을 맨 아래로.
-function scrollFloatToBottom(id: string) {
+function scrollFloatToBottom(id: FloatWin['id']) {
   nextTick(() => {
     const el = document.querySelector(`.vibe-float-body[data-win-id="${id}"]`)
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion.value ? 'auto' : 'smooth' })

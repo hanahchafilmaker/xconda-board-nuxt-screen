@@ -51,7 +51,9 @@ const HOLD = 900
 const TYPE_MS = 22
 
 const idx = ref(0)
-const typed = ref(DATA[0].prompt)
+// 인덱스는 항상 mod()로 0..DATA.length-1 범위 — 범위 밖 접근이 없어 단언한다
+const itemAt = (i: number): Item => DATA[i]!
+const typed = ref(itemAt(0).prompt)
 const sendPress = ref(false)
 const pulseKey = ref(0)
 const loading = ref(false)
@@ -69,12 +71,12 @@ let phase: 'hold' | 'move' = 'hold'
 
 const features = computed(() => {
   const out = []
-  for (let k = -2; k <= 6; k++) out.push({ k, i: mod(idx.value + k - 2), d: DATA[mod(idx.value + k - 2)] })
+  for (let k = -2; k <= 6; k++) out.push({ k, i: mod(idx.value + k - 2), d: itemAt(mod(idx.value + k - 2)) })
   return out
 })
 const ROW_TOP: Record<number, number> = { '-3': -40, '-2': 40, '-1': 120, 1: 410, 2: 490, 3: 570 }
-const rows = computed(() => [-3, -2, -1, 1, 2, 3].map(o => ({ o, i: mod(idx.value + o), d: DATA[mod(idx.value + o)] })))
-const current = computed(() => DATA[idx.value])
+const rows = computed(() => [-3, -2, -1, 1, 2, 3].map(o => ({ o, i: mod(idx.value + o), d: itemAt(mod(idx.value + o)) })))
+const current = computed(() => itemAt(idx.value))
 
 function wait(ms: number, t: number) {
   return new Promise<void>((res, rej) => setTimeout(() => (t === token ? res() : rej(new Error('cancel'))), ms))
@@ -112,7 +114,7 @@ async function goTo(target: number, delta: number) {
     idx.value = target
     typed.value = ''
     await wait(60, t)
-    for (const ch of DATA[idx.value].prompt) { typed.value += ch; await wait(TYPE_MS, t) }
+    for (const ch of itemAt(idx.value).prompt) { typed.value += ch; await wait(TYPE_MS, t) }
     await wait(80, t)
     sendPress.value = true
     pulseKey.value++

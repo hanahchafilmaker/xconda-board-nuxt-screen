@@ -736,9 +736,9 @@ function mergeSidebarCategories(screen: HTMLElement) {
     const children = [...container.children] as HTMLElement[]
     const heads = children.filter(el => sidebarCategoryKey(el))
     if (!heads.length) return
-    const prefix = (links[0].getAttribute('href') || '').match(/^#(?:screen-ta-|screen-|mo-)/)?.[0]
+    const prefix = (links[0]!.getAttribute('href') || '').match(/^#(?:screen-ta-|screen-|mo-)/)?.[0]
       || (device.value === 'ta' ? '#screen-ta-' : device.value === 'mo' ? '#mo-' : '#screen-')
-    const headTpl = heads[0]
+    const headTpl = heads[0]! // heads.length 확인 후
     const toolTpl = children.find(el => isSidebarTool(el) && el.tagName === 'A')
       || children.find(el => isSidebarTool(el))
     const projectCount = children
@@ -1256,7 +1256,7 @@ function setupSidebar(screen: HTMLElement) {
           more.textContent = open ? '닫기 ▴' : '더보기 ▾'
           extras.forEach((el) => { el.hidden = !open; el.dataset.moreOpen = open ? '1' : '' })
         })
-        tools[tools.length - 1].after(more)
+        tools[tools.length - 1]!.after(more)
       }
       tools = []
     }
@@ -1286,9 +1286,10 @@ function setupToolLayout(screen: HTMLElement) {
   if (!TOOL_TITLE.test(title)) return
   if (screen.querySelector('.service-project-area')) return
   // 결과(생성 기록)와 작업 패널(모델·프롬프트)이 나란히 있는 컨테이너 찾기
-  let layout: HTMLElement | null = null
-  let panel: HTMLElement | null = null
-  let results: HTMLElement | null = null
+  // forEach 콜백 안에서 대입하므로 TS가 null로 좁히지 않게 단언으로 선언한다
+  let layout = null as HTMLElement | null
+  let panel = null as HTMLElement | null
+  let results = null as HTMLElement | null
   screen.querySelectorAll<HTMLElement>('div').forEach((div) => {
     if (layout || div.children.length < 2) return
     const kids = [...div.children] as HTMLElement[]
@@ -1317,7 +1318,7 @@ function setupToolLayout(screen: HTMLElement) {
         const t = (el.textContent || '').trim()
         if (/^(모델|Seedance|Seedream|GPT Image|FLUX)/.test(t)) return false
         return /참조 이미지|레퍼런스 입력|라이브러리에서 가져오기|@Image\d+/.test(t)
-          && !/프롬프트/.test(t.split('참조')[0].slice(-30))
+          && !/프롬프트/.test(t.split('참조')[0]!.slice(-30))
       }
       ;[...panel.children].forEach((child) => {
         const el = child as HTMLElement
@@ -1632,7 +1633,7 @@ function tryWrapFooterTail(screen: HTMLElement, container: HTMLElement): boolean
 // 남은 UIUX 화면 (Cha 2026-12-16): 공유·프로젝트 상세·Workspace 하위·결과 저장/공유를
 // 공통 전체 화면 패널 한 곳에서 만든다. 화면 파일마다 만들지 않는다.
 type UiuxKind = 'share' | 'project' | 'workspace' | 'result-save' | 'image-tools' | 'personal-wallet'
-const UIUX_TABS: Record<string, { title: string, desc: string, tabs: [string, string][] }> = {
+const UIUX_TABS: Record<UiuxKind, { title: string, desc: string, tabs: [string, string][] }> = {
   share: { title: '공유', desc: '링크를 받은 사람만 볼 수 있어요. 공유 상태는 언제든 바꿀 수 있어요.', tabs: [
     ['링크 공유', '<p class="service-uiux-line">공유 상태 <strong>링크 있는 사람만</strong></p><div class="service-uiux-row"><input readonly value="https://www.xconda.ai/share/division0-cut1"><button type="button" class="service-uiux-btn" data-uiux-copy>링크 복사</button></div><div class="service-uiux-chips"><button type="button" class="is-on">링크 있는 사람만</button><button type="button">비공개</button><button type="button">커뮤니티 공개</button></div>'],
     ['프로젝트에 공유', '<p class="service-uiux-line">팀 공유 결과는 프로젝트 출력물에 저장돼요.</p><div class="service-uiux-list"><button type="button">연3 가족 SUV 광고 · 조직 프로젝트</button><button type="button">개인 프로젝트</button></div>'],
@@ -1671,7 +1672,7 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
     <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
     <h2>${spec.title}</h2><p class="service-shell-screen-desc">${spec.desc}</p>
     ${spec.tabs.length > 1 ? `<div class="service-uiux-tabs" role="tablist">${spec.tabs.map(([label], i) => `<button type="button" role="tab" aria-selected="${i === tab}" class="${i === tab ? 'is-on' : ''}" data-uiux-tab="${i}">${label}</button>`).join('')}</div>` : ''}
-    <div class="service-uiux-body">${spec.tabs[tab][1]}</div></div>`
+    <div class="service-uiux-body">${spec.tabs[tab]?.[1] ?? ''}</div></div>`
   // 인증하기는 개인 지갑 화면에만, 인증 완료 후에는 숨긴다 (Cha 2026-12-19)
   const verifySlot = el.querySelector('[data-verify-slot]')
   if (verifySlot) {
@@ -1685,7 +1686,7 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
   }
   const toolsHost = el.querySelector('[data-uiux-tools]')
   if (toolsHost) {
-    ;[['얼굴 바꾸기','face-swap'],['표정 변환','expression'],['의상 바꾸기','cloth-swap'],['이미지 업스케일','upscale'],['색보정','cine-grade'],['이미지 블렌드','background-blend'],['자동 앵글','auto-angle'],['스핀 앵글','spin-angle'],['화살표 시점','arw-view']].forEach(([label, key]) => {
+    ;([['얼굴 바꾸기','face-swap'],['표정 변환','expression'],['의상 바꾸기','cloth-swap'],['이미지 업스케일','upscale'],['색보정','cine-grade'],['이미지 블렌드','background-blend'],['자동 앵글','auto-angle'],['스핀 앵글','spin-angle'],['화살표 시점','arw-view']] as [string, string][]).forEach(([label, key]) => {
       const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<strong>${label}</strong>`
       b.addEventListener('click', () => { el.remove(); openStudioTool(screen, key, label) })
       toolsHost.appendChild(b)
