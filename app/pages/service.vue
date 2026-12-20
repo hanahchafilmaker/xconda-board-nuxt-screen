@@ -1652,8 +1652,8 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
     let verified = false
     try { verified = localStorage.getItem('xconda-verified') === '1' } catch { /* 무시 */ }
     verifySlot.innerHTML = verified
-      ? '<p class="service-uiux-note">인증 완료 · 웰컴 500 크레딧이 지급됐어요.</p>'
-      : '<p class="service-uiux-note">신규 회원은 이메일 또는 휴대폰 Verify 인증 후 웰컴 500 크레딧이 자동 지급돼요.</p><button type="button" class="service-uiux-btn" data-uiux-verify>인증하기</button>'
+      ? '<p class="service-uiux-note">인증 완료 · 이용 제한이 풀렸어요.</p>'
+      : '<p class="service-uiux-note">신규 가입 인증 보상(500 크레딧)은 2026년 11월 29일부터 일시 중단됐어요. 재개되면 따로 알려 드려요.</p><button type="button" class="service-uiux-btn" data-uiux-verify>인증하기</button>'
   }
   const toolsHost = el.querySelector('[data-uiux-tools]')
   if (toolsHost) {

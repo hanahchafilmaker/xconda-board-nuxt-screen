@@ -17,7 +17,7 @@ defineProps({
         <div class="min-w-0 flex-1">
           <h1 class="text-(length:--x-text-xl) font-semibold">Turn</h1>
           <p class="mt-0 max-w-[720px] text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">사진 1장(방향별 최대 4장)으로 360° 공간을 만들고, 원하는 시점을 프레임으로 저장합니다.</p>
-          <FreeToolNotice />
+          <p class="mb-0 mt-3 inline-flex rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">Turn 공간 만들기는 크레딧이 차감돼요 · 작업 1건 예상 90~156 크레딧 (모델에 따라 다름)</p>
         </div>
       </div>
       <div class="mt-0 flex h-[46px] flex-wrap items-center gap-2 pt-4 text-(length:--x-text-xs)">
@@ -39,7 +39,7 @@ defineProps({
             <div class="pt-4"><p class="text-(length:--x-text-xs)">또는 글로 설명</p><p class="mt-2 min-h-[90px] rounded-md border border-(--x-border) bg-[rgba(255,255,255,0.03)] px-3 py-2 text-(length:--x-text-xs)">현대식 2층 주택 앞마당과 차고, 맑은 여름 아침</p></div>
             <div class="flex items-center gap-2.5 pt-3"><p class="shrink-0 whitespace-nowrap text-(length:--x-text-xs)">저장 위치</p><p class="min-w-0 flex-1 text-(length:--x-text-xs) leading-snug text-(--x-text-3)">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
             <div class="mt-auto pt-3.5">
-              <XButton as="a" href="#screen-35" variant="outline" class="h-10 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 만들기<span class="text-(length:--x-text-xs) font-normal text-black/70">크레딧 확인 중</span></XButton>
+              <XButton as="a" href="#screen-35" variant="outline" class="h-10 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 만들기<span class="text-(length:--x-text-xs) font-medium text-(--x-text-3)">✦90~156</span></XButton>
             </div>
           </CardContent>
         </XCard>

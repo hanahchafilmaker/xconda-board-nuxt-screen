@@ -1562,6 +1562,9 @@ main .service-studio-modes { padding:8px 0; border-bottom: 0; background: transp
 .service-tool-layout:has(> .service-tool-refcol) > .service-tool-refcol { grid-column: 1; }
 .service-tool-layout:has(> .service-tool-refcol) > .service-tool-panel { grid-column: 2; }
 .service-tool-layout:has(> .service-tool-refcol) > .service-tool-results { grid-column: 3; width: auto !important; max-width: 100%; }
+/* 3열 그리드에 남은 구분선(w-[10px]) 등이 가운데 칸을 차지해 패널이 아래 줄로 밀리던 문제 (2026-12-20 전체 검수) */
+.service-tool-layout:has(> .service-tool-refcol) > :is(.service-tool-refcol, .service-tool-panel, .service-tool-results) { grid-row: 1; }
+.service-tool-layout:has(> .service-tool-refcol) > :not(.service-tool-refcol, .service-tool-panel, .service-tool-results) { display: none; }
 /* 결과 열 안의 고정폭 자리표시(482px 등)가 열 밖으로 나가지 않게 */
 .service-tool-results [style*="width:482px"], .service-tool-results [class*="w-[482px]"] { max-width: 100%; }
 
