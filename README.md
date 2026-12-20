@@ -63,6 +63,7 @@ npm run preview    # 빌드 결과 미리보기
 새 화면을 만들거나 고치기 전에 읽는다. 이 문서대로 쓰면 디자인 검수 없이 같은 모양이 나온다.
 
 - [doc/ui-typography-guide.md](doc/ui-typography-guide.md) — 텍스트 위계(눈썹·제목·부제·본문). `<h1>`은 lint가 강제
+- [`doc/ui-layout-guide.md`](doc/ui-layout-guide.md) — 화면 위치 기준(제목 위치·틀 폭·여백). `npm run check:layout`으로 검사
 - [doc/ui-button-card-guide.md](doc/ui-button-card-guide.md) — 버튼·카드
 - [doc/ui-notice.md](doc/ui-notice.md) — 안내문
 

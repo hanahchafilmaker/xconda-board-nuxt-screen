@@ -63,7 +63,8 @@
     "lint": "node scripts/check.mjs",
     "preview": "nuxt preview",
     "test": "node --test \"tests/*.test.mjs\"",
-    "typecheck": "node scripts/typecheck.mjs"
+    "typecheck": "node scripts/typecheck.mjs",
+    "check:layout": "node scripts/check-layout.mjs"
   },
   "type": "module",
   "version": "0.1.0"

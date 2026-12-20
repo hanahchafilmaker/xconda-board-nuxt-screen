@@ -82,16 +82,18 @@ function onFaqClick(e) {
     <XButton variant="ghost" class="mt-auto h-9 w-full shrink-0 justify-start px-3 text-(length:--x-text-sm) font-medium text-(--x-text)" @click="sidebarCollapsed = !sidebarCollapsed">« 메뉴 접기</XButton>
   </aside>
   <button v-show="sidebarCollapsed" @click="sidebarCollapsed = false" aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-(length:--x-text-sm) text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
-  <div class="min-w-0 flex-1 overflow-y-auto x-page-pc pt-10 pb-16">
-    <div class="flex flex-col gap-4">
-      <div class="flex flex-wrap items-center gap-2"><p class="x-eyebrow shrink-0">요금제</p></div>
-      <div class="flex flex-wrap items-center gap-2"><h1 class="x-h1">모든 기능을 하나의 구독으로</h1></div>
+  <div class="min-w-0 flex-1 overflow-y-auto">
+    <div class="x-page flex flex-col gap-4">
+      <div class="x-page-head mb-4!"><!-- flex gap 16 + 16 = 머리말→본문 32 -->
+        <p class="x-eyebrow">요금제</p>
+        <h1 class="x-h1">모든 기능을 하나의 구독으로</h1>
+        <p class="x-subtitle max-w-[720px]">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
+      </div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="planTab = 'sub'" :class="{ 'toggle-active': planTab === 'sub' }">구독</XButton>
         <XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="planTab = 'pack'" :class="{ 'toggle-active': planTab === 'pack' }">크레딧 팩</XButton>
         <XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="planTab = 'org'" :class="{ 'toggle-active': planTab === 'org' }">조직 요금제</XButton>
       </div>
-      <p class="x-subtitle w-full max-w-[720px]">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="billing = 'monthly'" :class="{ 'toggle-active': billing === 'monthly' }">월간 결제</XButton>
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="billing = 'yearly'" :class="{ 'toggle-active': billing === 'yearly' }">연간 결제</XButton>
@@ -211,14 +213,14 @@ function onFaqClick(e) {
       <a href="#screen-12" class="contents"><div class="rounded-md px-2.5 py-1.5">전체 도구 보기</div></a>
       <div class="cursor-pointer rounded-md px-2.5 py-1.5 text-(length:--x-text-xs)" @click="sidebarOpen = false">« 메뉴 접기</div>
     </aside>
-    <main class="min-w-0 flex-1 px-14 pt-6 pb-5">
-      <div class="flex items-start justify-between gap-4">
-        <div>
+    <main class="x-page min-w-0 flex-1">
+      <div class="mb-8 flex items-end justify-between gap-4">
+        <div class="x-page-head mb-0!">
           <p class="x-eyebrow">요금제</p>
-          <h1 class="x-h1 mt-1">모든 기능을 하나의 구독으로</h1>
-          <p class="x-subtitle mt-1">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
+          <h1 class="x-h1">모든 기능을 하나의 구독으로</h1>
+          <p class="x-subtitle">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
         </div>
-        <div class="flex shrink-0 items-center pt-12 text-(length:--x-text-sm)">
+        <div class="flex shrink-0 items-center text-(length:--x-text-sm)">
           <div class="flex h-[40px] w-[139px] items-center gap-0.5 rounded-full border border-(--x-border) bg-white/[0.03] p-1">
             <span class="flex h-9 w-[52px] cursor-pointer items-center justify-center rounded-full" :class="planTab === 'sub' ? 'bg-white/[0.08] font-medium' : 'text-(--x-text-3)'" @click="planTab = 'sub'">구독</span>
             <span class="flex h-9 w-[79px] cursor-pointer items-center justify-center rounded-full" :class="planTab === 'pack' ? 'bg-white/[0.08] font-medium' : 'text-(--x-text-3)'" @click="planTab = 'pack'">크레딧 팩</span>
@@ -477,11 +479,13 @@ function onFaqClick(e) {
     <XButton as="a" href="#screen-37" variant="ghost" class="h-9 font-medium text-(--x-text) hover:bg-white/[0.06] w-full justify-start text-(length:--x-text-sm) border">« 메뉴 접기</XButton>
     </div>
   </aside>
-<main class="min-w-0 flex-1 px-14 pb-10 pt-6">
-      <p class="x-eyebrow">요금제</p>
-      <h1 class="x-h1 mt-2">모든 기능을 하나의 구독으로</h1>
-      <p class="x-subtitle mt-2">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
-      <div class="mt-8 flex items-center gap-2">
+<main class="x-page min-w-0 flex-1">
+      <div class="x-page-head">
+        <p class="x-eyebrow">요금제</p>
+        <h1 class="x-h1">모든 기능을 하나의 구독으로</h1>
+        <p class="x-subtitle">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
+      </div>
+      <div class="flex items-center gap-2">
         <XButton variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="planTab === 'sub' ? 'border-(--x-brand) bg-white/[0.06]' : ''" @click="planTab = 'sub'">구독</XButton>
         <XButton variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="planTab === 'pack' ? 'border-(--x-brand) bg-white/[0.06]' : ''" @click="planTab = 'pack'">크레딧 팩</XButton>
       </div>

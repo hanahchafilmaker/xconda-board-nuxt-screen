@@ -88,13 +88,13 @@ const statusTone = (v: string | number) => {
         </div>
       </nav>
 
-      <main class="admin-main">
+      <main class="admin-main x-page-side">
         <!-- 머리말: 눈썹 · 제목 · 부제 (모든 패널 공통) -->
         <div class="admin-head">
-          <div class="min-w-0">
-            <p class="x-eyebrow m-0">{{ groupOf(active) }}</p>
-            <h1 class="x-h1 m-0 mt-2">{{ head.title }}</h1>
-            <p class="x-subtitle m-0 mt-2">{{ head.subtitle }}</p>
+          <div class="x-page-head mb-0! min-w-0"><!-- 머리말→본문 32는 admin-main gap -->
+            <p class="x-eyebrow">{{ groupOf(active) }}</p>
+            <h1 class="x-h1">{{ head.title }}</h1>
+            <p class="x-subtitle">{{ head.subtitle }}</p>
           </div>
           <div class="admin-head-badges">
             <span class="x-badge admin-mock-badge">목업 데이터</span>
@@ -384,7 +384,7 @@ const statusTone = (v: string | number) => {
 .admin-nav-item.is-on { background: color-mix(in srgb, var(--x-brand) 14%, transparent); color: var(--x-brand); font-weight: 700; }
 .admin-nav-item:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
 
-.admin-main { flex: 1; min-width: 0; padding: var(--x-space-32) var(--x-space-40) var(--x-space-64); display: flex; flex-direction: column; gap: var(--x-space-32); }
+.admin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--x-space-32); }
 .admin-head-badges { display: flex; flex-wrap: wrap; gap: var(--x-space-8); }
 .admin-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--x-space-16); }
 .admin-env { flex-shrink: 0; padding: var(--x-space-4) var(--x-space-10); border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-pill); color: var(--x-text-2); }
@@ -427,7 +427,6 @@ const statusTone = (v: string | number) => {
 .admin-warn-list { margin: var(--x-space-8) 0 0; padding-left: var(--x-space-20); line-height: 1.7; }
 
 @media (max-width: 1023px) {
-  .admin-main { padding: var(--x-space-24) var(--x-space-20) var(--x-space-48); }
 }
 @media (max-width: 767px) {
   .admin-body { flex-direction: column; }
@@ -436,7 +435,6 @@ const statusTone = (v: string | number) => {
   .admin-nav-label { display: none; }
   .admin-nav-item { white-space: nowrap; flex-shrink: 0; }
   .admin-nav-group { width: max-content; max-width: none; }
-  .admin-main { padding: var(--x-space-20) var(--x-space-16) var(--x-space-48); }
   .admin-head { flex-direction: column; }
   .admin-search, .admin-date { width: 100%; }
 }

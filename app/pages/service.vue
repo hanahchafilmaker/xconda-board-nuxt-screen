@@ -1719,8 +1719,11 @@ function uiuxActionBar(screen: HTMLElement, items: [string, UiuxKind, number?][]
   })
   const main = screen.querySelector('main') || screen
   if (place === 'top') {
+    // 화면 머리말(.x-page-head) 아래에 둔다 — 제목 위치가 화면마다 같게 (2026-12-20)
+    const pageHead = screen.querySelector('.x-page-head')
     const header = screen.querySelector('.service-common-header, header')
-    if (header && main.contains(header)) header.after(bar); else main.prepend(bar)
+    if (pageHead) pageHead.after(bar)
+    else if (header && main.contains(header)) header.after(bar); else main.prepend(bar)
     return
   }
   bar.classList.add('is-result')
@@ -1861,8 +1864,11 @@ function ensureOrgBillingNotice(screen: HTMLElement) {
   const banner = document.createElement('p')
   banner.className = 'service-org-billing-notice'
   banner.textContent = '조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요.'
+  // 화면 머리말 아래에 둔다 — 제목 위치는 모든 화면이 같다 (doc/ui-layout-guide.md)
+  const pageHead = screen.querySelector('.x-page-head')
   const hdr = screen.querySelector('header')
-  if (hdr) hdr.after(banner); else main.prepend(banner)
+  if (pageHead) pageHead.after(banner)
+  else if (hdr) hdr.after(banner); else main.prepend(banner)
   screen.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
     const label = normalizeKey(el.textContent || '')
     if (/조직.*(결제|구독|시작하기)/.test(label)) {
@@ -1878,7 +1884,7 @@ function ensureDeductionLine(screen: HTMLElement) {
   // 도구 패널 안에는 같은 안내(.service-op-quote)가 이미 있어 중복으로 넣지 않는다.
   screen.querySelectorAll('.service-op-tool .service-deduction-line').forEach(el => el.remove())
   if (screen.querySelector('.service-deduction-line')) return
-  if ([18, 19, 22, 47].includes(screenN.value)) return // 프로젝트 탭(생성 기록)에 붙으면 탭이 눌린다. 47 어드민은 '생성 오류 알림' 메뉴가 생성 버튼으로 오인된다
+  if ([18, 19, 22, 31, 32, 33, 47].includes(screenN.value)) return // 프로젝트(18·19·31~33)의 '생성 기록' 탭에 붙으면 탭이 눌린다. 47 어드민은 '생성 오류 알림' 메뉴가 생성 버튼으로 오인된다
   const btn = [...screen.querySelectorAll<HTMLElement>('a, button')]
     .find(el => !el.closest('.x-scrim, .service-op-tool') && el.getAttribute('role') !== 'tab' && /^(생성|영상 만들기|장면 만들기)/.test(normalizeKey(el.textContent || '')))
   if (!btn || !btn.parentElement) return

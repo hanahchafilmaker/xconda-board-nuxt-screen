@@ -32,10 +32,14 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
 
     <main class="flex min-w-0 flex-1 flex-col">
       <!-- ── 상태 1: 프로젝트 목록 ── -->
-      <div v-if="screen === 'list'" class="min-h-0 flex-1 overflow-y-auto px-8 py-6">
-        <h1 class="x-h1 m-0">Flex Board</h1>
-        <p class="x-subtitle m-0 mt-1.5">Seedance 2.5에 최적화된 AI 스토리보드 툴이에요. 시나리오를 CUT으로 나누고, 컷마다 그림·대사·효과음을 다듬어요.</p>
-        <div class="mt-3 flex flex-wrap gap-2 text-(length:--x-text-xs) leading-snug">
+      <div v-if="screen === 'list'" class="min-h-0 flex-1 overflow-y-auto">
+       <div class="x-page">
+        <div class="x-page-head mb-4!">
+          <p class="x-eyebrow">스튜디오 / Flex Board</p>
+          <h1 class="x-h1">Flex Board</h1>
+          <p class="x-subtitle">Seedance 2.5에 최적화된 AI 스토리보드 툴이에요. 시나리오를 CUT으로 나누고, 컷마다 그림·대사·효과음을 다듬어요.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-(length:--x-text-xs) leading-snug">
           <p class="m-0 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-2.5 py-2 text-(--x-text-2)">AI 처음 실행 ✦ 100 · 수정해 다시 실행할 때마다 ✦ 50 · 쓰지 않으면 0크레딧 · 새 그림은 장당 8~14cr 별도 · 손편집 무료예요.</p>
         </div>
         <div class="mt-5 flex flex-wrap items-center gap-2">
@@ -71,6 +75,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
     <span class="px-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ projectPage }} / {{ totalPages }}</span>
     <button type="button" data-act="page-next" :disabled="projectPage >= totalPages" aria-label="다음 페이지" class="flex h-9 w-9 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40">›</button>
   </nav>
+       </div>
       </div>
 
       <!-- ── 상태 2: 워크스페이스(편집) ── -->

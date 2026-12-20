@@ -102,12 +102,14 @@ function moOpenLang() {
       <XButton variant="ghost" class="h-9 px-3 justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text-3)" @click="pcSidebarOpen = false">« 메뉴 접기</XButton>
     </aside>
 
-    <main class="min-w-0 flex-1 px-14 py-6">
-      <div class="flex items-center gap-4">
-        <h1 class="x-h1">무엇을 만들까요?</h1>
-        <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+    <main class="x-page min-w-0 flex-1">
+      <div class="x-page-head">
+        <div class="flex items-center gap-4">
+          <h1 class="x-h1">무엇을 만들까요?</h1>
+          <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+        </div>
+        <p class="x-subtitle">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
       </div>
-      <p class="mt-0 text-(length:--x-text-xs) text-(--x-text-3)">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
 
       <div class="mt-0 grid grid-cols-3 gap-4">
         <a href="#screen-41" class="contents"><XCard class="gap-0 py-0">

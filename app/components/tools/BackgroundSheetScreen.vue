@@ -8,14 +8,16 @@ defineProps({
 </script>
 
 <template>
-    <main class="x-responsive-tool mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8">
-      <p class="text-(length:--x-text-xs) text-(--x-text-3)">스튜디오 / 이미지 생성 / 배경 시트</p>
-      <div class="mt-0 flex items-center gap-2 pt-2">
+    <main class="x-responsive-tool x-page">
+      <div class="x-page-head">
+        <p class="x-eyebrow">스튜디오 / 이미지 생성 / 배경 시트</p>
+        <div class="flex items-center gap-2">
         <h1 class="x-h1">배경 시트</h1>
         <span class="rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-black">차기</span>
+        </div>
+        <p class="x-subtitle max-w-[720px]">공간 사진과 위에서 본 배치로 여러 방향이 한 장에 담긴 배경 시트를 만들어요. 만든 시트는 프로젝트 배경으로 저장돼요.</p>
       </div>
-      <p class="mt-0 max-w-[720px] text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">공간 사진과 위에서 본 배치로 여러 방향이 한 장에 담긴 배경 시트를 만들어요. 만든 시트는 프로젝트 배경으로 저장돼요.</p>
-      <div class="mt-4 flex flex-col gap-4 lg:flex-row">
+      <div class="flex flex-col gap-4 lg:flex-row">
       <XCard class="gap-0 py-0 w-full shrink-0 lg:w-[300px]">
         <CardContent class="space-y-0 px-5 pt-5 pb-4">
           <p class="text-(length:--x-text-xs)">사진 넣기</p>

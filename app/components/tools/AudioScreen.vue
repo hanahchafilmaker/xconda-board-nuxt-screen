@@ -32,14 +32,14 @@ const kinds = [
 </script>
 
 <template>
-  <main class="x-responsive-tool mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8">
-    <p class="text-xs text-(--x-text-3)">오디오</p>
-    <h2 class="mt-2 text-(length:--x-text-2xl) font-bold leading-tight tracking-[-0.02em]">오디오</h2>
-    <p class="mt-2 max-w-[720px] text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">
-      음성·효과음·음악은 기존 SeedAudio에서 만들어요. 립싱크는 영상 › 다듬기에 있어요.
-    </p>
+  <main class="x-responsive-tool x-page">
+    <div class="x-page-head">
+      <p class="x-eyebrow">스튜디오 / 오디오</p>
+      <h1 class="x-h1">오디오</h1>
+      <p class="x-subtitle max-w-[720px]">음성·효과음·음악은 기존 SeedAudio에서 만들어요. 립싱크는 영상 › 다듬기에 있어요.</p>
+    </div>
 
-    <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
       <section aria-label="오디오 만들기" class="min-w-0">
         <SegmentControl v-model="audioKind" aria-label="오디오 종류" :options="audioKindOptions" />
         <p class="mb-2 mt-6 text-sm font-bold">읽을 글</p>

@@ -8,18 +8,16 @@ defineProps({
 </script>
 
 <template>
-    <main class="x-responsive-tool mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-4">
-        <p class="text-(length:--x-text-xs) text-(--x-text-3)">스튜디오 / 이미지 생성 / Turn</p>
-        <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
-      </div>
-      <div class="mt-0 flex items-center gap-3 pt-2">
-        <div class="min-w-0 flex-1">
+    <main class="x-responsive-tool x-page">
+      <div class="x-page-head">
+        <p class="x-eyebrow">스튜디오 / 이미지 생성 / Turn</p>
+        <div class="flex items-center gap-4">
           <h1 class="x-h1">Turn</h1>
-          <p class="x-subtitle mt-0 max-w-[720px]">사진 1장(방향별 최대 4장)으로 360° 공간을 만들고, 원하는 시점을 프레임으로 저장합니다.</p>
-          <p class="mb-0 mt-3 inline-flex rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">Turn 공간 만들기는 크레딧이 차감돼요 · 작업 1건 예상 90~156 크레딧 (모델에 따라 다름)</p>
+          <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
         </div>
+        <p class="x-subtitle max-w-[720px]">사진 1장(방향별 최대 4장)으로 360° 공간을 만들고, 원하는 시점을 프레임으로 저장합니다.</p>
       </div>
+          <p class="mb-0 mt-0 inline-flex rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">Turn 공간 만들기는 크레딧이 차감돼요 · 작업 1건 예상 90~156 크레딧 (모델에 따라 다름)</p>
       <div class="mt-0 flex h-[46px] flex-wrap items-center gap-2 pt-4 text-(length:--x-text-xs)">
         <span class="font-medium">사용법</span><span class="flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-black"><Check :size="11" /></span><span>레퍼런스</span><span class="flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-black"><Check :size="11" /></span><span>360° 만들기</span><span class="flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-black"><Check :size="11" /></span>
         <span class="flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-(length:--x-text-xs) font-bold text-black">3</span><span>시점 고르기</span>
