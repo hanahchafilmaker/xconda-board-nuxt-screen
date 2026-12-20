@@ -1931,3 +1931,16 @@ body:has(.generic-menu) .service-ai-fab {
 /* 셸이 머리말 아래에 넣는 요소는 틀의 왼쪽 선에 맞춘다 (doc/ui-layout-guide.md, 2026-12-20) */
 .x-page-head + .service-org-billing-notice { margin: 0 0 16px; }
 .x-page-head + .service-uiux-bar-actions { padding: 0 0 16px !important; }
+/* F5: 모달(결제 확인 등)이 열려 있으면 플로팅 버튼을 숨긴다 — 모달 위에는 다른 요소 없음 */
+.service:has(.x-modal-scrim:not([style*="display: none"])) .service-ai-fab { display: none; }
+/* F7: 프로젝트 화면 ⋯ 더보기 메뉴 (새 프로젝트·상세·공유) */
+.service-uiux-more { position: relative; flex: 0 0 auto; }
+.service-uiux-more-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--x-radius-lg, 12px); border: 1px solid var(--x-border); background: var(--x-elevated); color: var(--x-text); font-size: 18px; font-weight: 700; cursor: pointer; }
+.service-uiux-more-btn:hover { background: var(--x-hover); }
+.service-uiux-more-btn:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
+.service-uiux-more-menu { position: absolute; right: 0; top: 50px; z-index: 40; min-width: 240px; padding: 6px; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg, 12px); background: var(--x-elevated); box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.service-uiux-more-menu[hidden] { display: none; }
+.service-uiux-more-menu button { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--x-radius-md, 8px); background: none; color: var(--x-text); font-size: var(--x-text-sm); font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; }
+.service-uiux-more-menu button:hover, .service-uiux-more-menu button:focus-visible { background: var(--x-hover); outline: none; }
+/* F8: 랜딩(01)은 본문 '영상 한 컷 만들기'가 유일한 주 버튼 — 헤더 가입 버튼은 보조(외곽선) */
+.service:has(#screen-01) .service-common-header .service-common-join { background: transparent !important; color: var(--x-brand) !important; border: 1px solid color-mix(in srgb, var(--x-brand) 60%, transparent) !important; }

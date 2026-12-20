@@ -587,9 +587,11 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
               </div>
             </div>
 
+            <!-- F12: 신청 버튼은 폼 아래쪽에 고정 — 첫 화면에서도 대표 행동이 보이게 (버튼은 하나) -->
+            <div class="app-submit-bar">
             <button
               type="submit" :disabled="submitting" :aria-busy="submitting"
-              class="mt-6 flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card) disabled:cursor-not-allowed disabled:opacity-60"
+              class="flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card) disabled:cursor-not-allowed disabled:opacity-60"
             >
               <LoaderCircle v-if="submitting" :size="18" class="animate-spin" aria-hidden="true" />
               <Check v-else :size="18" aria-hidden="true" />
@@ -599,6 +601,7 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
               <span v-if="submitting">신청을 접수하고 있어요. 잠시만 기다려 주세요</span>
               <span v-else>신청 후 심사를 거쳐 승인 여부를 이메일로 안내해 드려요</span>
             </p>
+            </div>
           </form>
         </div>
 
@@ -664,6 +667,8 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
 </template>
 
 <style scoped>
+/* F12: 신청 버튼 고정 바 — 스크롤 영역 아래쪽에 붙어 첫 화면에서도 보인다 */
+.app-submit-bar { position: sticky; bottom: 0; z-index: 5; margin: 24px -20px -20px; padding: 12px 20px 16px; border-top: 1px solid var(--x-border); border-radius: 0 0 var(--x-radius-lg) var(--x-radius-lg); background: color-mix(in srgb, var(--x-card) 94%, transparent); backdrop-filter: blur(8px); }
 /* .handoff .screen{display:block}·.service .screen{display:flex} 어느 쪽에서도
    상단 바 고정 + 본문 내부 스크롤 + 하단 내비 구조가 유지되게 한다 */
 .app-screen {

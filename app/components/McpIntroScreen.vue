@@ -83,10 +83,14 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
     <!-- 히어로 -->
     <!-- 화면 머리말은 다른 화면과 같은 틀·위치 (doc/ui-layout-guide.md, 2026-12-20) -->
     <section ref="heroSection" class="hero x-page" :aria-labelledby="`mcp-hero-title-${device}`">
-      <div class="x-page-head">
-        <p class="x-eyebrow">MCP</p>
-        <h1 :id="`mcp-hero-title-${device}`" class="x-h1">Claude에서 바로 이미지·영상 생성</h1>
-        <p class="x-subtitle">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 Library에 자동 저장.</p>
+      <!-- F12: 대표 행동(연결하기)은 머리말 오른쪽 주 버튼 -->
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div class="x-page-head mb-0!">
+          <p class="x-eyebrow">MCP</p>
+          <h1 :id="`mcp-hero-title-${device}`" class="x-h1">Claude에서 바로 이미지·영상 생성</h1>
+          <p class="x-subtitle">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 Library에 자동 저장.</p>
+        </div>
+        <XButton as="a" :href="href(44)" class="h-11 shrink-0 gap-1.5 px-5 font-bold"><span>연결하기</span><ArrowRight :size="16" aria-hidden="true" /></XButton>
       </div>
       <div class="hero-copy"><McpCopyField :value="SERVER_URL" :primary="false" /></div>
       <div class="hero-links">

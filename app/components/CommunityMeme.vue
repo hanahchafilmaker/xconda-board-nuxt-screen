@@ -202,7 +202,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           <button type="button" :class="[chip, reference === '인물 시트' ? chipOn : chipOff]" @click="setRef('인물 시트')"><User :size="13" aria-hidden="true" />인물 시트</button>
           <button type="button" :class="[chip, reference === '공간 시트' ? chipOn : chipOff]" @click="setRef('공간 시트')"><Home :size="13" aria-hidden="true" />공간 시트</button>
         </div>
-        <p class="mb-0 mt-1.5 text-(length:--x-text-xs)" :class="reference ? 'text-(--x-brand)' : 'text-(--x-text-3)'">
+        <p id="meme-make-reason" class="mb-0 mt-1.5 text-(length:--x-text-xs)" :class="reference ? 'text-(--x-brand)' : 'text-(--x-text-3)'">
           {{ reference ? '@Image1 · 역할 ' + selected.refRole + ' — ' + reference : '레퍼런스를 넣어야 만들 수 있어요. 추천: ' + selected.refHint }}
         </p>
 
@@ -212,8 +212,9 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           @click="handoff(selected.name, prompt, reference)">
           <Play :size="15" aria-hidden="true" />영상 만들기
         </a>
-        <button v-else type="button" disabled
-          class="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) opacity-50 x-btn-primary">
+        <!-- F11: 비활성 이유는 호버·포커스로 (disabled 대신 aria-disabled — 커서를 올리면 이유가 보이게) -->
+        <button v-else type="button" aria-disabled="true" title="레퍼런스를 먼저 넣어 주세요" aria-describedby="meme-make-reason"
+          class="mt-2 flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) opacity-50 x-btn-primary" @click.prevent>
           <Play :size="15" aria-hidden="true" />영상 만들기
         </button>
         <p class="mb-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">누르면 프롬프트·레퍼런스를 들고 비디오 제너레이터로 이동해요. 견적·생성은 거기서 해요.</p>
@@ -272,8 +273,8 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           @click="handoff(detail.item.name, detailPrompt, detail.kind === 'asset' ? '에셋 · ' + detail.item.name : reference)">
           <Play :size="15" aria-hidden="true" />영상 만들기
         </a>
-        <button v-else type="button" disabled
-          class="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) opacity-50 x-btn-primary">
+        <button v-else type="button" aria-disabled="true" title="레퍼런스를 먼저 넣어 주세요"
+          class="mt-4 flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) opacity-50 x-btn-primary" @click.prevent>
           <Play :size="15" aria-hidden="true" />레퍼런스를 먼저 넣어 주세요
         </button>
         <p class="mb-0 mt-2 text-center text-(length:--x-text-xs) text-(--x-text-3)">비디오 제너레이터로 이동해요. 실제 생성·차감은 거기서 확인해요.</p>

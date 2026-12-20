@@ -34,10 +34,14 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
       <!-- ── 상태 1: 프로젝트 목록 ── -->
       <div v-if="screen === 'list'" class="min-h-0 flex-1 overflow-y-auto">
        <div class="x-page">
-        <div class="x-page-head mb-4!">
-          <p class="x-eyebrow">스튜디오 / Flex Board</p>
-          <h1 class="x-h1">Flex Board</h1>
-          <p class="x-subtitle">Seedance 2.5에 최적화된 AI 스토리보드 툴이에요. 시나리오를 CUT으로 나누고, 컷마다 그림·대사·효과음을 다듬어요.</p>
+        <!-- F12: 대표 행동(새 프로젝트)은 머리말 오른쪽 주 버튼 하나 -->
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div class="x-page-head mb-0!">
+            <p class="x-eyebrow">스튜디오 / Flex Board</p>
+            <h1 class="x-h1">Flex Board</h1>
+            <p class="x-subtitle">Seedance 2.5에 최적화된 AI 스토리보드 툴이에요. 시나리오를 CUT으로 나누고, 컷마다 그림·대사·효과음을 다듬어요.</p>
+          </div>
+          <XButton data-act="new-project" class="h-11 shrink-0 gap-1.5 px-5 font-bold"><Plus :size="18" aria-hidden="true" />새 프로젝트</XButton>
         </div>
         <div class="flex flex-wrap gap-2 text-(length:--x-text-xs) leading-snug">
           <p class="m-0 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-2.5 py-2 text-(--x-text-2)">AI 처음 실행 ✦ 100 · 수정해 다시 실행할 때마다 ✦ 50 · 쓰지 않으면 0크레딧 · 새 그림은 장당 8~14cr 별도 · 손편집 무료예요.</p>
@@ -57,7 +61,6 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
           <button type="button" data-act="clear-search" class="mt-4 h-9 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-bold text-(--x-text)">검색 초기화</button>
         </div>
         <div v-else class="mt-4 grid grid-cols-4 gap-4" v-auto-animate>
-          <button type="button" data-act="new-project" class="flex min-h-11 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-card-muted) text-(length:--x-text-sm) font-bold text-(--x-text-2) transition hover:border-(--x-brand) hover:text-(--x-brand)"><Plus :size="22" />새 프로젝트</button>
           <article v-for="p in pagedProjects" :key="p.id" data-act="open-project" :data-arg="p.id" class="cursor-pointer overflow-hidden rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card-muted) transition hover:border-(--x-border-strong)">
             <img :src="p.thumb" :alt="`${p.name} 썸네일`" class="block h-[130px] w-full object-cover" loading="lazy">
             <div class="p-3">

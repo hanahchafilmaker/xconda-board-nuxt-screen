@@ -442,7 +442,11 @@ watch(previewRole, (value) => {
               <h1 class="x-h1">워크스페이스</h1>
               <p class="x-subtitle">구성원 · 초대 · 프로젝트 예산 관리</p>
             </div>
-            <SegmentControl v-if="isAdmin" v-model="group" tone="neutral" size="sm" class="w-full shrink-0 md:w-[208px]" aria-label="워크스페이스 묶음" :options="groupOptions" />
+            <!-- F12: 일상 묶음의 대표 행동(멤버 초대)은 머리말 오른쪽 주 버튼 — 관리 묶음은 좌석 카드에 같은 버튼이 있어 숨김 -->
+            <div v-if="isAdmin" class="flex w-full flex-wrap items-center gap-2 md:w-auto">
+              <button v-if="group === 'daily'" type="button" class="ws-primary-btn shrink-0" :disabled="seatsLeft !== null && seatsLeft <= 0" :title="seatsLeft !== null && seatsLeft <= 0 ? '빈자리가 없어요. 플랜을 올리거나 대기 중인 초대를 취소하세요.' : undefined" @click="goInvite"><UserPlus :size="16" aria-hidden="true" />멤버 초대</button>
+              <SegmentControl v-model="group" tone="neutral" size="sm" class="w-full shrink-0 md:w-[208px]" aria-label="워크스페이스 묶음" :options="groupOptions" />
+            </div>
           </div>
 
           <!-- 알림 -->
