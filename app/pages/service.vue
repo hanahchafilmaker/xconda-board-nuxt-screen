@@ -275,6 +275,7 @@ function onChatMotionEnded() {
   })
 }
 let fabLastClickAt = 0
+let fabPanelBeforeClick = false
 function onFabClick() {
   if (fabSuppressClick) { fabSuppressClick = false; return }
   fabSolid.value = true
@@ -282,11 +283,17 @@ function onFabClick() {
   const now = Date.now()
   if (now - fabLastClickAt < 380) {
     fabLastClickAt = 0
-    if (sidePanelOpen.value) closeSidePanel()
+    // 멀티 윈도우 (Cha 2026-12-20): 질문 창은 제작 패널과 함께 띄운다.
+    // 첫 클릭이 바꾼 패널 상태만 되돌리고 패널을 닫지 않는다.
+    if (sidePanelOpen.value !== fabPanelBeforeClick) {
+      if (fabPanelBeforeClick) openAiEntry()
+      else closeSidePanel()
+    }
     openQuestionChat()
     return
   }
   fabLastClickAt = now
+  fabPanelBeforeClick = sidePanelOpen.value
   // 패널이 열려 도킹된 상태면 눌러서 닫고 원래 자리로 복귀한다.
   if (sidePanelOpen.value && screenN.value !== 42) { closeSidePanel(); return }
   // 한 번 클릭: 제작 전용 사이드 패널(대화 목록/새 대화).
@@ -303,13 +310,13 @@ function dockPosFor(panel: DOMRect) {
     // 모바일 하단 시트: 패널 위쪽 빈 영역 오른쪽 가장자리
     const top = panel.top - FAB_DOCK - 10
     if (top >= 8) return { left: vw - FAB_DOCK - 12, top }
-    // 위쪽 공간이 없으면 오른쪽 가장자리에 반쯤 붙은 탭
-    return { left: vw - 26, top: Math.min(panel.top + 80, vh - FAB_DOCK - 8) }
+    // 위쪽 공간이 없으면 오른쪽 가장자리 안쪽에 온전히 보이게 붙인다 (반쪽 탭은 잘려 보임)
+    return { left: vw - FAB_DOCK - 12, top: Math.min(panel.top + 80, vh - FAB_DOCK - 8) }
   }
   // PC 우측 패널: 패널 왼쪽 옆 빈 공간 아래쪽
   const left = panel.left - FAB_DOCK - 12
   if (left >= 8) return { left, top: vh - FAB_DOCK - 88 }
-  return { left: vw - 26, top: vh - FAB_DOCK - 88 }
+  return { left: vw - FAB_DOCK - 12, top: vh - FAB_DOCK - 88 }
 }
 function updateFabAvoidance() {
   const el = aiFabRef.value
@@ -1630,7 +1637,7 @@ const UIUX_TABS: Record<string, { title: string, desc: string, tabs: [string, st
     ['저장·공유', '<p class="service-uiux-line">저장 위치 <strong>프로젝트 출력물</strong> · 공유 상태 <strong>팀 공유</strong></p><button type="button" class="service-uiux-btn" data-uiux-open="share">공유하기</button>'],
   ] },
   'personal-wallet': { title: '개인 지갑', desc: '내 크레딧 사용량과 잔액만 보여요.', tabs: [
-    ['사용량·잔액', '<div class="service-wallet-grid"><div><span>남은 크레딧</span><strong>' + CREDIT_BALANCE_LABEL + '</strong></div><div><span>이번 달 사용</span><strong>✦ 18,240</strong></div></div><div class="service-uiux-bar"><i style="width:26%"></i></div><p class="service-uiux-note">이번 달 사용한 크레딧과 지금 남은 크레딧이에요.</p><span data-verify-slot></span><button type="button" class="service-uiux-btn" data-uiux-pricing>요금제 보기</button>'],
+    ['사용량·잔액', '<div class="service-wallet-grid"><div><span>남은 크레딧</span><strong>' + CREDIT_BALANCE_LABEL + '</strong></div><div><span>이번 달 사용</span><strong>✦ 18,240</strong></div></div><div class="service-uiux-bar"><i style="width:26%"></i></div><p class="service-uiux-note">이번 달 사용한 크레딧과 지금 남은 크레딧이에요.</p><div data-verify-slot></div><div class="service-uiux-actions" data-verify-actions><button type="button" class="service-uiux-btn" data-uiux-pricing>요금제 보기</button></div>'],
   ] },
   'image-tools': { title: '이미지 도구', desc: '이미지 생성 안에서 캐릭터·배경 시트와 함께 골라요.', tabs: [
     ['도구', '<div class="service-uiux-grid" data-uiux-tools></div>'],
@@ -1654,7 +1661,9 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
     try { verified = localStorage.getItem('xconda-verified') === '1' } catch { /* 무시 */ }
     verifySlot.innerHTML = verified
       ? '<p class="service-uiux-note">인증 완료 · 이용 제한이 풀렸어요.</p>'
-      : '<p class="service-uiux-note">신규 가입 인증 보상(500 크레딧)은 2026년 11월 29일부터 일시 중단됐어요. 재개되면 따로 알려 드려요.</p><button type="button" class="service-uiux-btn" data-uiux-verify>인증하기</button>'
+      : '<p class="service-uiux-note">신규 가입 인증 보상(500 크레딧)은 2026년 11월 29일부터 일시 중단됐어요. 재개되면 따로 알려 드려요.</p>'
+    // 버튼은 한 줄 액션 영역에 간격을 두고 나란히 (2026-12-20 간격 검수)
+    if (!verified) el.querySelector('[data-verify-actions]')?.insertAdjacentHTML('afterbegin', '<button type="button" class="service-uiux-btn" data-uiux-verify>인증하기</button>')
   }
   const toolsHost = el.querySelector('[data-uiux-tools]')
   if (toolsHost) {
@@ -1860,7 +1869,17 @@ function ensureDeductionLine(screen: HTMLElement) {
   const credit = normalizeKey(btn.textContent || '').match(/✦\s*([\d,]+)/)?.[1]
   const line = document.createElement('p')
   line.className = 'service-deduction-line'
-  line.textContent = `개인 지갑에서 차감 · 개인 라이브러리 자동 저장 · 프로젝트 미연결${credit ? ` · 예상 ✦ ${credit}` : ''} · 청구는 여유 구간 포함 실제 생성 길이 기준 · 실패하면 자동 복구`
+  // 설명은 호버로 (Cha 2026-12-20): 화면에는 짧은 한 줄만, 세부는 (i) 말풍선.
+  const video = /영상|장면/.test(normalizeKey(btn.textContent || ''))
+  const detail = `개인 지갑에서 차감 · 개인 라이브러리 자동 저장 · 프로젝트 미연결${video ? ' · 청구는 여유 구간 포함 실제 생성 길이 기준' : ''} · 실패하면 자동 복구`
+  line.textContent = '개인 지갑 차감'
+  const hint = document.createElement('span')
+  hint.className = 'x-hint'
+  hint.dataset.side = 'top'
+  hint.innerHTML = '<button type="button" class="x-hint-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><span class="x-hint-tip" role="tooltip"></span>'
+  hint.querySelector('button')!.setAttribute('aria-label', detail)
+  hint.querySelector('.x-hint-tip')!.textContent = detail
+  line.appendChild(hint)
   btn.parentElement.insertBefore(line, btn)
 }
 

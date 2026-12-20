@@ -35,6 +35,9 @@ const refs = computed(() => props.modelValue?.refs || (props.modelValue?.poster
   ? [{ img: props.modelValue.poster, label: '@Image1', role: '장면' }]
   : []))
 const copied = ref(false)
+// 레퍼런스 썸네일을 누르면 크게 본다 (2026-12-20)
+const zoomRef = ref(null)
+watch(() => props.modelValue, () => { zoomRef.value = null })
 async function copyPrompt() {
   try { await navigator.clipboard.writeText(promptText.value); copied.value = true; setTimeout(() => { copied.value = false }, 1600) } catch {}
 }
@@ -47,6 +50,7 @@ function onKeydown(e) {
   if (e.key === 'Escape') {
     e.preventDefault()
     e.stopPropagation()
+    if (zoomRef.value) { zoomRef.value = null; return }
     close()
   } else if (e.key === 'Tab') {
     // 포커스 트랩: 다이얼로그 안 컨트롤 사이에서만 순환한다.
@@ -140,12 +144,32 @@ onBeforeUnmount(() => {
             <p class="m-0 mt-5 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">레퍼런스</p>
             <div class="mt-2 flex flex-wrap gap-2">
               <figure v-for="r in refs" :key="r.label" class="m-0 w-[120px]">
-                <img :src="r.img" :alt="`${r.label} ${r.role} 레퍼런스`" class="aspect-video w-full rounded-lg border border-(--x-border) object-cover">
+                <button type="button" class="block w-full cursor-zoom-in rounded-lg p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :aria-label="`${r.label} 레퍼런스 크게 보기`" @click="zoomRef = r">
+                  <img :src="r.img" :alt="`${r.label} ${r.role} 레퍼런스`" class="aspect-video w-full rounded-lg border border-(--x-border) object-cover transition hover:border-(--x-brand)">
+                </button>
                 <figcaption class="mt-1 text-(length:--x-text-xs) text-(--x-text-2)"><strong class="text-(--x-text)">{{ r.label }}</strong> · 역할 {{ r.role }}</figcaption>
               </figure>
             </div>
           </aside>
         </div>
+      </div>
+      <div
+        v-if="zoomRef"
+        class="x-fade-in absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black/95 p-6"
+        role="group"
+        :aria-label="`${zoomRef.label} 레퍼런스 크게 보기`"
+        @click.self="zoomRef = null"
+      >
+        <button
+          type="button"
+          aria-label="크게 보기 닫기"
+          class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-lg border border-(--x-border) bg-(--x-elevated)/90 text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          @click="zoomRef = null"
+        >
+          <X :size="18" />
+        </button>
+        <img :src="zoomRef.img" :alt="`${zoomRef.label} ${zoomRef.role} 레퍼런스`" class="max-h-[80dvh] max-w-full rounded-(--x-radius-lg) border border-(--x-border) object-contain" @click="zoomRef = null">
+        <p class="m-0 text-(length:--x-text-sm) text-(--x-text-2)"><strong class="text-(--x-text)">{{ zoomRef.label }}</strong> · 역할 {{ zoomRef.role }}</p>
       </div>
     </div>
   </Teleport>

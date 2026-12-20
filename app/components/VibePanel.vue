@@ -11,10 +11,11 @@
   <!-- Reka UI Drawer: PC는 우측 드로어(오른쪽 스와이프로 닫힘), 모바일은 바텀시트(아래 스와이프).
        포털 대상을 컴포넌트 자리(셸 안)로 둬서 /service의 언어 MutationObserver 범위를 벗어나지 않는다. -->
   <div ref="portalHost" class="vibe-portal-host" />
-  <DrawerRoot v-if="portalReady" :open="open" :swipe-direction="isMobile ? 'down' : 'right'" @update:open="onOpenChange">
+  <!-- 멀티 윈도우 (Cha 2026-12-20): PC·태블릿은 비모달 — 패널을 연 채로 화면·질문 창·플로팅 버튼을 함께 쓴다. -->
+  <DrawerRoot v-if="portalReady" :open="open" :modal="isMobile" :swipe-direction="isMobile ? 'down' : 'right'" @update:open="onOpenChange">
     <DrawerPortal :to="portalHost ?? undefined">
-      <DrawerOverlay class="vibe-backdrop" />
-      <DrawerContent class="vibe-panel" :class="{ 'vibe-panel-sheet': isMobile }" aria-label="Vibe AI 에이전트 패널">
+      <DrawerOverlay v-if="isMobile" class="vibe-backdrop" />
+      <DrawerContent class="vibe-panel" :class="{ 'vibe-panel-sheet': isMobile }" @interact-outside="(e) => { if (!isMobile) e.preventDefault() }" aria-label="Vibe AI 에이전트 패널">
         <DrawerHandle v-if="isMobile" class="vibe-handle" aria-label="패널 끌어서 닫기" />
         <motion.div
           class="vibe-inner"
@@ -487,7 +488,7 @@
       <button type="button" class="vibe-mini vibe-mini-icon" aria-label="창 닫기 (대화 목록으로 복귀)" @click="closeFloatWin(w.id)"><X :size="14" /></button>
     </header>
     <div class="vibe-float-body" :data-win-id="w.id">
-      <div v-for="(m, i) in (w.kind === 'question' ? (convById(w.id)?.messages ?? []).slice(-3) : convById(w.id)?.messages ?? [])" :key="i" class="vibe-msg" :class="m.role"><p>{{ m.text }}</p></div>
+      <div v-for="(m, i) in (convById(w.id)?.messages ?? [])" :key="i" class="vibe-msg" :class="m.role"><p>{{ m.text }}</p></div>
       <p v-if="!(convById(w.id)?.messages.length)" class="vibe-float-empty">아직 대화가 없어요. 아래에 입력해 보세요.</p>
     </div>
     <form class="vibe-float-form" @submit.prevent="sendFloatMessage(w)">
@@ -889,7 +890,7 @@ function detachConversation(id: number, pos?: { left: number, top: number, width
     detached.value.push({
       id, draft: '', z: ++winZ, kind, fromW, fromH,
       left: Math.min(Math.max(8, pos.left + fromW - targetW), window.innerWidth - targetW - 8),
-      top: Math.min(Math.max(8, pos.top + fromH - 216), window.innerHeight - 224),
+      top: Math.min(Math.max(8, pos.top + fromH - 360), window.innerHeight - 368),
     })
     return
   }
@@ -900,6 +901,24 @@ function detachConversation(id: number, pos?: { left: number, top: number, width
   })
   toast('대화를 플로팅 창으로 열었어요.')
 }
+// 멀티 윈도우 (Cha 2026-12-20): 제작 패널이 열려 있으면 플로팅 창이 패널을
+// 가리지 않게 패널 왼쪽 빈 공간으로 비켜 둔다. 질문 창과 제작 패널을 함께 쓴다.
+function panelLeftEdge() {
+  const r = document.querySelector('.vibe-panel[data-state="open"]')?.getBoundingClientRect()
+  return r && r.width > 40 && r.width < window.innerWidth * 0.9 ? r.left : null
+}
+function keepFloatsBesidePanel() {
+  const edge = panelLeftEdge()
+  if (edge == null) return
+  document.querySelectorAll<HTMLElement>('.vibe-float-win').forEach((el) => {
+    const w = detached.value[[...document.querySelectorAll('.vibe-float-win')].indexOf(el)]
+    if (!w) return
+    const width = el.getBoundingClientRect().width
+    if (w.left + width > edge - 12) w.left = Math.max(8, edge - width - 12)
+  })
+}
+watch(() => props.open, (v) => { if (v) setTimeout(keepFloatsBesidePanel, 480) })
+watch(() => detached.value.length, () => nextTick(keepFloatsBesidePanel))
 function closeFloatWin(id: number) {
   const w = detached.value.find(x => x.id === id)
   if (w?.kind === 'question' && !w.closing) {

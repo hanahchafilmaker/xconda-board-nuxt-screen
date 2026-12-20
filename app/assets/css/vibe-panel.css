@@ -462,3 +462,37 @@
   color: var(--x-text); opacity: 1;
   text-shadow: 0 1px 8px rgb(0 0 0 / 90%);
 }
+
+/* 질문 창 가독성·멀티 윈도우 (Cha 2026-12-20): 반투명 그라데이션은 뒤 화면과
+   글자가 겹쳐 읽히지 않았다. 제작 패널과 같은 불투명 창(면·테두리·그림자)으로
+   바꾸고, 대화는 잘라내지 않고 스크롤한다. 창은 끌어서 옮길 수 있다. */
+.vibe-float-win.vibe-float-question {
+  height: 360px;
+  background: var(--x-panel);
+  border: 1px solid var(--x-border-strong);
+  box-shadow: 0 20px 56px rgba(0,0,0,.6);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+@keyframes vibe-question-stretch {
+  from { width: var(--q-from-w, 84px); height: var(--q-from-h, 84px); border-radius: 24px; opacity: 0.85; }
+  55% { opacity: 1; }
+  to { width: min(560px, calc(100vw - 16px)); height: 360px; border-radius: var(--x-radius-lg); opacity: 1; }
+}
+@keyframes vibe-question-shrink {
+  from { width: min(560px, calc(100vw - 16px)); height: 360px; opacity: 1; }
+  to { width: var(--q-from-w, 84px); height: var(--q-from-h, 84px); border-radius: 24px; opacity: 0.4; }
+}
+.vibe-float-question .vibe-float-head { min-height: 44px; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--x-border); }
+.vibe-float-question .vibe-float-head strong,
+.vibe-float-question .vibe-float-status,
+.vibe-float-question .vibe-float-head .vibe-mini { text-shadow: none; }
+.vibe-float-question .vibe-float-body {
+  overflow-y: auto; justify-content: flex-start; padding: 12px 14px; gap: 8px;
+  -webkit-mask-image: none; mask-image: none;
+}
+.vibe-float-question .vibe-msg p { display: block; -webkit-line-clamp: unset; overflow: visible; text-shadow: none; }
+.vibe-float-question .vibe-float-form { background: transparent; border-radius: 0; border-top: 1px solid var(--x-border); }
+.vibe-float-question .vibe-float-form input { border: 1px solid var(--x-border); background: var(--x-elevated); }
+@media (max-width: 480px) {
+  .vibe-float-win.vibe-float-question { height: 56dvh; }
+}
