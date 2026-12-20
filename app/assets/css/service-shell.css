@@ -225,8 +225,7 @@
 .shell-card-panel { display: flex; flex-wrap: wrap; gap:6px; margin:8px 0; padding:10px 12px; border: 1px solid var(--x-border); border-radius: var(--x-radius-md); background: var(--x-elevated); color: var(--x-text-2); font-size: var(--x-text-xs); line-height: 1.6; }
 .shell-card-panel button { min-height: 36px; padding:0 12px; border-radius: var(--x-radius-md); border: 1px solid var(--x-border); background: transparent; color: var(--x-text); font-size: var(--x-text-xs); cursor: pointer; }
 .shell-added-row { padding:8px 10px; border: 1px dashed var(--x-border-strong); border-radius: var(--x-radius-md); color: var(--x-text-2); font-size: var(--x-text-xs); margin:4px 0; }
-.service .screen aside.service-aside-collapsed { width: 64px; min-width: 64px; overflow: hidden; }
-.service .screen aside.service-aside-collapsed a, .service .screen aside.service-aside-collapsed button { white-space: nowrap; }
+
 .service .screen p.service-prompt-expanded { max-height: none; -webkit-line-clamp: unset; display: block; overflow: visible; }
 
 /* 링크 파란색 제거 (Cha IMG_6085): 색을 명시하지 않은 링크는 본문색을 따른다.
@@ -270,9 +269,7 @@
    "어수선해" "페이지마다 디자인이 달라") =====
    기준: 그룹 제목(11px·흐림·자간) < 항목(13px·보조색) < 선택(노랑 틴트+왼쪽 바+흰 굵은 글자).
    페이지별 개별 높이·글자 크기(11/12/13 혼재)를 공통 규칙으로 덮는다. */
-.service .screen aside[class*="w-[206px]"], .service .screen aside[class*="w-[216px]"], .service .screen aside[class*="w-[148px]"] {
-  background: var(--x-bg); padding:12px 10px; padding-bottom:64px; gap:1px;
-}
+
 /* 내부 스크롤 본문(타임라인 포함) 끝 여백: 좌하단 ⋯ FAB 높이만큼 비워
    마지막 행이 FAB 아래에 영구히 숨지 않게 한다 */
 .service-stage.device-pc .screen main[class*="overflow-y-auto"],
@@ -280,38 +277,11 @@
 .service-stage.device-ta .screen main[class*="overflow-y-auto"],
 .service-stage.device-ta .screen div[class*="overflow-y-auto"] { padding-bottom:64px; scroll-padding-bottom:64px; }
 .service .screen .mcp-scroll, .service .screen .guide-main { padding-bottom:64px; }
-.service .screen aside[class*="w-[206px]"] > p, .service .screen aside[class*="w-[216px]"] > p,
-.service .screen aside[class*="w-[206px]"] > span, .service .screen aside[class*="w-[216px]"] > span,
-.service .screen aside[class*="w-[206px]"] > div > p {
-  font-size: var(--x-text-xs) !important; font-weight: 700; letter-spacing: .07em;
-  color: var(--x-text-dim) !important; padding:16px 10px 4px !important; margin:0;
-}
-.service .screen aside[class*="w-[206px]"] > p:first-child, .service .screen aside[class*="w-[216px]"] > p:first-child { padding-top:4px !important; }
-.service .screen aside[class*="w-[206px]"] > a, .service .screen aside[class*="w-[206px]"] > button,
-.service .screen aside[class*="w-[216px]"] > a, .service .screen aside[class*="w-[216px]"] > button,
-.service .screen aside[class*="w-[148px]"] > a, .service .screen aside[class*="w-[148px]"] > button {
-  height: 44px !important; min-height: 44px; padding:0 10px !important;
-  font-size: var(--x-text-sm) !important; font-weight: 500; color: var(--x-text-2) !important;
-  border-radius: var(--x-radius-md); justify-content: flex-start; gap:8px; width: 100%;
-}
-.service .screen aside[class*="w-[206px]"] > a:hover, .service .screen aside[class*="w-[206px]"] > button:hover,
-.service .screen aside[class*="w-[216px]"] > a:hover, .service .screen aside[class*="w-[216px]"] > button:hover {
-  background: var(--x-hover); color: var(--x-text) !important;
-}
+
 /* 선택 항목(테두리 박스 div): 노랑 틴트 + 왼쪽 바 */
-.service .screen aside[class*="w-[206px]"] > div[class*="border"], .service .screen aside[class*="w-[216px]"] > div[class*="border"],
-.service .screen aside[class*="w-[206px]"] > a > div[class*="border"] {
-  height: 44px !important; min-height: 44px; padding:0 10px !important;
-  background: color-mix(in srgb, var(--x-brand) 13%, transparent) !important;
-  border-color: transparent !important; border-radius: var(--x-radius-md);
-  box-shadow: inset 2px 0 0 var(--x-brand);
-  font-size: var(--x-text-sm); font-weight: 700; color: var(--x-text-strong);
-}
-.service .screen aside[class*="w-[206px]"] > div[class*="border"] span { font-size: var(--x-text-sm) !important; font-weight: 700; color: var(--x-text-strong); padding:0 !important; }
+
 /* 개수 뱃지(29 등): 오른쪽 정렬·흐림·숫자 고정폭 */
-.service .screen aside[class*="w-[206px]"] > button > span, .service .screen aside[class*="w-[216px]"] > button > span {
-  margin-left:auto; font-size: var(--x-text-xs); color: var(--x-text-dim); font-variant-numeric: tabular-nums;
-}
+
 /* 태블릿 가로 내비도 같은 위계 */
 .service-stage.device-ta .screen nav[class*="h-[48px]"] {
   height: auto !important; min-height: 48px; overflow-y: hidden;
@@ -348,13 +318,7 @@
 .service-header-entry:hover { background: var(--x-hover); }
 .service-header-entry:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
 /* 사이드바 "메뉴 찾기" 입력 통일: 라벨만 있던 화면도 같은 입력으로 맞춘다 */
-.service-sidebar-search {
-  width: 100%; height: 33px; flex-shrink: 0; margin-bottom:8px; padding:0 10px;
-  border: 1px solid var(--x-border); border-radius: var(--x-radius-md);
-  background: rgba(255,255,255,.03); color: var(--x-text); font-size: var(--x-text-xs);
-}
-.service-sidebar-search::placeholder { color: var(--x-text-3); }
-.service .screen aside.service-aside-collapsed .service-sidebar-search { display: none; }
+
 /* h1 없는 화면에 넣는 화면 제목 (시각적으로만 숨김) */
 .service-sr-only {
   position: absolute; width: 1px; height: 1px; margin:-1px; padding:0;
@@ -494,16 +458,6 @@
   border-radius: var(--x-radius-sm, 8px); display: block;
 }
 /* 사이드바: 카테고리는 제목, 툴은 그 아래 들여쓴 하위 항목 */
-.service .screen aside .service-side-cat {
-  display: block;
-  font-size: var(--x-text-sm) !important; font-weight: 800 !important; letter-spacing: 0;
-  color: var(--x-text-strong) !important; text-transform: none;
-  margin-top:16px; padding:12px 10px 4px !important;
-}
-.service .screen aside .service-side-tool { margin-left:14px; width: calc(100% - 14px) !important; }
-.service .screen aside a.service-side-tool, .service .screen aside button.service-side-tool {
-  font-size: var(--x-text-sm) !important; font-weight: 500; color: var(--x-text-2) !important;
-}
 
 /* ===== 공통 규칙 (Cha 2026-12-16): 스크롤바 숨김·사이드바·프롬프트 패널 =====
    화면 파일마다 고치지 않고 이 한 곳에서 전 화면에 적용한다. */
@@ -518,60 +472,11 @@
 .x-storage-row { display: flex; align-items: center; justify-content: space-between; gap:12px; }
 
 /* 사이드바 접기 버튼·더보기 */
-.service-side-toggle {
-  align-self: flex-end; flex-shrink: 0; min-height: 32px; padding:0 10px;
-  border: 1px solid var(--x-border); border-radius: var(--x-radius-md);
-  background: transparent; color: var(--x-text-2); font-size: var(--x-text-xs); cursor: pointer;
-}
-.service-side-toggle:hover { color: var(--x-text); border-color: var(--x-border-strong); }
-.service-side-more {
-  margin-left:14px; width: calc(100% - 14px); text-align: left;
-  min-height: 36px; padding:0 10px; border: 0; background: transparent;
-  color: var(--x-text-3); font-size: var(--x-text-xs); cursor: pointer;
-}
-.service-side-more:hover { color: var(--x-text); }
 
 /* 접힌 사이드바 = 아이콘 레일: 카테고리·검색·라벨 숨기고 첫 글자만 */
-.service .screen aside.service-aside-collapsed { width: 64px; min-width: 64px; overflow-x: hidden; overflow-y: auto; padding-left:8px; padding-right:8px; }
-.service .screen aside.service-aside-collapsed .service-side-cat,
-.service .screen aside.service-aside-collapsed .service-side-more,
-.service .screen aside.service-aside-collapsed .service-sidebar-search { display: none; }
-.service .screen aside.service-aside-collapsed > a,
-.service .screen aside.service-aside-collapsed > button:not(.service-side-toggle) {
-  margin-left:0 !important; width: 100% !important; min-height: 40px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0 !important; padding:0 !important;
-}
-.service .screen aside.service-aside-collapsed > a::before,
-.service .screen aside.service-aside-collapsed > button:not(.service-side-toggle)::before {
-  content: attr(data-initial); font-size: var(--x-text-sm); font-weight: 700; color: var(--x-text-2);
-}
-.service .screen aside.service-aside-collapsed > a:hover::before,
-.service .screen aside.service-aside-collapsed > button:not(.service-side-toggle):hover::before { color: var(--x-text); }
-.service .screen aside.service-aside-collapsed .service-side-toggle { align-self: center; padding:0 8px; }
-.service .screen aside.service-aside-collapsed > a *,
-.service .screen aside.service-aside-collapsed > button:not(.service-side-toggle) * { display: none !important; }
-.service .screen aside.service-aside-collapsed > div { display: none; }
-.service-side-toggle { width: fit-content; margin-left:auto; }
-.service .screen aside.service-aside-collapsed > a,
-.service .screen aside.service-aside-collapsed > button:not(.service-side-toggle) { justify-content: center !important; text-align: center; }
-.service .screen aside.service-aside-collapsed .service-side-toggle { margin-left:auto; margin-right:auto; }
 
 /* IA 사이드바 (Cha 2026-12-16): 프로젝트 최상위 · 스튜디오>이미지/영상/오디오 ·
    라이브러리·커뮤니티·Workspace·MCP. 공통 한 곳에서 전 화면 적용. */
-.service .screen aside .service-side-top {
-  margin-left:0 !important; width: 100% !important;
-  font-size: var(--x-text-sm) !important; font-weight: 800 !important; color: var(--x-text-strong) !important;
-  margin-top:10px;
-}
-.service .screen aside .service-side-studio {
-  border-top: 1px solid var(--x-border); margin-top:14px; padding-top:14px !important;
-  font-size: var(--x-text-sm) !important;
-}
-.service .screen aside .service-side-cat { margin-top:10px; }
-.service .screen nav .service-side-top { font-weight: 800; color: var(--x-text-strong); }
-.service .screen nav .service-side-more { margin-left:0; width: auto; }
-.service .screen aside.service-aside-collapsed .service-side-studio { display: none; }
 
 /* 운영 툴 패널: 왼쪽 작업 패널 · 오른쪽 프로젝트/결과 (운영 페이지 배치) */
 /* 도구 패널은 페이지로 (Cha 2026-12-17): 딤·카드 없이 화면 전체 페이지.
@@ -628,26 +533,11 @@
   .service-op-body { grid-template-columns: 1fr; }
   .service-op-panel, .service-op-result { border-left: 0; padding-left:0; }
 }
-.service .screen nav.service-ia-strip { flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden; }
-.service .screen nav.service-ia-strip > * { flex: 0 0 auto !important; white-space: nowrap !important; }
-.service .screen nav.service-ia-strip { gap:6px; align-items: center; padding-inline:8px; }
-.service .screen nav.service-ia-strip .service-side-top span { margin-left:6px; }
 
 /* ===== 캡처 전수 수정 (Cha 2026-12-16): 전역셀 공통 + 액션 과다 ===== */
 /* 태블릿 가로 스트립: display:contents 링크가 글자를 붙이던 문제.
    실제 박스로 만들어 간격·터치 높이를 확보하고 가로 스크롤로 넘긴다. */
-.service .screen nav.service-ia-strip { gap:4px; padding-inline:12px; scrollbar-width: none; }
-.service .screen nav.service-ia-strip > a.contents,
-.service .screen nav.service-ia-strip > a,
-.service .screen nav.service-ia-strip > button {
-  display: inline-flex !important; align-items: center; flex: 0 0 auto;
-  min-height: 40px; padding:0 10px; white-space: nowrap; font-size: var(--x-text-sm);
-}
-.service .screen nav.service-ia-strip > p {
-  display: inline-flex; align-items: center; flex: 0 0 auto;
-  min-height: 40px; padding:0 6px 0 14px; white-space: nowrap;
-}
-.service .screen nav.service-ia-strip .service-side-more { min-height: 40px; }
+
 /* 헤더 로고 잘림 방지: 로고는 줄지 않고, 나머지 항목이 줄어든다 */
 .service .screen header img[alt="Xconda"],
 .service .screen > :first-child img[alt="Xconda"] {
@@ -660,7 +550,7 @@
 .service-stage.device-mo .screen header > button[class~="w-11"] { width: 34px; height: 40px; }
 /* 터치 영역: 사이드바·푸터·칩 최소 높이 상향 */
 .service .screen aside a, .service .screen aside button { min-height: 40px; }
-.service .screen aside[class*="w-["] > a, .service .screen aside[class*="w-["] > button { height: auto !important; min-height: 40px; }
+
 .service-footer-nav a { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--x-text-sm); }
 .service .screen button, .service .screen a[class*="rounded"] { min-height: 36px; }
 /* 일반 버튼 높이 단일화 (Cha 2026-12-19 결정): 한 줄 버튼은 44px 한 가지.
@@ -789,13 +679,7 @@
 
 /* ===== 공통 컴포넌트 정리 (Cha 2026-12-16 11장) ===== */
 /* 사이드바 항목: 한 줄에 하나씩, 글자 붙음 방지 */
-.service .screen aside:has(> .service-side-cat) { display: flex; flex-direction: column; align-items: stretch; }
-.service .screen aside .service-side-item, .service .screen aside .service-side-tool, .service .screen aside .service-side-top {
-  display: flex !important; align-items: center; gap:8px; width: 100%;
-  min-height: 36px; padding:6px 10px; line-height: 1.35; white-space: normal; word-break: keep-all;
-}
-.service .screen aside .service-side-tool { margin-left:14px; width: calc(100% - 14px) !important; }
-.service .screen aside .service-side-cat { display: block; width: 100%; line-height: 1.35; }
+
 /* 헤더 고정: 항목 줄바꿈·넘침 방지 */
 .service-stage.device-pc .screen > :first-child, .service-stage.device-ta .screen > :first-child { flex-wrap: nowrap; }
 .service .screen header a, .service .screen header button { white-space: nowrap; flex-shrink: 0; }

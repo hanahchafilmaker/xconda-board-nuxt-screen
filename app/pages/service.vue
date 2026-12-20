@@ -712,10 +712,8 @@ function applyScale() {
   screen.style.setProperty('zoom', '1')
 }
 
-// 사이드바 카테고리 합병 (Cha 2026-12-16): 인물·공간 준비 → 이미지,
-// 보드 → 스튜디오. 화면 파일마다 고치지 않고 셸 공통 변환 한 곳에서
-// 전 화면(PC·태블릿 사이드바/가로 스트립, MCP 사이드바)에 적용한다.
-// 툴 항목은 옮기기만 하고 없애지 않는다.
+// 화면 사이드바 판별용 분류 제목. 셸은 화면 사이드바를 꺼내지 않으므로
+// (removeSidebar) XSideNav가 아닌 손으로 만든 내비도 이 제목으로 찾아 지운다.
 const SIDEBAR_CATEGORIES = [
   '홈', '스튜디오', '인물·공간 준비', '보드', '연출 — 둘 중 하나',
   '연출 — 둘 중 하나를 골라요', '이미지', '영상', '오디오', '오디오 · 커뮤니티', '커뮤니티', 'MCP',
@@ -728,104 +726,6 @@ function sidebarCategoryKey(el: HTMLElement): string {
   return SIDEBAR_CATEGORIES.find(key =>
     labelsFor(key).some(label => normalizeKey(label) === text)) || ''
 }
-function isSidebarTool(el: HTMLElement): boolean {
-  return el.tagName === 'A' || el.tagName === 'BUTTON'
-    || !!el.querySelector(':scope > a, :scope > button')
-}
-// IA 트리 (Cha 2026-12-17, IA v0.9): 프로젝트 최상위, 스튜디오는
-// 이미지 3 · 영상 3 = 화면 6개, 단계(준비·제작·다듬기) 표기. 오디오 분류 없음.
-// 항목이 1개뿐인 그룹(커뮤니티)은 접지 않고 바로 표시한다(개수·화살표 없음).
-type SidebarItem = { label: string, screen?: number, tool?: string, mode?: string }
-const SIDEBAR_IA: ({ top: SidebarItem } | { head: string, visible: number, items: SidebarItem[] })[] = [
-  { top: { label: '프로젝트', screen: 18 } },
-  { head: '스튜디오', visible: 0, items: [] },
-  { head: '이미지', visible: 3, items: [
-    { label: '준비·시트', screen: 7, mode: 'character' },
-    { label: '제작·이미지 생성', screen: 10, mode: 'generate' },
-    { label: '다듬기·이미지 다듬기', screen: 12, mode: 'face-swap' },
-  ] },
-  { head: '영상', visible: 4, items: [
-    { label: '플렉스보드', screen: 41, mode: 'flex' },
-    { label: '블로킹보드', screen: 42, mode: 'blocking' },
-    { label: '제작·영상', screen: 13, mode: 'general' },
-    { label: '다듬기', screen: 16, mode: 'cine-grade' },
-  ] },
-  { top: { label: '라이브러리', screen: 19 } },
-  { head: '커뮤니티', visible: 1, items: [
-    { label: '밈', screen: 22 },
-  ] },
-]
-function mergeSidebarCategories(screen: HTMLElement) {
-  screen.querySelectorAll<HTMLElement>('aside, nav').forEach((container) => {
-    if (container.dataset.sidebarMerged) return
-    const links = [...container.querySelectorAll<HTMLAnchorElement>('a[href^="#screen"], a[href^="#mo-"]')]
-    if (links.length < 3) return
-    // 내비게이션 사이드바만: 카테고리 제목이 있는 컨테이너 (모바일 하단 내비 제외)
-    const children = [...container.children] as HTMLElement[]
-    const heads = children.filter(el => sidebarCategoryKey(el))
-    if (!heads.length) return
-    const prefix = (links[0]!.getAttribute('href') || '').match(/^#(?:screen-ta-|screen-|mo-)/)?.[0]
-      || (device.value === 'ta' ? '#screen-ta-' : device.value === 'mo' ? '#mo-' : '#screen-')
-    const headTpl = heads[0]! // heads.length 확인 후
-    const toolTpl = children.find(el => isSidebarTool(el) && el.tagName === 'A')
-      || children.find(el => isSidebarTool(el))
-    const projectCount = children
-      .find(el => normalizeKey(el.textContent || '').startsWith('프로젝트'))
-      ?.textContent?.match(/\d+/)?.[0]
-    const makeHead = (label: string, visible: number) => {
-      const el = document.createElement('p')
-      el.className = headTpl.className
-      el.textContent = label
-      el.dataset.sideVisible = String(visible)
-      if (label === '스튜디오') el.classList.add('service-side-studio')
-      return el
-    }
-    const makeItem = (item: SidebarItem, top = false) => {
-      const el = document.createElement('a')
-      el.className = toolTpl?.className || ''
-      el.href = item.screen ? `${prefix}${String(item.screen).padStart(2, '0')}` : '#'
-      if (item.tool) el.dataset.opTool = item.tool
-      if (item.mode && item.screen) {
-        const targetScreen = item.screen
-        const targetMode = item.mode
-        el.addEventListener('click', (e) => { e.preventDefault(); goTo(targetScreen, null, targetMode) })
-      }
-      el.classList.add('service-side-item')
-      if (top) el.classList.add('service-side-top')
-      el.innerHTML = item.label === '프로젝트' && projectCount
-        ? `프로젝트<span class="ml-auto text-(length:--x-text-xs) text-(--x-text-3)">${projectCount}</span>`
-        : item.label
-      return el
-    }
-    const nodes: HTMLElement[] = []
-    SIDEBAR_IA.forEach((section) => {
-      if ('top' in section) nodes.push(makeItem(section.top, true))
-      else {
-        nodes.push(makeHead(section.head, section.visible))
-        section.items.forEach(item => nodes.push(makeItem(item)))
-      }
-    })
-    // 기존 카테고리·툴은 IA 노드로 교체하고, 검색 입력·스페이서·접기 버튼은 유지한다
-    const removable = children.filter(el =>
-      sidebarCategoryKey(el)
-      || isSidebarTool(el))
-    const anchor = children.find(el => !removable.includes(el)
-      && !el.classList.contains('service-sidebar-search')
-      && el.tagName !== 'INPUT')
-    removable.forEach(el => el.remove())
-    if (anchor) anchor.before(...nodes)
-    else container.append(...nodes)
-    container.dataset.sidebarMerged = '1'
-    if (container.tagName === 'NAV') container.classList.add('service-ia-strip')
-    container.querySelectorAll<HTMLElement>('[data-op-tool]').forEach((el) => {
-      el.addEventListener('click', (e) => {
-        e.preventDefault()
-        openStudioTool(screen, el.dataset.opTool || '', el.textContent?.trim() || '')
-      })
-    })
-  })
-}
-
 // 프리뷰에 전용 화면이 없는 툴: 운영 레포 페이지(app/pages/studio/*.vue,
 // app/pages/seedaudio/studio.vue)의 구조(왼쪽 작업 패널·오른쪽 결과)와
 // 라벨(i18n ko_KR)을 가져와 공통 패널로 재구현한다. 계산 로직은 복사하지 않는다.
@@ -1231,80 +1131,6 @@ function ensureStudioModes(screen: HTMLElement) {
   }
 }
 
-// 사이드바 위계: 카테고리명 아래에 툴 이름이 들어간다 (Cha 2026-12-16).
-// 카테고리 뒤 항목에 들여쓰기 클래스를 붙여 제목/하위 항목을 구분한다.
-function tagSidebarHierarchy(screen: HTMLElement) {
-  screen.querySelectorAll<HTMLElement>('aside').forEach((aside) => {
-    let inCategory = false
-    ;[...aside.children].forEach((el) => {
-      const node = el as HTMLElement
-      if (sidebarCategoryKey(node)) {
-        inCategory = true
-        node.classList.add('service-side-cat')
-      } else if (node.classList.contains('service-side-top')) {
-        inCategory = false
-      } else if (inCategory && isSidebarTool(node)) {
-        node.classList.add('service-side-tool')
-      }
-    })
-  })
-}
-
-// 사이드바 공통 (Cha 2026-12-16): 접기 버튼 + 카테고리별 핵심 2개만 남기고
-// 나머지는 더보기로 접는다. 화면 파일마다 고치지 않고 셸 한 곳에서 적용한다.
-function setupSidebar(screen: HTMLElement) {
-  // 태블릿 가로 스트립(nav)도 같은 카테고리·더보기 규칙을 따른다 (접기 버튼만 제외)
-  screen.querySelectorAll<HTMLElement>('aside, nav').forEach((aside) => {
-    if (aside.dataset.shellSidebar) return
-    const navLinks = aside.querySelectorAll('a[href^="#screen"], a[href^="#mo-"]').length
-    if (navLinks < 3) return
-    aside.dataset.shellSidebar = '1'
-    // 접힘 레일용 첫 글자
-    ;[...aside.children].forEach((el) => {
-      const node = el as HTMLElement
-      const text = (node.textContent || '').trim()
-      if (text && (node.tagName === 'A' || node.tagName === 'BUTTON')) node.dataset.initial = text.slice(0, 1)
-    })
-    // 카테고리별 더보기: 기본 핵심 2개만 노출. 합쳐진 카테고리와 영상은
-    // mergeSidebarCategories가 정한 개수(스튜디오 3·이미지 4·영상 1)를 따른다.
-    let tools: HTMLElement[] = []
-    let visibleLimit = 2
-    const flush = () => {
-      if (tools.length > visibleLimit) {
-        const extras = tools.slice(visibleLimit)
-        extras.forEach((el) => { el.dataset.moreHidden = '1'; el.hidden = true })
-        const more = document.createElement('button')
-        more.type = 'button'
-        more.className = 'service-side-more'
-        more.textContent = '더보기 ▾'
-        more.setAttribute('aria-expanded', 'false')
-        more.addEventListener('click', () => {
-          const open = more.getAttribute('aria-expanded') !== 'true'
-          more.setAttribute('aria-expanded', String(open))
-          more.textContent = open ? '닫기 ▴' : '더보기 ▾'
-          extras.forEach((el) => { el.hidden = !open; el.dataset.moreOpen = open ? '1' : '' })
-        })
-        tools[tools.length - 1]!.after(more)
-      }
-      tools = []
-    }
-    let inCategory = false
-    ;[...aside.children].forEach((el) => {
-      const node = el as HTMLElement
-      if (sidebarCategoryKey(node)) {
-        flush()
-        inCategory = true
-        visibleLimit = Number(node.dataset.sideVisible) || 2
-      } else if (node.classList.contains('service-side-top')) {
-        flush()
-        inCategory = false
-      } else if (inCategory && isSidebarTool(node)) tools.push(node)
-    })
-    flush()
-    // 접기 버튼 삭제 (Cha 2026-12-16): 사이드바는 항상 펼친 상태
-  })
-}
-
 // 도구 화면 배치 (Cha 2026-12-16): 왼쪽=작업 패널, 오른쪽=결과.
 // 프로젝트 선행 선택은 필요 없다 (Cha 2026-12-17): 바로 생성 화면으로 들어가고,
 // 프로젝트 연결은 선택, 기본 저장은 개인 라이브러리 자동 저장이다.
@@ -1472,8 +1298,6 @@ function applyCommonFixes(screen: HTMLElement) {
     if (el.closest('aside') && (label.includes('메뉴 접기') || label === '« 접기' || label === '접기')) { el.remove(); return }
     if (!el.closest('aside, header, nav') && /^(접기|접기 [▴^])$/.test(label)) el.remove()
   })
-  screen.querySelectorAll('aside.service-aside-collapsed').forEach(el => el.classList.remove('service-aside-collapsed'))
-  screen.querySelectorAll('.service-side-toggle').forEach(el => el.remove())
   // 헤더 고정: 가이드·허브·MCP 중복 제거, 반복 텍스트 제거, 더보기 제거
   const first = screen.firstElementChild as HTMLElement | null
   const header = (first?.tagName === 'HEADER' ? first : first?.querySelector<HTMLElement>('header')) || first
@@ -2042,6 +1866,7 @@ function foldMoreTools(screen: HTMLElement) {
 }
 
 function removeSidebar(screen: HTMLElement) {
+  screen.querySelectorAll<HTMLElement>('.x-sidenav').forEach(el => el.remove())
   screen.querySelectorAll<HTMLElement>('aside, nav').forEach((el) => {
     if (el.classList.contains('service-topnav') || el.classList.contains('service-footer-nav') || el.classList.contains('service-mo-menu')) return
     if (el.closest('header, footer')) return
@@ -2722,93 +2547,6 @@ function applyMenuTreeHeader(header: HTMLElement, guide: HTMLElement, hub: HTMLE
     else parent.insertBefore(a, spacer && spacer.parentElement === parent ? spacer : null)
   }
   add(t('라이브러리'), 19, 'service-top-library')
-}
-
-// 사이드바 중복 정리: 그룹 라벨과 같은 이름의 항목, 선택 박스와 같은 이름의
-// 버튼(홈 두 번)을 숨긴다. "메뉴 찾기"는 ensureSidebarSearch가 입력으로 통일한다.
-function dedupeSidebar(screen: HTMLElement) {
-  screen.querySelectorAll('aside').forEach((aside) => {
-    const kids = [...aside.children] as HTMLElement[]
-    kids.forEach((el, i) => {
-      const text = normalizeKey(el.textContent || '')
-      if (!text) return
-      const next = kids[i + 1]
-      if (!next) return
-      const nextText = normalizeKey(next.textContent || '')
-      if ((el.tagName === 'P' || el.tagName === 'SPAN') && text === nextText) el.style.display = 'none'
-      if ((el.tagName === 'A' || el.tagName === 'BUTTON') && text === nextText && next.tagName === 'DIV') el.style.display = 'none'
-    })
-  })
-}
-
-// 사이드바 "메뉴 찾기" 통일: 입력이 있는 화면(pc-13·20 등)과 라벨만 있어
-// 숨겨지던 화면(pc-03 등)이 섞여 있었다. 라벨을 같은 입력으로 교체하고,
-// 입력이 아예 없는 사이드바에는 맨 위에 넣는다. 입력하면 항목이 걸러진다.
-// 태블릿 가로 스트립의 가짜 라벨은 제거한다 (검색은 메뉴 패널 입력 몫).
-function ensureSidebarSearch(screen: HTMLElement) {
-  if (device.value === 'ta') {
-    screen.querySelectorAll<HTMLElement>('nav[class*="h-[48px]"] > p').forEach((el) => {
-      if (normalizeKey(el.textContent || '') === '메뉴 찾기') el.style.display = 'none'
-    })
-  }
-  screen.querySelectorAll('aside').forEach((aside) => {
-    const existing = aside.querySelector<HTMLInputElement>('input[placeholder="메뉴 찾기"], input.service-sidebar-search')
-    if (existing) {
-      existing.classList.add('service-sidebar-search')
-      wireSidebarSearch(aside as HTMLElement, existing)
-      return
-    }
-    const label = [...aside.children].find(el => normalizeKey(el.textContent || '') === '메뉴 찾기') as HTMLElement | undefined
-    // 내비게이션 사이드바만 대상: 블로킹 아코디언·인스펙터 같은 aside에
-    // 메뉴 찾기 입력을 넣으면 화면이 겹쳐 보인다.
-    const navLinks = aside.querySelectorAll('a[href^="#screen"], a[href^="#mo-"]').length
-    if (!label && navLinks < 3) return
-    const input = document.createElement('input')
-    input.type = 'text'
-    input.placeholder = t('메뉴 찾기')
-    input.setAttribute('aria-label', t('메뉴 찾기'))
-    input.className = 'service-sidebar-search'
-    if (label) label.replaceWith(input)
-    else aside.prepend(input)
-    wireSidebarSearch(aside as HTMLElement, input)
-  })
-}
-
-function wireSidebarSearch(aside: HTMLElement, input: HTMLInputElement) {
-  if (input.dataset.shellSearch) return
-  input.dataset.shellSearch = '1'
-  input.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase()
-    let groupLabel: HTMLElement | null = null
-    let groupHasVisible = false
-    const flushGroup = () => {
-      if (groupLabel) groupLabel.style.display = !q || groupHasVisible ? '' : 'none'
-    }
-    ;[...aside.children].forEach((node) => {
-      const el = node as HTMLElement
-      if (el === input) return
-      const text = normalizeKey(el.textContent || '')
-      const isGroupLabel = el.classList.contains('service-side-cat')
-        || ((el.tagName === 'P' || el.tagName === 'SPAN') && !el.querySelector('a, button'))
-      if (isGroupLabel) {
-        flushGroup()
-        groupLabel = el
-        groupHasVisible = false
-        return
-      }
-      if (el.classList.contains('service-side-top')) {
-        flushGroup()
-        groupLabel = null
-        groupHasVisible = false
-      }
-      const match = !q || text.toLowerCase().includes(q) || text.includes('메뉴 접기') || el.classList.contains('service-side-toggle')
-      el.style.display = match ? '' : 'none'
-      if (q && match) el.hidden = false
-      if (!q) el.hidden = el.dataset.moreHidden === '1' && el.dataset.moreOpen !== '1'
-      if (match) groupHasVisible = true
-    })
-    flushGroup()
-  })
 }
 
 // landmark·제목 구조 보강: 화면 안 main이 둘 이상이면 나머지는 landmark에서
@@ -3598,16 +3336,6 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
   // 정보/편집 패널 토글 (결과 카드)
   if (labelIs(label, '정보')) return done(() => toggleCardPanel(btn, 'info'))
   if (labelIs(label, '편집')) return done(() => toggleCardPanel(btn, 'edit'))
-  // 메뉴 접기/펼치기: 사이드바를 실제로 접는다.
-  if (labelHas(label, '메뉴 접기', '메뉴 펼치기')) {
-    return done(() => {
-      const aside = btn.closest('aside') as HTMLElement | null
-      const collapsed = aside?.classList.toggle('service-aside-collapsed')
-      replaceToken(btn, ['« 메뉴 접기', '» 메뉴 펼치기', '메뉴 접기', '메뉴 펼치기'],
-        collapsed ? '» 메뉴 펼치기' : '« 메뉴 접기')
-      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true')
-    })
-  }
   // 파일 넣기류
   if (labelIs(label, '사진 넣기', '파일 올리기', '바꾸기') || /^@Image\d+ (선택|필수)$/.test(label) || raw === '+') {
     return done(() => pickFile(btn, '파일을 넣었어요'))
