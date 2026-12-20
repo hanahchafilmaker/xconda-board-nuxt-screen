@@ -318,6 +318,16 @@ function dockPosFor(panel: DOMRect) {
   if (left >= 8) return { left, top: vh - FAB_DOCK - 88 }
   return { left: vw - FAB_DOCK - 12, top: vh - FAB_DOCK - 88 }
 }
+// 도킹 자리가 플로팅 대화창과 겹치면 창 위쪽으로 올린다.
+function avoidFloatWins(pos: { left: number, top: number }) {
+  const wins = [...document.querySelectorAll('.vibe-float-win')].map(w => w.getBoundingClientRect())
+  for (const w of wins) {
+    if (pos.left < w.right + 8 && pos.left + FAB_DOCK > w.left - 8 && pos.top < w.bottom + 8 && pos.top + FAB_DOCK > w.top - 8) {
+      pos = { left: pos.left, top: Math.max(64, w.top - FAB_DOCK - 12) }
+    }
+  }
+  return pos
+}
 function updateFabAvoidance() {
   const el = aiFabRef.value
   if (!el || fabDragging.value) return
@@ -329,7 +339,7 @@ function updateFabAvoidance() {
       && home.top < vibe.bottom && home.top + 84 > vibe.top)
     if (homeHits) {
       fabDocked.value = true
-      fabAvoidPos.value = dockPosFor(vibe)
+      fabAvoidPos.value = avoidFloatWins(dockPosFor(vibe))
       return
     }
     // 사용자가 패널 밖 빈 곳으로 직접 옮겼으면 그 자리를 지킨다.
@@ -338,7 +348,7 @@ function updateFabAvoidance() {
     return
   }
   fabDocked.value = false
-  const panels = [...document.querySelectorAll('.x-scrim > *, .generic-menu, [role="dialog"], [role="alertdialog"]')]
+  const panels = [...document.querySelectorAll('.x-scrim > *, .generic-menu, [role="dialog"], [role="alertdialog"], .vibe-float-win')]
     .map(p => p.getBoundingClientRect())
     .filter(p => p.width > 40 && p.height > 40)
   if (!panels.length) { fabAvoidPos.value = null; return }
@@ -3813,8 +3823,11 @@ onMounted(() => {
   }
   applyFabAppearance()
   window.addEventListener('xconda-fab-appearance', applyFabAppearance)
-  window.addEventListener('xconda-float-count', ((e: CustomEvent<number>) => {
-    fabExpanded.value = e.detail > 0
+  // 질문 창이 떠 있어도 로고 버튼은 보이게 둔다 (Cha 2026-12-20): 숨기면
+  // 제작 패널을 열 길이 없다. 대신 창과 겹치지 않는 자리로 비켜난다.
+  window.addEventListener('xconda-float-count', (() => {
+    fabExpanded.value = false
+    scheduleFabAvoidance()
   }) as EventListener)
   fabObserver = new MutationObserver(scheduleFabAvoidance)
   fabObserver.observe(document.body, { childList: true, subtree: true })

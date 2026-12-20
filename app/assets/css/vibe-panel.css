@@ -496,3 +496,13 @@
 @media (max-width: 480px) {
   .vibe-float-win.vibe-float-question { height: 56dvh; }
 }
+
+/* 제작 대화 탭 (Cha 2026-12-20): 패널 안 최대 3개 */
+.vibe-tabs { display: flex; align-items: stretch; gap: 4px; padding: 6px 10px 0; border-bottom: 1px solid var(--x-border); overflow-x: auto; }
+.vibe-tab { display: flex; align-items: center; min-width: 0; max-width: 140px; border: 1px solid var(--x-border); border-bottom: 0; border-radius: var(--x-radius-sm) var(--x-radius-sm) 0 0; background: var(--x-card-muted, transparent); }
+.vibe-tab.active { background: var(--x-elevated); border-color: var(--x-border-strong); }
+.vibe-tab-btn { flex: 1; min-width: 0; height: 32px; padding: 0 4px 0 10px; border: 0; background: transparent; color: var(--x-text-2); font-size: var(--x-text-xs); font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.vibe-tab.active .vibe-tab-btn { color: var(--x-text); }
+.vibe-tab-close { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-right: 4px; border: 0; border-radius: var(--x-radius-sm); background: transparent; color: var(--x-text-3); cursor: pointer; }
+.vibe-tab-close:hover { background: var(--x-hover, rgba(255,255,255,.08)); color: var(--x-text); }
+.vibe-tab-add { width: 32px; height: 32px; border: 1px dashed var(--x-border); border-bottom: 0; border-radius: var(--x-radius-sm) var(--x-radius-sm) 0 0; background: transparent; color: var(--x-text-2); font-weight: 800; cursor: pointer; }

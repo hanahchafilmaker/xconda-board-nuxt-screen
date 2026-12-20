@@ -60,12 +60,21 @@
           <!-- 사이드 패널은 제작 전용 (Cha 확정 2026-12-19): 질문은 X 버튼 길게 누르기 -->
           <div class="vibe-modebar"><p class="vibe-mode-note">제작 전용 · 계획·견적 먼저 확인 · 질문은 X 버튼을 길게 누르세요</p></div>
 
-          <!-- 대화 목록: 제목 자동 생성·최근 시간·상태. 눌러 전환, 떼어내면 플로팅 창 -->
+          <!-- 제작 대화 탭 (Cha 2026-12-20): 새 대화는 플로팅 창이 아니라 패널 안 탭, 최대 3개 -->
+          <div v-if="openTabs.length" class="vibe-tabs" role="tablist" aria-label="열린 제작 대화">
+            <div v-for="id in openTabs" :key="id" class="vibe-tab" :class="{ active: id === activeId }">
+              <button type="button" role="tab" :aria-selected="id === activeId" class="vibe-tab-btn" @click="loadConversation(id)">{{ convById(id)?.title }}</button>
+              <button type="button" class="vibe-tab-close" aria-label="탭 닫기" @click.stop="closeTab(id)"><X :size="12" /></button>
+            </div>
+            <button v-if="openTabs.length < MAX_TABS" type="button" class="vibe-tab-add" aria-label="새 대화 탭" @click="newConversation">+</button>
+          </div>
+
+          <!-- 대화 목록: 제목 자동 생성·최근 시간·상태. 눌러 열면 탭으로 -->
           <div v-if="listOpen" class="vibe-conv-list" aria-label="대화 목록">
             <button v-for="c in sortedConversations" :key="c.id" type="button" class="vibe-conv-row" :class="{ active: c.id === activeId }" @click="loadConversation(c.id)">
               <span class="vibe-conv-main">
                 <strong>{{ c.title }}</strong>
-                <small>{{ convTime(c.updatedAt) }} · {{ c.status }}{{ detached.some(w => w.id === c.id) ? ' · 플로팅 창' : '' }}</small>
+                <small>{{ convTime(c.updatedAt) }} · {{ c.status }}{{ openTabs.includes(c.id) ? ' · 탭' : '' }}</small>
               </span>
             </button>
             <button type="button" class="vibe-conv-new" @click="newConversation">+ 새 대화</button>
@@ -775,6 +784,8 @@ let convSeq = 1
 let winZ = 130
 const conversations = ref<Conversation[]>([])
 const activeId = ref(0)
+const MAX_TABS = 3
+const openTabs = ref<number[]>([])
 const listOpen = ref(false)
 const settingsOpen = ref(false)
 // 플로팅 버튼 투명도·크기 (기본 투명도 70%·축소 크기, localStorage 유지)
@@ -835,23 +846,31 @@ function makeConversation(): Conversation {
   }
 }
 function newConversation() {
+  if (openTabs.value.length >= MAX_TABS) { toast('대화 탭은 최대 3개까지예요. 탭을 닫아 주세요.'); return }
   snapshotActive()
   const c = makeConversation()
   conversations.value.push(c)
   activeId.value = c.id
   resetPanel()
   listOpen.value = false
+  openTabs.value.push(c.id)
   toast('새 대화를 시작했어요. 이전 대화는 목록에 남아 있어요.')
-  if (!isMobile.value) { detachConversation(c.id); emit('close') }
+  scrollToBottom()
+}
+function closeTab(id: number) {
+  const i = openTabs.value.indexOf(id)
+  if (i < 0) return
+  openTabs.value.splice(i, 1)
+  if (id !== activeId.value) return
+  const next = openTabs.value[Math.max(0, i - 1)]
+  if (next != null) { loadConversation(next); return }
+  listOpen.value = true
 }
 function loadConversation(id: number) {
-  if (!isMobile.value) {
-    // PC: 목록에서 열면 플로팅 대화창으로 뜬다 (떼어내기 버튼 없음)
-    if (detached.value.some(w => w.id === id)) { emit('close'); return }
-    if (detached.value.length >= 3) { toast('플로팅 창은 최대 3개까지예요. 기존 창을 닫아 주세요.'); return }
-    detachConversation(id)
-    emit('close')
-    return
+  // 제작 대화는 PC·모바일 모두 패널 안 탭으로 연다 (최대 3개)
+  if (!openTabs.value.includes(id)) {
+    if (openTabs.value.length >= MAX_TABS) { toast('대화 탭은 최대 3개까지예요. 탭을 닫아 주세요.'); return }
+    openTabs.value.push(id)
   }
   if (id === activeId.value) { listOpen.value = false; return }
   snapshotActive()
@@ -982,6 +1001,7 @@ onMounted(() => {
   const c = makeConversation()
   conversations.value = [c]
   activeId.value = c.id
+  openTabs.value = [c.id]
 })
 
 // 열릴 때: 맥락 버튼이 지정한 모드로 열고, 대화 맥락은 닫았다 열어도 유지한다.
