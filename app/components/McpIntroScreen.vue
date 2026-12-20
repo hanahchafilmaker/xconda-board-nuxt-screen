@@ -172,18 +172,6 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
       </div>
     </section>
 
-    <!-- 마무리 CTA -->
-    <section class="wrap final-cta" :aria-labelledby="`mcp-final-title-${device}`">
-      <div>
-        <p class="eyebrow"><span>START · 약 1분</span></p>
-        <h2 :id="`mcp-final-title-${device}`">지금 Claude에<br>Xconda를 연결하세요.</h2>
-      </div>
-      <div class="final-side">
-        <XButton as="a" :href="href(44)" class="cta-btn">
-          <span>연결 화면으로</span><ArrowRight :size="15" aria-hidden="true" />
-        </XButton>
-      </div>
-    </section>
   </main>
   <McpBottomNav v-if="device === 'mo'" />
 </template>
@@ -306,18 +294,6 @@ h3 { margin: 0; }
 .help-title { margin: 0; font-size: var(--x-text-base); font-weight: 900; }
 .help-desc { margin: 4px 0 0; color: var(--x-text-2); font-size: var(--x-text-sm); }
 .help-box .cta-row { margin-top: 0; }
-.final-cta {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
-  margin-top: var(--x-space-96); padding-top: 64px; padding-bottom: var(--x-space-96); border-top: 1px solid var(--x-border);
-}
-.dev-ta .final-cta, .dev-mo .final-cta { grid-template-columns: 1fr; gap: var(--x-space-24); }
-.final-cta h2 { font-size: 38px; line-height: 1.3; }
-.dev-mo .final-cta h2 { font-size: var(--x-text-2xl); }
-/* 마무리 CTA (Cha 2026-12-20): 제목 왼쪽 · 버튼 오른쪽 끝, 세로 가운데 */
-.final-side { display: flex; align-items: center; justify-content: flex-end; }
-.dev-ta .final-side, .dev-mo .final-side { justify-content: flex-start; }
-.final-side .mcp-copy { width: 100%; }
-.final-side .cta-row { margin-top: 14px; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .mcp-scroll { scroll-behavior: auto; }

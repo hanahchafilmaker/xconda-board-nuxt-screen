@@ -140,11 +140,23 @@ async function applyError(key: FieldKey): Promise<boolean> {
   const { valid } = await validateFormField(key)
   return valid
 }
+// 오류 문구는 그 칸을 한 번 건드렸거나(blur) 제출을 시도한 뒤에만 보인다.
+// 검증 상태(errors)가 어떤 경로로 먼저 채워져도 빈 폼에 빨간 문구가 뜨지 않게 한다.
+const touched = reactive(new Set<FieldKey>())
+const triedSubmit = ref(false)
+const shownErrors = computed(() => {
+  const out: Partial<Record<FieldKey, string>> = {}
+  for (const [k, v] of Object.entries(errors.value) as [FieldKey, string | undefined][]) {
+    if (v && (triedSubmit.value || touched.has(k))) out[k] = v
+  }
+  return out
+})
 function onBlur(key: FieldKey) {
+  touched.add(key)
   void applyError(key)
 }
 function onInput(key: FieldKey) {
-  if (errors.value[key]) void applyError(key)
+  if (shownErrors.value[key]) void applyError(key)
 }
 function focusField(key: FieldKey) {
   const root = rootRef.value
@@ -158,6 +170,7 @@ function focusField(key: FieldKey) {
 
 async function onSubmit() {
   if (submitting.value || submitted.value) return // 중복 제출 방지
+  triedSubmit.value = true
   const { valid } = await validateForm()
   if (!valid) {
     const firstInvalid = FIELD_ORDER.find((k) => errors.value[k])
@@ -181,12 +194,14 @@ function resetForm() {
   form.plan = ''; form.headcount = ''; form.usage = ''; form.purpose = ''; form.note = ''
   form.consent = false; form.marketing = false
   setErrors({})
+  touched.clear()
+  triedSubmit.value = false
   submitted.value = false
   nextTick(() => focusField('company'))
 }
 
 const inputClass = 'h-12 w-full rounded-(--x-radius-md) border bg-(--x-panel) px-3.5 text-(length:--x-text-sm) text-(--x-text) outline-none transition placeholder:text-(--x-text-dim) focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50'
-const inputBorder = (key: FieldKey) => (errors.value[key] ? 'border-(--x-error-soft)' : 'border-(--x-border)')
+const inputBorder = (key: FieldKey) => (shownErrors.value[key] ? 'border-(--x-error-soft)' : 'border-(--x-border)')
 const labelClass = 'mb-1.5 flex items-center gap-1 text-(length:--x-text-sm) font-semibold text-(--x-text)'
 const hintClass = 'mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)'
 const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font-medium leading-relaxed text-(--x-error-soft)'
@@ -341,12 +356,12 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                 <input
                   :id="uid('company')" v-model="form.company" type="text" autocomplete="organization"
                   maxlength="100" placeholder="예: 큐브베리" required aria-required="true"
-                  :aria-invalid="!!errors.company" :aria-describedby="errors.company ? uid('company-error') : undefined"
+                  :aria-invalid="!!shownErrors.company" :aria-describedby="shownErrors.company ? uid('company-error') : undefined"
                   :class="[inputClass, inputBorder('company')]" :disabled="submitting"
                   @blur="onBlur('company')" @input="onInput('company')"
                 >
-                <p v-if="errors.company" :id="uid('company-error')" :class="errorClass">
-                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ errors.company }}</span>
+                <p v-if="shownErrors.company" :id="uid('company-error')" :class="errorClass">
+                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.company }}</span>
                 </p>
               </div>
 
@@ -360,12 +375,12 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                 <input
                   :id="uid('name')" v-model="form.name" type="text" autocomplete="name"
                   maxlength="50" placeholder="예: 김담당" required aria-required="true"
-                  :aria-invalid="!!errors.name" :aria-describedby="errors.name ? uid('name-error') : undefined"
+                  :aria-invalid="!!shownErrors.name" :aria-describedby="shownErrors.name ? uid('name-error') : undefined"
                   :class="[inputClass, inputBorder('name')]" :disabled="submitting"
                   @blur="onBlur('name')" @input="onInput('name')"
                 >
-                <p v-if="errors.name" :id="uid('name-error')" :class="errorClass">
-                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ errors.name }}</span>
+                <p v-if="shownErrors.name" :id="uid('name-error')" :class="errorClass">
+                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.name }}</span>
                 </p>
               </div>
 
@@ -379,14 +394,14 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                 <input
                   :id="uid('email')" v-model="form.email" type="email" autocomplete="email" inputmode="email"
                   maxlength="254" placeholder="name@company.co.kr" required aria-required="true"
-                  :aria-invalid="!!errors.email"
-                  :aria-describedby="errors.email ? `${uid('email-hint')} ${uid('email-error')}` : uid('email-hint')"
+                  :aria-invalid="!!shownErrors.email"
+                  :aria-describedby="shownErrors.email ? `${uid('email-hint')} ${uid('email-error')}` : uid('email-hint')"
                   :class="[inputClass, inputBorder('email')]" :disabled="submitting"
                   @blur="onBlur('email')" @input="onInput('email')"
                 >
                 <p :id="uid('email-hint')" :class="hintClass">심사 결과를 이 이메일로 안내해 드려요</p>
-                <p v-if="errors.email" :id="uid('email-error')" :class="errorClass">
-                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ errors.email }}</span>
+                <p v-if="shownErrors.email" :id="uid('email-error')" :class="errorClass">
+                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.email }}</span>
                 </p>
               </div>
 
@@ -399,12 +414,12 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                 <input
                   :id="uid('phone')" v-model="form.phone" type="tel" autocomplete="tel" inputmode="tel"
                   maxlength="20" placeholder="010-1234-5678"
-                  :aria-invalid="!!errors.phone" :aria-describedby="errors.phone ? uid('phone-error') : undefined"
+                  :aria-invalid="!!shownErrors.phone" :aria-describedby="shownErrors.phone ? uid('phone-error') : undefined"
                   :class="[inputClass, inputBorder('phone')]" :disabled="submitting"
                   @blur="onBlur('phone')" @input="onInput('phone')"
                 >
-                <p v-if="errors.phone" :id="uid('phone-error')" :class="errorClass">
-                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ errors.phone }}</span>
+                <p v-if="shownErrors.phone" :id="uid('phone-error')" :class="errorClass">
+                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.phone }}</span>
                 </p>
               </div>
 
@@ -420,8 +435,8 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                     <button
                       :id="uid('plan')" type="button" :disabled="submitting"
                       :aria-labelledby="uid('plan-label')"
-                      :aria-invalid="!!errors.plan"
-                      :aria-describedby="errors.plan ? `${uid('plan-hint')} ${uid('plan-error')}` : uid('plan-hint')"
+                      :aria-invalid="!!shownErrors.plan"
+                      :aria-describedby="shownErrors.plan ? `${uid('plan-hint')} ${uid('plan-error')}` : uid('plan-hint')"
                       class="flex h-12 w-full items-center justify-between gap-2 rounded-(--x-radius-md) border bg-(--x-panel) px-3 text-left text-(length:--x-text-sm) outline-none transition focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
                       :class="[inputBorder('plan'), form.plan ? 'text-(--x-text)' : 'text-(--x-text-dim)']"
                     >
@@ -431,8 +446,8 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                   </template>
                 </SelectMenu>
                 <p :id="uid('plan-hint')" :class="hintClass">플랜별 가격은 요금제 화면에서 확인할 수 있어요</p>
-                <p v-if="errors.plan" :id="uid('plan-error')" :class="errorClass">
-                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ errors.plan }}</span>
+                <p v-if="shownErrors.plan" :id="uid('plan-error')" :class="errorClass">
+                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.plan }}</span>
                 </p>
               </div>
 
@@ -468,13 +483,13 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
               <SegmentControl
                 :id="uid('headcount')"
                 v-model="form.headcount" variant="chips" aria-label="예상 인원 (필수)"
-                :aria-invalid="!!errors.headcount"
-                :aria-describedby="errors.headcount ? uid('headcount-error') : undefined"
+                :aria-invalid="!!shownErrors.headcount"
+                :aria-describedby="shownErrors.headcount ? uid('headcount-error') : undefined"
                 :options="headcountOptions" class="app-headcount"
                 @update:model-value="onInput('headcount')"
               />
-              <p v-if="errors.headcount" :id="uid('headcount-error')" :class="errorClass">
-                <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ errors.headcount }}</span>
+              <p v-if="shownErrors.headcount" :id="uid('headcount-error')" :class="errorClass">
+                <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.headcount }}</span>
               </p>
             </div>
 
@@ -488,8 +503,8 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                 :id="uid('purpose')" v-model="form.purpose" rows="4" maxlength="500"
                 placeholder="어떤 제작에 워크스페이스를 쓸 계획인지 적어 주세요. 예: 드라마 예고편과 숏폼 영상을 팀이 함께 제작하려고 해요"
                 required aria-required="true"
-                :aria-invalid="!!errors.purpose"
-                :aria-describedby="errors.purpose ? `${uid('purpose-hint')} ${uid('purpose-error')}` : uid('purpose-hint')"
+                :aria-invalid="!!shownErrors.purpose"
+                :aria-describedby="shownErrors.purpose ? `${uid('purpose-hint')} ${uid('purpose-error')}` : uid('purpose-hint')"
                 class="w-full resize-y rounded-(--x-radius-md) border bg-(--x-panel) px-3.5 py-3 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none transition placeholder:text-(--x-text-dim) focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
                 :class="inputBorder('purpose')" :disabled="submitting"
                 @blur="onBlur('purpose')" @input="onInput('purpose')"
@@ -500,8 +515,8 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                   <span>{{ form.purpose.length }}</span><span> / 500자</span>
                 </p>
               </div>
-              <p v-if="errors.purpose" :id="uid('purpose-error')" :class="errorClass">
-                <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ errors.purpose }}</span>
+              <p v-if="shownErrors.purpose" :id="uid('purpose-error')" :class="errorClass">
+                <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.purpose }}</span>
               </p>
             </div>
 
@@ -523,13 +538,13 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
 
             <!-- 동의 -->
             <div class="mt-6 space-y-2 border-t border-(--x-border) pt-5">
-              <div class="rounded-(--x-radius-lg) border px-4 py-2" :class="errors.consent ? 'border-[rgba(255,138,122,0.65)]' : 'border-(--x-border)'">
+              <div class="rounded-(--x-radius-lg) border px-4 py-2" :class="shownErrors.consent ? 'border-[rgba(255,138,122,0.65)]' : 'border-(--x-border)'">
                 <div class="flex items-center gap-2">
                   <label :for="uid('consent')" class="flex min-h-11 flex-1 cursor-pointer items-center gap-2.5 py-1">
                     <input
                       :id="uid('consent')" v-model="form.consent" type="checkbox" required aria-required="true"
-                      :aria-invalid="!!errors.consent"
-                      :aria-describedby="errors.consent ? `${uid('consent-summary')} ${uid('consent-error')}` : uid('consent-summary')"
+                      :aria-invalid="!!shownErrors.consent"
+                      :aria-describedby="shownErrors.consent ? `${uid('consent-summary')} ${uid('consent-error')}` : uid('consent-summary')"
                       class="h-5 w-5 shrink-0 cursor-pointer accent-(--x-brand) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card) disabled:opacity-50"
                       :disabled="submitting" @change="onInput('consent')"
                     >
@@ -565,8 +580,8 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
                     </div>
                   </dl>
                 </div>
-                <p v-if="errors.consent" :id="uid('consent-error')" :class="[errorClass, 'pb-2 pl-8']">
-                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ errors.consent }}</span>
+                <p v-if="shownErrors.consent" :id="uid('consent-error')" :class="[errorClass, 'pb-2 pl-8']">
+                  <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.consent }}</span>
                 </p>
               </div>
 

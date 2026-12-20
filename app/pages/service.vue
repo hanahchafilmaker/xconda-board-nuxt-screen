@@ -633,6 +633,16 @@ function syncFromRoute() {
   setTimeout(() => enhanceScreen(), 7000)
 }
 
+// 둘러보기(비로그인) 상태 (Cha 2026-12-20 B8): 랜딩에서 고른 화면으로 바로 이동하고,
+// 크레딧이 필요한 순간(생성)에만 가입을 부른다. 가입하면 하던 화면으로 돌아간다.
+const GUEST_KEY = 'xconda-guest'
+const GUEST_RETURN_KEY = 'xconda-guest-return'
+function isGuest(): boolean {
+  try { return import.meta.client && sessionStorage.getItem(GUEST_KEY) === '1' } catch { return false }
+}
+function setGuest(on: boolean) {
+  try { if (on) sessionStorage.setItem(GUEST_KEY, '1'); else { sessionStorage.removeItem(GUEST_KEY) } } catch { /* noop */ }
+}
 function goTo(rawN: number, article: string | null = null, mode: string | null = null) {
   const legacy = legacyStudioTarget(device.value, rawN, mode)
   const n = legacy.n
@@ -2328,7 +2338,7 @@ function ensureCommonHeader(screen: HTMLElement): HTMLElement {
   //             + 언어 + (로그인+가입 | 크레딧+개인/조직 아바타)
   // 모바일     = 로고 + Q&A + 언어 + (로그인 | 개인/조직 아바타) + ≡
   //             빠진 주 메뉴·크레딧·가입은 ≡ 메뉴 안에 같은 항목으로 있다.
-  const loggedOut = screenN.value <= 2
+  const loggedOut = screenN.value <= 2 || isGuest()
   if (mo) {
     const qna = topnavLink('Q&A', '#', 'service-mo-qna-header')
     qna.addEventListener('click', (e) => { e.preventDefault(); openShellScreen(screen, 'qna') })
@@ -2975,7 +2985,23 @@ function flowAction(el: HTMLElement): boolean {
   const inChrome = !!el.closest('header, nav, aside')
   if (labelIs(label, '가입하고 계속')) {
     toast.success(t('가입했어요. 만들던 화면으로 돌아가요'))
-    goTo(S.gen); return true
+    let back = S.gen
+    try { const r = Number(sessionStorage.getItem(GUEST_RETURN_KEY)); if (r > 2) back = r; sessionStorage.removeItem(GUEST_RETURN_KEY) } catch { /* noop */ }
+    setGuest(false)
+    goTo(back); return true
+  }
+  // 둘러보기 중 생성(크레딧 필요) → 가입 창. 가입 후 이 화면으로 돌아온다.
+  if (isGuest() && screenN.value > 2 && !inChrome && /^(생성하기|생성 ·|생성$|영상 만들기|이미지 만들기)/.test(label)) {
+    openShellDialog({
+      title: t('가입하고 만들기'),
+      desc: t('만들려면 크레딧이 필요해요. 가입하면 지금 화면으로 돌아와 바로 이어서 만들 수 있어요.'),
+      confirmLabel: t('가입하고 계속'), danger: false, input: null,
+      onConfirm: () => {
+        try { sessionStorage.setItem(GUEST_RETURN_KEY, String(screenN.value)) } catch { /* noop */ }
+        goTo(S.signup)
+      },
+    })
+    return true
   }
   if (labelIs(label, '가입하고 시작하기')) {
     goTo(screenN.value === S.signup ? S.gen : S.signup); return true
@@ -3086,6 +3112,12 @@ function onServiceClick(e: MouseEvent) {
   if (target?.closest?.('.vibe-panel, .vibe-backdrop')) return
   if (genericMenu.value && !target?.closest?.('.generic-menu')) closeGenericMenu()
   const flowEl = target?.closest?.('a, button') as HTMLElement | null
+  // 랜딩(로그인 전)에서 다른 화면으로 가면 둘러보기 상태로 표시한다 (가입 창으로 가는 것은 제외)
+  if (screenN.value === 1 && flowEl) {
+    const href = flowEl.getAttribute('href') || ''
+    const m = href.match(/#(?:screen-|mo-|screen-ta-)?(\d+)$/)
+    if (m && Number(m[1]) > 2) setGuest(true)
+  }
   if (flowEl && !flowEl.closest('.generic-menu, .shell-dialog, .service-more-menu') && flowAction(flowEl)) {
     e.preventDefault()
     return
