@@ -232,6 +232,7 @@ function onFaqClick(e) {
         </div>
         <span class="ml-3 text-(length:--x-text-xs) text-(--x-text-3)">연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)</span>
       </div>
+      <PlanCalculator v-model:recommended="recommended" class="mt-6" />
       <div v-show="planTab === 'sub'" class="mt-6 grid grid-cols-3 gap-4">
         <XCard v-for="p in plans" :key="p.name" class="relative gap-2 px-5 py-5" :class="[p.popular ? 'border-(--x-brand)/60' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
           <XChip active v-if="p.popular" class="absolute -top-[9px] left-1/2 flex h-[23px] -translate-x-1/2 items-center px-2 text-(length:--x-text-xs) font-semibold">가장 많이 고름</XChip>
@@ -268,7 +269,6 @@ function onFaqClick(e) {
       </div>
       <p class="w-full break-keep text-center text-(length:--x-text-xs) text-(--x-text-3)">예상치예요. 실제 차감은 생성 화면에 표시돼요.</p>
       <p class="w-full break-keep text-(length:--x-text-xs) text-(--x-text-3)">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
-      <PlanCalculator v-model:recommended="recommended" class="mt-6" />
       <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">480p 초안으로 먼저 확인하세요.</p>
       <h2 class="pt-6 text-(length:--x-text-sm) font-medium leading-[26px] text-(--x-text)">워크스페이스</h2>
       <p class="text-(length:--x-text-xs) text-(--x-text-3)">조직 구독·Enterprise 전용이에요.</p>
@@ -492,6 +492,7 @@ function onFaqClick(e) {
         </div>
         <span class="min-w-0 text-(length:--x-text-xs) text-(--x-text-3)">연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)</span>
       </div>
+      <PlanCalculator v-model:recommended="recommended" class="mt-6 mb-4" />
       <div v-show="planTab === 'sub'" class="grid grid-cols-3 gap-4">
 <XCard v-for="p in plans" :key="p.name" class="relative gap-0 p-5" :class="[p.popular ? 'border-(--x-brand)/60' : 'border-(--x-border)', { 'ring-2 ring-(--x-brand)': recommended === p.name }]">
         <span v-if="p.popular" class="absolute -top-[9px] left-[44px] block h-[17px] text-(length:--x-text-xs) font-medium text-(--x-brand)">가장 많이 고름</span>
@@ -520,7 +521,6 @@ function onFaqClick(e) {
       </div>
       <p class="text-center text-(length:--x-text-sm) text-(--x-text-3)">예상치예요. 실제 차감은 생성 화면에 표시돼요.</p>
       <p class="text-(length:--x-text-sm) text-(--x-text)">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
-      <PlanCalculator v-model:recommended="recommended" class="mt-6" />
       <p class="mt-2 text-(length:--x-text-sm) text-(--x-text-3)">480p 초안으로 먼저 확인하세요.</p>
       <h2 class="mt-6 text-(length:--x-text-sm) font-medium text-(--x-text)">워크스페이스</h2>
       <p class="mt-3 text-(length:--x-text-xs) text-(--x-text-3)">조직 구독·Enterprise 전용이에요.</p>

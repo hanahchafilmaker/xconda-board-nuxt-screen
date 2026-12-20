@@ -443,7 +443,7 @@ export const IMAGE_MODELS: ImageModelSpec[] = [
     refNote: '참조 이미지 10장까지',
     guide: '프롬프트 최대 2,000자.',
     placeholder: '만들고 싶은 이미지를 설명해 주세요.',
-    priceNote: '단가 확인 중이에요. 결과 비율·결과 수도 확인 중이에요.',
+    priceNote: '정책 별표5 기준 장당 8~31 크레딧 (할인가, 정상가 복귀 시 변경)',
   },
   {
     id: 'seedream-5.0-lite',
@@ -676,8 +676,12 @@ export function imagePrice(
   }
 
   switch (spec.id) {
-    case 'seedream-5.5':
-      return null // 할인 만료·복귀 단가 미확정
+    case 'seedream-5.5': {
+      // 정책 별표5: 2.61MP 이하 8 · 초과 14 · 4K UHD 31 (cr/장), 참조 1장당 +3
+      const base = { '1K': 8, '1.5K': 8, '2K': 14, '4K UHD': 31 }[resolution]
+      if (base == null) return null
+      return base * count + opts.refImages * 3
+    }
     case 'seedream-5.0-lite':
       return perImage({ '2K': 14, '3K': 14 })
     case 'seedream-5.0-pro': {

@@ -5,7 +5,6 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { IMAGE_MODELS, imageModelOptions, imagePrice } from '~/data/models'
-import { useReferenceReorder } from '~/composables/useReferenceReorder'
 import { Check, ChevronDown, ChevronUp, Download, Eye, EyeOff, Maximize2, Pencil, Plus, Star, GripVertical, Compass, Globe, Trash2, Bell, Menu } from '@lucide/vue'
 
 defineProps({
@@ -25,14 +24,8 @@ const count = ref('1')
 const quality = ref('Medium')
 const background = ref('Auto')
 const lightboxIndex = ref(null)
+const refHint = computed(() => `${spec.value.refNote ? spec.value.refNote + ' · ' : ''}넣은 순서대로 @Image1, @Image2…로 프롬프트에서 불러요. 끌어서 순서를 바꿀 수 있어요. 정적 PNG·JPEG·WebP, 장당 20MB 이하.`)
 const refItems = [1, 2, 3, 4].map((n) => ({ label: `@Image${n}`, kind: 'image', meta: '참조 이미지' }))
-// 슬롯 순서 = 프롬프트 참조 순서(@Image1…). 끌어서/방향키로 바꾼다.
-const refSlots = ref([1, 2, 3, 4].map((n) => ({ id: n })))
-const refReorder = useReferenceReorder({
-  items: () => refSlots.value,
-  setItems: (list) => { refSlots.value = list },
-  label: (slot, i) => `@Image${i + 1} 슬롯`,
-})
 const savedSettings = {}
 const ratios = computed(() => spec.value.ratios.map((v) => ({ value: v, label: v })))
 const resolutions = computed(() => spec.value.resolutions.map((v) => ({ value: v, label: v })))
@@ -251,7 +244,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">카드와 폰 1인칭</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Seedream 5.5 · 37자 · 오늘 09:52 시작 · 14초</p>
-              <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">축제 잔디밭, 한 손에 초록 카드, 다른 손에 폰을 든 1인칭 사진</p>
               <p class="mt-1 x-aux">▼ 전체 프롬프트 보기</p>
               <p class="mt-0.5 x-aux">참조 없이 글만으로 만들었어요</p>
@@ -275,7 +267,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">회색 카드와 폰</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Seedream 5.5 · 31자 · 오늘 10:05 시작 · 12초</p>
-              <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진</p>
               <p class="mt-1 x-aux">▼ 전체 프롬프트 보기</p>
               <p class="mt-0.5 x-aux">참조 없이 글만으로 만들었어요</p>
@@ -299,7 +290,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">집 앞 정면 2K</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">GPT Image 2.5 Flare · 397자 · 11월 11일 10:41 시작 · 10초</p>
-              <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Photorealistic exterior photograph, 16:9, eye leve</p>
               <p class="mt-1 x-aux">▼ 전체 프롬프트 보기</p>
               <p class="mt-0.5 x-aux">참조 없이 글만으로 만들었어요</p>
@@ -323,7 +313,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">차 실내 전체</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Nano Banana Pro · 445자 · 11월 11일 10:42 시작 · 11초</p>
-              <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Photorealistic car interior, 16:9, 24 mm lens, see<span>@Image1</span>. Beige leather seats, black dashboard, steering w<span>@Image1</span>, in the same morning light. No people, no text.</p>
               <p class="mt-1 x-aux">▼ 전체 프롬프트 보기</p>
               
@@ -347,7 +336,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">아기 카시트·쪽쪽이</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Seedream 5.5 · 331자 · 11월 10일 10:43 시작 · 12초</p>
-              <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Photorealistic close-up, 4:3, 50 mm lens. The grey<span>@Image1</span>, shot from the open rear door. A light-blue pacif</p>
               <p class="mt-1 x-aux">▼ 전체 프롬프트 보기</p>
               
@@ -371,7 +359,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 2장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">배너 배경(가로)</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Seedream 5.5 · 695자 · 11월 11일 10:41 시작 · 8초</p>
-              <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p>
               <p class="mt-1 x-aux">▼ 전체 프롬프트 보기</p>
               <p class="mt-0.5 x-aux">참조 없이 글만으로 만들었어요</p>
@@ -395,7 +382,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 x-aux"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">배너 배경(세로)</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 x-aux">Seedream 5.5 · 363자 · 11월 11일 10:42 시작 · 9초</p>
-              <div class="mt-1 flex items-center gap-1 x-aux"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Same scene as<span>@Image1</span>, recomposed as a vertical 9:16 mobile banner. Kee<span>@Image1</span>. The model is centred and fills the lower half; t</p>
               <p class="mt-1 x-aux">▼ 전체 프롬프트 보기</p>
               
@@ -419,37 +405,23 @@ const onLayerKeydown = (event, layer) => {
           <CardContent class="space-y-4 p-5">
             <XImageSheetTabs />
             <div>
-              <p class="text-(length:--x-text-xs) font-medium">모델</p>
+              <p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">모델<XHint :text="spec.guide" side="bottom" /></p>
               <SelectMenu v-model="imageModel" searchable aria-label="모델" :options="imageModels"><template #default="{ selected }"><XButton variant="outline" class="mt-1 h-9 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
             </div>
-            <div>
-              <p v-if="spec.refImage" class="text-(length:--x-text-xs) font-medium">{{ spec.refNote }}</p>
-              <p class="mt-1 leading-relaxed x-aux">{{ spec.guide }}</p>
-            </div>
             <div v-if="spec.refImage">
-              <div class="flex items-center justify-between"><p class="text-(length:--x-text-xs) font-medium">참조 이미지</p><span class="x-aux">{{ spec.refImage ? '0 / ' + spec.refImage + '장' : '참조 없음' }}</span></div>
+              <div class="flex items-center justify-between"><p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">참조 이미지<XHint :text="refHint" /></p><span class="x-aux">{{ spec.refImage ? '0 / ' + spec.refImage + '장' : '참조 없음' }}</span></div>
               <LibraryReferencePanel target="image" compact :accept="['image','character','background']" :limit="spec.refImage || 0" class="mt-2" />
-              <div class="mt-2 grid grid-cols-2 gap-2">
-                <div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="relative flex rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><button type="button" data-ref-nodrag class="absolute right-1 top-1 flex size-6 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card)/80 text-(--x-text)" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></button></div>
-                <span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span>
-              </div>
-              <p class="mt-2 leading-relaxed x-aux">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. 정적 PNG·JPEG·WebP, 장당 20MB 이하. <span>슬롯을 끌어서 순서를 바꿀 수 있어요.</span></p>
             </div>
-            <div v-if="spec.refImage" class="flex items-center justify-between">
-              <span class="text-(length:--x-text-xs)">→</span>
+            <div v-if="spec.refImage" class="flex items-center gap-2">
+              <XButton as="a" href="#screen-10" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="컴퓨터에서 올린 그림을 이번 생성에만 써요">이번만 쓰기</XButton>
+              <XButton as="a" href="#screen-10" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="컴퓨터에서 올린 그림을 프로젝트 에셋에도 저장해요">프로젝트에도 저장</XButton>
+              <span class="flex-1" />
               <XButton as="a" href="#screen-19" variant="ghost" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
             </div>
-            <div v-if="spec.refImage">
-              <p class="text-(length:--x-text-xs)">컴퓨터에서 올린 그림은</p>
-              <div class="mt-2 flex gap-2">
-                <XButton as="a" href="#screen-10" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이번만 쓰기</XButton>
-                <XButton as="a" href="#screen-10" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">프로젝트에도 저장</XButton>
-              </div>
-            </div>
             <div>
-              <div class="x-prompt-head"><p class="flex items-baseline gap-2 text-(length:--x-text-xs) font-medium">프롬프트<span class="font-normal x-aux">@를 치면 내 에셋을 불러와요</span></p><div class="flex shrink-0 items-center gap-2 x-aux"><span>A−</span><span>13px</span><span>A+</span></div></div>
+              <div class="x-prompt-head"><p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">프롬프트<XHint text="@를 치면 내 에셋을 불러와요. 작성하는 동안 프롬프트·레퍼런스가 자동 저장돼요." /></p></div>
               <div class="x-prompt-box"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-[96px] w-full resize-none rounded-lg border border-(--x-border) bg-[rgba(255,255,255,0.03)] p-3 pb-12 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
-              <div class="x-prompt-meta"><p class="min-w-0 flex-1 leading-relaxed x-aux">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><span class="shrink-0 pt-0.5 tabular-nums x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
+              <div class="x-prompt-meta"><span class="flex-1" /><span class="shrink-0 pt-0.5 tabular-nums x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
             </div>
             <div class="flex flex-wrap gap-2">
               <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
@@ -458,28 +430,26 @@ const onLayerKeydown = (event, layer) => {
 <SelectMenu v-if="backgrounds.length" v-model="background" aria-label="배경" :options="backgrounds"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">배경: {{ selected.label }} ▾</XButton></template></SelectMenu>
               <SelectMenu v-model="count" aria-label="장수" :options="counts"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
             </div>
-            <div class="x-storage-row"><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 위치</p></div>
             <div>
               <XButton as="a" href="#screen-11" class="h-11 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">{{ ctaText }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ priceText }}</span></XButton>
             </div>
             <div class="flex items-center justify-between text-(length:--x-text-xs)"><span><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span><span class="text-(--x-text-3)">개인 지갑 잔액 <XCreditBadge variant="amount" /></span></div>
             <!-- 레이어 분해·분리는 Seedream 5.5 전용 — 다른 모델에서는 노출하지 않는다 (Cha 지시) -->
             <div v-if="layerEnabled" class="border-t border-(--x-border) pt-4">
-              <p class="text-(length:--x-text-sm) font-semibold">레이어 분해</p>
-              <p class="mt-1 leading-relaxed x-aux">모델 · Seedream 5.5 · [이미지 생성] · [레이어 분해 NEW] 한 장의 이미지를 배경, 오브젝트, 텍스트 레이어로 분리하세요.</p>
-              <p class="mt-2 leading-relaxed x-aux">분해할 이미지 1장 · 정적 PNG/JPEG · 최대 20MiB thank-you-poster.png · 1776×998 · [이미지 교체]</p>
-              <p class="mt-2 leading-relaxed x-aux">프롬프트 (선택 사항) · 최대 2000자 분리할 대상을 설명하세요. 비워두면 이미지의 요소를 자동으로 분해합니다.</p>
-              <XButton as="a" href="#screen-11" variant="outline" class="mt-3 h-10 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">레이어 분해</XButton>
-              <p class="mt-2 leading-relaxed x-aux">선택한 이미지 1장을 분해합니다. 실제 결과는 최대 출력 수보다 적을 수 있습니다. 실측 설정 불러오기 · 1K / 최대 15장 / OCR 켜기</p>
-              <p class="mt-2 leading-relaxed x-aux">Options · 레이어 모드 Resolution · 1K / 1.5K / 2K · 기본값 1K 최대 출력 수 · 30 · 2–100 · 베이스 포함 텍스트 인식 · 꺼짐 · 텍스트와 글꼴·색상 정보를 함께 받기 파일 형식 · PNG · 레이어 투명 배경</p>
+              <div class="flex items-center gap-1">
+                <p class="text-(length:--x-text-sm) font-semibold">레이어 분해</p>
+                <XHint text="한 장의 이미지를 배경·오브젝트·텍스트 레이어로 나눠요. 정적 PNG/JPEG 1장, 최대 20MiB · 프롬프트는 선택(최대 2000자) · 기본 1K, 투명 배경 PNG로 받아요." />
+                <span class="flex-1" />
+                <XButton as="a" href="#screen-11" variant="outline" class="h-10 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">레이어 분해</XButton>
+              </div>
               <div class="mt-4 border-t border-(--x-border) pt-4">
                 <div class="flex items-center gap-2">
                   <p class="text-(length:--x-text-sm) font-bold">레이어 분리</p>
+                  <XHint text="생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요." />
                   <XChip v-if="layerEnabled" class="border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-brand)">Seedream 5.5</XChip>
                   <span class="flex-1" />
                   <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
                 </div>
-                <p v-if="layerEnabled" class="mt-1.5 leading-5 x-aux">생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요.</p>
                 <div>
                   <div ref="layerCanvas" role="group" aria-label="레이어 미리보기" class="relative mt-3 aspect-[16/10] w-full select-none overflow-hidden rounded-xl border border-(--x-border) " style="background-image:repeating-conic-gradient(var(--x-border) 0% 25%,var(--x-elevated) 0% 50%);background-size:18px 18px">
                     <div v-for="(layer, index) in layers" v-show="layer.visible" :key="layer.id" tabindex="0" role="button"
@@ -573,7 +543,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">카드와 폰 1인칭</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Seedream 5.5 · 37자 · 오늘 09:52 시작 · 14초</p>
-              <div class="mt-1 flex items-center gap-1 text-(length:--x-text-xs) text-(--x-text-3)"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">축제 잔디밭, 한 손에 초록 카드, 다른 손에 폰을 든 1인칭 사진</p>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
               <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
@@ -597,7 +566,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">회색 카드와 폰</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Seedream 5.5 · 31자 · 오늘 10:05 시작 · 12초</p>
-              <div class="mt-1 flex items-center gap-1 text-(length:--x-text-xs) text-(--x-text-3)"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진</p>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
               <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
@@ -621,7 +589,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">집 앞 정면 2K</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">GPT Image 2.5 Flare · 397자 · 11월 11일 10:41 시작 · 10초</p>
-              <div class="mt-1 flex items-center gap-1 text-(length:--x-text-xs) text-(--x-text-3)"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Photorealistic exterior photograph, 16:9, eye leve</p>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
               <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
@@ -645,7 +612,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">차 실내 전체</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Nano Banana Pro · 445자 · 11월 11일 10:42 시작 · 11초</p>
-              <div class="mt-1 flex items-center gap-1 text-(length:--x-text-xs) text-(--x-text-3)"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Photorealistic car interior, 16:9, 24 mm lens, see<span>@Image1</span>. Beige leather seats, black dashboard, steering w<span>@Image1</span>, in the same morning light. No people, no text.</p>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
               
@@ -669,7 +635,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">아기 카시트·쪽쪽이</p><span><Pencil :size="15" /></span><span><Check :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Seedream 5.5 · 331자 · 11월 10일 10:43 시작 · 12초</p>
-              <div class="mt-1 flex items-center gap-1 text-(length:--x-text-xs) text-(--x-text-3)"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Photorealistic close-up, 4:3, 50 mm lens. The grey<span>@Image1</span>, shot from the open rear door. A light-blue pacif</p>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
               
@@ -693,7 +658,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 2장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">배너 배경(가로)</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Seedream 5.5 · 695자 · 11월 11일 10:41 시작 · 8초</p>
-              <div class="mt-1 flex items-center gap-1 text-(length:--x-text-xs) text-(--x-text-3)"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
               <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">참조 없이 글만으로 만들었어요</p>
@@ -717,7 +681,6 @@ const onLayerKeydown = (event, layer) => {
               <div class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><span>레퍼런스 크기</span><span class="text-(--x-text)">2K · 1장</span><a href="#screen-ta-10" class="contents"><span class="ml-2 rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">정보</span></a><a href="#screen-ta-11" class="contents"><span class="rounded-sm border border-(--x-border) px-1.5 py-0.5 text-(length:--x-text-xs)">편집</span></a></div>
               <div class="mt-2 flex items-center gap-2"><p class="text-(length:--x-text-sm) font-medium">배너 배경(세로)</p><span><Pencil :size="15" /></span><span><Plus :size="15" /></span><span class="text-(--x-brand)"><Star :size="15" fill="currentColor" /></span></div>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Seedream 5.5 · 363자 · 11월 11일 10:42 시작 · 9초</p>
-              <div class="mt-1 flex items-center gap-1 text-(length:--x-text-xs) text-(--x-text-3)"><span>A−</span><span>12.5px</span><span>A+</span></div>
               <p class="mt-2 text-(length:--x-text-xs) leading-relaxed">Same scene as<span>@Image1</span>, recomposed as a vertical 9:16 mobile banner. Kee<span>@Image1</span>. The model is centred and fills the lower half; t</p>
               <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">▼ 전체 프롬프트 보기</p>
               
@@ -741,37 +704,23 @@ const onLayerKeydown = (event, layer) => {
           <CardContent class="space-y-4 p-5">
             <XImageSheetTabs />
             <div>
-              <p class="text-(length:--x-text-xs) font-medium">모델</p>
+              <p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">모델<XHint :text="spec.guide" side="bottom" /></p>
               <SelectMenu v-model="imageModel" searchable aria-label="모델" :options="imageModels"><template #default="{ selected }"><XButton variant="outline" class="mt-1 h-9 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
             </div>
-            <div>
-              <p v-if="spec.refImage" class="text-(length:--x-text-xs) font-medium">{{ spec.refNote }}</p>
-              <p class="mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ spec.guide }}</p>
-            </div>
             <div v-if="spec.refImage">
-              <div class="flex items-center justify-between"><p class="text-(length:--x-text-xs) font-medium">참조 이미지</p><span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ spec.refImage ? '0 / ' + spec.refImage + '장' : '참조 없음' }}</span></div>
+              <div class="flex items-center justify-between"><p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">참조 이미지<XHint :text="refHint" /></p><span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ spec.refImage ? '0 / ' + spec.refImage + '장' : '참조 없음' }}</span></div>
               <LibraryReferencePanel target="image" compact :accept="['image','character','background']" :limit="spec.refImage || 0" class="mt-2" />
-              <div class="mt-2 grid grid-cols-2 gap-2">
-                <div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="relative flex rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><button type="button" data-ref-nodrag class="absolute right-1 top-1 flex size-6 items-center justify-center rounded-md border border-(--x-border) bg-(--x-card)/80 text-(--x-text)" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></button></div>
-                <span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span>
-              </div>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. 정적 PNG·JPE <span>슬롯을 끌어서 순서를 바꿀 수 있어요.</span></p>
             </div>
-            <div v-if="spec.refImage" class="flex items-center justify-between">
-              <span class="text-(length:--x-text-xs)">→</span>
+            <div v-if="spec.refImage" class="flex items-center gap-2">
+              <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" title="컴퓨터에서 올린 그림을 이번 생성에만 써요">이번만 쓰기</XButton>
+              <XButton as="a" href="#screen-ta-18" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" title="컴퓨터에서 올린 그림을 프로젝트 에셋에도 저장해요">프로젝트에도 저장</XButton>
+              <span class="flex-1" />
               <XButton as="a" href="#screen-ta-19" variant="ghost" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
             </div>
-            <div v-if="spec.refImage">
-              <p class="text-(length:--x-text-xs)">컴퓨터에서 올린 그림은</p>
-              <div class="mt-2 flex gap-2">
-                <XButton as="a" href="#screen-ta-10" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이번만 쓰기</XButton>
-                <XButton as="a" href="#screen-ta-18" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프로젝트에도 저장</XButton>
-              </div>
-            </div>
             <div>
-              <div class="x-prompt-head"><p class="flex items-baseline gap-2 text-(length:--x-text-xs) font-medium">프롬프트<span class="font-normal x-aux">@를 치면 내 에셋을 불러와요</span></p><div class="flex shrink-0 items-center gap-2 x-aux"><span>A−</span><span>13px</span><span>A+</span></div></div>
+              <div class="x-prompt-head"><p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">프롬프트<XHint text="@를 치면 내 에셋을 불러와요. 작성하는 동안 프롬프트·레퍼런스가 자동 저장돼요." /></p></div>
               <div class="x-prompt-box"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-[96px] w-full resize-none rounded-lg border border-(--x-border) bg-[rgba(255,255,255,0.03)] p-3 pb-12 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
-              <div class="x-prompt-meta"><p class="min-w-0 flex-1 leading-relaxed x-aux">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><span class="shrink-0 pt-0.5 tabular-nums x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
+              <div class="x-prompt-meta"><span class="flex-1" /><span class="shrink-0 pt-0.5 tabular-nums x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
             </div>
             <div class="flex flex-wrap gap-2">
               <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
@@ -780,7 +729,6 @@ const onLayerKeydown = (event, layer) => {
 <SelectMenu v-if="backgrounds.length" v-model="background" aria-label="배경" :options="backgrounds"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경: {{ selected.label }} ▾</XButton></template></SelectMenu>
               <SelectMenu v-model="count" aria-label="장수" :options="counts"><template #default="{ selected }"><XButton variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
             </div>
-            <div class="x-storage-row"><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 위치</p></div>
             <div class="flex items-center gap-3">
               <XButton as="a" href="#screen-ta-11" class="h-9 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
               <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ priceText }}</span>
@@ -788,21 +736,20 @@ const onLayerKeydown = (event, layer) => {
             <div class="flex items-center justify-between text-(length:--x-text-xs)"><span><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span><span class="text-(--x-text-3)">개인 지갑 잔액 <XCreditBadge variant="amount" /></span></div>
             <!-- 레이어 분해·분리는 Seedream 5.5 전용 — 다른 모델에서는 노출하지 않는다 (Cha 지시) -->
             <div v-if="layerEnabled" class="border-t border-(--x-border) pt-4">
-              <p class="text-(length:--x-text-sm) font-semibold">레이어 분해</p>
-              <p class="mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">모델 · Seedream 5.5 · [이미지 생성] · [레이어 분해 NEW] 한 장의 이미지를 배경, 오브젝트, 텍스트 레이어로 분리하세요.</p>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">분해할 이미지 1장 · 정적 PNG/JPEG · 최대 20MiB thank-you-poster.png · 1776×998 · [이미지 교체]</p>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">프롬프트 (선택 사항) · 최대 2000자 분리할 대상을 설명하세요. 비워두면 이미지의 요소를 자동으로 분해합니다.</p>
-              <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 mt-3 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">레이어 분해</XButton>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">선택한 이미지 1장을 분해합니다. 실제 결과는 최대 출력 수보다 적을 수 있습니다. 실측 설정 불러오기 · 1K / 최대 15장 / OCR 켜기</p>
-              <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">Options · 레이어 모드 Resolution · 1K / 1.5K / 2K · 기본값 1K 최대 출력 수 · 30 · 2–100 · 베이스 포함 텍스트 인식 · 꺼짐 · 텍스트와 글꼴·색상 정보를 함께 받기 파일 형식 · PNG · 레이어 투명 배경</p>
+              <div class="flex items-center gap-1">
+                <p class="text-(length:--x-text-sm) font-semibold">레이어 분해</p>
+                <XHint text="한 장의 이미지를 배경·오브젝트·텍스트 레이어로 나눠요. 정적 PNG/JPEG 1장, 최대 20MiB · 프롬프트는 선택(최대 2000자) · 기본 1K, 투명 배경 PNG로 받아요." />
+                <span class="flex-1" />
+                <XButton as="a" href="#screen-ta-11" variant="outline" class="h-9 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">레이어 분해</XButton>
+              </div>
               <div class="mt-4 border-t border-(--x-border) pt-4">
                 <div class="flex items-center gap-2">
                   <p class="text-(length:--x-text-sm) font-bold">레이어 분리</p>
+                  <XHint text="생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요." />
                   <XChip v-if="layerEnabled" class="border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-brand)">Seedream 5.5</XChip>
                   <span class="flex-1" />
                   <button type="button" class="whitespace-nowrap rounded-lg border border-(--x-border) bg-(--x-card-muted) px-3 py-1.5 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-elevated)" @click="resetLayers">위치 초기화</button>
                 </div>
-                <p v-if="layerEnabled" class="mt-1.5 text-(length:--x-text-xs) leading-5 text-(--x-text-3)">생성 결과를 레이어로 나눠 보여줘요. 미리보기에서 레이어를 끌어 옮길 수 있어요.</p>
                 <div>
                   <div ref="layerCanvas" role="group" aria-label="레이어 미리보기" class="relative mt-3 aspect-[16/10] w-full select-none overflow-hidden rounded-xl border border-(--x-border) max-w-[560px]" style="background-image:repeating-conic-gradient(var(--x-border) 0% 25%,var(--x-elevated) 0% 50%);background-size:18px 18px">
                     <div v-for="(layer, index) in layers" v-show="layer.visible" :key="layer.id" tabindex="0" role="button"
