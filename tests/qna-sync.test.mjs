@@ -9,13 +9,14 @@ import { join } from 'node:path'
 const dir = mkdtempSync(join(tmpdir(), 'qna-'))
 const rt = t => [{ plain_text: t }]
 const blk = (type, text, extra = {}) => ({ type, has_children: false, [type]: { rich_text: rt(text) }, ...extra })
-const page = (id, q, { priority = '1', no = 1, created = '2026-01-01' } = {}) => ({
+const page = (id, q, { priority = '1', no = 1, created = '2026-01-01', hub = '게시' } = {}) => ({
   id, archived: false, created_time: created,
   properties: {
     '질문': { type: 'title', title: rt(q) },
     'Slug': { type: 'rich_text', rich_text: rt(`slug-${id}`) },
     '우선순위': { type: 'select', select: { name: priority } },
     'No': { type: 'number', number: no },
+    '허브 게시': { type: 'select', select: { name: hub } },
   },
 })
 // 본문: 답변 제목 + 한국어 + 언어별 토글(하위 블록에 Q/답)
@@ -29,7 +30,7 @@ const body = (id, ko, langs = ['en', 'ja', 'zh']) => {
   return blocks
 }
 
-function run(pages, bodies = {}, { status = 200, limit } = {}) {
+function run(pages, bodies = {}, { status = 200, limit, saved = {}, dump } = {}) {
   const mock = join(dir, 'mock.mjs')
   writeFileSync(mock, `const B = ${JSON.stringify(bodies)}
 globalThis.fetch = async (url) => {
@@ -40,8 +41,10 @@ globalThis.fetch = async (url) => {
   const out = join(dir, 'qna.json')
   writeFileSync(out, '[{"q":"기존","a":"그대로"}]\n')
   for (const l of ['en', 'ja', 'zh']) writeFileSync(join(dir, `${l}.json`), '{"기존 키":"x"}\n')
+  const trFile = join(dir, 'tr.json')
+  writeFileSync(trFile, JSON.stringify(saved))
   const log = execFileSync('node', ['--import', mock, 'scripts/sync-notion-qna.mjs'], {
-    env: { ...process.env, NOTION_TOKEN: 'x', QNA_OUT: out, QNA_LOCALES_DIR: dir, GITHUB_ACTIONS: '', ...(limit ? { QNA_LIMIT: String(limit) } : {}) },
+    env: { ...process.env, NOTION_TOKEN: 'x', QNA_OUT: out, QNA_LOCALES_DIR: dir, QNA_TRANSLATIONS: trFile, GITHUB_ACTIONS: '', ...(limit ? { QNA_LIMIT: String(limit) } : {}), ...(dump ? { QNA_DUMP: String(dump) } : {}) },
     encoding: 'utf8',
   })
   const loc = Object.fromEntries(['en', 'ja', 'zh'].map(l => [l, JSON.parse(readFileSync(join(dir, `${l}.json`), 'utf8'))]))
@@ -78,5 +81,28 @@ describe('노션 Q&A 동기화', () => {
     const { items, log } = run([], {}, { status: 401 })
     assert.deepEqual(items, [{ q: '기존', a: '그대로' }])
     assert.match(log, /동기화 실패/)
+  })
+  it('답변 구역만 쓰고 게시용 출처·내부 근거는 버린다', () => {
+    const b = body('a', '진짜 답')
+    b.a.splice(2, 0, blk('heading_2', '게시용 출처'), blk('paragraph', '출처: 내부'), blk('heading_2', '내부 근거'), blk('paragraph', '개발시트'))
+    const { items } = run([page('a', '질문')], b)
+    assert.deepEqual(items, [{ q: '질문', a: '진짜 답' }])
+  })
+  it('허브 게시가 "게시"인 행만 쓴다', () => {
+    const { items } = run([page('a', '미게시 질문', { hub: '미게시', no: 0 }), page('b', '게시 질문')], { ...body('a', '답a'), ...body('b', '답b') })
+    assert.deepEqual(items, [{ q: '게시 질문', a: '답b' }])
+  })
+  it('노션 번역이 없으면 저장소 번역을 쓰되, 한국어가 바뀐 것은 버린다', () => {
+    const tr = (q, a) => ({ ko: { q, a }, en: { q: 'EN', a: 'EN a' }, ja: { q: 'JA', a: 'JA a' }, zh: { q: 'ZH', a: 'ZH a' } })
+    const { items, loc, log } = run([page('a', '질문a'), page('b', '질문b', { no: 2 })], { ...body('a', '답a', []), ...body('b', '답b', []) },
+      { saved: { a: tr('질문a', '답a'), b: tr('질문b', '옛 답') } })
+    assert.deepEqual(items, [{ q: '질문a', a: '답a' }])
+    assert.equal(loc.ja['답a'], 'JA a')
+    assert.match(log, /1개는 노션 한국어가 바뀌어/)
+  })
+  it('QNA_DUMP는 파일을 쓰지 않고 후보만 출력한다', () => {
+    const { items, log } = run([page('a', '질문a')], body('a', '답a', []), { dump: 5 })
+    assert.deepEqual(items, [{ q: '기존', a: '그대로' }])
+    assert.match(log, /"id": "a"[\s\S]*"a": "답a"/)
   })
 })

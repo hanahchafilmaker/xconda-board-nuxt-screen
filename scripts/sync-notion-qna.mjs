@@ -12,14 +12,22 @@
 //   질문  = 제목(title) 열
 //   답변  = 이름에 "답"/"answer"/"내용"이 든 텍스트 열, 없으면 페이지 본문
 //   순서  = 이름에 "순서"/"order"가 든 숫자 열 (없으면 노션에 만든 순서)
-//   공개  = 이름에 "공개"/"게시"/"노출"/"publish"가 든 체크박스 열이 있으면 체크된 것만
+//   공개  = 이름에 "공개"/"게시"/"노출"/"publish"가 든 체크박스 열은 체크된 것만,
+//           선택 열(예: 허브 게시)은 값이 "게시"/"공개"인 것만
 //   우선  = 이름에 "우선"/"priority"가 든 선택 열 (값이 작을수록 먼저)
 //
 // 번역: 페이지 본문을 하위 블록(토글·열 등)까지 읽고, "English"/"日本語"/"中文"
 // (또는 영어·일본어·중국어·EN·JA·ZH) 제목으로 언어 구역을 나눈다. 각 구역의 첫 줄이
 // "Q"로 시작하면 질문 번역, 나머지는 답변 번역이다. 번역은 빌드 때만
 // app/locales/{en,ja,zh}.json에 합쳐 넣는다(화면 번역은 한국어 문장을 키로 찾는다).
+// 노션에 번역이 없으면 저장소의 app/data/qna-translations.json(페이지 ID별 번역)을 쓴다.
+// 그 번역은 만들 때의 한국어(ko)를 함께 적어 두고, 노션 한국어가 바뀌면 낡은 번역으로 보고 쓰지 않는다.
 // 노출: 영·일·중이 모두 있는 항목만, 우선순위·No 순으로 QNA_LIMIT개(기본 10).
+//
+// 본문 중 "답변" 구역만 답으로 쓴다. "게시용 출처"·"내부 근거" 같은 다른 제목 아래는 버린다.
+//
+// QNA_DUMP=N 이면 아무 파일도 쓰지 않고, 노출 후보 상위 N개(게시 대상, 답변 구역만)를
+// JSON으로 출력한다 — 번역할 원문을 뽑을 때 쓴다.
 //
 // 토큰이 없거나 노션 호출이 실패하면 저장소의 qna.json을 그대로 두고 0으로 끝난다
 // (배포를 막지 않는다). 가져온 항목이 0개여도 덮어쓰지 않는다.
@@ -34,6 +42,8 @@ const token = process.env.NOTION_TOKEN
 const dbId = (process.env.NOTION_QNA_DB || DEFAULT_DB).replace(/-/g, '')
 const localesDir = process.env.QNA_LOCALES_DIR || join(root, 'app/locales')
 const limit = Number(process.env.QNA_LIMIT || 10)
+const dump = Number(process.env.QNA_DUMP || 0)
+const trFile = process.env.QNA_TRANSLATIONS || join(root, 'app/data/qna-translations.json')
 const inCI = !!process.env.GITHUB_ACTIONS
 const warn = msg => console.log(inCI ? `::warning::${msg}` : `⚠ ${msg}`)
 
@@ -91,17 +101,21 @@ const LANG = {
   ja: /^(?:日本語|일본어|일문|JA|JP|JPN|Japanese)\s*(?:[:：]|\(.*\)|（.*）|[-·/].*)?\s*$/i,
   zh: /^(?:中文|简体中文|繁體中文|중국어|중문|ZH|CN|CHN|Chinese)\s*(?:[:：]|\(.*\)|（.*）|[-·/].*)?\s*$/i,
 }
-const ANSWER_LABEL = /^(?:답변|답|A|Answer)\s*[:.]?$/i
+const ANSWER_LABEL = /^(?:답변|답|A|Answer|回答|答)\s*[:.：]?$/i
+const isHeading = b => /^heading_/.test(b.type)
 // 블록 목록 → { ko, en, ja, zh } 각 { q?, a }
 function splitLanguages(blocks) {
   const sec = { ko: [] }
   let cur = 'ko'
+  let skip = false // 답변이 아닌 제목(게시용 출처·내부 근거 등) 아래
   for (const b of blocks) {
     const t = b.text.replace(/^[\s#*·•\-[\]🇰🇷🇺🇸🇬🇧🇯🇵🇨🇳]+/u, '').trim()
     // 언어 이름만 있는 줄(예: "English", "日本語 (Japanese)")만 구역 제목으로 본다
     const lang = t.length <= 30 ? Object.keys(LANG).find(k => LANG[k].test(t)) : undefined
-    if (lang) { cur = lang; sec[cur] ||= []; continue }
-    if (!b.text || ANSWER_LABEL.test(t) || b.type === 'divider') continue
+    if (lang) { cur = lang; sec[cur] ||= []; skip = false; continue }
+    if (ANSWER_LABEL.test(t)) { skip = false; continue }
+    if (isHeading(b)) { skip = true; continue }
+    if (skip || !b.text || b.type === 'divider') continue
     sec[cur].push(b.type.endsWith('list_item') ? `· ${b.text}` : b.text)
   }
   const result = {}
@@ -140,31 +154,54 @@ try {
   const answerKey = pick(props, 'rich_text', /답|answer|내용|본문|content|body/i)
   const orderKey = pick(props, 'number', /순서|order|정렬|sort|^no\.?$/i)
   const priorityKey = pick(props, 'select', /우선|priority/i)
-  const publishKey = pick(props, 'checkbox', /공개|게시|노출|publish|visible|show/i)
+  const PUBLISH = /공개|게시|노출|publish|visible|show/i
+  const publishKey = pick(props, 'checkbox', PUBLISH)
+  const publishSelect = publishKey ? undefined : pick(props, 'select', PUBLISH)
   if (!titleKey) throw new Error(`질문(제목) 열을 찾지 못했습니다: ${Object.keys(props).join(', ')}`)
 
-  const kept = rows.filter(r => !publishKey || r.properties[publishKey].checkbox)
+  const kept = rows.filter(r => publishKey ? r.properties[publishKey].checkbox
+    : publishSelect ? /^(?:게시|공개|노출|published?|yes|on)$/i.test(r.properties[publishSelect].select?.name || '')
+      : true)
+  console.log(`게시 대상 ${kept.length}/${rows.length}개${publishSelect ? ` (${publishSelect}=게시)` : ''}`)
+  if (!kept.length) throw new Error('게시 대상 행이 없습니다')
   const trees = await mapLimit(kept, 4, r => blockTree(r.id))
   // 본문 구조를 확인할 수 있게 첫 페이지의 블록 윤곽을 남긴다.
   console.log(`본문 윤곽(${plain(kept[0].properties[titleKey].title)}):\n${trees[0].slice(0, 40).map(b => `${'  '.repeat(b.depth)}${b.type}: ${b.text.slice(0, 50)}`).join('\n')}`)
 
+  let saved = {}
+  try { saved = JSON.parse(readFileSync(trFile, 'utf8')) } catch {}
+  let stale = 0
   const all = kept.map((r, i) => {
     const langs = splitLanguages(trees[i])
-    const ko = answerKey ? plain(r.properties[answerKey].rich_text) : langs.ko?.a
+    const q = plain(r.properties[titleKey].title)
+    const a = (answerKey ? plain(r.properties[answerKey].rich_text) : langs.ko?.a) || ''
+    // 노션 번역이 없으면 저장소 번역 — 한국어가 그때와 같을 때만
+    const s = saved[r.id.replace(/-/g, '')]
+    const fresh = s && s.ko?.q === q && s.ko?.a === a
+    if (s && !fresh) stale++
+    const tr = {}
+    for (const l of ['en', 'ja', 'zh']) tr[l] = langs[l]?.q && langs[l]?.a ? langs[l] : fresh ? s[l] : undefined
     return {
-      q: plain(r.properties[titleKey].title),
-      a: ko || '',
-      tr: { en: langs.en, ja: langs.ja, zh: langs.zh },
+      id: r.id.replace(/-/g, ''),
+      q,
+      a,
+      tr,
       priority: priorityKey ? rank(r.properties[priorityKey].select?.name) : Infinity,
       order: orderKey ? rank(r.properties[orderKey].number) : Infinity,
       created: r.created_time,
     }
   }).filter(it => it.q && it.a)
+  const byRank = (x, y) => x.priority - y.priority || x.order - y.order || x.created.localeCompare(y.created)
+  if (dump) {
+    console.log(JSON.stringify([...all].sort(byRank).slice(0, dump).map(({ id, q, a, priority, order }) => ({ id, priority, order, q, a })), null, 2))
+    process.exit(0)
+  }
+  if (stale) warn(`저장소 번역 ${stale}개는 노션 한국어가 바뀌어 쓰지 않았습니다 — 다시 번역하세요`)
   const full = it => ['en', 'ja', 'zh'].every(l => it.tr[l]?.q && it.tr[l]?.a)
   const complete = all.filter(full)
   console.log(`질문·답변 있음 ${all.length}개 · 영·일·중 모두 있음 ${complete.length}개 (질문까지 번역된 언어 수: ${['en', 'ja', 'zh'].map(l => `${l} ${all.filter(it => it.tr[l]?.q).length}`).join(', ')})`)
   const items = complete
-    .sort((x, y) => x.priority - y.priority || x.order - y.order || x.created.localeCompare(y.created))
+    .sort(byRank)
     .slice(0, limit)
   if (!items.length) throw new Error('영·일·중 번역이 모두 있는 질문이 0개입니다 — 위 본문 윤곽으로 번역 위치를 확인하세요')
 
