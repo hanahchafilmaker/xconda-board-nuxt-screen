@@ -127,6 +127,7 @@ import type { Device } from '~/data/viewer-screens'
 const VibePanel = defineAsyncComponent(() => import('~/components/VibePanel.vue'))
 import { HUB_CONTEXT_BY_SCREEN, hubItemBySlug } from '~/data/hub-content'
 import { CREDIT_BALANCE_LABEL, CREDIT_BALANCE_TEXT } from '~/data/wallet'
+import { QNA_ITEMS } from '~/data/qna'
 import { GraduationCap, MonitorSmartphone } from '@lucide/vue'
 import { motion } from 'motion-v'
 import { Toaster, toast } from 'vue-sonner'
@@ -1687,6 +1688,10 @@ function ensureUiuxEntries(screen: HTMLElement) {
 
 // Q&A·체험 선택 화면 (Cha 2026-12-16 결정표 8·9): 전용 화면이 없어 셸 공통
 // 전체 화면 패널로 연다. 체험은 Flex/Blocking 중 고르고, Q&A는 로그인 후 사용.
+// 노션에서 온 글은 마크업으로 해석하지 않는다.
+function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!)
+}
 function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
   screen.querySelector('.service-shell-screen')?.remove()
   const prefix = device.value === 'mo' ? '#mo-' : device.value === 'ta' ? '#screen-ta-' : '#screen-'
@@ -1695,23 +1700,14 @@ function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
   el.setAttribute('role', 'dialog')
   el.setAttribute('aria-modal', 'true')
   el.setAttribute('aria-label', kind === 'qna' ? 'Q&A' : '체험 선택')
-  // 허브 Q&A(hub.xconda.ai) 실제 질문·답변을 가져왔다 (Cha 2026-12-16).
-  const qa = [
-    ['같은 사람 얼굴 사진을 여러 장 넣으면 더 정확해지나요?', '오히려 반대예요. 같은 얼굴 사진이 여러 장이면 특징이 섞여 흐려질 수 있어요. 인물 한 명에 얼굴 이미지 1장이 원칙이에요.'],
-    ['Turn은 사진 없이도 쓸 수 있나요?', '네. 앞·왼쪽·오른쪽·뒤 네 칸을 비워 두면 설명만으로 공간을 만들어요. 앞 사진 한 장만 있어도 되고, 있는 방향 사진만 넣어도 돼요.'],
-    ['가격에 세금이 포함돼 있나요?', '한국 가격은 부가세 10%가 포함돼 있어요. 한국 밖 가격은 세금이 빠져 있어 결제 때 거주지에 따라 세금이 붙을 수 있고, 최종 금액은 결제 확인 전에 보여 드려요.'],
-    ['스킬은 어떻게 설치하나요?', '허브에서 스킬 ZIP을 내려받아 Claude의 Customize > Skills에서 + 를 누르고 Create skill > Upload a skill로 올린 뒤, 목록에 나타나면 켜 주세요. 설정에서 코드 실행이 켜져 있어야 해요.'],
-    ['결과가 마음에 안 들면 프롬프트를 처음부터 다시 써야 하나요?', '아니요. 프롬프트 스킬에서 고칠 점을 말하면 편집기의 프롬프트가 바뀌고, 그걸로 다시 생성하면 돼요. 원하는 컷이 될 때까지 반복할 수 있어요.'],
-    ['가격이나 약관이 바뀌면 미리 알려 주나요?', '네. 가격 변경은 시행 30일 전에 알리고, 이미 결제한 금액은 옛 가격으로 청구돼요. 약관 변경은 7일 전, 회원에게 불리한 변경은 30일 전에 알려요.'],
-    ['실사 촬영본과 AI 영상을 섞을 수 있나요?', '레퍼런스 모드에서 영상을 최대 10개까지 참고로 넣을 수 있어 직접 찍은 촬영본도 쓸 수 있어요. 얼마나 반영되는지는 프롬프트와 촬영본에 따라 달라 짧은 클립으로 먼저 시험해 보세요.'],
-    ['이미지와 영상을 한 작업 공간에서 만들 수 있나요?', '네. 한 곳에서 하나의 크레딧 잔액으로 둘 다 만들어요. 캐릭터 시트·키프레임·스토리보드 컷을 만들어 다른 도구로 내보내지 않고 바로 스토리보드와 영상 생성 레퍼런스로 쓸 수 있어요.'],
-  ]
+  // Q&A 정본은 data/qna.json. 노션 Q&A 데이터베이스에서 배포 때 동기화한다(scripts/sync-notion-qna.mjs).
+  const qa = QNA_ITEMS
   el.innerHTML = kind === 'qna' ? `
     <div class="service-shell-screen-inner">
       <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
       <h2 class="x-h1">Q&A</h2>
       <p class="service-shell-screen-desc x-subtitle">허브(hub.xconda.ai) Q&A에서 가져온 질문이에요. 답을 못 찾으면 상담 신청으로 이어져요.</p>
-      ${qa.map(([q, a]) => `<details class="service-qna-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}
+      ${qa.map(({ q, a }) => `<details class="service-qna-item"><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}
       <a class="service-shell-screen-cta" href="${prefix}46">상담 신청하기</a>
     </div>` : `
     <div class="service-shell-screen-inner">
