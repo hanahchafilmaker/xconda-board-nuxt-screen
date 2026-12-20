@@ -30,7 +30,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     slug: 'sheet', tab: '이미지 준비·시트', eyebrow: '이미지 · 준비', heading: '이미지 준비·시트',
     subtitle: '인물·공간 시트와 Turn으로 일관성을 먼저 고정해요.',
     description: '사진 한 장으로 공간 한 면을 만들고 여섯 면(큐브맵)을 생성해 360° 배경을 고정합니다. 앙각·부감·동선이 바뀌어도 컷마다 방이 바뀌지 않는 공간 일관성을 제공합니다.',
-    modes: ['인물 시트', '공간 시트', '360° 공간 Turn'],
+    modes: ['인물 시트', '공간 시트', '360° 공간 턴'],
     steps: [
       'Reference 단계에서 Front / Left / Right / Back 이미지를 넣거나 Description만 작성합니다.',
       'Generate로 360° HDRI 큐브맵을 만들고 3D Preview에서 카메라 시점을 지정합니다.',
@@ -50,7 +50,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     slug: 'image-create', tab: '이미지 제작·이미지 생성', eyebrow: '이미지 · 제작', heading: '이미지 제작·이미지 생성',
     subtitle: '이미지 모델별 옵션과 Seedream 5.5의 레이어 분리·이동을 보여줘요.',
     description: '모델마다 참조 이미지 한도와 출력 해상도가 다르므로 생성 전에 옵션을 확인합니다. Seedream 5.5에서는 결과를 레이어로 분리해 표시·순서·위치를 조정할 수 있습니다.',
-    modes: ['생성 Image Generator'],
+    modes: ['이미지 생성'],
     steps: [
       '모델마다 참조 이미지 한도와 출력 해상도가 다르므로 생성 전에 옵션을 확인합니다.',
       'Seedream 5.5에서는 결과를 레이어로 분리해 표시·순서·위치를 조정할 수 있습니다.',
@@ -63,7 +63,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     slug: 'image-polish', tab: '이미지 다듬기·이미지 다듬기', eyebrow: '이미지 · 다듬기', heading: '이미지 다듬기·이미지 다듬기',
     subtitle: '얼굴 바꾸기·보정·블렌드·앵글을 모드 탭으로 골라요.',
     description: '생성한 이미지나 라이브러리 이미지를 골라 얼굴 바꾸기, 보정, 블렌드, 앵글 모드로 다듬습니다.',
-    modes: ['얼굴 바꾸기 Face Swap', '얼굴 바꾸기 ClothSwap', '보정 Expression Transformer', '보정 Art Director Pro', '블렌드 Cinematic Image Blender', '앵글 Auto Angle Generator', '앵글 SpinAngle', '앵글 Arrow View'],
+    modes: ['얼굴 바꾸기', '의상 바꾸기', '표정 변환', '아트 디렉터 프로', '이미지 블렌드', '자동 앵글', '스핀 앵글', '화살표 시점'],
     steps: [
       '다듬을 이미지를 고릅니다.',
       '얼굴 바꾸기·보정·블렌드·앵글 중 모드를 골라 적용합니다.',
@@ -76,7 +76,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     slug: 'flex-board', tab: '영상 준비·플렉스보드', eyebrow: '영상 · 준비', heading: '영상 준비·플렉스보드',
     subtitle: '장면을 컷으로 나누고 연속성을 유지하며 스토리보드를 완성하는 방법이에요.',
     description: '장면 설명을 컷 단위로 나누고 각 컷의 그림과 설명을 다듬습니다. 인물·의상·공간이 이어지도록 연속성 참조를 확인한 뒤 영상 생성으로 넘깁니다.',
-    modes: ['Flex Board'],
+    modes: ['플렉스보드'],
     steps: [
       '장면 설명을 컷 단위로 나누고 각 컷의 그림과 설명을 다듬습니다.',
       '인물·의상·공간이 이어지도록 연속성 참조를 확인한 뒤 영상 생성으로 넘깁니다.',
@@ -89,7 +89,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     slug: 'blocking-board', tab: '영상 준비·블로킹보드', eyebrow: '영상 · 준비', heading: '영상 준비·블로킹보드',
     subtitle: '도면과 3D 무대에서 인물 위치·동선·카메라를 먼저 설계하는 방법이에요.',
     description: '공간 도면에 인물과 소품을 배치하고 카메라 위치를 정합니다. 확정한 블로킹을 영상 프롬프트와 참조 자료로 이어서 사용할 수 있습니다.',
-    modes: ['Blocking Board'],
+    modes: ['블로킹보드'],
     steps: [
       '공간 도면에 인물과 소품을 배치하고 카메라 위치를 정합니다.',
       '확정한 블로킹을 영상 프롬프트와 참조 자료로 이어서 사용할 수 있습니다.',
@@ -102,7 +102,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     slug: 'video', tab: '영상 제작·영상', eyebrow: '영상 · 제작', heading: '영상 제작·영상',
     subtitle: '모델마다 다른 참조 한도, 생성 시간, 출력 해상도를 확인하는 방법이에요.',
     description: '모델을 바꾸면 참조 슬롯과 길이·해상도 옵션이 그 모델 기준으로 바뀝니다. 참조를 받지 않는 모델은 슬롯이 비활성화되고 이유가 함께 표시됩니다. 연출은 프롬프트 패널에서 일반·컷 Director\'s Cut·시퀀스 Director\'s Sequence 중 고릅니다.',
-    modes: ['연출 일반', "연출 컷 Director's Cut", "연출 시퀀스 Director's Sequence"],
+    modes: ['연출 일반', '연출 디렉터스 컷', '연출 디렉터스 시퀀스'],
     steps: [
       '모델을 바꾸면 참조 슬롯과 길이·해상도 옵션이 그 모델 기준으로 바뀝니다.',
       '참조를 받지 않는 모델은 슬롯이 비활성화되고 이유가 함께 표시됩니다.',
@@ -115,7 +115,7 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     slug: 'post', tab: '영상 다듬기', eyebrow: '영상 · 다듬기', heading: '영상 다듬기',
     subtitle: '색보정·업스케일·오디오를 한 화면 탭에서 다듬어요.',
     description: '목소리나 배경음을 고르고 미리 들어본 뒤 생성합니다. 완성한 오디오는 라이브러리에 보관해 다른 영상에서도 다시 쓸 수 있습니다.',
-    modes: ['색보정 CineGrade AI', '업스케일 이미지 Upscaler', '업스케일 영상 Video Upscaler', '오디오 Lip Sync', '오디오 배경음악 생성'],
+    modes: ['색보정', '이미지 업스케일', '영상 업스케일', '립싱크', '배경음악 생성'],
     steps: [
       '목소리나 배경음을 고르고 미리 들어본 뒤 생성합니다.',
       '완성한 오디오는 라이브러리에 보관해 다른 영상에서도 다시 쓸 수 있습니다.',

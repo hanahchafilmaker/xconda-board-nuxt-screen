@@ -481,10 +481,10 @@ const examples = [
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">참조: 이미지 30 · 영상 10 · 오디오 10 (최대 50개)</p>
 <p class="mb-0 mt-4 text-(length:--x-text-sm)">모드</p>
 <div class="mt-2 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-13" variant="outline" class="h-9 whitespace-nowrap border-(--x-brand)/60 bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">Ref-to-video</XButton>
-<XButton as="a" href="#mo-13" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">Video edit</XButton>
-<XButton as="a" href="#mo-13" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">Video extend</XButton>
-<XButton as="a" href="#mo-13" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">First/last frame</XButton>
+<XButton as="a" href="#mo-13" variant="outline" class="h-9 whitespace-nowrap border-(--x-brand)/60 bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">레퍼런스 영상</XButton>
+<XButton as="a" href="#mo-13" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">영상 편집</XButton>
+<XButton as="a" href="#mo-13" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">영상 연장</XButton>
+<XButton as="a" href="#mo-13" variant="outline" class="h-9 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">첫·끝 프레임</XButton>
 </div>
 <XButton as="a" href="#mo-18" variant="outline" class="mt-4 h-8 whitespace-nowrap bg-(--x-chip) text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
 <div class="mt-4 flex items-center gap-2"><p class="m-0 text-(length:--x-text-sm)">레퍼런스 입력</p><span class="text-(length:--x-text-xs) text-(--x-text-3)">0 / 30장</span></div>
@@ -505,7 +505,7 @@ const examples = [
 <p class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed">Family commercial, everyone in the right seat, 10</p>
 <p class="mb-0 mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p>
 <div class="mt-3 flex flex-wrap gap-2">
-<XButton as="a" href="#mo-15" variant="outline" class="h-8 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">Draft</XButton>
+<XButton as="a" href="#mo-15" variant="outline" class="h-8 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">초안</XButton>
 <XButton as="a" href="#mo-15" variant="outline" class="h-8 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">480p<Lock :size="13" aria-hidden="true" class="shrink-0" /></XButton>
 <XButton as="a" href="#mo-15" variant="outline" class="h-8 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">16:9 ▾</XButton>
 <XButton as="a" href="#mo-15" variant="outline" class="h-8 whitespace-nowrap bg-(--x-chip) px-3 text-(length:--x-text-sm) text-(--x-text)">5초 ▾</XButton>
@@ -520,13 +520,13 @@ const examples = [
 </div>
 <p class="mb-0 mt-3 text-(length:--x-text-xs) leading-relaxed">✕ 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</p>
 <p class="mb-0 mt-2 text-(length:--x-text-xs) leading-relaxed">✕ 프롬프트가 가리키는 레퍼런스 칸이 비어 있어요 @Image1, @Image2, @Image3</p>
-<p class="mb-0 mt-2 text-(length:--x-text-xs) leading-relaxed">✓ Draft 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</p>
+<p class="mb-0 mt-2 text-(length:--x-text-xs) leading-relaxed">✓ 초안 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</p>
 </XCard>
 <p class="mb-0 mt-3 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">생성이 꺼진 이유 · 조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요</p>
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">초안 · 1일 간격 3회 재시도 후 15일 보류</p>
 <p class="mb-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">초안 · 소유자만 수정할 수 있어요</p>
 <div class="mt-3 flex flex-wrap items-center gap-2"><p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">저장 위치</p><p class="m-0 text-(length:--x-text-xs) font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
-<p class="mb-0 mt-3 text-(length:--x-text-xs)">Draft · 5초 · 480p · 예상 차감 205 크레딧</p>
+<p class="mb-0 mt-3 text-(length:--x-text-xs)">초안 · 5초 · 480p · 예상 차감 205 크레딧</p>
 <XCard class="mt-3 gap-0 rounded-2xl border-(--x-error)/50 p-5 shadow-none"><p class="m-0 text-(length:--x-text-sm) font-bold">조직 결제 보류 중</p></XCard>
 <div class="mt-2 flex w-full flex-col gap-2"><CommunityShareButton device="mo" wide /><span class="w-full text-left text-(length:--x-text-xs) text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 1,130 크레딧</span></div>
 <span class="w-full text-left text-(length:--x-text-xs) text-(--x-text-3)"><Bell :size="14" aria-hidden="true" class="shrink-0 mr-1" />끝나면 알림</span>
@@ -806,7 +806,7 @@ const examples = [
 </XCard>
 <p class="mb-4 mt-2 text-(length:--x-text-xs) text-(--x-text-3)">작성한 프롬프트와 참조는 자동으로 저장돼요.</p>
 <div class="mb-4 flex flex-wrap gap-2">
-<span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-(length:--x-text-sm)">Draft</span>
+<span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-(length:--x-text-sm)">초안</span>
 <span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-(length:--x-text-sm)">480p</span>
 <span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-(length:--x-text-sm)">16:9</span>
 <span class="whitespace-nowrap rounded-md border border-(--x-border) bg-(--x-card-muted) px-2.5 py-1.5 text-(length:--x-text-sm)">5초</span>

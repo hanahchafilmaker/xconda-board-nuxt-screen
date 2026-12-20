@@ -400,7 +400,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           @click="setMode('extend')"
         >
           <span class="flex items-center gap-2 whitespace-nowrap font-bold" :class="compact ? 'text-(length:--x-text-xs)' : 'text-(length:--x-text-sm)'"><StretchHorizontal :size="15" />영상 늘리기</span>
-          <span class="text-(length:--x-text-xs)" :class="mode === 'extend' ? 'text-black/70' : 'text-(--x-text-2)'">Extend</span>
+          <span class="text-(length:--x-text-xs)" :class="mode === 'extend' ? 'text-black/70' : 'text-(--x-text-2)'">연장</span>
         </button>
       </div>
 
