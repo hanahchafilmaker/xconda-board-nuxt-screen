@@ -18,9 +18,14 @@ const row = (q, a, order, pub, created) => ({
     '공개': { type: 'checkbox', checkbox: pub },
   },
 })
-function run(response, status = 200) {
+function run(response, status = 200, bodies = {}) {
   const mock = join(dir, 'mock.mjs')
-  writeFileSync(mock, `globalThis.fetch = async () => ({ ok: ${status === 200}, status: ${status}, json: async () => (${JSON.stringify(response)}), text: async () => 'err' })`)
+  writeFileSync(mock, `const B = ${JSON.stringify(bodies)}
+globalThis.fetch = async (url) => {
+  const m = String(url).match(/blocks\\/([^/]+)\\/children/)
+  const json = m ? { has_more: false, results: B[m[1]] || [] } : ${JSON.stringify(response)}
+  return { ok: ${status === 200}, status: ${status}, json: async () => json, text: async () => 'err' }
+}`)
   const out = join(dir, 'qna.json')
   writeFileSync(out, '[{"q":"기존","a":"그대로"}]\n')
   const log = execFileSync('node', ['--import', mock, 'scripts/sync-notion-qna.mjs'], {
@@ -46,5 +51,17 @@ describe('노션 Q&A 동기화', () => {
   it('공개된 항목이 0개면 덮어쓰지 않는다', () => {
     const { items } = run({ has_more: false, results: [row('비공개', '답', 1, false, '2026-01-01')] })
     assert.deepEqual(items, [{ q: '기존', a: '그대로' }])
+  })
+  it('답변 열이 없으면 Slug가 아니라 페이지 본문을 쓴다', () => {
+    const page = (id, q, slug) => ({ id, archived: false, created_time: '2026-01-0' + id, properties: {
+      '질문': { type: 'title', title: rt(q) },
+      'Slug': { type: 'rich_text', rich_text: rt(slug) },
+    } })
+    const para = t => ({ type: 'paragraph', paragraph: { rich_text: rt(t) } })
+    const { items } = run({ has_more: false, results: [page('1', '가입은?', 'signup'), page('2', '해지는?', 'cancel')] }, 200, {
+      1: [para('이메일로 가입해요.'), { type: 'image', image: {} }, { type: 'bulleted_list_item', bulleted_list_item: { rich_text: rt('구글도 돼요') } }],
+      2: [para('설정에서 해지해요.')],
+    })
+    assert.deepEqual(items, [{ q: '가입은?', a: '이메일로 가입해요.\n· 구글도 돼요' }, { q: '해지는?', a: '설정에서 해지해요.' }])
   })
 })

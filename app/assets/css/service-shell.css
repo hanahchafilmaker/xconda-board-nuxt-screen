@@ -795,7 +795,7 @@
 .service-shell-screen-close { box-sizing: border-box; position: absolute; top: 44px; right: var(--x-page-gutter, 40px); width: 40px; height: 40px; min-height: 40px; padding:0; border-radius: var(--x-radius-md); border: 1px solid var(--x-border); background: none; color: var(--x-text); font-size: var(--x-text-sm); line-height: 20px; cursor: pointer; }
 .service-qna-item { box-sizing: border-box; min-height: 52px; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg); padding:12px 16px; margin-bottom:8px; }
 .service-qna-item summary { font-size: var(--x-text-base); line-height: 20px; font-weight: 600; cursor: pointer; }
-.service-qna-item p { font-size: var(--x-text-sm); line-height: 20px; color: var(--x-text-2); margin:8px 0 0; }
+.service-qna-item p { font-size: var(--x-text-sm); line-height: 20px; color: var(--x-text-2); margin:8px 0 0; white-space: pre-line; }
 .service-shell-screen-cta { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 40px; min-height: 40px; margin-top:16px; padding:0 16px; border-radius: var(--x-radius-md); background: var(--x-brand); color: #111; font-size: var(--x-text-sm); line-height: 20px; font-weight: 700; text-decoration: none; }
 .service-trial-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap:12px; }
 .service-trial-card { box-sizing: border-box; display: flex; flex-direction: column; gap:8px; min-height: 120px; padding:20px; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg); color: var(--x-text); text-decoration: none; }
