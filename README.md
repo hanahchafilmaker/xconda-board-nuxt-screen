@@ -1,147 +1,213 @@
 # Xconda UI 프로토타입 (ui-preview)
 
-Xconda 새 화면의 Nuxt 프로토타입. **46화면 × 기기 3종(PC·태블릿·모바일) = 138화면**을
-한 레포에서 다룬다. 백엔드·실 API 없이 정적 목업과 프런트 동작(전환·계산·상태)까지만
-구현하며, 정책 단가·문구는 데이터 파일(`app/data/`)이 정본이다.
+Xconda 새 화면의 Nuxt 프로토타입. **PC 화면 47개**(01~46 서비스 화면 + 47 어드민)를
+한 레포에서 다룬다. 2026-12-19부터 태블릿·모바일 전용 화면 파일은 없고, PC 화면 하나가
+반응형으로 세 기기 폭(1440·768·390)을 모두 맡는다. 백엔드·실 API 없이 정적 목업과
+프런트 동작(전환·계산·상태)까지만 구현하며, 정책 단가·문구는 데이터 파일(`app/data/`)이 정본이다.
+
+배포 주소는 Cloudflare Pages 프로젝트 `xconda-ui-preview`다 (아래 [배포](#배포) 참고).
+
+## 빠르게 시작하기
+
+```bash
+npm ci
+npm run dev        # http://localhost:3000 → /1208로 이동
+```
+
+요구 사항: **Node.js 22 이상**(`package.json`의 `engines`). 단위 테스트가 TS 파일을
+직접 import하므로 22.18 이상을 권장한다. CI·배포도 Node 22를 쓴다.
+VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vscode/`에 적혀 있다.
 
 ## 경로
 
 | 경로 | 내용 |
 |---|---|
-| `/service?s=<1~46>&device=<pc\|ta\|mo>` | 실제 서비스처럼 동작하는 프로토타입. 새로고침·딥링크·뒤로가기가 화면을 복원한다 |
-| `/1208` | 개발자 핸드오프 뷰어. 138화면을 기기별로 나열하고 "크게 보기" 오버레이를 제공한다 |
+| `/service?s=<1~47>&device=<pc\|ta\|mo>&lang=<en\|ja\|zh>` | 실제 서비스처럼 동작하는 프로토타입. 새로고침·딥링크·뒤로가기가 화면을 복원한다. `device`를 빼면 기기를 자동 판별하고, `lang`을 빼면 한국어다 |
+| `/1208` | 개발자 핸드오프 뷰어. PC 47화면을 나열하고 "크게 보기" 오버레이를 제공한다 |
+| `/admin` | 어드민 화면(`/service?s=47&device=pc`)으로 이동 |
 | `/labs` | 신규 라이브러리 시험 화면. 본체 번들과 분리(동적 import) |
-| `/catalog/` | 컴포넌트 카탈로그(Storybook) 정적 빌드. 본체 라우트가 아니라 배포 시 함께 얹는다 (아래 참고) |
-| `/` | `/1208`로 리다이렉트 |
+| `/catalog/` | 컴포넌트 카탈로그(Storybook) 정적 빌드. 본체 라우트가 아니라 배포 때 함께 얹는다 |
+| `/` | `/1208`로 이동 (`public/_redirects`의 302) |
 
-기기별 화면 번호·제목 대응은 [docs/screen-alignment-20261212.md](docs/screen-alignment-20261212.md)가
-정본이다. PC와 태블릿은 01~46 번호·제목이 같고, 모바일은 피그마 원본 순서를 유지해
-일부 번호가 다르다(41~46은 세 기기 동일).
+화면 번호(`s`)는 기기 공통 정본이며 제목은 `app/data/viewer-screens.ts`의 `screenDefs`가
+정본이다. [docs/screen-alignment-20261212.md](docs/screen-alignment-20261212.md)는
+모바일 전용 화면이 있던 때의 대응 기록이다.
 
-## 실행
+## 환경변수
 
-요구 사항: Node.js 22 이상 (단위 테스트가 TS 파일을 직접 import하므로 22.18+ 권장).
+모두 선택이다. 키가 없으면 해당 연동은 꺼진다(전송 없음). 로컬에서는 `.env`에 두면 되고
+(`.gitignore`에 포함), 비밀값은 커밋하지 않는다.
+
+| 변수 | 쓰는 곳 | 내용 |
+|---|---|---|
+| `NUXT_PUBLIC_POSTHOG_KEY` / `NUXT_PUBLIC_POSTHOG_HOST` | 앱 | PostHog 분석 (호스트 기본값 `https://us.i.posthog.com`) |
+| `NUXT_PUBLIC_SENTRY_DSN` | 앱 | Sentry 오류 수집 |
+| `NOTION_TOKEN` | `scripts/sync-notion-qna.mjs` | 노션 Q&A 데이터베이스를 읽는 내부 통합 토큰 |
+| `NOTION_QNA_DB` | 같은 스크립트 | Q&A 데이터베이스 ID (없으면 스크립트 기본값) |
+| `QNA_LIMIT` / `QNA_DUMP` | 같은 스크립트 | 노출 개수(기본 10) / N을 주면 파일을 쓰지 않고 후보 상위 N개만 출력 |
+| `CHROME_PATH` | axe·화면 위치 검사·시각 회귀 | 쓸 Chrome/Chromium 실행 파일 경로 |
+
+## 노션 Q&A 동기화
+
+Q&A 화면 내용은 `app/data/qna.json`(번역은 `app/data/qna-translations.json`과
+`app/locales/*.json`)에 들어 있고, 배포할 때 노션 데이터베이스에서 새로 받아 온다.
 
 ```bash
-npm ci
-npm run dev        # 개발 서버 (기본 http://localhost:3000)
+NOTION_TOKEN=... node scripts/sync-notion-qna.mjs            # qna.json·로케일 갱신
+NOTION_TOKEN=... QNA_DUMP=12 node scripts/sync-notion-qna.mjs # 번역할 후보만 출력
 ```
 
-환경변수는 선택이다. 키가 없으면 해당 연동은 완전히 비활성(전송 없음)이다.
+- 노션에서 그 데이터베이스를 통합에 연결(… → 연결 → 통합 추가)해야 읽힌다.
+- 영·일·중 번역이 모두 있는 항목만, 우선순위·No 순으로 노출한다.
+- 토큰이 없거나 호출이 실패하면 기존 `qna.json`을 그대로 두고 정상 종료한다(배포를 막지 않는다).
+- 열 이름 규칙과 번역 구역 규칙은 스크립트 맨 위 주석이 정본이다.
 
-- `NUXT_PUBLIC_POSTHOG_KEY` / `NUXT_PUBLIC_POSTHOG_HOST` — PostHog 분석
-- `NUXT_PUBLIC_SENTRY_DSN` — Sentry 오류 수집
-
-## 빌드·배포
+## 빌드
 
 ```bash
 npm run generate   # 정적 산출물: .output/public/
 npm run preview    # 빌드 결과 미리보기
 ```
 
-- 배포 대상은 `.output/public/`이다. `nuxt build`만으로는 루트 `index.html`과
-  프리렌더 페이지가 생기지 않으므로, 정적 배포 전에는 반드시 `generate`로 빌드한다.
-- 카탈로그를 함께 올릴 때는 Storybook 정적 빌드를 `.output/public/catalog/`로
-  복사한 뒤 업로드하면 `/catalog/`로 서빙된다.
+- 배포 대상은 `.output/public/`이다. `npm run build`(`nuxt build`)로는 루트 `index.html`과
+  프리렌더 페이지가 생기지 않으므로 정적 배포에는 반드시 `generate`를 쓴다.
+- 이미지·미디어 바이너리는 레포에 파일로 없고 `app/data/binary-assets.ts`의 data URI로
+  연결된다(`nuxt.config.ts`의 `xconda-binary-assets` 플러그인). 그래서 클론만으로 빌드된다.
 
-  ```bash
-  cd catalog && npm ci && npm run build-storybook && cd ..
-  cp -r catalog/storybook-static .output/public/catalog
-  ```
+## 배포
 
-- 업로드는 Cloudflare Pages Direct Upload 방식이다
-  (예: `npx wrangler pages deploy .output/public --project-name <프로젝트명>`).
-  실제 프로젝트명·계정은 운영 담당에게 확인할 것.
-- 이 레포의 CI(`.github/workflows/ci.yml`)는 검사만 하고 배포하지 않는다.
-- 배포는 `.github/workflows/deploy.yml`이 맡는다. `main`에 푸시(머지)되면
-  본체 + 카탈로그를 빌드해 Cloudflare Pages `xconda-ui-preview`에 올린다.
-  Actions 탭에서 수동 실행(workflow_dispatch)도 된다. 저장소 Secrets에
-  `CLOUDFLARE_API_TOKEN`(Pages: Edit 권한), `CLOUDFLARE_ACCOUNT_ID`가 필요하다.
+### 자동 배포 (기본)
+
+`.github/workflows/deploy.yml`이 맡는다. 다음 때 돈다.
+
+- `main`에 푸시(PR 머지)될 때
+- 매일 03:17(한국 시간) — 노션 Q&A 변경 반영
+- Actions 탭 → Deploy → Run workflow (수동)
+
+순서: `npm ci` → 노션 Q&A 동기화 → `npm run generate` → 카탈로그 빌드를
+`.output/public/catalog/`로 복사 → `wrangler pages deploy`로 Cloudflare Pages
+`xconda-ui-preview`(브랜치 `main`)에 업로드.
+
+저장소 설정에 필요한 값:
+
+| 종류 | 이름 | 내용 |
+|---|---|---|
+| Secret | `CLOUDFLARE_API_TOKEN` | Cloudflare Pages: Edit 권한 토큰 |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare 계정 ID |
+| Secret | `NOTION_TOKEN` | (선택) 없으면 레포의 `qna.json`으로 배포 |
+| Variable | `NOTION_QNA_DB` | (선택) Q&A 데이터베이스 ID |
+
+PR 검사용 `.github/workflows/ci.yml`은 배포하지 않는다.
+
+### 수동 배포
+
+워크플로와 같은 순서다. Cloudflare 계정 권한이 있어야 한다
+(`npx wrangler login` 또는 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID` 환경변수).
+
+```bash
+npm ci
+node scripts/sync-notion-qna.mjs          # 선택: NOTION_TOKEN이 있을 때만 갱신
+npm run generate
+
+npm ci --prefix catalog
+npm run build-storybook --prefix catalog
+rm -rf .output/public/catalog
+cp -r catalog/storybook-static .output/public/catalog
+
+npx --yes wrangler@4 pages deploy .output/public --project-name xconda-ui-preview --branch main
+```
+
+`--branch`를 `main`이 아닌 이름으로 주면 운영 주소가 아닌 미리보기 배포가 된다.
 
 ## UI 규칙 문서
 
 새 화면을 만들거나 고치기 전에 읽는다. 이 문서대로 쓰면 디자인 검수 없이 같은 모양이 나온다.
 
 - [doc/ui-typography-guide.md](doc/ui-typography-guide.md) — 텍스트 위계(눈썹·제목·부제·본문). `<h1>`은 lint가 강제
-- [`doc/ui-layout-guide.md`](doc/ui-layout-guide.md) — 화면 위치 기준(제목 위치·틀 폭·여백). `npm run check:layout`으로 검사
-- [doc/ui-button-card-guide.md](doc/ui-button-card-guide.md) — 버튼·카드
+- [doc/ui-layout-guide.md](doc/ui-layout-guide.md) — 화면 위치 기준(제목 위치·틀 폭·여백). `npm run check:layout`으로 검사
+- [doc/ui-button-card-guide.md](doc/ui-button-card-guide.md) — 버튼·카드·반응형
 - [doc/ui-notice.md](doc/ui-notice.md) — 안내문
+- [docs/ux-checklist.md](docs/ux-checklist.md), [docs/common-blocks.md](docs/common-blocks.md) — UX 점검표, 공통 블록
 
 ## 검사 스크립트
 
 ```bash
-npm run check      # lint + typecheck + test 한 번에
-npm run lint       # 정적 검사 (scripts/check.mjs)
-npm run typecheck  # 타입 검사 (scripts/typecheck.mjs)
-npm test           # 단위 테스트 (node --test, tests/)
-npm run axe        # 접근성 검사 (generate + Playwright 필요, 아래 참고)
+npm run check         # lint + typecheck + test 한 번에
+npm run lint          # 정적 검사 (scripts/check.mjs)
+npm run typecheck     # 타입 검사 (scripts/typecheck.mjs)
+npm test              # 단위 테스트 (node --test, tests/)
+npm run axe           # 접근성 검사 (generate + Playwright 필요)
+npm run check:layout  # 화면 위치 검사 (generate + Playwright 필요)
 ```
+
+`axe`·`check:layout`·시각 회귀는 브라우저가 필요하다. 한 번만 준비한다.
+
+```bash
+npm ci --prefix visual-tests
+npx --prefix visual-tests playwright install chromium
+```
+
+설치한 브라우저를 찾지 못하면 `CHROME_PATH=/path/to/chrome`을 앞에 붙인다.
 
 ### lint — `scripts/check.mjs`
 
 새 의존성 없이 Node만으로 도는 레포 규칙 검사다.
 
-- **오류(실패)**: 화면 파일이 pc/ta/mo 각 01~46이 아닐 때, 레지스트리
-  (`app/data/viewer-screens.ts`) import·목록·제목 정합이 깨졌을 때(PC/태블릿
-  제목 불일치 포함), `<img>`에 `alt`가 없을 때, 아이콘만 있는 버튼에
-  `aria-label`/`title`이 없을 때, `<h1>`에 `x-h1`/`x-display` 클래스가 없을 때, 로케일(en/ja/zh) 키 집합이 다를 때
+- **오류(실패)**: 화면 파일이 `pc-01`~`pc-47`이 아닐 때, 레지스트리
+  (`app/data/viewer-screens.ts`) import·`screenDefs` 순서·제목·컴포넌트 정합이 깨졌을 때,
+  `<img>`에 `alt`가 없을 때, 아이콘만 있는 버튼에 `aria-label`/`title`이 없을 때,
+  `<h1>`에 `x-h1`/`x-display` 클래스가 없을 때, 로케일(en/ja/zh) 키 집합이 다를 때,
+  `@click`이 화면당 상한이나 전체 예산을 넘을 때
 - **경고(통과)**: 하드코딩 hex 색상(토큰 `--x-*` 사용 권장), `console.log`.
   CSS 파일(`app/assets/css/*`)은 토큰 정의처라 제외한다.
   `node scripts/check.mjs --strict`를 주면 경고도 실패로 친다.
-  기존 하드코딩 색상 60건(12개 파일)이 남아 있어 기본값은 경고이며,
-  토큰으로 옮길 때마다 수가 줄어드는 래칫으로 쓴다.
+  하드코딩 색상이 291건(9개 파일, 대부분 `blocking/BbStage.vue`) 남아 있어 기본값은 경고다.
 
 ### typecheck — `scripts/typecheck.mjs`
 
-- `vue-tsc`가 설치돼 있으면 `nuxt typecheck`로 전체(.vue 포함)를 검사한다.
-- 없으면(현재 기본) 기존 `typescript`만으로
-  [tsconfig.check.json](tsconfig.check.json) 범위의 순수 TS 파일
-  (모델·지갑·가이드 데이터, `app/lib/utils.ts`, 음성 명령 파서)을 strict 검사한다.
-  Nuxt 자동 임포트·.vue·이미지 import에 기대지 않는 파일이 늘면 include에 추가한다.
-- 전체 검사를 켜려면 `npm install -D vue-tsc` 후 그대로 `npm run typecheck`를
-  실행하면 된다(스크립트가 자동 전환). 단, 기존 코드에 strict 오류가 남아 있어
-  켜는 시점에 함께 정리해야 한다.
+`vue-tsc`(devDependency)가 설치돼 있으므로 `npm ci` 후에는 `nuxt typecheck`로
+`.vue`까지 전체를 검사한다. `vue-tsc`가 없는 환경에서만
+[tsconfig.check.json](tsconfig.check.json) 범위의 순수 TS 파일을 strict 검사하는 폴백으로 돈다.
 
 ### test — `tests/`
 
-`node --test` 단위 테스트 33개. 모델 데이터 정합·단가 계산(미확인 단가는
-`null`이어야 한다는 규칙 포함), 화면 138개·레지스트리 정합, 가이드 링크,
-로케일 키, 블렌더 브리지, 음성 명령 파서를 검증한다.
+`node --test` 단위 테스트 46개. 모델 데이터 정합·단가 계산(미확인 단가는 `null`이어야
+한다는 규칙 포함), 화면 47개·레지스트리 정합, 가이드 링크, 로케일 키, 음성 명령 파서,
+노션 Q&A 동기화 규칙을 검증한다.
 
 ### axe — `scripts/axe.mjs`
 
-axe-core를 실제 브라우저에 주입해 대표 화면 5개(PC 랜딩·스튜디오·요금제·Flex,
-모바일 홈)를 검사한다. 전제: `npm run generate` 완료 + Playwright 브라우저.
+axe-core를 실제 브라우저에 주입해 대표 화면 16개(PC 주요 화면 + 모바일 폭 홈)를 검사한다.
 
 ```bash
-npm ci --prefix visual-tests
-npx --prefix visual-tests playwright install chromium
 npm run axe                          # critical 위반에서 실패 (기본 게이트)
 npm run axe -- --fail-on=serious     # serious 이상에서 실패
-CHROME_PATH=/path/to/chrome npm run axe   # 로컬 Chrome 지정
 ```
 
-2026-12-13 실측 baseline: critical 0 · serious 6노드
-(`label-content-name-mismatch`) · moderate 9노드(landmark). baseline을 정리한 뒤
-게이트를 `--fail-on=serious`로 올릴 것.
+serious·moderate가 아직 남아 있어 게이트는 critical이다. 정리한 뒤 `--fail-on=serious`로 올린다.
+
+### 화면 위치 — `scripts/check-layout.mjs`
+
+47개 화면을 PC·모바일 폭으로 열어 보이는 화면 제목(`h1.x-h1`)이
+[doc/ui-layout-guide.md](doc/ui-layout-guide.md)의 틀 안에 있는지 잰다.
+화면 수는 레지스트리의 `SCREEN_COUNT`를 읽는다.
 
 ### 시각 회귀 — `visual-tests/`
 
-Playwright 스크린샷 비교(대표 화면 × 기기 3종)와 Lost Pixel(Storybook 스토리)이
+Playwright 스크린샷 비교(대표 화면 × 기기 폭 3종)와 Lost Pixel(Storybook 스토리)이
 있다. 전제: 본체 `npm run generate` 완료.
 
 ```bash
 cd visual-tests
-npm ci
-npx playwright install chromium
 npx playwright test                    # 비교
 npx playwright test --update-snapshots # 기준선 생성·갱신
 ```
 
-현재 기준선은 CDP 캡처본(`baseline-pages-cdp/`, `baseline-storybook-cdp/`)만 있고
-Playwright 형식(`baseline-pages/`)은 아직 없다. 그래서 CI의 시각 회귀 단계는
-`continue-on-error`이며, 기준선을 생성·커밋하면 게이트로 승격한다.
-로컬 stock Chrome을 쓸 때는 `CHROME_PATH` 환경변수로 경로를 넘긴다.
+`playwright.config.ts`의 기본 브라우저 경로는 특정 로컬 경로라, 다른 환경에서는
+`CHROME_PATH`를 꼭 넘긴다. 레포에는 CDP 캡처 기준선(`baseline-pages-cdp/`,
+`baseline-storybook-cdp/`)만 있고 Playwright 기준선(`baseline-pages/`)은 커밋되어 있지 않다.
+그래서 CI의 시각 회귀 단계는 `continue-on-error`이며, UI가 확정되면 기준선을 만들어
+커밋한 뒤 게이트로 올린다.
 
 ### 컴포넌트 카탈로그 — `catalog/`
 
@@ -150,62 +216,61 @@ Playwright 형식(`baseline-pages/`)은 아직 없다. 그래서 CI의 시각 �
 [catalog/README.md](catalog/README.md) 참고.
 
 ```bash
-cd catalog
-npm ci
-npm run storybook        # http://localhost:6006
-npm run build-storybook  # 정적 빌드: catalog/storybook-static/
+npm ci --prefix catalog
+npm run storybook --prefix catalog        # http://localhost:6006
+npm run build-storybook --prefix catalog  # 정적 빌드: catalog/storybook-static/
 ```
 
 ## 화면 추가·수정 절차
 
-기존 화면 수정은 해당 파일(`app/components/viewer-1208/{pc,ta,mo}-NN.vue`)만
-고치면 `/service`와 `/1208`에 함께 반영된다. 제목을 바꾸면 레지스트리
-(`app/data/viewer-screens.ts`)의 PC·태블릿 제목을 같이 바꿔야 한다(lint가 검사).
+기존 화면 수정은 해당 파일(`app/components/viewer-1208/pc-NN.vue`)만 고치면
+`/service`와 `/1208`에 함께 반영된다. 제목을 바꾸면 레지스트리
+(`app/data/viewer-screens.ts`)의 `screenDefs` 제목도 바꾼다.
+태블릿·모바일 배치는 같은 파일 안에서 반응형으로 처리한다
+([doc/ui-button-card-guide.md](doc/ui-button-card-guide.md)의 반응형 기준).
 
-새 화면 번호를 추가할 때(예: 47번)는 다음을 한 번에 맞춘다.
+새 화면 번호를 추가할 때(예: 48번)는 다음을 한 번에 맞춘다.
 
-1. `app/components/viewer-1208/pc-47.vue`, `ta-47.vue`, `mo-47.vue` 생성
-   (공통 본문은 `app/components/`의 공통 컴포넌트로 빼고 기기별 배치는 래퍼로)
-2. `app/data/viewer-screens.ts`에 import 3개와 기기별 목록 항목 추가,
-   `knownIds`·`parseScreenId`의 상한(현재 46) 갱신
-3. `scripts/check.mjs`와 `tests/screens.test.mjs`의 화면 수 상수(46) 갱신
-4. `docs/screen-alignment-20261212.md` 정렬표에 행 추가
-5. `npm run check` 통과 확인 후, 필요하면 시각 회귀 대표 화면
-   (`visual-tests/tests/service-screens.spec.ts`)에도 추가
+1. `app/components/viewer-1208/pc-48.vue` 생성
+   (공통 본문은 `app/components/`의 공통 컴포넌트로 빼고 화면 파일은 얇게)
+2. `app/data/viewer-screens.ts`에 import와 `screenDefs` 항목을 추가하고 `SCREEN_COUNT` 갱신
+3. `scripts/check.mjs`의 `SCREEN_COUNT`, `tests/screens.test.mjs`의 `COUNT` 갱신
+4. `npm run check` 통과 확인. 필요하면 시각 회귀 대표 화면
+   (`visual-tests/tests/service-screens.spec.ts`)과 axe 대상(`scripts/axe.mjs`)에도 추가
 
 ## 디렉토리 구조
 
 ```
 app/
-  pages/            라우트: index(/→/1208), service, 1208, labs
+  pages/            라우트: index(/→/1208), service, 1208, admin(→s=47), labs
   components/
-    viewer-1208/    화면 138개 (pc/ta/mo-01~46.vue)
-    blocking/       Blocking Board 워크벤치
-    labs/           /labs 전용 컴포넌트
-    ui/             shadcn-vue 기초 컴포넌트 (button·card·dialog·input)
-    *.vue           공통 컴포넌트 (가이드·허브·계산기·에이전트 패널 등)
-  data/             정본 데이터: viewer-screens(레지스트리), models(모델·단가),
-                    hub-content, guide-content, library-assets,
-                    blender-bridge, wallet, vibe-panel
-  composables/      음성 입력·명령, Flex/Blocking 연동, 투어, 분석 등
+    viewer-1208/    화면 47개 (pc-01~47.vue)
+    common/         X* 공통 컴포넌트 (접두사 없이 <XButton>으로 사용)
+    admin/ blocking/ blocks/ labs/ landing/ lists/ menus/ tools/
+                    화면별·기능별 하위 컴포넌트
+    ui/             shadcn-vue 기초 컴포넌트
+    *.vue           공통 화면 컴포넌트 (가이드·허브·요금·MCP·에이전트 패널 등)
+  data/             정본 데이터: viewer-screens(레지스트리), models·pricing(모델·단가),
+                    qna(노션 동기화 결과), hub/guide-content, binary-assets 등
+  composables/      기기 판별, 음성 입력·명령, Flex/Blocking 연동, 투어, 분석 등
   stores/           Pinia 스토어
   plugins/          분석·진행바·투어 플러그인
   locales/          en/ja/zh 번역 (키 집합 동일 유지 — lint 검사)
   assets/css/       디자인 토큰·전역 CSS (tailwind.css가 토큰 정본)
-  assets/img/1208/  화면용 이미지
-  lib/              공용 유틸 (cn 등)
 catalog/            Storybook 컴포넌트 카탈로그 (본체와 분리)
 visual-tests/       Playwright 시각 회귀 + Lost Pixel + CDP 기준선
-scripts/            check.mjs(lint), typecheck.mjs, axe.mjs
+scripts/            check.mjs(lint), typecheck.mjs, axe.mjs, check-layout.mjs,
+                    sync-notion-qna.mjs
 tests/              node --test 단위 테스트
-docs/               기기별 화면 정렬표 등
-public/             정적 파일 (_redirects, manifest, 다운로드 zip 등)
-.github/workflows/  CI (PR마다 lint→typecheck→test→generate→axe→시각 회귀)
+doc/                UI 규칙 문서
+docs/               화면 정렬표·핸드오프 리뷰·UX 점검표
+public/             정적 파일 (_redirects, manifest, sw.js, 다운로드 zip 등)
+.github/workflows/  ci.yml(PR 검사), deploy.yml(Cloudflare Pages 배포)
 ```
 
 ## CI
 
 PR마다 `.github/workflows/ci.yml`이 돈다:
-`npm ci` → lint → typecheck → test → `nuxt generate` → axe(critical 게이트) →
-시각 회귀(기준선 전까지 `continue-on-error`, 결과물은 아티팩트로 보관).
-배포 단계는 없다.
+`npm ci` → 노션 Q&A 노출 후보 출력(토큰이 있을 때만, 파일은 안 씀) → lint → typecheck →
+test → `nuxt generate` → axe(critical 게이트) → 화면 위치 검사 →
+시각 회귀(`continue-on-error`, 결과물은 아티팩트로 7일 보관). 배포는 하지 않는다.
