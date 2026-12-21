@@ -181,9 +181,8 @@ npx --yes wrangler@4 pages deploy .output/public --project-name xconda-ui-previe
 3. `app/components/ui/` — shadcn-vue(Reka) 기초 부품. 1번 부품의 바탕이며 화면에서 직접 쓰지 않는다.
 4. 그래도 없으면 화면 안에 새로 만들지 말고 `common/`에 부품을 추가한다.
 
-- 설치돼 있지만 **새 화면에 쓰지 않는 것:** Nuxt UI(`<U*>`, 요금 화면의 `PlanCalculator` 한 곳에서만 씀),
-  PrimeVue(`/labs`에서만 씀). 공통 부품으로 옮기는 대로 걷어낸다.
-- `app/components/blocks/`의 블록 8개는 지금 어느 화면에서도 쓰지 않는다(정리 예정).
+- 다른 UI 라이브러리(Nuxt UI, PrimeVue 등)는 쓰지 않는다. `/labs` 밖에서 쓰면 lint가 실패한다.
+- `app/components/blocks/`는 홈·랜딩·이미지 도구 화면이 쓰는 카드 그리드·검색 막대 블록이다. 같은 모양이 필요하면 여기서 가져온다.
 - 공통 부품 대신 직접 만든 모달·입력칸·탭이 아직 많다([doc/component-audit.md](doc/component-audit.md) 7~14번). 새로 만들 때 따라 하지 않는다.
 
 ## 검사 스크립트
