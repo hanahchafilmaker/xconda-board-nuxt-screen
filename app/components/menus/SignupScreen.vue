@@ -5,7 +5,7 @@
      <section> 껍데기(id·class·data-title·style)는 viewer-1208 래퍼 파일에 남겼다. -->
 <script setup>
 import { ref } from 'vue'
-import { Globe, Image as ImageIcon, Pencil, Play, Sparkles } from '@lucide/vue'
+import { Image as ImageIcon, Pencil, Play, Sparkles } from '@lucide/vue'
 import hero0 from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 
 defineProps({
@@ -18,31 +18,10 @@ const pcShowSignup = ref(true)
 // 공개 컷 재생 라이트박스: 카드/중앙 재생/예시 보기 클릭 시 연다.
 const pcPlayingCut = ref(null)
 const pcHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공개 영상 중 한 컷', poster: hero0 }
-// ── ta-02 (ta) ──
-// 공개 컷 재생 라이트박스: 카드/중앙 재생/예시 보기 클릭 시 연다.
-const taHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공개 영상 중 한 컷', poster: hero0 }
-// ── mo-22 (mo) ──
-// 공개 컷 재생 라이트박스: 카드/중앙 재생/예시 보기 클릭 시 연다.
-const moHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공개 영상 중 한 컷', poster: hero0 }
 </script>
 
 <template>
   
-  <XHeader device="pc" variant="plain" class="flex h-16 items-center gap-2 px-24">
-    <a href="#screen-01" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="mr-4 shrink-0" loading="eager" decoding="async"></a>
-    <XButton as="a" href="#screen-06" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">스튜디오 ▾</XButton>
-    <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이미지 ▾</XButton>
-    <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">영상 ▾</XButton>
-    <XButton as="a" href="#screen-17" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">오디오</XButton>
-    <XButton as="a" href="#screen-22" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">커뮤니티</XButton>
-    <div class="flex-1" />
-    <XButton as="a" href="#screen-45" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">Workspace</XButton>
-    <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">Hub</XButton>
-    <XButton as="a" href="#screen-43" variant="ghost" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">MCP</XButton>
-    <XButton as="a" href="#screen-02" variant="outline" class="ml-2 h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" aria-label="KO 언어 선택"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</XButton>
-    <XButton as="a" href="#screen-02" variant="outline" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">로그인</XButton>
-    <XButton class="h-9 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold" @click="pcShowSignup = true">가입하고 시작하기</XButton>
-  </XHeader>
 
   <div class="flex items-start gap-12 px-24 pt-14">
     <div class="flex w-[558px] shrink-0 flex-col pt-2">

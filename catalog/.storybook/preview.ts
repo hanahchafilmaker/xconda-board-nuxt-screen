@@ -14,7 +14,6 @@ import XChip from '../../app/components/common/XChip.vue'
 import XCreditBadge from '../../app/components/common/XCreditBadge.vue'
 import XDropdown from '../../app/components/common/XDropdown.vue'
 import XFooter from '../../app/components/common/XFooter.vue'
-import XHeader from '../../app/components/common/XHeader.vue'
 import XImageSheetTabs from '../../app/components/common/XImageSheetTabs.vue'
 import XInput from '../../app/components/common/XInput.vue'
 import XModal from '../../app/components/common/XModal.vue'
@@ -75,7 +74,6 @@ setup((app) => {
   app.component('XCreditBadge', XCreditBadge)
   app.component('XDropdown', XDropdown)
   app.component('XFooter', XFooter)
-  app.component('XHeader', XHeader)
   app.component('XImageSheetTabs', XImageSheetTabs)
   app.component('XInput', XInput)
   app.component('XModal', XModal)

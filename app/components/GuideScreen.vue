@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowRight, Globe, Menu } from '@lucide/vue'
+import { ArrowRight } from '@lucide/vue'
 import { GUIDE_TOOLS, guideToolBySlug } from '~/data/guide-content'
 // 목업: 허브 가이드 영상 번호가 확정되지 않아 샘플 영상으로 실제 재생만 확인한다.
 // guide-content의 videoSrc에 허브 URL이 채워지면 그 영상이 재생된다.
@@ -15,16 +15,6 @@ const selectedSlug = ref(props.initialTool)
 const tool = computed(() => guideToolBySlug(selectedSlug.value))
 // 허브는 외부 링크만 (정책 제49조, Cha 결정 2026-12-12)
 const hubHref = 'https://hub.xconda.ai'
-const menuHref = computed(() =>
-  props.device === 'mo' ? '#mo-04' : props.device === 'ta' ? '#screen-ta-04' : '#screen-04')
-const loginHref = computed(() =>
-  props.device === 'mo' ? '#mo-02' : props.device === 'ta' ? '#screen-ta-02' : '#screen-02')
-const homeHref = computed(() =>
-  props.device === 'mo' ? '#mo-01' : props.device === 'ta' ? '#screen-ta-01' : '#screen-01')
-const guideHref = computed(() =>
-  props.device === 'mo' ? '#mo-26' : props.device === 'ta' ? '#screen-ta-24' : '#screen-24')
-const mcpHref = computed(() =>
-  props.device === 'mo' ? '#mo-43' : props.device === 'ta' ? '#screen-ta-43' : '#screen-43')
 
 function selectTool(slug: string) {
   selectedSlug.value = slug
@@ -34,20 +24,6 @@ function selectTool(slug: string) {
 <template>
   <div class="guide" :class="`guide-${props.device}`">
     <!-- 운영 상단: 로고 · 가이드·허브·MCP · 햄버거 · 지구본 · 로그인 -->
-    <XHeader :device="props.device" class="guide-top">
-      <a :href="homeHref" class="guide-logo" aria-label="Xconda 홈">
-        <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda">
-      </a>
-      <nav class="guide-nav" aria-label="주 메뉴">
-        <a :href="guideHref" aria-current="page" class="guide-nav-link on">가이드</a>
-        <a :href="hubHref" target="_blank" rel="noopener" class="guide-nav-link">허브</a>
-        <a :href="mcpHref" class="guide-nav-link">MCP</a>
-      </nav>
-      <span class="guide-top-spacer" />
-      <a :href="menuHref" class="guide-icon-btn" aria-label="메뉴"><Menu :size="24" aria-hidden="true" /></a>
-      <a :href="guideHref" class="guide-globe" aria-label="KO 언어 선택"><Globe :size="18" aria-hidden="true" />KO</a>
-      <a :href="loginHref" class="guide-login">로그인</a>
-    </XHeader>
 
     <!-- 도구 탭 행 -->
     <nav class="guide-tabs" aria-label="도구 가이드">

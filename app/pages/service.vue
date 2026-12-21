@@ -128,12 +128,12 @@ const VibePanel = defineAsyncComponent(() => import('~/components/VibePanel.vue'
 import { HUB_CONTEXT_BY_SCREEN, hubItemBySlug } from '~/data/hub-content'
 import { CREDIT_BALANCE_LABEL, CREDIT_BALANCE_TEXT, ORG_CREDIT_LABEL } from '~/data/wallet'
 import { QNA_ITEMS } from '~/data/qna'
-import { STUDIO_ABSORBED, STUDIO_SCREENS } from '~/data/studio'
+import { STUDIO_ABSORBED, STUDIO_SCREENS, studioModeLabel as studioModeLabelFor, studioScreenLabel } from '~/data/studio'
 import { getCurrentInstance, h, render } from 'vue'
 import type { Component } from 'vue'
 import ServiceHeader from '~/components/shell/ServiceHeader.vue'
 import ServiceFooter from '~/components/shell/ServiceFooter.vue'
-import type { AccountKind, ShellCtx, StudioMenuRow } from '~/components/shell/types'
+import type { AccountKind, ShellCtx } from '~/components/shell/types'
 import type { StudioMode, StudioScreen } from '~/data/studio'
 import { GraduationCap, MonitorSmartphone } from '@lucide/vue'
 import { motion } from 'motion-v'
@@ -995,7 +995,7 @@ function openOperatingTool(screen: HTMLElement, key: string, label: string) {
 // 스튜디오 6화면 모드 탭 (Cha 2026-12-17): 이미지 다듬기·영상 다듬기(오디오 탭 포함)는 탭,
 // 영상 만들기는 프롬프트 패널 연출 선택지, 시트·보드는 모드 탭으로 화면을 바꾼다.
 function studioModeLabel(mode: StudioMode): string {
-  return lang.value === 'ko' ? mode.label : mode.en
+  return studioModeLabelFor(mode, lang.value)
 }
 function buildStudioModeBar(screen: HTMLElement, def: StudioScreen, activeId: string | null): HTMLElement {
   const bar = document.createElement('nav')
@@ -1403,14 +1403,16 @@ function wrapFooter(screen: HTMLElement) {
 }
 
 function tryWrapFooterTail(screen: HTMLElement, container: HTMLElement): boolean {
-  const children = [...container.children] as HTMLElement[]
+  // 셸이 붙인 헤더·햄버거 메뉴는 화면 자식 순서에서 뺀다(화면 파일에 헤더가 없어 본문이 첫 자식).
+  const children = ([...container.children] as HTMLElement[])
+    .filter(el => !el.matches('.service-common-header, .service-mo-menu, .service-sr-only'))
   const start = children.findIndex((el) => el.textContent?.includes('이용약관'))
   // 화면 전체(첫 자식)가 푸터일 수는 없다. 도구 화면 래퍼(display:contents)는
   // 헤더·본문·푸터를 다 품어 이용약관이 섞이고 높이가 0이라 푸터로 오인돼
   // 본문이 통째로 삭제됐다 (s11 이미지 결과 편집, 2026-12-19).
   if (start <= 0 || start < children.length - 3) return false
   const tail = children.slice(start)
-  if (tail.some((el) => el.querySelector('header, aside, [data-tool]'))) return false
+  if (tail.some((el) => el.matches('[data-tool]') || el.querySelector('header, aside, [data-tool]'))) return false
   // 스크롤 영역 자체는 푸터가 아니다.
   if ((tail[0]?.className || '').includes('overflow-y-auto')) return false
   // 본문(main)을 품은 컨테이너는 푸터가 아니다: 공통 푸터가 스크롤 main 안에
@@ -1830,20 +1832,6 @@ function removeSidebar(screen: HTMLElement) {
   })
 }
 
-function studioScreenLabel(def: StudioScreen): string {
-  return lang.value === 'ko' ? (def.label ? `${def.stage}·${def.label}` : def.stage) : def.en
-}
-// 메뉴 행 (Cha 2026-12-17): 준비·스토리보드는 플렉스보드·블로킹보드 한 행씩.
-// 영상 준비 화면은 메뉴 행만 나눠 각 모드로 바로 들어간다.
-function studioMenuRows(def: StudioScreen): StudioMenuRow[] {
-  if (def.id === 'board') {
-    return [
-      { label: lang.value === 'ko' ? '플렉스보드' : 'Flex Board', screen: 41, moScreen: 41, mode: 'flex' },
-      { label: lang.value === 'ko' ? '블로킹보드' : 'Blocking Board', screen: 42, moScreen: 42, mode: 'blocking' },
-    ]
-  }
-  return [{ label: studioScreenLabel(def), screen: def.screen, moScreen: def.moScreen, mode: def.modes[0]!.id }]
-}
 // 계정 표시 (Cha 확정 2026-12-19): 썸네일은 1개만. 클릭하면 계정 전환 메뉴에서
 // 개인/조직을 바꿔 쓰고, 헤더 크레딧은 현재 선택된 계정 것만 보인다.
 // 헤더·계정 메뉴(components/shell/ServiceHeader.vue)가 이 값을 보고 다시 그린다.
@@ -1891,9 +1879,6 @@ function shellCtx(screen: HTMLElement): ShellCtx {
     switchAccount,
     hasWorkspace,
     creditLabel: accountCreditLabel,
-    studioMenuRows,
-    studioScreenLabel,
-    studioModeLabel,
     registerMenu: (close) => {
       headerMenuClosers.add(close)
       return () => { headerMenuClosers.delete(close) }
@@ -1923,11 +1908,6 @@ function ensureCommonHeader(screen: HTMLElement): HTMLElement {
   const header = shellHeader.el
   screen.prepend(header)
   hideScreenHeaders(screen, header)
-  if (!screen.querySelector('header:not(.service-common-header):not([data-board-toolbar])')) {
-    const first = [...screen.children].find(el => el !== header) as HTMLElement | undefined
-    if (first && first.querySelector('img[alt="Xconda"]') && !first.querySelector('main')
-      && first.getBoundingClientRect().height <= 100) first.style.display = 'none'
-  }
   return header
 }
 // 공통 푸터 내비 (Cha 2026-12-16): Hub / 회사(회사 소개) /
@@ -2813,7 +2793,7 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
     // 스튜디오 6화면만 (이미지 3 · 영상 3)
     const defs = STUDIO_SCREENS.filter(def => raw.startsWith('스튜디오') || def.head === raw.replace(' ▾', ''))
     return done(() => openGenericMenu(btn, {
-      options: defs.map(def => ({ value: def.id, label: `${def.head} · ${studioScreenLabel(def)}` })),
+      options: defs.map(def => ({ value: def.id, label: `${def.head} · ${studioScreenLabel(def, lang.value)}` })),
       current: studioScreenFor(device.value, screenN.value)?.id || '',
       apply: (v) => {
         const def = STUDIO_SCREENS.find(d => d.id === v)

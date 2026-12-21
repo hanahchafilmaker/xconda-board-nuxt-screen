@@ -5,7 +5,6 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { ArrowDown, ArrowRight, ExternalLink, Play } from '@lucide/vue'
 import { toast } from 'vue-sonner'
-import McpTopBar from '~/components/McpTopBar.vue'
 import McpCopyField from '~/components/McpCopyField.vue'
 import ClaudeLogo from '~/components/ClaudeLogo.vue'
 import heroVideo from '~/assets/video/mcp/hero.mp4'
@@ -76,7 +75,6 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
 </script>
 
 <template>
-  <McpTopBar :device="device" :current="43" />
   <main class="mcp-scroll" :class="`dev-${device}`">
     <!-- 히어로 -->
     <!-- 화면 머리말은 다른 화면과 같은 틀·위치 (doc/ui-layout-guide.md, 2026-12-20) -->

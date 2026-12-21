@@ -8,7 +8,7 @@
 <script setup>
 import { PRICING_PLANS } from '~/data/pricing'
 import { computed, nextTick, ref, useId, watch } from 'vue'
-import { ArrowLeft, ArrowRight, Building2, Check, ChevronDown, CircleCheck, Clock, Crown, Ellipsis, Folder, Globe, FolderKanban, Info, Lock, Mail, Search, Send, Sparkles, TriangleAlert, UserPlus, Users, Wallet, X } from '@lucide/vue'
+import { ArrowRight, Building2, Check, ChevronDown, CircleCheck, Clock, Crown, Ellipsis, Folder, FolderKanban, Info, Lock, Mail, Search, Send, Sparkles, TriangleAlert, UserPlus, Users, Wallet, X } from '@lucide/vue'
 
 const props = defineProps({
   device: { type: String, default: 'pc' }, // pc | ta | mo
@@ -40,7 +40,6 @@ const plans = [
 ]
 const planValue = ref('pro')
 const plan = computed(() => plans.find((p) => p.value === planValue.value))
-const planIndex = computed(() => plans.findIndex((p) => p.value === planValue.value))
 const planOptions = plans.map((p) => ({ value: p.value, label: p.label, desc: p.limitText }))
 const memberActionOptions = [
   { value: 'rename', label: '이름 변경' },
@@ -63,15 +62,6 @@ function onInviteAction(invite, action, event) {
   else if (action === 'cancel') cancelInvite(invite)
 }
 
-function onPlanKeydown(e) {
-  const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1
-    : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
-  if (!dir) return
-  e.preventDefault()
-  const next = (planIndex.value + dir + plans.length) % plans.length
-  planValue.value = plans[next].value
-  e.currentTarget.querySelectorAll('[role="radio"]')[next]?.focus()
-}
 
 // ---------- 권한 미리보기 (결정 66: 소유자 1명이 관리자) ----------
 const group = ref('daily') // daily 일상 | manage 관리 (Cha 2026-12-17 2묶음)
@@ -390,36 +380,6 @@ watch(previewRole, (value) => {
   >
     <div class="flex h-full flex-col" :class="isMo ? 'mx-auto h-[844px] w-[390px] max-w-full' : ''">
       <!-- 상단 바 -->
-      <XHeader device="pc"
-        class="shrink-0 gap-2"
-        :class="isPc ? 'h-[64px] px-5' : isMo ? 'h-[72px] px-3.5' : 'h-[60px] px-8'"
-      >
-        <a v-if="isMo" :href="hrefs.more" class="ws-icon-btn" aria-label="뒤로">
-          <ArrowLeft :size="17" />
-        </a>
-        <a v-else :href="hrefs.home" class="flex min-h-[44px] shrink-0 items-center rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="Xconda 홈">
-          <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda">
-        </a>
-        <strong v-if="isMo" class="ml-1 whitespace-nowrap text-(length:--x-text-sm)">워크스페이스</strong>
-        <nav v-if="isPc" class="ml-3 flex items-center gap-1" aria-label="주요 메뉴">
-          <a :href="hrefs.home" class="ws-nav-link">스튜디오</a>
-          <a :href="hrefs.image" class="ws-nav-link">이미지</a>
-          <a :href="hrefs.video" class="ws-nav-link">영상</a>
-          <a :href="hrefs.projects" class="ws-nav-link">프로젝트</a>
-          <a :href="hrefs.pricing" class="ws-nav-link">요금</a>
-          <a href="https://hub.xconda.ai" target="_blank" rel="noopener" class="ws-nav-link">허브</a>
-          <a :href="hrefs.mcp" class="ws-nav-link">MCP</a>
-        </nav>
-        <span class="flex-1" />
-        <a v-if="isPc" :href="hrefs.workspace ?? '#screen-45'" class="flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) font-bold text-(--x-text)" aria-label="KO 언어 선택"><Globe :size="15" aria-hidden="true" />KO</a>
-        <span class="flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-(--x-border) bg-(--x-card) px-3 text-(length:--x-text-sm)" aria-label="개인 크레딧과 조직 크레딧 잔액">
-          <Wallet :size="15" class="text-(--x-brand)" aria-hidden="true" />
-          <span class="text-(--x-text-2)">개인 <strong class="text-(--x-text)"><XCreditBadge variant="amount" /></strong></span>
-          <span aria-hidden="true" class="text-(--x-text-3)">·</span>
-          <XChip class="bg-(--x-brand)/15 px-2 py-0.5 font-semibold text-(--x-brand)" title="지금 조직 프로젝트 예산에서 차감돼요">조직 {{ fmt(orgBalance) }} · 차감 중</XChip>
-        </span>
-        <span v-if="!isMo" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm) font-bold" aria-hidden="true">준</span>
-      </XHeader>
 
       <!-- 본문 (내부 스크롤) -->
       <main
