@@ -16,9 +16,9 @@ const { planTab, recommended, billing, plans, packs, fmt, secs, rates, showPay, 
 
 // 기기별 화면 번호 (모바일은 번호 체계가 다르다: 요금 12 · 결제 29)
 const href = computed(() => {
-  if (props.device === 'mo') return { pricing: '#mo-12', pay: '#mo-29', apply: '#mo-46', home: '#mo-03' }
+  if (props.device === 'mo') return { pricing: '#mo-12', pay: '#mo-29', apply: '#mo-46', afterPay: '#mo-06' }
   const p = props.device === 'ta' ? '#screen-ta-' : '#screen-'
-  return { pricing: `${p}20`, pay: `${p}21`, apply: `${p}46`, home: `${p}03` }
+  return { pricing: `${p}20`, pay: `${p}21`, apply: `${p}46`, afterPay: `${p}13` }
 })
 </script>
 
@@ -104,7 +104,7 @@ const href = computed(() => {
         <p v-if="payMode === 'personal'" class="m-0 mt-3 text-(length:--x-text-sm) text-(--x-brand)">요금제를 바꾸면 지금 남은 구독 크레딧 <XCreditBadge variant="amount" />개는 사라져요</p>
         <div class="mt-6 flex justify-end gap-2">
           <XButton variant="outline" class="h-11 px-5" @click="showPay = false">취소</XButton>
-          <XButton as="a" :href="href.home" class="h-11 px-6 font-bold">결제하기</XButton>
+          <XButton as="a" :href="href.afterPay" class="h-11 px-6 font-bold">결제하기</XButton>
         </div>
       </div>
     </XModal>

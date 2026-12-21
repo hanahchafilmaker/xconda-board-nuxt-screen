@@ -223,7 +223,6 @@ watch(videoModel, (id, prevId) => {
               <div class="flex h-[57px] shrink-0 flex-col justify-center gap-1"><div class="flex items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ summaryText }}</p><XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" v-if="!duration" @click="duration = String(recommendedDuration)">{{ recommendedDuration }}초 추천</XButton></div><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ draftFinalText }}</p></div>
               <XButton as="a" href="#screen-14" class="mt-2 h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
             </div>
-            <CommunityShareButton device="pc" wide class="mt-2" :prompt="prompt" />
             
             <div class="flex h-[32px] shrink-0 items-center justify-between"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux"><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
           </div>
@@ -260,7 +259,6 @@ watch(videoModel, (id, prevId) => {
           <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
           <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-          <CommunityShareButton device="pc" />
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="추가"><Plus :size="12" /></XButton>
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기"><Maximize2 :size="12" /></XButton>
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p 초안</XButton>
@@ -287,7 +285,6 @@ watch(videoModel, (id, prevId) => {
           <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
           <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-          <CommunityShareButton device="pc" />
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기하고 크게 보기"><Star :size="12" fill="currentColor" /> <Maximize2 :size="12" /></XButton>
         </div>
         <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-base) font-semibold leading-snug">G3 파트2 실내 1차</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
@@ -316,7 +313,6 @@ watch(videoModel, (id, prevId) => {
           <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
           <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-          <CommunityShareButton device="pc" />
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보고 추가"><Maximize2 :size="12" /> <Plus :size="12" /></XButton>
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
         </div>
@@ -345,7 +341,6 @@ watch(videoModel, (id, prevId) => {
           <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
           <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-          <CommunityShareButton device="pc" />
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기"><Maximize2 :size="12" /></XButton>
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="추가"><Plus :size="12" /></XButton>
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
@@ -375,7 +370,6 @@ watch(videoModel, (id, prevId) => {
           <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
           <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
           <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-          <CommunityShareButton device="pc" />
         </div>
         </div>
       </div>
@@ -995,6 +989,7 @@ watch(videoModel, (id, prevId) => {
         </div>
 </template>      </div>
       </div>
+      <ResultShareBar v-if="state === 'completed'" />
     </main>
   </div>
 <template v-if="state === 'delete-confirm'"><XModal v-show="showDelete" class="z-10" @close="showDelete = false">

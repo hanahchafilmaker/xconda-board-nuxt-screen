@@ -89,7 +89,8 @@ const mode = ref('text')
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 480p · 길이를 고르면 예상 차감이 보여요</p></div>
       <XButton as="a" href="#screen-14" class="h-12 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">길이를 골라 주세요</XButton>
-      <div class="flex w-full shrink-0 flex-col gap-2"><CommunityShareButton device="pc" wide /><span class="w-full text-left text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 크레딧 확인 중</span></div>
+      <div class="flex w-full shrink-0 flex-col gap-2"><span class="w-full text-left text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 크레딧 확인 중</span></div>
+      <ResultShareBar />
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Bell :size="14" aria-hidden="true" class="shrink-0" />끝나면 알림</XButton>
       </div>

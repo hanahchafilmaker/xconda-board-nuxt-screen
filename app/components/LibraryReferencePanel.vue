@@ -198,7 +198,7 @@ function onPickerKey(e) {
       <p class="mb-2 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">참조 이미지를 여기에 넣어요 · 복사한 이미지는 Ctrl+V로 붙여넣기</p>
       <button
         type="button"
-        class="flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border-[1.5px] border-(--x-brand) bg-(--x-brand)/10 px-4 text-(length:--x-text-sm) font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        class="service-ref-import-btn flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border-[1.5px] border-(--x-brand) bg-(--x-brand)/10 px-4 text-(length:--x-text-sm) font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
         :class="compact ? 'w-full justify-center' : ''"
         @click="openPicker"
       >

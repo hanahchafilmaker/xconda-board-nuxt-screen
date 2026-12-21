@@ -36,7 +36,7 @@ import { createPinia } from 'pinia'
 import { ref } from 'vue'
 import AssetLibrary from '../../app/components/AssetLibrary.vue'
 import ApplicationScreen from '../../app/components/ApplicationScreen.vue'
-import CommunityShareButton from '../../app/components/CommunityShareButton.vue'
+import ResultShareBar from '../../app/components/ResultShareBar.vue'
 import EditCommandBar from '../../app/components/EditCommandBar.vue'
 import LibraryReferencePanel from '../../app/components/LibraryReferencePanel.vue'
 import MicButton from '../../app/components/MicButton.vue'
@@ -92,7 +92,7 @@ setup((app) => {
   app.use(createPinia())
   app.component('AssetLibrary', AssetLibrary)
   app.component('ApplicationScreen', ApplicationScreen)
-  app.component('CommunityShareButton', CommunityShareButton)
+  app.component('ResultShareBar', ResultShareBar)
   app.component('EditCommandBar', EditCommandBar)
   app.component('LibraryReferencePanel', LibraryReferencePanel)
   app.component('MicButton', MicButton)

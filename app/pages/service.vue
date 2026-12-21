@@ -1222,65 +1222,6 @@ function collapseActionGroups(screen: HTMLElement) {
 }
 
 
-// 공통 정리 (Cha 2026-12-16 11장 지적): 헤더·사이드바·버튼·참조 영역·시작 카드를
-// 화면 파일이 아니라 셸 공통 규칙 한 곳에서 전 화면에 적용한다.
-function applyCommonFixes(screen: HTMLElement) {
-  // 홈 작품 카드 더보기 삭제 + 생성 패널 접기 삭제 + 사이드바 접기 삭제
-  screen.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
-    const label = normalizeKey(el.textContent || '')
-    if (screenN.value === 1 && /^더보기 \d+개/.test(label)) { el.remove(); return }
-    // 결과 액션(프로젝트로 보내기·커뮤니티에 올리기)과 중복, 결과 전에도 떠 있던 공유 버튼 제거
-    if (label === '커뮤니티에 공유하기') { el.remove(); return }
-    if (el.closest('aside') && (label.includes('메뉴 접기') || label === '« 접기' || label === '접기')) { el.remove(); return }
-    if (!el.closest('aside, header, nav') && /^(접기|접기 [▴^])$/.test(label)) el.remove()
-  })
-  // 헤더 고정: 가이드·허브·MCP 중복 제거, 반복 텍스트 제거, 더보기 제거
-  const first = screen.firstElementChild as HTMLElement | null
-  const header = (first?.tagName === 'HEADER' ? first : first?.querySelector<HTMLElement>('header')) || first
-  if (header) {
-    const seen = new Set<string>()
-    header.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
-      if (el.closest('.service-account-menu, .service-topnav-panel')) return
-      const label = normalizeKey(el.textContent || '')
-      if (/(가이드허브|허브가이드){2,}/.test(label.replace(/\s/g, ''))) { el.remove(); return }
-      for (const key of ['가이드', '허브', 'MCP']) {
-        if (labelsFor(key).includes(label)) {
-          if (seen.has(key)) el.remove()
-          else seen.add(key)
-        }
-      }
-      if (labelsFor('더보기').includes(label)) el.remove()
-    })
-  }
-  // 참조 이미지 영역: 이미지 넣는 곳으로 보이게 점선 영역 + 버튼 강조
-  screen.querySelectorAll<HTMLElement>('p, span').forEach((el) => {
-    if (normalizeKey(el.textContent || '') !== '참조 이미지') return
-    const zone = el.closest('div')?.parentElement as HTMLElement | null
-    if (zone && !zone.classList.contains('service-ref-zone')) zone.classList.add('service-ref-zone')
-  })
-  screen.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
-    const label = normalizeKey(el.textContent || '')
-    if (/^\+ @Image\d+ 선택$/.test(label)) el.classList.add('service-ref-slot-btn')
-    if (label.includes('라이브러리에서 가져오기')) el.classList.add('service-ref-import-btn')
-    if (/^(Seedream|GPT Image|Nano|Imagen|FLUX)/.test(label)) el.classList.add('service-model-btn')
-  })
-  // 모델 아래 중복 안내(참조 이미지 N장까지)는 참조 영역 제목과 겹쳐 숨긴다
-  screen.querySelectorAll<HTMLElement>('p').forEach((el) => {
-    if (/^참조 이미지 \d+장까지$/.test(normalizeKey(el.textContent || ''))) el.style.display = 'none'
-  })
-  // 어떻게 시작할까요: 단계 행과 카드 그리드에 공통 클래스
-  screen.querySelectorAll<HTMLElement>('h1').forEach((h1) => {
-    if (!normalizeKey(h1.textContent || '').includes('어떻게 시작할까요')) return
-    const main = h1.closest('main') as HTMLElement | null
-    if (!main) return
-    main.classList.add('service-start')
-    main.querySelectorAll<HTMLElement>('div').forEach((div) => {
-      const text = normalizeKey(div.textContent || '')
-      if (text.startsWith('1대본') && text.includes('영상으로 보내기') && div.children.length >= 8) div.classList.add('service-start-steps')
-      if (div.classList.contains('grid') && text.includes('Flex Board') && text.includes('Blocking Board')) div.classList.add('service-start-grid')
-    })
-  })
-}
 
 // ---- 앱 셸 보강: 푸터 하단 붙임 + 모바일 AI 제작 버튼 ----
 // 화면 컴포넌트는 건드리지 않고, 마운트된 DOM에 서비스 동작만 얹는다. 멱등하게
@@ -1301,14 +1242,11 @@ function enhanceScreen() {
   // 헤더는 기기 무관 공통 헤더 하나 (2026-12-19): 모바일도 화면 자체 헤더를
   // 쓰지 않고 같은 셸 헤더의 축약 구성을 쓴다.
   ensureCommonHeader(screen) // 헤더·햄버거·계정 메뉴 (components/shell/ServiceHeader.vue)
-  remapRemovedHomeLinks(screen)
   screen.querySelectorAll<HTMLAnchorElement>('a[href$="-12"]').forEach(a => { if (/이미지 도구/.test(a.textContent || '')) a.href = a.href.replace(/-12$/, '-10') })
   setupToolLayout(screen)
   ensureStudioModes(screen)
   ensureDeductionLine(screen)
   ensureUiuxEntries(screen)
-  // 더보기 삭제 (Cha 2026-12-16): 액션 그룹을 더보기로 접지 않는다
-  applyCommonFixes(screen)
   ensureLandmarksAndTitle(screen)
   syncHeaderOffset(screen)
   hasHelpButton.value = [...screen.querySelectorAll('button')].some((btn) => {
@@ -1428,7 +1366,8 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
 }
 // 보조 액션 줄은 상단 탭 줄과 겹치지 않게 결과 영역에 둔다
 // (Cha 2026-12-17 "탭 줄은 하나로 통일"). 상단에는 화면 모드 탭만 남긴다.
-function uiuxActionBar(screen: HTMLElement, items: [string, UiuxKind, number?][], place: 'result' | 'top' = 'result') {
+// 머리말 아래 작업 버튼 줄 (uiuxMoreMenu의 자리 표식이 없을 때)
+function uiuxTopBar(screen: HTMLElement, items: [string, UiuxKind, number?][]) {
   if (screen.querySelector('.service-uiux-bar-actions')) return
   const bar = document.createElement('div'); bar.className = 'service-uiux-bar-actions'
   items.forEach(([label, kind, tab]) => {
@@ -1437,27 +1376,17 @@ function uiuxActionBar(screen: HTMLElement, items: [string, UiuxKind, number?][]
     bar.appendChild(b)
   })
   const main = screen.querySelector('main') || screen
-  if (place === 'top') {
-    // 화면 머리말(.x-page-head) 아래에 둔다 — 제목 위치가 화면마다 같게 (2026-12-20)
-    const pageHead = screen.querySelector('.x-page-head')
-    const header = screen.querySelector('.service-common-header, header')
-    if (pageHead) pageHead.after(bar)
-    else if (header && main.contains(header)) header.after(bar); else main.prepend(bar)
-    return
-  }
-  bar.classList.add('is-result')
-  const anchor = screen.querySelector<HTMLElement>('[data-community-share], [data-community-upload], .service-result-next-bar')
-  if (anchor?.parentElement) { anchor.parentElement.after(bar); return }
-  const nextWrap = screen.querySelector('.service-screen-next-wrap')
-  if (nextWrap) { nextWrap.before(bar); return }
-  const footer = main.querySelector('.service-site-footer')
-  if (footer) footer.before(bar); else main.appendChild(bar)
+  // 화면 머리말(.x-page-head) 아래에 둔다 — 제목 위치가 화면마다 같게 (2026-12-20)
+  const pageHead = screen.querySelector('.x-page-head')
+  const header = screen.querySelector('.service-common-header, header')
+  if (pageHead) pageHead.after(bar)
+  else if (header && main.contains(header)) header.after(bar); else main.prepend(bar)
 }
 // ⋯ 더보기 메뉴: 자주 쓰지 않는 화면 단위 작업을 머리말 오른쪽 메뉴 하나로 묶는다 (F7)
 function uiuxMoreMenu(screen: HTMLElement, items: [string, UiuxKind, number?][]) {
   if (screen.querySelector('.service-uiux-more')) return
   const anchor = screen.querySelector<HTMLElement>('[data-asset-upload]')
-  if (!anchor?.parentElement) { uiuxActionBar(screen, items, 'top'); return }
+  if (!anchor?.parentElement) { uiuxTopBar(screen, items); return }
   const wrap = document.createElement('div'); wrap.className = 'service-uiux-more'
   const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'service-uiux-more-btn'
   toggle.setAttribute('aria-label', '프로젝트 작업 더보기'); toggle.setAttribute('aria-haspopup', 'menu'); toggle.setAttribute('aria-expanded', 'false')
@@ -1513,22 +1442,9 @@ function ensureUiuxEntries(screen: HTMLElement) {
   const n = screenN.value
   ensureResultNextActions(screen)
   // 다음으로 연결 버튼은 뺐다 (Cha 2026-12-17). 결과 액션은 프로젝트로 보내기·커뮤니티에 올리기만.
-  // Seed Audio 카드 제거: 메뉴뿐 아니라 오디오 화면 본문 카드까지
-  screen.querySelectorAll<HTMLElement>('a, [data-slot="card"], article').forEach((el) => {
-    if (/SeedAudio|Seed Audio/.test(el.textContent || '') && el.querySelector('span, strong')) {
-      const card = el.closest('a') || el
-      if ((card.textContent || '').length < 220) card.remove()
-    }
-  })
-  screen.querySelectorAll<HTMLElement>('p, span').forEach((el) => {
-    if (/SeedAudio|Seed Audio/.test(el.textContent || '') && !el.querySelector('a, button')) el.remove()
-  })
-  if (n === 46) screen.querySelectorAll('aside').forEach(a => ((a as HTMLElement).style.display = 'none'))
   // F7: 상단 3버튼은 머리말 오른쪽 ⋯ 메뉴 하나로 (시선 분산·결과 카드 밀림 해소)
   if ([18, 19, 31].includes(n)) uiuxMoreMenu(screen, [['새 프로젝트 만들기', 'project', 0], ['프로젝트 상세·예산·멤버·출력물', 'project', 0], ['공유하기', 'share', 0]])
-  // 워크스페이스(45)는 화면 안 일상/관리 2묶음으로 전환 (Cha 2026-12-17), 탭 바 없음
-  if ([39, 11, 8].includes(n)) uiuxActionBar(screen, [['저장 위치·공유 상태', 'result-save', 0], ['공유하기', 'share', 0]])
-  if (n === 16) uiuxActionBar(screen, [['저장 위치·공유 상태', 'result-save', 0], ['공유하기', 'share', 0]])
+  // 결과 아래 저장·공유 줄은 화면이 그린다(ResultShareBar.vue, data-uiux).
   // 12번은 PC·태블릿만 이미지 도구, 모바일은 요금제라 다이얼로그를 열지 않는다
   if (n === 12 && !screen.dataset.uiuxToolsOpened) { screen.dataset.uiuxToolsOpened = '1'; openUiuxScreen(screen, 'image-tools') }
   // 공유 버튼은 어디서든 공유 화면으로
@@ -1540,13 +1456,6 @@ function ensureUiuxEntries(screen: HTMLElement) {
       el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openUiuxScreen(screen, 'share') }, true)
     }
   })
-  // MCP 상단 상태별 이동: 연결 전 소개(43), 연결 후 관리(44)
-  const connected = (() => { try { return localStorage.getItem('xconda-mcp-connected') === '1' } catch { return false } })()
-  const prefix = '#screen-'
-  screen.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => {
-    if (normalizeKey(a.textContent || '') === 'MCP') a.href = `${prefix}${connected ? '44' : '43'}`
-  })
-
 }
 
 // Q&A·체험 선택 화면 (Cha 2026-12-16 결정표 8·9): 전용 화면이 없어 셸 공통
@@ -1626,17 +1535,6 @@ function ensureDeductionLine(screen: HTMLElement) {
 // 사이드바 제거 (Cha 2026-12-16): 내비게이션 사이드바·태블릿 가로 스트립을
 // 화면에서 없앤다. 블로킹보드 내부 패널(aside지만 화면 링크 없음)은 건드리지 않는다.
 
-// 제거된 스튜디오 홈으로 가는 옛 링크 교체: 로고·홈은 랜딩으로,
-// 가입·결제 등 나머지 진입은 영상 생성 도구로 보낸다.
-function remapRemovedHomeLinks(screen: HTMLElement) {
-  const removedHref = '#screen-03'
-  const prefix = '#screen-'
-  screen.querySelectorAll<HTMLAnchorElement>(`a[href="${removedHref}"]`).forEach((a) => {
-    const label = normalizeKey(a.textContent || '')
-    const isHome = !!a.querySelector('img[alt="Xconda"]') || labelsFor('홈').includes(label)
-    a.setAttribute('href', isHome ? `${prefix}01` : `${prefix}13`)
-  })
-}
 
 // 계정 표시 (Cha 확정 2026-12-19): 썸네일은 1개만. 클릭하면 계정 전환 메뉴에서
 // 개인/조직을 바꿔 쓰고, 헤더 크레딧은 현재 선택된 계정 것만 보인다.
@@ -1942,6 +1840,10 @@ function onServiceClick(e: MouseEvent) {
   // 사이드패널 안 클릭은 패널이 처리한다.
   if (target?.closest?.('.vibe-panel, .vibe-backdrop')) return
   if (genericMenu.value && !target?.closest?.('.generic-menu')) closeGenericMenu()
+  // 화면이 그린 안내 창 버튼(data-uiux): 저장 위치·공유 등 셸 안내 창을 연다.
+  const uxEl = target?.closest?.('[data-uiux]') as HTMLElement | null
+  const uxScreen = stageRef.value?.querySelector<HTMLElement>('.screen')
+  if (uxEl && uxScreen) { e.preventDefault(); openUiuxScreen(uxScreen, uxEl.dataset.uiux as UiuxKind, 0); return }
   const flowEl = target?.closest?.('a, button') as HTMLElement | null
   // 랜딩(로그인 전)에서 다른 화면으로 가면 둘러보기 상태로 표시한다 (가입 창으로 가는 것은 제외)
   if (screenN.value === 1 && flowEl) {
