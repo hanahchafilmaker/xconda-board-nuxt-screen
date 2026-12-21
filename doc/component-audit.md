@@ -32,8 +32,14 @@
 
 | # | 부품 | 상태 |
 |---|---|---|
-| 15 | `components/blocks/` 8개 (`SearchFilterBar`, `AssetCardGrid`, `StartCardGrid`, `ThumbnailCardGrid`, `ThumbnailRowList`, `ToolCardGrid`, `ScreenSection`, `HeroCutCard`) | **어디서도 쓰지 않음(0곳).** 화면들은 같은 그리드를 각자 다시 작성. 채택하거나 삭제 |
+| 15 | ✅ `components/blocks/` 8개 | 정정(2026-12-21): 7개는 홈·랜딩·이미지 도구 화면이 직접 import해 쓰고 있었다(자동 import 이름이 아니라 경로 import라 처음 조사에서 빠짐). 안 쓰던 `ThumbnailRowList` 1개만 삭제 |
 | 16 | 랜딩·가입·메뉴 소개 문구 | "AI로 영상 한 컷부터 작품까지", 히어로 컷 설명 등이 Landing·Signup·CommonMenu에 3~7벌 → `HeroCutCard`(15번) 재사용 |
+
+## UI 라이브러리
+
+| # | 후보 | 상태 |
+|---|---|---|
+| 17 | ✅ **UI 라이브러리 4개 → 1개** | 완료(2026-12-21): Nuxt UI(요금 계산기 1곳)를 Reka 슬라이더·토큰 클래스로 바꾸고 제거, PrimeVue(`/labs` 시험 1곳) 제거. 화면 47개 PC·모바일 스크린샷이 픽셀 단위로 같음. 전역 CSS 316KB → 136KB. lint가 `/labs` 밖의 다른 UI 라이브러리 사용을 막음 |
 
 ## 셸 쪽 신호
 

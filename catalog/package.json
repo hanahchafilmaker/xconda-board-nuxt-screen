@@ -11,6 +11,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-vue": "^6.1.1",
     "storybook": "^11.0.5",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "unplugin-auto-import": "^21.1.0"
   }
 }

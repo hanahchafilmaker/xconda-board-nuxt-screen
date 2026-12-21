@@ -152,7 +152,7 @@
 /* mo-05의 absolute 라디오 input이 main.css의 .screen input{width:100%} 때문에
    containing block(뷰포트) 너비로 커지는 문제 — /1208과 같은 페이지 한정 덮어쓰기. */
 .service .screen input.absolute { width: auto; }
-/* 슬라이더 엄지 터치 영역 확대 (계산기 등 Nuxt UI USlider) */
+/* 슬라이더 엄지 터치 영역 확대 (shadcn Slider의 data-slot 기준) */
 .service .screen [data-slot="slider-thumb"] { width: 32px; height: 32px; touch-action: none; }
 .service .screen [data-slot="slider"] { touch-action: pan-y; }
 /* 버튼 반응: 누르는 순간 밝아지고, 토글·탭·칩은 선택 링이 남는다. */

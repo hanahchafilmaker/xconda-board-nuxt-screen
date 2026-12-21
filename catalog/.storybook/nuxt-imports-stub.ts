@@ -1,4 +1,4 @@
-// Nuxt UI 컴포넌트가 참조하는 #imports 최소 스텁 (카탈로그 전용).
+// Nuxt 전용 #imports 최소 스텁 (카탈로그 전용). 앱 코드가 쓰는 useRoute 등만 흉내 낸다.
 export function useAppConfig() {
   return { ui: {} }
 }

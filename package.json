@@ -2,10 +2,8 @@
   "dependencies": {
     "@formkit/auto-animate": "^0.11.0",
     "@lucide/vue": "^1.0.0",
-    "@nuxt/ui": "^4.13.2",
     "@panzoom/panzoom": "^4.6.2",
     "@pinia/nuxt": "^0.11.1",
-    "@primeuix/themes": "^3.1.1",
     "@sentry/vue": "^11.27.0",
     "@tanstack/vue-virtual": "^3.13.60",
     "@vee-validate/zod": "^4.15.1",
@@ -24,7 +22,6 @@
     "nuxt": "^4.1.2",
     "pinia": "^3.0.3",
     "posthog-js": "^1.458.9",
-    "primevue": "^5.0.6",
     "reka-ui": "^2.0.0",
     "shadcn-vue": "^2.8.0",
     "tailwind-merge": "^3.0.0",
