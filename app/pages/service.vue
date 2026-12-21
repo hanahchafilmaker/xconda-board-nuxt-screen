@@ -2160,6 +2160,8 @@ function onServiceClick(e: MouseEvent) {
       plainBtn.classList.add('x-selected-pulse')
       setTimeout(() => plainBtn.classList.remove('x-selected-pulse'), 500)
     }
+    // data-own-action: 컴포넌트가 직접 반응(토스트·창)하는 버튼은 셸이 덧붙이지 않는다.
+    if (plainBtn?.closest('[data-own-action]')) return
     if (plainBtn && !plainBtn.closest('.generic-menu, .shell-dialog, .vibe-panel') && plainButtonAction(plainBtn)) return
     // 복사·다운로드 일반 버튼은 토스트로 반응한다 (기존 클릭 동작은 그대로 둔다).
     // 라벨은 번역된 상태일 수 있어 전 언어 표기를 함께 본다.

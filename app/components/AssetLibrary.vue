@@ -173,6 +173,19 @@ const canManageProject = computed(() => currentProject.value !== '프로젝트 �
 const PROJECT_KINDS = { '디비전 제로': '블로킹보드', '판타지 숲': '블로킹보드' }
 const projectKind = computed(() => PROJECT_KINDS[currentProject.value] || '영상')
 const cardEditOpen = ref(false)
+// 영상 전체 다운로드: 현재 프로젝트의 영상(에셋+생성 기록, 같은 이름은 하나)을 ZIP 하나로 받는다.
+// 조직 사이에 크레딧은 옮길 수 없으므로, 새 조직으로 옮길 때 영상을 받아 다시 올리는 길이다. 실제 압축은 서버가 만든다.
+const downloadOpen = ref(false)
+const projectVideos = computed(() => {
+  const seen = new Set()
+  return [...assets.value, ...history.value]
+    .filter(i => i.kind === 'video' && i.project === currentProject.value)
+    .filter(i => !seen.has(i.name) && seen.add(i.name))
+})
+function doDownloadAll() {
+  downloadOpen.value = false
+  toast.success(`영상 ${projectVideos.value.length}개를 ZIP으로 준비했어요`)
+}
 function openCopy() {
   projMenuOpen.value = false
   copyName.value = `${currentProject.value} 복사본`
@@ -236,14 +249,14 @@ async function copyPrompt(item) {
 }
 // 다이얼로그가 열리면 안쪽 첫 입력/버튼으로 포커스 이동 (Esc·Tab 순환 시작점)
 const dialogEls = {}
-watch([sendOpen, copyOpen, renameOpen, detail], ([send, copy, rename, det]) => {
+watch([sendOpen, copyOpen, renameOpen, detail, downloadOpen], ([send, copy, rename, det, dl]) => {
   const el = send ? dialogEls.send : copy ? dialogEls.copy
-    : rename ? dialogEls.rename : det ? dialogEls.detail : null
+    : rename ? dialogEls.rename : det ? dialogEls.detail : dl ? dialogEls.download : null
   if (el) nextTick(() => el.querySelector('input,button,a[href]')?.focus())
 })
 function onDialogKey(e) {
   if (e.key !== 'Escape') return
-  closeSend(); detail.value = null; copyOpen.value = false; renameOpen.value = false; projMenuOpen.value = false
+  closeSend(); detail.value = null; copyOpen.value = false; renameOpen.value = false; downloadOpen.value = false; projMenuOpen.value = false
 }
 function onUpload(e) {
   const files = [...(e.target.files || [])]
@@ -338,6 +351,7 @@ watch([tab, scope, currentProject, view], () => {
       <span class="flex h-11 items-center rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-xs) font-bold text-(--x-text-2)">{{ projectKind }} 프로젝트</span>
       <a v-if="projectKind === '블로킹보드'" :href="href(42)" class="flex h-11 items-center gap-2 rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) no-underline hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><FolderOpen :size="15" />블로킹보드에서 열기</a>
       <button v-else type="button" :disabled="!canManageProject" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) disabled:opacity-40" @click="cardEditOpen = true"><FolderOpen :size="15" />프로젝트 불러오기</button>
+      <button type="button" :disabled="!canManageProject || !projectVideos.length" :title="projectVideos.length ? undefined : '이 프로젝트에는 영상이 없어요'" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) disabled:opacity-40" data-own-action @click="downloadOpen = true"><Download :size="15" />영상 전체 다운로드</button>
       <p class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><Lock :size="13" />서버 라이브러리가 원본 · 프로젝트 멤버만 볼 수 있어요</p>
       <a :href="href(45)" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-(length:--x-text-sm) font-semibold text-(--x-text) no-underline transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Building2 :size="16" class="text-(--x-brand)" />워크스페이스</a>
       <p v-if="scope === 'all'" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-2)">
@@ -579,6 +593,25 @@ watch([tab, scope, currentProject, view], () => {
       <div class="mt-4 flex gap-2">
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="renameOpen = false">취소</button>
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white x-btn-primary" @click="doRenameProject">이름 변경</button>
+      </div>
+    </div>
+  </XModal>
+
+  <!-- 영상 전체 다운로드 -->
+  <XModal sheet v-if="downloadOpen" class="z-40 p-4 sm:items-center" @close="downloadOpen = false">
+    <div :ref="(el) => { dialogEls.download = el }" role="dialog" aria-modal="true" aria-label="영상 전체 다운로드" class="x-modal w-full max-w-[440px] rounded-2xl border border-(--x-border) bg-(--x-card) p-5 shadow-2xl">
+      <p class="text-(length:--x-text-base) font-bold text-(--x-text)">영상 전체 다운로드</p>
+      <p class="mt-2 text-(length:--x-text-sm) text-(--x-text-2)">{{ `${currentProject}의 영상 ${projectVideos.length}개를 ZIP 파일 하나로 받아요.` }}</p>
+      <div class="mt-4 flex gap-2.5 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-3.5">
+        <Info :size="16" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
+        <div class="text-(length:--x-text-xs) text-(--x-text-2)">
+          <p class="font-bold text-(--x-text)">크레딧은 조직 사이에 옮길 수 없어요.</p>
+          <p class="mt-1">영상은 받아서 새 조직 워크스페이스에 올려 주세요.</p>
+        </div>
+      </div>
+      <div class="mt-4 flex gap-2">
+        <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="downloadOpen = false">취소</button>
+        <button type="button" class="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white x-btn-primary" data-own-action @click="doDownloadAll"><Download :size="15" />ZIP으로 받기</button>
       </div>
     </div>
   </XModal>
