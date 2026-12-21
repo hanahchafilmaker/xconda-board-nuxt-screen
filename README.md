@@ -33,6 +33,50 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 정본이다. [docs/screen-alignment-20261212.md](docs/screen-alignment-20261212.md)는
 모바일 전용 화면이 있던 때의 대응 기록이다.
 
+## 화면이 그려지는 방식
+
+**이 부분을 모르면 화면 파일만 고치고 실제 화면에서 달라지는 일이 생긴다.**
+
+```
+/service  (app/pages/service.vue — 셸)
+  ├─ 공통 헤더·상단 메뉴·햄버거 메뉴·AI 패널·Q&A 창   ← 셸이 그림
+  └─ 화면 본문  app/components/viewer-1208/pc-NN.vue  ← 화면 파일
+        └─ 실제 내용은 대부분 app/components/*Screen.vue 같은 공통 컴포넌트
+```
+
+`service.vue`는 화면 파일을 띄운 **다음에 DOM을 직접 고친다** (`enhanceScreen()`).
+그래서 화면 파일에는 있는데 실제 화면에는 없거나, 화면 파일에는 없는데 실제 화면에 보이는 것이 있다.
+
+| 셸이 하는 일 | 함수 | 개발할 때 주의 |
+|---|---|---|
+| 화면 자체 헤더를 숨기고 공통 헤더 하나로 바꿈 | `hideScreenHeaders`, `ensureCommonHeader`, `buildTopNav` | 화면 파일의 헤더를 고쳐도 안 보인다. 상단 메뉴는 셸에서 고친다 |
+| 화면 왼쪽 사이드바(`XSideNav`)를 지움 | `removeSidebar` | 메뉴 항목은 상단 메뉴·햄버거로 옮겨져 있다 |
+| 좁은 폭 햄버거 메뉴를 붙임 | `ensureMobileMenu` | 모바일 메뉴는 이것 하나다 |
+| 스튜디오 단계 바·모드 전환을 붙임 | `ensureStudioModes`, `setupToolLayout` | |
+| 조직 결제 안내, 차감 안내 줄을 붙임 | `ensureOrgBillingNotice`, `ensureDeductionLine` | |
+| 결과 화면 다음 행동 버튼, 기타 보정 | `ensureUiuxEntries`, `applyCommonFixes` | |
+| 번역: 한국어 문장을 사전에서 찾아 DOM 텍스트를 바꿈 | `useServiceI18n` | 화면의 한국어 문장을 바꾸면 `app/locales/{en,ja,zh}.json`의 키도 같이 바꿔야 한다 |
+
+이 보정은 화면 컴포넌트 쪽으로 옮기는 중이다([doc/component-audit.md](doc/component-audit.md)).
+그 전까지는 **화면을 고친 뒤 반드시 `/service`에서 눈으로 확인**하고, 셸이 덮어쓰는 부분인지 위 표로 확인한다.
+
+## 무엇을 고치려면 어디를
+
+| 하고 싶은 일 | 고칠 곳 |
+|---|---|
+| 화면 하나의 본문 | `app/components/viewer-1208/pc-NN.vue` → 그 안에서 쓰는 `app/components/*Screen.vue` |
+| 화면 제목(목록·뷰어 이름) | `app/data/viewer-screens.ts`의 `screenDefs` |
+| 상단 메뉴·햄버거 메뉴·공통 헤더 | `app/pages/service.vue` (`buildTopNav`, `ensureMobileMenu`) |
+| 사이드 메뉴 항목(IA) | `app/data/nav.ts` (`SIDE_NAV`) |
+| 요금제 가격·플랜 비교표 | `app/data/pricing.ts` → `PricingPage.vue`가 모든 요금 화면에 같이 쓴다 |
+| 모델·크레딧 단가 | `app/data/models.ts` (모르는 단가는 `null`, 테스트가 검사) |
+| 지갑·크레딧 잔액 목업 | `app/data/wallet.ts` |
+| 가이드·허브 글 | `app/data/guide-content.ts`, `app/data/hub-content.ts` |
+| Q&A | 노션 데이터베이스 ([노션 Q&A 동기화](#노션-qa-동기화)) |
+| 영어·일본어·중국어 문구 | `app/locales/{en,ja,zh}.json` (한국어 문장이 키) |
+| 색·간격·글자 크기 토큰 | `app/assets/css/tailwind.css` (`--x-*`가 정본) |
+| 버튼·카드·모달 등 공통 부품 | `app/components/common/X*.vue` |
+
 ## 환경변수
 
 모두 선택이다. 키가 없으면 해당 연동은 꺼진다(전송 없음). 로컬에서는 `.env`에 두면 되고
@@ -128,6 +172,18 @@ npx --yes wrangler@4 pages deploy .output/public --project-name xconda-ui-previe
 - [doc/ui-button-card-guide.md](doc/ui-button-card-guide.md) — 버튼·카드·반응형
 - [doc/ui-notice.md](doc/ui-notice.md) — 안내문
 - [docs/ux-checklist.md](docs/ux-checklist.md), [docs/common-blocks.md](docs/common-blocks.md) — UX 점검표, 공통 블록
+
+### UI 부품 고르는 순서
+
+1. **`app/components/common/X*.vue`** — 먼저 여기서 찾는다. `XButton`, `XCard`, `XModal`, `XInput`, `XChip`,
+   `XToggle`, `XDropdown`, `XFaq`, `XSideNav`, `XCreditBadge` 등. 접두어 없이 자동 import된다.
+2. `SegmentControl.vue`, `SelectMenu.vue` — 탭·세그먼트, 선택 메뉴.
+3. `app/components/ui/` — shadcn-vue(Reka) 기초 부품. 1번 부품의 바탕이며 화면에서 직접 쓰지 않는다.
+4. 그래도 없으면 화면 안에 새로 만들지 말고 `common/`에 부품을 추가한다.
+
+- 다른 UI 라이브러리(Nuxt UI, PrimeVue 등)는 쓰지 않는다. `/labs` 밖에서 쓰면 lint가 실패한다.
+- `app/components/blocks/`는 홈·랜딩·이미지 도구 화면이 쓰는 카드 그리드·검색 막대 블록이다. 같은 모양이 필요하면 여기서 가져온다.
+- 공통 부품 대신 직접 만든 모달·입력칸·탭이 아직 많다([doc/component-audit.md](doc/component-audit.md) 7~14번). 새로 만들 때 따라 하지 않는다.
 
 ## 검사 스크립트
 
@@ -234,7 +290,7 @@ npm run build-storybook --prefix catalog  # 정적 빌드: catalog/storybook-sta
 1. `app/components/viewer-1208/pc-48.vue` 생성
    (공통 본문은 `app/components/`의 공통 컴포넌트로 빼고 화면 파일은 얇게)
 2. `app/data/viewer-screens.ts`에 import와 `screenDefs` 항목을 추가하고 `SCREEN_COUNT` 갱신
-3. `scripts/check.mjs`의 `SCREEN_COUNT`, `tests/screens.test.mjs`의 `COUNT` 갱신
+3. `scripts/check.mjs`의 `SCREEN_COUNT`와 화면 파일명 정규식(`4[0-7]`), `tests/screens.test.mjs`의 `COUNT` 갱신
 4. `npm run check` 통과 확인. 필요하면 시각 회귀 대표 화면
    (`visual-tests/tests/service-screens.spec.ts`)과 axe 대상(`scripts/axe.mjs`)에도 추가
 
