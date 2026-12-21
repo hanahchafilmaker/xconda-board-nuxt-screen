@@ -12,6 +12,10 @@ export const PRICING_PLANS = [
   { name: 'Max', price: 199000, credits: 46800, seats: 20 },
 ]
 /** Seedance 2.5 초당 차감 크레딧 (해상도별) */
+// 조직 결제 준비 여부 (정책: 준비 중). false면 조직 결제 버튼을 끄고 안내만 보여 준다.
+export const ORG_BILLING_READY = false
+export const ORG_BILLING_NOTICE = '조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요.'
+
 export const VIDEO_RATES = { p480: 41, p720: 92, p1080: 226 }
 export const CREDIT_PACKS = [
   { name: 'Starter V1', credits: 2020, price: 10450 },

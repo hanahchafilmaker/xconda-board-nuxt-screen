@@ -49,8 +49,7 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 ```
 
 **화면 파일에는 헤더·사이드바·법적 푸터를 두지 않는다.** 헤더와 푸터는 두 페이지 모두
-`components/shell/`의 같은 컴포넌트가 붙인다. 화면 파일에 `<header>`나 `XSideNav`를 새로 넣으면
-두 번 보이거나 셸이 지운다.
+`components/shell/`의 같은 컴포넌트가 붙인다. 화면 파일에 `<header>`나 사이드바를 새로 넣으면 공통 헤더와 겹쳐 두 번 보인다.
 
 `service.vue`는 화면 파일을 띄운 **다음에 DOM을 직접 고친다** (`enhanceScreen()`).
 그래서 화면 파일에는 있는데 실제 화면에는 없거나, 화면 파일에는 없는데 실제 화면에 보이는 것이 있다.
@@ -58,15 +57,20 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 | 셸이 하는 일 | 함수 | 개발할 때 주의 |
 |---|---|---|
 | 공통 헤더(`ServiceHeader.vue`) 하나를 붙임 | `ensureCommonHeader` | 메뉴 항목은 `data/nav.ts`, 모양은 `components/shell/ServiceHeader.vue`. 화면 파일에는 헤더가 없다 |
-| 화면 안에 남은 손으로 만든 옛 내비·헤더를 숨기거나 지움 | `hideScreenHeaders`, `removeSidebar` | 3단계에서 정리할 안전장치. 새 화면에는 헤더·사이드바를 넣지 않는다 |
 | 공통 푸터(`ServiceFooter.vue`)를 스크롤 영역 끝에 붙임 | `ensureFooterNav` | 붙일 위치만 셸이 정한다. Flex·Blocking(41·42)에는 없다 |
 | 스튜디오 단계 바·모드 전환을 붙임 | `ensureStudioModes`, `setupToolLayout` | |
-| 조직 결제 안내, 차감 안내 줄을 붙임 | `ensureOrgBillingNotice`, `ensureDeductionLine` | |
+| 생성 버튼 위 차감 안내 줄을 붙임 | `ensureDeductionLine` | 조직 결제 안내·버튼 끄기는 화면 컴포넌트가 한다(`data/pricing.ts`의 `ORG_BILLING_READY`) |
 | 결과 화면 다음 행동 버튼, 기타 보정 | `ensureUiuxEntries`, `applyCommonFixes` | |
 | 번역: 한국어 문장을 사전에서 찾아 DOM 텍스트를 바꿈 | `useServiceI18n` | 화면의 한국어 문장을 바꾸면 `app/locales/{en,ja,zh}.json`의 키도 같이 바꿔야 한다 |
 
 이 보정은 화면 컴포넌트 쪽으로 옮기는 중이다([doc/component-audit.md](doc/component-audit.md)).
 그 전까지는 **화면을 고친 뒤 반드시 `/service`에서 눈으로 확인**하고, 셸이 덮어쓰는 부분인지 위 표로 확인한다.
+
+규칙:
+- 보강(`enhanceScreen`)은 화면이 뜰 때 **한 번** 돈다. 시간차로 다시 돌리지 않는다(lint가 막는다).
+- 셸이 DOM을 만들고·지우고·고치는 곳은 **늘리지 않는다.** `npm run lint`가 `service.vue`의 개수를 세어
+  예산(`scripts/check.mjs`의 `SHELL_BUDGET`)을 넘으면 실패한다. 셸 일을 컴포넌트로 옮겨 숫자가 줄면 예산도 같이 낮춘다.
+- 버튼이 스스로 토스트·창을 띄우면 `data-own-action`을 붙인다. 셸이 "다운로드·복사" 같은 라벨을 보고 토스트를 덧붙이지 않는다.
 
 ## 무엇을 고치려면 어디를
 
@@ -77,7 +81,6 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 | 상단 메뉴·햄버거·계정 메뉴·푸터 항목 | `app/data/nav.ts` (`TOP_NAV`, `MOBILE_MENU`, `ACCOUNT_MENU`, `FOOTER_COLUMNS`) |
 | 스튜디오 ▾ 드롭다운·도구 찾기 목록 | `app/data/studio.ts` (`STUDIO_SCREENS`) |
 | 헤더·햄버거·계정 메뉴·푸터 모양과 동작 | `app/components/shell/ServiceHeader.vue`, `ServiceFooter.vue`, `ShellStudioSearch.vue` |
-| 사이드 메뉴 항목(IA) | `app/data/nav.ts` (`SIDE_NAV`) |
 | 요금제 가격·플랜 비교표 | `app/data/pricing.ts` → `PricingPage.vue`가 모든 요금 화면에 같이 쓴다 |
 | 모델·크레딧 단가 | `app/data/models.ts` (모르는 단가는 `null`, 테스트가 검사) |
 | 지갑·크레딧 잔액 목업 | `app/data/wallet.ts` |
@@ -186,7 +189,7 @@ npx --yes wrangler@4 pages deploy .output/public --project-name xconda-ui-previe
 ### UI 부품 고르는 순서
 
 1. **`app/components/common/X*.vue`** — 먼저 여기서 찾는다. `XButton`, `XCard`, `XModal`, `XInput`, `XChip`,
-   `XToggle`, `XDropdown`, `XFaq`, `XSideNav`, `XCreditBadge` 등. 접두어 없이 자동 import된다.
+   `XToggle`, `XDropdown`, `XFaq`, `XCreditBadge` 등. 접두어 없이 자동 import된다.
 2. `SegmentControl.vue`, `SelectMenu.vue` — 탭·세그먼트, 선택 메뉴.
 3. `app/components/ui/` — shadcn-vue(Reka) 기초 부품. 1번 부품의 바탕이며 화면에서 직접 쓰지 않는다.
 4. 그래도 없으면 화면 안에 새로 만들지 말고 `common/`에 부품을 추가한다.

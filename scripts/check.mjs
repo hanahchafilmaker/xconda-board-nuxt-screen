@@ -207,6 +207,32 @@ if (clickTotal > CLICK_CAPS.total) {
 }
 notes.push(`@click 총 ${clickTotal}개 (예산 ${CLICK_CAPS.total}개, 화면당 상한 ${CLICK_CAPS.screen}개)`)
 
+// ── 6-2. 셸 DOM 수정 예산 (2026-12-21, 로드맵 3단계) ───────────────────
+// service.vue가 화면을 띄운 뒤 DOM을 직접 만들고·지우고·고치는 곳을 더 늘리지 않는다.
+// 셸이 하던 일을 화면 컴포넌트로 옮기면 숫자가 줄어든다 → 그때 아래 예산도 같이 낮춘다(래칫).
+// 시간차 재실행(setTimeout으로 enhanceScreen 다시 부르기)은 0개를 유지한다.
+const SHELL_FILE = join(root, 'app/pages/service.vue')
+const SHELL_BUDGET = {
+  'document.createElement': { re: /document\.createElement\(/g, max: 32 },
+  innerHTML: { re: /\.innerHTML/g, max: 7 },
+  '.remove()': { re: /\.remove\(\)/g, max: 26 },
+  '.style.': { re: /\.style\./g, max: 36 },
+  querySelector: { re: /querySelector/g, max: 146 },
+  '시간차 재실행': { re: /setTimeout\(\s*\(\)\s*=>\s*enhanceScreen/g, max: 0 },
+  줄: { lines: true, max: 2750 },
+}
+if (existsSync(SHELL_FILE)) {
+  const shellText = readFileSync(SHELL_FILE, 'utf8')
+  const shellParts = []
+  for (const [name, { re, lines, max }] of Object.entries(SHELL_BUDGET)) {
+    const count = lines ? shellText.split('\n').length - 1 : (shellText.match(re) ?? []).length
+    if (count > max) errors.push(`service.vue ${name} ${count}개 (예산 ${max}개) — 화면 컴포넌트에서 처리하고 셸 DOM 수정은 늘리지 말 것`)
+    else if (count < max) notes.push(`service.vue ${name} ${count}개로 줄었어요 — scripts/check.mjs의 SHELL_BUDGET도 ${count}로 낮출 것`)
+    shellParts.push(`${name} ${count}`)
+  }
+  notes.push(`셸 DOM 수정: ${shellParts.join(', ')}`)
+}
+
 // ── 7. UI 라이브러리 하나 (2026-12-21) ─────────────────────────────────
 // 화면은 common/X* 공통 부품(바탕: shadcn-vue·Reka)만 쓴다. Nuxt UI·PrimeVue 등
 // 다른 UI 라이브러리를 다시 들이지 않는다. 시험은 /labs(app/components/labs, app/pages/labs.vue)에서만.

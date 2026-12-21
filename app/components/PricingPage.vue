@@ -6,6 +6,7 @@ import { computed } from 'vue'
 import PlanCalculator from '~/components/PlanCalculator.vue'
 import PricingOrgCompare from '~/components/PricingOrgCompare.vue'
 import { usePricingState } from '~/composables/usePricingState'
+import { ORG_BILLING_NOTICE, ORG_BILLING_READY } from '~/data/pricing'
 
 const props = defineProps({
   device: { type: String, default: 'pc' }, // 'pc' | 'ta' | 'mo'
@@ -51,14 +52,14 @@ const href = computed(() => {
       </XCard>
     </div>
 
-    <p v-show="planTab === 'org'" class="x-notice">조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요.</p>
+    <p v-show="planTab === 'org' && !ORG_BILLING_READY" class="x-notice">{{ ORG_BILLING_NOTICE }}</p>
     <div v-show="planTab === 'org'" class="pp-grid">
       <XCard v-for="p in plans" :key="'org-' + p.name" class="pp-card border-(--x-border)">
         <div class="flex flex-wrap items-center gap-2"><span class="pp-name">{{ p.name }}</span><span class="x-eyebrow ml-auto">워크스페이스 {{ p.seats }}명</span></div>
         <div class="flex flex-wrap items-baseline gap-2"><span class="pp-price">₩{{ fmt(p.price * 12) }}</span><span class="x-aux">/년 · 연 1회 일시불</span></div>
         <span class="x-aux">부가세 포함 · 월 요금 × 12</span>
         <span class="pp-credits">매달 {{ fmt(p.credits) }} 크레딧 지급 (지급일부터 1년)</span>
-        <XButton class="pp-cta" @click="openPay(p, 'org')">조직 연간 결제</XButton>
+        <XButton class="pp-cta" :disabled="!ORG_BILLING_READY" @click="openPay(p, 'org')">조직 연간 결제</XButton>
       </XCard>
     </div>
 
