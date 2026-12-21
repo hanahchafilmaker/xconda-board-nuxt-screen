@@ -39,14 +39,5 @@ const pcStartCards = [
     </div>
   </main>
 
-  <XFooter variant="plain">
-  <div class="mx-auto flex w-full max-w-[1280px] items-center gap-2 border-t border-(--x-border) px-10 pt-4">
-    <XButton as="a" href="#screen-22" variant="outline" class="h-8 w-auto whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">커뮤니티 갤러리 →</XButton>
-    <div class="flex-1" />
-    <XButton as="a" href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener" variant="ghost" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">이용약관</XButton>
-    <XButton as="a" href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener" variant="ghost" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">개인정보 처리방침</XButton>
-  </div>
-  <p class="mx-auto w-full max-w-[1280px] px-10 pt-3 pb-5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">Cubeberry Co., Ltd. (주식회사 큐브베리) · 대표 Jin Seo Lee · 사업자등록번호 480-88-03079 · 통신판매업 2026-광주동구-0289<br>전남광주통합특별시 동구 충장로 69-12, 2층 (충장로3가) (61482) · +82-70-8095-2302 · cubeberry@cuberry.kr · 업무 시간 10:00~17:00(한국 시간)<br>Xconda는 주식회사 큐브베리가 개발·운영합니다.</p>
-  </XFooter>
 
 </template>

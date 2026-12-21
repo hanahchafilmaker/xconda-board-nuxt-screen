@@ -1315,7 +1315,6 @@ function enhanceScreen() {
   screen.style.height = '100%'
   screen.style.overflowY = 'auto'
   screen.style.overflowX = 'hidden'
-  wrapFooter(screen)
   ensureFooterNav(screen)
   if (device.value === 'mo') {
     hideMobileAiDuplicates(screen)
@@ -1380,60 +1379,7 @@ function updateNavOffset(screen: HTMLElement) {
   root.style.setProperty('--service-nav-h', `${Math.round(h)}px`)
 }
 
-// 법적 푸터(이용약관·개인정보·사업자등록번호 블록)를 감싸서 margin-top:auto로
-// 하단에 붙인다 (항상 떠 있는 게 아니라 콘텐츠 끝에 위치).
-// 푸터가 없는 화면(대부분의 도구 화면)은 그대로 둔다.
-function wrapFooter(screen: HTMLElement) {
-  if (screen.querySelector('.service-footer-wrap')) return
-  // 푸터가 있을 수 있는 컨테이너 후보: 화면 자체(모바일은 래퍼 div),
-  // 그리고 태블릿처럼 내부 스크롤 영역 안에 푸터가 든 경우 그 영역.
-  const containers: HTMLElement[] = []
-  // 내부 스크롤 영역을 먼저 본다 — 화면 자체를 후보로 보면 스크롤 영역 전체를
-  // 푸터로 오인할 수 있다.
-  screen.querySelectorAll<HTMLElement>(':scope > :is(div, main)[class*="overflow-y-auto"]').forEach((el) => containers.push(el))
-  if (device.value === 'mo') {
-    const first = screen.firstElementChild as HTMLElement | null
-    if (first && first.tagName === 'DIV' && first.querySelector('header')) containers.push(first)
-  }
-  containers.push(screen)
-  screen.querySelectorAll<HTMLElement>(':scope > :is(div, main)[class*="overflow-y-auto"]').forEach((el) => containers.push(el))
-  for (const container of containers) {
-    if (tryWrapFooterTail(screen, container)) return
-  }
-}
 
-function tryWrapFooterTail(screen: HTMLElement, container: HTMLElement): boolean {
-  // 셸이 붙인 헤더·햄버거 메뉴는 화면 자식 순서에서 뺀다(화면 파일에 헤더가 없어 본문이 첫 자식).
-  const children = ([...container.children] as HTMLElement[])
-    .filter(el => !el.matches('.service-common-header, .service-mo-menu, .service-sr-only'))
-  const start = children.findIndex((el) => el.textContent?.includes('이용약관'))
-  // 화면 전체(첫 자식)가 푸터일 수는 없다. 도구 화면 래퍼(display:contents)는
-  // 헤더·본문·푸터를 다 품어 이용약관이 섞이고 높이가 0이라 푸터로 오인돼
-  // 본문이 통째로 삭제됐다 (s11 이미지 결과 편집, 2026-12-19).
-  if (start <= 0 || start < children.length - 3) return false
-  const tail = children.slice(start)
-  if (tail.some((el) => el.matches('[data-tool]') || el.querySelector('header, aside, [data-tool]'))) return false
-  // 스크롤 영역 자체는 푸터가 아니다.
-  if ((tail[0]?.className || '').includes('overflow-y-auto')) return false
-  // 본문(main)을 품은 컨테이너는 푸터가 아니다: 공통 푸터가 스크롤 main 안에
-  // 붙은 화면(시트 7·8·9 등)은 컨테이너 텍스트에 이용약관·사업자 정보가 섞여
-  // 본문 전체가 푸터로 오인·삭제됐다 (axe landmark-one-main/region 잔여 2건).
-  if (tail.some((el) => el.tagName === 'MAIN' || el.querySelector('main'))) return false
-  const tailText = tail.map((el) => el.textContent || '').join(' ')
-  // 가입 동의 문구처럼 본문 속 이용약관 언급을 푸터로 오인하지 않게
-  // 회사 정보(사업자등록번호·주식회사 큐브베리)가 함께 있을 때만 법적 푸터로 본다.
-  const isLegalFooter = tailText.includes('사업자등록번호') || tailText.includes('주식회사 큐브베리')
-  if (!isLegalFooter) return false
-  // 푸터가 화면 대부분을 차지하면 감지 오류로 보고 건너뛴다.
-  const zoom = parseFloat(screen.style.zoom || '1') || 1
-  const tailH = tail.reduce((sum, el) => sum + el.getBoundingClientRect().height, 0) / zoom
-  if (tailH > screen.clientHeight * 0.4) return false
-  const wrap = document.createElement('div')
-  wrap.className = 'service-footer-wrap'
-  container.insertBefore(wrap, tail[0] ?? null)
-  tail.forEach((el) => wrap.appendChild(el))
-  return true
-}
 
 
 
@@ -1542,7 +1488,7 @@ function uiuxActionBar(screen: HTMLElement, items: [string, UiuxKind, number?][]
   if (anchor?.parentElement) { anchor.parentElement.after(bar); return }
   const nextWrap = screen.querySelector('.service-screen-next-wrap')
   if (nextWrap) { nextWrap.before(bar); return }
-  const footer = main.querySelector('.service-site-footer, .service-footer-wrap')
+  const footer = main.querySelector('.service-site-footer')
   if (footer) footer.before(bar); else main.appendChild(bar)
 }
 // ⋯ 더보기 메뉴: 자주 쓰지 않는 화면 단위 작업을 머리말 오른쪽 메뉴 하나로 묶는다 (F7)
@@ -1913,12 +1859,12 @@ function ensureCommonHeader(screen: HTMLElement): HTMLElement {
 // 공통 푸터 내비 (Cha 2026-12-16): Hub / 회사(회사 소개) /
 // 약관 및 정책(이용약관·개인정보처리방침·환불정책).
 // 화면 파일마다 넣지 않고 셸 한 곳에서 전 화면에 적용한다.
-// 법적 푸터가 있는 화면은 그 위에 붙이고 기존 약관 링크 행은 중복이라 숨긴다.
+// 화면 파일에는 법적 푸터를 두지 않는다(2026-12-21). 공통 푸터는 components/shell/ServiceFooter.vue.
 // 푸터가 없는 화면은 콘텐츠 끝에 푸터로 붙인다.
 // Flex(41)·Blocking(42) 무대 화면은 제로UI라 넣지 않는다.
 function ensureFooterNav(screen: HTMLElement) {
   if (screenN.value === 41 || screenN.value === 42) {
-    screen.querySelectorAll('.service-site-footer, .service-footer-wrap').forEach((f) => f.remove())
+    screen.querySelectorAll('.service-site-footer').forEach((f) => f.remove())
     return
   }
   let host: HTMLElement = screen
@@ -1946,20 +1892,6 @@ function ensureFooterNav(screen: HTMLElement) {
     unmountShellPart(shellFooter)
     shellFooter = mountShellPart(ServiceFooter, { device: device.value, t })
     footer = shellFooter.el
-  }
-  // 기존 법적 푸터(갤러리 버튼·약관 링크·사업자 정보)는 공통 푸터로 대체한다.
-  // 모달처럼 푸터가 아닌 요소가 함께 감싸였으면 본문 쪽으로 되돌린다.
-  const wrap = screen.querySelector<HTMLElement>('.service-footer-wrap')
-  if (wrap) {
-    ;[...wrap.children].forEach((child) => {
-      const el = child as HTMLElement
-      const text = el.textContent || ''
-      const isFooterPart = /갤러리|사업자등록번호|이용약관|개인정보/.test(text)
-        && !el.classList.contains('x-modal') && el.getAttribute('role') !== 'dialog'
-        && el.tagName !== 'MAIN' && !el.querySelector('main')
-      if (!isFooterPart) host.appendChild(el)
-    })
-    wrap.remove()
   }
   // 항상 본문 뒤 맨 끝
   if (host.lastElementChild !== footer) host.appendChild(footer)

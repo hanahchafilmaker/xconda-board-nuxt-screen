@@ -5,7 +5,6 @@ import MenuScreenShell from '../../app/components/menus/MenuScreenShell.vue'
 import VideoGenScreen from '../../app/components/VideoGenScreen.vue'
 import ProjectStateScreen from '../../app/components/ProjectStateScreen.vue'
 import PricingScreen from '../../app/components/PricingScreen.vue'
-import XHeader from '../../app/components/common/XHeader.vue'
 import XCreditBadge from '../../app/components/common/XCreditBadge.vue'
 
 // 위계 규칙 (2026-12-17 Cha 지적 — 영상 생성 화면 위계 없음):
@@ -32,14 +31,14 @@ const frame = 'width:1280px;max-width:100%;height:760px;overflow:auto;border:1px
 // 셸 헤더 하나 (전 화면 통일). 인라인 틀 스토리(구조·위계·3열)는 본체 화면 컴포넌트가
 // 아니라 헤더가 없어 여기서 하나 얹는다. 도구 막대·모드 탭 줄은 헤더로 세지 않는다.
 const shellHeader = `
-  <XHeader device="pc" style="margin-bottom:16px">
+  <header style="display:flex;align-items:center;gap:8px;height:56px;padding:0 20px;border-bottom:1px solid var(--x-border);background:var(--x-panel);margin-bottom:16px">
     <strong>Xconda</strong>
     <nav style="display:flex;gap:10px;font-size:12px;margin-left:16px;white-space:nowrap">
       <span>스튜디오 ▾</span><span>가이드</span><span>허브</span><span>MCP</span>
       <span>워크스페이스</span><span>체험하기</span><span>Q&amp;A</span>
     </nav>
     <span style="margin-left:auto"><XCreditBadge /></span>
-  </XHeader>`
+  </header>`
 
 function screenStory(component: unknown, props: Record<string, string>) {
   return {
@@ -52,7 +51,7 @@ function screenStory(component: unknown, props: Record<string, string>) {
 export const StudioStructure: Story = {
   name: '스튜디오 6화면 구조',
   render: () => ({
-    components: { XHeader, XCreditBadge },
+    components: { XCreditBadge },
     template: `
       <div style="max-width:720px">${shellHeader}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:720px">
@@ -81,7 +80,7 @@ export const StudioStructure: Story = {
 export const Hierarchy: Story = {
   name: '위계 규칙 · 제목/섹션/선택/주요 행동',
   render: () => ({
-    components: { XHeader, XCreditBadge },
+    components: { XCreditBadge },
     template: `
       <div style="max-width:640px">${shellHeader}</div>
       <div style="max-width:640px;display:flex;flex-direction:column;gap:20px">
@@ -145,7 +144,7 @@ export const ToolShellPost: Story = {
 export const ToolShellThreeColumn: Story = {
   name: 'ToolScreenShell · 작업 화면 3열 고정 틀',
   render: () => ({
-    components: { XHeader, XCreditBadge },
+    components: { XCreditBadge },
     template: `
       <div style="width:1200px;max-width:100%">
         ${shellHeader}

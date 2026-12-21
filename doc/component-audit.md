@@ -46,7 +46,7 @@
 | # | 후보 | 상태 |
 |---|---|---|
 | 18 | ✅ **헤더·햄버거·계정 메뉴·푸터 → Vue 컴포넌트** | 완료(2026-12-21, 2단계 1부): `service.vue`가 DOM을 한 줄씩 만들던 헤더·스튜디오 드롭다운·도구 찾기·햄버거·계정 전환 메뉴·푸터를 `components/shell/ServiceHeader.vue`·`ServiceFooter.vue`·`ShellStudioSearch.vue`로 옮김. 메뉴 항목은 `data/nav.ts`, 스튜디오 목록은 `data/studio.ts` 한 곳. 안 쓰이던 옛 헤더 보정 함수 5개(`groupHeader`·`foldHeaderSecondary`·`ensureHeaderEntries`·`applyMenuTreeHeader`·`elRect`)도 삭제(셸 3,670줄 → 3,040줄). 화면 94장 픽셀 동일, 메뉴 열기·검색·Esc·계정 전환·언어·Q&A 동작 전후 동일 |
-| 19 | **1208 뷰어 화면 파일의 숨겨진 자체 헤더·`XSideNav`** | 다음(2단계 2부): 셸이 숨기거나 지우는 화면 파일 쪽 헤더·사이드바를 화면 파일에서 걷어낸다 |
+| 19 | ✅ **1208 뷰어 화면 파일의 숨겨진 자체 헤더·`XSideNav`** | 완료(2026-12-21, 2단계 2부): 화면 파일 20개에서 숨겨지던 `<XHeader>` 25곳·`XSideNav` 17곳, 화면 2개의 법적 `XFooter`를 걷어냄. `XHeader.vue`·`McpTopBar.vue` 삭제, 셸의 `wrapFooter`·`tryWrapFooterTail` 삭제. `/1208`은 `components/shell/ShellFrame.vue`로 `/service`와 같은 헤더·푸터를 붙인다. 스튜디오 라벨 함수는 `data/studio.ts`로 이동 |
 
 ## 셸 쪽 신호
 

@@ -12,7 +12,9 @@
           <p class="screen-label">{{ String(s.n).padStart(2, '0') }} · {{ s.title }}</p>
           <button type="button" class="zoom-btn" @click="openOverlay('pc', s.n)">크게 보기</button>
         </div>
-        <component :is="s.comp" v-if="isVisible(screenId('pc', s.n))" />
+        <ShellFrame v-if="isVisible(screenId('pc', s.n))" :screen="s.n">
+          <component :is="s.comp" />
+        </ShellFrame>
         <div v-else class="screen-placeholder" :style="{ height: placeholderHeight('pc', s.n) + 'px' }" aria-hidden="true" />
       </div>
     </section>
@@ -31,8 +33,10 @@
         </div>
       </div>
       <div ref="zoomStageRef" class="zoom-stage" @click.self="closeOverlay">
-        <div ref="zoomFrameRef" class="zoom-frame" :style="{ width: FRAME_W[overlayDevice] + 'px', height: FRAME_H[overlayDevice] + 'px' }">
-          <component :is="overlayComp" v-if="overlayComp" />
+        <div ref="zoomFrameRef" class="zoom-frame" :style="{ width: FRAME_W[overlayDevice] + 'px', height: FRAME_H[overlayDevice] + HEADER_PX + 'px' }">
+          <ShellFrame v-if="overlayComp" :screen="overlayN" :footer="false">
+            <component :is="overlayComp" />
+          </ShellFrame>
         </div>
       </div>
     </div>
@@ -45,6 +49,10 @@ import Panzoom from '@panzoom/panzoom'
 import { SCREEN_COUNT, pcScreens, screenId, knownIds, findScreenEntry, screenTitleById } from '~/data/viewer-screens'
 import type { Device } from '~/data/viewer-screens'
 import VibePanel from '~/components/VibePanel.vue'
+import ShellFrame from '~/components/shell/ShellFrame.vue'
+// 공통 헤더·푸터(ShellFrame)가 /service와 같은 모양이 되도록 셸 CSS를 같이 쓴다.
+// <style src>로 넣으면 셸 CSS가 공용 조각으로 빠져 /service의 CSS 적용 순서가 바뀌므로,
+// 별도 파일 주소로 받아 이 페이지 head에만 건다. 화면 본문 보정 규칙은 .service 안에만 걸린다.
 import { X } from '@lucide/vue'
 
 /**
@@ -69,6 +77,8 @@ const handoffRef = ref<HTMLElement | null>(null)
 const FRAME_W: Record<Device, number> = { pc: 1440, ta: 768, mo: 390 }
 const FRAME_H: Record<Device, number> = { pc: 890, ta: 1024, mo: 844 }
 const CHROME_PX = 87
+// 화면 위 공통 헤더 높이 (ShellFrame · service-shell.css .service-common-header)
+const HEADER_PX = 56
 
 // SSR·클라이언트 동일 초기값: PC 첫 10개 화면만 렌더링.
 // 마운트 후 IntersectionObserver가 뷰포트+버퍼(위·아래 4000px) 기준으로 다시 정한다.
@@ -84,7 +94,7 @@ function placeholderHeight(device: Device, n: number): number {
   const id = screenId(device, n)
   const cached = heightCache[id]
   if (cached) return cached
-  return Math.round(FRAME_H[device] * (scaleByDevice[device] ?? 1)) + CHROME_PX
+  return Math.round((FRAME_H[device] + HEADER_PX) * (scaleByDevice[device] ?? 1)) + CHROME_PX
 }
 
 function ensureVisible(id: string) {
@@ -246,7 +256,7 @@ function applyScale() {
   if (!root) return
   const wraps = root.querySelectorAll<HTMLElement>('.screen-wrap')
   wraps.forEach((wrap) => {
-    const screen = wrap.querySelector<HTMLElement>('.screen')
+    const screen = wrap.querySelector<HTMLElement>('.shell-frame')
     if (!screen) return
     let frameWidth = Number(screen.dataset.frameWidth || 0)
     if (!frameWidth) {
@@ -276,6 +286,7 @@ function applyScale() {
 // 위에서는 건드리지 않는 커스텀 핸들러를 쓴다.
 const overlayOpen = ref(false)
 const overlayComp = ref<Component | null>(null)
+const overlayN = ref(1)
 const overlayTitle = ref('')
 const overlayDevice = ref<Device>('pc')
 const overlayScale = ref(1)
@@ -304,6 +315,7 @@ async function openOverlay(device: Device, n: number) {
   overlayDevice.value = device
   overlayTitle.value = `${String(n).padStart(2, '0')} · ${entry.title}`
   overlayComp.value = entry.comp as Component
+  overlayN.value = n
   overlayOpen.value = true
   savedBodyOverflow = document.body.style.overflow
   document.body.style.overflow = 'hidden'
@@ -317,13 +329,13 @@ async function openOverlay(device: Device, n: number) {
   }
   // 시작 배율: 너비·높이 둘 다 스테이지 안에 들어가게 (모바일 390×844 화면은
   // 너비만 맞추면 높이가 헤더 아래로 잘린다 — 높이까지 맞춰야 전체가 보인다).
-  const startScale = Math.min(1, stage.clientWidth / FRAME_W[device], stage.clientHeight / FRAME_H[device])
+  const startScale = Math.min(1, stage.clientWidth / FRAME_W[device], stage.clientHeight / (FRAME_H[device] + HEADER_PX))
   overlayScale.value = startScale
   // 뷰포트 중앙 정렬: flex는 스테이지(헤더 아래) 중앙에 두는데, 뷰포트 중앙은
   // 헤더 높이/2만큼 위다. Panzoom translate는 scale이 적용된 단위라
   // 이동량 = -헤더높이/2/scale. 프레임이 스테이지에 딱 맞는 경우(모바일 화면)는
   // 위로 올리면 잘리니 스테이지 중앙에 둔다.
-  overlayShiftY = overlayCenterShift(stage, head, FRAME_H[device], startScale)
+  overlayShiftY = overlayCenterShift(stage, head, FRAME_H[device] + HEADER_PX, startScale)
   overlayStartY = overlayShiftY
   panzoom = Panzoom(frame, {
     startScale,
@@ -362,7 +374,7 @@ function overlayCenterShift(stage: HTMLElement, head: HTMLElement, frameH: numbe
 // 사용자의 pan 위치는 유지하고 정렬 기준 이동분만큼만 옮긴다.
 function centerOverlayPan() {
   if (!panzoom || !overlayOpen.value || !zoomStageRef.value || !zoomHeadRef.value) return
-  const targetY = overlayCenterShift(zoomStageRef.value, zoomHeadRef.value, FRAME_H[overlayDevice.value], panzoom.getScale())
+  const targetY = overlayCenterShift(zoomStageRef.value, zoomHeadRef.value, FRAME_H[overlayDevice.value] + HEADER_PX, panzoom.getScale())
   const { x, y } = panzoom.getPan()
   const delta = targetY - overlayShiftY
   if (Math.abs(delta) > 0.01) panzoom.pan(x, y + delta, { animate: false, force: true })
@@ -468,11 +480,13 @@ function onPanelKey(e: KeyboardEvent) {
 }
 </script>
 
+<style src="~/assets/css/service-shell.css"></style>
 <style>
 /* main.css의 .screen{display:none}은 구 뷰어(한 번에 한 화면)용이라 핸드오프 페이지에서는 전 화면 표시로 덮어쓴다. */
 .handoff { background: var(--x-bg); color: var(--x-text); padding: 40px 24px 96px; }
 .handoff .device { margin-bottom: 64px; }
 .handoff .device-title { font-size: var(--x-text-xl); font-weight: 700; margin: 0 0 8px; }
+.shell-frame { width: max-content; }
 .handoff .screen-wrap { width: 100%; overflow-x: auto; padding: 24px 0 32px; border-top: 1px solid var(--x-border); }
 .handoff .screen-label-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; cursor: pointer; }
 .handoff .screen-label { font-size: var(--x-text-sm); color: var(--x-text-3); margin: 0; flex: 1; min-width: 0; }

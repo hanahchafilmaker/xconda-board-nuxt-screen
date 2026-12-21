@@ -43,15 +43,22 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
   ├─ AI 패널·Q&A 창                                                        ← 셸이 그림
   └─ 화면 본문  app/components/viewer-1208/pc-NN.vue  ← 화면 파일
         └─ 실제 내용은 대부분 app/components/*Screen.vue 같은 공통 컴포넌트
+
+/1208  (app/pages/1208.vue — 핸드오프 뷰어)
+  └─ 화면마다 ShellFrame.vue = 같은 ServiceHeader + 화면 본문 + ServiceFooter
 ```
+
+**화면 파일에는 헤더·사이드바·법적 푸터를 두지 않는다.** 헤더와 푸터는 두 페이지 모두
+`components/shell/`의 같은 컴포넌트가 붙인다. 화면 파일에 `<header>`나 `XSideNav`를 새로 넣으면
+두 번 보이거나 셸이 지운다.
 
 `service.vue`는 화면 파일을 띄운 **다음에 DOM을 직접 고친다** (`enhanceScreen()`).
 그래서 화면 파일에는 있는데 실제 화면에는 없거나, 화면 파일에는 없는데 실제 화면에 보이는 것이 있다.
 
 | 셸이 하는 일 | 함수 | 개발할 때 주의 |
 |---|---|---|
-| 화면 자체 헤더를 숨기고 공통 헤더(`ServiceHeader.vue`) 하나를 붙임 | `hideScreenHeaders`, `ensureCommonHeader` | 화면 파일의 헤더를 고쳐도 안 보인다. 메뉴 항목은 `data/nav.ts`, 모양은 `components/shell/ServiceHeader.vue` |
-| 화면 왼쪽 사이드바(`XSideNav`)를 지움 | `removeSidebar` | 메뉴 항목은 상단 메뉴·햄버거로 옮겨져 있다 |
+| 공통 헤더(`ServiceHeader.vue`) 하나를 붙임 | `ensureCommonHeader` | 메뉴 항목은 `data/nav.ts`, 모양은 `components/shell/ServiceHeader.vue`. 화면 파일에는 헤더가 없다 |
+| 화면 안에 남은 손으로 만든 옛 내비·헤더를 숨기거나 지움 | `hideScreenHeaders`, `removeSidebar` | 3단계에서 정리할 안전장치. 새 화면에는 헤더·사이드바를 넣지 않는다 |
 | 공통 푸터(`ServiceFooter.vue`)를 스크롤 영역 끝에 붙임 | `ensureFooterNav` | 붙일 위치만 셸이 정한다. Flex·Blocking(41·42)에는 없다 |
 | 스튜디오 단계 바·모드 전환을 붙임 | `ensureStudioModes`, `setupToolLayout` | |
 | 조직 결제 안내, 차감 안내 줄을 붙임 | `ensureOrgBillingNotice`, `ensureDeductionLine` | |
