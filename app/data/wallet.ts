@@ -9,3 +9,5 @@ export const CREDIT_BALANCE = 52587
 export const CREDIT_BALANCE_TEXT = CREDIT_BALANCE.toLocaleString('ko-KR')
 export const CREDIT_BALANCE_LABEL = `✦ ${CREDIT_BALANCE_TEXT}`
 export const PERSONAL_CREDIT_LABEL = `개인 ${CREDIT_BALANCE_LABEL}`
+/** 조직(워크스페이스) 지갑 잔액 표기 — 헤더 크레딧·계정 전환 메뉴 */
+export const ORG_CREDIT_LABEL = '✦ 60,000'
