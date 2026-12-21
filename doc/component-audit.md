@@ -41,6 +41,13 @@
 |---|---|---|
 | 17 | ✅ **UI 라이브러리 4개 → 1개** | 완료(2026-12-21): Nuxt UI(요금 계산기 1곳)를 Reka 슬라이더·토큰 클래스로 바꾸고 제거, PrimeVue(`/labs` 시험 1곳) 제거. 화면 47개 PC·모바일 스크린샷이 픽셀 단위로 같음. 전역 CSS 316KB → 136KB. lint가 `/labs` 밖의 다른 UI 라이브러리 사용을 막음 |
 
+## 서비스 셸 틀
+
+| # | 후보 | 상태 |
+|---|---|---|
+| 18 | ✅ **헤더·햄버거·계정 메뉴·푸터 → Vue 컴포넌트** | 완료(2026-12-21, 2단계 1부): `service.vue`가 DOM을 한 줄씩 만들던 헤더·스튜디오 드롭다운·도구 찾기·햄버거·계정 전환 메뉴·푸터를 `components/shell/ServiceHeader.vue`·`ServiceFooter.vue`·`ShellStudioSearch.vue`로 옮김. 메뉴 항목은 `data/nav.ts`, 스튜디오 목록은 `data/studio.ts` 한 곳. 안 쓰이던 옛 헤더 보정 함수 5개(`groupHeader`·`foldHeaderSecondary`·`ensureHeaderEntries`·`applyMenuTreeHeader`·`elRect`)도 삭제(셸 3,670줄 → 3,040줄). 화면 94장 픽셀 동일, 메뉴 열기·검색·Esc·계정 전환·언어·Q&A 동작 전후 동일 |
+| 19 | **1208 뷰어 화면 파일의 숨겨진 자체 헤더·`XSideNav`** | 다음(2단계 2부): 셸이 숨기거나 지우는 화면 파일 쪽 헤더·사이드바를 화면 파일에서 걷어낸다 |
+
 ## 셸 쪽 신호
 
 - `pages/service.vue`가 3,953줄이고, 화면마다 다른 마크업을 **실행 중 DOM을 고쳐서**(헤더 주입, 사이드바 접기, 버튼 비활성화, ⋯ 메뉴 삽입) 맞추고 있어요.

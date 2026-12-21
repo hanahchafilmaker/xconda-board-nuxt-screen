@@ -39,7 +39,8 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 
 ```
 /service  (app/pages/service.vue — 셸)
-  ├─ 공통 헤더·상단 메뉴·햄버거 메뉴·AI 패널·Q&A 창   ← 셸이 그림
+  ├─ 공통 헤더·상단 메뉴·햄버거·계정 메뉴·푸터  app/components/shell/*.vue  ← 셸이 화면마다 붙임
+  ├─ AI 패널·Q&A 창                                                        ← 셸이 그림
   └─ 화면 본문  app/components/viewer-1208/pc-NN.vue  ← 화면 파일
         └─ 실제 내용은 대부분 app/components/*Screen.vue 같은 공통 컴포넌트
 ```
@@ -49,9 +50,9 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 
 | 셸이 하는 일 | 함수 | 개발할 때 주의 |
 |---|---|---|
-| 화면 자체 헤더를 숨기고 공통 헤더 하나로 바꿈 | `hideScreenHeaders`, `ensureCommonHeader`, `buildTopNav` | 화면 파일의 헤더를 고쳐도 안 보인다. 상단 메뉴는 셸에서 고친다 |
+| 화면 자체 헤더를 숨기고 공통 헤더(`ServiceHeader.vue`) 하나를 붙임 | `hideScreenHeaders`, `ensureCommonHeader` | 화면 파일의 헤더를 고쳐도 안 보인다. 메뉴 항목은 `data/nav.ts`, 모양은 `components/shell/ServiceHeader.vue` |
 | 화면 왼쪽 사이드바(`XSideNav`)를 지움 | `removeSidebar` | 메뉴 항목은 상단 메뉴·햄버거로 옮겨져 있다 |
-| 좁은 폭 햄버거 메뉴를 붙임 | `ensureMobileMenu` | 모바일 메뉴는 이것 하나다 |
+| 공통 푸터(`ServiceFooter.vue`)를 스크롤 영역 끝에 붙임 | `ensureFooterNav` | 붙일 위치만 셸이 정한다. Flex·Blocking(41·42)에는 없다 |
 | 스튜디오 단계 바·모드 전환을 붙임 | `ensureStudioModes`, `setupToolLayout` | |
 | 조직 결제 안내, 차감 안내 줄을 붙임 | `ensureOrgBillingNotice`, `ensureDeductionLine` | |
 | 결과 화면 다음 행동 버튼, 기타 보정 | `ensureUiuxEntries`, `applyCommonFixes` | |
@@ -66,7 +67,9 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 |---|---|
 | 화면 하나의 본문 | `app/components/viewer-1208/pc-NN.vue` → 그 안에서 쓰는 `app/components/*Screen.vue` |
 | 화면 제목(목록·뷰어 이름) | `app/data/viewer-screens.ts`의 `screenDefs` |
-| 상단 메뉴·햄버거 메뉴·공통 헤더 | `app/pages/service.vue` (`buildTopNav`, `ensureMobileMenu`) |
+| 상단 메뉴·햄버거·계정 메뉴·푸터 항목 | `app/data/nav.ts` (`TOP_NAV`, `MOBILE_MENU`, `ACCOUNT_MENU`, `FOOTER_COLUMNS`) |
+| 스튜디오 ▾ 드롭다운·도구 찾기 목록 | `app/data/studio.ts` (`STUDIO_SCREENS`) |
+| 헤더·햄버거·계정 메뉴·푸터 모양과 동작 | `app/components/shell/ServiceHeader.vue`, `ServiceFooter.vue`, `ShellStudioSearch.vue` |
 | 사이드 메뉴 항목(IA) | `app/data/nav.ts` (`SIDE_NAV`) |
 | 요금제 가격·플랜 비교표 | `app/data/pricing.ts` → `PricingPage.vue`가 모든 요금 화면에 같이 쓴다 |
 | 모델·크레딧 단가 | `app/data/models.ts` (모르는 단가는 `null`, 테스트가 검사) |
