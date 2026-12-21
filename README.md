@@ -1,22 +1,24 @@
 # Xconda UI 프로토타입 (ui-preview)
 
-Xconda 새 화면의 Nuxt 프로토타입. **46화면 × 기기 3종(PC·태블릿·모바일) = 138화면**을
-한 레포에서 다룬다. 백엔드·실 API 없이 정적 목업과 프런트 동작(전환·계산·상태)까지만
+Xconda 새 화면의 Nuxt 프로토타입. **47화면**을 한 레포에서 다룬다. 2026-12-19부터 태블릿·모바일 전용 화면은 없애고
+PC 화면 하나를 반응형으로 기기 3종(PC·태블릿·모바일)에 함께 쓴다(47번은 어드민). 백엔드·실 API 없이 정적 목업과 프런트 동작(전환·계산·상태)까지만
 구현하며, 정책 단가·문구는 데이터 파일(`app/data/`)이 정본이다.
 
 ## 경로
 
 | 경로 | 내용 |
 |---|---|
-| `/service?s=<1~46>&device=<pc\|ta\|mo>` | 실제 서비스처럼 동작하는 프로토타입. 새로고침·딥링크·뒤로가기가 화면을 복원한다 |
-| `/1208` | 개발자 핸드오프 뷰어. 138화면을 기기별로 나열하고 "크게 보기" 오버레이를 제공한다 |
+| `/service?s=<1~47>&device=<pc\|ta\|mo>` | 실제 서비스처럼 동작하는 프로토타입. 새로고침·딥링크·뒤로가기가 화면을 복원한다 |
+| `/1208` | 개발자 핸드오프 뷰어. 47화면을 나열하고 "크게 보기" 오버레이를 제공한다 |
 | `/labs` | 신규 라이브러리 시험 화면. 본체 번들과 분리(동적 import) |
 | `/catalog/` | 컴포넌트 카탈로그(Storybook) 정적 빌드. 본체 라우트가 아니라 배포 시 함께 얹는다 (아래 참고) |
 | `/` | `/1208`로 리다이렉트 |
+| `/admin` | 어드민 화면(`/service?s=47&device=pc`)으로 리다이렉트 |
 
-기기별 화면 번호·제목 대응은 [docs/screen-alignment-20261212.md](docs/screen-alignment-20261212.md)가
-정본이다. PC와 태블릿은 01~46 번호·제목이 같고, 모바일은 피그마 원본 순서를 유지해
-일부 번호가 다르다(41~46은 세 기기 동일).
+화면 번호·제목은 `app/data/viewer-screens.ts`의 `screenDefs`가 정본이다. 번호는 기기 공통이고,
+`device`는 같은 PC 화면을 어느 폭으로 보여 줄지만 정한다.
+[docs/screen-alignment-20261212.md](docs/screen-alignment-20261212.md)는 기기별 전용 화면이 있던
+시절의 정렬표라 참고용이다.
 
 ## 실행
 
@@ -81,31 +83,27 @@ npm run axe        # 접근성 검사 (generate + Playwright 필요, 아래 참�
 
 새 의존성 없이 Node만으로 도는 레포 규칙 검사다.
 
-- **오류(실패)**: 화면 파일이 pc/ta/mo 각 01~46이 아닐 때, 레지스트리
-  (`app/data/viewer-screens.ts`) import·목록·제목 정합이 깨졌을 때(PC/태블릿
-  제목 불일치 포함), `<img>`에 `alt`가 없을 때, 아이콘만 있는 버튼에
+- **오류(실패)**: 화면 파일이 pc-01~47이 아닐 때, 레지스트리
+  (`app/data/viewer-screens.ts`) import·목록·제목 정합이 깨졌을 때, `<img>`에 `alt`가 없을 때, 아이콘만 있는 버튼에
   `aria-label`/`title`이 없을 때, `<h1>`에 `x-h1`/`x-display` 클래스가 없을 때, 로케일(en/ja/zh) 키 집합이 다를 때
 - **경고(통과)**: 하드코딩 hex 색상(토큰 `--x-*` 사용 권장), `console.log`.
   CSS 파일(`app/assets/css/*`)은 토큰 정의처라 제외한다.
   `node scripts/check.mjs --strict`를 주면 경고도 실패로 친다.
-  기존 하드코딩 색상 60건(12개 파일)이 남아 있어 기본값은 경고이며,
+  기존 하드코딩 색상 291건(9개 파일, 2026-12-21 기준·그중 `blocking/BbStage.vue` 208건)이 남아 있어 기본값은 경고이며,
   토큰으로 옮길 때마다 수가 줄어드는 래칫으로 쓴다.
 
 ### typecheck — `scripts/typecheck.mjs`
 
-- `vue-tsc`가 설치돼 있으면 `nuxt typecheck`로 전체(.vue 포함)를 검사한다.
-- 없으면(현재 기본) 기존 `typescript`만으로
+- `vue-tsc`가 설치돼 있으면(현재 기본, devDependency) `nuxt typecheck`로 전체(.vue 포함)를 검사한다.
+- 없으면 기존 `typescript`만으로
   [tsconfig.check.json](tsconfig.check.json) 범위의 순수 TS 파일
   (모델·지갑·가이드 데이터, `app/lib/utils.ts`, 음성 명령 파서)을 strict 검사한다.
   Nuxt 자동 임포트·.vue·이미지 import에 기대지 않는 파일이 늘면 include에 추가한다.
-- 전체 검사를 켜려면 `npm install -D vue-tsc` 후 그대로 `npm run typecheck`를
-  실행하면 된다(스크립트가 자동 전환). 단, 기존 코드에 strict 오류가 남아 있어
-  켜는 시점에 함께 정리해야 한다.
 
 ### test — `tests/`
 
-`node --test` 단위 테스트 33개. 모델 데이터 정합·단가 계산(미확인 단가는
-`null`이어야 한다는 규칙 포함), 화면 138개·레지스트리 정합, 가이드 링크,
+`node --test` 단위 테스트 46개. 모델 데이터 정합·단가 계산(미확인 단가는
+`null`이어야 한다는 규칙 포함), 화면 47개·레지스트리 정합, 가이드 링크,
 로케일 키, 블렌더 브리지, 음성 명령 파서를 검증한다.
 
 ### axe — `scripts/axe.mjs`
@@ -121,8 +119,9 @@ npm run axe -- --fail-on=serious     # serious 이상에서 실패
 CHROME_PATH=/path/to/chrome npm run axe   # 로컬 Chrome 지정
 ```
 
-2026-12-13 실측 baseline: critical 0 · serious 6노드
-(`label-content-name-mismatch`) · moderate 9노드(landmark). baseline을 정리한 뒤
+2026-12-21 실측: critical 0 · serious 1노드
+(`label-content-name-mismatch`, 가이드 영상 버튼) · moderate 1노드
+(2026-12-13 baseline은 serious 6 · moderate 9). 남은 노드를 정리한 뒤
 게이트를 `--fail-on=serious`로 올릴 것.
 
 ### 시각 회귀 — `visual-tests/`
@@ -139,8 +138,10 @@ npx playwright test --update-snapshots # 기준선 생성·갱신
 ```
 
 현재 기준선은 CDP 캡처본(`baseline-pages-cdp/`, `baseline-storybook-cdp/`)만 있고
-Playwright 형식(`baseline-pages/`)은 아직 없다. 그래서 CI의 시각 회귀 단계는
-`continue-on-error`이며, 기준선을 생성·커밋하면 게이트로 승격한다.
+Playwright 형식(`baseline-pages/`)은 저장소에 없다(2026-12-21 확인). 이 상태로
+로컬에서 `npx playwright test`를 돌리면 없는 기준선을 새로 쓰고 통과로 나오므로
+실제 비교는 일어나지 않는다. 그래서 CI의 시각 회귀 단계는 `continue-on-error`이며,
+기준선을 생성·커밋하면 게이트로 승격한다.
 로컬 stock Chrome을 쓸 때는 `CHROME_PATH` 환경변수로 경로를 넘긴다.
 
 ### 컴포넌트 카탈로그 — `catalog/`
@@ -158,28 +159,28 @@ npm run build-storybook  # 정적 빌드: catalog/storybook-static/
 
 ## 화면 추가·수정 절차
 
-기존 화면 수정은 해당 파일(`app/components/viewer-1208/{pc,ta,mo}-NN.vue`)만
-고치면 `/service`와 `/1208`에 함께 반영된다. 제목을 바꾸면 레지스트리
-(`app/data/viewer-screens.ts`)의 PC·태블릿 제목을 같이 바꿔야 한다(lint가 검사).
+기존 화면 수정은 해당 파일(`app/components/viewer-1208/pc-NN.vue`)만
+고치면 `/service`와 `/1208`에 기기 3종 모두 반영된다. 태블릿·모바일 배치는 같은 파일의
+반응형 스타일로 맞춘다. 제목을 바꾸면 레지스트리(`app/data/viewer-screens.ts`)의
+`screenDefs` 제목을 같이 바꿔야 한다(lint가 검사).
 
-새 화면 번호를 추가할 때(예: 47번)는 다음을 한 번에 맞춘다.
+새 화면 번호를 추가할 때(예: 48번)는 다음을 한 번에 맞춘다.
 
-1. `app/components/viewer-1208/pc-47.vue`, `ta-47.vue`, `mo-47.vue` 생성
-   (공통 본문은 `app/components/`의 공통 컴포넌트로 빼고 기기별 배치는 래퍼로)
-2. `app/data/viewer-screens.ts`에 import 3개와 기기별 목록 항목 추가,
-   `knownIds`·`parseScreenId`의 상한(현재 46) 갱신
-3. `scripts/check.mjs`와 `tests/screens.test.mjs`의 화면 수 상수(46) 갱신
-4. `docs/screen-alignment-20261212.md` 정렬표에 행 추가
-5. `npm run check` 통과 확인 후, 필요하면 시각 회귀 대표 화면
+1. `app/components/viewer-1208/pc-48.vue` 생성
+   (공통 본문은 `app/components/`의 공통 컴포넌트로 뺀다)
+2. `app/data/viewer-screens.ts`에 import와 `screenDefs` 항목 추가,
+   `SCREEN_COUNT`(현재 47) 갱신
+3. `scripts/check.mjs`와 `tests/screens.test.mjs`의 화면 수 상수(47) 갱신
+4. `npm run check` 통과 확인 후, 필요하면 시각 회귀 대표 화면
    (`visual-tests/tests/service-screens.spec.ts`)에도 추가
 
 ## 디렉토리 구조
 
 ```
 app/
-  pages/            라우트: index(/→/1208), service, 1208, labs
+  pages/            라우트: index(/→/1208), service, 1208, labs, admin(→s=47)
   components/
-    viewer-1208/    화면 138개 (pc/ta/mo-01~46.vue)
+    viewer-1208/    화면 47개 (pc-01~47.vue, 기기 3종 공용)
     blocking/       Blocking Board 워크벤치
     labs/           /labs 전용 컴포넌트
     ui/             shadcn-vue 기초 컴포넌트 (button·card·dialog·input)
