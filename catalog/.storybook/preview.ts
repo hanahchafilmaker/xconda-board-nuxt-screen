@@ -1,9 +1,5 @@
 import type { Preview } from '@storybook/vue3-vite'
 import { setup } from '@storybook/vue3-vite'
-// @nuxt/ui/vue-plugin은 이 버전에서 진입점이 없어, 쓰는 컴포넌트만 직접 등록한다.
-import UCard from '../../node_modules/@nuxt/ui/dist/runtime/components/Card.vue'
-import USlider from '../../node_modules/@nuxt/ui/dist/runtime/components/Slider.vue'
-import UButton from '../../node_modules/@nuxt/ui/dist/runtime/components/Button.vue'
 import XcondaLogoMark from '../../app/components/XcondaLogoMark.vue'
 import XcondaLogoLoader from '../../app/components/XcondaLogoLoader.vue'
 import SegmentControl from '../../app/components/SegmentControl.vue'
@@ -64,11 +60,8 @@ import '../../app/assets/css/agent-fx.css'
 import '../../app/assets/css/service-shell.css'
 import '../../app/assets/css/vibe-panel.css'
 
-// Nuxt 자동 임포트를 카탈로그에서 재현: Nuxt UI(UCard 등) + 공용 컴포넌트 전역 등록
+// Nuxt 자동 임포트를 카탈로그에서 재현: 공용 컴포넌트 전역 등록
 setup((app) => {
-  app.component('UCard', UCard)
-  app.component('USlider', USlider)
-  app.component('UButton', UButton)
   app.component('XcondaLogoMark', XcondaLogoMark)
   app.component('XcondaLogoLoader', XcondaLogoLoader)
   app.component('SegmentControl', SegmentControl)

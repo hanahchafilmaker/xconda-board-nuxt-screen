@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@nuxt/ui";
 @import "tw-animate-css";
 @import "shadcn-vue/tailwind.css";
 
@@ -46,7 +45,7 @@
   --radius-3xl: var(--x-radius-lg);
   --radius-4xl: var(--x-radius-lg);
   /* 글자 크기도 --x-text-* 토큰이 정본 (12/13/15/18/22/30).
-     text-sm·text-base 등 기본 유틸리티와 @nuxt/ui·shadcn 컴포넌트가 같은 값을 쓰게 한다. */
+     text-sm·text-base 등 기본 유틸리티와 shadcn 컴포넌트가 같은 값을 쓰게 한다. */
   --text-xs: var(--x-text-xs);
   --text-sm: var(--x-text-sm);
   --text-base: var(--x-text-base);
@@ -292,19 +291,6 @@
   --sidebar-border: var(--x-border);
   --sidebar-ring: var(--x-brand);
 
-  /* Nuxt UI 변수 -> 정본 매핑 */
-  --ui-primary: var(--x-brand);
-  --ui-bg: var(--x-bg);
-  --ui-bg-muted: var(--x-card-muted);
-  --ui-bg-elevated: var(--x-elevated);
-  --ui-bg-accented: var(--x-hover);
-  --ui-border: var(--x-border);
-  --ui-border-muted: var(--x-chip);
-  --ui-border-accented: var(--x-border-strong);
-  --ui-text: var(--x-text);
-  --ui-text-muted: var(--x-text-2);
-  --ui-text-dimmed: var(--x-text-3);
-  --ui-radius: var(--x-radius-md);
 }
 
 /* 정본 토큰을 Tailwind 유틸리티로도 노출 (bg-x-card, text-x-text-2, border-x-border 등) */
@@ -338,11 +324,10 @@
   --color-x-link: var(--x-link);
 }
 
-/* shadcn --color-primary(var(--primary), 다크에서 흰색)와 Nuxt UI primary가
-   같은 Tailwind 테마 변수명을 두고 충돌해 UButton/USlider가 흰색으로 나옴.
-   기본 variant 버튼 실사용이 2건뿐(둘 다 bg 직접 지정)이라 primary를 브랜드 노랑으로 통일. */
+/* primary(bg-primary 등)는 브랜드 노랑으로 고정한다.
+   shadcn 기본값(var(--primary))은 다크에서 흰색이다. (Nuxt UI 제거 2026-12-21, 값은 그대로) */
 @theme inline {
-  --color-primary: var(--ui-primary);
+  --color-primary: var(--x-brand);
 }
 
 /* 모션 이징 토큰을 Tailwind 유틸리티로 노출 (ease-x-out 등) */

@@ -1,8 +1,7 @@
 import type { StorybookConfig } from '@storybook/vue3-vite'
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
-// @ts-expect-error 타입 진입점이 없는 패키지
-import ui from '@nuxt/ui/vite'
+import AutoImport from 'unplugin-auto-import/vite'
 import { fileURLToPath } from 'node:url'
 
 const appDir = fileURLToPath(new URL('../../app', import.meta.url))
@@ -21,7 +20,7 @@ const config: StorybookConfig = {
       ...(viteConfig.plugins ?? []),
       vue(),
       tailwindcss(),
-      ui({ colorMode: false, fonts: false, autoImport: { imports: ['vue'] } }),
+      AutoImport({ imports: ['vue'], dts: fileURLToPath(new URL('../auto-imports.d.ts', import.meta.url)) }),
     ]
     viteConfig.resolve = viteConfig.resolve ?? {}
     const existingAlias = viteConfig.resolve.alias

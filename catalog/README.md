@@ -37,7 +37,7 @@ cd storybook-static && python3 -m http.server 6007
   Cha가 지정한 도구이고, 상태별 스토리·뷰포트·정적 빌드 생태계가 표준이라 팀 공유에 유리.
   대신 무겁다(정적 산출물 약 7.4MB, iframe 청크 gzip 415KB) — 본체와 분리돼 있어
   서비스 번들에는 영향 없음.
-- Nuxt 자동 임포트 재현: `@nuxt/ui/vite` 플러그인(autoImport vue) + 공용 컴포넌트 전역 등록
+- Nuxt 자동 임포트 재현: `unplugin-auto-import`(vue API) + 공용 컴포넌트 전역 등록
   (`.storybook/preview.ts`), `#imports` 최소 스텁 (`.storybook/nuxt-imports-stub.ts`).
 - 전역 CSS는 본체와 동일 파일(`tailwind.css` 토큰 정본, `main.css`, `agent-fx.css`)을 임포트.
 - 새 스토리 추가: `stories/*.stories.ts`에 파일 추가 후 재빌드.

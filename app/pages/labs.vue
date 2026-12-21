@@ -6,7 +6,6 @@
 import { defineAsyncComponent, onMounted, ref } from 'vue'
 
 const LabFlow = defineAsyncComponent(() => import('~/components/labs/LabFlow.vue'))
-const LabPrime = defineAsyncComponent(() => import('~/components/labs/LabPrime.vue'))
 
 useHead({
   title: 'Xconda Labs',
@@ -162,7 +161,6 @@ async function initSentry() {
 
 onMounted(async () => {
   status.value.flow = '동작 중 (노드 드래그·연결 가능)'
-  status.value.prime = '동작 중 (표·검색 입력)'
   await Promise.allSettled([initYjs(), initDexie(), initWorkbox(), initLottie(), initFabric(), initSentry()])
 })
 </script>
@@ -225,12 +223,6 @@ onMounted(async () => {
         <button class="rounded-xl border border-white/15 px-4 py-2 text-sm" @click="fabricAddText">텍스트 추가</button>
         <button class="rounded-xl border border-white/15 px-4 py-2 text-sm" @click="fabricDownload">PNG 다운로드</button>
       </div>
-    </section>
-
-    <section class="mt-10">
-      <h2 class="text-lg font-semibold">PrimeVue · 표·폼</h2>
-      <p class="mb-3 text-sm text-white/50">{{ status.prime || '불러오는 중…' }}</p>
-      <ClientOnly><LabPrime /></ClientOnly>
     </section>
 
     <section class="mt-10 pb-16">

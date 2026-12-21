@@ -28,7 +28,7 @@ export default defineNuxtConfig({
   // 나중에 필요하면 ssr: true 로 뒤집으면 된다.
   ssr: true,
   devtools: { enabled: false },
-  modules: ['@pinia/nuxt', 'shadcn-nuxt', '@vueuse/nuxt', '@nuxt/ui'],
+  modules: ['@pinia/nuxt', 'shadcn-nuxt', '@vueuse/nuxt'],
   // PostHog: 키가 없으면 분석 연동은 완전히 비활성(전송 없음).
   // NUXT_PUBLIC_POSTHOG_KEY / NUXT_PUBLIC_POSTHOG_HOST 환경변수로 주입한다.
   runtimeConfig: {
@@ -38,11 +38,6 @@ export default defineNuxtConfig({
       // Sentry: DSN이 없으면 오류 수집은 완전히 비활성(전송 없음).
       sentryDsn: '',
     },
-  },
-  // Nuxt UI 시험 도입: 다크는 기존 html.dark 고정이라 color-mode·fonts 모듈은 끔.
-  ui: {
-    colorMode: false,
-    fonts: false,
   },
   // shadcn-vue class 전략: <html class="dark">로 다크 테마 변수(.dark)를 원천 적용.
   // tailwind.css에 @custom-variant dark (&:is(.dark *))와 .dark 토큰이 이미 있음.

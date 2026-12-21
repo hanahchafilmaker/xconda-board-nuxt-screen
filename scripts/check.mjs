@@ -207,6 +207,18 @@ if (clickTotal > CLICK_CAPS.total) {
 }
 notes.push(`@click 총 ${clickTotal}개 (예산 ${CLICK_CAPS.total}개, 화면당 상한 ${CLICK_CAPS.screen}개)`)
 
+// ── 7. UI 라이브러리 하나 (2026-12-21) ─────────────────────────────────
+// 화면은 common/X* 공통 부품(바탕: shadcn-vue·Reka)만 쓴다. Nuxt UI·PrimeVue 등
+// 다른 UI 라이브러리를 다시 들이지 않는다. 시험은 /labs(app/components/labs, app/pages/labs.vue)에서만.
+const OTHER_UI = /from ['"](?:@nuxt\/ui|primevue|@primevue\/[^'"]+|@primeuix\/[^'"]+|vuetify|element-plus|naive-ui|ant-design-vue|quasar)['"]|<U(?:Card|Button|Slider|Modal|Input|Select|Table|Tabs|Badge|Alert|Form)[\s>]/
+for (const file of walk(join(root, 'app'), ['.vue', '.ts', '.js', '.css'])) {
+  const r = rel(file)
+  if (r.startsWith('app/components/labs/') || r === 'app/pages/labs.vue') continue
+  const text = readFileSync(file, 'utf8')
+  const m = text.match(OTHER_UI) || (r.endsWith('.css') && text.match(/@import ['"](?:@nuxt\/ui|primevue)/))
+  if (m) errors.push(`${r}:${lineOf(text, m.index)} 다른 UI 라이브러리 사용 (${m[0].trim()}) — common/X* 공통 부품을 쓸 것 (README "UI 부품 고르는 순서")`)
+}
+
 // ── 결과 ─────────────────────────────────────────────────────────────
 for (const note of notes) console.log(`  ${note}`)
 for (const warning of warnings) console.log(`⚠ ${warning}`)
