@@ -51,3 +51,23 @@ export const STUDIO_ABSORBED: (StudioMode & { screenId: string })[] = [
   { id: 'scene-snap', label: '씬 스냅', en: 'SceneSnap', tool: 'scene-snap', screenId: 'video' },
   { id: 'youtube-ref', label: '유튜브 레퍼런스', en: 'YouTube Ref', tool: 'youtube-ref', screenId: 'video' },
 ]
+
+// 메뉴·검색 표기 (헤더 스튜디오 ▾·햄버거·도구 찾기·모드 탭 공용). 한국어 외에는 영문 표기.
+export type StudioMenuRow = { label: string, screen: number, moScreen: number, mode: string }
+export function studioScreenLabel(def: StudioScreen, lang: string): string {
+  return lang === 'ko' ? (def.label ? `${def.stage}·${def.label}` : def.stage) : def.en
+}
+export function studioModeLabel(mode: StudioMode, lang: string): string {
+  return lang === 'ko' ? mode.label : mode.en
+}
+// 메뉴 행 (Cha 2026-12-17): 준비·스토리보드는 플렉스보드·블로킹보드 한 행씩.
+// 영상 준비 화면은 메뉴 행만 나눠 각 모드로 바로 들어간다.
+export function studioMenuRows(def: StudioScreen, lang: string): StudioMenuRow[] {
+  if (def.id === 'board') {
+    return [
+      { label: lang === 'ko' ? '플렉스보드' : 'Flex Board', screen: 41, moScreen: 41, mode: 'flex' },
+      { label: lang === 'ko' ? '블로킹보드' : 'Blocking Board', screen: 42, moScreen: 42, mode: 'blocking' },
+    ]
+  }
+  return [{ label: studioScreenLabel(def, lang), screen: def.screen, moScreen: def.moScreen, mode: def.modes[0]!.id }]
+}

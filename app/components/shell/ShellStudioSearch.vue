@@ -2,7 +2,7 @@
      헤더 스튜디오 ▾ 패널과 햄버거 메뉴가 같이 쓴다. 목록 정본: data/studio.ts -->
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { STUDIO_ABSORBED, STUDIO_SCREENS } from '~/data/studio'
+import { STUDIO_ABSORBED, STUDIO_SCREENS, studioModeLabel, studioScreenLabel } from '~/data/studio'
 import type { ShellCtx } from './types'
 
 const props = defineProps<{ ctx: ShellCtx }>()
@@ -37,7 +37,7 @@ function pick(hit: (typeof entries)[number]) {
         class="service-studio-search-hit"
         @click.prevent.stop="pick(hit)"
       >
-        <strong>{{ ctx.studioModeLabel(hit.mode) }}</strong><span>{{ ctx.t(hit.def.head) }} · {{ ctx.studioScreenLabel(hit.def) }}</span>
+        <strong>{{ studioModeLabel(hit.mode, ctx.lang.value) }}</strong><span>{{ ctx.t(hit.def.head) }} · {{ studioScreenLabel(hit.def, ctx.lang.value) }}</span>
       </button>
     </div>
   </div>

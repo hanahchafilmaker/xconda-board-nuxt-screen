@@ -6,7 +6,7 @@ import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import { z } from 'zod'
-import { ArrowLeft, Building2, Check, ChevronDown, CircleAlert, CircleCheck, ClipboardCheck, Globe, LoaderCircle, Mail, Phone, ShieldCheck, Sparkles, User, Users } from '@lucide/vue'
+import { Building2, Check, ChevronDown, CircleAlert, CircleCheck, ClipboardCheck, LoaderCircle, Mail, Phone, ShieldCheck, Sparkles, User, Users } from '@lucide/vue'
 
 const props = defineProps<{ device: 'pc' | 'ta' | 'mo' }>()
 
@@ -201,7 +201,6 @@ const inputBorder = (key: FieldKey) => (shownErrors.value[key] ? 'border-(--x-er
 const labelClass = 'mb-1.5 flex items-center gap-1 text-(length:--x-text-sm) font-semibold text-(--x-text)'
 const hintClass = 'mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)'
 const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font-medium leading-relaxed text-(--x-error-soft)'
-const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) px-2.5 text-(length:--x-text-xs) text-(--x-text) outline-none transition hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-(--x-brand)'
 </script>
 
 <template>
@@ -217,46 +216,10 @@ const navBtn = 'flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(-
         : 'position:relative;width:390px;height:844px;max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden;background:var(--x-bg);color:var(--x-text)'"
   >
     <!-- 상단 바 (PC) -->
-    <XHeader device="pc" v-if="isPc" class="h-16 shrink-0 gap-2">
-      <a :href="href(3)" class="flex min-h-11 shrink-0 items-center rounded-(--x-radius-md) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="Xconda 홈">
-        <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0">
-      </a>
-      <a :href="href(6)" :class="navBtn">스튜디오 ▾</a>
-      <a :href="href(10)" :class="navBtn">이미지 ▾</a>
-      <a :href="href(13)" :class="navBtn">영상 ▾</a>
-      <a :href="href(17)" :class="navBtn">오디오</a>
-      <a :href="href(22)" :class="navBtn">커뮤니티</a>
-      <a :href="href(13)" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-(length:--x-text-xs) font-semibold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg)">AI 제작 맡기기</a>
-      <span class="flex-1" />
-      <a :href="workspaceHref" :class="navBtn">Workspace</a>
-      <a href="https://hub.xconda.ai" target="_blank" rel="noopener" :class="navBtn">Hub</a>
-      <a :href="pricingHref" :class="navBtn">요금</a>
-      <a :href="href(43)" :class="navBtn">MCP</a>
-      <a :href="href(46)" aria-current="page" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 px-3 text-(length:--x-text-xs) font-semibold text-(--x-brand) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이용 신청</a>
-      <a :href="href(46)" class="ml-1 flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) font-bold text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="KO 언어 선택"><Globe :size="15" aria-hidden="true" />KO</a>
-      <a :href="href(5)" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="프로필 메뉴">J</a>
-    </XHeader>
 
     <!-- 상단 바 (태블릿) -->
-    <XHeader device="pc" v-else-if="isTa" class="h-16 shrink-0 gap-2">
-      <a :href="href(3)" class="flex min-h-11 shrink-0 items-center rounded-(--x-radius-md) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="Xconda 홈">
-        <img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0">
-      </a>
-      <a :href="href(13)" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-(length:--x-text-xs) font-semibold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg)">AI 제작 맡기기</a>
-      <span class="flex-1" />
-      <a :href="href(46)" aria-current="page" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 px-3 text-(length:--x-text-xs) font-semibold text-(--x-brand) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이용 신청</a>
-      <a :href="pricingHref" class="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-(--x-radius-md) px-2 text-(length:--x-text-sm) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><XCreditBadge /></a>
-      <a :href="href(5)" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) text-(length:--x-text-sm) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="프로필 메뉴">J</a>
-    </XHeader>
 
     <!-- 상단 바 (모바일) -->
-    <XHeader device="pc" v-else class="h-[72px] shrink-0 gap-2 px-3.5">
-      <a :href="pricingHref" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) text-(--x-text) outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="뒤로">
-        <ArrowLeft :size="16" aria-hidden="true" />
-      </a>
-      <strong class="ml-1 whitespace-nowrap text-(length:--x-text-sm)">이용 신청</strong>
-      <span class="flex-1" />
-    </XHeader>
 
     <main class="min-h-0 flex-1 overflow-y-auto">
       <div class="app-layout x-page" :class="isPc ? 'grid grid-cols-[minmax(0,1fr)] items-start gap-5' : ''">

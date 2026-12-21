@@ -6,7 +6,6 @@ import HubScreen from '../../app/components/HubScreen.vue'
 import McpIntroScreen from '../../app/components/McpIntroScreen.vue'
 import McpManageScreen from '../../app/components/McpManageScreen.vue'
 import WorkspaceScreen from '../../app/components/WorkspaceScreen.vue'
-import XHeader from '../../app/components/common/XHeader.vue'
 import XCreditBadge from '../../app/components/common/XCreditBadge.vue'
 import { FIGMA_COMPONENTS, MCP_FIGMA_FILE, figmaNodeUrl } from './figma-data'
 
@@ -40,17 +39,17 @@ export const Workspace: Story = {
 export const WorkspaceSettings: Story = {
   name: 'WorkspaceScreen · 설정 패널 크기',
   render: () => ({
-    components: { XHeader, XCreditBadge },
+    components: { XCreditBadge },
     template: `
       <div style="max-width:920px">
-        <XHeader device="pc" style="margin-bottom:16px">
+        <header style="display:flex;align-items:center;gap:8px;height:56px;padding:0 20px;border-bottom:1px solid var(--x-border);background:var(--x-panel);margin-bottom:16px">
           <strong>Xconda</strong>
           <nav style="display:flex;gap:16px;font-size:13px;margin-left:24px;white-space:nowrap">
             <span>스튜디오 ▾</span><span>가이드</span><span>허브</span><span>MCP</span>
             <span>워크스페이스</span><span>체험하기</span><span>Q&amp;A</span>
           </nav>
           <span style="margin-left:auto"><XCreditBadge /></span>
-        </XHeader>
+        </header>
         <p style="font-size:12px;color:var(--x-text-3);margin:0 0 8px">WorkspaceScreen 설정 패널 · 탭 높이 40px · 목록 행 높이 52px · 간격 8px ·
           <a href="${figmaNodeUrl(FIGMA_COMPONENTS.find((c) => c.name === 'WorkspaceScreen')?.id || '0:1')}" target="_blank" rel="noopener" style="color:var(--x-link)">피그마</a>
         </p>

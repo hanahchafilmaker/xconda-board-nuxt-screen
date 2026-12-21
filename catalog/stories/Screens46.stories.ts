@@ -49,7 +49,6 @@ import Pc43 from '../../app/components/viewer-1208/pc-43.vue'
 import Pc44 from '../../app/components/viewer-1208/pc-44.vue'
 import WorkspaceScreen from '../../app/components/WorkspaceScreen.vue'
 import ApplicationScreen from '../../app/components/ApplicationScreen.vue'
-import XHeader from '../../app/components/common/XHeader.vue'
 import XCreditBadge from '../../app/components/common/XCreditBadge.vue'
 import { FIGMA_FILE, MCP_FIGMA_FILE } from './figma-data'
 
@@ -69,18 +68,18 @@ function screenRender(n: number, title: string, component: unknown, props: Recor
   // 카탈로그에서는 셸 헤더를 하나 얹어 전 화면 헤더 하나로 통일한다(보드 도구 막대는 헤더 아래).
   const needsHeader = n === 41 || n === 42
   return () => ({
-      components: { Screen: component, XHeader, XCreditBadge },
+      components: { Screen: component, XCreditBadge },
       setup: () => ({ props, head, figma, needsHeader }),
       template:
         '<div style="padding:12px">' +
         '<p style="font-size:12px;color:var(--x-text-3);margin:0 0 8px">{{ head }}' +
         '<a :href="figma" target="_blank" rel="noopener" style="color:var(--x-link)">피그마</a></p>' +
         '<div style="width:1440px;max-width:100%;overflow:auto;border:1px solid var(--x-border);border-radius:12px;background:var(--x-bg)">' +
-        '<XHeader v-if="needsHeader" device="pc"><strong>Xconda</strong>' +
+        '<header style="display:flex;align-items:center;gap:8px;height:56px;padding:0 20px;border-bottom:1px solid var(--x-border);background:var(--x-panel)" v-if="needsHeader"><strong>Xconda</strong>' +
         '<nav style="display:flex;gap:16px;font-size:13px;margin-left:24px;white-space:nowrap">' +
         '<span>스튜디오 ▾</span><span>가이드</span><span>허브</span><span>MCP</span>' +
         '<span>워크스페이스</span><span>체험하기</span><span>Q&amp;A</span></nav>' +
-        '<span style="margin-left:auto"><XCreditBadge /></span></XHeader>' +
+        '<span style="margin-left:auto"><XCreditBadge /></span></header>' +
         '<Screen v-bind="props" /></div></div>',
     })
 }

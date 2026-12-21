@@ -1,7 +1,7 @@
 <!-- 프로젝트 빈 상태 공통 화면 — 31·32·33 (모바일 mo-32·33·34), 상태는 state prop, 기기는 device prop -->
 <script setup>
 import { computed, ref } from 'vue'
-import { Compass, Globe, Star } from '@lucide/vue'
+import { Star } from '@lucide/vue'
 
 // 프로젝트 빈 상태 공통 화면 (31 첫 생성 기록 없음 · 32 에셋 검색 결과 없음 · 33 불러오기 실패).
 // 모바일 대응: mo-32(31) · mo-33(32) · mo-34(33). 기기별 레이아웃·하단 내비는 device 분기로 보존하고,
@@ -100,32 +100,7 @@ const tab = ref(STATE_CFG[props.state].tab)
 
 <template>
   
-<XHeader device="pc" class="h-16 shrink-0 gap-2">
-    <a href="#screen-03" class="contents"><img src="~/assets/img/1208/c08f1b110a1336a2b2cb0a9b76d90f9e78471d95.png" alt="Xconda" class="shrink-0" loading="eager" decoding="async"></a>
-    <XButton as="a" href="#screen-06" variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)">스튜디오 ▾</XButton>
-    <XButton as="a" href="#screen-10" variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)">이미지 ▾</XButton>
-    <XButton as="a" href="#screen-13" variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)">영상 ▾</XButton>
-    <a href="#screen-17" class="contents"><span class="shrink-0 whitespace-nowrap px-1 text-xs text-(--x-text)">오디오</span></a>
-    <a href="#screen-22" class="contents"><span class="shrink-0 whitespace-nowrap px-1 text-xs text-(--x-text)">커뮤니티</span></a>
-    
-    <div class="ml-auto flex shrink-0 items-center gap-2">
-      <div class="flex shrink-0 items-center gap-2">
-      <a href="#screen-45" class="contents"><span class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Workspace</span></a>
-      <a href="https://hub.xconda.ai" class="contents" target="_blank" rel="noopener"><span class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Hub</span></a>
-      <a href="#screen-20" class="contents"><span class="whitespace-nowrap text-(length:--x-text-xs) text-(--x-text)">요금</span></a>
-      <a href="#screen-43" class="contents"><span class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">MCP</span></a>
-    <a href="#screen-46" class="contents"><span class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이용 신청</span></a>
-      </div>
-      <XButton as="a" href="#screen-04" variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)" aria-label="페이지 네비게이션" title="페이지 네비게이션"><Compass :size="15" aria-hidden="true" class="shrink-0" /><span class="sr-only">페이지 네비게이션</span></XButton>
-      <XButton as="a" :href="cfg.selfHref" variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)"><Globe :size="15" aria-hidden="true" class="shrink-0" />KO</XButton>
-      <XButton as="a" href="#screen-18" variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)">프로젝트 {{ cfg.projectCount }}</XButton>
-      <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" variant="outline" class="h-9 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)">새 소식</XButton>
-      <a href="#screen-20" class="contents"><span class="whitespace-nowrap text-sm text-(--x-text)"><XCreditBadge /></span></a>
-      <a href="#screen-05" class="contents"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)">J</span></a>
-    </div>
-  </XHeader>
   <div class="flex h-[830px]">
-<XSideNav />
     <main class="x-page flex min-w-0 flex-1 flex-col">
       <div class="x-page-head">
         <p class="x-eyebrow">홈 / 프로젝트</p>

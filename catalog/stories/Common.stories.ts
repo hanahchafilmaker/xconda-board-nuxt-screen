@@ -6,7 +6,6 @@ import XChip from '../../app/components/common/XChip.vue'
 import XCreditBadge from '../../app/components/common/XCreditBadge.vue'
 import XDropdown from '../../app/components/common/XDropdown.vue'
 import XFooter from '../../app/components/common/XFooter.vue'
-import XHeader from '../../app/components/common/XHeader.vue'
 import XInput from '../../app/components/common/XInput.vue'
 import XModal from '../../app/components/common/XModal.vue'
 import XReferenceSlot from '../../app/components/common/XReferenceSlot.vue'
@@ -96,20 +95,12 @@ export const CardAndReference: Story = {
 }
 
 export const HeaderFooter: Story = {
-  name: 'XHeader · XFooter (헤더 하나)',
+  name: 'XFooter (헤더는 셸)',
   render: () => ({
-    components: { XHeader, XFooter, XButton, XCreditBadge },
+    components: { XFooter },
     template: `
       <div style="display:flex;flex-direction:column;gap:32px">
-        <XHeader device="pc">
-          <strong>Xconda</strong>
-          <nav style="display:flex;gap:16px;font-size:13px;margin-left:24px">
-            <span>스튜디오 ▾</span><span>가이드</span><span>허브</span><span>MCP</span>
-            <span>워크스페이스</span><span>체험하기</span><span>Q&amp;A</span>
-          </nav>
-          <span style="margin-left:auto"><XCreditBadge /></span>
-        </XHeader>
-        <p style="font-size:12px;color:var(--x-text-3);margin:0">헤더는 셸 헤더 하나만 둔다. 화면 자체 헤더와 옛 메뉴(오디오 별도 등)는 두지 않고, 보드에는 도구 막대만 남긴다. Flex Board · Blocking Board · Turn은 헤더에 두지 않는다. 스튜디오 안에서만 진입한다. 스튜디오·언어·개인·조직 메뉴는 한 번에 하나만 열리고, 바깥 클릭·Esc로 닫힌다.</p>
+        <p style="font-size:12px;color:var(--x-text-3);margin:0">헤더는 셸 헤더 하나만 둔다(components/shell/ServiceHeader.vue, 항목은 data/nav.ts). 화면 파일에는 헤더·사이드바를 두지 않는다.</p>
         <XFooter>
           <div style="display:flex;gap:24px;font-size:12px;color:var(--x-text-3)">
             <strong style="color:var(--x-text)">Xconda</strong><span>Hub</span><span>회사</span><span>커뮤니티</span><span>약관</span>

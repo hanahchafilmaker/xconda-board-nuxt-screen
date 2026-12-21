@@ -5,13 +5,13 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import logoUrl from '~/assets/img/xconda-logo.png'
-import { LANGS } from '~/composables/useServiceI18n'
 import { ACCOUNT_MENU, MOBILE_MENU, TOP_NAV, shellHref } from '~/data/nav'
 import type { ShellLink } from '~/data/nav'
-import { STUDIO_SCREENS } from '~/data/studio'
+import { STUDIO_SCREENS, studioMenuRows } from '~/data/studio'
+import type { StudioMenuRow } from '~/data/studio'
 import { CREDIT_BALANCE_LABEL, ORG_CREDIT_LABEL } from '~/data/wallet'
 import ShellStudioSearch from './ShellStudioSearch.vue'
-import type { AccountKind, ShellCtx, StudioMenuRow } from './types'
+import type { AccountKind, ShellCtx } from './types'
 
 const props = defineProps<{
   ctx: ShellCtx
@@ -35,7 +35,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 const STUDIO_HEADS = ['이미지', '영상'] as const
 const studioCols = computed(() => STUDIO_HEADS.map(head => ({
   head,
-  rows: STUDIO_SCREENS.filter(def => def.head === head).flatMap(def => ctx.studioMenuRows(def).map(row => ({ def, row }))),
+  rows: STUDIO_SCREENS.filter(def => def.head === head).flatMap(def => studioMenuRows(def, ctx.lang.value).map(row => ({ def, row }))),
 })))
 
 const account = ctx.account

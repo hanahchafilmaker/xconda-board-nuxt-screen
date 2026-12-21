@@ -8,7 +8,6 @@ import {
   Play, RefreshCw, Wallet, X,
 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
-import McpTopBar from '~/components/McpTopBar.vue'
 import McpCopyField from '~/components/McpCopyField.vue'
 import McpSidebar from '~/components/McpSidebar.vue'
 import ClaudeLogo from '~/components/ClaudeLogo.vue'
@@ -207,7 +206,6 @@ const connectSteps = [
 
 <template>
   <div class="mcp-root">
-    <McpTopBar :device="device" :current="44" :credit="remaining" />
     <div class="mcp-body">
     <McpSidebar v-if="device === 'pc'" />
     <main class="mcp-scroll" :class="`dev-${device}`">
