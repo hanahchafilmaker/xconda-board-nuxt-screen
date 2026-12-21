@@ -110,6 +110,8 @@
 .service-stage.device-pc .screen > :first-child a:hover,
 .service-stage.device-pc .screen > :first-child button:hover { background: var(--x-hover); }
 /* 본문 리듬: 제목 위 여백·섹션 간격을 한 기준으로 */
+/* 화면 본문 main은 남은 폭을 채운다 (셸이 인라인으로 넣던 값, 2026-12-21 CSS로 이동) */
+.service-stage .screen main { flex: 1 1 auto; min-width: 0; }
 .service-stage.device-pc .screen main { padding-top:40px; }
 .service-stage.device-pc .screen#screen-01 main { padding-top:32px; }
 .service-stage.device-pc .screen main h1 { letter-spacing: -0.02em; line-height: 1.25; }

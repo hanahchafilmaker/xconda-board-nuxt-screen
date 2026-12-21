@@ -143,7 +143,6 @@ import { LANGS, useServiceI18n } from '~/composables/useServiceI18n'
 import type { Lang } from '~/composables/useServiceI18n'
 import { DEVICE_PICKED_KEY, detectDevice, resolveDevice } from '~/composables/useDeviceDetect'
 import { useGenericMenu } from '~/composables/useGenericMenu'
-import logoUrl from '~/assets/img/xconda-logo.png'
 
 const route = useRoute()
 const router = useRouter()
@@ -581,13 +580,8 @@ function syncFromRoute() {
     studioMode.value = mode
     scheduleCanonicalize()
   }
+  // 화면이 늦게 그려지면(비동기 컴포넌트) onMounted의 stageObserver가 새 화면을 보고 한 번 보강한다.
   nextTick(() => { applyScale(); enhanceScreen(); void applyLang() })
-  // 비동기 화면(블로킹보드 등)은 늦게 그려져 주입 요소가 지워질 수 있어 한 번 더 보강한다
-  setTimeout(() => enhanceScreen(), 500)
-  setTimeout(() => enhanceScreen(), 1500)
-  setTimeout(() => enhanceScreen(), 2500)
-  setTimeout(() => enhanceScreen(), 3500)
-  setTimeout(() => enhanceScreen(), 7000)
 }
 
 // 둘러보기(비로그인) 상태 (Cha 2026-12-20 B8): 랜딩에서 고른 화면으로 바로 이동하고,
@@ -668,20 +662,6 @@ function applyScale() {
   screen.style.setProperty('zoom', '1')
 }
 
-// 화면 사이드바 판별용 분류 제목. 셸은 화면 사이드바를 꺼내지 않으므로
-// (removeSidebar) XSideNav가 아닌 손으로 만든 내비도 이 제목으로 찾아 지운다.
-const SIDEBAR_CATEGORIES = [
-  '홈', '스튜디오', '인물·공간 준비', '보드', '연출 — 둘 중 하나',
-  '연출 — 둘 중 하나를 골라요', '이미지', '영상', '오디오', '오디오 · 커뮤니티', '커뮤니티', 'MCP',
-]
-function sidebarCategoryKey(el: HTMLElement): string {
-  if (!['P', 'SPAN', 'DIV'].includes(el.tagName)) return ''
-  if (el.querySelector('a, button, input')) return ''
-  const text = normalizeKey(el.textContent || '')
-  if (!text) return ''
-  return SIDEBAR_CATEGORIES.find(key =>
-    labelsFor(key).some(label => normalizeKey(label) === text)) || ''
-}
 // 프리뷰에 전용 화면이 없는 툴: 운영 레포 페이지(app/pages/studio/*.vue,
 // app/pages/seedaudio/studio.vue)의 구조(왼쪽 작업 패널·오른쪽 결과)와
 // 라벨(i18n ko_KR)을 가져와 공통 패널로 재구현한다. 계산 로직은 복사하지 않는다.
@@ -800,7 +780,7 @@ function openStudioTool(screen: HTMLElement, toolKey: string, label: string) {
   if (!owner) { openOperatingTool(screen, toolKey, label); return }
   const current = studioScreenFor(device.value, screenN.value)
   if (current?.id === owner.def.id) { selectStudioMode(screen, owner.def, owner.mode); return }
-  const target = device.value === 'mo' ? (owner.mode.moScreen ?? owner.def.moScreen) : (owner.mode.screen ?? owner.def.screen)
+  const target = owner.mode.screen ?? owner.def.screen
   goTo(target, null, owner.mode.id)
 }
 
@@ -1036,7 +1016,7 @@ function refreshStudioModeBars(screen: HTMLElement, def: StudioScreen, activeId:
   })
 }
 function selectStudioMode(screen: HTMLElement, def: StudioScreen, mode: StudioMode) {
-  const target = device.value === 'mo' ? mode.moScreen : mode.screen
+  const target = mode.screen
   if (target && target !== screenN.value) {
     goTo(target, null, mode.id)
     return
@@ -1057,7 +1037,7 @@ function ensureStudioModes(screen: HTMLElement) {
   const def = studioScreenFor(device.value, screenN.value)
   if (!def) return
   const owner = studioModeOwner(studioMode.value)
-  const byScreen = def.modes.find(m => (device.value === 'mo' ? m.moScreen : m.screen) === screenN.value)
+  const byScreen = def.modes.find(m => m.screen === screenN.value)
   const active = owner?.def.id === def.id ? owner.mode : (byScreen || def.modes[0]!)
   const existing = screen.querySelector<HTMLElement>(`.service-studio-modes[data-studio-screen="${def.id}"]:not(.service-op-tool .service-studio-modes)`)
   if (!existing || existing.dataset.activeMode !== active.id) {
@@ -1116,7 +1096,7 @@ function setupToolLayout(screen: HTMLElement) {
     results.classList.add('service-tool-results')
     // 전 도구 3열 통일 (Cha 확정 2026-12-19): 왼쪽 레퍼런스 / 가운데
     // 프롬프트·견적·생성 / 오른쪽 결과. 왼쪽 메뉴 사이드바 없음(헤더 이동).
-    if (device.value !== 'mo' && !layout.querySelector('.service-tool-refcol')) {
+    if (!layout.querySelector('.service-tool-refcol')) {
       const refCol = document.createElement('div')
       refCol.className = 'service-tool-refcol'
       const head = document.createElement('p')
@@ -1257,7 +1237,7 @@ function applyCommonFixes(screen: HTMLElement) {
   // 헤더 고정: 가이드·허브·MCP 중복 제거, 반복 텍스트 제거, 더보기 제거
   const first = screen.firstElementChild as HTMLElement | null
   const header = (first?.tagName === 'HEADER' ? first : first?.querySelector<HTMLElement>('header')) || first
-  if (header && device.value !== 'mo') {
+  if (header) {
     const seen = new Set<string>()
     header.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
       if (el.closest('.service-account-menu, .service-topnav-panel')) return
@@ -1316,30 +1296,20 @@ function enhanceScreen() {
   screen.style.overflowY = 'auto'
   screen.style.overflowX = 'hidden'
   ensureFooterNav(screen)
-  if (device.value === 'mo') {
-    hideMobileAiDuplicates(screen)
-    watchMobileHeader(screen)
-  }
   // 네비게이션 통합 (Cha 2026-12-16): 가능한 항목은 상단 네비게이션에 다 넣고
   // 사이드바는 꺼내지 않는다. 모바일은 햄버거 메뉴에 같은 항목을 넣는다.
   // 헤더는 기기 무관 공통 헤더 하나 (2026-12-19): 모바일도 화면 자체 헤더를
   // 쓰지 않고 같은 셸 헤더의 축약 구성을 쓴다.
-  removeSidebar(screen)
   ensureCommonHeader(screen) // 헤더·햄버거·계정 메뉴 (components/shell/ServiceHeader.vue)
-  foldMoreTools(screen)
-  ensureLogoHome(screen)
   remapRemovedHomeLinks(screen)
   screen.querySelectorAll<HTMLAnchorElement>('a[href$="-12"]').forEach(a => { if (/이미지 도구/.test(a.textContent || '')) a.href = a.href.replace(/-12$/, '-10') })
   setupToolLayout(screen)
   ensureStudioModes(screen)
-  ensureOrgBillingNotice(screen)
   ensureDeductionLine(screen)
   ensureUiuxEntries(screen)
   // 더보기 삭제 (Cha 2026-12-16): 액션 그룹을 더보기로 접지 않는다
   applyCommonFixes(screen)
   ensureLandmarksAndTitle(screen)
-  applyMobileMotion(screen)
-  updateNavOffset(screen)
   syncHeaderOffset(screen)
   hasHelpButton.value = [...screen.querySelectorAll('button')].some((btn) => {
     const label = normalizeKey(btn.getAttribute('aria-label') || '')
@@ -1362,22 +1332,14 @@ function syncHeaderOffset(screen: HTMLElement) {
   if (!root) return
   const header = [...screen.querySelectorAll<HTMLElement>('header')]
     .find(el => el.getBoundingClientRect().height > 0 && getComputedStyle(el).display !== 'none')
-  const bottom = header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 56
+  // 화면 전환 애니메이션(.service-screen-anim, y 10→0) 중에 재도 자리 잡은 뒤 값이 나오게 이동량을 뺀다.
+  const anim = header?.closest<HTMLElement>('.service-screen-anim')
+  const tf = anim ? getComputedStyle(anim).transform : 'none'
+  const shift = tf && tf !== 'none' ? new DOMMatrixReadOnly(tf).m42 : 0
+  const bottom = header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom - shift)) : 56
   root.style.setProperty('--service-header-bottom', `${bottom}px`)
 }
 
-// 기기 전환 버튼이 고정된 하단 내비의 가운데 항목을 가리지 않게 내비 높이만큼
-// 위로 올린다. 화면이 뷰포트 높이를 꽉 채울 때(zoom 1)만.
-function updateNavOffset(screen: HTMLElement) {
-  const root = rootRef.value
-  if (!root) return
-  const nav = device.value === 'mo'
-    ? screen.querySelector<HTMLElement>('nav[class*="border-t"]')
-    : null
-  const zoom = parseFloat(screen.style.zoom || '1') || 1
-  const h = nav && zoom >= 0.99 ? nav.getBoundingClientRect().height : 0
-  root.style.setProperty('--service-nav-h', `${Math.round(h)}px`)
-}
 
 
 
@@ -1457,7 +1419,7 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
       try { localStorage.setItem('xconda-verified', '1') } catch { /* 무시 */ }
       openUiuxScreen(screen, kind, tab); return
     }
-    if (t.closest('[data-uiux-pricing]')) { el.remove(); location.hash = device.value === 'mo' ? '#mo-20' : device.value === 'ta' ? '#screen-ta-20' : '#screen-20'; return }
+    if (t.closest('[data-uiux-pricing]')) { el.remove(); location.hash = '#screen-20'; return }
     if (t.closest('[data-uiux-copy]')) { (t.closest('[data-uiux-copy]') as HTMLElement).textContent = '복사됨'; return }
     const chip = t.closest<HTMLElement>('.service-uiux-chips button')
     if (chip) { chip.parentElement?.querySelectorAll('button').forEach(b => b.classList.remove('is-on')); chip.classList.add('is-on') }
@@ -1580,7 +1542,7 @@ function ensureUiuxEntries(screen: HTMLElement) {
   })
   // MCP 상단 상태별 이동: 연결 전 소개(43), 연결 후 관리(44)
   const connected = (() => { try { return localStorage.getItem('xconda-mcp-connected') === '1' } catch { return false } })()
-  const prefix = device.value === 'mo' ? '#mo-' : device.value === 'ta' ? '#screen-ta-' : '#screen-'
+  const prefix = '#screen-'
   screen.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => {
     if (normalizeKey(a.textContent || '') === 'MCP') a.href = `${prefix}${connected ? '44' : '43'}`
   })
@@ -1595,7 +1557,7 @@ function escapeHtml(text: string): string {
 }
 function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
   screen.querySelector('.service-shell-screen')?.remove()
-  const prefix = device.value === 'mo' ? '#mo-' : device.value === 'ta' ? '#screen-ta-' : '#screen-'
+  const prefix = '#screen-'
   const el = document.createElement('section')
   el.className = 'service-shell-screen'
   el.setAttribute('role', 'dialog')
@@ -1624,39 +1586,6 @@ function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
     if ((e.target as HTMLElement).closest('.service-shell-screen-close, a')) el.remove()
   })
   screen.appendChild(el)
-}
-// 조직 결제 비활성 표시 (결정표 12): 정책·구현 간극 해소 전까지 비활성 안내,
-// 결제 권한은 조직 소유자만. 요금·워크스페이스 화면 공통.
-function ensureOrgBillingNotice(screen: HTMLElement) {
-  if (![15, 20].includes(screenN.value)) {
-    // 가이드 등 다른 화면에 안내 박스가 남지 않게 전 화면에서 제거 (Cha 2026-12-19)
-    document.querySelectorAll('.service-org-billing-notice').forEach(el => el.remove())
-    return
-  }
-  if (screen.querySelector('.service-org-billing-notice')) return
-  // F6: 요금제(20)는 조직 탭 안에서만 안내한다 — 첫 화면은 계산기·추천 버튼
-  if (screenN.value === 20) { disableOrgBillingButtons(screen); return }
-  const mains = [...screen.querySelectorAll<HTMLElement>('main')]
-  const main = mains[mains.length - 1] || screen
-  const banner = document.createElement('p')
-  banner.className = 'service-org-billing-notice'
-  banner.textContent = '조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요.'
-  // 화면 머리말 아래에 둔다 — 제목 위치는 모든 화면이 같다 (doc/ui-layout-guide.md)
-  const pageHead = screen.querySelector('.x-page-head')
-  const hdr = screen.querySelector('header')
-  if (pageHead) pageHead.after(banner)
-  else if (hdr) hdr.after(banner); else main.prepend(banner)
-  disableOrgBillingButtons(screen)
-}
-function disableOrgBillingButtons(screen: HTMLElement) {
-  screen.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
-    const label = normalizeKey(el.textContent || '')
-    if (!el.classList.contains('service-disabled') && /조직.*(결제|구독|시작하기)/.test(label)) {
-      el.setAttribute('aria-disabled', 'true')
-      el.classList.add('service-disabled')
-      el.addEventListener('click', e => e.preventDefault())
-    }
-  })
 }
 // 생성 전 차감·저장 위치 한 줄 (결정표 6): 생성 버튼 위에 차감 대상·
 // 프로젝트·예상 크레딧·저장 위치를 한 줄로 보여 준다.
@@ -1697,84 +1626,15 @@ function ensureDeductionLine(screen: HTMLElement) {
 // 사이드바 제거 (Cha 2026-12-16): 내비게이션 사이드바·태블릿 가로 스트립을
 // 화면에서 없앤다. 블로킹보드 내부 패널(aside지만 화면 링크 없음)은 건드리지 않는다.
 
-// 로고 클릭 → 랜딩 (Cha 2026-12-16): 헤더·푸터 로고 전 화면.
-function ensureLogoHome(screen: HTMLElement) {
-  const href = device.value === 'mo' ? '#mo-01' : device.value === 'ta' ? '#screen-ta-01' : '#screen-01'
-  screen.querySelectorAll<HTMLImageElement>('header img[alt="Xconda"], footer img[alt="Xconda"]').forEach((img) => {
-    if (!img.src.endsWith(logoUrl)) img.src = logoUrl
-    const a = img.closest('a')
-    if (a) { a.setAttribute('href', href); return }
-    const link = document.createElement('a')
-    link.href = href
-    link.setAttribute('aria-label', 'Xconda 홈으로')
-    img.replaceWith(link)
-    link.appendChild(img)
-  })
-}
 // 제거된 스튜디오 홈으로 가는 옛 링크 교체: 로고·홈은 랜딩으로,
 // 가입·결제 등 나머지 진입은 영상 생성 도구로 보낸다.
 function remapRemovedHomeLinks(screen: HTMLElement) {
-  const removedHref = device.value === 'mo' ? '#mo-03' : device.value === 'ta' ? '#screen-ta-03' : '#screen-03'
-  const prefix = device.value === 'mo' ? '#mo-' : device.value === 'ta' ? '#screen-ta-' : '#screen-'
+  const removedHref = '#screen-03'
+  const prefix = '#screen-'
   screen.querySelectorAll<HTMLAnchorElement>(`a[href="${removedHref}"]`).forEach((a) => {
     const label = normalizeKey(a.textContent || '')
     const isHome = !!a.querySelector('img[alt="Xconda"]') || labelsFor('홈').includes(label)
     a.setAttribute('href', isHome ? `${prefix}01` : `${prefix}13`)
-  })
-}
-// 더 많은 도구 접기 (Cha 2026-12-16): 기본 접힌 상태, 전체 도구 보기를
-// 눌러야 펼쳐진다. SeedAudio는 운영 메뉴 제외 결정대로 목록에서 뺀다.
-function foldMoreTools(screen: HTMLElement) {
-  {
-    screen.querySelectorAll<HTMLElement>('a').forEach((a) => {
-      if (/SeedAudio/.test(a.textContent || '') && a.querySelector('[data-slot="card"], .tool-icon'))
-        a.remove()
-    })
-  }
-  screen.querySelectorAll<HTMLElement>('h2, h3').forEach((heading) => {
-    if (normalizeKey(heading.textContent || '') !== '더 많은 도구') return
-    let head: HTMLElement | null = heading
-    while (head && !(head.querySelector('a, button') && head.nextElementSibling)) {
-      head = head.parentElement
-      if (head === screen) { head = null; break }
-    }
-    if (!head || head.dataset.toolsFolded) return
-    const grid = head.nextElementSibling as HTMLElement | null
-    const btn = [...head.querySelectorAll<HTMLElement>('a, button')]
-      .find(el => normalizeKey(el.textContent || '').startsWith('전체 도구 보기'))
-    if (!grid || !btn) return
-    head.dataset.toolsFolded = '1'
-    // SeedAudio 제거로 줄어든 개수 반영
-    head.querySelectorAll<HTMLElement>('p').forEach((p) => {
-      p.textContent = (p.textContent || '').replace(/도구 (\d+)개/, (_, n) => `도구 ${Number(n) - 1}개`)
-    })
-    grid.hidden = true
-    btn.setAttribute('aria-expanded', 'false')
-    btn.textContent = '전체 도구 보기 →'
-    btn.addEventListener('click', (e) => {
-      e.preventDefault()
-      e.stopPropagation()
-      const open = grid.hidden
-      grid.hidden = !open
-      btn.setAttribute('aria-expanded', String(open))
-      btn.textContent = open ? '접기 ↑' : '전체 도구 보기 →'
-    })
-  })
-}
-
-function removeSidebar(screen: HTMLElement) {
-  screen.querySelectorAll<HTMLElement>('.x-sidenav').forEach(el => el.remove())
-  screen.querySelectorAll<HTMLElement>('aside, nav').forEach((el) => {
-    if (el.classList.contains('service-topnav') || el.classList.contains('service-footer-nav') || el.classList.contains('service-mo-menu')) return
-    if (el.closest('header, footer')) return
-    const links = el.querySelectorAll('a[href^="#screen"], a[href^="#mo-"]').length
-    const heads = [...el.children].filter(c => sidebarCategoryKey(c as HTMLElement)).length
-    const isBottomNav = /border-t/.test(el.className || '')
-    if (!isBottomNav && (links >= 3 || heads >= 1)) el.remove()
-  })
-  screen.querySelectorAll<HTMLElement>('main').forEach((m) => {
-    m.style.flex = '1 1 auto'
-    m.style.minWidth = '0'
   })
 }
 
@@ -1879,12 +1739,6 @@ function ensureFooterNav(screen: HTMLElement) {
     .filter(el => !el.closest('.service-shell-screen, aside, nav, header, .service-op-tool') && el.clientHeight > 200)
   const scrollMain = scrollMains.sort((a, b) => b.scrollHeight - a.scrollHeight)[0]
   if (scrollMain) host = scrollMain
-  else if (device.value === 'mo') {
-    // 모바일 시트 등: 푸터를 flex 루트에 붙이면 본문과 겹친다. main 끝에 넣는다.
-    host = screen.querySelector<HTMLElement>('main') || screen
-  } else if (device.value === 'ta') {
-    host = screen.querySelector<HTMLElement>(':scope div[class*="overflow-y-auto"]:has(> main)') || screen.querySelector<HTMLElement>(':scope > :is(div, main)[class*="overflow-y-auto"]') || screen
-  }
   screen.querySelectorAll<HTMLElement>('.service-site-footer').forEach((f) => { if (f.parentElement !== host) f.remove() })
   let footer = host.querySelector<HTMLElement>(':scope > .service-site-footer')
   if (!footer?.querySelector('.service-footer-inner')) {
@@ -1977,36 +1831,14 @@ function ensureLandmarksAndTitle(screen: HTMLElement) {
   else screen.insertBefore(h1, screen.firstElementChild?.nextSibling ?? null)
 }
 
-// 모바일 모션 (Cha "모션안움직임"): 모바일 화면에는 x-rise/kenburns가 없어
-// 정적으로 보였다. 본문 블록에 스태거 등장, 큰 이미지에 줌·팬을 얹는다.
-// reduced-motion에서는 CSS가 애니메이션을 끄고 콘텐츠는 그대로 보인다.
-function applyMobileMotion(screen: HTMLElement) {
-  if (device.value !== 'mo' || screen.dataset.motionDone) return
-  screen.dataset.motionDone = '1'
-  const main = screen.querySelector('main') || screen
-  const blocks = [...main.querySelectorAll<HTMLElement>(':scope > *, :scope > * > *')]
-    .filter((el) => el.getBoundingClientRect().height > 40)
-    .slice(0, 8)
-  blocks.forEach((el, i) => {
-    if (!el.classList.contains('x-rise')) {
-      el.style.setProperty('--i', String(i))
-      el.classList.add('x-rise')
-    }
-  })
-  const imgs = [...screen.querySelectorAll<HTMLImageElement>('img')]
-    .filter((img) => img.getBoundingClientRect().width >= 200)
-  imgs.slice(0, 2).forEach((img) => img.classList.add('x-kenburns'))
-}
 
 // 유저플로우 연결 (Cha "연결해"): 랜딩→가입→복귀(생성)→비용 확인→생성→
 // 결과→다듬기/라이브러리, 요금→결제 확인→스튜디오를 실제 화면 이동으로 잇는다.
 function flowAction(el: HTMLElement): boolean {
   const label = normalizeKey(el.textContent || '').replace(/^[▶✦·\s]+/, '').trim()
-  const mo = device.value === 'mo'
   const S = {
-    signup: mo ? 22 : 2, gen: mo ? 6 : 13, imgGen: mo ? 5 : 10,
-    result: mo ? 8 : 14, imgResult: mo ? 26 : 11, library: mo ? 11 : 19,
-    pricing: mo ? 12 : 20, pay: mo ? 29 : 21, post: mo ? 9 : 16, studio: mo ? 3 : 6,
+    signup: 2, gen: 13, imgGen: 10, result: 14, imgResult: 11, library: 19,
+    pricing: 20, pay: 21, post: 16, studio: 6,
   }
   const inChrome = !!el.closest('header, nav, aside')
   if (labelIs(label, '가입하고 계속')) {
@@ -2081,33 +1913,7 @@ function flowAction(el: HTMLElement): boolean {
 
 // 비동기 화면은 늦게 그려져 공통 헤더가 지워지거나 자체 헤더가 뒤늦게
 // 나타날 수 있다 — 공통 헤더가 없을 때만 다시 넣고 자체 헤더를 숨긴다.
-const moHeaderObserved = new WeakSet<HTMLElement>()
-function watchMobileHeader(screen: HTMLElement) {
-  if (moHeaderObserved.has(screen)) return
-  moHeaderObserved.add(screen)
-  const observer = new MutationObserver(() => {
-    const shell = screen.querySelector<HTMLElement>(':scope > .service-common-header')
-    if (!shell) {
-      ensureCommonHeader(screen)
-    } else {
-      hideScreenHeaders(screen, shell)
-    }
-    hideMobileAiDuplicates(screen)
-  })
-  observer.observe(screen, { childList: true, subtree: true })
-  setTimeout(() => observer.disconnect(), 15000)
-}
 
-// 모바일 AI 입구는 하단 플로팅 하나로 통일 (Cha 2026-12-16): 헤더·본문에
-// 있던 같은 이름 버튼은 숨긴다. 다른 이름의 맥락 버튼은 그대로 둔다.
-function hideMobileAiDuplicates(screen: HTMLElement) {
-  const aiLabels = labelsFor('AI 제작 맡기기')
-  screen.querySelectorAll<HTMLElement>('a, button').forEach((el) => {
-    if (el.closest('[data-service-mo-header]')) return
-    const label = normalizeKey(el.textContent || '')
-    if (aiLabels.includes(label)) el.style.display = 'none'
-  })
-}
 
 // 맥락 버튼 라벨 → 시작 모드. 진입점은 'AI 제작 맡기기' 하나로 통일됐고
 // 질문 모드는 패널 안 토글로 바꾼다. 번역된 상태에서도 동작하게 전 언어 라벨을 본다.
@@ -2701,9 +2507,7 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
     })
   }
   // 화면 이동 매핑 (자기 링크로 남은 도구 진입점)
-  const navMap: Record<string, number> = device.value === 'mo'
-    ? { '텍스트로 영상 만들기': 6, '이미지로 영상 만들기': 6, '추가하러 가기 →': 11, '추가하러 가기': 11 }
-    : { '텍스트로 영상 만들기': 13, '이미지로 영상 만들기': 13, '추가하러 가기 →': 19, '추가하러 가기': 19 }
+  const navMap: Record<string, number> = { '텍스트로 영상 만들기': 13, '이미지로 영상 만들기': 13, '추가하러 가기 →': 19, '추가하러 가기': 19 }
   const navTarget = navMap[label]
   if (navTarget && navTarget !== screenN.value) return done(() => goTo(navTarget))
   // 영상 보기: 화면 영상을 재생한다.
@@ -2731,7 +2535,7 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
       current: studioScreenFor(device.value, screenN.value)?.id || '',
       apply: (v) => {
         const def = STUDIO_SCREENS.find(d => d.id === v)
-        if (def) goTo(device.value === 'mo' ? def.moScreen : def.screen, null, def.modes[0]!.id)
+        if (def) goTo(def.screen, null, def.modes[0]!.id)
       },
     }))
   }
@@ -2875,16 +2679,12 @@ let stageObserver: MutationObserver | null = null
 onMounted(() => {
   mounted.value = true
   syncFromRoute()
-  // 비동기 화면(블로킹보드 등)은 헤더가 늦게 떠서 보강 시점을 놓칠 수 있다.
-  // 셸 헤더가 사라졌을 때만 다시 보강한다 (전 기기, 헤더 하나 보장).
+  // 화면 보강은 화면마다 한 번이면 된다(2026-12-21 측정: 첫 보강 뒤 다시 돌려도 바뀌는 것 없음).
+  // 비동기 화면은 nextTick보다 늦게 그려질 수 있어, 셸 헤더가 없는 화면이 보이면 그때 보강한다.
   if (stageRef.value) {
     stageObserver = new MutationObserver(() => {
       const screen = stageRef.value?.querySelector('.screen')
-      if (!screen) return
-      const missing = device.value === 'mo'
-        ? !screen.querySelector('[data-service-mo-header]')
-        : !screen.querySelector(':scope > .service-common-header')
-      if (missing) enhanceScreen()
+      if (screen && !screen.querySelector(':scope > .service-common-header')) enhanceScreen()
     })
     stageObserver.observe(stageRef.value, { childList: true, subtree: true })
   }

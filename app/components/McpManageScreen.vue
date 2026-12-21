@@ -9,7 +9,6 @@ import {
 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import McpCopyField from '~/components/McpCopyField.vue'
-import McpSidebar from '~/components/McpSidebar.vue'
 import ClaudeLogo from '~/components/ClaudeLogo.vue'
 import { CREDIT_BALANCE } from '~/data/wallet'
 import imgCut2 from '~/assets/img/1208/edc7b200596758c4c151c75b884ac739692ddaeb.webp'
@@ -207,7 +206,6 @@ const connectSteps = [
 <template>
   <div class="mcp-root">
     <div class="mcp-body">
-    <McpSidebar v-if="device === 'pc'" />
     <main class="mcp-scroll" :class="`dev-${device}`">
       <div class="wrap x-page">
         <div class="x-page-head">

@@ -12,6 +12,8 @@ defineProps({
 })
 
 const pcShowStudio = ref(false)
+// 더 많은 도구: 기본은 접어 두고 '전체 도구 보기'로 펼친다 (셸 foldMoreTools에서 이동, 2026-12-21)
+const moreToolsOpen = ref(false)
 const { onDragPointerDown: moOnDragPointerDown, onDragClickCapture: moOnDragClickCapture } = useDragClickGuard()
 
 </script>
@@ -98,11 +100,11 @@ const { onDragPointerDown: moOnDragPointerDown, onDragClickCapture: moOnDragClic
 
       <div class="mt-0 flex items-center gap-3 pt-8">
         <h2 class="text-(length:--x-text-sm) font-semibold">더 많은 도구</h2>
-        <p class="text-(length:--x-text-xs) text-(--x-text-3)">이미지·영상·오디오 도구 22개</p>
+        <p class="text-(length:--x-text-xs) text-(--x-text-3)">이미지·영상·오디오 도구 21개</p>
         <div class="flex-1" />
-        <XButton as="a" href="#screen-12" variant="outline" class="h-8 w-[120px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기 →</XButton>
+        <XButton variant="outline" class="h-8 w-[120px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" :aria-expanded="moreToolsOpen" data-own-action @click="moreToolsOpen = !moreToolsOpen">{{ moreToolsOpen ? '접기 ↑' : '전체 도구 보기 →' }}</XButton>
       </div>
-      <div class="mt-0 flex flex-wrap gap-3 pt-3 pb-4">
+      <div v-show="moreToolsOpen" class="mt-0 flex flex-wrap gap-3 pt-3 pb-4">
         <a href="#screen-12" class="contents"><XCard class="gap-0 py-0 w-[210px] shrink-0"><CardContent class="p-3"><p class="text-(length:--x-text-xs) font-bold">디렉터스 컷</p><p class="mt-1 text-(length:--x-text-xs) italic text-(--x-text-3)">그림체 + 대본 → 9컷 스토리보드</p></CardContent></XCard></a>
         <a href="#screen-12" class="contents"><XCard class="gap-0 py-0 w-[210px] shrink-0"><CardContent class="p-3"><p class="text-(length:--x-text-xs) font-bold">아트 디렉터 프로</p><p class="mt-1 text-(length:--x-text-xs) italic text-(--x-text-3)">모든 컷에서 같은 인물</p></CardContent></XCard></a>
         <a href="#screen-12" class="contents"><XCard class="gap-0 py-0 w-[210px] shrink-0"><CardContent class="p-3"><p class="text-(length:--x-text-sm) font-bold">씬 스냅</p><p class="mt-1 text-(length:--x-text-xs) italic text-(--x-text-3)">이미지 1장에서 키프레임 6장</p></CardContent></XCard></a>
@@ -119,7 +121,6 @@ const { onDragPointerDown: moOnDragPointerDown, onDragClickCapture: moOnDragClic
         <a href="#screen-12" class="contents"><XCard class="gap-0 py-0 w-[210px] shrink-0"><CardContent class="p-3"><p class="text-(length:--x-text-sm) font-bold">스핀 앵글</p><p class="mt-1 text-(length:--x-text-xs) italic text-(--x-text-3)">원 위에서 카메라 자리 고르기</p></CardContent></XCard></a>
         <a href="#screen-12" class="contents"><XCard class="gap-0 py-0 w-[210px] shrink-0"><CardContent class="p-3"><p class="text-(length:--x-text-sm) font-bold">화살표 시점</p><p class="mt-1 text-(length:--x-text-xs) italic text-(--x-text-3)">화살표를 그리면 그 시점으로</p></CardContent></XCard></a>
         <a href="#screen-16" class="contents"><XCard class="gap-0 py-0 w-[210px] shrink-0"><CardContent class="p-3"><p class="text-(length:--x-text-sm) font-bold">립싱크</p><p class="mt-1 text-(length:--x-text-xs) italic text-(--x-text-3)">어떤 목소리에도 입 모양 맞추기</p></CardContent></XCard></a>
-        <a href="#screen-17" class="contents"><XCard class="gap-0 py-0 w-[210px] shrink-0"><CardContent class="p-3"><p class="text-(length:--x-text-sm) font-bold">SeedAudio</p><p class="mt-1 text-(length:--x-text-xs) italic text-(--x-text-3)">스튜디오 · 보이스 · 드라마 · 템플릿</p></CardContent></XCard></a>
       </div>
     </main>
   </div>

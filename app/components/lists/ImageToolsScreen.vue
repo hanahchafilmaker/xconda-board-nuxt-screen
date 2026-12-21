@@ -199,15 +199,6 @@ const pcTools = [
     "href": "#screen-16",
     "titleClass": "text-(length:--x-text-sm) leading-relaxed font-semibold",
     "cardClass": "gap-1 p-1 h-[97.5px] w-[176.66px] shrink-0"
-  },
-  {
-    "tool": "SeedAudio",
-    "title": "SeedAudio",
-    "category": "오디오",
-    "description": "스튜디오 · 보이스 · 드라마 · 템플릿",
-    "href": "#screen-17",
-    "titleClass": "text-sm leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[97.5px] w-[176.66px] shrink-0"
   }
 ]
 
