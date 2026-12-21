@@ -172,14 +172,22 @@ watch(videoModel, (id, prevId) => {
   <div class="min-w-0 flex-1 overflow-y-auto x-page-pc pt-6 pb-4">
     <div class="flex w-full max-w-[1178px] flex-col gap-0">
       <h2 class="flex h-[42px] shrink-0 items-center x-h1">영상 생성</h2>
-      <div class="flex gap-1">
-        <div class="flex w-[520px] shrink-0 flex-col gap-0 px-5">
-          <div class="flex h-[28px] shrink-0 items-center"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">모델</p></div>
-          <div class="flex h-[40px] shrink-0 items-center"><SelectMenu v-model="videoModel" searchable aria-label="모델" :options="videoModels"><template #default="{ selected }"><XButton variant="outline" class="h-10 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu></div>
+      <div class="flex gap-1 service-tool-layout">
+        <!-- 3열 (Cha 확정 2026-12-19): 레퍼런스 / 프롬프트·생성 / 결과. 열 위치는 service-shell.css 그리드. -->
+        <div class="service-tool-refcol">
+          <p class="service-tool-refcol-head">레퍼런스</p>
           <div class="flex h-[52px] shrink-0 flex-col justify-center gap-0">
             <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed">{{ spec.guide }}</p></div>
             <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ spec.refNote }}</p></div>
           </div>
+          <div v-if="spec.ref" class="flex shrink-0 flex-col gap-0">
+            <div class="flex h-[31px] shrink-0 items-center justify-between"><div class="flex items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">레퍼런스 입력</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ spec.ref ? '0 / ' + spec.ref.image + '장' : '참조 없음' }}</p></div><XButton as="a" href="#screen-19" variant="outline" class="h-8 w-[101px] shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton></div>
+            <LibraryReferencePanel target="video" compact :accept="['image','character','background','video','audio']" :limit="spec.ref?.total || spec.ref?.image || 0" class="my-2" />
+          </div>
+        </div>
+        <div class="flex w-[520px] shrink-0 flex-col gap-0 px-5 service-tool-panel">
+          <div class="flex h-[28px] shrink-0 items-center"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">모델</p></div>
+          <div class="flex h-[40px] shrink-0 items-center"><SelectMenu v-model="videoModel" searchable aria-label="모델" :options="videoModels"><template #default="{ selected }"><XButton variant="outline" class="h-10 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu></div>
           <div class="flex h-[42px] shrink-0 items-center justify-between"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">모드</p></div>
           <div class="flex h-[77px] shrink-0 items-center gap-1" role="radiogroup" aria-label="모드" @click="onModeClick">
             <XButton variant="outline" class="flex h-11 w-[91.2px] shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" data-mode="reference" :class="{ 'toggle-active': mode === 'reference' }">레퍼런스 영상</XButton>
@@ -202,10 +210,7 @@ watch(videoModel, (id, prevId) => {
             </div>
           </div>
           </div>
-          <div v-if="spec.ref" class="flex shrink-0 flex-col gap-0">
-            <div class="flex h-[31px] shrink-0 items-center justify-between"><div class="flex items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">레퍼런스 입력</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ spec.ref ? '0 / ' + spec.ref.image + '장' : '참조 없음' }}</p></div><XButton as="a" href="#screen-19" variant="outline" class="h-8 w-[101px] shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton></div>
-            <LibraryReferencePanel target="video" compact :accept="['image','character','background','video','audio']" :limit="spec.ref?.total || spec.ref?.image || 0" class="my-2" />
-          </div>
+          <ShellStudioModeBar studio="video" current="general" />
           <div class="flex h-[46px] shrink-0 items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">프롬프트</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">@를 치면 내 에셋을 불러와요</p></div>
           <div class="relative flex h-[110px] shrink-0"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-full w-full resize-none bg-transparent px-3 pt-2 text-sm leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
           <div class="flex min-h-[24px] shrink-0 flex-wrap items-center gap-1.5"><span class="ml-auto shrink-0 leading-relaxed x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
@@ -221,6 +226,7 @@ watch(videoModel, (id, prevId) => {
             <div class="flex h-[57px] shrink-0 items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">저장 위치</p><p class="min-w-0 flex-1 leading-relaxed x-aux font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
             <div class="x-gen-bar">
               <div class="flex h-[57px] shrink-0 flex-col justify-center gap-1"><div class="flex items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ summaryText }}</p><XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" v-if="!duration" @click="duration = String(recommendedDuration)">{{ recommendedDuration }}초 추천</XButton></div><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ draftFinalText }}</p></div>
+              <DeductionLine />
               <XButton as="a" href="#screen-14" class="mt-2 h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
             </div>
             
@@ -228,150 +234,7 @@ watch(videoModel, (id, prevId) => {
           </div>
         </div>
         <div class="w-[10px] shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
-        <div class="flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto pr-1">
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">생성 기록 · 5개</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">레퍼런스 크기</p><span class="ml-auto flex shrink-0 items-center gap-1"></span></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="추가"><Plus :size="12" /></XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기"><Maximize2 :size="12" /></XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p 초안</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">1080p 최종</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">G1 파트1 4차 — 잘못 탄 가족</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">확인 · 진행 중 · 최종 · 1080p</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C1_1080p.mp4</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">Seedance 2.5</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">레퍼런스 영상</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">10,214자</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">11월 10일 14:02 시작 · 1분 48초</p></div>
-        <p class="w-full text-sm leading-relaxed">Family commercial, wrong seats, 8 seconds, one har</p>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image1</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">is the house and driveway,</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the rear seat with the baby car seat,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image2</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the car interior seen from the passenger seat,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image3</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-14" variant="outline" class="min-h-8 h-auto py-1 shrink-0 whitespace-normal text-left leading-snug [overflow-wrap:anywhere] text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the mom,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image4</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image5</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the baby car seat and the pacifier. Characters.</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image6</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the son,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image7</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the baby,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image8</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">1080p</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">0:08</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">16:9</p></div>
-        <p class="w-full leading-relaxed x-aux">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </p>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-          <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-          <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-          <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="추가"><Plus :size="12" /></XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기"><Maximize2 :size="12" /></XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p 초안</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">G2 파트2 바깥 4차</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C2_1080p_T1.mp4</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">Seedance 2.5</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">레퍼런스 영상</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">10,401자</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">11월 10일 13:51 시작 · 2분 05초</p></div>
-        <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the house, driveway and car seen from across th</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image1</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the son,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image2</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image3</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image4</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-14" variant="outline" class="min-h-9 h-auto py-1.5 shrink-0 whitespace-normal text-left leading-snug [overflow-wrap:anywhere] text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5</XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the baby,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image6</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">480p</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">0:10</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">16:9</p></div>
-        <p class="w-full leading-relaxed x-aux">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </p>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-          <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-          <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-          <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기하고 크게 보기"><Star :size="12" fill="currentColor" /> <Maximize2 :size="12" /></XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-base) font-semibold leading-snug">G3 파트2 실내 1차</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C5_Draft_T1.mp4</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">Seedance 2.5</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">레퍼런스 영상</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">10,207자</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">11월 10일 14:11 시작 · 실패</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux"><TriangleAlert :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>생성 실패 · 서버 오류</span></p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed italic">실패</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed italic">→</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux italic">돌려주는 중</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed italic">→</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux italic">돌려받음 · 205 크레딧</p></div>
-        <p class="w-full text-sm leading-relaxed">Family commercial, happy ending inside the car, 5 </p>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">사용 내역에 + 로 남아요</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-13" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-          <XButton as="a" href="#screen-13" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">다른 모델로 시도 (Kling 4.0)</XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image1</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the full car interior seen from the dashboard l</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image2</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image3</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image4</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the son,</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-14" variant="outline" class="min-h-9 h-auto py-1.5 shrink-0 whitespace-normal text-left leading-snug [overflow-wrap:anywhere] text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5 is the baby,</XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image6</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">480p</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">0:05</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">16:9</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-          <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-          <XButton as="a" href="#screen-35" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종 생성 8초 1,808cr</XButton>
-          <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-          <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보고 추가"><Maximize2 :size="12" /> <Plus :size="12" /></XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-base) font-semibold leading-snug">G3 파트2 실내</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C5_Draft_T2.mp4</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">Seedance 2.5</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">레퍼런스 영상</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">10,207자</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">11월 10일 14:20 시작 · 1분 12초</p></div>
-        <p class="w-full text-sm leading-relaxed">Family commercial, happy ending inside the car, 5 </p>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image1</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the full car interior seen from the dashboard l</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image2</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image3</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image4</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the son,</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-14" variant="outline" class="min-h-9 h-auto py-1.5 shrink-0 whitespace-normal text-left leading-snug [overflow-wrap:anywhere] text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5 is the baby,</XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image6</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">480p</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">0:05</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">16:9</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-35" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종 만들기 · 1,130 크레딧</XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux italic">1080p 전환 가능 · 14일 보관 · D-11</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-          <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-          <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-          <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기"><Maximize2 :size="12" /></XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="추가"><Plus :size="12" /></XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-base) font-semibold leading-snug">G2 파트2 바깥 3차</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C2_Draft_T2.mp4</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">Seedance 2.5</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">레퍼런스 영상</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">10,401자</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">·</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">11월 9일 13:51 시작 · 2분 05초</p></div>
-        <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the house, driveway and car seen from across th</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image1</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the son,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image2</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image3</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image4</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-14" variant="outline" class="min-h-9 h-auto py-1.5 shrink-0 whitespace-normal text-left leading-snug [overflow-wrap:anywhere] text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5</XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">is the baby,</p><p class="min-w-0 [overflow-wrap:anywhere] text-sm leading-relaxed">@Image6</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">480p</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">0:10</p><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">16:9</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-35" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종 만들기 · 2,260 크레딧</XButton>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux italic">1080p 전환 가능 · 14일 보관 · D-10</p></div>
-        <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p></div>
-        <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-          <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-          <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-          <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-          <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-          <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-        </div>
-        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto pr-1 service-tool-results"><ProjectResultArea /></div>
       </div>
     </div>
   </div>
@@ -381,14 +244,22 @@ watch(videoModel, (id, prevId) => {
   <template v-else-if="state === 'ready'">
   <div class="flex" style="height:830px" @click="onSidebarToggle">
   <button v-show="sidebarCollapsed" data-sidebar-toggle aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-(length:--x-text-sm) text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
-  <div class="flex min-h-0 flex-1 gap-1 px-6 pt-6 pb-4">
-    <div class="flex w-[520px] shrink-0 flex-col gap-0 overflow-y-auto pr-1">
+  <div class="flex min-h-0 flex-1 gap-1 px-6 pt-6 pb-4 service-tool-layout">
+    <!-- 3열 (Cha 확정 2026-12-19): 레퍼런스 / 프롬프트·생성 / 결과. 열 위치는 service-shell.css 그리드. -->
+    <div class="service-tool-refcol">
+      <p class="service-tool-refcol-head">레퍼런스</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed">{{ spec.guide }}</p></div>
+      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ spec.refNote }}</p></div>
+      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">레퍼런스 입력</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ spec.ref ? '0 / ' + spec.ref.image + '장' : '참조 없음' }}</p></div>
+      <LibraryReferencePanel v-if="spec.ref" target="video" compact :accept="['image','character','background','video','audio']" :limit="spec.ref?.total || spec.ref?.image || 0" class="my-2" />
+      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" ><span data-ref-handle aria-hidden="true" class="ref-chip-handle flex h-8 w-5 shrink-0 items-center justify-center text-(--x-text-dim)"><GripVertical :size="13" /></span><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><button type="button" data-ref-nodrag class="flex h-9 w-[28px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-transparent text-(--x-text)" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></button></div><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span></div>
+      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. <span>슬롯을 끌어서 순서를 바꿀 수 있어요.</span></p></div>
+    </div>
+    <div class="flex w-[520px] shrink-0 flex-col gap-0 overflow-y-auto pr-1 service-tool-panel">
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">모델</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <SelectMenu v-model="videoModel" searchable aria-label="모델" :options="videoModels"><template #default="{ selected }"><XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed">{{ spec.guide }}</p></div>
-      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ spec.refNote }}</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         
       </div>
@@ -419,10 +290,7 @@ watch(videoModel, (id, prevId) => {
         </div>
       </div>
       </div>
-      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">레퍼런스 입력</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ spec.ref ? '0 / ' + spec.ref.image + '장' : '참조 없음' }}</p></div>
-      <LibraryReferencePanel v-if="spec.ref" target="video" compact :accept="['image','character','background','video','audio']" :limit="spec.ref?.total || spec.ref?.image || 0" class="my-2" />
-      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" ><span data-ref-handle aria-hidden="true" class="ref-chip-handle flex h-8 w-5 shrink-0 items-center justify-center text-(--x-text-dim)"><GripVertical :size="13" /></span><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><button type="button" data-ref-nodrag class="flex h-9 w-[28px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-transparent text-(--x-text)" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></button></div><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span></div>
-      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. <span>슬롯을 끌어서 순서를 바꿀 수 있어요.</span></p></div>
+      <ShellStudioModeBar studio="video" current="general" />
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">프롬프트</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">@를 치면 내 에셋을 불러와요</p></div>
       <div class="relative"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-[104px] w-full resize-none rounded-lg border border-(--x-border) bg-white/[0.03] px-3 pb-14 pt-2 text-sm leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
       <div class="mt-2 flex flex-wrap items-center gap-3"><p class="min-w-0 flex-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><span class="ml-auto shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
@@ -443,6 +311,7 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
       <div class="x-gen-bar">
       <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ summaryText }}</p></div>
+      <DeductionLine />
       <XButton as="a" href="#screen-34" class="h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
       </div>
       <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-[482px] text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ draftFinalText }}</span></div>
@@ -451,150 +320,7 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
     </div>
     <div class="w-[10px] shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
-    <div class="flex w-[638px] shrink-0 flex-col gap-3 overflow-y-auto pr-1">
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">생성 기록 · 5개</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 크기</p></div>
-      <img :src="resultPoster" alt="최근 결과" class="aspect-video w-full shrink-0 rounded-(--x-radius-lg) border border-(--x-border) object-cover">
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기" title="크게 보기"><Maximize2 :size="12" /></XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p 초안</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">1080p 최종</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">G1 파트1 4차 — 잘못 탄 가족</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C1_1080p.mp4</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 영상</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">10,214자</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 10일 14:02 시작 · 1분 48초</p></div>
-      <p class="w-full text-sm leading-relaxed">Family commercial, wrong seats, 8 seconds, one har</p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-xs leading-relaxed">is the house and driveway,</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the rear seat with the baby car seat,</p><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the car interior seen from the passenger seat,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-14" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image5</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat and the pacifier. Characters.</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the son,</p><p class="shrink-0 text-sm leading-relaxed">@Image7</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the baby,</p><p class="shrink-0 text-sm leading-relaxed">@Image8</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">1080p</p><p class="shrink-0 text-xs leading-relaxed">0:08</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
-      <p class="w-full text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </p>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-        <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기" title="크게 보기"><Maximize2 :size="12" /></XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p 초안</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">G2 파트2 바깥 4차</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C2_1080p_T1.mp4</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 영상</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">10,401자</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 10일 13:51 시작 · 2분 05초</p></div>
-      <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the house, driveway and car seen from across th</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the son,</p><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the baby,</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:10</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
-      <p class="w-full text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </p>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-        <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기 · 크게 보기" title="즐겨찾기 · 크게 보기"><Star :size="12" fill="currentColor" /> <Maximize2 :size="12" /></XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="shrink-0 text-(length:--x-text-base) font-semibold leading-snug">G3 파트2 실내 1차</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C5_Draft_T1.mp4</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 영상</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">10,207자</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 10일 14:11 시작 · 실패</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><TriangleAlert :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>생성 실패 · 서버 오류</span></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed italic">실패</p><p class="shrink-0 text-xs leading-relaxed italic">→</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) italic">돌려주는 중</p><p class="shrink-0 text-xs leading-relaxed italic">→</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) italic">돌려받음 · 205 크레딧</p></div>
-      <p class="w-full text-sm leading-relaxed">Family commercial, happy ending inside the car, 5 </p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">사용 내역에 + 로 남아요</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-        <XButton as="a" href="#screen-13" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">다른 모델로 시도 (Kling 4.0)</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-sm leading-relaxed">is the full car interior seen from the dashboard l</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the son,</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5 is the baby,</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:05</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-        <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-35" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종 생성 8초 1,808cr</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기 · 레퍼런스로 추가" title="크게 보기 · 레퍼런스로 추가"><Maximize2 :size="12" /> <Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="shrink-0 text-(length:--x-text-base) font-semibold leading-snug">G3 파트2 실내</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C5_Draft_T2.mp4</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 영상</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">10,207자</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 10일 14:20 시작 · 1분 12초</p></div>
-      <p class="w-full text-sm leading-relaxed">Family commercial, happy ending inside the car, 5 </p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-sm leading-relaxed">is the full car interior seen from the dashboard l</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the son,</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5 is the baby,</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:05</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-35" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종 만들기 · 1,130 크레딧</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) italic">1080p 전환 가능 · 14일 보관 · D-11</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-        <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기" title="크게 보기"><Maximize2 :size="12" /></XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="shrink-0 text-(length:--x-text-base) font-semibold leading-snug">G2 파트2 바깥 3차</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C2_Draft_T2.mp4</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 영상</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">10,401자</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 9일 13:51 시작 · 2분 05초</p></div>
-      <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the house, driveway and car seen from across th</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the son,</p><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the baby,</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:10</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-35" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종 만들기 · 2,260 크레딧</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) italic">1080p 전환 가능 · 14일 보관 · D-10</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">↻ 다시 실행</XButton>
-        <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⧉ 프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="18" :stroke-width="2" class="size-[18px] shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">⤴ 프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-      </div>
-    </div>
+    <div class="flex w-[638px] shrink-0 flex-col gap-3 overflow-y-auto pr-1 service-tool-results"><ProjectResultArea :thumbs="[resultPoster]" /></div>
   </div>
   </div>
   <ReferenceLightbox v-model="lightboxIndex" :items="refItems" />
@@ -602,8 +328,16 @@ watch(videoModel, (id, prevId) => {
   <template v-else-if="state === 'org-hold'">
   <div class="flex" style="height:830px">
   <button v-show="sidebarCollapsed" @click="sidebarCollapsed = false" aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-(length:--x-text-sm) text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
-  <div class="flex min-h-0 flex-1 gap-1 px-6 pt-6 pb-4">
-    <div class="flex w-[520px] shrink-0 flex-col gap-0 overflow-y-auto pr-1">
+  <div class="flex min-h-0 flex-1 gap-1 px-6 pt-6 pb-4 service-tool-layout">
+    <!-- 3열 (Cha 확정 2026-12-19): 레퍼런스 / 프롬프트·생성 / 결과. 열 위치는 service-shell.css 그리드. -->
+    <div class="service-tool-refcol">
+      <p class="service-tool-refcol-head">레퍼런스</p>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">레퍼런스 입력</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">0 / 30장</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" ><span data-ref-handle aria-hidden="true" class="ref-chip-handle flex h-8 w-5 shrink-0 items-center justify-center text-(--x-text-dim)"><GripVertical :size="13" /></span><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><button type="button" data-ref-nodrag class="flex h-9 w-[28px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-transparent text-(--x-text)" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></button></div><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✕ 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</p></div>
+      <p class="w-full text-(length:--x-text-xs) leading-relaxed">✕ 프롬프트가 가리키는 레퍼런스 칸이 비어 있어요 @Image1, @Image2, @Image3</p>
+    </div>
+    <div class="flex w-[520px] shrink-0 flex-col gap-0 overflow-y-auto pr-1 service-tool-panel">
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">모델</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Seedance 2.5 · 최대 30초 · 1080p</XButton>
@@ -634,8 +368,6 @@ watch(videoModel, (id, prevId) => {
         </div>
       </div>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">레퍼런스 입력</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">0 / 30장</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" ><span data-ref-handle aria-hidden="true" class="ref-chip-handle flex h-8 w-5 shrink-0 items-center justify-center text-(--x-text-dim)"><GripVertical :size="13" /></span><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><button type="button" data-ref-nodrag class="flex h-9 w-[28px] shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-transparent text-(--x-text)" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></button></div><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다.</p></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">프롬프트</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">@를 치면 내 에셋을 불러와요</p></div>
       <textarea readonly aria-label="프롬프트" class="h-[104px] w-full resize-none rounded-lg border border-(--x-border) bg-white/[0.03] px-3 pt-2 text-sm leading-relaxed text-(--x-text) outline-none">Family commercial, everyone in the right seat, 10</textarea>
@@ -653,8 +385,6 @@ watch(videoModel, (id, prevId) => {
         <XButton as="a" href="#screen-21" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">결제 수정하기</XButton>
         <XButton as="a" href="#screen-19" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">추가하러 가기</XButton>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✕ 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</p></div>
-      <p class="w-full text-(length:--x-text-xs) leading-relaxed">✕ 프롬프트가 가리키는 레퍼런스 칸이 비어 있어요 @Image1, @Image2, @Image3</p>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✓ 초안 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</p></div>
       <p class="w-full text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">생성이 꺼진 이유 · 조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요</p>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 1일 간격 3회 재시도 후 15일 보류</p></div>
@@ -670,148 +400,7 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
     </div>
     <div class="w-[10px] shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
-    <div class="flex w-[638px] shrink-0 flex-col gap-3 overflow-y-auto pr-1">
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">생성 기록 · 5개</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 크기</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기" title="크게 보기"><Maximize2 :size="12" /></XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p 초안</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">1080p 최종</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">G1 파트1 4차 — 잘못 탄 가족</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C1_1080p.mp4</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 영상</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">10,214자</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 10일 14:02 시작 · 1분 48초</p></div>
-      <p class="w-full text-sm leading-relaxed">Family commercial, wrong seats, 8 seconds, one har</p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-xs leading-relaxed">is the house and driveway,</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the rear seat with the baby car seat,</p><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the car interior seen from the passenger seat,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-15" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image5</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat and the pacifier. Characters.</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the son,</p><p class="shrink-0 text-sm leading-relaxed">@Image7</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the baby,</p><p class="shrink-0 text-sm leading-relaxed">@Image8</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">1080p</p><p class="shrink-0 text-xs leading-relaxed">0:08</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
-      <p class="w-full text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </p>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-        <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기" title="크게 보기"><Maximize2 :size="12" /></XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p 초안</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">G2 파트2 바깥 4차</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C2_1080p_T1.mp4</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 영상</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">10,401자</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 10일 13:51 시작 · 2분 05초</p></div>
-      <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the house, driveway and car seen from across th</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the son,</p><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the baby,</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:10</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
-      <p class="w-full text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✓ 초안을 확인한 뒤 같은 설정으로 1080p 최종을 만들었어요 — 두 버전이 이 카드에 </p>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-        <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기 · 크게 보기" title="즐겨찾기 · 크게 보기"><Star :size="12" fill="currentColor" /> <Maximize2 :size="12" /></XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="shrink-0 text-(length:--x-text-base) font-semibold leading-snug">G3 파트2 실내 1차</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C5_Draft_T1.mp4</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 영상</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">10,207자</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 10일 14:11 시작 · 실패</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><TriangleAlert :size="15" aria-hidden="true" class="shrink-0 mr-1 text-(--x-brand)" />생성 실패 · 서버 오류</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed italic">실패</p><p class="shrink-0 text-xs leading-relaxed italic">→</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) italic">돌려주는 중</p><p class="shrink-0 text-xs leading-relaxed italic">→</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) italic">돌려받음 · 205 크레딧</p></div>
-      <p class="w-full text-sm leading-relaxed">Family commercial, happy ending inside the car, 5 </p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">사용 내역에 + 로 남아요</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-        <XButton as="a" href="#screen-13" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">다른 모델로 시도 (Kling 4.0)</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-sm leading-relaxed">is the full car interior seen from the dashboard l</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the son,</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5 is the baby,</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:05</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-        <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기 · 레퍼런스로 추가" title="크게 보기 · 레퍼런스로 추가"><Maximize2 :size="12" /> <Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="shrink-0 text-(length:--x-text-base) font-semibold leading-snug">G3 파트2 실내</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C5_Draft_T2.mp4</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 영상</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">10,207자</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 10일 14:20 시작 · 1분 12초</p></div>
-      <p class="w-full text-sm leading-relaxed">Family commercial, happy ending inside the car, 5 </p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-sm leading-relaxed">is the full car interior seen from the dashboard l</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the son,</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5 is the baby,</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:05</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-35" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종 만들기 · 1,130 크레딧</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) italic">1080p 전환 가능 · D-11</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-        <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="크게 보기" title="크게 보기"><Maximize2 :size="12" /></XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">480p 초안</p><p class="shrink-0 text-(length:--x-text-base) font-semibold leading-snug">G2 파트2 바깥 3차</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">안3가족SUV광고_EP01_S01_C2_Draft_T2.mp4</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-xs leading-relaxed">Seedance 2.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 영상</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">10,401자</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 9일 13:51 시작 · 2분 05초</p></div>
-      <p class="w-full text-sm leading-relaxed">Family commercial, everyone in the right seat, 10 </p>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the house, driveway and car seen from across th</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the son,</p><p class="shrink-0 text-sm leading-relaxed">@Image2</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the dad,</p><p class="shrink-0 text-sm leading-relaxed">@Image3</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">is the mom,</p><p class="shrink-0 text-sm leading-relaxed">@Image4</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기 @Image5</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">is the baby car seat. Characters. The dad is a man</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">is the baby,</p><p class="shrink-0 text-sm leading-relaxed">@Image6</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">480p</p><p class="shrink-0 text-xs leading-relaxed">0:10</p><p class="shrink-0 text-xs leading-relaxed">16:9</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-35" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1080p 최종 만들기 · 2,260 크레딧</XButton>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안이 마음에 들면 같은 프롬프트·레퍼런스·시드로 고화질만 다시 뽑습니다</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) italic">1080p 전환 가능 · D-10</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">기한이 지나면 1080p로 바꿀 수 없고, 480p 초안은 그대로 남아요</p></div>
-      <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-13" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-        <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
-      </div>
-    </div>
+    <div class="flex w-[638px] shrink-0 flex-col gap-3 overflow-y-auto pr-1 service-tool-results"><ProjectResultArea /></div>
   </div>
   </div>
   </template>
@@ -858,7 +447,7 @@ watch(videoModel, (id, prevId) => {
       <p class="mt-1 pl-3 text-sm text-(--x-text)">필수 참조 이미지와 영상 길이가 설정됐어요.</p>
       <div class="mt-4 border-t border-(--x-border)"></div>
       <p class="mt-4 text-(length:--x-text-xs) text-(--x-text-3)">저장 위치 · 개인 라이브러리 자동 저장 · 프로젝트 미연결</p>
-      <div class="mt-4"><XButton as="a" :href="cfg.ctaHref" :variant="cfg.ctaVariant" :class="cfg.ctaClass">{{ cfg.ctaLabel }}</XButton></div>
+      <div class="mt-4"><DeductionLine v-if="cfg.ctaLabel.startsWith('생성')" /><XButton as="a" :href="cfg.ctaHref" :variant="cfg.ctaVariant" :class="cfg.ctaClass">{{ cfg.ctaLabel }}</XButton></div>
     </div>
       <div class="flex min-w-0 flex-1 flex-col overflow-hidden pt-4">
         <div class="flex items-center justify-between">

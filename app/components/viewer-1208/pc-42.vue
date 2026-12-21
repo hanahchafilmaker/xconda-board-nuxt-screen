@@ -5,6 +5,7 @@ import BlockingBoardWorkbench from '~/components/blocking/BlockingBoardWorkbench
 
 <template>
   <section id="screen-42" class="screen flex flex-col" data-title="42 PC · Blocking Board" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
+    <ShellStudioModeBar studio="board" current="blocking" />
     <BlockingBoardWorkbench device="pc" />
   </section>
 </template>

@@ -5,6 +5,7 @@ import ToolScreenShell from '~/components/tools/ToolScreenShell.vue'
 
 <template>
   <section id="screen-07" class="screen x-polish" data-title="07 PC · S-36 캐릭터 시트(차기)" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
+    <ShellStudioModeBar studio="sheet" current="character" />
     <ToolScreenShell device="pc" tool="character" />
   </section>
 </template>
