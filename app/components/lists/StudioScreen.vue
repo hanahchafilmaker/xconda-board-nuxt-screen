@@ -15,7 +15,7 @@ defineProps({
 
   <div class="flex min-h-0 flex-1" style="height:calc(100% - 64px)">
 
-    <main class="x-page min-w-0 flex-1 overflow-y-auto">
+    <main class="x-page service-start min-w-0 flex-1 overflow-y-auto">
       <div class="x-page-head">
         <p class="x-eyebrow x-rise" style="--i:0">스튜디오</p>
         <div class="flex items-center gap-3">
@@ -27,7 +27,7 @@ defineProps({
       </div>
       <XStartFlow generate-href="#screen-13" class="x-rise" style="--i:2" />
       <p class="mt-10 text-(length:--x-text-sm) font-semibold">직접 도구로 시작하기</p>
-      <div class="mt-4 grid grid-cols-4 gap-6 pb-4">
+      <div class="service-start-grid mt-4 grid grid-cols-4 gap-6 pb-4">
         <a href="#screen-41" class="block cursor-pointer"><XCard data-tour="studio-flex" class="x-rise x-lift gap-0 h-full min-h-[232px] py-0" style="--i:1"><CardContent class="flex h-full flex-col p-6"><CardTitle class="text-(length:--x-text-lg) font-bold tracking-[-0.2px] text-(--x-text-strong)">Flex Board</CardTitle><p class="x-eyebrow mt-2">대본으로 시작</p><p class="mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">대본을 컷으로 나누고 컷마다 그림을 고쳐요</p><p class="mt-auto pt-6 text-(length:--x-text-sm) font-semibold text-(--x-brand)">시작하기 →</p></CardContent></XCard></a>
         <a href="#screen-42" class="block cursor-pointer"><XCard data-tour="studio-blocking" class="x-rise x-lift gap-0 h-full min-h-[232px] py-0" style="--i:2"><CardContent class="flex h-full flex-col p-6"><CardTitle class="text-(length:--x-text-lg) font-bold tracking-[-0.2px] text-(--x-text-strong)">Blocking Board</CardTitle><p class="x-eyebrow mt-2">동선·카메라부터</p><p class="mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">인물 위치와 카메라를 3D로 먼저 잡아요</p><p class="mt-auto pt-6 text-(length:--x-text-sm) font-semibold text-(--x-brand)">시작하기 →</p></CardContent></XCard></a>
         <a href="#screen-09" class="block cursor-pointer"><XCard class="x-rise x-lift gap-0 h-full min-h-[232px] py-0" style="--i:3"><CardContent class="flex h-full flex-col p-6"><CardTitle class="text-(length:--x-text-lg) font-bold tracking-[-0.2px] text-(--x-text-strong)">Turn</CardTitle><p class="x-eyebrow mt-2">공간부터</p><p class="mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">사진 한 장으로 360° 세트를 만들어요</p><p class="mt-auto pt-6 text-(length:--x-text-sm) font-semibold text-(--x-brand)">시작하기 →</p></CardContent></XCard></a>

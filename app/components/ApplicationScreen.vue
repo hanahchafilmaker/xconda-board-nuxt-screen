@@ -579,43 +579,6 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
           </form>
         </div>
 
-        <!-- 안내 열 -->
-        <aside class="mt-6 min-w-0">
-          <div class="rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5">
-            <h2 class="m-0 text-(length:--x-text-sm) font-bold">신청 후 진행 순서</h2>
-            <ol class="m-0 mt-4 list-none space-y-4 p-0">
-              <li class="flex items-start gap-3">
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 text-(length:--x-text-xs) font-bold text-(--x-brand)" aria-hidden="true">1</span>
-                <span class="min-w-0">
-                  <strong class="block text-(length:--x-text-sm)">신청 접수</strong>
-                  <span class="mt-0.5 block text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">회사와 담당자, 희망 플랜과 용도를 적어 신청해요</span>
-                </span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 text-(length:--x-text-xs) font-bold text-(--x-brand)" aria-hidden="true">2</span>
-                <span class="min-w-0">
-                  <strong class="block text-(length:--x-text-sm)">심사</strong>
-                  <span class="mt-0.5 block text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">신청 내용을 확인해요. 이 단계에서는 워크스페이스가 아직 열리지 않아요</span>
-                </span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[rgba(253,203,29,0.55)] bg-(--x-brand)/10 text-(length:--x-text-xs) font-bold text-(--x-brand)" aria-hidden="true">3</span>
-                <span class="min-w-0">
-                  <strong class="block text-(length:--x-text-sm)">승인 안내와 개설</strong>
-                  <span class="mt-0.5 block text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">승인되면 이메일로 안내하고, 그 뒤에 워크스페이스를 열어 멤버를 초대할 수 있어요</span>
-                </span>
-              </li>
-            </ol>
-          </div>
-          <div class="mt-3 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5">
-            <h2 class="m-0 text-(length:--x-text-sm) font-bold">플랜이 아직 정해지지 않았다면</h2>
-            <p class="m-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-soft)">
-              희망 플랜에서 「아직 정하지 않았어요」를 고르고 예상 인원과 용도를 적어 주세요. 심사 과정에서 맞는 플랜을 함께 안내해 드려요.
-            </p>
-            <a :href="pricingHref" class="mt-4 flex min-h-11 items-center justify-center whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-semibold text-(--x-text) outline-none transition hover:bg-(--x-hover) focus-visible:ring-2 focus-visible:ring-(--x-brand)">요금제에서 플랜 비교하기</a>
-            <a :href="workspaceHref" class="mt-2 flex min-h-11 items-center justify-center whitespace-nowrap rounded-(--x-radius-md) px-4 text-(length:--x-text-sm) font-medium text-(--x-text-soft) outline-none transition hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-(--x-brand)">워크스페이스 둘러보기</a>
-          </div>
-        </aside>
       </div>
     </main>
 

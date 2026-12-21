@@ -60,7 +60,7 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 | 공통 푸터(`ServiceFooter.vue`)를 스크롤 영역 끝에 붙임 | `ensureFooterNav` | 붙일 위치만 셸이 정한다. Flex·Blocking(41·42)에는 없다 |
 | 스튜디오 단계 바·모드 전환을 붙임 | `ensureStudioModes`, `setupToolLayout` | |
 | 생성 버튼 위 차감 안내 줄을 붙임 | `ensureDeductionLine` | 조직 결제 안내·버튼 끄기는 화면 컴포넌트가 한다(`data/pricing.ts`의 `ORG_BILLING_READY`) |
-| 결과 화면 다음 행동 버튼, 기타 보정 | `ensureUiuxEntries`, `applyCommonFixes` | |
+| 결과 버튼 동작 연결, 프로젝트 ⋯ 메뉴, 공유 버튼 연결 | `ensureUiuxEntries` | 결과 아래 저장·공유 줄은 화면이 그린다(`ResultShareBar.vue`). 화면 버튼에 `data-uiux="share"` 등을 붙이면 셸이 같은 안내 창을 연다 |
 | 번역: 한국어 문장을 사전에서 찾아 DOM 텍스트를 바꿈 | `useServiceI18n` | 화면의 한국어 문장을 바꾸면 `app/locales/{en,ja,zh}.json`의 키도 같이 바꿔야 한다 |
 
 이 보정은 화면 컴포넌트 쪽으로 옮기는 중이다([doc/component-audit.md](doc/component-audit.md)).

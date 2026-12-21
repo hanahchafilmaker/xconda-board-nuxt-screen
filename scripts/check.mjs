@@ -215,11 +215,11 @@ const SHELL_FILE = join(root, 'app/pages/service.vue')
 const SHELL_BUDGET = {
   'document.createElement': { re: /document\.createElement\(/g, max: 32 },
   innerHTML: { re: /\.innerHTML/g, max: 7 },
-  '.remove()': { re: /\.remove\(\)/g, max: 26 },
-  '.style.': { re: /\.style\./g, max: 36 },
-  querySelector: { re: /querySelector/g, max: 146 },
+  '.remove()': { re: /\.remove\(\)/g, max: 17 },
+  '.style.': { re: /\.style\./g, max: 34 },
+  querySelector: { re: /querySelector/g, max: 128 },
   '시간차 재실행': { re: /setTimeout\(\s*\(\)\s*=>\s*enhanceScreen/g, max: 0 },
-  줄: { lines: true, max: 2750 },
+  줄: { lines: true, max: 2652 },
 }
 if (existsSync(SHELL_FILE)) {
   const shellText = readFileSync(SHELL_FILE, 'utf8')

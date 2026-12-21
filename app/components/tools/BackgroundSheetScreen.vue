@@ -42,5 +42,6 @@ defineProps({
       </div>
       </div>
       </div>
+      <ResultShareBar />
     </main>
 </template>
