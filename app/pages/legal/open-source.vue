@@ -5,6 +5,7 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Search } from '@lucide/vue'
 import logoUrl from '~/assets/img/xconda-logo.png'
+import { blockingBoardNotices } from '~/data/oss-blocking'
 import { LANGS, useServiceI18n } from '~/composables/useServiceI18n'
 import type { Lang } from '~/composables/useServiceI18n'
 
@@ -23,6 +24,7 @@ async function applyLang() {
   pageTitle.value = t('오픈소스 고지 · Xconda')
 }
 const config = useRuntimeConfig()
+const licenseBase = `${config.app.baseURL.replace(/\/$/, '')}/legal/licenses/`
 
 const data = ref<OssNotices | null>(null)
 const failed = ref(false)
@@ -101,6 +103,32 @@ watch(() => route.query.lang, (v) => {
         </details>
         <p v-if="!list.length" class="m-0 px-4 py-6 text-center text-(length:--x-text-sm) text-(--x-text-3)">맞는 패키지가 없어요</p>
       </div>
+      <section class="mt-10" aria-labelledby="oss-blocking">
+        <h2 id="oss-blocking" class="m-0 text-lg font-semibold">블로킹보드</h2>
+        <p class="m-0 mt-2 text-(length:--x-text-sm) text-(--x-text-2)">Xconda 블로킹보드는 아래 오픈소스 소프트웨어와 데이터를 사용합니다. 각 저작권은 해당 권리자에게 있으며, 각 라이선스 조건을 따릅니다.</p>
+        <ul class="m-0 mt-4 list-none overflow-hidden rounded-(--x-radius-md) border border-(--x-border) p-0">
+          <li v-for="p in blockingBoardNotices" :key="p.name" class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-(--x-border) px-4 py-2.5 text-(length:--x-text-sm) last:border-b-0" translate="no">
+            <a :href="p.homepage" target="_blank" rel="noopener" class="font-semibold hover:underline">{{ p.name }}</a>
+            <span class="tabular-nums text-(--x-text-2)">{{ p.version }}</span>
+            <span class="text-(--x-text-2)">{{ p.license }}</span>
+            <span class="min-w-0 break-words text-(--x-text-2)">{{ p.copyright ? `© ${p.copyright}` : '' }}</span>
+            <a :href="`${licenseBase}${p.file}.txt`" target="_blank" rel="noopener" class="ml-auto text-(length:--x-text-xs) font-semibold text-(--x-brand) hover:underline" :aria-label="`${p.name} license`">LICENSE</a>
+            <a v-if="p.file === 'dexie'" :href="`${licenseBase}dexie-notice.txt`" target="_blank" rel="noopener" class="text-(length:--x-text-xs) font-semibold text-(--x-brand) hover:underline">NOTICE</a>
+          </li>
+        </ul>
+
+        <h3 class="m-0 mt-6 text-base font-semibold">모션 데이터</h3>
+        <p class="m-0 mt-2 text-(length:--x-text-sm) text-(--x-text-2)" translate="no">CMU Graphics Lab Motion Capture Database · BVH conversion by Bruce Hahne (cgspeed)</p>
+        <blockquote class="m-0 mt-2 border-l-2 border-(--x-border) pl-3 text-(length:--x-text-sm) text-(--x-text-2)" lang="en" translate="no">
+          The data used in this project was obtained from mocap.cs.cmu.edu.<br>The database was created with funding from NSF EIA-0196217.
+        </blockquote>
+
+        <h3 class="m-0 mt-6 text-base font-semibold">3D 모델</h3>
+        <p class="m-0 mt-2 text-(length:--x-text-sm) text-(--x-text-2)" translate="no">Kenney Furniture Kit (CC0) · three.js example models (originally Adobe Mixamo)</p>
+
+        <h3 class="m-0 mt-6 text-base font-semibold">문의</h3>
+        <p class="m-0 mt-2 text-(length:--x-text-sm)"><a href="mailto:cubeberry@cuberry.kr" class="text-(--x-brand) hover:underline" translate="no">cubeberry@cuberry.kr</a></p>
+      </section>
     </main>
   </div>
 </template>
