@@ -4,7 +4,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Search } from '@lucide/vue'
-import logoUrl from '~/assets/img/xconda-logo.png'
+import ShellFrame from '~/components/shell/ShellFrame.vue'
 import { LANGS, useServiceI18n } from '~/composables/useServiceI18n'
 import type { Lang } from '~/composables/useServiceI18n'
 
@@ -40,7 +40,6 @@ const list = computed(() => {
     (license.value === '전체' || p.license === license.value)
     && (!q || p.name.toLowerCase().includes(q) || p.copyright.toLowerCase().includes(q)))
 })
-const homeHref = computed(() => (lang.value === 'ko' ? '/service/' : `/service/?lang=${lang.value}`))
 
 onMounted(async () => {
   try {
@@ -62,10 +61,8 @@ watch(() => route.query.lang, (v) => {
 </script>
 
 <template>
-  <div ref="rootRef" class="min-h-screen bg-(--x-bg) text-(--x-text)">
-    <header class="flex items-center gap-3 border-b border-(--x-border) px-5 py-3">
-      <a :href="homeHref" aria-label="Xconda 홈으로" class="flex items-center"><img :src="logoUrl" alt="Xconda" class="h-6 w-auto"></a>
-    </header>
+  <ShellFrame :screen="3">
+  <div ref="rootRef" class="bg-(--x-bg) text-(--x-text)">
     <main class="mx-auto w-full max-w-[960px] px-5 py-8">
       <p class="x-eyebrow">약관 및 정책</p>
       <h1 class="x-h1 mt-1">오픈소스 고지</h1>
@@ -103,4 +100,7 @@ watch(() => route.query.lang, (v) => {
       </div>
     </main>
   </div>
+  </ShellFrame>
 </template>
+
+<style src="~/assets/css/service-shell.css"></style>

@@ -342,11 +342,11 @@ function onFocusout(e) {
 
     <!-- 뎁스: 프로젝트 → 공간/프롬프트 → 무대 (Cha 2026-12-16) -->
     <nav class="flex shrink-0 items-center gap-2 border-b border-(--x-border) px-4 py-2 text-(length:--x-text-xs)" aria-label="블로킹보드 단계">
-      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'list' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'list' ? 'step' : undefined" data-act="go-list">1 프로젝트</button>
+      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'list' ? 'border border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'list' ? 'step' : undefined" data-act="go-list">1 프로젝트</button>
       <span aria-hidden="true" class="text-(--x-text-3)">→</span>
-      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'start' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'start' ? 'step' : undefined" data-act="go-create">2 공간/프롬프트 (새 프로젝트)</button>
+      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'start' ? 'border border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'start' ? 'step' : undefined" data-act="go-create">2 공간/프롬프트 (새 프로젝트)</button>
       <span aria-hidden="true" class="text-(--x-text-3)">→</span>
-      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'workbench' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'workbench' ? 'step' : undefined" data-act="go-workbench">3 무대</button>
+      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'workbench' ? 'border border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'workbench' ? 'step' : undefined" data-act="go-workbench">3 무대</button>
       <a :href="flexHref" class="ml-1 flex items-center gap-2 rounded-full border border-(--x-border) px-3.5 font-bold text-(--x-text) hover:border-(--x-brand)" :class="ctl">플렉스 보드로 보내기</a>
       <a :href="videoHref" title="무대의 동선과 카메라를 참조로 영상 생성에 넘겨요" class="flex items-center gap-2 rounded-full bg-(--x-brand) px-3.5 font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) x-btn-primary" :class="ctl" data-act="to-video">영상으로 만들기</a>
     </nav>
@@ -551,7 +551,7 @@ function onFocusout(e) {
           <button v-for="(c, i) in flexCuts" :key="c.id" type="button" role="option" :aria-selected="s.selectedCut === i + 1" :title="`CUT ${i + 1} · ${c.sec.toFixed(1)}초`" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-sm border px-1 text-(length:--x-text-xs) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ flexGrow: c.sec }" :class="[ctl, s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card) text-(--x-text-3) hover:text-(--x-text)']" data-act="flex-cut" :data-val="i + 1">CUT {{ i + 1 }}</button>
         </div>
         <button type="button" title="Flex Board에서 바뀐 컷 시간과 카메라 정보만 가져와요. 짜 둔 동선은 그대로예요" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="flex-reapply">플렉스 내용 다시 반영</button>
-        <button type="button" title="무대에서 정한 카메라를 Flex Board 컷에 넣어요" class="shrink-0 whitespace-nowrap rounded-md bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" :class="ctl" data-act="flex-camera">플렉스에 카메라 반영</button>
+        <button type="button" title="무대에서 정한 카메라를 Flex Board 컷에 넣어요" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="flex-camera">플렉스에 카메라 반영</button>
       </section>
       <main class="relative flex min-h-0 flex-1 flex-col" aria-label="무대" @pointerdown="onStagePointerDown" @pointerup="onStagePointerUp" @pointerleave="onStagePointerUp">
         <BbStage :device="device" :s="s" />
