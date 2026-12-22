@@ -29,7 +29,9 @@ export function useServiceI18n(
 
   // 동적 문구 패턴 키: 사전 키에 {n}/{v} 자리표시자가 있으면 정규식으로 맞춘다.
   // 예) "{n}개가 한도를 넘어요" → "{n} over the limit"
-  const patternCache = new WeakMap<Record<string, string>, { re: RegExp; tpl: string }[]>()
+  // 번역문에 {1}·{2}… 를 쓰면 원문 자리표시자 순서와 다르게 배치할 수 있다 (예: "{3} of {2}").
+  // {v}로 잡힌 값이 그 자체로 사전에 있으면(예: 프로젝트 이름) 함께 번역한다.
+  const patternCache = new WeakMap<Record<string, string>, { re: RegExp; tpl: string; kinds: string[] }[]>()
   function lookupDict(dict: Record<string, string>, key: string): string | undefined {
     const exact = dict[key]
     if (exact) return exact
@@ -39,6 +41,7 @@ export function useServiceI18n(
         .filter(([k]) => k.includes('{'))
         .sort((a, b) => b[0].length - a[0].length)
         .map(([k, tpl]) => ({
+          kinds: k.match(/\{[nv]\}/g) ?? [],
           re: new RegExp('^' + k.split(/(\{[nv]\})/).map((part) =>
             part === '{n}' ? '([0-9][0-9,]*)' : part === '{v}' ? '(.+?)' : part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
           ).join('') + '$'),
@@ -46,11 +49,16 @@ export function useServiceI18n(
         }))
       patternCache.set(dict, patterns)
     }
-    for (const { re, tpl } of patterns) {
+    for (const { re, tpl, kinds } of patterns) {
       const m = key.match(re)
       if (m) {
+        const val = (i: number) => {
+          const raw = m[i] ?? ''
+          return kinds[i - 1] === '{v}' ? (lookupDict(dict, raw) ?? raw) : raw
+        }
+        if (/\{\d\}/.test(tpl)) return tpl.replace(/\{(\d)\}/g, (_, d) => val(Number(d)))
         let idx = 0
-        return tpl.replace(/\{[nv]\}/g, () => m[++idx] ?? '')
+        return tpl.replace(/\{[nv]\}/g, () => val(++idx))
       }
     }
     return undefined

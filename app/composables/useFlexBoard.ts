@@ -75,14 +75,14 @@ export function useFlexBoard() {
   const textModelOptions = opts(['Gemini 3.8', 'Sonnet 5'])
   const viewMode = ref('sheet')
   const viewModeOptions = [
-    { value: 'sheet', label: 'Sheet' },
-    { value: 'panel', label: 'Panel' },
+    { value: 'sheet', label: '시트' },
+    { value: 'panel', label: '패널' },
   ]
   const step = ref(1)
   const stepOptions = [
-    { value: '1', label: '1 Project settings' },
-    { value: '2', label: '2 Scene Settings' },
-    { value: '3', label: '3 Edit Panel' },
+    { value: '1', label: '1 프로젝트 설정' },
+    { value: '2', label: '2 장면 설정' },
+    { value: '3', label: '3 패널 편집' },
   ]
   const stepModel = computed({
     get: () => String(step.value),
@@ -92,11 +92,11 @@ export function useFlexBoard() {
   // Scene 설정 (단계 1)
   const scenes = ref([
     {
-      id: 1, name: 'Scene 1', genre: '드라마', tone: '따뜻한', panelCount: 6, shotLength: '5초', promptMode: 'auto',
+      id: 1, name: '장면 1', genre: '드라마', tone: '따뜻한', panelCount: 6, shotLength: '5초', promptMode: 'auto',
       scenario: '아침 카페. 창가에 앉은 주인공이 떠나기로 한 결심을 상대에게 말하려 한다. 상대가 문을 열고 들어온다.',
     },
     {
-      id: 2, name: 'Scene 2', genre: '드라마', tone: '서정적인', panelCount: 4, shotLength: '5초', promptMode: 'auto',
+      id: 2, name: '장면 2', genre: '드라마', tone: '서정적인', panelCount: 4, shotLength: '5초', promptMode: 'auto',
       scenario: '카페를 나온 두 사람이 골목을 천천히 걷는다. 말없이 걷다 주인공이 먼저 입을 연다.',
     },
   ])
@@ -108,8 +108,8 @@ export function useFlexBoard() {
   // 샷 길이는 1분(60초)까지 (Cha 2026-12-17). 값은 초 단위 문자열이라 parseInt 그대로 쓴다.
   const shotLengthOptions = [...opts(['3초', '5초', '10초', '15초', '30초']), { value: '60초', label: '1분' }]
   const promptModeOptions = [
-    { value: 'auto', label: '✓ Auto Refine' },
-    { value: 'instant', label: 'Instant Apply' },
+    { value: 'auto', label: '✓ 자동 다듬기' },
+    { value: 'instant', label: '바로 반영' },
   ]
   const promptModeDesc = computed(() => scene.value.promptMode === 'auto'
     ? '입력한 장면을 AI가 연출 프롬프트로 다듬어 적용해요.'
@@ -117,9 +117,9 @@ export function useFlexBoard() {
 
   // 참조 자산 (단계 2): 캐스트/배경 칩 + 등장인물·배경 추가 폼
   const refChips = ref([
-    { id: 1, text: '캐스트 · 주인공', label: '주인공', kind: '인물', type: 'Cast', img: cut1 },
-    { id: 2, text: '캐스트 · 상대', label: '상대', kind: '인물', type: 'Cast', img: cut2 },
-    { id: 3, text: '배경 · 카페', label: '카페', kind: '배경', type: 'Background', img: cut4 },
+    { id: 1, text: '캐스트 · 주인공', label: '주인공', kind: '인물', type: '캐스트', img: cut1 },
+    { id: 2, text: '캐스트 · 상대', label: '상대', kind: '인물', type: '캐스트', img: cut2 },
+    { id: 3, text: '배경 · 카페', label: '카페', kind: '배경', type: '배경', img: cut4 },
   ])
   const castForm = ref({ name: '', role: '', look: '', pose: '', face: '' })
   const bgForm = ref({ desc: '' })
@@ -270,7 +270,7 @@ export function useFlexBoard() {
         break
       case 'scene-add': {
         const id = Math.max(0, ...scenes.value.map((s) => s.id)) + 1
-        scenes.value.push({ id, name: `Scene ${id}`, genre: '드라마', tone: '따뜻한', panelCount: 6, shotLength: '5초', promptMode: 'auto', scenario: '' })
+        scenes.value.push({ id, name: `장면 ${id}`, genre: '드라마', tone: '따뜻한', panelCount: 6, shotLength: '5초', promptMode: 'auto', scenario: '' })
         activeSceneId.value = id
         markSaved()
         break
@@ -294,7 +294,7 @@ export function useFlexBoard() {
         break
       case 'cast-add': {
         const name = castForm.value.name.trim() || '새 인물'
-        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `캐스트 · ${name}`, label: name, kind: '인물', type: 'Cast', img: cut3 })
+        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `캐스트 · ${name}`, label: name, kind: '인물', type: '캐스트', img: cut3 })
         castForm.value = { name: '', role: '', look: '', pose: '', face: '' }
         toast(`등장인물 ${name}을(를) 참조에 추가했어요 (목업)`)
         markSaved()
@@ -302,7 +302,7 @@ export function useFlexBoard() {
       }
       case 'bg-add': {
         const name = bgForm.value.desc.trim() || '새 배경'
-        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `배경 · ${name}`, label: name, kind: '배경', type: 'Background', img: cut5 })
+        refChips.value.push({ id: Math.max(0, ...refChips.value.map((c) => c.id)) + 1, text: `배경 · ${name}`, label: name, kind: '배경', type: '배경', img: cut5 })
         bgForm.value = { desc: '' }
         toast(`배경 ${name}을(를) 참조에 추가했어요 (목업)`)
         markSaved()
