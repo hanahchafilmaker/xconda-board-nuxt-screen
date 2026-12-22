@@ -451,7 +451,7 @@
 }
 .service-project-area-label { font-size: var(--x-text-xs); font-weight: 700; color: var(--x-text-3); }
 .service-project-area-name { margin-top:4px; font-size: var(--x-text-base); font-weight: 800; color: var(--x-text-strong); }
-.service-project-area-empty { margin-top:14px; font-size: var(--x-text-xs); color: var(--x-text-3); }
+.service-project-area-empty { display: flex; min-height: 320px; flex-direction: column; align-items: center; justify-content: center; gap:8px; border: 1px dashed var(--x-border); border-radius: var(--x-radius-md); font-size: var(--x-text-sm); color: var(--x-text-3); }
 .service-project-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-top:14px; }
 .service-project-thumbs img {
   width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
