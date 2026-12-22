@@ -37,16 +37,16 @@ const total = computed(() => payable.value.length * (Number(amount.value) || 0))
       <div v-if="step === 'input'" class="mt-6 space-y-4 rounded-2xl border border-(--x-border) bg-(--x-card-muted) p-5">
         <label class="block">
           <span class="text-(length:--x-text-sm) font-bold text-(--x-text)">이메일 목록 (한 줄에 하나)</span>
-          <textarea v-model="emails" rows="6" class="mt-2 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) p-3 text-(length:--x-text-sm) leading-relaxed text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="이메일 목록" />
+          <XTextarea v-model="emails" rows="6" class="mt-2 w-full" aria-label="이메일 목록" />
         </label>
         <div class="grid gap-4 sm:grid-cols-2">
           <label class="block">
             <span class="text-(length:--x-text-sm) font-bold text-(--x-text)">1인당 크레딧</span>
-            <input v-model.number="amount" type="number" min="1" class="mt-2 h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" aria-label="1인당 크레딧">
+            <XInput v-model.number="amount" type="number" min="1" class="mt-2 w-full" aria-label="1인당 크레딧" />
           </label>
           <label class="block">
             <span class="text-(length:--x-text-sm) font-bold text-(--x-text)">지급 사유</span>
-            <input v-model="reason" type="text" class="mt-2 h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" placeholder="예: SIADAFF 참가 크레딧 추가 지급" aria-label="지급 사유">
+            <XInput v-model="reason" class="mt-2 w-full" placeholder="예: SIADAFF 참가 크레딧 추가 지급" aria-label="지급 사유" />
           </label>
         </div>
         <button type="button" class="flex h-11 w-full items-center justify-center rounded-xl bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" @click="step = 'preview'">미리보기</button>

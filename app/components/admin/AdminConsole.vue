@@ -251,7 +251,7 @@ const statusTone = (v: string | number) => {
         <XCard v-else-if="active === 'test'" class="p-5 admin-form">
           <label class="admin-field">
             <span class="x-label">허용 이메일 (한 줄에 하나)</span>
-            <textarea v-model="testEmails" rows="5" class="admin-textarea" />
+            <XTextarea v-model="testEmails" rows="5" />
           </label>
           <div class="admin-actions"><XButton>저장</XButton></div>
         </XCard>
@@ -413,8 +413,6 @@ const statusTone = (v: string | number) => {
 .admin-field { display: flex; flex-direction: column; gap: var(--x-space-6); }
 .admin-switch { display: flex; align-items: center; gap: var(--x-space-10); }
 .admin-actions { display: flex; gap: var(--x-space-8); flex-wrap: wrap; }
-.admin-textarea { width: 100%; padding: var(--x-space-10) var(--x-space-12); border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-md); background: var(--x-elevated); color: var(--x-text); font: inherit; font-size: var(--x-text-base); line-height: 1.6; resize: vertical; }
-.admin-textarea:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 1px; }
 .admin-drop { display: flex; flex-direction: column; align-items: center; gap: var(--x-space-8); padding: var(--x-space-32); border: 1px dashed var(--x-border-strong); border-radius: var(--x-radius-lg); background: transparent; color: var(--x-text-2); cursor: pointer; }
 .admin-drop:hover { border-color: var(--x-brand); color: var(--x-text); }
 

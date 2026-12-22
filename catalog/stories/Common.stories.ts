@@ -7,6 +7,8 @@ import XCreditBadge from '../../app/components/common/XCreditBadge.vue'
 import XDropdown from '../../app/components/common/XDropdown.vue'
 import XFooter from '../../app/components/common/XFooter.vue'
 import XInput from '../../app/components/common/XInput.vue'
+import XTextarea from '../../app/components/common/XTextarea.vue'
+import XSelect from '../../app/components/common/XSelect.vue'
 import XModal from '../../app/components/common/XModal.vue'
 import XTabs from '../../app/components/common/XTabs.vue'
 import XReferenceSlot from '../../app/components/common/XReferenceSlot.vue'
@@ -54,6 +56,23 @@ export const Inputs: Story = {
           <XChip active>선택됨</XChip><XChip>720p</XChip><XChip>16:9</XChip>
         </div>
         <p style="font-size:12px;color:var(--x-text-3);margin:0">위계 규칙: 선택 칩은 노란 채움이 아니라 테두리 강조(브랜드 테두리+밝은 글자). 노란 채움은 주요 행동(생성) 하나만.</p>
+      </div>`,
+  }),
+}
+
+export const Fields: Story = {
+  name: 'XInput · XTextarea · XSelect (글 입력칸)',
+  render: () => ({
+    components: { XInput, XTextarea, XSelect },
+    setup: () => ({ name: ref(''), email: ref('wrong'), memo: ref(''), sort: ref('recent'), opts: [{ value: 'recent', label: '최신순' }, { value: 'name', label: '이름순' }] }),
+    template: `
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:420px">
+        <XInput v-model="name" placeholder="예: 홍길동" aria-label="이름" />
+        <XInput v-model="email" type="email" invalid aria-label="이메일 (오류)" />
+        <XInput type="search" placeholder="검색" aria-label="검색"><template #icon>⌕</template></XInput>
+        <XSelect v-model="sort" :options="opts" aria-label="정렬" />
+        <XTextarea v-model="memo" rows="3" placeholder="여러 줄 입력" aria-label="메모" />
+        <p style="font-size:12px;color:var(--x-text-3);margin:0">높이 PC 36 · 좁은 화면 44. 포커스 = 노란 테두리, 오류 = 빨간 테두리. class는 여백·폭에만.</p>
       </div>`,
   }),
 }

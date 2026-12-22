@@ -458,13 +458,11 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
         </template>
 
         <label class="mb-1.5 mt-3.5 block text-(length:--x-text-xs) font-bold text-(--x-text-strong)" for="range-extend-prompt">이어질 장면을 설명해 주세요</label>
-        <textarea
+        <XTextarea
           id="range-extend-prompt"
           v-model="prompt"
-          rows="2"
-          class="w-full resize-none rounded-xl border border-(--x-border) bg-(--x-panel) p-3 text-(length:--x-text-sm) leading-6 text-(--x-text-strong) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-          placeholder="예: 불씨가 커지면서 남자가 고개를 들어 카메라를 봐요"
-        />
+          rows="2" class="w-full resize-none"
+          placeholder="예: 불씨가 커지면서 남자가 고개를 들어 카메라를 봐요" />
 
         <button
           type="button"

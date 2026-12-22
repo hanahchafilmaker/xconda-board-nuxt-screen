@@ -141,8 +141,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           <div v-if="shareOpen" class="mt-3 rounded-xl border border-(--x-border) bg-(--x-card) p-3">
             <label class="text-(length:--x-text-xs) font-bold" for="my-asset-name">내 에셋 이름</label>
             <div class="mt-1.5 flex flex-wrap gap-2">
-              <input id="my-asset-name" v-model="myAssetName" type="text" placeholder="예: 우리 주인공 시트"
-                class="h-9 min-w-[180px] flex-1 rounded-md border border-(--x-border) bg-(--x-panel) px-2.5 text-(length:--x-text-sm) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
+              <XInput id="my-asset-name" v-model="myAssetName" placeholder="예: 우리 주인공 시트" class="min-w-[180px] flex-1" />
               <button v-for="c in ['캐릭터', '배경', '소품']" :key="c" type="button" :aria-pressed="myAssetCat === c"
                 :class="[chip, myAssetCat === c ? chipOn : chipOff]" @click="myAssetCat = c">{{ c }}</button>
               <button type="button" class="flex h-9 items-center gap-2 rounded-md bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary" @click="shareMyAsset"><Share2 :size="13" aria-hidden="true" />공유하기</button>
@@ -188,8 +187,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
         <p class="text-(length:--x-text-xs) font-bold text-(--x-text-3)">1 · 밈 프롬프트</p>
         <p class="mt-1 text-(length:--x-text-sm) font-bold">{{ selected.name }}</p>
         <label class="sr-only" for="meme-prompt">프롬프트</label>
-        <textarea id="meme-prompt" v-model="prompt" rows="3"
-          class="mt-1.5 w-full resize-none rounded-md border border-(--x-border) bg-(--x-panel) px-2.5 py-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" />
+        <XTextarea id="meme-prompt" v-model="prompt" rows="3" class="mt-1.5 w-full resize-none" />
 
         <p class="mt-4 text-(length:--x-text-xs) font-bold text-(--x-text-3)">2 · 레퍼런스 넣기</p>
         <div class="mt-1.5 flex flex-wrap gap-2">

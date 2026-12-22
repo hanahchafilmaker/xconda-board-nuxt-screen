@@ -17,6 +17,8 @@ import XFooter from '../../app/components/common/XFooter.vue'
 import XHint from '../../app/components/common/XHint.vue'
 import XImageSheetTabs from '../../app/components/common/XImageSheetTabs.vue'
 import XInput from '../../app/components/common/XInput.vue'
+import XTextarea from '../../app/components/common/XTextarea.vue'
+import XSelect from '../../app/components/common/XSelect.vue'
 import XModal from '../../app/components/common/XModal.vue'
 import XTabs from '../../app/components/common/XTabs.vue'
 import XReferenceSlot from '../../app/components/common/XReferenceSlot.vue'
@@ -83,6 +85,8 @@ setup((app) => {
   app.component('XHint', XHint)
   app.component('XImageSheetTabs', XImageSheetTabs)
   app.component('XInput', XInput)
+  app.component('XTextarea', XTextarea)
+  app.component('XSelect', XSelect)
   app.component('XModal', XModal)
   app.component('XTabs', XTabs)
   app.component('XReferenceSlot', XReferenceSlot)
