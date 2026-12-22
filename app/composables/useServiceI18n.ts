@@ -20,7 +20,7 @@ export function useServiceI18n(
   const dicts: Partial<Record<Exclude<Lang, 'ko'>, Record<string, string>>> = {}
   const textOriginals = new WeakMap<Text, string>()
   const attrOriginals = new WeakMap<Element, Map<string, string>>()
-  const TRANSLATABLE_ATTRS = ['aria-label', 'placeholder', 'alt', 'title']
+  const TRANSLATABLE_ATTRS = ['aria-label', 'aria-valuetext', 'placeholder', 'alt', 'title']
   let langObserver: MutationObserver | null = null
 
   function normalizeKey(s: string): string {
