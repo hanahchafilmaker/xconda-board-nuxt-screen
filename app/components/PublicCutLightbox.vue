@@ -120,14 +120,13 @@ onBeforeUnmount(() => {
             <p class="m-0 truncate text-(length:--x-text-base) font-bold">{{ modelValue.title }}</p>
             <p v-if="modelValue.sub" class="m-0 mt-0.5 truncate text-(length:--x-text-sm) text-(--x-text-3)">{{ modelValue.sub }}</p>
           </div>
-          <button
-            type="button"
+          <XButton variant="outline"
             aria-label="닫기"
-            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-(--x-border) bg-(--x-elevated)/90 text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+            class="flex h-11 w-11 shrink-0 items-center justify-center px-0"
             @click="close"
           >
             <X :size="18" />
-          </button>
+          </XButton>
         </div>
         <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
           <ResultVideoPlayer
@@ -140,7 +139,7 @@ onBeforeUnmount(() => {
           <aside class="rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-panel) p-5" aria-label="프롬프트와 레퍼런스">
             <p class="m-0 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">프롬프트</p>
             <p class="m-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text)">{{ promptText }}</p>
-            <button type="button" class="mt-3 h-9 rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) font-bold text-(--x-text)" @click="copyPrompt">{{ copied ? '복사됨' : '프롬프트 복사' }}</button>
+            <XButton variant="outline" class="mt-3 h-9 px-3 text-(length:--x-text-sm)" @click="copyPrompt">{{ copied ? '복사됨' : '프롬프트 복사' }}</XButton>
             <p class="m-0 mt-5 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">레퍼런스</p>
             <div class="mt-2 flex flex-wrap gap-2">
               <figure v-for="r in refs" :key="r.label" class="m-0 w-30">
@@ -160,14 +159,13 @@ onBeforeUnmount(() => {
         :aria-label="`${zoomRef.label} 레퍼런스 크게 보기`"
         @click.self="zoomRef = null"
       >
-        <button
-          type="button"
+        <XButton variant="outline"
           aria-label="크게 보기 닫기"
-          class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-lg border border-(--x-border) bg-(--x-elevated)/90 text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center px-0"
           @click="zoomRef = null"
         >
           <X :size="18" />
-        </button>
+        </XButton>
         <img :src="zoomRef.img" :alt="`${zoomRef.label} ${zoomRef.role} 레퍼런스`" class="max-h-[80dvh] max-w-full rounded-(--x-radius-lg) border border-(--x-border) object-contain" @click="zoomRef = null">
         <p class="m-0 text-(length:--x-text-sm) text-(--x-text-2)"><strong class="text-(--x-text)">{{ zoomRef.label }}</strong> · 역할 {{ zoomRef.role }}</p>
       </div>

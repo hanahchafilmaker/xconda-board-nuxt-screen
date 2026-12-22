@@ -14,7 +14,7 @@ const sidebarCollapsed = ref(false)
 
 <template>
   <div class="flex" style="height:830px">
-  <button v-show="sidebarCollapsed" @click="sidebarCollapsed = false" aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-(length:--x-text-sm) text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
+  <XButton variant="outline" v-show="sidebarCollapsed" @click="sidebarCollapsed = false" aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch text-(length:--x-text-sm) px-0" title="메뉴 펼치기">»</XButton>
   <div class="min-w-0 flex-1 overflow-y-auto">
     <PricingPage device="pc" :state="state" />
   </div>

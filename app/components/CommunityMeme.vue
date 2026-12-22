@@ -144,7 +144,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
               <XInput id="my-asset-name" v-model="myAssetName" placeholder="예: 우리 주인공 시트" class="min-w-45 flex-1" />
               <button v-for="c in ['캐릭터', '배경', '소품']" :key="c" type="button" :aria-pressed="myAssetCat === c"
                 :class="[chip, myAssetCat === c ? chipOn : chipOff]" @click="myAssetCat = c">{{ c }}</button>
-              <button type="button" class="flex h-9 items-center gap-2 rounded-md bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary" @click="shareMyAsset"><Share2 :size="13" aria-hidden="true" />공유하기</button>
+              <XButton class="flex h-9 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="shareMyAsset"><Share2 :size="13" aria-hidden="true" />공유하기</XButton>
             </div>
             <p class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-text-3)">가격·판매 정책은 확정 전이라 무료로만 공유돼요. (확인 필요)</p>
           </div>
@@ -170,9 +170,9 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
                 <strong class="block truncate text-(length:--x-text-sm)">{{ a.name }}</strong>
                 <p class="mb-0 mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)"><span v-if="a.mine">내가 공유함 · </span>{{ imported.has(a.id) ? '프로젝트에 있음' : '블로킹보드·블렌더 연동' }}</p>
                 <div class="mt-2.5 flex gap-2">
-                  <button type="button" class="flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary" @click="importAsset(a)">
+                  <XButton class="flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm)" @click="importAsset(a)">
                     <FolderOpen :size="13" aria-hidden="true" />프로젝트로 가져오기
-                  </button>
+                  </XButton>
                   <button type="button" :class="[chip, chipOff]" @click="openAsset(a)">자세히</button>
                 </div>
               </div>
@@ -208,10 +208,10 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           <Play :size="15" aria-hidden="true" />영상 만들기
         </a>
         <!-- F11: 비활성 이유는 호버·포커스로 (disabled 대신 aria-disabled — 커서를 올리면 이유가 보이게) -->
-        <button v-else type="button" aria-disabled="true" title="레퍼런스를 먼저 넣어 주세요" aria-describedby="meme-make-reason"
-          class="mt-2 flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) opacity-50 x-btn-primary" @click.prevent>
+        <XButton v-else aria-disabled="true" title="레퍼런스를 먼저 넣어 주세요" aria-describedby="meme-make-reason"
+          class="mt-2 flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 text-(length:--x-text-sm) opacity-50" @click.prevent>
           <Play :size="15" aria-hidden="true" />영상 만들기
-        </button>
+        </XButton>
         <p class="mb-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">누르면 프롬프트·레퍼런스를 들고 비디오 제너레이터로 이동해요. 견적·생성은 거기서 해요.</p>
       </div>
     </div>
@@ -265,10 +265,10 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           @click="handoff(detail.item.name, detailPrompt, detail.kind === 'asset' ? '에셋 · ' + detail.item.name : reference)">
           <Play :size="15" aria-hidden="true" />영상 만들기
         </a>
-        <button v-else type="button" aria-disabled="true" title="레퍼런스를 먼저 넣어 주세요"
-          class="mt-4 flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) opacity-50 x-btn-primary" @click.prevent>
+        <XButton v-else aria-disabled="true" title="레퍼런스를 먼저 넣어 주세요"
+          class="mt-4 flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 text-(length:--x-text-sm) opacity-50" @click.prevent>
           <Play :size="15" aria-hidden="true" />레퍼런스를 먼저 넣어 주세요
-        </button>
+        </XButton>
         <p class="mb-0 mt-2 text-center text-(length:--x-text-xs) text-(--x-text-3)">비디오 제너레이터로 이동해요. 실제 생성·차감은 거기서 확인해요.</p>
       </div>
     </XModal>

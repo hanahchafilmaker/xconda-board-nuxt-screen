@@ -276,21 +276,19 @@ function onPointerCancel(e) {
       <!-- 상단 컨트롤: 배율 + 확대 초기화 + 닫기 -->
       <div class="flex h-14 shrink-0 items-center justify-end gap-2 px-3 sm:px-4">
         <span class="mr-1 text-(length:--x-text-xs) tabular-nums text-(--x-text-3)">{{ Math.round(scale * 100) }}%</span>
-        <button
-          type="button"
-          class="flex h-10 items-center gap-2 rounded-lg border border-(--x-border) bg-(--x-elevated)/90 px-3 text-(length:--x-text-sm) text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        <XButton variant="outline"
+          class="flex h-10 items-center gap-2 px-3 text-(length:--x-text-sm)"
           @click="resetZoom"
         >
           <RotateCcw :size="14" />확대 초기화
-        </button>
-        <button
-          type="button"
+        </XButton>
+        <XButton variant="outline"
           aria-label="닫기"
-          class="flex h-10 w-10 items-center justify-center rounded-lg border border-(--x-border) bg-(--x-elevated)/90 text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          class="flex h-10 w-10 items-center justify-center px-0"
           @click="close"
         >
           <X :size="17" />
-        </button>
+        </XButton>
       </div>
 
       <!-- 스테이지: 휠 줌 / 핀치 / 팬 / 스와이프. 빈 배경 클릭 시 닫힘 -->
@@ -324,26 +322,24 @@ function onPointerCancel(e) {
         </div>
 
         <template v-if="items.length > 1">
-          <button
-            type="button"
+          <XButton variant="outline"
             aria-label="이전 항목"
-            class="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-(--x-border) bg-(--x-elevated)/85 text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) sm:left-4"
+            class="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center sm:left-4 px-0"
             @click.stop="step(-1)"
             @pointerdown.stop
             @dblclick.stop
           >
             <ChevronLeft :size="20" />
-          </button>
-          <button
-            type="button"
+          </XButton>
+          <XButton variant="outline"
             aria-label="다음 항목"
-            class="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-(--x-border) bg-(--x-elevated)/85 text-(--x-text) transition hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) sm:right-4"
+            class="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center sm:right-4 px-0"
             @click.stop="step(1)"
             @pointerdown.stop
             @dblclick.stop
           >
             <ChevronRight :size="20" />
-          </button>
+          </XButton>
         </template>
       </div>
 

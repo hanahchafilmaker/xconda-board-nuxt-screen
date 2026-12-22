@@ -2,9 +2,6 @@
   "app/components/admin/AdminConsole.vue": {
     "button": 2
   },
-  "app/components/AdminScreen.vue": {
-    "button": 6
-  },
   "app/components/ApplicationScreen.vue": {
     "button": 5
   },
@@ -41,15 +38,12 @@
     "px": 2,
     "button": 8
   },
-  "app/components/CardEditScreen.vue": {
-    "button": 8
-  },
   "app/components/ClaudeLogo.vue": {
     "hex": 1
   },
   "app/components/CommunityMeme.vue": {
     "hex": 5,
-    "button": 20
+    "button": 16
   },
   "app/components/EditCommandBar.vue": {
     "button": 1
@@ -73,17 +67,10 @@
     "px": 1
   },
   "app/components/LibraryReferencePanel.vue": {
-    "button": 9
+    "button": 5
   },
   "app/components/lists/ImageToolsScreen.vue": {
-    "px": 45,
-    "button": 1
-  },
-  "app/components/lists/ProjectListScreen.vue": {
-    "button": 1
-  },
-  "app/components/lists/StudioScreen.vue": {
-    "button": 1
+    "px": 45
   },
   "app/components/McpCopyField.vue": {
     "button": 1
@@ -112,17 +99,11 @@
     "px": 1,
     "button": 1
   },
-  "app/components/PricingScreen.vue": {
-    "button": 1
-  },
   "app/components/ProjectStateScreen.vue": {
     "px": 5
   },
   "app/components/PublicCutLightbox.vue": {
-    "button": 4
-  },
-  "app/components/ReferenceLightbox.vue": {
-    "button": 4
+    "button": 1
   },
   "app/components/ResultActions.vue": {
     "button": 2
@@ -134,9 +115,6 @@
     "button": 4
   },
   "app/components/SegmentControl.vue": {
-    "button": 1
-  },
-  "app/components/SelectMenu.vue": {
     "button": 1
   },
   "app/components/shell/OperatingToolPanel.vue": {
@@ -160,17 +138,14 @@
   },
   "app/components/tools/ImageEditScreen.vue": {
     "px": 3,
-    "button": 2
+    "button": 1
   },
   "app/components/tools/ImageGenScreen.vue": {
     "px": 1,
-    "button": 6
+    "button": 1
   },
   "app/components/tools/TurnScreen.vue": {
     "px": 1
-  },
-  "app/components/tools/VideoEditScreen.vue": {
-    "button": 1
   },
   "app/components/VerifySheet.vue": {
     "button": 5
@@ -180,11 +155,11 @@
   },
   "app/components/VideoGenScreen.vue": {
     "px": 31,
-    "button": 13
+    "button": 11
   },
   "app/components/VideoRangeEditor.vue": {
     "px": 3,
-    "button": 7
+    "button": 6
   },
   "app/components/WorkspaceScreen.vue": {
     "px": 1,

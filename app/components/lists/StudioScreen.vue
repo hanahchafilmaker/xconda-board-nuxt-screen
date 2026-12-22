@@ -21,7 +21,7 @@ defineProps({
         <div class="flex items-center gap-3">
         <h1 data-tour="studio-start" class="x-h1 x-rise" style="--i:0">어떻게 시작할까요?</h1>
         <span class="flex-1" />
-        <XButton as="a" href="#screen-24" variant="outline" class="h-11 w-32.5 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton><button type="button" data-studio-tour-replay class="flex h-11 shrink-0 items-center rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) font-bold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">스튜디오 둘러보기</button>
+        <XButton as="a" href="#screen-24" variant="outline" class="h-11 w-32.5 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton><XButton variant="outline" data-studio-tour-replay class="flex h-11 shrink-0 items-center px-3 text-(length:--x-text-sm)">스튜디오 둘러보기</XButton>
         </div>
         <p style="--i:1" class="x-subtitle x-rise max-w-180">아래 네 단계를 따라가면 영상 생성까지 끝나요. 레퍼런스부터 넣고, 프롬프트를 적고, 견적을 승인하면 바로 만들어요.</p>
       </div>

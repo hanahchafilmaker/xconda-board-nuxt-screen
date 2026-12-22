@@ -94,13 +94,12 @@ function onSearchKeydown(e: KeyboardEvent) {
   <DropdownMenuRoot v-model:open="open">
     <DropdownMenuTrigger as-child :aria-label="triggerAriaLabel">
       <slot :selected="selected">
-        <button
-          type="button"
-          class="flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) text-(--x-text-strong) hover:bg-(--x-hover)"
+        <XButton variant="outline"
+          class="flex h-10 items-center justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm)"
         >
           <span>{{ selected?.label }}</span>
           <ChevronDown :size="14" class="text-(--x-text-2)" />
-        </button>
+        </XButton>
       </slot>
     </DropdownMenuTrigger>
     <DropdownMenuPortal :to="portalTo">
