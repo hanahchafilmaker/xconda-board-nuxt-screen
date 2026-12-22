@@ -129,10 +129,13 @@ import { HUB_CONTEXT_BY_SCREEN, hubItemBySlug } from '~/data/hub-content'
 import { CREDIT_BALANCE_LABEL, CREDIT_BALANCE_TEXT, ORG_CREDIT_LABEL } from '~/data/wallet'
 import { QNA_ITEMS } from '~/data/qna'
 import { STUDIO_ABSORBED, STUDIO_SCREENS, studioModeLabel as studioModeLabelFor, studioScreenLabel } from '~/data/studio'
-import { getCurrentInstance, h, render } from 'vue'
+import { getCurrentInstance, h, provide, render } from 'vue'
 import type { Component } from 'vue'
 import ServiceHeader from '~/components/shell/ServiceHeader.vue'
 import ServiceFooter from '~/components/shell/ServiceFooter.vue'
+import OperatingToolPanel from '~/components/shell/OperatingToolPanel.vue'
+import { STUDIO_CTX, type OpToolCtx, type StudioCtx } from '~/components/shell/studio-ctx'
+import { OPERATING_TOOLS } from '~/data/operating-tools'
 import type { AccountKind, ShellCtx } from '~/components/shell/types'
 import type { StudioMode, StudioScreen } from '~/data/studio'
 import { GraduationCap, MonitorSmartphone } from '@lucide/vue'
@@ -662,117 +665,6 @@ function applyScale() {
   screen.style.setProperty('zoom', '1')
 }
 
-// 프리뷰에 전용 화면이 없는 툴: 운영 레포 페이지(app/pages/studio/*.vue,
-// app/pages/seedaudio/studio.vue)의 구조(왼쪽 작업 패널·오른쪽 결과)와
-// 라벨(i18n ko_KR)을 가져와 공통 패널로 재구현한다. 계산 로직은 복사하지 않는다.
-type OpField = { label: string, kind: 'upload' | 'select' | 'text' | 'textarea' | 'chips', hint?: string, options?: string[] }
-const OPERATING_TOOLS: Record<string, { desc: string, fields: OpField[] }> = {
-  'face-swap': { desc: '원본 이미지의 얼굴을 다른 얼굴로 교체하세요. 브러시로 교체할 얼굴의 영역을 선택한 뒤, 새로운 얼굴 이미지를 업로드하면 얼굴이 교체됩니다.', fields: [
-    { label: '모델', kind: 'select' },
-    { label: '원본 이미지', kind: 'upload', hint: '교체하고자 하는 영역을 브러시로 색칠' },
-    { label: '교체할 이미지', kind: 'upload' },
-  ] },
-  'expression': { desc: '이미지 속 캐릭터의 표정을 자유롭게 변경하세요. 카메라 조건(시점, 샷, 앵글)을 활용해 이미지 속 인물의 표정을 자유롭게 변경할 수 있습니다.', fields: [
-    { label: '원본 이미지', kind: 'upload' },
-    { label: '프롬프트', kind: 'textarea' },
-    { label: '카메라 시점/ 위치 (선택 사항)', kind: 'chips' },
-    { label: '샷 크기/ 촬영 거리', kind: 'chips' },
-    { label: '카메라 앵글/ 높이', kind: 'chips' },
-  ] },
-  'cloth-swap': { desc: '교체할 의상 영역을 브러시로 선택한 뒤, 참조 의상 이미지를 업로드하면 AI가 의상을 교체합니다.', fields: [
-    { label: '원본 이미지', kind: 'upload', hint: '교체할 의상 영역을 브러시로 칠하세요.' },
-    { label: '참조 의상', kind: 'upload' },
-  ] },
-  'upscale': { desc: '저해상도 이미지를 4K 화질로 변환하세요. AI가 디테일을 높여, 더 선명하고 또렷한 결과물을 만듭니다.', fields: [
-    { label: '모델', kind: 'select' },
-    { label: '원본 이미지', kind: 'upload' },
-    { label: '보정 모델', kind: 'select' },
-    { label: '보정 기준', kind: 'select' },
-    { label: '결과물 형식', kind: 'select' },
-    { label: '얼굴 보정', kind: 'chips' },
-    { label: '변형 정도', kind: 'chips' },
-  ] },
-  'cine-grade': { desc: '참조할 영화 스틸 이미지를 업로드하면 AI가 색보정, 대비, 분위기를 당신의 사진에 즉시 적용합니다.', fields: [
-    { label: '내 사진', kind: 'upload', hint: '편집할 사진 업로드' },
-    { label: '참조할 영화 스틸', kind: 'upload', hint: '참조할 사진 업로드' },
-  ] },
-  'background-blend': { desc: '인물과 배경을 하나의 이미지로 자연스럽게 합성하여 시네마틱한 분위기를 연출합니다.', fields: [
-    { label: '인물 이미지 업로드', kind: 'upload' },
-    { label: '배경 이미지 업로드', kind: 'upload' },
-    { label: '프롬프트', kind: 'textarea' },
-  ] },
-  'auto-angle': { desc: '이미지 한 장으로 최대 34개의 카메라 앵글을 자동으로 생성하세요.', fields: [
-    { label: '원본 이미지', kind: 'upload' },
-    { label: '카메라 앵글', kind: 'chips', hint: '전체 선택 / 전체 해제' },
-  ] },
-  'spin-angle': { desc: '원을 그려 카메라 위치를 지정하고 화살표로 방향을 표시하세요. AI가 해당 시점의 이미지를 생성합니다.', fields: [
-    { label: '원본 이미지', kind: 'upload', hint: '시작하려면 이미지를 업로드하세요.' },
-    { label: '원 = 카메라 · 화살표 = 방향', kind: 'chips', options: ['원', '화살표', '지우기', '새 이미지'] },
-  ] },
-  'arw-view': { desc: '이미지를 업로드한 뒤, 화살표를 그려 원하는 시점을 지정하면 AI가 해당 시점의 장면을 생성합니다.', fields: [
-    { label: '원본 이미지', kind: 'upload', hint: '시작하려면 이미지를 업로드하세요.' },
-  ] },
-  'directors-cut': { desc: '이미지 엔진과 감독/아트 스타일을 선택한 뒤 시나리오를 작성하세요. AI가 9컷 스토리보드를 생성합니다.', fields: [
-    { label: '이미지 엔진 선택', kind: 'chips' },
-    { label: '연도', kind: 'text' },
-    { label: '장소', kind: 'text' },
-    { label: '시나리오', kind: 'textarea', hint: '시나리오 입력.' },
-    { label: '감독 스타일', kind: 'chips' },
-    { label: '아트 스타일', kind: 'chips' },
-    { label: '제품/ 모델 이미지 (선택 사항)', kind: 'upload', hint: '제품 · 모델' },
-  ] },
-  'art-director': { desc: 'AI가 얼굴, 의상, 배경의 일관성을 유지하는 9컷 시네마틱 스토리보드를 생성합니다.', fields: [
-    { label: '이미지 엔진 선택', kind: 'chips' },
-    { label: '시나리오', kind: 'textarea', hint: '시나리오 입력.' },
-    { label: '배경 이미지', kind: 'upload', hint: '배경 이미지를 업로드하면 모든 컷에서 건축 구조, 가구, 조명, 소품 배치가 동일하게 유지됩니다.' },
-    { label: '배역 이름', kind: 'text' },
-    { label: '얼굴 ID', kind: 'upload' },
-    { label: '의상 참조', kind: 'upload' },
-  ] },
-  'scene-snap': { desc: '참조 이미지를 업로드하면 AI가 이를 분석해 6개의 키프레임으로 구성된 시네마틱 스토리보드를 생성합니다.', fields: [
-    { label: '참조 이미지', kind: 'upload' },
-  ] },
-  'youtube-ref': { desc: '영상 링크를 붙여넣으면 AI가 영상의 비주얼 스타일을 분석해 9컷 시네마틱 스토리보드를 생성합니다.', fields: [
-    { label: '유튜브 주소', kind: 'text' },
-    { label: '인물 레퍼런스 (선택 사항)', kind: 'upload', hint: '신체/ 의상 · 얼굴' },
-  ] },
-  'drct-seq': { desc: '키프레임을 업로드해 캐릭터를 고정하고 시놉시스를 작성하면 AI가 하나의 이야기로 이어지는 8컷을 생성합니다.', fields: [
-    { label: '키프레임', kind: 'upload', hint: '시작하려면 키프레임을 업로드하세요.' },
-    { label: '시놉시스 (선택 사항)', kind: 'textarea', hint: '스토리, 분위기, 배경을 작성하세요.' },
-    { label: '연출 노트', kind: 'textarea', hint: '다음 장면은 시네마틱한 긴장감을 강조해 연출하세요.' },
-  ] },
-  'video-upscale': { desc: '영상의 해상도를 최대 4K까지 높입니다. 만든 영상을 고르거나 직접 올리세요.', fields: [
-    { label: '원본 영상', kind: 'upload' },
-    { label: '목표 해상도', kind: 'chips' },
-    { label: '프레임률', kind: 'select' },
-    { label: '장면', kind: 'select' },
-    { label: '비트레이트', kind: 'select' },
-    { label: '색심도', kind: 'chips' },
-  ] },
-  'lipsync': { desc: '영상과 오디오 파일을 업로드하면 AI가 음성에 맞춰 입 모양을 자동으로 동기화합니다.', fields: [
-    { label: '원본 영상', kind: 'upload' },
-    { label: '오디오', kind: 'upload' },
-  ] },
-  'bgm': { desc: '영상의 분위기에 맞는 배경음악을 만들어요. 만든 음악은 립싱크 결과와 라이브러리에서 바로 쓸 수 있어요.', fields: [
-    { label: '원본 영상 (선택 사항)', kind: 'upload', hint: '영상을 넣으면 장면 분위기를 읽어요' },
-    { label: '분위기', kind: 'chips', options: ['잔잔한', '긴장감', '밝은', '웅장한'] },
-    { label: '길이', kind: 'chips', options: ['15초', '30초', '1분'] },
-    { label: '프롬프트', kind: 'textarea', hint: '원하는 악기와 분위기를 적어 주세요' },
-  ] },
-  'seed-audio': { desc: '시드오디오 스튜디오', fields: [
-    { label: '스튜디오 설정', kind: 'select' },
-    { label: '목소리', kind: 'select' },
-    { label: '길이', kind: 'chips' },
-  ] },
-}
-const TOOL_KO_LABEL: Record<string, string> = {
-  'face-swap': '얼굴 교체', 'expression': '표정 변환', 'cloth-swap': '의상 교체',
-  'upscale': '업스케일러', 'cine-grade': '시네그레이드', 'background-blend': '이미지 블렌더',
-  'auto-angle': '자동 각도', 'spin-angle': '스핀 앵글', 'arw-view': '화살표 뷰',
-  'directors-cut': '디렉터스 컷', 'art-director': '아트 디렉터', 'scene-snap': '씬 스냅',
-  'youtube-ref': '유튜브 레퍼런스', 'drct-seq': '디렉터 시퀀스',
-  'video-upscale': '영상 업스케일러', 'lipsync': '립싱크', 'bgm': '배경음악 생성',
-}
 // 도구 진입은 소속 6화면의 모드로 연다 (다른 화면 소속이면 그 화면으로 이동).
 function openStudioTool(screen: HTMLElement, toolKey: string, label: string) {
   const modeId = toolKey === 'upscale' ? 'upscale-image' : toolKey === 'video-upscale' ? 'upscale-video' : toolKey
@@ -784,34 +676,6 @@ function openStudioTool(screen: HTMLElement, toolKey: string, label: string) {
   goTo(target, null, owner.mode.id)
 }
 
-// 결과 액션은 프로젝트로 보내기 중심 (Cha 2026-12-17): 툴로 보내는 버튼은
-// 전부 빼고, 결과가 있을 때만 프로젝트로 보내기(강조)·커뮤니티에 올리기를 보여준다.
-const RESULT_ACTIONS = ['프로젝트로 보내기', '커뮤니티에 올리기']
-function resultActionBar(screen: HTMLElement) {
-  const bar = document.createElement('div')
-  bar.className = 'service-result-actions'
-  bar.setAttribute('aria-label', '결과 액션')
-  RESULT_ACTIONS.forEach((label, i) => {
-    const b = document.createElement('button')
-    b.type = 'button'
-    b.className = 'service-result-next-btn' + (i === 0 ? ' is-primary' : '')
-    b.textContent = label
-    b.dataset.resultAction = label
-    b.addEventListener('click', (e) => {
-      e.preventDefault(); e.stopPropagation()
-      if (label === '이 레퍼런스로 다음 컷') goTo(13, null, 'general')
-      else if (label === '프로젝트로 보내기') openUiuxScreen(screen, 'project', 0)
-      else if (label === '커뮤니티에 올리기') openUiuxScreen(screen, 'share', 0)
-      else if (label === '업스케일') goTo(16, null, 'upscale-video')
-      else if (label === '수정하기') goTo(13, null, 'general')
-    })
-    bar.appendChild(b)
-  })
-  return bar
-}
-function resultActionHtml() {
-  return `<div class="service-result-actions" aria-label="결과 액션">${RESULT_ACTIONS.map((label, i) => `<button type="button" class="service-result-next-btn${i === 0 ? ' is-primary' : ''}" data-result-action="${label}">${label}</button>`).join('')}</div>`
-}
 function setUnderPanelInert(screen: HTMLElement, on: boolean) {
   // 셸 헤더는 패널 위에도 보이게 (Cha 2026-12-17): 모바일 화면은 헤더가
   // 래퍼 div 안에 있어 래퍼째 숨기면 헤더까지 사라진다 (mo9·10·27).
@@ -828,192 +692,45 @@ function setUnderPanelInert(screen: HTMLElement, on: boolean) {
   }
   ;[...screen.children].forEach((child) => apply(child as HTMLElement))
 }
+// 작업 도구 패널 (components/shell/OperatingToolPanel.vue, 입력 칸 정본 data/operating-tools.ts):
+// 도구 패널은 페이지로 (Cha 2026-12-17): 화면 위에 띄우고 아래 본문은 가린다.
+let opPanel: ShellMount | null = null
+function closeOperatingTool(screen: HTMLElement) {
+  if (!opPanel) return
+  unmountShellPart(opPanel)
+  opPanel.el.remove()
+  opPanel = null
+  setUnderPanelInert(screen, false)
+}
 function openOperatingTool(screen: HTMLElement, key: string, label: string) {
-  const spec = OPERATING_TOOLS[key]
-  if (!spec) return
-  screen.querySelector('.service-op-tool')?.remove()
-  // 작업 화면 하나로 통일 (Cha 2026-12-17): 왼쪽 레퍼런스 슬롯,
-  // 가운데 프롬프트·선택지·견적·승인, 오른쪽 결과 고정.
-  // 도구마다 다른 것은 레퍼런스 슬롯 개수·이름과 프롬프트 아래 선택지뿐이다.
-  const fieldHtml = spec.fields.map((f, i) => {
-    const control = f.kind === 'upload'
-      ? '<button type="button" class="service-op-upload">파일 올리기 · 라이브러리에서 고르기</button>'
-      : f.kind === 'textarea'
-        ? `<textarea rows="3" placeholder="${f.hint || ''}"></textarea>`
-        : f.kind === 'text'
-          ? `<input type="text" placeholder="${f.hint || ''}">`
-          : f.kind === 'chips'
-            ? `<div class="service-op-chips">${(f.options || ['기본']).map(o => `<button type="button">${o}</button>`).join('')}</div>`
-            : '<button type="button" class="service-op-select">고르기 ▾</button>'
-    return `<label class="service-op-field" data-op-index="${i}"><span>${f.label}</span>${control}${f.kind !== 'textarea' && f.kind !== 'text' && f.hint ? `<small>${f.hint}</small>` : ''}</label>`
-  })
-  const refHtml = spec.fields.map((f, i) => f.kind === 'upload' ? fieldHtml[i] : '').join('')
-  // 프롬프트가 먼저, 도구별 추가 기능(선택지)은 그 아래에만 붙는다.
-  const promptOrder = spec.fields.map((f, i) => ({ f, i })).filter(x => x.f.kind !== 'upload')
-    .sort((a, b) => (a.f.kind === 'textarea' ? 0 : 1) - (b.f.kind === 'textarea' ? 0 : 1))
-  const promptHtml = promptOrder.map(x => fieldHtml[x.i]).join('')
-  const overlay = document.createElement('div')
-  overlay.className = 'service-op-tool'
-  // 도구 패널은 페이지로 (Cha 2026-12-17): 딤 위 카드가 아니라 전체 페이지로 연다.
-  overlay.innerHTML = `
-    <div class="service-op-card" role="region" aria-label="${label}">
-      <div class="service-op-head"><button type="button" class="service-op-close" aria-label="돌아가기">← 돌아가기</button><h2>${label}</h2><span class="service-op-head-spacer"></span></div>
-      <p class="service-op-desc">${spec.desc}</p>
-      <div class="service-op-body">
-        <section class="service-op-ref" aria-label="레퍼런스">
-          <p class="service-op-col-label">레퍼런스</p>
-          ${refHtml || '<p class="service-op-col-empty">레퍼런스 없이 만들 수 있어요</p>'}
-        </section>
-        <section class="service-op-panel" aria-label="프롬프트">
-          <p class="service-op-col-label">프롬프트</p>
-          ${promptHtml || '<p class="service-op-col-empty">추가 입력 없이 생성해요</p>'}
-          <p class="service-op-quote">개인 지갑에서 차감 · 개인 라이브러리 자동 저장 · 프로젝트 연결은 선택 · 청구는 여유 구간 포함 실제 생성 길이 기준</p>
-          <button type="button" class="service-op-cta">생성하기</button>
-        </section>
-        <section class="service-op-result" aria-label="결과">
-          <p class="service-op-col-label">결과</p>
-          <p class="service-project-area-empty">아직 결과가 없습니다</p><div data-op-actions></div>
-        </section>
-      </div>
-    </div>`
-  overlay.dataset.opTool = key
-  // 스튜디오 6화면 모드 도구면 패널 안에도 모드 탭을 둔다 (화면 이동 없이 전환).
+  if (!OPERATING_TOOLS[key]) return
+  closeOperatingTool(screen)
   const owner = STUDIO_SCREENS.flatMap(d => d.modes.map(m => ({ def: d, mode: m }))).find(x => x.mode.tool === key)
-  const def = owner?.def
-  const mode = owner?.mode
-  if (def && mode) {
-    const card = overlay.querySelector('.service-op-card')
-    card?.prepend(buildStudioModeBar(screen, def, mode.id))
-  }
-  // 생성 버튼은 조용히 죽어 있으면 안 된다 (Cha 2026-12-17 "버튼 안눌러짐"):
-  // 조건이 안 맞으면 무엇이 필요한지 안내하고, 맞으면 견적 확인→생성→결과 목업이 돈다.
-  const fieldEls = [...overlay.querySelectorAll<HTMLElement>('.service-op-field')]
-  fieldEls.forEach((fieldEl) => {
-    const specField = spec.fields[Number(fieldEl.dataset.opIndex)]
-    if (!specField) return
-    fieldEl.dataset.opKind = specField.kind
-    fieldEl.dataset.opLabel = specField.label
-    const uploadBtn = fieldEl.querySelector<HTMLButtonElement>('.service-op-upload')
-    uploadBtn?.addEventListener('click', (e) => {
-      e.preventDefault(); e.stopPropagation()
-      const filled = fieldEl.dataset.filled === '1'
-      fieldEl.dataset.filled = filled ? '' : '1'
-      uploadBtn.textContent = filled ? '파일 올리기 · 라이브러리에서 고르기' : `선택됨 · ${specField.label} 샘플 파일`
-      uploadBtn.classList.toggle('service-selected', !filled)
-      fieldEl.classList.remove('service-op-missing')
-      toast(filled ? `${specField.label} 선택을 해제했어요` : `${specField.label} 파일을 골랐어요`)
-    })
-    const selectBtn = fieldEl.querySelector<HTMLButtonElement>('.service-op-select')
-    selectBtn?.addEventListener('click', (e) => {
-      e.preventDefault(); e.stopPropagation()
-      fieldEl.dataset.filled = '1'
-      selectBtn.textContent = '기본값 선택됨 ▾'
-      selectBtn.classList.add('service-selected')
-      toast(`${specField.label} 기본값을 골랐어요`)
-    })
-    fieldEl.querySelectorAll<HTMLButtonElement>('.service-op-chips button').forEach((chip) => {
-      chip.addEventListener('click', (e) => {
-        e.preventDefault(); e.stopPropagation()
-        fieldEl.querySelectorAll('.service-op-chips button').forEach(b => b.classList.remove('service-selected'))
-        chip.classList.add('service-selected')
-        fieldEl.dataset.filled = '1'
-      })
-    })
-  })
-  overlay.querySelector<HTMLButtonElement>('.service-op-cta')?.addEventListener('click', (e) => {
-    e.preventDefault(); e.stopPropagation()
-    const missing = fieldEls.filter((fieldEl) => {
-      const specField = spec.fields[Number(fieldEl.dataset.opIndex)]
-      if (!specField || /선택\s*사항/.test(specField.label)) return false
-      if (specField.kind === 'upload') return fieldEl.dataset.filled !== '1'
-      if (specField.kind === 'text' || specField.kind === 'textarea') {
-        const input = fieldEl.querySelector<HTMLInputElement | HTMLTextAreaElement>('input, textarea')
-        return !input?.value.trim()
-      }
-      return false
-    })
-    fieldEls.forEach(f => f.classList.toggle('service-op-missing', missing.includes(f)))
-    if (missing.length) {
-      const names = missing.map(f => f.dataset.opLabel).join(', ')
-      toast(`${names}부터 채워 주세요. 그래야 생성할 수 있어요`)
-      missing[0]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      return
-    }
-    openShellDialog({
+  const opCtx: OpToolCtx = {
+    toast: msg => toast(msg),
+    confirmCost: onConfirm => openShellDialog({
       title: '비용 확인',
       desc: '견적은 여유 구간을 포함한 실제 생성 길이 기준이에요. 개인 지갑에서 차감되고 개인 라이브러리에 자동 저장돼요. 프로젝트 연결은 선택이에요. 프로토타입이라 실제로 차감되지는 않아요.',
-      confirmLabel: '생성하기', danger: false, input: null,
-      onConfirm: () => {
-        const empty = overlay.querySelector<HTMLElement>('.service-project-area-empty')
-        if (empty) empty.textContent = '생성하고 있어요…'
-        generatingToast('생성하고 있어요', '생성이 완료됐어요')
-        setTimeout(() => {
-          if (empty) empty.textContent = '결과가 준비됐어요'
-          const host = overlay.querySelector('[data-op-actions]')
-          if (host && !host.children.length) host.appendChild(resultActionBar(screen))
-        }, 1500)
-      },
-    })
-  })
-  overlay.addEventListener('click', (e) => {
-    const t = e.target as HTMLElement
-    if (t.closest('.service-op-close')) {
-      overlay.remove()
-      setUnderPanelInert(screen, false)
+      confirmLabel: '생성하기', danger: false, input: null, onConfirm,
+    }),
+    generatingToast,
+    close: () => {
+      closeOperatingTool(screen)
       // 돌아가면 기본 모드(생성·일반·다듬기 첫 탭)로 주소와 탭을 되돌린다.
+      const def = owner?.def
       const base = def?.modes.find(m => m.screen || m.moScreen) || def?.modes[0]
-      if (def && mode && base && base.id !== mode.id) {
-        setStudioMode(base.id)
-        refreshStudioModeBars(screen, def, base.id)
-      }
-    }
-  })
-  screen.append(overlay)
+      if (owner && base && base.id !== owner.mode.id) setStudioMode(base.id)
+    },
+  }
+  opPanel = mountShellPart(OperatingToolPanel, { toolKey: key, label, studio: owner?.def ?? null, studioCtx, ctx: opCtx })
+  screen.append(opPanel.el)
   setUnderPanelInert(screen, true)
 }
 
-// 스튜디오 6화면 모드 탭 (Cha 2026-12-17): 이미지 다듬기·영상 다듬기(오디오 탭 포함)는 탭,
-// 영상 만들기는 프롬프트 패널 연출 선택지, 시트·보드는 모드 탭으로 화면을 바꾼다.
+// 스튜디오 모드 탭 (components/shell/StudioModeBar.vue): 탭은 화면 파일이 제자리에 두고,
+// 셸은 누른 모드로 화면을 옮기거나 같은 화면에서 작업 도구 패널을 연다.
 function studioModeLabel(mode: StudioMode): string {
   return studioModeLabelFor(mode, lang.value)
-}
-function buildStudioModeBar(screen: HTMLElement, def: StudioScreen, activeId: string | null): HTMLElement {
-  const bar = document.createElement('nav')
-  bar.className = 'service-studio-modes'
-  bar.dataset.studioScreen = def.id
-  bar.dataset.activeMode = activeId || ''
-  bar.setAttribute('aria-label', def.id === 'video' ? '연출 선택' : `${def.label || def.stage} 모드`)
-  if (def.id === 'video') {
-    const label = document.createElement('span')
-    label.className = 'service-studio-modes-label'
-    label.textContent = t('연출')
-    bar.appendChild(label)
-  }
-  def.modes.forEach((mode) => {
-    const b = document.createElement('button')
-    b.type = 'button'
-    b.className = 'service-studio-mode' + (mode.id === activeId ? ' is-on' : '')
-    b.dataset.mode = mode.id
-    b.setAttribute('aria-pressed', String(mode.id === activeId))
-    b.textContent = studioModeLabel(mode)
-    b.addEventListener('click', (e) => {
-      e.preventDefault()
-      e.stopPropagation()
-      selectStudioMode(screen, def, mode)
-    })
-    bar.appendChild(b)
-  })
-  return bar
-}
-function refreshStudioModeBars(screen: HTMLElement, def: StudioScreen, activeId: string) {
-  screen.querySelectorAll<HTMLElement>(`.service-studio-modes[data-studio-screen="${def.id}"]`).forEach((bar) => {
-    bar.dataset.activeMode = activeId
-    bar.querySelectorAll<HTMLElement>('.service-studio-mode').forEach((b) => {
-      const on = b.dataset.mode === activeId
-      b.classList.toggle('is-on', on)
-      b.setAttribute('aria-pressed', String(on))
-    })
-  })
 }
 function selectStudioMode(screen: HTMLElement, def: StudioScreen, mode: StudioMode) {
   const target = mode.screen
@@ -1021,124 +738,35 @@ function selectStudioMode(screen: HTMLElement, def: StudioScreen, mode: StudioMo
     goTo(target, null, mode.id)
     return
   }
+  setStudioMode(mode.id)
   if (mode.tool) {
-    setStudioMode(mode.id)
     screen.dataset.studioOpened = `${def.id}:${mode.id}`
     openOperatingTool(screen, mode.tool, studioModeLabel(mode))
-    refreshStudioModeBars(screen, def, mode.id)
     return
   }
-  screen.querySelector('.service-op-tool')?.remove()
-  setUnderPanelInert(screen, false)
-  setStudioMode(mode.id)
-  refreshStudioModeBars(screen, def, mode.id)
+  closeOperatingTool(screen)
 }
-function ensureStudioModes(screen: HTMLElement) {
+const studioCtx: StudioCtx = {
+  mode: studioMode,
+  lang,
+  t,
+  select: (def, mode) => {
+    const screen = stageRef.value?.querySelector<HTMLElement>('.screen')
+    if (screen) selectStudioMode(screen, def, mode)
+  },
+}
+provide(STUDIO_CTX, studioCtx)
+// 모드 딥링크·메뉴 진입: 도구 모드면 같은 화면에서 패널을 연다.
+// 한 번 연 뒤에는 닫아도 다시 열지 않는다 (돌아가기 존중).
+function openStudioToolFromRoute(screen: HTMLElement) {
+  if (opPanel && !opPanel.el.isConnected) { unmountShellPart(opPanel); opPanel = null }
   const def = studioScreenFor(device.value, screenN.value)
-  if (!def) return
   const owner = studioModeOwner(studioMode.value)
-  const byScreen = def.modes.find(m => m.screen === screenN.value)
-  const active = owner?.def.id === def.id ? owner.mode : (byScreen || def.modes[0]!)
-  const existing = screen.querySelector<HTMLElement>(`.service-studio-modes[data-studio-screen="${def.id}"]:not(.service-op-tool .service-studio-modes)`)
-  if (!existing || existing.dataset.activeMode !== active.id) {
-    existing?.remove()
-    const bar = buildStudioModeBar(screen, def, active.id)
-    if (def.id === 'video') {
-      // 연출 선택지는 프롬프트 패널 안에 둔다 (IA v0.7).
-      const promptLabel = [...screen.querySelectorAll<HTMLElement>('p, span')]
-        .find(p => ['프롬프트', '장면 설명'].includes(normalizeKey(p.textContent || '')) && !p.closest('.service-op-tool'))
-      const row = promptLabel?.parentElement
-      if (row) row.before(bar)
-      else screen.querySelector('main')?.prepend(bar)
-    } else {
-      const header = screen.querySelector<HTMLElement>('.service-common-header, header')
-      if (header?.parentElement) header.after(bar)
-      else screen.prepend(bar)
-    }
-  }
-  // 모드 딥링크·메뉴 진입: 도구 모드면 같은 화면에서 패널을 연다.
-  // 한 번 연 뒤에는 닫아도 다시 열지 않는다 (돌아가기 존중).
-  const toolMode = owner?.def.id === def.id && owner.mode.tool ? owner.mode : null
-  const openKey = toolMode ? `${def.id}:${toolMode.id}` : ''
-  if (toolMode?.tool && screen.dataset.studioOpened !== openKey
-    && !screen.querySelector(`.service-op-tool[data-op-tool="${toolMode.tool}"]`)) {
-    screen.dataset.studioOpened = openKey
-    openOperatingTool(screen, toolMode.tool, studioModeLabel(toolMode))
-  }
-}
-
-// 도구 화면 배치 (Cha 2026-12-16): 왼쪽=작업 패널, 오른쪽=결과.
-// 프로젝트 선행 선택은 필요 없다 (Cha 2026-12-17): 바로 생성 화면으로 들어가고,
-// 프로젝트 연결은 선택, 기본 저장은 개인 라이브러리 자동 저장이다.
-const TOOL_TITLE = /이미지 생성|영상 생성|오디오|립싱크|조직 결제 보류/
-function setupToolLayout(screen: HTMLElement) {
-  const title = screen.dataset.title || ''
-  if (!TOOL_TITLE.test(title)) return
-  if (screen.querySelector('.service-project-area')) return
-  // 결과(생성 기록)와 작업 패널(모델·프롬프트)이 나란히 있는 컨테이너 찾기
-  // forEach 콜백 안에서 대입하므로 TS가 null로 좁히지 않게 단언으로 선언한다
-  let layout = null as HTMLElement | null
-  let panel = null as HTMLElement | null
-  let results = null as HTMLElement | null
-  screen.querySelectorAll<HTMLElement>('div').forEach((div) => {
-    if (layout || div.children.length < 2) return
-    const kids = [...div.children] as HTMLElement[]
-    const p = kids.find(k => k.querySelector('textarea') && /프롬프트/.test(k.textContent || ''))
-    const r = kids.find(k => k !== p && /생성 기록|결과/.test(k.textContent || ''))
-    if (p && r) { layout = div; panel = p; results = r }
-  })
-  const main = screen.querySelector<HTMLElement>('main')
-  const anchor = layout || main
-  if (!anchor) return
-  if (layout && panel && results) {
-    layout.classList.add('service-tool-layout')
-    panel.classList.add('service-tool-panel')
-    results.classList.add('service-tool-results')
-    // 전 도구 3열 통일 (Cha 확정 2026-12-19): 왼쪽 레퍼런스 / 가운데
-    // 프롬프트·견적·생성 / 오른쪽 결과. 왼쪽 메뉴 사이드바 없음(헤더 이동).
-    if (!layout.querySelector('.service-tool-refcol')) {
-      const refCol = document.createElement('div')
-      refCol.className = 'service-tool-refcol'
-      const head = document.createElement('p')
-      head.className = 'service-tool-refcol-head'
-      head.textContent = '레퍼런스'
-      refCol.appendChild(head)
-      const isRefBlock = (el: HTMLElement) => {
-        if (el.querySelector('textarea, select')) return false
-        const t = (el.textContent || '').trim()
-        if (/^(모델|Seedance|Seedream|GPT Image|FLUX)/.test(t)) return false
-        return /참조 이미지|레퍼런스 입력|라이브러리에서 가져오기|@Image\d+/.test(t)
-          && !/프롬프트/.test(t.split('참조')[0]!.slice(-30))
-      }
-      ;[...panel.children].forEach((child) => {
-        const el = child as HTMLElement
-        if (isRefBlock(el)) refCol.appendChild(el)
-      })
-      // 패널 안쪽 한 단계 더: 참조 영역이 래퍼 안에 있으면 그 블록만 옮긴다
-      if (refCol.children.length === 1) {
-        panel.querySelectorAll<HTMLElement>(':scope > div > div').forEach((el) => {
-          if (isRefBlock(el) && !el.querySelector('textarea')) refCol.appendChild(el)
-        })
-      }
-      if (refCol.children.length > 1) layout.insertBefore(refCol, panel)
-    }
-    // 오른쪽은 프로젝트 영역으로 단순하게 (Cha 2026-12-16): 생성 기록 카드 목록 제거,
-    // 프로젝트 이름과 결과 썸네일만 남긴다.
-    if (!results.querySelector('.service-project-area')) {
-      // 결과 썸네일만 (로고·워터마크 제외), 영상은 포스터를 쓴다 (UX F1 2026-12-20)
-      const thumbs = [
-        ...[...results.querySelectorAll('video[poster]')].map(v => v.getAttribute('poster') || ''),
-        ...[...results.querySelectorAll('img')].map(img => img.getAttribute('src') || ''),
-      ]
-        .filter(src => src && !/xconda-logo|logo/i.test(src))
-        .filter((src, i, arr) => arr.indexOf(src) === i)
-        .slice(0, 6)
-      results.innerHTML = `
-        <div class="service-project-area">
-          ${thumbs.length ? `<div class="service-project-thumbs">${thumbs.map(src => `<img src="${src}" alt="결과 썸네일" />`).join('')}</div>${resultActionHtml()}` : '<p class="service-project-area-empty">아직 결과가 없습니다</p>'}
-        </div>`
-    }
-  }
+  if (!def || owner?.def.id !== def.id || !owner.mode.tool) return
+  const openKey = `${def.id}:${owner.mode.id}`
+  if (screen.dataset.studioOpened === openKey || opPanel?.el.dataset.opTool === owner.mode.tool) return
+  screen.dataset.studioOpened = openKey
+  openOperatingTool(screen, owner.mode.tool, studioModeLabel(owner.mode))
 }
 
 // 액션 과다 정리 (Cha 2026-12-16): 버튼이 한 컨테이너에 12개 넘게 몰린
@@ -1243,9 +871,7 @@ function enhanceScreen() {
   // 쓰지 않고 같은 셸 헤더의 축약 구성을 쓴다.
   ensureCommonHeader(screen) // 헤더·햄버거·계정 메뉴 (components/shell/ServiceHeader.vue)
   screen.querySelectorAll<HTMLAnchorElement>('a[href$="-12"]').forEach(a => { if (/이미지 도구/.test(a.textContent || '')) a.href = a.href.replace(/-12$/, '-10') })
-  setupToolLayout(screen)
-  ensureStudioModes(screen)
-  ensureDeductionLine(screen)
+  openStudioToolFromRoute(screen)
   ensureUiuxEntries(screen)
   ensureLandmarksAndTitle(screen)
   syncHeaderOffset(screen)
@@ -1496,42 +1122,6 @@ function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
   })
   screen.appendChild(el)
 }
-// 생성 전 차감·저장 위치 한 줄 (결정표 6): 생성 버튼 위에 차감 대상·
-// 프로젝트·예상 크레딧·저장 위치를 한 줄로 보여 준다.
-function ensureDeductionLine(screen: HTMLElement) {
-  // 도구 패널 안에는 같은 안내(.service-op-quote)가 이미 있어 중복으로 넣지 않는다.
-  screen.querySelectorAll('.service-op-tool .service-deduction-line').forEach(el => el.remove())
-  if (screen.querySelector('.service-deduction-line')) return
-  if ([18, 19, 22, 31, 32, 33, 47].includes(screenN.value)) return // 프로젝트(18·19·31~33)의 '생성 기록' 탭에 붙으면 탭이 눌린다. 47 어드민은 '생성 오류 알림' 메뉴가 생성 버튼으로 오인된다
-  const btn = [...screen.querySelectorAll<HTMLElement>('a, button')]
-    .find(el => !el.closest('.x-scrim, .service-op-tool') && el.getAttribute('role') !== 'tab' && /^(생성|영상 만들기|장면 만들기)/.test(normalizeKey(el.textContent || '')))
-  if (!btn || !btn.parentElement) return
-  const credit = normalizeKey(btn.textContent || '').match(/✦\s*([\d,]+)/)?.[1]
-  const line = document.createElement('p')
-  line.className = 'service-deduction-line'
-  // 설명은 호버로 (Cha 2026-12-20): 화면에는 짧은 한 줄만, 세부는 (i) 말풍선.
-  const video = /영상|장면/.test(normalizeKey(btn.textContent || ''))
-  const detail = `개인 지갑에서 차감 · 개인 라이브러리 자동 저장 · 프로젝트 미연결${video ? ' · 청구는 여유 구간 포함 실제 생성 길이 기준' : ''} · 실패하면 자동 복구`
-  line.textContent = '개인 지갑 차감'
-  const hint = document.createElement('span')
-  hint.className = 'x-hint'
-  hint.dataset.side = 'top'
-  // 버튼은 DOM API로 만든다: 라벨이 생성 시점부터 붙고, 문자열 속 <button>을
-  // lint(아이콘 버튼 aria-label 검사)가 오탐하지 않는다.
-  const hintBtn = document.createElement('button')
-  hintBtn.type = 'button'
-  hintBtn.className = 'x-hint-btn'
-  hintBtn.setAttribute('aria-label', detail)
-  hintBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
-  const hintTip = document.createElement('span')
-  hintTip.className = 'x-hint-tip'
-  hintTip.setAttribute('role', 'tooltip')
-  hintTip.textContent = detail
-  hint.append(hintBtn, hintTip)
-  line.appendChild(hint)
-  btn.parentElement.insertBefore(line, btn)
-}
-
 // 사이드바 제거 (Cha 2026-12-16): 내비게이션 사이드바·태블릿 가로 스트립을
 // 화면에서 없앤다. 블로킹보드 내부 패널(aside지만 화면 링크 없음)은 건드리지 않는다.
 

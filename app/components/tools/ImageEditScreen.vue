@@ -78,6 +78,7 @@ const pcAiTools = computed(() => [
         
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
+      <DeductionLine />
       <XButton as="a" href="#screen-35" class="h-12 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">생성 · 1장 크레딧 확인 중</XButton>
       <div class="flex w-full shrink-0 flex-col gap-2"><span class="w-full text-left text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><Bell :size="14" aria-hidden="true" class="shrink-0 mr-1" />끝나면 알림</span></div>
       <ResultShareBar />

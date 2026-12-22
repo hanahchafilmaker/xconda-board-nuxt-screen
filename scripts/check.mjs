@@ -213,13 +213,13 @@ notes.push(`@click 총 ${clickTotal}개 (예산 ${CLICK_CAPS.total}개, 화면�
 // 시간차 재실행(setTimeout으로 enhanceScreen 다시 부르기)은 0개를 유지한다.
 const SHELL_FILE = join(root, 'app/pages/service.vue')
 const SHELL_BUDGET = {
-  'document.createElement': { re: /document\.createElement\(/g, max: 32 },
-  innerHTML: { re: /\.innerHTML/g, max: 7 },
-  '.remove()': { re: /\.remove\(\)/g, max: 17 },
+  'document.createElement': { re: /document\.createElement\(/g, max: 20 },
+  innerHTML: { re: /\.innerHTML/g, max: 4 },
+  '.remove()': { re: /\.remove\(\)/g, max: 13 },
   '.style.': { re: /\.style\./g, max: 34 },
-  querySelector: { re: /querySelector/g, max: 128 },
+  querySelector: { re: /querySelector/g, max: 96 },
   '시간차 재실행': { re: /setTimeout\(\s*\(\)\s*=>\s*enhanceScreen/g, max: 0 },
-  줄: { lines: true, max: 2652 },
+  줄: { lines: true, max: 2242 },
 }
 if (existsSync(SHELL_FILE)) {
   const shellText = readFileSync(SHELL_FILE, 'utf8')

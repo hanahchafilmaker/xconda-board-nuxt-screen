@@ -14,6 +14,7 @@ import XChip from '../../app/components/common/XChip.vue'
 import XCreditBadge from '../../app/components/common/XCreditBadge.vue'
 import XDropdown from '../../app/components/common/XDropdown.vue'
 import XFooter from '../../app/components/common/XFooter.vue'
+import XHint from '../../app/components/common/XHint.vue'
 import XImageSheetTabs from '../../app/components/common/XImageSheetTabs.vue'
 import XInput from '../../app/components/common/XInput.vue'
 import XModal from '../../app/components/common/XModal.vue'
@@ -37,6 +38,10 @@ import { ref } from 'vue'
 import AssetLibrary from '../../app/components/AssetLibrary.vue'
 import ApplicationScreen from '../../app/components/ApplicationScreen.vue'
 import ResultShareBar from '../../app/components/ResultShareBar.vue'
+import ResultActions from '../../app/components/ResultActions.vue'
+import ProjectResultArea from '../../app/components/ProjectResultArea.vue'
+import DeductionLine from '../../app/components/DeductionLine.vue'
+import ShellStudioModeBar from '../../app/components/shell/StudioModeBar.vue'
 import EditCommandBar from '../../app/components/EditCommandBar.vue'
 import LibraryReferencePanel from '../../app/components/LibraryReferencePanel.vue'
 import MicButton from '../../app/components/MicButton.vue'
@@ -74,6 +79,7 @@ setup((app) => {
   app.component('XCreditBadge', XCreditBadge)
   app.component('XDropdown', XDropdown)
   app.component('XFooter', XFooter)
+  app.component('XHint', XHint)
   app.component('XImageSheetTabs', XImageSheetTabs)
   app.component('XInput', XInput)
   app.component('XModal', XModal)
@@ -93,6 +99,10 @@ setup((app) => {
   app.component('AssetLibrary', AssetLibrary)
   app.component('ApplicationScreen', ApplicationScreen)
   app.component('ResultShareBar', ResultShareBar)
+  app.component('ResultActions', ResultActions)
+  app.component('ProjectResultArea', ProjectResultArea)
+  app.component('DeductionLine', DeductionLine)
+  app.component('ShellStudioModeBar', ShellStudioModeBar)
   app.component('EditCommandBar', EditCommandBar)
   app.component('LibraryReferencePanel', LibraryReferencePanel)
   app.component('MicButton', MicButton)

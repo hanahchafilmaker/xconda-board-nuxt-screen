@@ -28,6 +28,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
 <template>
   
 <section id="screen-41" class="screen flex flex-col" data-title="41 PC · Flex Board" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)" @click="onFlexClick" @keyup="onFlexKey">
+  <ShellStudioModeBar studio="board" current="flex" />
   <div class="flex min-h-0 flex-1">
 
     <main class="flex min-w-0 flex-1 flex-col">
