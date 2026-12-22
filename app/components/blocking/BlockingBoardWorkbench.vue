@@ -10,6 +10,7 @@ import { toast } from 'vue-sonner'
 import BbExportPanel from './BbExportPanel.vue'
 import BbSidePanel from './BbSidePanel.vue'
 import BbStage from './BbStage.vue'
+import { FLEX_SAMPLE_CUTS, useFlexBlockingArrive, useFlexBlockingLink, useFlexBlockingProjectLink } from '~/composables/useFlexBlockingLink'
 
 const props = defineProps({ device: { type: String, default: 'pc' } })
 const isMo = computed(() => props.device === 'mo')
@@ -17,9 +18,16 @@ const isTa = computed(() => props.device === 'ta')
 const ctl = computed(() => (isMo.value ? 'h-11' : 'h-8'))
 const flexHref = computed(() => (props.device === 'ta' ? '#screen-ta-41' : props.device === 'mo' ? '#mo-41' : '#screen-41'))
 const videoHref = computed(() => (props.device === 'ta' ? '#screen-ta-13' : props.device === 'mo' ? '#mo-13' : '#screen-13'))
+// Flex Board 연결 (UI1219-P0-01): 연결된 프로젝트면 무대 위에 컷 목록 띠 + 다시 반영·카메라 반영
+const flexLink = useFlexBlockingProjectLink()
+const bbLink = useFlexBlockingLink()
+const flexArrive = useFlexBlockingArrive()
+const flexCuts = computed(() => (flexLink.value?.cuts?.length ? flexLink.value.cuts : FLEX_SAMPLE_CUTS))
+const flexTotal = computed(() => flexCuts.value.reduce((t, c) => t + c.sec, 0))
 
 const s = reactive({
-  viewState: 'list', // list(프로젝트) | start(공간/프롬프트) | workbench(무대) — Cha 2026-12-16 뎁스
+  viewState: 'list',
+  reapplyOpen: false, // Flex 다시 반영 확인 창 // list(프로젝트) | start(공간/프롬프트) | workbench(무대) — Cha 2026-12-16 뎁스
   exportOpen: false, // 내보내기 서랍 (별도 화면 아님)
   historyOpen: false,
   historyIdx: 3,
@@ -88,12 +96,15 @@ const s = reactive({
   // 프로젝트 목록
   query: '',
   projects: [
+    { id: 5, title: '카페 장면', parts: 1, updated: '2026-12-22 10:05', flex: true },
     { id: 1, title: '0과 사무실 — 아침', parts: 1, updated: '2026-12-13 16:20' },
     { id: 2, title: '새 공간', parts: 1, updated: '2026-12-13 14:19' },
     { id: 3, title: '새 공간', parts: 1, updated: '2026-10-30 15:53' },
     { id: 4, title: '새 공간', parts: 15, updated: '2026-10-28 13:41' },
   ],
 })
+// Flex Board에서 보내기로 들어오면 프로젝트 목록을 건너뛰고 같은 무대로 바로 연다
+if (flexArrive.value && flexLink.value) { s.viewState = 'workbench'; s.step = 3; s.projectName = '카페 장면'; flexArrive.value = false }
 const filteredProjects = computed(() =>
   s.projects.filter((p) => p.title.includes(s.query.trim())),
 )
@@ -240,12 +251,17 @@ function runAction(a, v, el, e) {
   }
   else if (a === 'project-open') {
     const p = s.projects.find((x) => x.id === Number(v))
+    if (p?.flex && !flexLink.value) flexLink.value = { flexProjectId: 'flex-cafe-scene', blockingProjectId: 'blocking-cafe-scene', linkedAt: new Date().toISOString() }
     if (p) { s.projectName = p.title; s.viewState = 'workbench'; s.step = 3; s.exportOpen = false; toast.success(`'${p.title}' 무대로 바로 들어왔어요`) }
   }
   else if (a === 'project-delete') {
     s.projects = s.projects.filter((x) => x.id !== Number(v))
     toast.success('프로젝트를 삭제했어요')
   }
+  else if (a === 'flex-cut') s.selectedCut = Number(v)
+  else if (a === 'flex-reapply') s.reapplyOpen = true
+  else if (a === 'flex-reapply-confirm') { s.reapplyOpen = false; toast.success('컷 시간과 카메라 정보를 갱신했어요. 짜 둔 동선은 그대로예요') }
+  else if (a === 'flex-camera') { bbLink.value.confirmed = true; toast.success(`Flex Board 컷 ${flexCuts.value.length}개에 카메라를 반영했어요`) }
   else if (a === 'project-new') { s.viewState = 'start'; s.createStep = 0; s.step = 2 }
   else if (a === 'create-step') s.createStep = Number(v)
   else if (a === 'space-card') {
@@ -349,7 +365,7 @@ function onFocusout(e) {
 
         <div v-if="filteredProjects.length" class="mt-4 grid gap-3" :class="isMo ? 'grid-cols-1' : isTa ? 'grid-cols-2' : 'grid-cols-3'">
           <article v-for="p in filteredProjects" :key="p.id" class="flex min-h-[132px] flex-col rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5">
-            <button type="button" class="truncate text-left text-(length:--x-text-base) font-bold text-(--x-text) hover:text-(--x-brand)" data-act="project-open" :data-val="p.id">{{ p.title }}</button>
+            <div class="flex min-w-0 items-center gap-2"><button type="button" class="min-w-0 truncate text-left text-(length:--x-text-base) font-bold text-(--x-text) hover:text-(--x-brand)" data-act="project-open" :data-val="p.id">{{ p.title }}</button><XChip v-if="p.flex" active class="shrink-0 px-2 py-0.5 text-(length:--x-text-xs) font-bold" title="Flex Board 프로젝트와 1:1로 연결돼 있어요">Flex Board</XChip></div>
             <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ p.parts }}파트&nbsp;&nbsp;수정 {{ p.updated }}</p>
             <div class="mt-auto flex gap-2 pt-3">
               <button type="button" class="flex-1 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" :class="ctl" data-act="project-open" :data-val="p.id">열기</button>
@@ -529,6 +545,14 @@ function onFocusout(e) {
 
     <!-- ===== view: workbench (작업공간 — 실제 화면 기준: 무대 전체, 레일·패널 없음) ===== -->
     <template v-else>
+      <section v-if="flexLink" class="flex shrink-0 flex-wrap items-center gap-2 border-b border-(--x-border) bg-(--x-card-muted) px-4 py-2" aria-label="Flex Board 연결" data-flex-strip>
+        <XChip active class="shrink-0 px-2 py-0.5 text-(length:--x-text-xs) font-bold" :title="`Flex Board 프로젝트와 연결됐어요 · ${flexCuts.length}컷 · ${flexTotal.toFixed(1)}초`">Flex Board 연결</XChip>
+        <div class="flex min-w-[200px] flex-1 gap-1" role="listbox" aria-label="Flex Board 컷 목록">
+          <button v-for="(c, i) in flexCuts" :key="c.id" type="button" role="option" :aria-selected="s.selectedCut === i + 1" :title="`CUT ${i + 1} · ${c.sec.toFixed(1)}초`" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-sm border px-1 text-(length:--x-text-xs) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ flexGrow: c.sec }" :class="[ctl, s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card) text-(--x-text-3) hover:text-(--x-text)']" data-act="flex-cut" :data-val="i + 1">CUT {{ i + 1 }}</button>
+        </div>
+        <button type="button" title="Flex Board에서 바뀐 컷 시간과 카메라 정보만 가져와요. 짜 둔 동선은 그대로예요" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="flex-reapply">플렉스 내용 다시 반영</button>
+        <button type="button" title="무대에서 정한 카메라를 Flex Board 컷에 넣어요" class="shrink-0 whitespace-nowrap rounded-md bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" :class="ctl" data-act="flex-camera">플렉스에 카메라 반영</button>
+      </section>
       <main class="relative flex min-h-0 flex-1 flex-col" aria-label="무대" @pointerdown="onStagePointerDown" @pointerup="onStagePointerUp" @pointerleave="onStagePointerUp">
         <BbStage :device="device" :s="s" />
       </main>
@@ -581,6 +605,13 @@ function onFocusout(e) {
     </div>
 
     <!-- 도움말 / 단축키 안내 -->
+    <XModal v-if="s.reapplyOpen" class="z-50" size="sm" role="alertdialog" title="플렉스 내용을 다시 반영할까요?" @close="s.reapplyOpen = false">
+      <p class="m-0 text-(length:--x-text-sm) text-(--x-text-3)">컷 시간·카메라 정보만 갱신하고, 짜 둔 동선은 그대로 둬요.</p>
+      <div class="mt-4 flex justify-end gap-2">
+        <XButton variant="outline" class="h-10 whitespace-nowrap" @click="s.reapplyOpen = false">취소</XButton>
+        <XButton class="h-10 whitespace-nowrap font-bold" data-act="flex-reapply-confirm">다시 반영</XButton>
+      </div>
+    </XModal>
     <XModal v-if="s.helpOpen" class="z-50" title="도움말 · 단축키 안내" @close="s.helpOpen = false">
       <p class="m-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">① 탑뷰에서 공간을 잡고 ② 프롬프트로 장면을 만들고 ③ PLAN에서 동선·카메라를 다듬은 뒤 ④ 사이드 패널에서 검사하고 ⑤ 내보내기로 영문 프롬프트와 무빙 영상을 받아 가세요.</p>
       <table class="mt-4 w-full border-collapse text-left text-(length:--x-text-sm)">

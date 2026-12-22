@@ -110,7 +110,11 @@ export interface FlexBlockingProjectLink {
   flexProjectId: string
   blockingProjectId: string
   linkedAt: string
+  /** 보낼 때의 컷 목록 — Blocking 위쪽 연결 띠(UI1219-P0-01)에 그린다 */
+  cuts?: { id: number, sec: number }[]
 }
+/** 연결 띠 기본 컷 목록 (Blocking 목록의 Flex 연결 견본 프로젝트용) */
+export const FLEX_SAMPLE_CUTS = [3, 2.5, 3.5, 2, 2.5, 3].map((sec, i) => ({ id: i + 1, sec }))
 const PROJECT_LINK_KEY = 'xconda-flex-blocking-project-link'
 
 export function useFlexBlockingProjectLink() {
@@ -123,6 +127,11 @@ export function useFlexBlockingProjectLink() {
     }
     return null
   })
+}
+
+/** Flex(41)에서 보내기를 눌러 Blocking(42)으로 막 넘어왔는지 — 무대를 바로 연다 */
+export function useFlexBlockingArrive() {
+  return useState<boolean>('flex-blocking-arrive', () => false)
 }
 
 export function saveFlexBlockingProjectLink(link: FlexBlockingProjectLink | null) {

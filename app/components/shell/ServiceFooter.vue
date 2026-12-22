@@ -8,6 +8,13 @@ import { FOOTER_COLUMNS, FOOTER_COMPANY_LINES, shellHref } from '~/data/nav'
 const props = defineProps<{ device: string, t: (ko: string) => string }>()
 const prefix = props.device === 'mo' ? '#mo-' : props.device === 'ta' ? '#screen-ta-' : '#screen-'
 const isExternal = (href: string) => href.startsWith('http')
+// 사이트 안 페이지(오픈소스 고지)는 지금 언어를 이어 간다
+const route = useRoute()
+const linkHref = (link: Parameters<typeof shellHref>[0]) => {
+  const href = shellHref(link, prefix)
+  const lang = route.query.lang
+  return href.startsWith('/') && typeof lang === 'string' && lang !== 'ko' ? `${href}?lang=${lang}` : href
+}
 </script>
 
 <template>
@@ -25,7 +32,7 @@ const isExternal = (href: string) => href.startsWith('http')
           <a
             v-for="link in col.links"
             :key="link.label"
-            :href="shellHref(link, prefix)"
+            :href="linkHref(link)"
             :target="isExternal(shellHref(link, prefix)) ? '_blank' : undefined"
             :rel="isExternal(shellHref(link, prefix)) ? 'noopener' : undefined"
           >{{ t(link.label) }}</a>
