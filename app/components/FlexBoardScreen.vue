@@ -127,9 +127,9 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">패널 수</span>
                 <span class="flex items-center gap-2"><button type="button" data-act="panel-minus" aria-label="패널 수 줄이기" class="flex h-8 w-8 items-center justify-center rounded-md border border-(--x-border) bg-(--x-chip) disabled:opacity-40" :disabled="scene.panelCount <= 1">−</button><strong class="min-w-[20px] text-center">{{ scene.panelCount }}</strong><button type="button" data-act="panel-plus" aria-label="패널 수 늘리기" class="flex h-8 w-8 items-center justify-center rounded-md border border-(--x-border) bg-(--x-chip) disabled:opacity-40" :disabled="scene.panelCount >= 36">+</button></span>
               </div>
-              <div class="mt-4 flex items-center justify-between gap-2">
-                <span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">샷 길이</span>
-                <SegmentControl v-model="scene.shotLength" aria-label="샷 길이" variant="chips" :options="shotLengthOptions" />
+              <div class="mt-4 flex items-center gap-6">
+                <span class="shrink-0 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">샷 길이</span>
+                <ShotLengthSlider v-model="scene.shotLength" :options="shotLengthOptions" />
               </div>
               <button type="button" data-act="save-project" title="저장하면 장면 설정에서 캐스트, 배경, 샷 길이를 이어서 정할 수 있어요" class="mt-3 h-11 w-full rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">프로젝트 저장</button>
             </template>
@@ -137,16 +137,19 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <div class="mt-4 flex items-center justify-between gap-2"><h3 class="m-0 text-(length:--x-text-base) font-bold">참조 에셋</h3><button type="button" data-act="add-reference" class="h-9 shrink-0 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(--x-text) hover:border-(--x-brand) px-3 text-(length:--x-text-sm) font-bold">+ 참조 추가</button></div>
               <div class="mt-3">
                 <div class="flex items-center justify-between gap-2"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">캐스트 + 배경</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ refChips.length }}개 참조</span></div>
-                <div class="mt-2 flex gap-2 overflow-x-auto pb-1" role="list" aria-label="캐스트와 배경 참조">
-                  <button v-for="(chip, i) in refChips" :key="chip.id" v-bind="refReorder.bind(chip, i)" type="button" data-act="ref-open" :data-arg="i" style="--ref-radius:12px" :aria-label="`${chip.text}, @Image${i + 1}, 전체 ${refChips.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="w-[132px] shrink-0 overflow-hidden rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-left transition hover:border-(--x-border-strong) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
-                    <img :src="chip.img" :alt="chip.text" class="block h-[72px] w-full object-cover" loading="lazy">
-                    <span class="block p-2">
-                      <span class="flex items-center gap-1"><XChip active class="px-1.5 py-px text-(length:--x-text-xs) font-bold">@Image{{ i + 1 }}</XChip><XChip class="px-1.5 py-px text-(length:--x-text-xs) font-semibold text-(--x-text-2)">{{ chip.type }}</XChip><span data-ref-handle aria-hidden="true" class="ref-chip-handle ml-auto flex items-center text-(--x-text-dim)"><GripVertical :size="12" /></span></span>
-                      <span class="mt-1 block truncate text-(length:--x-text-xs) font-semibold text-(--x-text)">{{ chip.label }}</span>
+                <div class="mt-2 flex gap-2 overflow-x-auto pb-1" role="list" aria-label="캐스트와 배경 참조" title="끌어서 순서 바꾸기 · 프롬프트에서는 @Image1부터 이 순서로 불러요">
+                  <button v-for="(chip, i) in refChips" :key="chip.id" v-bind="refReorder.bind(chip, i)" type="button" data-act="ref-open" :data-arg="i" style="--ref-radius:12px" :aria-label="`${chip.text}, @Image${i + 1}, 전체 ${refChips.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="w-[148px] shrink-0 overflow-hidden rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-left transition hover:border-(--x-border-strong) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
+                    <span class="relative block">
+                      <img :src="chip.img" :alt="chip.text" class="block aspect-[16/10] w-full object-cover" loading="lazy">
+                      <span class="absolute left-1.5 top-1.5 rounded-full bg-(--x-brand) px-2 py-0.5 text-(length:--x-text-xs) font-bold leading-none text-(--x-on-brand)">@Image{{ i + 1 }}</span>
+                      <span data-ref-handle aria-hidden="true" class="ref-chip-handle absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-black)/55 text-(--x-white)"><GripVertical :size="13" /></span>
+                    </span>
+                    <span class="flex items-baseline gap-1.5 px-2.5 py-2">
+                      <span class="min-w-0 truncate text-(length:--x-text-sm) font-semibold text-(--x-text)">{{ chip.label }}</span>
+                      <span class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">{{ chip.type }}</span>
                     </span>
                   </button>
                 </div>
-                <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">끌어서 순서 바꾸기 · 프롬프트에서는 @Image1부터 이 순서로 불러요</p>
                 <span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span>
               </div>
               <LibraryReferencePanel target="flex" compact empty-slots :accept="['image','character','background','video','audio']" :limit="12" class="mt-3" />
@@ -170,7 +173,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
             
               <div class="sticky bottom-0 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-3" aria-label="장면 생성 설정">
                 <span class="flex items-center gap-2"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">패널 수</span><button type="button" data-act="panel-minus" aria-label="패널 수 줄이기" class="flex h-8 w-8 items-center justify-center rounded-md border border-(--x-border) bg-(--x-chip) disabled:opacity-40" :disabled="scene.panelCount <= 1">−</button><strong class="min-w-[20px] text-center text-(length:--x-text-sm)">{{ scene.panelCount }}</strong><button type="button" data-act="panel-plus" aria-label="패널 수 늘리기" class="flex h-8 w-8 items-center justify-center rounded-md border border-(--x-border) bg-(--x-chip) disabled:opacity-40" :disabled="scene.panelCount >= 36">+</button></span>
-                <span class="flex items-center gap-2"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">샷 길이</span><SegmentControl v-model="scene.shotLength" aria-label="샷 길이" variant="chips" :options="shotLengthOptions" /></span>
+                <span class="flex min-w-[300px] flex-1 items-center gap-3"><span class="shrink-0 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">샷 길이</span><ShotLengthSlider v-model="scene.shotLength" :options="shotLengthOptions" /></span>
                 <span class="flex flex-wrap items-center gap-2" aria-label="AI 연출">
                   <XButton variant="outline" data-act="direction-draft" title="시나리오를 읽고 컷별 연출안 초안을 만들어요" class="h-11 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)"><WandSparkles :size="14" aria-hidden="true" />연출안 만들기</XButton>
                   <XButton variant="outline" data-act="mood-image" title="톤과 무드에 맞는 분위기 그림을 먼저 만들어요" class="h-11 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)"><ImageIcon :size="14" aria-hidden="true" />분위기 그림</XButton>
