@@ -72,8 +72,7 @@ function generate() {
 <template>
   <div class="service-op-tool" :data-op-tool="toolKey">
     <div class="service-op-card" role="region" :aria-label="label">
-      <StudioModeBar v-if="studio" :studio="studio.id" />
-      <div class="service-op-head"><button type="button" class="service-op-close" aria-label="돌아가기" @click.prevent.stop="ctx.close()">← 돌아가기</button><h2>{{ label }}</h2><span class="service-op-head-spacer" /></div>
+      <div class="service-op-head"><button v-if="!studio" type="button" class="service-op-close" aria-label="돌아가기" @click.prevent.stop="ctx.close()">← 돌아가기</button><h2>{{ label }}</h2><span class="service-op-head-spacer" /></div>
       <p class="service-op-desc">{{ spec.desc }}</p>
       <div class="service-op-body">
         <section class="service-op-ref" aria-label="레퍼런스">
@@ -84,6 +83,7 @@ function generate() {
           <p v-else class="service-op-col-empty">레퍼런스 없이 만들 수 있어요</p>
         </section>
         <section class="service-op-panel" aria-label="프롬프트">
+          <StudioModeBar v-if="studio" :studio="studio.id" />
           <p class="service-op-col-label">프롬프트</p>
           <template v-if="promptFields.length">
             <label v-for="f in promptFields" :key="f.index" :ref="el => el && fieldEls.set(f.index, el as HTMLElement)" class="service-op-field" :class="{ 'service-op-missing': f.missing }"><span>{{ f.field.label }}</span>
