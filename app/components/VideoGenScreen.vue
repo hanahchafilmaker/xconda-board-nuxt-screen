@@ -581,25 +581,20 @@ watch(videoModel, (id, prevId) => {
       <ResultShareBar v-if="state === 'completed'" />
     </main>
   </div>
-<template v-if="state === 'delete-confirm'"><XModal v-show="showDelete" class="z-10" @close="showDelete = false">
-    <XCard role="dialog" aria-modal="true" aria-label="이 영상을 삭제할까요?" class="x-modal w-[420px] gap-4 p-5">
-      <CardHeader class="gap-1 px-0">
-        <CardTitle class="text-(length:--x-text-xl) text-(--x-text)">이 영상을 삭제할까요?</CardTitle>
-        <CardDescription class="text-(length:--x-text-sm) text-(--x-text-3)">선택한 영상이 생성 기록에서 삭제돼요.</CardDescription>
-      </CardHeader>
-      <CardContent class="flex h-[72px] items-center gap-3 px-0">
-        <!-- Figma 삭제 대상 미리보기 88×50 자리 (썸네일 에셋 없음) -->
-        <div class="h-[50px] w-[88px] shrink-0 rounded-lg border border-(--x-border) bg-(--x-card)"></div>
-        <div>
-          <p class="text-(length:--x-text-sm) text-(--x-text)">G1 파트1 4차 — 잘못 탄 가족</p>
-          <p class="mt-1 text-(length:--x-text-sm) text-(--x-text-3)">1080p 최종 · 8초 · 16:9</p>
-        </div>
-      </CardContent>
-      <CardFooter class="justify-end gap-2 px-0">
+<template v-if="state === 'delete-confirm'"><XModal v-show="showDelete" class="z-10" size="sm" role="alertdialog" title="이 영상을 삭제할까요?" @close="showDelete = false">
+    <p class="text-(length:--x-text-sm) text-(--x-text-3)">선택한 영상이 생성 기록에서 삭제돼요.</p>
+    <div class="mt-4 flex h-[72px] items-center gap-3">
+      <!-- Figma 삭제 대상 미리보기 88×50 자리 (썸네일 에셋 없음) -->
+      <div class="h-[50px] w-[88px] shrink-0 rounded-lg border border-(--x-border) bg-(--x-card)"></div>
+      <div>
+        <p class="text-(length:--x-text-sm) text-(--x-text)">G1 파트1 4차 — 잘못 탄 가족</p>
+        <p class="mt-1 text-(length:--x-text-sm) text-(--x-text-3)">1080p 최종 · 8초 · 16:9</p>
+      </div>
+    </div>
+      <div class="mt-4 flex justify-end gap-2">
         <XButton variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap" @click="showDelete = false">취소</XButton>
         <XButton as="a" href="#screen-40" variant="destructive" class="h-10 whitespace-nowrap" @click="showDelete = false">영상 삭제</XButton>
-      </CardFooter>
-    </XCard>
+      </div>
   </XModal></template>
   </template>
 

@@ -4,7 +4,7 @@
      실제 생성·결제·공유 전송은 목업. 에셋 가격·판매 정책 미확정이라 금액 없이 무료/유료 구분만 표시. -->
 <script setup>
 import { ref, computed } from 'vue'
-import { Play, Share2, Upload, FolderOpen, User, Home, Package, Plus, Check, Box, Download, RotateCcw, X, Copy } from '@lucide/vue'
+import { Play, Share2, Upload, FolderOpen, User, Home, Package, Plus, Check, Box, Download, RotateCcw, Copy } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import poster from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 
@@ -222,7 +222,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
     </div>
 
     <!-- 밈 프롬프트/에셋 상세 모달 -->
-    <XModal v-if="detail" :label="detail.item.name + ' 상세'" :sheet="mo" class="community-detail-modal" @close="detail = null">
+    <XModal v-if="detail" :label="detail.item.name + ' 상세'" :sheet="mo" size="lg" flush closable card-class="community-detail-modal" @close="detail = null">
       <div class="relative">
         <img v-if="detail.kind === 'meme'" :src="poster" :alt="detail.item.name + ' 미리보기'" class="aspect-video w-full object-cover" loading="lazy" decoding="async">
         <span v-else class="community-asset-thumb community-asset-thumb--large" :data-cat="detail.item.cat" role="img" :aria-label="detail.item.name + ' 썸네일 자리'">
@@ -231,9 +231,6 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           <Package v-else :size="64" aria-hidden="true" />
           <span>{{ detail.item.name }}</span>
         </span>
-        <button type="button" aria-label="닫기" class="absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-md bg-black/60 text-white" @click="detail = null">
-          <X :size="16" aria-hidden="true" />
-        </button>
         <span class="absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs) text-white">
           <Play :size="11" aria-hidden="true" />{{ detail.kind === 'meme' ? '밈 프롬프트 · ' + detail.item.uses + '회 사용' : detail.item.cat + ' 3D · ' + (detail.item.paid ? '유료' : '무료') }}
         </span>
@@ -284,7 +281,6 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
 </template>
 
 <style scoped>
-:deep(.community-detail-modal) { max-width: 680px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 0; }
 /* 에셋 썸네일 자리: 실제 썸네일이 오면 이 자리에 이미지를 넣는다 */
 .community-asset-thumb {
   display: flex; aspect-ratio: 16 / 9; width: 100%;

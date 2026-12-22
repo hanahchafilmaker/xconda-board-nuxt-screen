@@ -2,10 +2,10 @@
      연결 테스트·진행 작업·사용량·해제/재연결은 목업 상태 전환으로 동작한다.
      내부 코드명(create_auto_angle 등)·메모 문구·"10초마다 갱신"은 사용자 문구로 교정. -->
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import {
   ArrowRight, BadgeCheck, Ban, Check, ExternalLink, Info, Link, LinkOff, LoaderCircle,
-  Play, RefreshCw, Wallet, X,
+  Play, RefreshCw, Wallet,
 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import McpCopyField from '~/components/McpCopyField.vue'
@@ -155,29 +155,13 @@ function cancelJob() {
 // ---- 연결 해제 모달 ----
 const modalOpen = ref(false)
 const disconnecting = ref(false)
-const modalRef = ref<HTMLElement | null>(null)
-const cancelBtnRef = ref<HTMLButtonElement | null>(null)
-let lastFocused: HTMLElement | null = null
-async function openModal() {
-  lastFocused = document.activeElement as HTMLElement | null
+// 포커스 이동·복귀, Esc, Tab 순환은 XModal이 한다. 해제 중에는 닫지 않는다.
+function openModal() {
   modalOpen.value = true
-  await nextTick()
-  cancelBtnRef.value?.focus()
 }
 function closeModal() {
   if (disconnecting.value) return
   modalOpen.value = false
-  lastFocused?.focus()
-}
-function onModalKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') { e.preventDefault(); closeModal(); return }
-  if (e.key !== 'Tab' || !modalRef.value) return
-  const focusables = [...modalRef.value.querySelectorAll<HTMLElement>('button:not([disabled])')]
-  if (!focusables.length) return
-  const first = focusables[0]
-  const last = focusables[focusables.length - 1]
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus() }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
 }
 function confirmDisconnect() {
   if (disconnecting.value) return
@@ -193,7 +177,6 @@ function confirmDisconnect() {
       ? '연결을 해제하고 진행 중인 작업을 취소했어요. 크레딧은 차감되지 않았어요.'
       : '연결을 해제했어요.'
     toast.success('Claude 연결을 해제했어요')
-    lastFocused?.focus()
   }, 800)
 }
 const connectSteps = [
@@ -438,33 +421,28 @@ const connectSteps = [
     </div>
 
     <!-- 연결 해제 확인 모달 -->
-    <XModal v-if="modalOpen" class="modal-backdrop" @close="closeModal">
-      <div
-        ref="modalRef" class="x-modal modal" role="dialog" aria-modal="true"
-        :aria-labelledby="`mcp-modal-title-${device}`" :aria-describedby="`mcp-modal-desc-${device}`"
-        @keydown="onModalKeydown"
-      >
-        <button type="button" class="modal-x" aria-label="닫기" :disabled="disconnecting" @click="closeModal">
-          <X :size="19" aria-hidden="true" />
+    <XModal
+      v-if="modalOpen" size="sm" role="alertdialog" closable
+      :labelledby="`mcp-modal-title-${device}`" :describedby="`mcp-modal-desc-${device}`"
+      @close="closeModal"
+    >
+      <span class="modal-icon"><LinkOff :size="24" aria-hidden="true" class="size-6" /></span>
+      <h2 :id="`mcp-modal-title-${device}`" class="modal-title">Claude 연결을 해제할까요?</h2>
+      <p :id="`mcp-modal-desc-${device}`" class="card-desc">
+        즉시 연결이 해제되고 이 화면에서 되돌릴 수 없어요. 다시 쓰려면 Claude에서 재연결해야 해요.
+      </p>
+      <p v-if="running" class="modal-warn" role="alert">
+        <Info :size="16" aria-hidden="true" />
+        <span>진행 중인 작업 1건 · {{ running.title }} — 해제하면 취소되고 크레딧은 차감되지 않아요.</span>
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-autofocus :disabled="disconnecting" @click="closeModal">
+          <span>취소</span>
         </button>
-        <span class="modal-icon"><LinkOff :size="24" aria-hidden="true" class="size-6" /></span>
-        <h2 :id="`mcp-modal-title-${device}`">Claude 연결을 해제할까요?</h2>
-        <p :id="`mcp-modal-desc-${device}`" class="card-desc">
-          즉시 연결이 해제되고 이 화면에서 되돌릴 수 없어요. 다시 쓰려면 Claude에서 재연결해야 해요.
-        </p>
-        <p v-if="running" class="modal-warn" role="alert">
-          <Info :size="16" aria-hidden="true" />
-          <span>진행 중인 작업 1건 · {{ running.title }} — 해제하면 취소되고 크레딧은 차감되지 않아요.</span>
-        </p>
-        <div class="modal-actions">
-          <button ref="cancelBtnRef" type="button" class="btn btn-outline" :disabled="disconnecting" @click="closeModal">
-            <span>취소</span>
-          </button>
-          <button type="button" class="btn btn-danger" :disabled="disconnecting" @click="confirmDisconnect">
-            <LoaderCircle v-if="disconnecting" :size="16" aria-hidden="true" class="spin" />
-            <span>{{ disconnecting ? '해제 중…' : '연결 해제' }}</span>
-          </button>
-        </div>
+        <button type="button" class="btn btn-danger" :disabled="disconnecting" @click="confirmDisconnect">
+          <LoaderCircle v-if="disconnecting" :size="16" aria-hidden="true" class="spin" />
+          <span>{{ disconnecting ? '해제 중…' : '연결 해제' }}</span>
+        </button>
       </div>
     </XModal>
   </div>
@@ -495,7 +473,7 @@ h2 { font-size: var(--x-text-xl); font-weight: 900; margin: 6px 0 0; }
 .dev-mo .tab-btn { font-size: var(--x-text-sm); padding: 0 4px; }
 .tab-btn:hover { color: var(--x-text); }
 .tab-btn.on { background: var(--x-white); border-color: var(--x-white); color: var(--x-on-brand); }
-.tab-btn:focus-visible, .btn:focus-visible, .text-link:focus-visible, .mini-link:focus-visible, .intro-link:focus-visible, .modal-x:focus-visible {
+.tab-btn:focus-visible, .btn:focus-visible, .text-link:focus-visible, .mini-link:focus-visible, .intro-link:focus-visible {
   outline: 2px solid var(--x-brand); outline-offset: 2px;
 }
 .panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--x-space-16); margin-top: var(--x-space-16); align-items: start; }
@@ -597,18 +575,8 @@ h2 { font-size: var(--x-text-xl); font-weight: 900; margin: 6px 0 0; }
 .empty-card h2 { color: var(--x-text); font-size: var(--x-text-xl); margin-top: 14px; }
 .empty-card .card-desc { max-width: 520px; margin-left: auto; margin-right: auto; }
 .empty-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: var(--x-space-20); }
-.modal-backdrop {
-  position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
-  padding: 20px; background: rgba(0,0,0,0.72);
-}
-.modal { position: relative; width: 100%; max-width: 460px; background: var(--x-elevated); border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-lg); padding: var(--x-space-32); box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
-.modal-x {
-  position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border: 0; border-radius: var(--x-radius-md); background: transparent; color: var(--x-text-2); cursor: pointer;
-}
-.modal-x:hover { background: var(--x-border); color: var(--x-white); }
 .modal-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: var(--x-radius-lg); background: rgba(225,29,72,0.14); color: var(--x-error-soft); }
-.modal h2 { font-size: var(--x-text-xl); margin-top: 16px; }
+.modal-title { font-size: var(--x-text-xl); margin-top: 16px; }
 .modal-warn { display: flex; gap: 8px; margin: var(--x-space-16) 0 0; padding: 12px 14px; border-radius: var(--x-radius-md); background: rgba(253,203,29,0.09); border: 1px solid rgba(253,203,29,0.35); color: var(--x-warning-soft); font-size: var(--x-text-sm); line-height: 1.6; }
 .modal-warn svg { flex-shrink: 0; margin-top: 2px; }
 .modal-actions { display: flex; gap: 10px; margin-top: var(--x-space-24); }

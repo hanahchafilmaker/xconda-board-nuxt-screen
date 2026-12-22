@@ -19,7 +19,7 @@
 
 | # | 공용 부품 | 손으로 만든 곳 | 비고 |
 |---|---|---|---|
-| 7 | `XModal` (14파일 사용) | `role="dialog"`를 직접 만든 곳 35개 / 21파일 | 닫기·Esc·포커스·딤 동작이 제각각. "닫기" 글자 버튼 16곳, X 아이콘 닫기 34곳 혼재 → 닫기 방식도 하나로 |
+| 7 | `XModal` | ~~`role="dialog"`를 직접 만든 곳 35개 / 21파일~~ | **완료 (2026-12-22, 4-1단계)**. 딤+카드 모달 전부 XModal 하나로. 크기 4가지(sm 400 확인 · md 440 입력 · lg 560 상세 · xl 680 목록), `sheet`는 639px 이하에서만 아래 시트, 제목 줄·닫기 X·Esc·첫 포커스·Tab 순환·포커스 복귀를 XModal이 맡는다. 안쪽에 카드를 또 겹치던 것과 화면별 Esc·포커스 코드는 지움. 모달이 아닌 예외(전체 화면 뷰어·내보내기 서랍·Vibe 패널 안 시트·/1208 크게 보기·셸 도구 패널)는 `scripts/check.mjs` MODAL_EXCEPTIONS에 이유와 함께 적고, 그 밖에 `aria-modal`을 쓰면 lint 실패 |
 | 8 | `XInput` (12곳) | 날 `<input>` 119곳/26파일, `<textarea>` 35곳/17파일, `<select>` 29곳/8파일 | Blocking Board(BbStage·BbInspector)·FlexBoard·Workspace가 많음. `XTextarea`·`XSelect`(또는 `SelectMenu`) 추가 필요 |
 | 9 | `SegmentControl` (9파일) | 요금 화면의 `rounded-full p-1` 알약 토글, 요금 탭 `XButton` 3개 묶음, `role="tablist"` 직접 구현 16곳/10파일 | 탭/세그먼트 하나로 |
 | 10 | `<details>` 접기 | 49곳/20파일이 각자 스타일(`tree-summary`, `ws-fold`, `ie-card-more` …) | `XFaq`처럼 `XDisclosure` 하나로 |

@@ -114,22 +114,25 @@ export const Modal: Story = {
   name: 'XModal · 다이얼로그',
   render: () => ({
     components: { XModal, XButton },
-    setup: () => ({ open: ref(false), kind: ref('경고') }),
+    setup: () => ({ open: ref(false), kind: ref('경고'), size: ref('sm') }),
     template: `
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <XButton variant="secondary" @click="kind='경고'; open=true">경고 팝업</XButton>
-        <XButton variant="secondary" @click="kind='크레딧 부족'; open=true">크레딧 부족</XButton>
-        <XButton variant="danger" @click="kind='삭제 확인'; open=true">삭제 확인</XButton>
-        <XModal v-if="open" :label="kind" @close="open=false">
-          <div style="padding:20px;max-width:440px">
-            <div style="font-size:16px;font-weight:700;margin-bottom:8px">{{ kind }}</div>
-            <p style="font-size:13px;color:var(--x-text-2);line-height:1.6;margin:0 0 16px">
-              {{ kind === '크레딧 부족' ? '부족분 120크레딧. 충전하면 같은 자리에서 이어서 생성할 수 있어요.' : '계속할까요? 이 작업은 되돌릴 수 없어요.' }}
-            </p>
-            <div style="display:flex;gap:8px;justify-content:flex-end">
-              <XButton variant="secondary" @click="open=false">취소</XButton>
-              <XButton :variant="kind === '삭제 확인' ? 'danger' : 'primary'" @click="open=false">{{ kind === '크레딧 부족' ? '충전하기' : '확인' }}</XButton>
-            </div>
+        <XButton variant="secondary" @click="kind='경고'; size='sm'; open=true">경고 팝업 · sm</XButton>
+        <XButton variant="secondary" @click="kind='크레딧 부족'; size='sm'; open=true">크레딧 부족 · sm</XButton>
+        <XButton variant="danger" @click="kind='삭제 확인'; size='sm'; open=true">삭제 확인 · sm</XButton>
+        <XButton variant="secondary" @click="kind='이름 바꾸기'; size='md'; open=true">입력 · md</XButton>
+        <XButton variant="secondary" @click="kind='상세'; size='lg'; open=true">상세 · lg</XButton>
+        <XButton variant="secondary" @click="kind='고르기'; size='xl'; open=true">목록 · xl</XButton>
+        <XModal
+          v-if="open" :title="kind" :size="size" sheet
+          :role="size === 'sm' ? 'alertdialog' : 'dialog'" @close="open=false"
+        >
+          <p style="font-size:13px;color:var(--x-text-2);line-height:1.6;margin:0 0 16px">
+            {{ kind === '크레딧 부족' ? '부족분 120크레딧. 충전하면 같은 자리에서 이어서 생성할 수 있어요.' : size === 'sm' ? '계속할까요? 이 작업은 되돌릴 수 없어요.' : '크기 ' + size + ' · 좁은 화면에서는 아래 시트로 열려요.' }}
+          </p>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <XButton variant="secondary" data-autofocus @click="open=false">취소</XButton>
+            <XButton :variant="kind === '삭제 확인' ? 'danger' : 'primary'" @click="open=false">{{ kind === '크레딧 부족' ? '충전하기' : '확인' }}</XButton>
           </div>
         </XModal>
       </div>`,

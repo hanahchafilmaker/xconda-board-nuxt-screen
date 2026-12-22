@@ -100,6 +100,8 @@ body{font-size:var(--x-text-sm)}
 .screen[id^="mo-"]>div[class*="w-[390px]"]{width:100%!important}
 .screen table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .screen input,.screen textarea,.screen select{width:100%}
+/* 체크박스·라디오는 꽉 채우지 않는다 (w-5 등 지정 크기로) */
+.screen input:is([type="checkbox"],[type="radio"]){width:revert-layer;flex:none}
 .btn{padding:10px 14px}
 .img-ph{min-height:80px}
 }

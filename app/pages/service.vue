@@ -58,11 +58,8 @@
     </div>
     <!-- 셸 확인/입력 모달: 삭제·결제처럼 되돌리기 어려운 액션과 이름 바꾸기를
          가짜 성공으로 처리하지 않고 여기서 확인받는다. -->
-    <!-- XModal class는 안쪽 박스에 붙는다. 스크림 클래스(shell-dialog-scrim)를
-         여기 주면 안쪽 박스가 fixed로 빠져 왼쪽에 붙는다 (비용 확인 Cha 2026-12-17).
-         가운데 정렬은 .x-scrim(flex center)이 하고, 박스 껍데기는 CSS에서 벗긴다. -->
-    <XModal v-if="shellDialog" @close="closeShellDialog">
-      <div class="shell-dialog" role="alertdialog" aria-modal="true" :aria-label="shellDialog.title">
+    <XModal v-if="shellDialog" size="sm" role="alertdialog" :label="shellDialog.title" @close="closeShellDialog">
+      <div class="shell-dialog">
         <p class="shell-dialog-title">{{ shellDialog.title }}</p>
         <p v-if="shellDialog.desc" class="shell-dialog-desc">{{ shellDialog.desc }}</p>
         <input

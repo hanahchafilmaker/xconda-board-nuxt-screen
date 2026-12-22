@@ -4,7 +4,7 @@
      external=true면 슬롯 표시는 부모 화면의 기존 칩이 맡고, 이 컴포넌트는
      가져오기 버튼·피커·전달 수신만 담당한다(@add로 부모에 넘김). -->
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { Check, FolderOpen, GripVertical, Play, Search, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { createLibraryCatalog } from '~/data/library-assets'
@@ -110,10 +110,8 @@ async function pasteFromClipboard() {
   }
 }
 
-const pickerRef = ref(null)
 function openPicker() {
   pickerOpen.value = true
-  nextTick(() => pickerRef.value?.querySelector('input[type="search"]')?.focus())
   picked.value = new Set()
   query.value = ''
   kindFilter.value = 'all'
@@ -153,9 +151,6 @@ const reorder = useReferenceReorder({
   setItems: list => { slots.value = list },
   label: (asset, i, list) => `${asset.name} ${referenceTags(list, a => a.kind)[i]}`,
 })
-function onPickerKey(e) {
-  if (e.key === 'Escape') pickerOpen.value = false
-}
 </script>
 
 <template>
@@ -213,15 +208,7 @@ function onPickerKey(e) {
     </div>
 
     <!-- 가져오기 피커: 라이브러리와 같은 검색·종류 필터·그리드 -->
-    <XModal sheet v-if="pickerOpen" class="z-[90] p-3" @close="pickerOpen = false" @keydown="onPickerKey">
-      <div ref="pickerRef" role="dialog" aria-modal="true" aria-label="라이브러리에서 가져오기" class="x-modal flex max-h-[86dvh] w-full max-w-[680px] flex-col rounded-2xl border border-(--x-border) bg-(--x-card) shadow-2xl">
-        <div class="flex items-center gap-2 px-4 pb-2 pt-4">
-          <div class="min-w-0 flex-1">
-            <p class="text-(length:--x-text-sm) font-bold text-(--x-text)">라이브러리에서 가져오기</p>
-            <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ limitText }}</p>
-          </div>
-          <button type="button" aria-label="닫기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false"><X :size="18" /></button>
-        </div>
+    <XModal sheet v-if="pickerOpen" class="z-[90]" size="xl" flush card-class="flex max-h-[86dvh] flex-col" title="라이브러리에서 가져오기" :subtitle="limitText" @close="pickerOpen = false">
         <div class="px-4">
           <label class="relative block">
             <Search :size="16" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-(--x-text-3)" />
@@ -267,7 +254,6 @@ function onPickerKey(e) {
           <button type="button" class="flex h-11 items-center rounded-xl border border-(--x-border) px-4 text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false">취소</button>
           <button type="button" :disabled="!picked.size" class="flex h-11 items-center rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40 x-btn-primary" @click="confirmPick">{{ confirmText }}</button>
         </div>
-      </div>
     </XModal>
     <ReferenceLightbox v-model="lightboxIndex" :items="lightboxItems" />
   </div>

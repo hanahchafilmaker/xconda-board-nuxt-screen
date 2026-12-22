@@ -3,8 +3,8 @@
      웰컴 크레딧 지급 약속은 넣지 않는다 (지급 중단 중). 완료 시 무료 도구 하루 1회 제한 해제만 안내.
      목업: 실제 발송·검증 없이 입력값 형식만 확인하고 단계를 진행한다. -->
 <script setup>
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import { CircleCheck, Mail, Phone, X } from '@lucide/vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
+import { CircleCheck, Mail, Phone } from '@lucide/vue'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -37,11 +37,9 @@ function startResendTimer() {
 }
 onBeforeUnmount(stopResendTimer)
 
-const dialogRef = ref(null)
 watch(() => props.open, (open) => {
   if (!open) { stopResendTimer(); return }
-  // 열리면 첫 입력으로 포커스 이동 (키보드 Esc·Tab 순환이 시트 안에서 시작되게)
-  nextTick(() => (dialogRef.value?.querySelector('input') || dialogRef.value?.querySelector('button'))?.focus())
+  // 포커스 이동·Esc·Tab 순환은 XModal이 한다.
   step.value = 1
   emailCode.value = ''
   emailSent.value = false
@@ -92,37 +90,15 @@ function confirmPhone() {
 </script>
 
 <template>
-  <XModal sheet
+  <XModal
     v-if="open"
+    :sheet="sheet"
     class="z-30"
-    :class="sheet ? 'items-end' : 'items-center justify-center px-4'"
+    title="인증하기"
     @close="emit('close')"
-    @keydown.esc="emit('close')"
   >
-    <div
-      ref="dialogRef"
-      role="dialog"
-      aria-modal="true"
-      aria-label="인증하기"
-      class="w-full bg-(--x-card-muted) px-5 pb-6 pt-5 text-(--x-text)"
-      :class="sheet ? 'x-sheet rounded-t-lg pt-3' : 'x-modal max-w-[420px] rounded-(--x-radius-lg) border border-(--x-border)'"
-    >
-      <div v-if="sheet" class="x-sheet-handle" aria-hidden="true" />
-      <div class="flex items-start gap-3">
-        <strong class="text-(length:--x-text-base)">인증하기</strong>
-        <span class="flex-1" />
-        <button
-          type="button"
-          aria-label="닫기"
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-(--x-border) bg-(--x-chip) text-(--x-text) hover:bg-(--x-border)"
-          @click="emit('close')"
-        >
-          <X :size="15" />
-        </button>
-      </div>
-
       <template v-if="step < 3">
-        <p class="mb-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">이메일 인증을 마친 뒤 휴대폰 인증까지 마치면 무료 도구 하루 1회 제한이 풀려요.</p>
+        <p class="mb-0 mt-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">이메일 인증을 마친 뒤 휴대폰 인증까지 마치면 무료 도구 하루 1회 제한이 풀려요.</p>
         <ol class="mb-0 mt-4 flex list-none gap-2 p-0 text-(length:--x-text-xs) font-semibold">
           <li
             class="flex-1 rounded-(--x-radius-md) border px-3 py-2 text-center"
@@ -241,6 +217,5 @@ function confirmPhone() {
           닫기
         </button>
       </div>
-    </div>
   </XModal>
 </template>

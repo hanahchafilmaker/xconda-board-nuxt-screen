@@ -553,25 +553,53 @@ img[alt="Xconda"] {
 .x-input-common:focus-visible { border-color: var(--x-brand); outline: none; }
 }
 
-/* XModal.vue */
+/* XModal.vue — 모달은 이 부품 하나. 크기 4가지, 좁은 화면에서만 시트 */
 @layer components {
 .x-modal-scrim {
   position: absolute; inset: 0; z-index: 40;
   display: flex;
   flex-wrap: nowrap; align-items: center; justify-content: center;
-  background: rgba(0, 0, 0, 0.6); padding:16px;
+  background: rgba(0, 0, 0, 0.6); padding:16px; box-sizing: border-box;
 }
 .x-modal-common {
+  position: relative; box-sizing: border-box;
   background: var(--x-elevated); color: var(--x-text);
   border: 1px solid var(--x-border-strong);
   border-radius: var(--x-radius-lg);
   box-shadow: var(--x-shadow-pop);
-  padding:var(--x-card-pad); max-width: 440px; width: 100%;
+  padding: var(--x-card-pad); width: 100%; min-width: 0; max-width: var(--x-modal-w);
+  max-height: calc(100dvh - 32px); overflow-y: auto;
 }
-.x-modal-common > .x-card-common, .x-modal-common > .x-sheet { background: transparent; border: 0; box-shadow: none; }
-.x-modal-common--sheet {
-  align-self: flex-end; max-width: none;
-  border-radius: var(--x-radius-lg) var(--x-radius-lg) 0 0;
+.x-modal-common:focus { outline: none; }
+.x-modal--sm { --x-modal-w: 400px; }
+.x-modal--md { --x-modal-w: 440px; }
+.x-modal--lg { --x-modal-w: 560px; }
+.x-modal--xl { --x-modal-w: 680px; }
+.x-modal--flush { padding: 0; }
+.x-modal--flush > .x-modal-head { padding: 16px 20px 0; margin-bottom: 8px; }
+.x-modal-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+.x-modal-title { margin: 0; font-size: var(--x-text-base); line-height: 1.4; font-weight: 700; color: var(--x-text); }
+.x-modal-sub { margin: 2px 0 0; font-size: var(--x-text-xs); color: var(--x-text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.x-modal-close {
+  flex: none; width: 44px; height: 44px; margin: -10px -10px 0 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: var(--x-radius-md); background: transparent; color: var(--x-text-2); cursor: pointer;
+}
+.x-modal-close:hover { background: rgba(255, 255, 255, 0.06); color: var(--x-text); }
+.x-modal-close:focus-visible { outline: 2px solid var(--x-brand); outline-offset: -2px; }
+.x-modal-close--float { position: absolute; top: 12px; right: 12px; margin: 0; z-index: 30; background: rgba(0, 0, 0, 0.55); color: #fff; }
+.x-modal-close--float:hover { background: rgba(0, 0, 0, 0.75); color: #fff; }
+.x-modal-handle { display: none; }
+@media (max-width: 639px) {
+  .x-modal-scrim:has(> .x-modal-common--sheet) { align-items: flex-end; padding: 16px 0 0; }
+  .x-modal-common--sheet {
+    align-self: flex-end; max-width: none; max-height: calc(100dvh - 16px);
+    border-radius: var(--x-radius-lg) var(--x-radius-lg) 0 0; border-bottom: 0;
+    padding-bottom: calc(var(--x-card-pad) + env(safe-area-inset-bottom, 0px));
+  }
+  .x-modal-common--sheet.x-modal--flush { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  /* 손잡이는 내용 위에 얹는다 (자리를 차지하면 사진 상세처럼 여백 없는 시트 위에 빈 줄이 생긴다) */
+  .x-modal-common--sheet > .x-modal-handle { display: block; position: absolute; top: 8px; left: 50%; margin: 0; transform: translateX(-50%); z-index: 31; }
 }
 }
 
