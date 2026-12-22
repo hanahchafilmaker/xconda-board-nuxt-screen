@@ -9,8 +9,8 @@
     "button": 5
   },
   "app/components/AssetLibrary.vue": {
-    "px": 2,
-    "button": 43
+    "px": 1,
+    "button": 41
   },
   "app/components/AudioWavePlayer.vue": {
     "button": 1
@@ -28,18 +28,17 @@
     "button": 42
   },
   "app/components/blocking/BbTimeline.vue": {
-    "px": 1,
     "button": 12
   },
   "app/components/blocking/BlockingBoardWorkbench.vue": {
-    "px": 2,
-    "button": 45
+    "px": 1,
+    "button": 19
   },
   "app/components/blocks/AssetCardGrid.vue": {
     "px": 1
   },
   "app/components/blocks/HeroCutCard.vue": {
-    "px": 5,
+    "px": 2,
     "button": 8
   },
   "app/components/CardEditScreen.vue": {
@@ -56,10 +55,9 @@
     "button": 1
   },
   "app/components/FlexBoardScreen.vue": {
-    "button": 10
+    "button": 8
   },
   "app/components/FlexCutCard.vue": {
-    "px": 2,
     "button": 9
   },
   "app/components/GuideScreen.vue": {
@@ -75,10 +73,7 @@
     "px": 1
   },
   "app/components/LibraryReferencePanel.vue": {
-    "button": 10
-  },
-  "app/components/lists/HomeScreen.vue": {
-    "px": 2
+    "button": 9
   },
   "app/components/lists/ImageToolsScreen.vue": {
     "px": 45,
@@ -88,7 +83,6 @@
     "button": 1
   },
   "app/components/lists/StudioScreen.vue": {
-    "px": 1,
     "button": 1
   },
   "app/components/McpCopyField.vue": {
@@ -105,13 +99,10 @@
     "button": 2
   },
   "app/components/menus/CommonMenuScreen.vue": {
-    "px": 23
-  },
-  "app/components/menus/ProfileMenuScreen.vue": {
-    "px": 17
+    "px": 6
   },
   "app/components/menus/SignupScreen.vue": {
-    "px": 10,
+    "px": 1,
     "button": 2
   },
   "app/components/MicButton.vue": {
@@ -125,7 +116,7 @@
     "button": 1
   },
   "app/components/ProjectStateScreen.vue": {
-    "px": 13
+    "px": 5
   },
   "app/components/PublicCutLightbox.vue": {
     "button": 4
@@ -143,7 +134,7 @@
     "button": 4
   },
   "app/components/SegmentControl.vue": {
-    "button": 2
+    "button": 1
   },
   "app/components/SelectMenu.vue": {
     "button": 1
@@ -163,11 +154,8 @@
   "app/components/ToolDownloads.vue": {
     "button": 1
   },
-  "app/components/tools/BackgroundSheetScreen.vue": {
-    "px": 1
-  },
   "app/components/tools/CharacterSheetScreen.vue": {
-    "px": 3,
+    "px": 2,
     "button": 3
   },
   "app/components/tools/ImageEditScreen.vue": {
@@ -179,7 +167,7 @@
     "button": 6
   },
   "app/components/tools/TurnScreen.vue": {
-    "px": 4
+    "px": 1
   },
   "app/components/tools/VideoEditScreen.vue": {
     "button": 1
@@ -191,12 +179,12 @@
     "button": 57
   },
   "app/components/VideoGenScreen.vue": {
-    "px": 50,
+    "px": 31,
     "button": 13
   },
   "app/components/VideoRangeEditor.vue": {
-    "px": 5,
-    "button": 8
+    "px": 3,
+    "button": 7
   },
   "app/components/WorkspaceScreen.vue": {
     "px": 1,
@@ -204,9 +192,6 @@
   },
   "app/pages/1208.vue": {
     "button": 3
-  },
-  "app/pages/legal/open-source.vue": {
-    "button": 1
   },
   "app/pages/service.vue": {
     "button": 20

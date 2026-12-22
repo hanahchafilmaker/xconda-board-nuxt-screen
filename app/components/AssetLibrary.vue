@@ -373,18 +373,18 @@ watch([tab, scope, currentProject, view], () => {
       </div>
       <!-- F7: 종류 필터·즐겨찾기를 같은 줄에 (도구막대 1줄) -->
       <div class="flex gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" :class="isMo ? 'w-full basis-full' : ''" role="group" aria-label="종류 필터">
-      <button v-for="chip in kindChips" :key="chip.id" type="button" :aria-pressed="kindFilter === chip.id"
-        class="flex h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-(length:--x-text-sm) font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-        :class="kindFilter === chip.id ? 'border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand)' : 'border-(--x-border) bg-(--x-elevated) text-(--x-text-soft) hover:bg-(--x-hover)'"
+      <XChip as="button" type="button" :selected="kindFilter === chip.id" v-for="chip in kindChips" :key="chip.id" :aria-pressed="kindFilter === chip.id"
+        class="flex h-11 shrink-0 items-center gap-2 px-3.5 text-(length:--x-text-sm)"
+        
         @click="kindFilter = chip.id">
         {{ chip.label }}<span class="text-(length:--x-text-xs) opacity-70">{{ kindCount(chip.id) }}</span>
-      </button>
-      <button type="button" :aria-pressed="favOnly"
-        class="flex h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-(length:--x-text-sm) font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-        :class="favOnly ? 'border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand)' : 'border-(--x-border) bg-(--x-elevated) text-(--x-text-soft) hover:bg-(--x-hover)'"
+      </XChip>
+      <XChip as="button" type="button" :selected="favOnly" :aria-pressed="favOnly"
+        class="flex h-11 shrink-0 items-center gap-2 px-3.5 text-(length:--x-text-sm)"
+        
         @click="favOnly = !favOnly">
         <Star :size="14" :class="favOnly ? 'fill-(--x-brand)' : 'fill-none'" /><span>즐겨찾기만</span>
-      </button>
+      </XChip>
       </div>
     </div>
   </div>
@@ -453,7 +453,7 @@ watch([tab, scope, currentProject, view], () => {
         <button type="button" :aria-pressed="selected.has(item.id)" aria-label="선택" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="toggleSelect(item)">
           <span class="flex h-6 w-6 items-center justify-center rounded-md border transition" :class="selected.has(item.id) ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-(--x-border-strong) text-transparent'"><Check :size="15" stroke-width="3" /></span>
         </button>
-        <div class="relative h-[54px] w-24 shrink-0 overflow-hidden rounded-lg bg-(--x-elevated)">
+        <div class="relative h-13.5 w-24 shrink-0 overflow-hidden rounded-lg bg-(--x-elevated)">
           <img :src="item.thumb" :alt="item.name" class="h-full w-full object-cover" loading="lazy">
           <span v-if="item.duration" class="absolute bottom-1 right-1 rounded-sm bg-black/70 px-1 py-px text-(length:--x-text-xs) text-white">{{ item.duration }}</span>
         </div>

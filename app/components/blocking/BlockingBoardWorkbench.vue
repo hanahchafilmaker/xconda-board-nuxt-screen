@@ -335,7 +335,7 @@ function onFocusout(e) {
   <div class="bb-ui relative flex min-h-0 flex-1 flex-col bg-(--x-panel) text-(--x-text)" @click="onClick" @keydown="onKeydown" @focusout="onFocusout">
     <!-- 보드 도구 막대: 헤더는 셸 헤더 하나만 (Cha 2026-12-17). 로고·언어는 셸 헤더 몫. -->
     <div data-board-toolbar role="toolbar" aria-label="블로킹 보드 도구" class="relative z-40 shrink-0 border-b border-(--x-border) bg-(--x-panel)">
-      <div class="flex min-h-[54px] flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5">
+      <div class="flex min-h-13.5 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5">
 
         <!-- 메뉴 파일/편집/보기/추가 -->
         <nav class="flex shrink-0 items-center gap-0.5" aria-label="블로킹 보드 메뉴">
@@ -354,7 +354,7 @@ function onFocusout(e) {
         <a v-if="flexLink" :href="flexHref" :title="flexBadgeTitle" class="flex shrink-0 items-center rounded-full border border-(--x-brand)/45 bg-(--x-brand)/10 px-2.5 text-(length:--x-text-xs) font-bold text-(--x-brand) hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-6'" data-flex-badge>Flex Board 연결</a>
         <span class="shrink-0 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">프로젝트 없음</span>
 
-        <button type="button" aria-label="도움말" title="도움말" class="flex shrink-0 items-center justify-center rounded-md border border-(--x-border) text-(length:--x-text-sm) font-bold text-(--x-text-2) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="help">?</button>
+        <XButton variant="outline" aria-label="도움말" title="도움말" class="flex shrink-0 items-center justify-center text-(length:--x-text-sm)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="help">?</XButton>
 
       </div>
     </div>
@@ -375,7 +375,7 @@ function onFocusout(e) {
       <div class="mx-auto w-full max-w-245">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="m-0 flex items-center gap-2 text-(length:--x-text-xl) font-bold">내 프로젝트 <span class="rounded-full border border-(--x-brand) px-2 py-0.5 text-(length:--x-text-xs) font-bold text-(--x-brand)">베타</span></h2>
-          <button type="button" class="flex items-center gap-2 rounded-md bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</button>
+          <XButton class="flex items-center gap-2 px-4 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</XButton>
         </div>
         <label class="mt-4 flex items-center gap-2 rounded-md border border-(--x-border) bg-(--x-card-muted) px-3 focus-within:border-(--x-brand)">
           <Search :size="15" class="shrink-0 text-(--x-text-3)" />
@@ -387,15 +387,15 @@ function onFocusout(e) {
             <div class="flex min-w-0 items-center gap-2"><button type="button" class="min-w-0 truncate text-left text-(length:--x-text-base) font-bold text-(--x-text) hover:text-(--x-brand)" data-act="project-open" :data-val="p.id">{{ p.title }}</button><XChip v-if="p.flex" active class="shrink-0 px-2 py-0.5 text-(length:--x-text-xs) font-bold" title="Flex Board 프로젝트와 1:1로 연결돼 있어요">Flex Board</XChip></div>
             <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ p.parts }}파트&nbsp;&nbsp;수정 {{ p.updated }}</p>
             <div class="mt-auto flex gap-2 pt-3">
-              <button type="button" class="flex-1 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" :class="ctl" data-act="project-open" :data-val="p.id">열기</button>
-              <button type="button" class="flex items-center gap-1 rounded-md border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-error-soft) hover:bg-(--x-error-bg) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="project-delete" :data-val="p.id"><Trash2 :size="13" />삭제</button>
+              <XButton class="flex-1 text-(length:--x-text-sm)" :class="ctl" data-act="project-open" :data-val="p.id">열기</XButton>
+              <XButton variant="outline" class="flex items-center gap-1 px-3 text-(length:--x-text-sm) text-(--x-error-soft)" :class="ctl" data-act="project-delete" :data-val="p.id"><Trash2 :size="13" />삭제</XButton>
             </div>
           </article>
         </div>
         <div v-else class="mt-4 flex flex-col items-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) px-4 py-12 text-center">
           <p class="m-0 text-(length:--x-text-base) font-bold text-(--x-text)">{{ s.query ? '찾는 프로젝트가 없어요' : '아직 프로젝트가 없어요' }}</p>
           <p class="m-0 text-(length:--x-text-sm) text-(--x-text-3)">{{ s.query ? '다른 이름으로 찾아보거나 새 프로젝트를 만들어 보세요' : '새 프로젝트를 만들어 첫 장면을 시작해 보세요' }}</p>
-          <button type="button" class="mt-2 flex items-center gap-2 rounded-md bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</button>
+          <XButton class="mt-2 flex items-center gap-2 px-4 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</XButton>
         </div>
       </div>
     </main>
@@ -409,7 +409,7 @@ function onFocusout(e) {
           <span aria-hidden="true" class="text-(--x-text-3)">→</span>
           <button type="button" class="rounded-full px-3.5 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', s.createStep === 2 ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.createStep === 2 ? 'step' : undefined" data-act="create-step" data-val="2">② 프롬프트</button>
           <div class="flex-1" />
-          <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="go-list">목록으로</button>
+          <XButton variant="outline" class="px-3 text-(length:--x-text-sm)" :class="ctl" data-act="go-list">목록으로</XButton>
         </nav>
 
         <!-- ⓪ 공간 준비 (xconda-board zip 진입 게이트) -->
@@ -417,18 +417,18 @@ function onFocusout(e) {
           <h3 class="m-0 flex items-center gap-2.5 text-(length:--x-text-xl) font-bold text-white"><span class="flex h-9 w-9 items-center justify-center rounded-lg border border-(--x-brand)/50 bg-(--x-brand)/10 text-(length:--x-text-base)">◣</span>공간 준비</h3>
           <p class="m-0 mt-2 text-(length:--x-text-sm) text-white/60">장면이 벌어질 방을 준비해요. 네 가지 중 편한 방법을 고르세요.</p>
           <div class="mt-4 grid gap-3" :class="isMo ? 'grid-cols-1' : isTa ? 'grid-cols-2' : 'grid-cols-4'">
-            <button type="button" class="min-h-11 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-4 text-left hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="draw">
+            <XButton variant="outline" class="min-h-11 p-4 text-left" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="draw">
               <span class="block text-(length:--x-text-lg) text-(--x-brand-hover)">▭✎</span><span class="mt-2 block text-(length:--x-text-base) font-bold text-white">그려서 만들기</span>
               <span class="mt-1 block text-(length:--x-text-xs) leading-relaxed text-white/50">그림판처럼 판을 잡고 문·벽·가구·도형을 콕콕 찍어요</span>
-            </button>
-            <button type="button" class="min-h-11 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-4 text-left hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="plan">
+            </XButton>
+            <XButton variant="outline" class="min-h-11 p-4 text-left" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="plan">
               <span class="block text-(length:--x-text-lg) text-(--x-brand-hover)">▭〰</span><span class="mt-2 block text-(length:--x-text-base) font-bold text-white">도면 이미지 넣기</span>
               <span class="mt-1 block text-(length:--x-text-xs) leading-relaxed text-white/50">도면 사진을 밑그림으로 깔고 따라 그려요</span>
-            </button>
-            <button type="button" class="min-h-11 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-4 text-left hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="json">
+            </XButton>
+            <XButton variant="outline" class="min-h-11 p-4 text-left" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="json">
               <span class="block text-(length:--x-text-lg) text-(--x-brand-hover)">&lt;/&gt;</span><span class="mt-2 block text-(length:--x-text-base) font-bold text-white">JSON 코드로 넣기</span>
               <span class="mt-1 block text-(length:--x-text-xs) leading-relaxed text-white/50">공간 JSON을 붙여넣거나 파일로 불러와요</span>
-            </button>
+            </XButton>
             <button type="button" class="min-h-11 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-elevated) p-4 text-left hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="skip">
               <span class="block text-(length:--x-text-lg) text-(--x-brand-hover)">»</span><span class="mt-2 block text-(length:--x-text-base) font-bold text-white">건너뛰기</span>
               <span class="mt-1 block text-(length:--x-text-xs) leading-relaxed text-white/50">공간 없이 바로 장면 프롬프트로</span>
@@ -448,10 +448,10 @@ function onFocusout(e) {
               <input value="내 공간" aria-label="방 이름" class="h-9 w-32 rounded-md border border-white/15 bg-black/50 px-2.5 text-(length:--x-text-sm) font-semibold text-white outline-none">
             </label>
             <div class="mt-3 flex flex-wrap items-center gap-2">
-              <button v-for="tool in ['▭ 문', '▭ 창문', '✎ 벽 긋기', '+ 책상', '+ 의자', '+ 나무', '+ 자동차', '+ 건물']" :key="tool" type="button" class="rounded-full border border-white/15 px-3 text-(length:--x-text-xs) font-semibold text-white/85 hover:border-(--x-brand) hover:text-(--x-brand-hover)" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" :data-val="tool">{{ tool }}</button>
+              <XButton variant="outline" v-for="tool in ['▭ 문', '▭ 창문', '✎ 벽 긋기', '+ 책상', '+ 의자', '+ 나무', '+ 자동차', '+ 건물']" :key="tool" class="px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" :data-val="tool">{{ tool }}</XButton>
               <span class="mx-1 text-(length:--x-text-xs) text-white/40">도형</span>
-              <button type="button" class="rounded-full border border-white/15 px-3 text-(length:--x-text-xs) font-semibold text-white/85 hover:border-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" data-val="사각형">■ 사각형</button>
-              <button type="button" class="rounded-full border border-white/15 px-3 text-(length:--x-text-xs) font-semibold text-white/85 hover:border-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" data-val="원기둥">● 원기둥</button>
+              <XButton variant="outline" class="px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" data-val="사각형">■ 사각형</XButton>
+              <XButton variant="outline" class="px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" data-val="원기둥">● 원기둥</XButton>
             </div>
             <div class="relative mt-3 flex h-80 items-center justify-center overflow-hidden rounded-xl bg-black/60">
               <div class="relative h-65 w-[min(420px,80%)] border-4 border-(--x-disabled)" style="background:var(--x-bb-paper-100);background-image:linear-gradient(var(--x-bb-paper-300) 1px,transparent 1px),linear-gradient(90deg,var(--x-bb-paper-300) 1px,transparent 1px);background-size:52px 52px">
@@ -467,7 +467,7 @@ function onFocusout(e) {
               <select aria-label="예시로 채우기" class="rounded-lg bg-white/10 px-2.5 text-(length:--x-text-xs) font-semibold text-white outline-none" :class="isMo ? 'h-11' : 'h-9'"><option>예시로 채우기…</option><option>카페</option><option>오피스</option></select>
               <span class="flex-1" />
               <button type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-json">{ } JSON으로 보기</button>
-              <button type="button" class="bb-fill-brand rounded-lg bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-black" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-apply">이 공간 적용</button>
+              <XButton class="bb-fill-brand px-4 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-apply">이 공간 적용</XButton>
             </div>
           </section>
 
@@ -481,7 +481,7 @@ function onFocusout(e) {
             </button>
             <p class="m-0 mt-4 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">샘플 공간</p>
             <div class="mt-1.5 flex flex-wrap gap-2" role="radiogroup" aria-label="샘플 공간">
-              <button v-for="sample in ['오피스', '한옥 마당', '골목']" :key="sample" type="button" role="radio" :aria-checked="s.sample === sample" class="rounded-full border px-3.5 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.sample === sample ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3) hover:text-(--x-text)']" data-act="sample" :data-val="sample">{{ sample }}</button>
+              <XChip as="button" type="button" :selected="s.sample === sample" v-for="sample in ['오피스', '한옥 마당', '골목']" :key="sample" role="radio" :aria-checked="s.sample === sample" class="px-3.5 text-(length:--x-text-xs)" :class="ctl" data-act="sample" :data-val="sample">{{ sample }}</XChip>
             </div>
             <div class="mt-4 grid grid-cols-3 gap-2">
               <label class="col-span-3 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">장소
@@ -498,15 +498,15 @@ function onFocusout(e) {
               </label>
             </div>
             <div class="mt-4 flex flex-wrap gap-2">
-              <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" :aria-expanded="s.showJson" data-act="toggle-json">공간 JSON</button>
-              <button type="button" class="rounded-md border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="empty-space">빈 공간으로 시작</button>
+              <XButton variant="outline" class="px-3 text-(length:--x-text-sm)" :class="ctl" :aria-expanded="s.showJson" data-act="toggle-json">공간 JSON</XButton>
+              <XButton variant="outline" class="px-3 text-(length:--x-text-sm)" :class="ctl" data-act="empty-space">빈 공간으로 시작</XButton>
               <div class="flex-1" />
-              <button type="button" class="rounded-md bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" :class="isMo ? 'h-11' : 'h-9'" data-act="create-step" data-val="2">다음 · 프롬프트 →</button>
+              <XButton class="px-4 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="create-step" data-val="2">다음 · 프롬프트 →</XButton>
             </div>
             <div v-if="s.showJson" class="mt-3">
               <label class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)" for="bb-space-json">공간 JSON 붙여넣기</label>
               <textarea id="bb-space-json" v-model="s.spaceJson" rows="3" class="mt-1.5 w-full resize-y rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3 font-mono text-(length:--x-text-xs) text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)" placeholder='{"room": {"w": 8, "d": 6}}' />
-              <button type="button" class="mt-2 rounded-md bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" :class="ctl" data-act="json-apply">JSON 적용</button>
+              <XButton class="mt-2 px-3 text-(length:--x-text-sm)" :class="ctl" data-act="json-apply">JSON 적용</XButton>
             </div>
           </section>
 
@@ -545,7 +545,7 @@ function onFocusout(e) {
               <span class="text-(length:--x-text-lg) font-extrabold text-white">장면 프롬프트</span>
               <span class="rounded-full border border-(--x-brand)/60 px-3 py-1 text-(length:--x-text-xs) font-semibold text-(--x-brand-hover)">입력 도움말</span>
             </div>
-            <button type="button" class="mt-3.5 rounded-full border border-white/20 px-3.5 text-(length:--x-text-sm) font-semibold text-white hover:border-(--x-brand) hover:text-(--x-brand-hover)" :class="ctl" data-act="example-fill">✓ 3명 장면 프롬프트</button>
+            <XButton variant="outline" class="mt-3.5 px-3.5 text-(length:--x-text-sm)" :class="ctl" data-act="example-fill">✓ 3명 장면 프롬프트</XButton>
             <textarea id="bb-scene-prompt" v-model="s.scenePrompt" rows="7" aria-label="장면 프롬프트 입력" class="mt-3 w-full resize-y rounded-xl border border-white/15 bg-black/50 p-4 text-(length:--x-text-base) font-semibold leading-[1.9] text-white outline-none placeholder:text-white/40 focus:border-(--x-brand)" placeholder="장면: 콘크리트 카페 / 겨울 오후, 창가 바와 왼쪽 카운터가 있는 따뜻한 카페&#10;인물: 예은, 진서, 서영&#10;0-10초: 예은은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고, 서영은 카운터 뒤에서 커피머신으로 커피를 내리고, 진서가 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서 서영을 마주보고 주문한다&#10;카메라 1대: 카페 전체를 와이드로 촬영, 남쪽 바닥을 따라 천천히 아크로 이동하며 진서를 따라간다" />
             <div class="mt-3 border-t border-dashed border-white/15 pt-3 text-(length:--x-text-sm) leading-[1.9] text-white/55" aria-label="미리보기">
               <p class="m-0">미리보기 — 아래 ✦ 1-Click 을 눌러야 반영됩니다:</p>
@@ -568,8 +568,8 @@ function onFocusout(e) {
         <div class="flex min-w-50 flex-1 gap-1" role="listbox" aria-label="Flex Board 컷 목록" :title="`${flexCuts.length}컷 · ${flexTotal.toFixed(1)}초`">
           <button v-for="(c, i) in flexCuts" :key="c.id" type="button" role="option" :aria-selected="s.selectedCut === i + 1" :title="`CUT ${i + 1} · ${c.sec.toFixed(1)}초`" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-sm border px-1 text-(length:--x-text-xs) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ flexGrow: c.sec }" :class="[ctl, s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card) text-(--x-text-3) hover:text-(--x-text)']" data-act="flex-cut" :data-val="i + 1">CUT {{ i + 1 }}</button>
         </div>
-        <button v-if="flexChanged" type="button" title="Flex Board에서 바뀐 컷 시간과 카메라 정보만 가져와요. 짜 둔 동선은 그대로예요" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="flex-reapply">플렉스 내용 다시 반영</button>
-        <button type="button" title="무대에서 정한 카메라를 Flex Board 컷에 넣어요" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="flex-camera">플렉스에 카메라 반영</button>
+        <XButton variant="outline" v-if="flexChanged" title="Flex Board에서 바뀐 컷 시간과 카메라 정보만 가져와요. 짜 둔 동선은 그대로예요" class="shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="ctl" data-act="flex-reapply">플렉스 내용 다시 반영</XButton>
+        <XButton variant="outline" title="무대에서 정한 카메라를 Flex Board 컷에 넣어요" class="shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="ctl" data-act="flex-camera">플렉스에 카메라 반영</XButton>
       </section>
       <main class="relative flex min-h-0 flex-1 flex-col" aria-label="무대" @pointerdown="onStagePointerDown" @pointerup="onStagePointerUp" @pointerleave="onStagePointerUp">
         <BbStage :device="device" :s="s" />
@@ -603,17 +603,17 @@ function onFocusout(e) {
       <template v-if="s.addModal === 'add'">
         <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">카메라·소품·인물을 골라 무대에 넣어요</p>
         <div class="mt-4 grid grid-cols-3 gap-2">
-          <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-(length:--x-text-sm) font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="add" data-val="카메라"><Camera :size="20" />카메라</button>
-          <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-(length:--x-text-sm) font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="add" data-val="소품"><Plus :size="20" />소품</button>
-          <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-(length:--x-text-sm) font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="motion-modal"><Sparkles :size="20" />인물</button>
+          <XButton variant="outline" class="flex h-20 flex-col items-center justify-center gap-2 text-(length:--x-text-sm)" data-act="add" data-val="카메라"><Camera :size="20" />카메라</XButton>
+          <XButton variant="outline" class="flex h-20 flex-col items-center justify-center gap-2 text-(length:--x-text-sm)" data-act="add" data-val="소품"><Plus :size="20" />소품</XButton>
+          <XButton variant="outline" class="flex h-20 flex-col items-center justify-center gap-2 text-(length:--x-text-sm)" data-act="motion-modal"><Sparkles :size="20" />인물</XButton>
         </div>
       </template>
       <template v-else>
         <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">인물을 넣고 모션을 지정해요 · AI 처음 <strong class="text-(--x-brand)">✦100</strong> · 재생성 <strong class="text-(--x-brand)">✦50</strong></p>
         <div class="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="모션 선택">
-          <button v-for="m in ['걷기', '앉기', '일어서기', '돌아보기', '손 흔들기', '뛰기']" :key="m" type="button" role="radio" :aria-checked="s.motion === m" class="h-9 rounded-full border px-3.5 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="s.motion === m ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3) hover:text-(--x-text)'" data-act="motion-pick" :data-val="m">{{ m }}</button>
+          <XChip as="button" type="button" :selected="s.motion === m" v-for="m in ['걷기', '앉기', '일어서기', '돌아보기', '손 흔들기', '뛰기']" :key="m" role="radio" :aria-checked="s.motion === m" class="h-9 px-3.5 text-(length:--x-text-xs)"  data-act="motion-pick" :data-val="m">{{ m }}</XChip>
         </div>
-        <button type="button" class="mt-5 h-11 w-full rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" data-act="motion-apply">인물 추가하고 모션 적용 · ✦100</button>
+        <XButton class="mt-5 h-11 w-full text-(length:--x-text-sm)" data-act="motion-apply">인물 추가하고 모션 적용 · ✦100</XButton>
       </template>
     </XModal>
 

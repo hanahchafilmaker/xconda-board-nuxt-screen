@@ -13,7 +13,7 @@ defineProps({
         <p class="x-eyebrow">스튜디오 / 이미지 생성 / Turn</p>
         <div class="flex items-center gap-4">
           <h1 class="x-h1">Turn</h1>
-          <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+          <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-32.5 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
         </div>
         <p class="x-subtitle max-w-180">사진 1장(방향별 최대 4장)으로 360° 공간을 만들고, 원하는 시점을 프레임으로 저장합니다.</p>
       </div>
@@ -34,7 +34,7 @@ defineProps({
               <div class="flex h-23 flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">오른쪽</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
               <div class="flex h-23 flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">뒤</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
             </div>
-            <div class="pt-4"><p class="text-(length:--x-text-xs)">또는 글로 설명</p><p class="mt-2 min-h-[90px] rounded-md border border-(--x-border) bg-[rgba(255,255,255,0.03)] px-3 py-2 text-(length:--x-text-xs)">현대식 2층 주택 앞마당과 차고, 맑은 여름 아침</p></div>
+            <div class="pt-4"><p class="text-(length:--x-text-xs)">또는 글로 설명</p><p class="mt-2 min-h-22.5 rounded-md border border-(--x-border) bg-[rgba(255,255,255,0.03)] px-3 py-2 text-(length:--x-text-xs)">현대식 2층 주택 앞마당과 차고, 맑은 여름 아침</p></div>
             <div class="flex items-center gap-2.5 pt-3"><p class="shrink-0 whitespace-nowrap text-(length:--x-text-xs)">저장 위치</p><p class="min-w-0 flex-1 text-(length:--x-text-xs) leading-snug text-(--x-text-3)">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
             <div class="mt-auto pt-3.5">
               <XButton as="a" href="#screen-35" variant="outline" class="h-10 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 만들기<span class="text-(length:--x-text-xs) font-medium text-(--x-text-3)">✦90~156</span></XButton>
@@ -43,7 +43,7 @@ defineProps({
         </XCard>
         <XCard class="gap-0 py-0 min-w-0 flex-1 overflow-hidden">
           <div class="relative">
-            <img src="~/assets/img/1208/07f523cf674f1c9d90eb9bcf9d60bd529af556f3.webp" alt="Turn 360° 공간" class="h-70 w-full object-cover sm:h-95 lg:h-[458px]" loading="eager" decoding="async">
+            <img src="~/assets/img/1208/07f523cf674f1c9d90eb9bcf9d60bd529af556f3.webp" alt="Turn 360° 공간" class="h-70 w-full object-cover sm:h-95 lg:h-114.5" loading="eager" decoding="async">
             <span class="absolute top-[11px] left-[11px] rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">0° · 정면</span>
             <span class="absolute bottom-[10px] right-[12px] rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">끌어서 둘러보기</span>
           </div>

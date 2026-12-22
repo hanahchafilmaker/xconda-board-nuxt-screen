@@ -535,7 +535,11 @@
   background: var(--x-chip); color: var(--x-text-2);
   border: 1px solid var(--x-border);
 }
+:where(button).x-chip-common { color: var(--x-text); cursor: pointer; justify-content: center; outline: none; transition: color .15s, border-color .15s, background-color .15s; }
+:where(button).x-chip-common:focus-visible { box-shadow: 0 0 0 2px var(--x-bg), 0 0 0 4px var(--x-brand); }
+:where(button).x-chip-common:not(.x-chip-common--selected):not(.x-chip-common--active):hover { color: var(--x-text); border-color: var(--x-border-strong); }
 .x-chip-common--active { background: var(--x-brand); color: var(--x-on-brand); border-color: var(--x-brand); font-weight: 600; }
+.x-chip-common--selected { background: color-mix(in srgb, var(--x-brand) 10%, transparent); color: var(--x-brand); border-color: var(--x-brand); font-weight: 600; }
 }
 
 /* XFooter.vue */
@@ -725,4 +729,4 @@ img[alt="Xconda"] {
   .x-btn--outline:hover { background: var(--x-hover); }
   .x-btn-secondary, .x-btn-ghost, .x-btn--outline { font-weight: 500; }
 }
-.service .screen :is(button, a.x-btn):not([class*="font-"]):not(.x-btn-primary) { font-weight: 500; }
+.service .screen :is(button, a.x-btn):not([class*="font-"]):not(.x-btn-primary):not(.x-chip-common--selected):not(.x-chip-common--active) { font-weight: 500; }

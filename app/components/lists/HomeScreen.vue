@@ -68,7 +68,7 @@ const pcDirectCards = [
       <div class="x-page-head">
         <div class="flex items-center gap-4">
           <h1 class="x-h1">무엇을 만들까요?</h1>
-          <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+          <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-32.5 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
         </div>
         <p class="x-subtitle">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
       </div>
@@ -90,7 +90,7 @@ const pcDirectCards = [
           <XButton as="a" href="#screen-12" variant="outline" class="h-8 w-30 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기 →</XButton>
         </template>
       </BlocksScreenSection>
-      <BlocksToolCardGrid :items="pcMoreTools" grid-class="mt-5 flex flex-wrap gap-5 pb-4" card-class="gap-0 py-0 w-[210px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)" />
+      <BlocksToolCardGrid :items="pcMoreTools" grid-class="mt-5 flex flex-wrap gap-5 pb-4" card-class="gap-0 py-0 w-52.5 shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)" />
     </main>
   </div>
 

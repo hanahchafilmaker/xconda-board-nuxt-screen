@@ -24,30 +24,30 @@ const pcHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
   
 
   <div class="flex items-start gap-12 px-24 pt-14">
-    <div class="flex w-[558px] shrink-0 flex-col pt-2">
+    <div class="flex w-139.5 shrink-0 flex-col pt-2">
       <p class="x-eyebrow x-rise" style="--i:0">AI로 영상 한 컷부터 작품까지</p>
       <h1 class="x-display x-rise mt-3" style="--i:1">무엇부터 만들까요?</h1>
       <div class="mt-8 grid grid-cols-2 gap-3">
         <a href="#screen-13" class="block cursor-pointer"><XCard class="x-rise x-lift flex h-22 flex-row items-center justify-start gap-3 px-5 py-0 text-left" style="--i:2">
-          <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><Sparkles :size="22" /></span>
+          <span class="flex h-5.5 w-5.5 shrink-0 items-center justify-center"><Sparkles :size="22" /></span>
           <p class="text-(length:--x-text-sm) font-medium">AI 제작 맡기기</p>
         </XCard></a>
         <a href="#screen-13" class="block cursor-pointer"><XCard class="x-rise x-lift flex h-22 flex-row items-center justify-start gap-3 px-5 py-0 text-left" style="--i:3">
-          <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><Play :size="22" /></span>
+          <span class="flex h-5.5 w-5.5 shrink-0 items-center justify-center"><Play :size="22" /></span>
           <div>
             <p class="text-(length:--x-text-sm) font-medium">영상 한 컷 만들기</p>
             <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">참조 이미지와 설명으로 바로 생성</p>
           </div>
         </XCard></a>
         <a href="#screen-06" class="block cursor-pointer"><XCard class="x-rise x-lift flex h-22 flex-row items-center justify-start gap-3 px-5 py-0 text-left" style="--i:4">
-          <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><Pencil :size="22" /></span>
+          <span class="flex h-5.5 w-5.5 shrink-0 items-center justify-center"><Pencil :size="22" /></span>
           <div>
             <p class="text-(length:--x-text-sm) font-medium">작품 시작하기</p>
             <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">시나리오부터 컷까지, 스튜디오에서</p>
           </div>
         </XCard></a>
         <a href="#screen-10" class="block cursor-pointer"><XCard class="x-rise x-lift flex h-22 flex-row items-center justify-start gap-3 px-5 py-0 text-left" style="--i:5">
-          <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center"><ImageIcon :size="22" /></span>
+          <span class="flex h-5.5 w-5.5 shrink-0 items-center justify-center"><ImageIcon :size="22" /></span>
           <p class="text-(length:--x-text-sm) font-medium">이미지 만들기</p>
         </XCard></a>
       </div>

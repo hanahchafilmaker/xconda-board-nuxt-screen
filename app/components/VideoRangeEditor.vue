@@ -312,15 +312,14 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           >
             <ChevronsLeftRight :size="14" />전체 선택
           </button>
-          <button
-            type="button"
+          <XChip as="button" type="button" :selected="loopRange"
             :aria-pressed="loopRange"
-            class="flex h-9 items-center gap-1 rounded-full border px-3 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-            :class="loopRange ? 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated)'"
+            class="flex h-9 items-center gap-1 px-3 text-(length:--x-text-xs)"
+            
             @click="toggleLoop"
           >
             <Repeat :size="14" />구간 반복 재생
-          </button>
+          </XChip>
         </span>
       </div>
 
@@ -362,7 +361,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           :style="{ left: `calc(${startPct}% - 22px)` }"
           @keydown="onHandleKey('start', $event)"
         >
-          <span class="flex h-full w-[14px] items-center justify-center rounded-l-sm bg-(--x-brand) text-black">
+          <span class="flex h-full w-3.5 items-center justify-center rounded-l-sm bg-(--x-brand) text-black">
             <span class="block h-5 w-[3px] rounded-sm bg-black/50" />
           </span>
         </div>
@@ -379,7 +378,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           :style="{ left: `calc(${endPct}% - 22px)` }"
           @keydown="onHandleKey('end', $event)"
         >
-          <span class="flex h-full w-[14px] items-center justify-center rounded-r-sm bg-(--x-brand) text-black">
+          <span class="flex h-full w-3.5 items-center justify-center rounded-r-sm bg-(--x-brand) text-black">
             <span class="block h-5 w-[3px] rounded-sm bg-black/50" />
           </span>
         </div>

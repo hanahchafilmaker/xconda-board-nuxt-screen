@@ -75,7 +75,7 @@ watch(() => route.query.lang, (v) => {
           <template #icon><Search :size="14" aria-hidden="true" /></template>
         </XInput>
         <div class="flex flex-wrap gap-1.5" role="radiogroup" aria-label="라이선스">
-          <button v-for="l in licenses" :key="l" type="button" role="radio" :aria-checked="license === l" class="h-10 rounded-full border px-3 text-(length:--x-text-xs)" :class="license === l ? 'border-(--x-brand) bg-(--x-brand)/10 font-semibold text-(--x-brand)' : 'border-(--x-border) bg-(--x-chip) text-(--x-text)'" @click="license = l">{{ l }}</button>
+          <XChip as="button" type="button" :selected="license === l" v-for="l in licenses" :key="l" role="radio" :aria-checked="license === l" class="h-10 px-3 text-(length:--x-text-xs)"  @click="license = l">{{ l }}</XChip>
         </div>
       </div>
 

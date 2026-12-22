@@ -21,7 +21,7 @@ defineProps({
       <XCard class="gap-0 py-0 w-full shrink-0 lg:w-75">
         <CardContent class="space-y-0 px-5 pt-5 pb-4">
           <p class="text-(length:--x-text-xs)">사진 넣기</p>
-          <div class="mt-2 flex h-[198px] items-center justify-center rounded-md border border-dashed border-(--x-border) bg-[rgba(255,255,255,0.03)]">
+          <div class="mt-2 flex h-49.5 items-center justify-center rounded-md border border-dashed border-(--x-border) bg-[rgba(255,255,255,0.03)]">
             <XButton as="a" href="#screen-08" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">사진 넣기</XButton>
           </div>
           <div class="mt-4 grid grid-cols-2 gap-4">
