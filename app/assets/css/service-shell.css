@@ -1812,3 +1812,12 @@ body:has(.generic-menu) .service-ai-fab {
 .service-uiux-more-menu button:hover, .service-uiux-more-menu button:focus-visible { background: var(--x-hover); outline: none; }
 /* F8: 랜딩(01)은 본문 '영상 한 컷 만들기'가 유일한 주 버튼 — 헤더 가입 버튼은 보조(외곽선) */
 .service:has(#screen-01) .service-common-header .service-common-join { background: transparent !important; color: var(--x-brand) !important; border: 1px solid color-mix(in srgb, var(--x-brand) 60%, transparent) !important; }
+
+/* XToggle: 셸의 버튼 공통 규칙(최소 높이 44px·모서리 md·위아래 여백)이 스위치까지 덮어
+   노란 네모로 보이던 문제. 스위치는 40×22 알약 모양 그대로 둔다 (2026-12-22). */
+.service .screen button.x-toggle {
+  height: 22px !important; min-height: 22px !important; max-height: 22px !important;
+  width: 40px; min-width: 40px; padding: 0 !important;
+  border-radius: var(--x-radius-pill) !important;
+}
+.service .screen button.x-toggle:active { transform: none; filter: none; }
