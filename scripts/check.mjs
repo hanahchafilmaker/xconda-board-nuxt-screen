@@ -282,8 +282,6 @@ const FIELD_EXCEPTIONS = {
   'app/components/McpCopyField.vue': '복사 상자 — 테두리 없는 읽기 전용 주소 + 복사 버튼이 한 상자',
   'app/pages/service.vue': '셸이 문자열로 그리는 화면 — 셸 대화창 입력은 x-field 클래스로 같은 모양',
   'app/components/blocking/': '블로킹보드 편집기 — 작은 숫자·좌표 칸이 빽빽한 전문 도구 (별도 단계에서 정리)',
-  'app/components/labs/': '시험장',
-  'app/pages/labs.vue': '시험장',
   'app/components/ui/': 'shadcn 원본 (XInput 바탕)',
 }
 const FIELD_RE = /<(?:textarea|select)\b|<input\b(?![^>]*\btype="(?:checkbox|radio|range|file|date|color|hidden)")/g
@@ -297,11 +295,10 @@ for (const file of walk(join(root, 'app'), ['.vue'])) {
 
 // ── 7. UI 라이브러리 하나 (2026-12-21) ─────────────────────────────────
 // 화면은 common/X* 공통 부품(바탕: shadcn-vue·Reka)만 쓴다. Nuxt UI·PrimeVue 등
-// 다른 UI 라이브러리를 다시 들이지 않는다. 시험은 /labs(app/components/labs, app/pages/labs.vue)에서만.
+// 다른 UI 라이브러리를 다시 들이지 않는다.
 const OTHER_UI = /from ['"](?:@nuxt\/ui|primevue|@primevue\/[^'"]+|@primeuix\/[^'"]+|vuetify|element-plus|naive-ui|ant-design-vue|quasar)['"]|<U(?:Card|Button|Slider|Modal|Input|Select|Table|Tabs|Badge|Alert|Form)[\s>]/
 for (const file of walk(join(root, 'app'), ['.vue', '.ts', '.js', '.css'])) {
   const r = rel(file)
-  if (r.startsWith('app/components/labs/') || r === 'app/pages/labs.vue') continue
   const text = readFileSync(file, 'utf8')
   const m = text.match(OTHER_UI) || (r.endsWith('.css') && text.match(/@import ['"](?:@nuxt\/ui|primevue)/))
   if (m) errors.push(`${r}:${lineOf(text, m.index)} 다른 UI 라이브러리 사용 (${m[0].trim()}) — common/X* 공통 부품을 쓸 것 (README "UI 부품 고르는 순서")`)

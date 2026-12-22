@@ -25,7 +25,6 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 | `/service?s=<1~47>&device=<pc\|ta\|mo>&lang=<en\|ja\|zh>` | 실제 서비스처럼 동작하는 프로토타입. 새로고침·딥링크·뒤로가기가 화면을 복원한다. `device`를 빼면 기기를 자동 판별하고, `lang`을 빼면 한국어다 |
 | `/1208` | 개발자 핸드오프 뷰어. PC 47화면을 나열하고 "크게 보기" 오버레이를 제공한다 |
 | `/admin` | 어드민 화면(`/service?s=47&device=pc`)으로 이동 |
-| `/labs` | 신규 라이브러리 시험 화면. 본체 번들과 분리(동적 import) |
 | `/catalog/` | 컴포넌트 카탈로그(Storybook) 정적 빌드. 본체 라우트가 아니라 배포 때 함께 얹는다 |
 | `/` | `/service`(실제 서비스 화면)로 이동 (`public/_redirects`의 302). 화면을 스크롤로 나열한 모음판은 `/1208`에서만 연다 |
 
@@ -97,7 +96,6 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 | 변수 | 쓰는 곳 | 내용 |
 |---|---|---|
 | `NUXT_PUBLIC_POSTHOG_KEY` / `NUXT_PUBLIC_POSTHOG_HOST` | 앱 | PostHog 분석 (호스트 기본값 `https://us.i.posthog.com`) |
-| `NUXT_PUBLIC_SENTRY_DSN` | 앱 | Sentry 오류 수집 |
 | `NOTION_TOKEN` | `scripts/sync-notion-qna.mjs` | 노션 Q&A 데이터베이스를 읽는 내부 통합 토큰 |
 | `NOTION_QNA_DB` | 같은 스크립트 | Q&A 데이터베이스 ID (없으면 스크립트 기본값) |
 | `QNA_LIMIT` / `QNA_DUMP` | 같은 스크립트 | 노출 개수(기본 10) / N을 주면 파일을 쓰지 않고 후보 상위 N개만 출력 |
@@ -193,7 +191,7 @@ npx --yes wrangler@4 pages deploy .output/public --project-name xconda-ui-previe
 3. `app/components/ui/` — shadcn-vue(Reka) 기초 부품. 1번 부품의 바탕이며 화면에서 직접 쓰지 않는다.
 4. 그래도 없으면 화면 안에 새로 만들지 말고 `common/`에 부품을 추가한다.
 
-- 다른 UI 라이브러리(Nuxt UI, PrimeVue 등)는 쓰지 않는다. `/labs` 밖에서 쓰면 lint가 실패한다.
+- 다른 UI 라이브러리(Nuxt UI, PrimeVue 등)는 쓰지 않는다. 쓰면 lint가 실패한다.
 - `app/components/blocks/`는 홈·랜딩·이미지 도구 화면이 쓰는 카드 그리드·검색 막대 블록이다. 같은 모양이 필요하면 여기서 가져온다.
 - **모달은 `XModal` 하나**로 만든다. 직접 `role="dialog"`·`aria-modal`을 쓰면 lint가 실패한다.
   ```vue
@@ -337,11 +335,11 @@ npm run build-storybook --prefix catalog  # 정적 빌드: catalog/storybook-sta
 
 ```
 app/
-  pages/            라우트: index(/→/service), service, 1208, admin(→s=47), labs
+  pages/            라우트: index(/→/service), service, 1208, admin(→s=47), legal/open-source
   components/
     viewer-1208/    화면 47개 (pc-01~47.vue)
     common/         X* 공통 컴포넌트 (접두사 없이 <XButton>으로 사용)
-    admin/ blocking/ blocks/ labs/ landing/ lists/ menus/ tools/
+    admin/ blocking/ blocks/ landing/ lists/ menus/ tools/
                     화면별·기능별 하위 컴포넌트
     ui/             shadcn-vue 기초 컴포넌트
     *.vue           공통 화면 컴포넌트 (가이드·허브·요금·MCP·에이전트 패널 등)

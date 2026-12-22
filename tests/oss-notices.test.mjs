@@ -14,6 +14,6 @@ test('패키지 이름·버전·라이선스·저작권자와 라이선스 원�
 })
 
 test('Apache 원문의 "copyright notice" 문장을 저작권자로 잡지 않는다', () => {
-  const p = readPackage('node_modules/dexie', {})
+  const p = readPackage('node_modules/class-variance-authority', {})
   assert.doesNotMatch(p.copyright, /notice that is included/)
 })
