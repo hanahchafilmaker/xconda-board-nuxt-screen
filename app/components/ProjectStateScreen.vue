@@ -49,7 +49,7 @@ const STATE_CFG = {
     assetHref: '#screen-32',
     ctaHref: { pc: '#screen-19', ta: '#screen-ta-32', mo: '#mo-32' },
     pcEmptyClass: 'mt-6 flex h-[334px] flex-col items-center justify-center text-center',
-    pcCtaClass: 'mt-4 h-[40px] whitespace-nowrap',
+    pcCtaClass: 'mt-4 h-10 whitespace-nowrap',
     tab: 'asset',
     historyTabVariant: 'ghost',
     assetTabVariant: 'primary',

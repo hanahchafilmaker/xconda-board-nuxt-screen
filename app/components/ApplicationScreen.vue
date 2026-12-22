@@ -292,8 +292,8 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
               </li>
             </ol>
             <div class="mt-6 flex flex-col gap-2" :class="{ 'sm:flex-row': !isMo }">
-              <a :href="workspaceHref" class="flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card)">워크스페이스 보기</a>
-              <a :href="pricingHref" class="flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-semibold text-(--x-text) outline-none transition hover:bg-(--x-hover) focus-visible:ring-2 focus-visible:ring-(--x-brand)">요금제 보기</a>
+              <a :href="workspaceHref" class="flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card)">워크스페이스 보기</a>
+              <a :href="pricingHref" class="flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-semibold text-(--x-text) outline-none transition hover:bg-(--x-hover) focus-visible:ring-2 focus-visible:ring-(--x-brand)">요금제 보기</a>
             </div>
             <button type="button" class="mt-2 flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-(--x-radius-md) px-4 text-(length:--x-text-sm) font-medium text-(--x-text-soft) outline-none transition hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="resetForm">
               새 신청 작성하기
@@ -381,7 +381,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                   <span class="text-(--x-brand)" aria-hidden="true">*</span>
                   <span class="sr-only">필수</span>
                 </span>
-                <SelectMenu v-model="form.plan" aria-label="희망 플랜" :options="planOptions" content-class="min-w-[280px]" @update:model-value="onInput('plan')">
+                <SelectMenu v-model="form.plan" aria-label="희망 플랜" :options="planOptions" content-class="min-w-70" @update:model-value="onInput('plan')">
                   <template #default="{ selected }">
                     <button
                       :id="uid('plan')" type="button" :disabled="submitting"
@@ -408,7 +408,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                   <span>월 사용량</span>
                   <span class="font-normal text-(--x-text-3)">(선택)</span>
                 </span>
-                <SelectMenu v-model="form.usage" aria-label="월 사용량" :options="usageOptions" content-class="min-w-[260px]">
+                <SelectMenu v-model="form.usage" aria-label="월 사용량" :options="usageOptions" content-class="min-w-65">
                   <template #default="{ selected }">
                     <button
                       :id="uid('usage')" type="button" :disabled="submitting"

@@ -54,7 +54,7 @@ function confirmPick() {
         <p class="x-subtitle max-w-[885px]">회색 배경에 정면 전신 · 후면 전신 · 얼굴 클로즈업 3패널로 만들어요. 항상 이 템플릿 형태예요.</p>
       </div>
       <div class="flex flex-col gap-4 lg:flex-row">
-      <XCard class="gap-0 py-0 w-full shrink-0 lg:w-[300px]">
+      <XCard class="gap-0 py-0 w-full shrink-0 lg:w-75">
         <CardContent class="space-y-0 px-5 pt-5 pb-4">
           <p class="text-(length:--x-text-xs)">사진 넣기</p>
           <div class="mt-2 flex h-[198px] items-center justify-center rounded-md border border-dashed border-(--x-border) bg-[rgba(255,255,255,0.03)]">

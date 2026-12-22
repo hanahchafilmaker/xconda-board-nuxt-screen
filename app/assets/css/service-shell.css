@@ -870,9 +870,9 @@
 .service-common-join { background: var(--x-brand); color: #111 !important; font-weight: 800; margin-left:4px; }
 .service-common-join:hover { background: var(--x-brand); filter: brightness(1.06); }
 /* 검은 배경에 검은 글자 방지: 노랑·분홍 버튼 배경을 셸 투명 규칙보다 우선 */
-.service .screen button[class*="bg-[#ffc400]"] { background: #ffc400 !important; color: #000 !important; }
-.service .screen button[class*="bg-[#ff7a7a]"] { background: #ff7a7a !important; color: #000 !important; }
-.service .screen button[class*="bg-[#ffd34d]"] { background: #ffd34d !important; }
+.service .screen button.bb-fill-brand { background: var(--x-brand) !important; color: var(--x-on-brand) !important; }
+.service .screen button.bb-fill-error { background: var(--x-error-soft) !important; color: var(--x-on-brand) !important; }
+.service .screen button.bb-fill-brand-hover { background: var(--x-brand-hover) !important; }
 /* 블로킹 파일 메뉴가 헤더·단계 바 위에 열리게 */
 .bb-ui header { overflow: visible; }
 .bb-ui [role="menu"] { z-index: 200; background: var(--x-elevated, #1d1f24); }

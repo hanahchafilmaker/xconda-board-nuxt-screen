@@ -65,13 +65,13 @@ watch(() => route.query.lang, (v) => {
 <template>
   <ShellFrame :screen="3">
   <div ref="rootRef" class="bg-(--x-bg) text-(--x-text)">
-    <main class="mx-auto w-full max-w-[960px] px-5 py-8">
+    <main class="mx-auto w-full max-w-240 px-5 py-8">
       <p class="x-eyebrow">약관 및 정책</p>
       <h1 class="x-h1 mt-1">오픈소스 고지</h1>
       <p v-if="data" class="m-0 mt-2 text-(length:--x-text-sm) text-(--x-text-3)" :title="`목록 생성 ${data.generatedAt.slice(0, 10)}`">{{ data.packages.length }}개 패키지</p>
 
       <div class="mt-5 flex flex-wrap items-center gap-2">
-        <XInput v-model="query" type="search" aria-label="패키지 찾기" placeholder="패키지 찾기" class="min-w-[220px] flex-1">
+        <XInput v-model="query" type="search" aria-label="패키지 찾기" placeholder="패키지 찾기" class="min-w-55 flex-1">
           <template #icon><Search :size="14" aria-hidden="true" /></template>
         </XInput>
         <div class="flex flex-wrap gap-1.5" role="radiogroup" aria-label="라이선스">
@@ -95,7 +95,7 @@ watch(() => route.query.lang, (v) => {
           </summary>
           <div class="bg-(--x-card-muted) px-4 py-3">
             <a :href="p.homepage" target="_blank" rel="noopener" class="text-(length:--x-text-xs) font-semibold text-(--x-brand) hover:underline">패키지 페이지</a>
-            <pre v-if="p.text && data.texts[p.text]" class="m-0 mt-2 max-h-[280px] overflow-auto whitespace-pre-wrap text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)" translate="no">{{ data.texts[p.text] }}</pre>
+            <pre v-if="p.text && data.texts[p.text]" class="m-0 mt-2 max-h-70 overflow-auto whitespace-pre-wrap text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)" translate="no">{{ data.texts[p.text] }}</pre>
           </div>
         </details>
         <p v-if="!list.length" class="m-0 px-4 py-6 text-center text-(length:--x-text-sm) text-(--x-text-3)">맞는 패키지가 없어요</p>

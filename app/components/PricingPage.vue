@@ -27,13 +27,13 @@ const href = computed(() => {
     <div class="x-page-head mb-4!">
       <p class="x-eyebrow">요금제</p>
       <h1 class="x-h1">모든 기능을 하나의 구독으로</h1>
-      <p class="x-subtitle max-w-[720px]">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
+      <p class="x-subtitle max-w-180">어떤 요금제든 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.</p>
     </div>
     <!-- 탭·결제 주기 한 줄 (F6) -->
     <div class="flex max-w-full shrink-0 flex-wrap items-center gap-2">
-      <SegmentControl v-model="planTab" class="x-seg-keep w-[300px] max-w-full" aria-label="요금 종류" :options="[{ value: 'sub', label: '구독' }, { value: 'pack', label: '크레딧 팩' }, { value: 'org', label: '조직 요금제' }]" />
+      <SegmentControl v-model="planTab" class="x-seg-keep w-75 max-w-full" aria-label="요금 종류" :options="[{ value: 'sub', label: '구독' }, { value: 'pack', label: '크레딧 팩' }, { value: 'org', label: '조직 요금제' }]" />
       <template v-if="planTab === 'sub'">
-        <SegmentControl v-model="billing" tone="neutral" class="x-seg-keep w-[200px]" aria-label="결제 주기" :options="[{ value: 'monthly', label: '월간 결제' }, { value: 'yearly', label: '연간 결제' }]" />
+        <SegmentControl v-model="billing" tone="neutral" class="x-seg-keep w-50" aria-label="결제 주기" :options="[{ value: 'monthly', label: '월간 결제' }, { value: 'yearly', label: '연간 결제' }]" />
         <XHint text="연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)" side="bottom" />
       </template>
     </div>
@@ -75,14 +75,14 @@ const href = computed(() => {
       <p class="pp-span x-aux leading-relaxed">크레딧 팩은 구매일로부터 1년 동안 쓸 수 있어요. 오래된 크레딧부터 차감돼요. 조직은 크레딧 팩을 직접 구매할 수 없고, 개인이 구매해 조직 워크스페이스로 할당하는 방식으로만 쓸 수 있어요.</p>
     </div>
 
-    <p class="x-body-sm max-w-[860px] text-(--x-text-2)">예상치예요. 실제 차감은 생성 화면에 표시돼요.</p>
-    <p class="x-notice max-w-[860px]">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
-    <p class="x-body-sm max-w-[860px] text-(--x-text-2)">480p 초안으로 먼저 확인하세요.</p>
+    <p class="x-body-sm max-w-215 text-(--x-text-2)">예상치예요. 실제 차감은 생성 화면에 표시돼요.</p>
+    <p class="x-notice max-w-215">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
+    <p class="x-body-sm max-w-215 text-(--x-text-2)">480p 초안으로 먼저 확인하세요.</p>
 
     <div class="mt-8 flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 class="x-h2">워크스페이스</h2>
-        <p class="x-subtitle max-w-[860px]">조직 구독·Enterprise 전용이에요.</p>
+        <p class="x-subtitle max-w-215">조직 구독·Enterprise 전용이에요.</p>
       </div>
       <XButton as="a" :href="href.apply" title="신청 후 심사해 안내해요" class="h-11 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold" data-apply>이용 신청</XButton>
     </div>

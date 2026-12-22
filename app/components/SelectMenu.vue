@@ -108,7 +108,7 @@ function onSearchKeydown(e: KeyboardEvent) {
         :align="align"
         :side-offset="6"
         :collision-padding="12"
-        class="select-menu-content z-[85] max-h-[min(340px,70dvh)] min-w-[180px] max-w-[min(340px,calc(100vw-24px))] overflow-y-auto overflow-x-hidden rounded-(--x-radius-lg) border border-(--x-border-strong) bg-(--x-elevated) p-1.5 text-(--x-text) shadow-[0_20px_56px_rgba(0,0,0,0.62)] outline-none"
+        class="select-menu-content z-[85] max-h-[min(340px,70dvh)] min-w-45 max-w-[min(340px,calc(100vw-24px))] overflow-y-auto overflow-x-hidden rounded-(--x-radius-lg) border border-(--x-border-strong) bg-(--x-elevated) p-1.5 text-(--x-text) shadow-[0_20px_56px_rgba(0,0,0,0.62)] outline-none"
         :class="contentClass"
         @open-auto-focus="searchable && $event.preventDefault()"
       >
@@ -129,7 +129,7 @@ function onSearchKeydown(e: KeyboardEvent) {
         <DropdownMenuItem
           v-for="opt in filteredOptions"
           :key="opt.value"
-          class="flex min-h-[36px] cursor-pointer items-center gap-2 break-keep rounded-(--x-radius-md) px-3 py-2 text-left text-(length:--x-text-sm) outline-none transition-colors data-[highlighted]:bg-(--x-hover) active:bg-(--x-border)"
+          class="flex min-h-9 cursor-pointer items-center gap-2 break-keep rounded-(--x-radius-md) px-3 py-2 text-left text-(length:--x-text-sm) outline-none transition-colors data-[highlighted]:bg-(--x-hover) active:bg-(--x-border)"
           :class="opt.value === modelValue ? 'font-bold text-(--x-brand)' : 'text-(--x-text)'"
           @select="emit('update:modelValue', opt.value)"
         >

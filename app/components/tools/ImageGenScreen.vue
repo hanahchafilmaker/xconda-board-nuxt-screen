@@ -201,7 +201,7 @@ const onLayerKeydown = (event, layer) => {
             </div>
             <div>
               <div class="x-prompt-head"><p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">프롬프트<XHint text="@를 치면 내 에셋을 불러와요. 작성하는 동안 프롬프트·레퍼런스가 자동 저장돼요." /></p></div>
-              <div class="x-prompt-box"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-[96px] w-full resize-none rounded-lg border border-(--x-border) bg-[rgba(255,255,255,0.03)] p-3 pb-12 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
+              <div class="x-prompt-box"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-24 w-full resize-none rounded-lg border border-(--x-border) bg-[rgba(255,255,255,0.03)] p-3 pb-12 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
               <div class="x-prompt-meta"><span class="flex-1" /><span class="shrink-0 pt-0.5 tabular-nums x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
             </div>
             <div class="flex flex-wrap gap-2">

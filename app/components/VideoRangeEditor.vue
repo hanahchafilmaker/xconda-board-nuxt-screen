@@ -235,7 +235,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
 <template>
   <div class="video-range-editor">
     <!-- 플레이어 -->
-    <div class="relative overflow-hidden bg-black" :class="compact ? 'h-[200px]' : 'aspect-video max-h-[420px] w-full'">
+    <div class="relative overflow-hidden bg-black" :class="compact ? 'h-50' : 'aspect-video max-h-105 w-full'">
       <video
         ref="videoEl"
         :src="videoSrc"

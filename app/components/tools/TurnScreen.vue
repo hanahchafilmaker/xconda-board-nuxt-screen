@@ -15,7 +15,7 @@ defineProps({
           <h1 class="x-h1">Turn</h1>
           <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-[130px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
         </div>
-        <p class="x-subtitle max-w-[720px]">사진 1장(방향별 최대 4장)으로 360° 공간을 만들고, 원하는 시점을 프레임으로 저장합니다.</p>
+        <p class="x-subtitle max-w-180">사진 1장(방향별 최대 4장)으로 360° 공간을 만들고, 원하는 시점을 프레임으로 저장합니다.</p>
       </div>
           <p class="mb-0 mt-0 inline-flex rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">Turn 공간 만들기는 크레딧이 차감돼요 · 작업 1건 예상 90~156 크레딧 (모델에 따라 다름)</p>
       <div class="mt-0 flex h-[46px] flex-wrap items-center gap-2 pt-4 text-(length:--x-text-xs)">
@@ -25,14 +25,14 @@ defineProps({
         <span class="flex h-5 w-5 items-center justify-center rounded-full border border-(--x-border) text-(length:--x-text-xs)">5</span><span>프레임 저장</span>
       </div>
       <div class="mt-0 flex flex-col gap-4 pt-4 pb-4 lg:flex-row">
-        <XCard class="gap-0 py-0 w-full shrink-0 lg:w-[300px]">
+        <XCard class="gap-0 py-0 w-full shrink-0 lg:w-75">
           <CardContent class="flex flex-1 flex-col space-y-0 px-5 pt-5 pb-4">
             <p class="text-(length:--x-text-xs) text-(--x-text-3)">방향별 사진 1장이면 충분</p>
             <div class="mt-2 grid grid-cols-2 gap-2">
-              <div class="flex h-[92px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">앞</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
-              <div class="flex h-[92px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">왼쪽</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
-              <div class="flex h-[92px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">오른쪽</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
-              <div class="flex h-[92px] flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">뒤</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
+              <div class="flex h-23 flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">앞</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
+              <div class="flex h-23 flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">왼쪽</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
+              <div class="flex h-23 flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">오른쪽</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
+              <div class="flex h-23 flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">뒤</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
             </div>
             <div class="pt-4"><p class="text-(length:--x-text-xs)">또는 글로 설명</p><p class="mt-2 min-h-[90px] rounded-md border border-(--x-border) bg-[rgba(255,255,255,0.03)] px-3 py-2 text-(length:--x-text-xs)">현대식 2층 주택 앞마당과 차고, 맑은 여름 아침</p></div>
             <div class="flex items-center gap-2.5 pt-3"><p class="shrink-0 whitespace-nowrap text-(length:--x-text-xs)">저장 위치</p><p class="min-w-0 flex-1 text-(length:--x-text-xs) leading-snug text-(--x-text-3)">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
@@ -43,7 +43,7 @@ defineProps({
         </XCard>
         <XCard class="gap-0 py-0 min-w-0 flex-1 overflow-hidden">
           <div class="relative">
-            <img src="~/assets/img/1208/07f523cf674f1c9d90eb9bcf9d60bd529af556f3.webp" alt="Turn 360° 공간" class="h-[280px] w-full object-cover sm:h-[380px] lg:h-[458px]" loading="eager" decoding="async">
+            <img src="~/assets/img/1208/07f523cf674f1c9d90eb9bcf9d60bd529af556f3.webp" alt="Turn 360° 공간" class="h-70 w-full object-cover sm:h-95 lg:h-[458px]" loading="eager" decoding="async">
             <span class="absolute top-[11px] left-[11px] rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">0° · 정면</span>
             <span class="absolute bottom-[10px] right-[12px] rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">끌어서 둘러보기</span>
           </div>

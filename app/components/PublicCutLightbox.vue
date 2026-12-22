@@ -114,7 +114,7 @@ onBeforeUnmount(() => {
       class="x-fade-in fixed inset-0 z-[120] flex items-center justify-center bg-black/92 p-4 text-(--x-text) outline-none"
       @click.self="close"
     >
-      <div class="max-h-[92dvh] w-full max-w-[1240px] overflow-y-auto">
+      <div class="max-h-[92dvh] w-full max-w-310 overflow-y-auto">
         <div class="mb-3 flex items-start gap-3">
           <div class="min-w-0 flex-1">
             <p class="m-0 truncate text-(length:--x-text-base) font-bold">{{ modelValue.title }}</p>
@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
             <button type="button" class="mt-3 h-9 rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) font-bold text-(--x-text)" @click="copyPrompt">{{ copied ? '복사됨' : '프롬프트 복사' }}</button>
             <p class="m-0 mt-5 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">레퍼런스</p>
             <div class="mt-2 flex flex-wrap gap-2">
-              <figure v-for="r in refs" :key="r.label" class="m-0 w-[120px]">
+              <figure v-for="r in refs" :key="r.label" class="m-0 w-30">
                 <button type="button" class="block w-full cursor-zoom-in rounded-lg p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :aria-label="`${r.label} 레퍼런스 크게 보기`" @click="zoomRef = r">
                   <img :src="r.img" :alt="`${r.label} ${r.role} 레퍼런스`" class="aspect-video w-full rounded-lg border border-(--x-border) object-cover transition hover:border-(--x-brand)">
                 </button>

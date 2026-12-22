@@ -100,7 +100,7 @@ function exportPremiere() {
 
 <template>
   <div class="fixed inset-0 z-[60] flex flex-col bg-(--x-bg)" role="dialog" aria-label="카드 편집">
-    <div class="flex min-h-[56px] flex-wrap items-center gap-2 border-b border-(--x-border) px-4 py-2">
+    <div class="flex min-h-14 flex-wrap items-center gap-2 border-b border-(--x-border) px-4 py-2">
       <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="emit('close')">
         <ArrowLeft :size="15" />라이브러리
       </button>
@@ -119,7 +119,7 @@ function exportPremiere() {
       <!-- 에이전트 대화 -->
       <section class="flex min-h-0 flex-col border-(--x-border)" :class="isMo ? 'order-2 border-t' : 'border-r'" aria-label="에이전트 대화">
         <p class="px-4 pt-3 text-(length:--x-text-xs) font-bold text-(--x-text-2)">에이전트 대화 — 지시하면 카드에 반영돼요</p>
-        <div class="min-h-0 flex-1 space-y-2 overflow-y-auto px-4 py-3" :class="isMo ? 'max-h-[240px]' : ''">
+        <div class="min-h-0 flex-1 space-y-2 overflow-y-auto px-4 py-3" :class="isMo ? 'max-h-60' : ''">
           <p v-for="(m, i) in messages" :key="i" class="rounded-xl px-3 py-2 text-(length:--x-text-sm) leading-relaxed"
              :class="m.role === 'user' ? 'ml-8 bg-(--x-brand)/15 text-(--x-text)' : 'mr-4 bg-(--x-elevated) text-(--x-text-2)'">{{ m.text }}</p>
         </div>

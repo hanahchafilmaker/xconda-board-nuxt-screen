@@ -378,7 +378,7 @@ watch(previewRole, (value) => {
         ? 'position:relative;width:768px;height:1024px;overflow:hidden;background:var(--x-bg);color:var(--x-text)'
         : 'background:var(--x-bg);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden'"
   >
-    <div class="flex h-full flex-col" :class="isMo ? 'mx-auto h-[844px] w-[390px] max-w-full' : ''">
+    <div class="flex h-full flex-col" :class="isMo ? 'mx-auto h-211 w-[390px] max-w-full' : ''">
       <!-- 상단 바 -->
 
       <!-- 본문 (내부 스크롤) -->
@@ -402,7 +402,7 @@ watch(previewRole, (value) => {
             <!-- F12: 일상 묶음의 대표 행동(멤버 초대)은 머리말 오른쪽 주 버튼 — 관리 묶음은 좌석 카드에 같은 버튼이 있어 숨김 -->
             <div v-if="isAdmin" class="flex w-full flex-wrap items-center gap-2 md:w-auto">
               <button v-if="group === 'daily'" type="button" class="ws-primary-btn shrink-0" :disabled="seatsLeft !== null && seatsLeft <= 0" :title="seatsLeft !== null && seatsLeft <= 0 ? '빈자리가 없어요. 플랜을 올리거나 대기 중인 초대를 취소하세요.' : undefined" @click="goInvite"><UserPlus :size="16" aria-hidden="true" />멤버 초대</button>
-              <SegmentControl v-model="group" tone="neutral" size="sm" class="w-full shrink-0 md:w-[208px]" aria-label="워크스페이스 묶음" :options="groupOptions" />
+              <SegmentControl v-model="group" tone="neutral" size="sm" class="w-full shrink-0 md:w-52" aria-label="워크스페이스 묶음" :options="groupOptions" />
             </div>
           </div>
 
@@ -411,7 +411,7 @@ watch(previewRole, (value) => {
             v-if="notice"
             role="status"
             aria-live="polite"
-            class="mt-4 flex min-h-[44px] items-center gap-2 rounded-(--x-radius-md) border px-3.5 py-2 text-(length:--x-text-sm)"
+            class="mt-4 flex min-h-11 items-center gap-2 rounded-(--x-radius-md) border px-3.5 py-2 text-(length:--x-text-sm)"
             :class="noticeKind === 'error'
               ? 'border-(--x-error-bg) bg-(--x-error-bg) text-(--x-error-soft)'
               : 'border-(--x-warning-bg) bg-(--x-warning-bg) text-(--x-warning-soft)'"
@@ -488,7 +488,7 @@ watch(previewRole, (value) => {
               <div class="mt-3 flex flex-wrap items-end gap-x-6 gap-y-3">
                 <div>
                   <p :id="id('role-label')" class="m-0 mb-1.5 font-semibold x-aux">내 권한 미리보기</p>
-                  <SegmentControl v-model="previewRole" tone="neutral" size="sm" class="w-[208px]" aria-label="내 권한 미리보기" :options="roleOptions" />
+                  <SegmentControl v-model="previewRole" tone="neutral" size="sm" class="w-52" aria-label="내 권한 미리보기" :options="roleOptions" />
                 </div>
                 <div>
                   <p :id="id('plan-label')" class="m-0 mb-1.5 font-semibold x-aux">플랜 미리보기</p>
@@ -584,7 +584,7 @@ watch(previewRole, (value) => {
                     class="mt-2.5 flex flex-wrap items-start gap-2 pl-14"
                     @submit.prevent="saveRename(member)"
                   >
-                    <div class="min-w-[160px] flex-1">
+                    <div class="min-w-40 flex-1">
                       <XInput
                         :ref="(el) => { if (el) renameInputEl = el }"
                         v-model="draftName"
@@ -707,7 +707,7 @@ watch(previewRole, (value) => {
                     class="mt-2.5 flex flex-wrap items-start gap-2 pl-14"
                     @submit.prevent="saveRename(invite)"
                   >
-                    <div class="min-w-[160px] flex-1">
+                    <div class="min-w-40 flex-1">
                       <XInput
                         :ref="(el) => { if (el) renameInputEl = el }"
                         v-model="draftName"
@@ -792,7 +792,7 @@ watch(previewRole, (value) => {
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <a
                     :href="hrefs.projects"
-                    class="flex min-h-[44px] items-center gap-2 rounded-lg px-1 text-(length:--x-text-sm) font-bold text-(--x-text) no-underline hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+                    class="flex min-h-11 items-center gap-2 rounded-lg px-1 text-(length:--x-text-sm) font-bold text-(--x-text) no-underline hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
                     :aria-label="`${project.name} 프로젝트 열기`"
                   >
                     <Folder :size="16" class="text-(--x-text-2)" aria-hidden="true" />{{ project.name }}
@@ -817,7 +817,7 @@ watch(previewRole, (value) => {
                   >
                   <div class="flex shrink-0 items-center gap-2">
                     <XInput
-                      inputmode="numeric" class="w-[104px] text-right font-bold"
+                      inputmode="numeric" class="w-26 text-right font-bold"
                       :value="allocDraft[project.id] ?? fmt(project.alloc)"
                       :disabled="!isAdmin"
                       :aria-label="`${project.name} 예산 크레딧`"
@@ -894,7 +894,7 @@ watch(previewRole, (value) => {
                 <h2 :id="id('usage-title')" class="m-0 x-h3">일별 사용량</h2>
                 <p class="m-0 mt-1 x-aux">{{ usageRange === '7' ? '최근 7일' : '최근 30일' }} 합계 {{ fmt(usageRangeTotal) }}크레딧</p>
               </div>
-              <SegmentControl v-model="usageRange" tone="neutral" size="sm" class="w-full shrink-0 md:w-[208px]" aria-label="사용량 기간" :options="usageRangeOptions" />
+              <SegmentControl v-model="usageRange" tone="neutral" size="sm" class="w-full shrink-0 md:w-52" aria-label="사용량 기간" :options="usageRangeOptions" />
             </div>
             <div class="ws-chart mt-4" role="img" :aria-label="`일별 사용량 막대 그래프, ${usageSeries[0].label}부터 ${usageSeries[usageSeries.length - 1].label}까지, 최대 ${fmt(Math.max(...usageSeries.map((d) => d.value)))}크레딧`" @mouseleave="usageHover = -1">
               <div class="ws-chart-grid" aria-hidden="true">

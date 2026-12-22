@@ -22,7 +22,7 @@ function onCardClick(event) {
   <!-- 시트 보기: 논리 시트 그리드 셀 -->
   <article v-if="variant === 'sheet'" class="min-h-max overflow-hidden rounded-(--x-radius-sm) border bg-(--x-card-muted)" :class="selected ? 'border-(--x-brand)' : 'border-(--x-border)'" @click="onCardClick">
     <div class="relative">
-      <img :src="cut.img" :alt="`CUT ${index + 1}`" class="block aspect-video h-[92px] w-full object-cover" loading="lazy">
+      <img :src="cut.img" :alt="`CUT ${index + 1}`" class="block aspect-video h-23 w-full object-cover" loading="lazy">
       <XChip class="absolute left-1.5 top-1.5 bg-(--x-black)/60 px-1.5 py-px text-(length:--x-text-xs) font-bold text-(--x-white)">{{ index + 1 }}</XChip>
       <button type="button" data-act="expand" aria-label="크게 보기" title="크게 보기" class="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-md bg-(--x-black)/55 text-(--x-white)/90 backdrop-blur transition hover:bg-(--x-black)/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Expand :size="13" /></button>
       <span class="cut-drag-handle absolute bottom-1 left-1 flex h-8 w-8 items-center justify-center rounded-md bg-(--x-black)/55 text-(--x-white)/90" role="button" aria-label="CUT 순서 바꾸기"><GripVertical :size="13" /></span>
@@ -32,7 +32,7 @@ function onCardClick(event) {
   <!-- 모바일: 가로 행 -->
   <article v-else-if="variant === 'mo'" class="flex gap-3 rounded-(--x-radius-lg) border bg-(--x-card-muted) p-2.5" :class="selected ? 'border-(--x-brand)' : 'border-(--x-border)'" @click="onCardClick">
     <span class="cut-drag-handle flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center text-(--x-text-3)" role="button" aria-label="CUT 순서 바꾸기"><GripVertical :size="14" /></span>
-    <div class="relative shrink-0 self-center"><img :src="cut.img" :alt="`CUT ${index + 1}`" class="block aspect-[3/2] h-[64px] w-[96px] rounded-(--x-radius-sm) object-cover" loading="lazy"><button type="button" data-act="expand" aria-label="크게 보기" title="크게 보기" class="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-md bg-(--x-black)/55 text-(--x-white)/90 backdrop-blur transition hover:bg-(--x-black)/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Expand :size="13" /></button></div>
+    <div class="relative shrink-0 self-center"><img :src="cut.img" :alt="`CUT ${index + 1}`" class="block aspect-[3/2] h-16 w-24 rounded-(--x-radius-sm) object-cover" loading="lazy"><button type="button" data-act="expand" aria-label="크게 보기" title="크게 보기" class="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-md bg-(--x-black)/55 text-(--x-white)/90 backdrop-blur transition hover:bg-(--x-black)/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Expand :size="13" /></button></div>
     <div class="min-w-0 flex-1">
       <div class="flex items-center justify-between gap-1">
         <XChip class="px-2 py-0.5 text-(length:--x-text-xs) font-semibold">CUT {{ index + 1 }} · {{ cut.durationSec }}초</XChip>

@@ -9,7 +9,7 @@
 //             옮길 때마다 경고 수가 줄어드는 래칫으로 쓴다.
 //
 // CSS 파일(app/assets/css/*)은 토큰 정의처라 색상 검사에서 제외한다.
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -303,6 +303,53 @@ for (const file of walk(join(root, 'app'), ['.vue', '.ts', '.js', '.css'])) {
   const m = text.match(OTHER_UI) || (r.endsWith('.css') && text.match(/@import ['"](?:@nuxt\/ui|primevue)/))
   if (m) errors.push(`${r}:${lineOf(text, m.index)} 다른 UI 라이브러리 사용 (${m[0].trim()}) — common/X* 공통 부품을 쓸 것 (README "UI 부품 고르는 순서")`)
 }
+
+// ── 8. 토큰·컴포넌트 통일 래칫 (2026-12-22) ───────────────────────────
+// 화면(.vue)에서 셋을 센다. 파일마다 기준값(scripts/ui-baseline.json)보다 늘면 오류.
+//   hex   : 색을 #hex로 직접 씀 → --x-* 토큰
+//   px    : h-[42px] 같은 고정 크기 → 토큰 간격·컴포넌트 기본 크기
+//   button: XButton 대신 날 <button> → XButton(·XChip·XIconButton). 메뉴 항목·탭 같은
+//           역할 버튼은 공통 부품 안(common/)에서만 허용
+// 줄이면 `node scripts/check.mjs --update-baseline`로 기준값을 낮춘다(늘리는 갱신은 거부).
+const UI_METRICS = {
+  hex: /#[0-9a-fA-F]{3,8}\b/g,
+  px: /\b(?:min-|max-)?[hw]-\[[0-9.]+px\]/g,
+  button: /<button\b/g,
+}
+const baselinePath = join(root, 'scripts/ui-baseline.json')
+const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : {}
+const current = {}
+const totals = { hex: 0, px: 0, button: 0 }
+for (const file of vueFiles) {
+  const r = rel(file).split(sep).join('/')
+  if (r.startsWith('app/components/common/')) continue
+  const text = readFileSync(file, 'utf8')
+  const row = {}
+  for (const [k, re] of Object.entries(UI_METRICS)) {
+    const n = (text.match(re) ?? []).length
+    if (n) { row[k] = n; totals[k] += n }
+  }
+  if (Object.keys(row).length) current[r] = row
+}
+const grew = []
+for (const [r, row] of Object.entries(current)) {
+  for (const [k, n] of Object.entries(row)) {
+    const base = baseline[r]?.[k] ?? 0
+    if (n > base) grew.push(`${r} ${k} ${base}→${n}`)
+  }
+}
+if (process.argv.includes('--update-baseline')) {
+  if (grew.length && existsSync(baselinePath)) {
+    console.log(`기준값을 올리는 갱신은 거부: ${grew.join(', ')}`)
+    process.exit(1)
+  }
+  const sorted = Object.fromEntries(Object.entries(current).sort(([a], [b]) => a.localeCompare(b)))
+  writeFileSync(baselinePath, `${JSON.stringify(sorted, null, 2)}\n`)
+  console.log(`ui-baseline 갱신: hex ${totals.hex} · px ${totals.px} · button ${totals.button}`)
+  process.exit(0)
+}
+for (const g of grew) errors.push(`통일 래칫: ${g} (토큰·공통 부품을 쓸 것)`)
+notes.push(`통일 남은 수: hex ${totals.hex} · px ${totals.px} · 날 button ${totals.button}`)
 
 // ── 결과 ─────────────────────────────────────────────────────────────
 for (const note of notes) console.log(`  ${note}`)
