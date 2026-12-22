@@ -214,12 +214,12 @@ const reorder = useReferenceReorder({
             <XInput v-model="query" type="search" placeholder="이름·프로젝트로 찾기" aria-label="이름·프로젝트로 찾기" class="w-full"><template #icon><Search :size="16" /></template></XInput>
           </label>
           <div class="mt-2.5 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="종류 필터">
-            <button
-              v-for="chip in kindChips" :key="chip.id" type="button" :aria-pressed="kindFilter === chip.id"
-              class="flex h-11 shrink-0 items-center rounded-full border px-3.5 text-(length:--x-text-sm) font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-              :class="kindFilter === chip.id ? 'border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand)' : 'border-(--x-border) bg-(--x-elevated) text-(--x-text-soft) hover:bg-(--x-hover)'"
+            <XChip as="button" type="button" :selected="kindFilter === chip.id"
+              v-for="chip in kindChips" :key="chip.id" :aria-pressed="kindFilter === chip.id"
+              class="flex h-11 shrink-0 items-center px-3.5 text-(length:--x-text-sm)"
+              
               @click="kindFilter = chip.id"
-            >{{ chip.label }}</button>
+            >{{ chip.label }}</XChip>
           </div>
         </div>
         <div class="min-h-0 flex-1 overflow-y-auto px-4 py-3">

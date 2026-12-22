@@ -108,7 +108,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
           <div v-if="step !== 3" class="flx-v2-settings-column mx-auto w-190 max-w-full shrink-0 overflow-y-auto px-5 py-4">
             <template v-if="step === 1">
               <div class="mt-4 flex flex-wrap items-center gap-2">
-                <button v-for="s in scenes" :key="s.id" type="button" data-act="scene-select" :data-arg="s.id" class="h-8 rounded-full border px-3 text-(length:--x-text-xs)" :class="s.id === activeSceneId ? 'border-(--x-brand) bg-(--x-brand)/10 font-semibold text-(--x-brand)' : 'border-(--x-border) bg-(--x-chip) text-(--x-text)'">{{ s.name }}</button>
+                <XChip as="button" type="button" :selected="s.id === activeSceneId" v-for="s in scenes" :key="s.id" data-act="scene-select" :data-arg="s.id" class="h-8 px-3 text-(length:--x-text-xs)" >{{ s.name }}</XChip>
                 <button type="button" data-act="scene-add" class="flex h-8 items-center gap-1 rounded-full border border-dashed border-(--x-border-strong) px-3 text-(length:--x-text-xs) text-(--x-text-2)"><Plus :size="13" />장면 추가</button>
                 <XButton variant="outline" data-act="scene-delete" aria-label="장면 삭제" title="장면 삭제" class="flex h-8 w-8 items-center justify-center"><Trash2 :size="13" /></XButton>
               </div>
@@ -230,7 +230,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               </div>
               <div class="mt-3 flex flex-wrap items-center gap-2">
                 <span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">빠른 편집</span>
-                <button v-for="q in quickEdits" :key="q" type="button" data-act="quick-edit" :data-arg="q" class="h-8 rounded-full border px-3 text-(length:--x-text-xs)" :class="retouch === q ? 'border-(--x-brand) bg-(--x-brand)/10 font-semibold text-(--x-brand)' : 'border-(--x-border) bg-(--x-chip) text-(--x-text)'">{{ q }}</button>
+                <XChip as="button" type="button" :selected="retouch === q" v-for="q in quickEdits" :key="q" data-act="quick-edit" :data-arg="q" class="h-8 px-3 text-(length:--x-text-xs)" >{{ q }}</XChip>
               </div>
               <label class="mt-3 block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">리터치</span><XTextarea v-model="retouch" rows="2" aria-label="리터치 지시" placeholder="고치고 싶은 부분을 적어 주세요" class="mt-1 resize-none" /></label>
               <XButton variant="outline" v-if="!regenAsk" data-act="regen-ask" class="mt-3 h-10 w-full text-(length:--x-text-sm)">이 CUT 다시 생성 · ✦ 50</XButton>

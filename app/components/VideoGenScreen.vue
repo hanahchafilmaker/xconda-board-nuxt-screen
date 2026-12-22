@@ -202,24 +202,24 @@ watch(videoModel, (id, prevId) => {
           <p v-if="mode === 'reference'" class="py-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 유무로 자동 판정돼요 — 없으면 텍스트만으로, 넣으면 참조해서 만들어요.</p>
           <div v-if="mode === 'edit' || mode === 'extend'" class="flex shrink-0 flex-col gap-1.5 py-1">
             <p class="text-(length:--x-text-sm) leading-relaxed">원본 영상 <span class="text-(length:--x-text-xs) text-(--x-text-3)">필수{{ mode === 'edit' && spec.id.startsWith('seedance') ? ' · 정확히 1개' : '' }}</span></p>
-            <button type="button" class="flex h-11 w-[150px] shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</button>
+            <button type="button" class="flex h-11 w-37.5 shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</button>
             <p class="text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ mode === 'edit' ? '원본 영상을 고쳐서 새로 만들어요.' : '원본 영상 뒤를 이어서 만들어요.' }}</p>
           </div>
           <div v-if="mode === 'firstlast'" class="flex shrink-0 flex-col gap-1.5 py-1">
             <p class="text-(length:--x-text-sm) leading-relaxed">프레임</p>
             <div class="flex gap-2">
-              <button type="button" class="flex h-11 w-[110px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></button>
-              <button type="button" class="flex h-11 w-[110px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></button>
+              <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></button>
+              <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></button>
             </div>
           </div>
           </div>
           <ShellStudioModeBar studio="video" current="general" />
           <div class="flex shrink-0 items-center gap-1.5 pt-4 pb-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">프롬프트</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">@를 치면 내 에셋을 불러와요</p></div>
-          <div class="relative flex h-[110px] shrink-0"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-full w-full resize-none bg-transparent px-3 pt-2 text-sm leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
+          <div class="relative flex h-27.5 shrink-0"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-full w-full resize-none bg-transparent px-3 pt-2 text-sm leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
           <div class="flex min-h-6 shrink-0 flex-wrap items-center gap-1.5"><span class="ml-auto shrink-0 leading-relaxed x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
           <div class="flex shrink-0 flex-col gap-0 pt-3">
             <div class="flex shrink-0 flex-wrap items-center gap-1.5">
-              <XButton variant="outline" class="h-8 w-[82px] shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)" v-if="spec.draft" :class="{ 'toggle-active': draftOn }" @click="toggleDraft">초안</XButton>
+              <XButton variant="outline" class="h-8 w-20.5 shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)" v-if="spec.draft" :class="{ 'toggle-active': draftOn }" @click="toggleDraft">초안</XButton>
               <SelectMenu v-model="quality" aria-label="품질" :options="qualities"><template #default="{ selected }"><XButton variant="outline" class="h-8 w-[65px] shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">{{ draftOn && spec.draft ? quality : selected.label + ' ▾' }}<Lock v-if="draftOn && spec.draft" :size="18" :stroke-width="2" class="size-[18px] shrink-0" /></XButton></template></SelectMenu>
               <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-8 w-[53px] shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
               <SelectMenu v-model="duration" aria-label="길이" :options="durations"><template #default="{ selected }"><XButton variant="outline" class="h-8 w-13 shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">{{ duration ? selected.label + ' ▾' : '길이 ▾' }}</XButton></template></SelectMenu>
@@ -282,14 +282,14 @@ watch(videoModel, (id, prevId) => {
       <p v-if="mode === 'reference'" class="py-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 유무로 자동 판정돼요 — 없으면 텍스트만으로, 넣으면 참조해서 만들어요.</p>
       <div v-if="mode === 'edit' || mode === 'extend'" class="flex shrink-0 flex-col gap-1.5 py-1">
         <p class="text-(length:--x-text-sm) leading-relaxed">원본 영상 <span class="text-(length:--x-text-xs) text-(--x-text-3)">필수{{ mode === 'edit' && spec.id.startsWith('seedance') ? ' · 정확히 1개' : '' }}</span></p>
-        <button type="button" class="flex h-11 w-[150px] shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</button>
+        <button type="button" class="flex h-11 w-37.5 shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</button>
         <p class="text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ mode === 'edit' ? '원본 영상을 고쳐서 새로 만들어요.' : '원본 영상 뒤를 이어서 만들어요.' }}</p>
       </div>
       <div v-if="mode === 'firstlast'" class="flex shrink-0 flex-col gap-1.5 py-1">
         <p class="text-(length:--x-text-sm) leading-relaxed">프레임</p>
         <div class="flex gap-2">
-          <button type="button" class="flex h-11 w-[110px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></button>
-          <button type="button" class="flex h-11 w-[110px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></button>
+          <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></button>
+          <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></button>
         </div>
       </div>
       </div>
@@ -360,14 +360,14 @@ watch(videoModel, (id, prevId) => {
       <p v-if="mode === 'reference'" class="py-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 유무로 자동 판정돼요 — 없으면 텍스트만으로, 넣으면 참조해서 만들어요.</p>
       <div v-if="mode === 'edit' || mode === 'extend'" class="flex shrink-0 flex-col gap-1.5 py-1">
         <p class="text-(length:--x-text-sm) leading-relaxed">원본 영상 <span class="text-(length:--x-text-xs) text-(--x-text-3)">필수{{ mode === 'edit' && spec.id.startsWith('seedance') ? ' · 정확히 1개' : '' }}</span></p>
-        <button type="button" class="flex h-11 w-[150px] shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</button>
+        <button type="button" class="flex h-11 w-37.5 shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</button>
         <p class="text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ mode === 'edit' ? '원본 영상을 고쳐서 새로 만들어요.' : '원본 영상 뒤를 이어서 만들어요.' }}</p>
       </div>
       <div v-if="mode === 'firstlast'" class="flex shrink-0 flex-col gap-1.5 py-1">
         <p class="text-(length:--x-text-sm) leading-relaxed">프레임</p>
         <div class="flex gap-2">
-          <button type="button" class="flex h-11 w-[110px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></button>
-          <button type="button" class="flex h-11 w-[110px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></button>
+          <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></button>
+          <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></button>
         </div>
       </div>
       </div>
@@ -408,7 +408,7 @@ watch(videoModel, (id, prevId) => {
   </div>
   </template>
   <template v-else>
-  <div class="flex h-[830px]">
+  <div class="flex h-207.5">
     <main class="x-page-tool flex min-w-0 flex-1 flex-col overflow-hidden">
       <div class="x-page-head mb-0!">
         <p class="x-eyebrow">영상 / 영상 생성</p>
@@ -432,7 +432,7 @@ watch(videoModel, (id, prevId) => {
         <div class="flex h-24 w-[113px] shrink-0 items-end justify-center rounded-lg border border-(--x-border) bg-(--x-card) pb-2 text-(length:--x-text-sm) text-(--x-text)">@Image1</div>
         <div class="flex h-24 w-[113px] shrink-0 items-end justify-center rounded-lg border border-(--x-border) bg-(--x-card) pb-2 text-(length:--x-text-sm) text-(--x-text)">@Image2</div>
         <div class="flex h-24 w-[113px] shrink-0 items-end justify-center rounded-lg border border-(--x-border) bg-(--x-card) pb-2 text-(length:--x-text-sm) text-(--x-text)">@Image3</div>
-        <div class="flex h-[74px] w-[113px] shrink-0 items-center justify-center rounded-lg border border-(--x-border) bg-(--x-card) text-sm text-(--x-text)">+ @Image4</div>
+        <div class="flex h-18.5 w-[113px] shrink-0 items-center justify-center rounded-lg border border-(--x-border) bg-(--x-card) text-sm text-(--x-text)">+ @Image4</div>
       </div>
       <p class="mt-4 text-(length:--x-text-sm) text-(--x-text)">프롬프트</p>
       <div class="mt-2 rounded-lg border border-(--x-border) bg-(--x-card) p-3">
@@ -486,7 +486,7 @@ watch(videoModel, (id, prevId) => {
       </div>
       <div class="mt-3 flex items-start gap-4">
         <!-- Figma 초안 미리보기 썸네일 150×104 자리 (이미지 에셋 없음) -->
-        <div class="h-26 w-[150px] shrink-0 rounded-lg border border-(--x-border) bg-(--x-card)"></div>
+        <div class="h-26 w-37.5 shrink-0 rounded-lg border border-(--x-border) bg-(--x-card)"></div>
         <div class="min-w-0 flex-1 pt-2">
           <p class="text-(length:--x-text-xs) text-(--x-text)">초안은 계속 볼 수 있어요</p>
           <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">Seedance 2.5 · 8초 · 16:9</p>
@@ -530,11 +530,11 @@ watch(videoModel, (id, prevId) => {
 <XCard class="x-done-card gap-0 p-3">
       <!-- 완료 직후 다음 행동이 바로 보이게 (UX F3 2026-12-20): 썸네일 + 영상 보기 + 1080p 최종 -->
       <div class="flex items-start gap-4">
-        <img :src="resultPoster" alt="G1 파트1 — SUV 앞 장면 초안 미리보기" class="h-[90px] w-40 shrink-0 rounded-lg border border-(--x-border) object-cover" loading="lazy" decoding="async">
+        <img :src="resultPoster" alt="G1 파트1 — SUV 앞 장면 초안 미리보기" class="h-22.5 w-40 shrink-0 rounded-lg border border-(--x-border) object-cover" loading="lazy" decoding="async">
         <div class="min-w-0 flex-1">
           <div class="flex items-center justify-between gap-3">
             <p class="text-xs text-(--x-text)">G1 파트1 — SUV 앞 장면</p>
-            <XChip active class="inline-flex h-[30px] shrink-0 items-center border-(--x-brand) px-2 text-(length:--x-text-xs)">생성 완료</XChip>
+            <XChip active class="inline-flex h-7.5 shrink-0 items-center border-(--x-brand) px-2 text-(length:--x-text-xs)">생성 완료</XChip>
           </div>
           <p class="mt-1 text-(length:--x-text-sm) text-(--x-text)">480p 초안 · 5초 · 16:9</p>
           <div class="mt-3 flex flex-wrap items-center gap-2">
@@ -551,7 +551,7 @@ watch(videoModel, (id, prevId) => {
       </div>
       <div class="mt-3 flex items-start gap-4">
         <!-- Figma 최종 미리보기 썸네일 150×104 자리 (이미지 에셋 없음) -->
-        <div class="h-26 w-[150px] shrink-0 rounded-lg border border-(--x-border) bg-(--x-card)"></div>
+        <div class="h-26 w-37.5 shrink-0 rounded-lg border border-(--x-border) bg-(--x-card)"></div>
         <div class="min-w-0 flex-1 pt-2">
           <p class="text-xs text-(--x-text)">최종 영상</p>
           <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">Seedance 2.5 · 8초 · 16:9</p>
@@ -578,7 +578,7 @@ watch(videoModel, (id, prevId) => {
           <p class="text-xs text-(--x-text)">G1 파트1 — SUV 앞 장면</p>
           <p class="mt-1 text-(length:--x-text-sm) text-(--x-text)">480p 초안 · 5초 · 16:9</p>
         </div>
-        <XChip active class="inline-flex h-[30px] shrink-0 items-center border-(--x-brand) px-2 text-(length:--x-text-xs)">생성 완료</XChip>
+        <XChip active class="inline-flex h-7.5 shrink-0 items-center border-(--x-brand) px-2 text-(length:--x-text-xs)">생성 완료</XChip>
       </div>
     </XCard>
         </div>
@@ -591,7 +591,7 @@ watch(videoModel, (id, prevId) => {
     <p class="text-(length:--x-text-sm) text-(--x-text-3)">선택한 영상이 생성 기록에서 삭제돼요.</p>
     <div class="mt-4 flex h-18 items-center gap-3">
       <!-- Figma 삭제 대상 미리보기 88×50 자리 (썸네일 에셋 없음) -->
-      <div class="h-[50px] w-22 shrink-0 rounded-lg border border-(--x-border) bg-(--x-card)"></div>
+      <div class="h-12.5 w-22 shrink-0 rounded-lg border border-(--x-border) bg-(--x-card)"></div>
       <div>
         <p class="text-(length:--x-text-sm) text-(--x-text)">G1 파트1 4차 — 잘못 탄 가족</p>
         <p class="mt-1 text-(length:--x-text-sm) text-(--x-text-3)">1080p 최종 · 8초 · 16:9</p>

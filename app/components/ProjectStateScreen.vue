@@ -24,8 +24,8 @@ const STATE_CFG = {
     historyHref: '#screen-31',
     assetHref: '#screen-19',
     ctaHref: { pc: '#screen-06', ta: '#screen-ta-06', mo: '#mo-06' },
-    pcEmptyClass: 'mt-8 flex h-[334px] flex-col items-center justify-center text-center',
-    pcCtaClass: 'mt-4 h-[38px] whitespace-nowrap',
+    pcEmptyClass: 'mt-8 flex h-83.5 flex-col items-center justify-center text-center',
+    pcCtaClass: 'mt-4 h-9.5 whitespace-nowrap',
     tab: 'history',
     historyTabVariant: 'primary',
     assetTabVariant: 'ghost',
@@ -48,7 +48,7 @@ const STATE_CFG = {
     historyHref: '#screen-18',
     assetHref: '#screen-32',
     ctaHref: { pc: '#screen-19', ta: '#screen-ta-32', mo: '#mo-32' },
-    pcEmptyClass: 'mt-6 flex h-[334px] flex-col items-center justify-center text-center',
+    pcEmptyClass: 'mt-6 flex h-83.5 flex-col items-center justify-center text-center',
     pcCtaClass: 'mt-4 h-10 whitespace-nowrap',
     tab: 'asset',
     historyTabVariant: 'ghost',
@@ -71,8 +71,8 @@ const STATE_CFG = {
     historyHref: '#screen-33',
     assetHref: '#screen-19',
     ctaHref: { pc: '#screen-18', ta: '#screen-ta-33', mo: '#mo-33' },
-    pcEmptyClass: 'mt-8 flex h-[334px] flex-col items-center justify-center text-center',
-    pcCtaClass: 'mt-4 h-[38px] whitespace-nowrap',
+    pcEmptyClass: 'mt-8 flex h-83.5 flex-col items-center justify-center text-center',
+    pcCtaClass: 'mt-4 h-9.5 whitespace-nowrap',
     tab: 'history',
     historyTabVariant: 'primary',
     assetTabVariant: 'ghost',
@@ -100,7 +100,7 @@ const tab = ref(STATE_CFG[props.state].tab)
 
 <template>
   
-  <div class="flex h-[830px]">
+  <div class="flex h-207.5">
     <main class="x-page flex min-w-0 flex-1 flex-col">
       <div class="x-page-head">
         <p class="x-eyebrow">홈 / 프로젝트</p>
@@ -119,8 +119,8 @@ const tab = ref(STATE_CFG[props.state].tab)
       <XButton as="a" href="#screen-24" variant="outline" class="ml-auto h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)">▶ 사용법 따라 하기</XButton>
     </div>
     <div v-if="state === 'asset-empty'" class="flex items-center gap-2.5 pt-4">
-      <XButton as="a" href="#screen-32" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] w-[150px] shrink-0 justify-start whitespace-nowrap px-3 text-(length:--x-text-sm)">전체</XButton>
-      <XInput aria-label="에셋 검색" value="야경" readonly class="h-[39px] w-[162px] shrink-0 border-(--x-border) bg-(--x-card) text-xs text-(--x-text)" />
+      <XButton as="a" href="#screen-32" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] w-37.5 shrink-0 justify-start whitespace-nowrap px-3 text-(length:--x-text-sm)">전체</XButton>
+      <XInput aria-label="에셋 검색" value="야경" readonly class="h-[39px] w-40.5 shrink-0 border-(--x-border) bg-(--x-card) text-xs text-(--x-text)" />
       <XButton as="a" href="#screen-32" variant="outline" class="h-11 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)"><Star :size="15" aria-hidden="true" class="shrink-0" />즐겨찾기만</XButton>
       <span class="ml-auto whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">썸네일</span>
     </div>

@@ -118,23 +118,20 @@ function onKeydown(e: KeyboardEvent) {
     :class="{ 'opacity-50': disabled, 'segment-shake': shaking }" @animationend="shaking = false"
     @keydown="onKeydown"
   >
-    <button
+    <XChip as="button" type="button" :selected="opt.value === modelValue"
       v-for="opt in options"
       :key="opt.value"
-      type="button"
       role="radio"
       :aria-checked="opt.value === modelValue"
       :tabindex="!disabled && opt.value === modelValue ? 0 : -1"
       :aria-disabled="disabled || undefined"
       :title="disabled ? disabledReason : undefined"
-      class="flex min-h-10 items-center whitespace-nowrap rounded-full border px-3 py-1.5 text-(length:--x-text-xs) outline-none transition-colors focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-bg) active:brightness-125"
-      :class="[disabled ? 'cursor-not-allowed' : '', opt.value === modelValue
-        ? 'border-(--x-brand) bg-(--x-brand)/10 font-semibold text-(--x-brand)'
-        : 'border-(--x-border) bg-(--x-chip) text-(--x-text) hover:bg-(--x-border)']"
+      class="flex min-h-10 items-center whitespace-nowrap px-3 py-1.5 text-(length:--x-text-xs) outline-none active:brightness-125"
+      :class="disabled ? 'cursor-not-allowed' : ''"
       @click="pick(opt.value)"
     >
       {{ opt.label }}
-    </button>
+    </XChip>
   </div>
 </template>
 
