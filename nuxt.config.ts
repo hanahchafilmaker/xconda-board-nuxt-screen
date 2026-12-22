@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 import { defineNuxtConfig } from 'nuxt/config'
 import { binaryAssets } from './app/data/binary-assets'
+import { ossNoticesPlugin } from './scripts/vite-oss-notices.mjs'
 
 // 바이너리 자산(webp·미디어)은 레포에 파일이 없어(UTF-8 스냅샷 푸시 한계)
 // 클론 빌드가 참조에서 실패한다. ~/assets/img/1208/*.webp · ~/assets/media/*
@@ -63,8 +64,12 @@ export default defineNuxtConfig({
     plugins: [
       binaryAssetPlugin,
       tailwindcss(),
+      // 오픈소스 고지 목록(/legal/open-source) — 클라이언트 번들의 패키지에서 자동 생성
+      ossNoticesPlugin(),
     ],
   },
+  // 오픈소스 고지는 서비스 셸 밖 정적 페이지라 링크 탐색에 걸리지 않아 직접 지정한다
+  nitro: { prerender: { routes: ['/legal/open-source'] } },
   shadcn: {
     /**
      * Prefix for all the imported components.

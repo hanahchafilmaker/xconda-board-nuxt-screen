@@ -21,6 +21,9 @@ const props = defineProps({
 })
 
 const cfg = computed(() => videoGenCfg(props.device, props.state))
+// 생성 실패 카드(REQ-V04) 행동 주소: 다시 시도 35 · 입력 수정 14 · 가이드 24 (기기별 접두어)
+const pfx = computed(() => (props.device === 'mo' ? '#mo-' : props.device === 'ta' ? '#screen-ta-' : '#screen-'))
+const failLinks = computed(() => ({ retryHref: `${pfx.value}35`, editHref: `${pfx.value}14`, guideHref: `${pfx.value}24` }))
 
 // 상태 화면·조직 결제 보류·결과 카드의 작은 상태 (원본 초기값 그대로:
 // 삭제 모달은 PC만 닫힌 채 시작하고 태블릿·모바일은 열린 채 시작한다)
@@ -472,6 +475,8 @@ watch(videoModel, (id, prevId) => {
       </div>
     </XCard>
         </div>
+        <GenFailCard v-if="state === 'waiting'" class="mt-3" title="G1 파트1 2차 — 골목 추격" meta="480p 초안 · 5초 · 16:9" reason="input" credit="none" v-bind="failLinks" />
+        <GenFailCard v-else class="mt-3" title="G1 파트1 3차 — 비 오는 정류장" meta="480p 초안 · 5초 · 16:9" reason="external" credit="restoring" v-bind="failLinks" />
 </template>
 <template v-else-if="state === 'credit-short'">        <div class="mt-3">
 <XCard class="gap-0 p-3">
@@ -557,6 +562,7 @@ watch(videoModel, (id, prevId) => {
         </div>
       </div>
     </XCard>
+<GenFailCard title="G1 파트1 5차 — 다툼 장면" meta="480p 초안 · 8초 · 16:9" reason="policy" credit="restored" v-bind="failLinks" />
         </div>
 </template>
 <template v-else-if="state === 'deleted'">        <XCard class="mt-3 gap-1 border-(--x-brand)/40 bg-(--x-brand)/10 p-3">

@@ -3,7 +3,7 @@
 // 상태·옵션·클릭 위임(onFlexClick, data-act)을 여기서 공유한다.
 import { computed, ref } from 'vue'
 import { toast } from 'vue-sonner'
-import { buildScenePackage, saveFlexBlockingProjectLink, sendCutToBlocking, useFlexBlockingLink, useFlexBlockingProjectLink, validateScenePackage } from '~/composables/useFlexBlockingLink'
+import { buildScenePackage, saveFlexBlockingProjectLink, sendCutToBlocking, useFlexBlockingArrive, useFlexBlockingLink, useFlexBlockingProjectLink, validateScenePackage } from '~/composables/useFlexBlockingLink'
 import { parseVoiceCommand } from '~/composables/useVoiceCommands'
 import { useReferenceReorder } from '~/composables/useReferenceReorder'
 import cut1 from '~/assets/img/1208/dc6fd0a1d9c236caeea17caab072fe6226f9534f.webp'
@@ -192,6 +192,7 @@ export function useFlexBoard() {
   // 장면 패키지: 컷 길이 누적·총 길이. 보내기 검사: 길이 없음 차단, 범위 밖 경고 후 진행.
   const scenePackage = computed(() => buildScenePackage(cuts.value))
   const projectLink = useFlexBlockingProjectLink()
+  const flexArrive = useFlexBlockingArrive()
   function sendToBlocking(event: Event | undefined) {
     const check = validateScenePackage(scenePackage.value, parseInt(scene.value.shotLength, 10))
     if (check.errors.length) {
@@ -204,9 +205,27 @@ export function useFlexBoard() {
     const cutToSend = cuts.value[i]
     if (cutToSend) sendCutToBlocking(bbLink.value, cutToSend, i + 1)
     // 프로젝트 1:1 연결 저장
-    projectLink.value = { flexProjectId: 'flex-cafe-scene', blockingProjectId: 'blocking-cafe-scene', linkedAt: new Date().toISOString() }
+    projectLink.value = { flexProjectId: 'flex-cafe-scene', blockingProjectId: 'blocking-cafe-scene', linkedAt: new Date().toISOString(), cuts: scenePackage.value.items.map((it) => ({ id: it.cutId, sec: it.durationSec ?? 0 })) }
     saveFlexBlockingProjectLink(projectLink.value)
+    flexArrive.value = true
   }
+
+  // ── AI 실행·검사·생성 실패 (UI1219-P0-01) ─────────────────────
+  // 생성 실패 카드: 운영에서는 서버 생성 상태(실패 이유·크레딧 복구)를 그대로 받는다. 목업은 CUT 4 검수 거절.
+  const genFail = ref<{ cutId: number, reason: 'external' | 'input' | 'policy', credit: 'none' | 'restoring' | 'restored' } | null>({ cutId: 4, reason: 'policy', credit: 'restored' })
+  const genFailIndex = computed(() => (genFail.value ? cuts.value.findIndex((c) => c.id === genFail.value!.cutId) : -1))
+  // 프롬프트·시간·공간 검사 결과 (시간은 장면 패키지 실제 계산, 프롬프트·공간은 목업)
+  const checkOpen = ref(false)
+  const checks = computed(() => {
+    const pkg = scenePackage.value
+    const timeOk = !pkg.missingLengthIds.length && pkg.totalSec >= 4 && pkg.totalSec <= 30
+    const promptOk = !genFail.value || genFail.value.reason !== 'policy'
+    return [
+      { key: 'prompt', label: '프롬프트 검사', ok: promptOk, detail: promptOk ? '검수에 걸릴 표현이 없어요' : `CUT ${genFailIndex.value + 1}에 검수에 걸릴 수 있는 표현이 있어요` },
+      { key: 'time', label: '시간 검사', ok: timeOk, detail: timeOk ? `장면 총 ${pkg.totalSec}초로 권장 범위 안이에요` : pkg.missingLengthIds.length ? '길이가 비어 있는 컷이 있어요' : '장면 길이는 4~30초를 권장해요' },
+      { key: 'space', label: '공간 검사', ok: true, detail: '컷 그림의 인물 위치가 배경 시트와 맞아요' },
+    ]
+  })
 
   // ── 클릭 위임: 화면당 @click 1개, data-act/data-arg 로 분기 ─────────
   const mockToast: Record<string, string> = {
@@ -222,6 +241,8 @@ export function useFlexBoard() {
     'clear-sheet': '시트를 비워요 (목업)',
     'save-project': '프로젝트를 저장했어요 (목업)',
     'add-reference': '참조 자산을 추가해요 (목업)',
+    'direction-draft': '연출안을 만들어요 · AI 처음 실행 ✦ 100 (목업)',
+    'mood-image': '분위기 그림을 만들어요 · 새 그림은 장당 별도예요 (목업)',
   }
   function onFlexClick(event: MouseEvent) {
     const el = (event.target as HTMLElement).closest<HTMLElement>('[data-act]')
@@ -360,6 +381,19 @@ export function useFlexBoard() {
       case 'blocking':
         sendToBlocking(event)
         break
+      case 'flex-check':
+        checkOpen.value = !checkOpen.value
+        break
+      case 'soften-resend':
+        genFail.value = null
+        toast('표현을 순화해 다시 보냈어요 (목업)')
+        markSaved()
+        break
+      case 'fail-edit': {
+        const cut = cuts.value.find((c) => c.id === genFail.value?.cutId)
+        if (cut) selectCut(cut)
+        break
+      }
       default:
         break
     }
@@ -392,6 +426,8 @@ export function useFlexBoard() {
     quickEdits, retouch, regenAsk, continuity, quickEditOpen, linkPanelOpen, selectCut,
     // 기존 동작 유지
     onVoiceCommand, bbLink, scenePackage, projectLink,
+    // AI 실행·검사·생성 실패
+    genFail, genFailIndex, checkOpen, checks,
     // 위임 핸들러
     onFlexClick, onFlexKey,
   }

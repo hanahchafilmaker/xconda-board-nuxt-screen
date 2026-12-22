@@ -77,6 +77,7 @@ export const FOOTER_COLUMNS: { head: string, links: ShellLink[] }[] = [
     { label: '이용약관', href: 'https://www.xconda.ai/legal/terms' },
     { label: '개인정보처리방침', href: 'https://www.xconda.ai/legal/privacy' },
     { label: '환불정책', href: 'https://www.xconda.ai/legal/refund' },
+    { label: '오픈소스 고지', href: '/legal/open-source/' },
   ] },
 ]
 
