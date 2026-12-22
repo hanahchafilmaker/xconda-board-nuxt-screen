@@ -16,6 +16,7 @@ const isMo = computed(() => props.device === 'mo')
 const isTa = computed(() => props.device === 'ta')
 const ctl = computed(() => (isMo.value ? 'h-11' : 'h-8'))
 const flexHref = computed(() => (props.device === 'ta' ? '#screen-ta-41' : props.device === 'mo' ? '#mo-41' : '#screen-41'))
+const videoHref = computed(() => (props.device === 'ta' ? '#screen-ta-13' : props.device === 'mo' ? '#mo-13' : '#screen-13'))
 
 const s = reactive({
   viewState: 'list', // list(프로젝트) | start(공간/프롬프트) | workbench(무대) — Cha 2026-12-16 뎁스
@@ -331,6 +332,7 @@ function onFocusout(e) {
       <span aria-hidden="true" class="text-(--x-text-3)">→</span>
       <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'workbench' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'workbench' ? 'step' : undefined" data-act="go-workbench">3 무대</button>
       <a :href="flexHref" class="ml-1 flex items-center gap-2 rounded-full border border-(--x-border) px-3.5 font-bold text-(--x-text) hover:border-(--x-brand)" :class="ctl">플렉스 보드로 보내기</a>
+      <a :href="videoHref" title="무대의 동선과 카메라를 참조로 영상 생성에 넘겨요" class="flex items-center gap-2 rounded-full bg-(--x-brand) px-3.5 font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) x-btn-primary" :class="ctl" data-act="to-video">영상으로 만들기</a>
     </nav>
 
     <!-- ===== view: list (프로젝트 목록) ===== -->
