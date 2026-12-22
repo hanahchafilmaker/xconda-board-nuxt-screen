@@ -213,7 +213,16 @@ npx --yes wrangler@4 pages deploy .output/public --project-name xconda-ui-previe
   - 탭 = 보이는 내용이 바뀌는 것(XTabs). 값 고르기 = 결제 주기·소리 켬/끔처럼 설정값(SegmentControl)
   - 선택 표시는 **테두리 강조**. 노란 채움은 화면의 주요 행동(생성·결제) 하나에만 쓴다
   - `size="sm"`(36px)은 도구 패널·블로킹보드처럼 빽빽한 곳, `fill`은 줄 너비를 똑같이 나눔, `id-prefix`로 패널과 연결
-- 공통 부품 대신 직접 만든 입력칸이 아직 많다([doc/component-audit.md](doc/component-audit.md) 8·10~14번). 새로 만들 때 따라 하지 않는다.
+- **글 입력칸은 `XInput`·`XTextarea`·`XSelect`** 세 가지. 직접 `<input>`(글)·`<textarea>`·`<select>`를 쓰면 lint가 실패한다.
+  ```vue
+  <XInput v-model="name" placeholder="예: 홍길동" :invalid="!!error" />
+  <XInput v-model="q" type="search" aria-label="검색"><template #icon><Search :size="16" /></template></XInput>
+  <XSelect v-model="sort" :options="[{ value: 'recent', label: '최신순' }]" aria-label="정렬" />
+  <XTextarea v-model="memo" rows="3" />
+  ```
+  - 높이 PC 36px · 좁은 화면 44px, 포커스 = 노란 테두리, 오류 = 빨간 테두리. `class`는 여백·폭에만 쓴다
+  - 설명·배지·검색이 있는 목록은 `SelectMenu`. 체크박스·슬라이더·파일은 대상이 아니다
+- 아직 공통 부품이 없는 것: 접기·진행 막대·통계 카드·빈 상태([doc/component-audit.md](doc/component-audit.md) 10~13번). 새로 만들 때 따라 하지 않는다.
 
 ## 검사 스크립트
 

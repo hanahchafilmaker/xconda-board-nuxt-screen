@@ -211,8 +211,7 @@ const reorder = useReferenceReorder({
     <XModal sheet v-if="pickerOpen" class="z-[90]" size="xl" flush card-class="flex max-h-[86dvh] flex-col" title="라이브러리에서 가져오기" :subtitle="limitText" @close="pickerOpen = false">
         <div class="px-4">
           <label class="relative block">
-            <Search :size="16" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-(--x-text-3)" />
-            <input v-model="query" type="search" placeholder="이름·프로젝트로 찾기" aria-label="이름·프로젝트로 찾기" style="padding-left:40px" class="h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) pr-4 text-sm text-(--x-text) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
+            <XInput v-model="query" type="search" placeholder="이름·프로젝트로 찾기" aria-label="이름·프로젝트로 찾기" class="w-full"><template #icon><Search :size="16" /></template></XInput>
           </label>
           <div class="mt-2.5 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="종류 필터">
             <button

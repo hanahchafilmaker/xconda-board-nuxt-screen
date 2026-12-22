@@ -87,8 +87,8 @@ function generate() {
           <p class="service-op-col-label">프롬프트</p>
           <template v-if="promptFields.length">
             <label v-for="f in promptFields" :key="f.index" :ref="el => el && fieldEls.set(f.index, el as HTMLElement)" class="service-op-field" :class="{ 'service-op-missing': f.missing }"><span>{{ f.field.label }}</span>
-              <textarea v-if="f.field.kind === 'textarea'" v-model="f.value" rows="3" :placeholder="f.field.hint || ''" @input="f.missing = false" />
-              <input v-else-if="f.field.kind === 'text'" v-model="f.value" type="text" :placeholder="f.field.hint || ''" @input="f.missing = false">
+              <XTextarea v-if="f.field.kind === 'textarea'" v-model="f.value" rows="3" :invalid="f.missing" :placeholder="f.field.hint || ''" @input="f.missing = false" />
+              <XInput v-else-if="f.field.kind === 'text'" v-model="f.value" :invalid="f.missing" :placeholder="f.field.hint || ''" @input="f.missing = false" />
               <div v-else-if="f.field.kind === 'chips'" class="service-op-chips"><button v-for="o in f.field.options || ['기본']" :key="o" type="button" :class="{ 'service-selected': f.chip === o }" @click.prevent.stop="pickChip(f, o)">{{ o }}</button></div>
               <button v-else type="button" class="service-op-select" :class="{ 'service-selected': f.filled }" @click.prevent.stop="pickDefault(f)">{{ f.filled ? '기본값 선택됨 ▾' : '고르기 ▾' }}</button>
               <small v-if="f.field.kind !== 'textarea' && f.field.kind !== 'text' && f.field.hint">{{ f.field.hint }}</small></label>

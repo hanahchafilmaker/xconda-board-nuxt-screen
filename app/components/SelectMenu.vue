@@ -113,15 +113,12 @@ function onSearchKeydown(e: KeyboardEvent) {
         @open-auto-focus="searchable && $event.preventDefault()"
       >
         <div v-if="searchable" class="sticky top-0 z-10 -m-1.5 mb-1 bg-(--x-elevated) p-1.5 pb-1">
-          <input
+          <XInput
             ref="searchInput"
             v-model="query"
-            type="text"
             placeholder="검색"
-            aria-label="검색"
-            class="h-9 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-2.5 text-(length:--x-text-sm) text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-[rgba(253,203,29,0.55)]"
-            @keydown="onSearchKeydown"
-          >
+            aria-label="검색" class="w-full"
+            @keydown="onSearchKeydown" />
         </div>
         <div
           v-if="searchable && filteredOptions.length === 0"

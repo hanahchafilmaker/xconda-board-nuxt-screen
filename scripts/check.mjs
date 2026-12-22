@@ -268,6 +268,33 @@ for (const file of walk(join(root, 'app'), ['.vue', '.ts'])) {
   if (/role="tablist"|role: 'tablist'/.test(readFileSync(file, 'utf8'))) errors.push(`${relPath}: 탭을 직접 만들지 말고 <XTabs>를 쓸 것 (예외면 scripts/check.mjs TAB_EXCEPTIONS에 이유와 함께 추가)`)
 }
 
+// ── 6-5. 글 입력칸은 XInput · XTextarea · XSelect (2026-12-22, 로드맵 4-3단계) ──
+// 한 줄 = XInput, 여러 줄 = XTextarea, 고르기 = XSelect(설명·검색이 있는 목록은 SelectMenu).
+// 같은 면·테두리·높이(PC 36 · 좁은 화면 44)·노란 포커스·빨간 오류. 체크박스·슬라이더·파일·날짜는 대상이 아니다.
+// 아래는 예외(이유와 함께). 그 밖에 <input>(글)·<textarea>·<select>를 직접 쓰면 실패한다.
+const FIELD_EXCEPTIONS = {
+  'app/components/VideoGenScreen.vue': '프롬프트 작성기 — 입력칸 안에 첨부·생성 버튼이 겹쳐 앉는 큰 작성 영역',
+  'app/components/tools/ImageGenScreen.vue': '프롬프트 작성기 (위와 같음)',
+  'app/components/common/XStartFlow.vue': '시작 화면 프롬프트 작성기 (위와 같음)',
+  'app/components/VibePanel.vue': '에이전트 대화 입력·모델 고르기 — 채팅 작성기 모양',
+  'app/components/EditCommandBar.vue': '편집 명령 막대 — 버튼과 한 덩어리인 작성기',
+  'app/components/shell/ShellStudioSearch.vue': '메뉴 안 도구 찾기 — 메뉴 디자인에 묻힌 검색줄',
+  'app/components/McpCopyField.vue': '복사 상자 — 테두리 없는 읽기 전용 주소 + 복사 버튼이 한 상자',
+  'app/pages/service.vue': '셸이 문자열로 그리는 화면 — 셸 대화창 입력은 x-field 클래스로 같은 모양',
+  'app/components/blocking/': '블로킹보드 편집기 — 작은 숫자·좌표 칸이 빽빽한 전문 도구 (별도 단계에서 정리)',
+  'app/components/labs/': '시험장',
+  'app/pages/labs.vue': '시험장',
+  'app/components/ui/': 'shadcn 원본 (XInput 바탕)',
+}
+const FIELD_RE = /<(?:textarea|select)\b|<input\b(?![^>]*\btype="(?:checkbox|radio|range|file|date|color|hidden)")/g
+for (const file of walk(join(root, 'app'), ['.vue'])) {
+  const relPath = relative(root, file).split(sep).join('/')
+  if (/^app\/components\/common\/X(Input|Textarea|Select)\.vue$/.test(relPath)) continue
+  if (Object.keys(FIELD_EXCEPTIONS).some(k => k.endsWith('/') ? relPath.startsWith(k) : relPath === k)) continue
+  const text = readFileSync(file, 'utf8')
+  for (const m of text.matchAll(FIELD_RE)) errors.push(`${relPath}:${lineOf(text, m.index)} 글 입력칸을 직접 만들지 말고 <XInput>·<XTextarea>·<XSelect>를 쓸 것 (예외면 scripts/check.mjs FIELD_EXCEPTIONS에 이유와 함께 추가)`)
+}
+
 // ── 7. UI 라이브러리 하나 (2026-12-21) ─────────────────────────────────
 // 화면은 common/X* 공통 부품(바탕: shadcn-vue·Reka)만 쓴다. Nuxt UI·PrimeVue 등
 // 다른 UI 라이브러리를 다시 들이지 않는다. 시험은 /labs(app/components/labs, app/pages/labs.vue)에서만.

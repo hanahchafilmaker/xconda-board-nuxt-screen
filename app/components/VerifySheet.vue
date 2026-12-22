@@ -119,15 +119,13 @@ function confirmPhone() {
             <Mail :size="13" aria-hidden="true" />이메일 주소
           </label>
           <div class="mt-1.5 flex gap-2">
-            <input
+            <XInput
               v-model="email"
               type="email"
               autocomplete="email"
               placeholder="name@example.com"
-              aria-label="이메일 주소"
-              class="h-11 min-w-0 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)"
-              @input="error = ''"
-            >
+              aria-label="이메일 주소" class="min-w-0 flex-1"
+              @input="error = ''" />
             <button
               type="button"
               :disabled="resendLeft > 0"
@@ -139,15 +137,12 @@ function confirmPhone() {
           </div>
           <template v-if="emailSent">
             <label class="mt-3.5 block text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">인증번호</label>
-            <input
+            <XInput
               v-model="emailCode"
-              type="text"
               inputmode="numeric"
               autocomplete="one-time-code"
-              aria-label="이메일 인증번호"
-              class="mt-1.5 h-11 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)"
-              @input="error = ''"
-            >
+              aria-label="이메일 인증번호" class="mt-1.5 w-full"
+              @input="error = ''" />
           </template>
           <p v-if="error" role="alert" class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-error-soft)">{{ error }}</p>
           <button
@@ -163,15 +158,13 @@ function confirmPhone() {
             <Phone :size="13" aria-hidden="true" />휴대폰 번호
           </label>
           <div class="mt-1.5 flex gap-2">
-            <input
+            <XInput
               v-model="phone"
               type="tel"
               autocomplete="tel"
               placeholder="010-0000-0000"
-              aria-label="휴대폰 번호"
-              class="h-11 min-w-0 flex-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)"
-              @input="error = ''"
-            >
+              aria-label="휴대폰 번호" class="min-w-0 flex-1"
+              @input="error = ''" />
             <button
               type="button"
               :disabled="resendLeft > 0"
@@ -183,15 +176,12 @@ function confirmPhone() {
           </div>
           <template v-if="phoneSent">
             <label class="mt-3.5 block text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">인증번호</label>
-            <input
+            <XInput
               v-model="phoneCode"
-              type="text"
               inputmode="numeric"
               autocomplete="one-time-code"
-              aria-label="휴대폰 인증번호"
-              class="mt-1.5 h-11 w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)"
-              @input="error = ''"
-            >
+              aria-label="휴대폰 인증번호" class="mt-1.5 w-full"
+              @input="error = ''" />
           </template>
           <p v-if="error" role="alert" class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-error-soft)">{{ error }}</p>
           <button

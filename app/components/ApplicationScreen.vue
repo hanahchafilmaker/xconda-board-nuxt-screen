@@ -312,13 +312,11 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                   <span class="text-(--x-brand)" aria-hidden="true">*</span>
                   <span class="sr-only">필수</span>
                 </label>
-                <input
-                  :id="uid('company')" v-model="form.company" type="text" autocomplete="organization"
+                <XInput
+                  :id="uid('company')" v-model="form.company" autocomplete="organization"
                   maxlength="100" placeholder="예: 큐브베리" required aria-required="true"
-                  :aria-invalid="!!shownErrors.company" :aria-describedby="shownErrors.company ? uid('company-error') : undefined"
-                  :class="[inputClass, inputBorder('company')]" :disabled="submitting"
-                  @blur="onBlur('company')" @input="onInput('company')"
-                >
+                  :aria-invalid="!!shownErrors.company" :aria-describedby="shownErrors.company ? uid('company-error') : undefined" :disabled="submitting"
+                  @blur="onBlur('company')" @input="onInput('company')" />
                 <p v-if="shownErrors.company" :id="uid('company-error')" :class="errorClass">
                   <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.company }}</span>
                 </p>
@@ -331,13 +329,11 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                   <span class="text-(--x-brand)" aria-hidden="true">*</span>
                   <span class="sr-only">필수</span>
                 </label>
-                <input
-                  :id="uid('name')" v-model="form.name" type="text" autocomplete="name"
+                <XInput
+                  :id="uid('name')" v-model="form.name" autocomplete="name"
                   maxlength="50" placeholder="예: 김담당" required aria-required="true"
-                  :aria-invalid="!!shownErrors.name" :aria-describedby="shownErrors.name ? uid('name-error') : undefined"
-                  :class="[inputClass, inputBorder('name')]" :disabled="submitting"
-                  @blur="onBlur('name')" @input="onInput('name')"
-                >
+                  :aria-invalid="!!shownErrors.name" :aria-describedby="shownErrors.name ? uid('name-error') : undefined" :disabled="submitting"
+                  @blur="onBlur('name')" @input="onInput('name')" />
                 <p v-if="shownErrors.name" :id="uid('name-error')" :class="errorClass">
                   <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.name }}</span>
                 </p>
@@ -350,14 +346,12 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                   <span class="text-(--x-brand)" aria-hidden="true">*</span>
                   <span class="sr-only">필수</span>
                 </label>
-                <input
+                <XInput
                   :id="uid('email')" v-model="form.email" type="email" autocomplete="email" inputmode="email"
                   maxlength="254" placeholder="name@company.co.kr" required aria-required="true"
                   :aria-invalid="!!shownErrors.email"
-                  :aria-describedby="shownErrors.email ? `${uid('email-hint')} ${uid('email-error')}` : uid('email-hint')"
-                  :class="[inputClass, inputBorder('email')]" :disabled="submitting"
-                  @blur="onBlur('email')" @input="onInput('email')"
-                >
+                  :aria-describedby="shownErrors.email ? `${uid('email-hint')} ${uid('email-error')}` : uid('email-hint')" :disabled="submitting"
+                  @blur="onBlur('email')" @input="onInput('email')" />
                 <p :id="uid('email-hint')" :class="hintClass">심사 결과를 이 이메일로 안내해 드려요</p>
                 <p v-if="shownErrors.email" :id="uid('email-error')" :class="errorClass">
                   <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.email }}</span>
@@ -370,13 +364,11 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                   <span>연락처 전화번호</span>
                   <span class="font-normal text-(--x-text-3)">(선택)</span>
                 </label>
-                <input
+                <XInput
                   :id="uid('phone')" v-model="form.phone" type="tel" autocomplete="tel" inputmode="tel"
                   maxlength="20" placeholder="010-1234-5678"
-                  :aria-invalid="!!shownErrors.phone" :aria-describedby="shownErrors.phone ? uid('phone-error') : undefined"
-                  :class="[inputClass, inputBorder('phone')]" :disabled="submitting"
-                  @blur="onBlur('phone')" @input="onInput('phone')"
-                >
+                  :aria-invalid="!!shownErrors.phone" :aria-describedby="shownErrors.phone ? uid('phone-error') : undefined" :disabled="submitting"
+                  @blur="onBlur('phone')" @input="onInput('phone')" />
                 <p v-if="shownErrors.phone" :id="uid('phone-error')" :class="errorClass">
                   <CircleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" /><span>{{ shownErrors.phone }}</span>
                 </p>
@@ -458,16 +450,14 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                 <span class="text-(--x-brand)" aria-hidden="true">*</span>
                 <span class="sr-only">필수</span>
               </label>
-              <textarea
+              <XTextarea
                 :id="uid('purpose')" v-model="form.purpose" rows="4" maxlength="500"
                 placeholder="어떤 제작에 워크스페이스를 쓸 계획인지 적어 주세요. 예: 드라마 예고편과 숏폼 영상을 팀이 함께 제작하려고 해요"
                 required aria-required="true"
                 :aria-invalid="!!shownErrors.purpose"
-                :aria-describedby="shownErrors.purpose ? `${uid('purpose-hint')} ${uid('purpose-error')}` : uid('purpose-hint')"
-                class="w-full resize-y rounded-(--x-radius-md) border bg-(--x-panel) px-3.5 py-3 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none transition placeholder:text-(--x-text-dim) focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
+                :aria-describedby="shownErrors.purpose ? `${uid('purpose-hint')} ${uid('purpose-error')}` : uid('purpose-hint')" class="w-full resize-y"
                 :class="inputBorder('purpose')" :disabled="submitting"
-                @blur="onBlur('purpose')" @input="onInput('purpose')"
-              />
+                @blur="onBlur('purpose')" @input="onInput('purpose')" />
               <div class="mt-1.5 flex items-start justify-between gap-3">
                 <p :id="uid('purpose-hint')" class="m-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">심사 때 참고해요. 10자 이상 적어 주세요</p>
                 <p class="m-0 shrink-0 text-(length:--x-text-xs) tabular-nums text-(--x-text-3)" aria-hidden="true">
@@ -484,12 +474,10 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                 <span>그 밖에 알려 주실 내용</span>
                 <span class="font-normal text-(--x-text-3)">(선택)</span>
               </label>
-              <textarea
+              <XTextarea
                 :id="uid('note')" v-model="form.note" rows="3" maxlength="300"
-                placeholder="희망 시작 시기나 궁금한 점을 적어 주세요"
-                class="w-full resize-y rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3.5 py-3 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none transition placeholder:text-(--x-text-dim) focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
-                :disabled="submitting"
-              />
+                placeholder="희망 시작 시기나 궁금한 점을 적어 주세요" class="w-full resize-y"
+                :disabled="submitting" />
               <p class="m-0 mt-1.5 text-right text-(length:--x-text-xs) tabular-nums text-(--x-text-3)" aria-hidden="true">
                 <span>{{ form.note.length }}</span><span> / 300자</span>
               </p>
