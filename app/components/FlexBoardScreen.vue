@@ -9,7 +9,7 @@
 import { toast } from 'vue-sonner'
 import { useFlexBoard } from '~/composables/useFlexBoard'
 import FlexCutCard from '~/components/FlexCutCard.vue'
-import { ArrowLeft, Check, Clapperboard, GripVertical, Image as ImageIcon, Plus, ScanSearch, Search, Sparkles, Trash2, TriangleAlert, Upload, WandSparkles } from '@lucide/vue'
+import { ArrowLeft, ArrowRight, Check, Clapperboard, GripVertical, Image as ImageIcon, Plus, ScanSearch, Search, Sparkles, Trash2, TriangleAlert, Upload, WandSparkles } from '@lucide/vue'
 import { VueDraggableNext } from 'vue-draggable-next'
 import { vAutoAnimate } from '@formkit/auto-animate/vue'
 
@@ -21,7 +21,7 @@ const videoHref = computed(() => (props.device === 'ta' ? '#screen-ta-13' : prop
 // 생성 실패 카드의 가이드 보기 — 가이드(24) 화면
 const guideHref = computed(() => (props.device === 'ta' ? '#screen-ta-24' : props.device === 'mo' ? '#mo-24' : '#screen-24'))
 
-const { screen, loading, filteredProjects, pagedProjects, projectPage, totalPages, pageNumbers, searchQuery, sortMode, genreFilter, sortOptions, genreFilterOptions, projectName, saveState, imageModel, imageModelOptions, textModel, textModelOptions, viewMode, viewModeOptions, step, stepOptions, stepModel, scenes, activeSceneId, scene, genreOptions, toneOptions, shotLengthOptions, promptModeOptions, promptModeDesc, refChips, refItems, refLightboxIndex, refReorder, castForm, bgForm, cuts, selectedId, selectedCut, selectedIndex, cutItems, cutLightboxIndex, quickEdits, retouch, regenAsk, continuity, quickEditOpen, linkPanelOpen, selectCut, onVoiceCommand, bbLink, scenePackage, projectLink, genFail, genFailIndex, checkOpen, checks, onFlexClick, onFlexKey } = useFlexBoard()
+const { previewDone, screen, loading, filteredProjects, pagedProjects, projectPage, totalPages, pageNumbers, searchQuery, sortMode, genreFilter, sortOptions, genreFilterOptions, projectName, saveState, imageModel, imageModelOptions, textModel, textModelOptions, viewMode, viewModeOptions, step, stepOptions, stepModel, scenes, activeSceneId, scene, genreOptions, toneOptions, shotLengthOptions, promptModeOptions, promptModeDesc, refChips, refItems, refLightboxIndex, refReorder, castForm, bgForm, cuts, selectedId, selectedCut, selectedIndex, cutItems, cutLightboxIndex, quickEdits, retouch, regenAsk, continuity, quickEditOpen, linkPanelOpen, selectCut, onVoiceCommand, bbLink, scenePackage, projectLink, genFail, genFailIndex, checkOpen, checks, onFlexClick, onFlexKey } = useFlexBoard()
 // 헤더·사이드바는 셸 헤더 하나로 통일 (Cha 2026-12-17). 보드 안에는 도구 영역만 둔다.
 const btn = 'h-9 shrink-0 whitespace-nowrap border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)'
 const input = 'w-full rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-3 py-2 text-(length:--x-text-sm) text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)'
@@ -173,12 +173,14 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
             
               <div class="sticky bottom-0 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-3" aria-label="장면 생성 설정">
                 <span class="flex items-center gap-2"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">패널 수</span><button type="button" data-act="panel-minus" aria-label="패널 수 줄이기" class="flex h-8 w-8 items-center justify-center rounded-md border border-(--x-border) bg-(--x-chip) disabled:opacity-40" :disabled="scene.panelCount <= 1">−</button><strong class="min-w-[20px] text-center text-(length:--x-text-sm)">{{ scene.panelCount }}</strong><button type="button" data-act="panel-plus" aria-label="패널 수 늘리기" class="flex h-8 w-8 items-center justify-center rounded-md border border-(--x-border) bg-(--x-chip) disabled:opacity-40" :disabled="scene.panelCount >= 36">+</button></span>
-                <span class="flex min-w-[300px] flex-1 items-center gap-3"><span class="shrink-0 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">샷 길이</span><ShotLengthSlider v-model="scene.shotLength" :options="shotLengthOptions" /></span>
+                <span class="flex w-full items-center gap-3"><span class="shrink-0 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">샷 길이</span><ShotLengthSlider v-model="scene.shotLength" :options="shotLengthOptions" /></span>
                 <span class="flex flex-wrap items-center gap-2" aria-label="AI 연출">
                   <XButton variant="outline" data-act="direction-draft" title="시나리오를 읽고 컷별 연출안 초안을 만들어요" class="h-11 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)"><WandSparkles :size="14" aria-hidden="true" />연출안 만들기</XButton>
                   <XButton variant="outline" data-act="mood-image" title="톤과 무드에 맞는 분위기 그림을 먼저 만들어요" class="h-11 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)"><ImageIcon :size="14" aria-hidden="true" />분위기 그림</XButton>
                 </span>
-                <button type="button" data-act="preview-gen" class="h-11 min-w-[180px] flex-1 rounded-(--x-radius-md) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">텍스트 프리뷰 생성 · ✦ 100</button>
+                <XButton v-if="previewDone" variant="outline" data-act="preview-gen" title="텍스트 프리뷰를 다시 만들어요" class="h-11 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">다시 생성 · ✦ 50</XButton>
+                <button v-else type="button" data-act="preview-gen" class="h-11 min-w-[180px] flex-1 rounded-(--x-radius-md) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">텍스트 프리뷰 생성 · ✦ 100</button>
+                <button v-if="previewDone" type="button" data-act="go-panels" class="flex h-11 min-w-[180px] flex-1 items-center justify-center gap-1.5 rounded-(--x-radius-md) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">다음: 패널 편집<ArrowRight :size="15" aria-hidden="true" /></button>
               </div>
             </template>
             <div class="mt-6 space-y-1 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-2.5 py-2 text-(length:--x-text-xs) leading-snug text-(--x-text-2)">
@@ -248,7 +250,6 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <span class="text-(length:--x-text-xs) text-(--x-text-3)">장면 패키지 총 {{ scenePackage.totalSec }}초 · 컷 {{ scenePackage.items.length }}개<span v-if="projectLink"> · 프로젝트 연결됨</span></span>
                 <div class="flex-1" />
                 <EditCommandBar @command="onVoiceCommand" />
-                <XButton as="a" href="#screen-42" data-act="blocking" variant="outline" :class="btn">Blocking Board로 보내기 (컷 그림→3D 위치)</XButton>
                 <XButton as="a" :href="videoHref" data-act="to-video" title="선택한 CUT을 참조로 영상 생성에 넘겨요" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold"><Clapperboard :size="14" aria-hidden="true" />영상으로 만들기</XButton>
               </div>
               <ul v-if="checkOpen" class="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-3" aria-label="검사 결과">
