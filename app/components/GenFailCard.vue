@@ -52,7 +52,7 @@ const allActions = computed(() => [...props.actions, defaultAction.value])
       <TriangleAlert :size="14" class="shrink-0 text-(--x-error-soft)" aria-hidden="true" />
       <p class="m-0 min-w-0 flex-1 truncate text-(length:--x-text-sm) font-semibold text-(--x-text)">{{ title }}</p>
       <XChip class="shrink-0 border-(--x-error)/50 px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" :title="reasonCfg.title">{{ reasonCfg.label }}</XChip>
-      <XChip class="shrink-0 px-2 py-0.5 text-(length:--x-text-xs) text-(--x-text-2)" :active="credit === 'restored'" :title="creditCfg.title" role="status">{{ creditCfg.label }}</XChip>
+      <XChip class="shrink-0 px-2 py-0.5 text-(length:--x-text-xs) font-semibold" :class="credit === 'restored' ? 'border-(--x-success)/50 text-(--x-success)' : 'text-(--x-text-2)'" :title="creditCfg.title" role="status">{{ creditCfg.label }}</XChip>
     </div>
     <p v-if="meta" class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ meta }}</p>
     <div class="mt-2.5 flex flex-wrap items-center gap-2">

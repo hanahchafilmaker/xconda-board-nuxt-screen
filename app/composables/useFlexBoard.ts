@@ -215,6 +215,7 @@ export function useFlexBoard() {
 
   // ── AI 실행·검사·생성 실패 (UI1219-P0-01) ─────────────────────
   // 생성 실패 카드: 운영에서는 서버 생성 상태(실패 이유·크레딧 복구)를 그대로 받는다. 목업은 CUT 4 검수 거절.
+  const previewDone = ref(false)
   const genFail = ref<{ cutId: number, reason: 'external' | 'input' | 'policy', credit: 'none' | 'restoring' | 'restored' } | null>({ cutId: 4, reason: 'policy', credit: 'restored' })
   const genFailIndex = computed(() => (genFail.value ? cuts.value.findIndex((c) => c.id === genFail.value!.cutId) : -1))
   // 프롬프트·시간·공간 검사 결과 (시간은 장면 패키지 실제 계산, 프롬프트·공간은 목업)
@@ -232,7 +233,6 @@ export function useFlexBoard() {
 
   // ── 클릭 위임: 화면당 @click 1개, data-act/data-arg 로 분기 ─────────
   const mockToast: Record<string, string> = {
-    'preview-gen': '텍스트 프리뷰를 생성해요 · ✦ 100 (목업)',
     'image-gen': '이미지를 생성해요 · 새 그림은 장당 별도예요 (목업)',
     'sheet-download': '시트를 다운로드해요 (목업)',
     'all-download': '전체 CUT을 다운로드해요 (목업)',
@@ -332,6 +332,15 @@ export function useFlexBoard() {
         markSaved()
         break
       }
+      case 'preview-gen':
+        // 텍스트 프리뷰 생성(목업) → 다음 단계 버튼이 나온다. 다시 만들 때는 ✦ 50
+        toast(previewDone.value ? '텍스트 프리뷰를 다시 생성했어요 · ✦ 50 (목업)' : '텍스트 프리뷰를 생성했어요 · ✦ 100 (목업)')
+        previewDone.value = true
+        markSaved()
+        break
+      case 'go-panels':
+        step.value = 3
+        break
       case 'edit-cut':
         selectedId.value = Number(arg)
         quickEditOpen.value = true
@@ -413,6 +422,7 @@ export function useFlexBoard() {
   }
 
   return {
+    previewDone,
     // 목록
     screen, loading, projects, filteredProjects, pagedProjects, projectPage, totalPages, pageNumbers, searchQuery, sortMode, genreFilter,
     sortOptions, genreFilterOptions,
