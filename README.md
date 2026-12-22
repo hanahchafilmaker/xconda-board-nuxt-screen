@@ -11,7 +11,7 @@ Xconda 새 화면의 Nuxt 프로토타입. **PC 화면 47개**(01~46 서비스 �
 
 ```bash
 npm ci
-npm run dev        # http://localhost:3000 → /1208로 이동
+npm run dev        # http://localhost:3000 → /service(실제 서비스 화면)로 이동. 화면 모음판은 /1208
 ```
 
 요구 사항: **Node.js 22 이상**(`package.json`의 `engines`). 단위 테스트가 TS 파일을
@@ -27,7 +27,7 @@ VS Code를 쓰면 권장 확장(Vue Official, Tailwind CSS IntelliSense)이 `.vs
 | `/admin` | 어드민 화면(`/service?s=47&device=pc`)으로 이동 |
 | `/labs` | 신규 라이브러리 시험 화면. 본체 번들과 분리(동적 import) |
 | `/catalog/` | 컴포넌트 카탈로그(Storybook) 정적 빌드. 본체 라우트가 아니라 배포 때 함께 얹는다 |
-| `/` | `/1208`로 이동 (`public/_redirects`의 302) |
+| `/` | `/service`(실제 서비스 화면)로 이동 (`public/_redirects`의 302). 화면을 스크롤로 나열한 모음판은 `/1208`에서만 연다 |
 
 화면 번호(`s`)는 기기 공통 정본이며 제목은 `app/data/viewer-screens.ts`의 `screenDefs`가
 정본이다. [docs/screen-alignment-20261212.md](docs/screen-alignment-20261212.md)는
@@ -337,7 +337,7 @@ npm run build-storybook --prefix catalog  # 정적 빌드: catalog/storybook-sta
 
 ```
 app/
-  pages/            라우트: index(/→/1208), service, 1208, admin(→s=47), labs
+  pages/            라우트: index(/→/service), service, 1208, admin(→s=47), labs
   components/
     viewer-1208/    화면 47개 (pc-01~47.vue)
     common/         X* 공통 컴포넌트 (접두사 없이 <XButton>으로 사용)
