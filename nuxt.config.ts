@@ -36,8 +36,6 @@ export default defineNuxtConfig({
     public: {
       posthogKey: '',
       posthogHost: 'https://us.i.posthog.com',
-      // Sentry: DSN이 없으면 오류 수집은 완전히 비활성(전송 없음).
-      sentryDsn: '',
     },
   },
   // shadcn-vue class 전략: <html class="dark">로 다크 테마 변수(.dark)를 원천 적용.
