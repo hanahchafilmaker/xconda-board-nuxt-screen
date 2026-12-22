@@ -124,9 +124,8 @@ function exportPremiere() {
              :class="m.role === 'user' ? 'ml-8 bg-(--x-brand)/15 text-(--x-text)' : 'mr-4 bg-(--x-elevated) text-(--x-text-2)'">{{ m.text }}</p>
         </div>
         <div class="flex gap-2 border-t border-(--x-border) p-3">
-          <input v-model="input" type="text" placeholder="예: 3번 컷 재생성 / 2번 컷 앞으로" aria-label="에이전트에게 지시"
-                 class="h-11 min-w-0 flex-1 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) text-(--x-text) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-                 @keydown.enter="send">
+          <XInput v-model="input" placeholder="예: 3번 컷 재생성 / 2번 컷 앞으로" aria-label="에이전트에게 지시" class="min-w-0 flex-1"
+                 @keydown.enter="send" />
           <button type="button" aria-label="지시 보내기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--x-brand) text-(--x-on-brand) hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" @click="send"><Send :size="16" /></button>
         </div>
       </section>

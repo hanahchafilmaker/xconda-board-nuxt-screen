@@ -541,16 +541,38 @@ img[alt="Xconda"] {
 }
 }
 
-/* XInput.vue */
+/* XInput · XTextarea · XSelect — 글 입력칸은 이 세 부품. 같은 면·테두리·포커스 (4-3단계)
+   모양(면·테두리·모서리·글자·여백)은 레이어 밖에 둔다: main.css의 input{…} 요소 규칙(레이어 밖)이
+   레이어 안 규칙을 늘 이겨서, 입력칸마다 모양이 제각각이던 원인. 폭은 레이어 안이라 w-* 로 바꿀 수 있다. */
 @layer components {
-.x-input-common {
+.x-field { box-sizing: border-box; width: 100%; min-width: 0; }
+.x-field-wrap, .x-select { position: relative; display: block; min-width: 0; }
+}
+.x-field {
   background: var(--x-card); color: var(--x-text);
   border: 1px solid var(--x-border-strong);
   border-radius: var(--x-radius-md);
-  font-size: var(--x-text-sm); height: 36px; padding:0 12px;
+  font-family: inherit; font-size: var(--x-text-sm); line-height: 1.4;
+  padding: 0 12px;
+  transition: border-color .15s;
 }
-.x-input-common::placeholder { color: var(--x-text-dim); }
-.x-input-common:focus-visible { border-color: var(--x-brand); outline: none; }
+.x-field:not(.x-field--area) { height: var(--x-input-height); }
+.x-field::placeholder { color: var(--x-text-dim); }
+.x-field:hover:not(:disabled):not([readonly]) { border-color: var(--x-text-3); }
+.x-field:focus, .x-field:focus-visible { border-color: var(--x-brand); outline: none; box-shadow: none; }
+.x-field[aria-invalid="true"] { border-color: var(--x-error); }
+.x-field:disabled { opacity: .5; cursor: not-allowed; }
+.x-field[readonly] { background: var(--x-card-muted, var(--x-card)); }
+/* 여러 줄: 높이는 rows 또는 h-* 로 (여기서 높이를 정하지 않는다) */
+.x-field.x-field--area { min-height: calc(var(--x-input-height) * 2); padding: 10px 12px; line-height: 1.6; resize: vertical; }
+.x-field-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: inline-flex; color: var(--x-text-3); pointer-events: none; }
+.x-field.x-field--with-icon { padding-left: 38px; }
+.x-field.x-field--with-end { padding-right: 40px; }
+.x-field-end { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: inline-flex; }
+.x-field.x-field--select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer; }
+.x-select-chevron { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--x-text-3); pointer-events: none; }
+@media (max-width: 767px) {
+  .x-field:not(.x-field--area) { height: var(--x-touch-min); }
 }
 
 /* XModal.vue — 모달은 이 부품 하나. 크기 4가지, 좁은 화면에서만 시트 */

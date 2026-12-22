@@ -526,14 +526,12 @@ watch(previewRole, (value) => {
               </div>
 
               <div class="relative mt-3">
-                <Search :size="15" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-(--x-text-3)" aria-hidden="true" />
-                <input
+                <XInput
                   v-model="memberQuery"
                   type="search"
-                  class="ws-input !pl-8"
                   placeholder="이름이나 이메일 검색"
                   aria-label="구성원 검색"
-                >
+                ><template #icon><Search :size="15" /></template></XInput>
               </div>
 
               <p v-if="!isAdmin" :id="id('rename-denied')" class="m-0 mt-3 flex items-start gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 py-2.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-soft)">
@@ -587,18 +585,15 @@ watch(previewRole, (value) => {
                     @submit.prevent="saveRename(member)"
                   >
                     <div class="min-w-[160px] flex-1">
-                      <input
+                      <XInput
                         :ref="(el) => { if (el) renameInputEl = el }"
                         v-model="draftName"
-                        type="text"
                         maxlength="40"
-                        class="ws-input"
                         :aria-label="`${member.name} 이름`"
                         :aria-invalid="renameError ? 'true' : undefined"
                         :aria-describedby="renameError ? id('rename-error') : undefined"
                         @keydown.esc.prevent="cancelRename"
-                        @input="renameError = ''"
-                      >
+                        @input="renameError = ''" />
                       <p v-if="renameError" :id="id('rename-error')" role="alert" class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-error-soft)">{{ renameError }}</p>
                     </div>
                     <button type="submit" class="ws-outline-btn" :aria-label="`${member.name} 이름 저장`">
@@ -632,36 +627,31 @@ watch(previewRole, (value) => {
 
               <form class="mt-3.5" novalidate @submit.prevent="sendInvite">
                 <label :for="id('invite-name')" class="text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">초대할 이름</label>
-                <input
+                <XInput
                   :id="id('invite-name')"
                   ref="inviteNameRef"
                   v-model="inviteName"
-                  type="text"
-                  maxlength="40"
-                  class="ws-input mt-1.5"
+                  maxlength="40" class="mt-1.5"
                   placeholder="예: 홍길동"
                   autocomplete="off"
                   :disabled="!isAdmin"
                   :aria-invalid="inviteErrors.name ? 'true' : undefined"
                   :aria-describedby="inviteErrors.name ? id('invite-name-error') : undefined"
-                  @input="inviteErrors.name = ''; inviteErrors.form = ''"
-                >
+                  @input="inviteErrors.name = ''; inviteErrors.form = ''" />
                 <p v-if="inviteErrors.name" :id="id('invite-name-error')" role="alert" class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-error-soft)">{{ inviteErrors.name }}</p>
 
                 <label :for="id('invite-email')" class="mt-3.5 block text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">이메일 주소</label>
-                <input
+                <XInput
                   :id="id('invite-email')"
                   ref="inviteEmailRef"
                   v-model="inviteEmail"
-                  type="email"
-                  class="ws-input mt-1.5"
+                  type="email" class="mt-1.5"
                   placeholder="name@example.com"
                   autocomplete="off"
                   :disabled="!isAdmin"
                   :aria-invalid="inviteErrors.email ? 'true' : undefined"
                   :aria-describedby="inviteErrors.email ? id('invite-email-error') : undefined"
-                  @input="inviteErrors.email = ''; inviteErrors.form = ''"
-                >
+                  @input="inviteErrors.email = ''; inviteErrors.form = ''" />
                 <p v-if="inviteErrors.email" :id="id('invite-email-error')" role="alert" class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-error-soft)">{{ inviteErrors.email }}</p>
                 <p v-if="inviteErrors.form" role="alert" class="m-0 mt-2.5 flex items-start gap-2 rounded-(--x-radius-md) border border-(--x-error-bg) bg-(--x-error-bg) px-3 py-2.5 text-(length:--x-text-xs) leading-relaxed text-(--x-error-soft)">
                   <TriangleAlert :size="14" class="mt-0.5 shrink-0" aria-hidden="true" />
@@ -718,18 +708,15 @@ watch(previewRole, (value) => {
                     @submit.prevent="saveRename(invite)"
                   >
                     <div class="min-w-[160px] flex-1">
-                      <input
+                      <XInput
                         :ref="(el) => { if (el) renameInputEl = el }"
                         v-model="draftName"
-                        type="text"
                         maxlength="40"
-                        class="ws-input"
                         :aria-label="`${invite.name} 이름`"
                         :aria-invalid="renameError ? 'true' : undefined"
                         :aria-describedby="renameError ? id('rename-error') : undefined"
                         @keydown.esc.prevent="cancelRename"
-                        @input="renameError = ''"
-                      >
+                        @input="renameError = ''" />
                       <p v-if="renameError" :id="id('rename-error')" role="alert" class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-error-soft)">{{ renameError }}</p>
                     </div>
                     <button type="submit" class="ws-outline-btn" :aria-label="`${invite.name} 이름 저장`">
@@ -829,17 +816,14 @@ watch(previewRole, (value) => {
                     @input="setAlloc(project, $event.target.value)"
                   >
                   <div class="flex shrink-0 items-center gap-2">
-                    <input
-                      type="text"
-                      inputmode="numeric"
-                      class="ws-input !h-11 !w-[104px] text-right font-bold"
+                    <XInput
+                      inputmode="numeric" class="w-[104px] text-right font-bold"
                       :value="allocDraft[project.id] ?? fmt(project.alloc)"
                       :disabled="!isAdmin"
                       :aria-label="`${project.name} 예산 크레딧`"
                       @focus="allocDraft = { ...allocDraft, [project.id]: String(project.alloc) }"
                       @input="allocDraft = { ...allocDraft, [project.id]: $event.target.value }; setAlloc(project, $event.target.value)"
-                      @blur="allocDraft = { ...allocDraft, [project.id]: undefined }"
-                    >
+                      @blur="allocDraft = { ...allocDraft, [project.id]: undefined }" />
                     <span class="text-(length:--x-text-xs) text-(--x-text-3)">크레딧</span>
                   </div>
                 </div>
@@ -1289,22 +1273,6 @@ watch(previewRole, (value) => {
 }
 .ws-icon-btn:hover:not(:disabled) { background: var(--x-chip); }
 .ws-icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.ws-input {
-  width: 100%;
-  height: var(--x-input-height);
-  padding: 0 12px;
-  border: 1px solid var(--x-border);
-  border-radius: var(--x-radius-md);
-  background: var(--x-panel);
-  color: var(--x-text);
-  font-size: var(--x-text-sm);
-  outline: none;
-}
-.ws-input::placeholder { color: var(--x-text-3); }
-@media (max-width: 767px) { .ws-input { height: var(--x-touch-min); } }
-.ws-input:focus { border-color: rgba(253, 203, 29, 0.65); box-shadow: 0 0 0 2px rgba(253, 203, 29, 0.35); }
-.ws-input[aria-invalid='true'] { border-color: var(--x-error-soft); }
-.ws-input:disabled { opacity: 0.5; cursor: not-allowed; }
 .ws-bottom-link {
   display: flex;
   flex: 1;

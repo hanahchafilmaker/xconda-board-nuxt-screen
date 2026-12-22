@@ -43,11 +43,9 @@ const kinds = [
       <section aria-label="오디오 만들기" class="min-w-0">
         <SegmentControl v-model="audioKind" aria-label="오디오 종류" :options="audioKindOptions" />
         <p class="mb-2 mt-6 text-sm font-bold">읽을 글</p>
-        <textarea
+        <XTextarea
           aria-label="읽을 글"
-          rows="4"
-          class="w-full resize-y rounded-xl border border-(--x-border) bg-(--x-elevated) p-3 text-(length:--x-text-sm) leading-6 text-(--x-text) placeholder:text-(--x-text-2)"
-        >비가 그친 새벽, 경비실의 불은 아직 꺼지지 않았다.</textarea>
+          rows="4" class="w-full resize-y" model-value="비가 그친 새벽, 경비실의 불은 아직 꺼지지 않았다." />
         <p class="mb-2 mt-6 text-sm font-bold">목소리</p>
         <SegmentControl v-model="voice" variant="chips" aria-label="목소리" :options="voiceOptions" />
         <XButton as="a" href="#screen-16" class="mt-6 h-12 w-full justify-center whitespace-nowrap text-(length:--x-text-sm) font-bold sm:w-auto sm:px-8">만들기</XButton>

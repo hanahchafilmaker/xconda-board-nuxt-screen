@@ -48,9 +48,9 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
           <p class="m-0 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-2.5 py-2 text-(--x-text-2)">AI 처음 실행 ✦ 100 · 수정해 다시 실행할 때마다 ✦ 50 · 쓰지 않으면 0크레딧 · 새 그림은 장당 8~14cr 별도 · 손편집 무료예요.</p>
         </div>
         <div class="mt-5 flex flex-wrap items-center gap-2">
-          <span class="relative w-[320px]"><Search :size="15" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-(--x-text-3)" /><input v-model="searchQuery" type="search" aria-label="프로젝트 검색" placeholder="불러온 프로젝트에서 검색" :class="input" class="pl-8"></span>
-          <select v-model="sortMode" aria-label="정렬" class="h-10 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-2.5 text-(length:--x-text-xs) text-(--x-text)"><option v-for="o in sortOptions" :key="o.value" :value="o.value">{{ o.label }}</option></select>
-          <select v-model="genreFilter" aria-label="장르 필터" class="h-10 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-2.5 text-(length:--x-text-xs) text-(--x-text)"><option v-for="o in genreFilterOptions" :key="o.value" :value="o.value">{{ o.label }}</option></select>
+          <span class="w-[320px]"><XInput v-model="searchQuery" type="search" aria-label="프로젝트 검색" placeholder="불러온 프로젝트에서 검색"><template #icon><Search :size="15" /></template></XInput></span>
+          <XSelect v-model="sortMode" aria-label="정렬"><option v-for="o in sortOptions" :key="o.value" :value="o.value">{{ o.label }}</option></XSelect>
+          <XSelect v-model="genreFilter" aria-label="장르 필터"><option v-for="o in genreFilterOptions" :key="o.value" :value="o.value">{{ o.label }}</option></XSelect>
           <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ filteredProjects.length }}개 프로젝트</span>
         </div>
         <div v-if="loading" class="mt-4 grid grid-cols-4 gap-4" aria-busy="true" aria-label="프로젝트 불러오는 중">
@@ -86,7 +86,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
       <template v-else>
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-(--x-border) px-5 py-3">
           <button type="button" data-act="back-list" class="flex h-9 shrink-0 items-center gap-1 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)"><ArrowLeft :size="14" />프로젝트 목록</button>
-          <input v-model="projectName" aria-label="프로젝트 이름" class="h-9 w-[200px] rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) outline-none focus:border-(--x-brand)">
+          <XInput v-model="projectName" aria-label="프로젝트 이름" class="w-[200px] font-semibold" />
           <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ cuts.length }}개 CUT</span>
           <div class="flex-1" />
           <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ saveState }}</span>
@@ -112,9 +112,9 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <label :class="label">Prompt Intake Mode</label>
               <SegmentControl v-model="scene.promptMode" aria-label="Prompt Intake Mode" variant="chips" class="mt-1.5" :options="promptModeOptions" />
               <label :class="label">Project Name</label>
-              <input v-model="projectName" aria-label="Project Name" placeholder="My Storyboard Project" :class="input" class="mt-1.5">
+              <XInput v-model="projectName" aria-label="Project Name" placeholder="My Storyboard Project" class="mt-1.5" />
               <label :class="label">Scenario</label>
-              <textarea v-model="scene.scenario" rows="4" aria-label="시나리오" placeholder="Enter your cinematic vision." :class="input" class="mt-1.5 resize-none leading-relaxed" />
+              <XTextarea v-model="scene.scenario" rows="4" aria-label="시나리오" placeholder="Enter your cinematic vision." class="mt-1.5 resize-none" />
               <label :class="label">Genre</label>
               <SegmentControl v-model="scene.genre" aria-label="장르" variant="chips" class="mt-1.5" :options="genreOptions" />
               <label :class="label">Tone / Mood</label>
@@ -149,17 +149,17 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <LibraryReferencePanel target="flex" compact empty-slots :accept="['image','character','background','video','audio']" :limit="12" class="mt-3" />
               <label :class="label">등장인물 추가</label>
               <div class="mt-1.5 grid grid-cols-2 gap-2">
-                <input v-model="castForm.name" aria-label="캐릭터 이름" placeholder="캐릭터 이름" :class="input">
-                <input v-model="castForm.role" aria-label="역할 이름" placeholder="역할 이름" :class="input">
-                <input v-model="castForm.look" aria-label="외형 노트" placeholder="외형 노트" :class="input">
-                <input v-model="castForm.pose" aria-label="위치 / 포즈" placeholder="위치 / 포즈" :class="input">
+                <XInput v-model="castForm.name" aria-label="캐릭터 이름" placeholder="캐릭터 이름" />
+                <XInput v-model="castForm.role" aria-label="역할 이름" placeholder="역할 이름" />
+                <XInput v-model="castForm.look" aria-label="외형 노트" placeholder="외형 노트" />
+                <XInput v-model="castForm.pose" aria-label="위치 / 포즈" placeholder="위치 / 포즈" />
               </div>
               <div class="mt-2 flex gap-2">
                 <button type="button" data-act="face-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)"><Upload :size="13" />얼굴 원본</button>
                 <button type="button" data-act="cast-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text)">참조 추가</button>
               </div>
               <label :class="label">배경 추가</label>
-              <input v-model="bgForm.desc" aria-label="배경 묘사" placeholder="배경 묘사 (예: 비 오는 골목)" :class="input" class="mt-1.5">
+              <XInput v-model="bgForm.desc" aria-label="배경 묘사" placeholder="배경 묘사 (예: 비 오는 골목)" class="mt-1.5" />
               <div class="mt-2 flex gap-2">
                 <button type="button" data-act="bg-upload" class="flex h-9 flex-1 items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text)"><Upload :size="13" />배경 이미지</button>
                 <button type="button" data-act="bg-add" class="h-9 flex-1 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text)">참조 추가</button>
@@ -211,15 +211,15 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <span v-for="(chip, i) in refChips" :key="chip.id" class="flex items-center gap-2 rounded-full bg-(--x-chip) py-0.5 pl-0.5 pr-2 text-(length:--x-text-xs) text-(--x-text-2)"><img :src="chip.img" :alt="chip.text" class="h-6 w-6 shrink-0 rounded-full object-cover" loading="lazy">@Image{{ i + 1 }} {{ chip.type }} · {{ chip.label }}</span>
               </div>
               <div class="mt-3 grid gap-2 sm:grid-cols-3">
-                <label class="block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">설명</span><textarea v-model="selectedCut.desc" rows="2" aria-label="CUT 설명" :class="input" class="mt-1 resize-none" /></label>
-                <label class="block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">대사</span><input v-model="selectedCut.dialogue" aria-label="대사" :class="input" class="mt-1"></label>
-                <label class="block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">효과음</span><input v-model="selectedCut.sound" aria-label="효과음" :class="input" class="mt-1"></label>
+                <label class="block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">설명</span><XTextarea v-model="selectedCut.desc" rows="2" aria-label="CUT 설명" class="mt-1 resize-none" /></label>
+                <label class="block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">대사</span><XInput v-model="selectedCut.dialogue" aria-label="대사" class="mt-1" /></label>
+                <label class="block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">효과음</span><XInput v-model="selectedCut.sound" aria-label="효과음" class="mt-1" /></label>
               </div>
               <div class="mt-3 flex flex-wrap items-center gap-2">
                 <span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">빠른 편집</span>
                 <button v-for="q in quickEdits" :key="q" type="button" data-act="quick-edit" :data-arg="q" class="h-8 rounded-full border px-3 text-(length:--x-text-xs)" :class="retouch === q ? 'border-(--x-brand) bg-(--x-brand)/10 font-semibold text-(--x-brand)' : 'border-(--x-border) bg-(--x-chip) text-(--x-text)'">{{ q }}</button>
               </div>
-              <label class="mt-3 block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">리터치</span><textarea v-model="retouch" rows="2" aria-label="리터치 지시" placeholder="고치고 싶은 부분을 적어 주세요" :class="input" class="mt-1 resize-none" /></label>
+              <label class="mt-3 block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">리터치</span><XTextarea v-model="retouch" rows="2" aria-label="리터치 지시" placeholder="고치고 싶은 부분을 적어 주세요" class="mt-1 resize-none" /></label>
               <button v-if="!regenAsk" type="button" data-act="regen-ask" class="mt-3 h-10 w-full rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">이 CUT 다시 생성 · ✦ 50</button>
               <div v-else class="mt-3 rounded-(--x-radius-lg) border border-(--x-border-strong) bg-(--x-card-muted) p-3">
                 <p class="m-0 text-(length:--x-text-xs) leading-snug text-(--x-text-2)">CUT {{ selectedIndex + 1 }}을(를) 다시 생성할까요? 수정 재실행으로 ✦ 50이 차감돼요.</p>

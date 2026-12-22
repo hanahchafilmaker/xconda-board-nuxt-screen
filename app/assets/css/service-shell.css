@@ -216,7 +216,7 @@
 .service .x-scrim:has(.shell-dialog), .service .x-scrim:has(.community-detail-modal), .service .x-scrim:has(.community-share-modal) { z-index: 95; }
 .shell-dialog-title { margin:0; font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--x-text); } /* 작은 확인 창 제목 = x-h3 */
 .shell-dialog-desc { margin:8px 0 0; font-size: var(--x-text-sm); line-height: 1.55; color: var(--x-text-2); }
-.shell-dialog-input { margin-top:14px; width: 100%; height: var(--x-input-height); border-radius: var(--x-radius-md); border: 1px solid var(--x-border); background: var(--x-bg); color: var(--x-text); padding:0 12px; font-size: var(--x-text-sm); }
+.shell-dialog-input { margin-top:14px; } /* 모양은 .x-field (XInput과 같음) */
 .shell-dialog-actions { display: flex; gap:8px; margin-top:16px; }
 .shell-dialog-actions button { flex: 1; min-height: 44px; border-radius: var(--x-radius-md); font-size: var(--x-text-sm); font-weight: 700; cursor: pointer; }
 .shell-dialog-cancel { border: 1px solid var(--x-border); background: transparent; color: var(--x-text); }
@@ -503,11 +503,7 @@
 .service-op-quote { margin-top:24px; font-size: var(--x-text-xs); line-height: 1.6; color: var(--x-text-3); }
 .service-op-field { display: block; margin-top:16px; font-size: var(--x-text-sm); font-weight: 700; }
 .service-op-field small { display: block; margin-top:6px; font-size: var(--x-text-xs); font-weight: 400; color: var(--x-text-3); }
-.service-op-field input, .service-op-field textarea {
-  display: block; width: 100%; margin-top:8px; padding:10px 12px;
-  border: 1px solid var(--x-border); border-radius: var(--x-radius-md);
-  background: rgba(255,255,255,.03); color: var(--x-text); font-size: var(--x-text-sm);
-}
+.service-op-field .x-field { display: block; margin-top:8px; font-weight: 400; }
 .service-op-upload, .service-op-select {
   display: block; width: 100%; margin-top:8px; padding:24px 12px; cursor: pointer;
   border: 1px dashed var(--x-border-strong); border-radius: var(--x-radius-md);
@@ -1252,9 +1248,7 @@ main .service-studio-modes { padding:8px 0; border-bottom: 0; background: transp
   min-height: 36px; padding:0 12px; text-align: left;
 }
 /* 생성 조건 미충족 안내 (Cha 2026-12-17): 빠진 필드를 눈에 보이게 표시 */
-.service-op-field.service-op-missing .service-op-upload,
-.service-op-field.service-op-missing input,
-.service-op-field.service-op-missing textarea { border-color: var(--x-error, #f87171); }
+.service-op-field.service-op-missing .service-op-upload { border-color: var(--x-error, #f87171); }
 .service-op-upload.service-selected { border-style: solid; color: var(--x-text); }
 
 /* 화면 위계 (Cha 2026-12-17 "위계가 아예 없음"): 주요 행동(생성) 하나만

@@ -66,7 +66,7 @@
           v-if="shellDialog.input !== null"
           ref="shellDialogInputRef"
           v-model="shellDialog.input"
-          class="shell-dialog-input"
+          class="x-field shell-dialog-input"
           type="text"
           @keydown.enter.prevent="confirmShellDialog"
         >

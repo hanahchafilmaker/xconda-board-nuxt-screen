@@ -361,19 +361,12 @@ watch([tab, scope, currentProject, view], () => {
   <div class="sticky top-0 z-10 border-b border-(--x-elevated) bg-(--x-panel)/95 backdrop-blur" :class="isMo ? 'px-4 py-3' : 'px-6 py-3'">
     <div class="flex flex-wrap items-center gap-2">
       <label class="relative min-w-[200px] flex-1" :class="isMo ? 'w-full basis-full' : 'max-w-[300px]'">
-        <Search :size="16" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-(--x-text-3)" />
-        <input v-model="query" type="search" placeholder="이름·프로젝트·프롬프트로 찾기" aria-label="이름·프로젝트·프롬프트로 찾기"
-          style="padding-left:40px" class="h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) pr-10 text-sm text-(--x-text) placeholder:text-(--x-text-3) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
-        <button v-if="query" type="button" aria-label="검색어 지우기" class="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-(--x-text-2) hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="query = ''"><X :size="16" /></button>
+        <XInput v-model="query" type="search" placeholder="이름·프로젝트·프롬프트로 찾기" aria-label="이름·프로젝트·프롬프트로 찾기" class="w-full"><template #icon><Search :size="16" /></template><template #end><button v-if="query" type="button" aria-label="검색어 지우기" class="flex h-8 w-8 items-center justify-center rounded-lg text-(--x-text-2) hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="query = ''"><X :size="16" /></button></template></XInput>
       </label>
-      <label class="relative flex items-center">
-        <ArrowUpDown :size="14" class="pointer-events-none absolute left-3 text-(--x-text-3)" />
-        <select v-model="sort" aria-label="정렬" style="padding-left:var(--x-space-32)" class="h-11 appearance-none rounded-xl border border-(--x-border) bg-(--x-elevated) pr-8 text-(length:--x-text-sm) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
+      <XSelect v-model="sort" aria-label="정렬"><template #icon><ArrowUpDown :size="14" /></template>
           <option value="recent">최신순</option>
           <option value="name">이름순</option>
-        </select>
-        <ChevronDown :size="14" class="pointer-events-none absolute right-2.5 text-(--x-text-3)" />
-      </label>
+        </XSelect>
       <div role="group" aria-label="보기 방식" class="flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
         <button type="button" aria-label="그리드 보기" :aria-pressed="view === 'grid'" class="flex h-9 w-11 items-center justify-center rounded-(--x-radius-md) transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="view === 'grid' ? 'bg-white/10 text-(--x-text)' : 'text-(--x-text-3) hover:bg-white/5'" @click="view = 'grid'"><LayoutGrid :size="17" /></button>
         <button type="button" aria-label="리스트 보기" :aria-pressed="view === 'list'" class="flex h-9 w-11 items-center justify-center rounded-(--x-radius-md) transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="view === 'list' ? 'bg-white/10 text-(--x-text)' : 'text-(--x-text-3) hover:bg-white/5'" @click="view = 'list'"><List :size="17" /></button>
@@ -539,7 +532,7 @@ watch([tab, scope, currentProject, view], () => {
   <!-- 프로젝트 복사 -->
   <XModal sheet v-if="copyOpen" class="z-40" title="프로젝트 복사" :subtitle="currentProject" @close="copyOpen = false">
       <label class="block text-(length:--x-text-xs) font-bold text-(--x-text-2)">새 프로젝트 이름</label>
-      <input v-model="copyName" type="text" aria-label="새 프로젝트 이름" class="mt-1.5 h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-sm text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @keydown.enter="doCopyProject">
+      <XInput v-model="copyName" aria-label="새 프로젝트 이름" class="mt-1.5 w-full" @keydown.enter="doCopyProject" />
       <p class="mt-4 text-(length:--x-text-xs) font-bold text-(--x-text-2)">포함 범위</p>
       <div role="radiogroup" aria-label="포함 범위" class="mt-1.5 flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
         <button type="button" role="radio" :aria-checked="copyScope === 'assets'" class="flex h-11 flex-1 items-center justify-center rounded-(--x-radius-md) text-(length:--x-text-sm) font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="copyScope === 'assets' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)'" @click="copyScope = 'assets'">에셋 포함</button>
@@ -558,7 +551,7 @@ watch([tab, scope, currentProject, view], () => {
   <!-- 프로젝트 이름 변경 -->
   <XModal sheet v-if="renameOpen" class="z-40" title="프로젝트 이름 변경" @close="renameOpen = false">
       <label class="block text-(length:--x-text-xs) font-bold text-(--x-text-2)">새 프로젝트 이름</label>
-      <input v-model="renameName" type="text" aria-label="새 프로젝트 이름" class="mt-1.5 h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-sm text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @keydown.enter="doRenameProject">
+      <XInput v-model="renameName" aria-label="새 프로젝트 이름" class="mt-1.5 w-full" @keydown.enter="doRenameProject" />
       <div class="mt-4 flex gap-2">
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="renameOpen = false">취소</button>
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white x-btn-primary" @click="doRenameProject">이름 변경</button>
