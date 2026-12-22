@@ -101,18 +101,18 @@ function exportPremiere() {
 <template>
   <div class="fixed inset-0 z-[60] flex flex-col bg-(--x-bg)" role="dialog" aria-label="카드 편집">
     <div class="flex min-h-14 flex-wrap items-center gap-2 border-b border-(--x-border) px-4 py-2">
-      <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="emit('close')">
+      <XButton variant="outline" class="flex h-11 items-center gap-1.5 px-3 text-(length:--x-text-sm)" @click="emit('close')">
         <ArrowLeft :size="15" />라이브러리
-      </button>
+      </XButton>
       <div class="min-w-0">
         <p class="truncate text-(length:--x-text-base) font-bold text-(--x-text)">{{ project }} · 카드 편집</p>
         <p class="text-(length:--x-text-xs) text-(--x-text-3)">{{ kind }} 프로젝트 · 서버 라이브러리가 원본 · 컷 {{ cuts.length }}개 · 총 {{ totalSec }}초</p>
       </div>
       <span class="flex-1" />
-      <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" @click="exportPremiere">
+      <XButton class="flex h-11 items-center gap-1.5 px-4 text-(length:--x-text-sm) hover:opacity-90" @click="exportPremiere">
         <Download :size="15" />프리미어 프로젝트 내보내기
-      </button>
-      <button type="button" aria-label="카드 편집 닫기" class="flex h-11 w-11 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="emit('close')"><X :size="16" /></button>
+      </XButton>
+      <XButton variant="outline" aria-label="카드 편집 닫기" class="flex h-11 w-11 items-center justify-center px-0" @click="emit('close')"><X :size="16" /></XButton>
     </div>
 
     <div class="grid min-h-0 flex-1" :class="isMo ? 'grid-cols-1 overflow-y-auto' : 'grid-cols-[320px_minmax(0,1fr)_280px]'">
@@ -126,7 +126,7 @@ function exportPremiere() {
         <div class="flex gap-2 border-t border-(--x-border) p-3">
           <XInput v-model="input" placeholder="예: 3번 컷 재생성 / 2번 컷 앞으로" aria-label="에이전트에게 지시" class="min-w-0 flex-1"
                  @keydown.enter="send" />
-          <button type="button" aria-label="지시 보내기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--x-brand) text-(--x-on-brand) hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" @click="send"><Send :size="16" /></button>
+          <XButton aria-label="지시 보내기" class="flex h-11 w-11 shrink-0 items-center justify-center hover:opacity-90 px-0" @click="send"><Send :size="16" /></XButton>
         </div>
       </section>
 
@@ -148,9 +148,9 @@ function exportPremiere() {
               <p class="truncate text-(length:--x-text-sm) font-semibold text-(--x-text)">{{ cut.name }}</p>
               <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">테이크 {{ cut.take }} · {{ cut.state }}</p>
               <div class="mt-2 flex gap-1.5">
-                <button type="button" :aria-label="`${i + 1}번 컷 앞으로`" class="flex h-11 w-11 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click.stop="move(cut.id, -1)"><ArrowUp :size="15" /></button>
-                <button type="button" :aria-label="`${i + 1}번 컷 뒤로`" class="flex h-11 w-11 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click.stop="move(cut.id, 1)"><ArrowDown :size="15" /></button>
-                <button type="button" class="flex h-11 flex-1 items-center justify-center gap-1 rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click.stop="selectedId = cut.id; regenerate(cut)"><RefreshCw :size="13" />재생성</button>
+                <XButton variant="outline" :aria-label="`${i + 1}번 컷 앞으로`" class="flex h-11 w-11 items-center justify-center px-0" @click.stop="move(cut.id, -1)"><ArrowUp :size="15" /></XButton>
+                <XButton variant="outline" :aria-label="`${i + 1}번 컷 뒤로`" class="flex h-11 w-11 items-center justify-center px-0" @click.stop="move(cut.id, 1)"><ArrowDown :size="15" /></XButton>
+                <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center gap-1 text-(length:--x-text-sm)" @click.stop="selectedId = cut.id; regenerate(cut)"><RefreshCw :size="13" />재생성</XButton>
               </div>
             </div>
           </article>
@@ -164,7 +164,7 @@ function exportPremiere() {
           <img v-if="selected.thumb" :src="selected.thumb" :alt="selected.name" class="mt-3 aspect-video w-full rounded-xl object-cover">
           <p class="mt-3 text-(length:--x-text-sm) font-bold text-(--x-text)">{{ selected.name }}</p>
           <p class="mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">길이 {{ selected.sec }}초 · 테이크 {{ selected.take }} · {{ selected.state }}<br>조작은 카드와 에이전트 대화로, 실행은 서버에서 해요. 현재 별도 편집툴은 없어요.</p>
-          <button type="button" class="mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" @click="regenerate(selected)"><RefreshCw :size="14" />이 컷 재생성</button>
+          <XButton class="mt-3 flex h-11 w-full items-center justify-center gap-1.5 text-(length:--x-text-sm) hover:opacity-90" @click="regenerate(selected)"><RefreshCw :size="14" />이 컷 재생성</XButton>
         </template>
       </aside>
     </div>

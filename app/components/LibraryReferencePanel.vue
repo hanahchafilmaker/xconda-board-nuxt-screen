@@ -178,8 +178,8 @@ const reorder = useReferenceReorder({
       </div>
     </div>
     <div v-if="!external && (slots.length || undoStack.length)" class="mb-2 flex items-center gap-2">
-      <button type="button" class="h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40" :disabled="!undoStack.length" @click="undoSlots">되돌리기</button>
-      <button type="button" class="ml-auto h-8 shrink-0 whitespace-nowrap rounded-lg border border-(--x-border) px-3 text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40" :disabled="!slots.length" @click="clearSlots">참조 모두 빼기</button>
+      <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) disabled:opacity-40" :disabled="!undoStack.length" @click="undoSlots">되돌리기</XButton>
+      <XButton variant="outline" class="ml-auto h-8 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) disabled:opacity-40" :disabled="!slots.length" @click="clearSlots">참조 모두 빼기</XButton>
     </div>
     <p v-if="!external && slots.length" class="mb-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">프롬프트에서 <span class="font-semibold text-(--x-text)">{{ slotOrderText }}</span>로 불러요{{ slots.length > 1 ? ' · 끌어서 순서 바꾸기' : '' }}</p>
     <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
@@ -199,12 +199,11 @@ const reorder = useReferenceReorder({
       >
         <FolderOpen :size="16" />라이브러리에서 가져오기
       </button>
-      <button
-        type="button"
-        class="mt-2 flex h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-(--x-border) px-4 text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+      <XButton variant="outline"
+        class="mt-2 flex h-11 items-center gap-2 whitespace-nowrap px-4 text-(length:--x-text-sm)"
         :class="compact ? 'w-full justify-center' : ''"
         @click="pasteFromClipboard"
-      >붙여넣기</button>
+      >붙여넣기</XButton>
     </div>
 
     <!-- 가져오기 피커: 라이브러리와 같은 검색·종류 필터·그리드 -->
@@ -250,7 +249,7 @@ const reorder = useReferenceReorder({
         <div class="flex items-center gap-2 border-t border-(--x-chip) p-3">
           <span class="px-1 text-(length:--x-text-sm) font-bold text-(--x-text)"><span>{{ picked.size }}</span><span>개 선택됨</span></span>
           <span class="flex-1" />
-          <button type="button" class="flex h-11 items-center rounded-xl border border-(--x-border) px-4 text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pickerOpen = false">취소</button>
+          <XButton variant="outline" class="flex h-11 items-center px-4 text-(length:--x-text-sm)" @click="pickerOpen = false">취소</XButton>
           <button type="button" :disabled="!picked.size" class="flex h-11 items-center rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40 x-btn-primary" @click="confirmPick">{{ confirmText }}</button>
         </div>
     </XModal>

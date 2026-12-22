@@ -304,14 +304,13 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
         <span class="text-(length:--x-text-sm) font-bold text-(--x-text-strong)"><span v-if="isFull">전체 영상</span><span v-else>선택 구간</span></span>
         <span class="text-(length:--x-text-xs) tabular-nums text-(--x-text-2)">{{ fmt(rangeStart) }}–{{ fmt(rangeEnd) }} · {{ rangeLength.toFixed(1) }}<span>초</span></span>
         <span class="ml-auto flex items-center gap-2">
-          <button
+          <XButton variant="outline"
             v-if="!isFull"
-            type="button"
-            class="flex h-9 items-center gap-1 rounded-full border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-xs) text-(--x-text-strong) hover:bg-(--x-elevated) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+            class="flex h-9 items-center gap-1 px-3 text-(length:--x-text-xs)"
             @click="selectFull"
           >
             <ChevronsLeftRight :size="14" />전체 선택
-          </button>
+          </XButton>
           <XChip as="button" type="button" :selected="loopRange"
             :aria-pressed="loopRange"
             class="flex h-9 items-center gap-1 px-3 text-(length:--x-text-xs)"
