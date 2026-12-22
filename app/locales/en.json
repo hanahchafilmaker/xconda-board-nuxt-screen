@@ -5293,5 +5293,9 @@
   "시간 검사": "Timing check",
   "공간 검사": "Space check",
   "480p 초안 · 8초 · 16:9": "480p Draft · 8s · 16:9",
-  "1파트 수정 2026-12-22 10:05": "1 part  Edited 2026-12-22 10:05"
+  "1파트 수정 2026-12-22 10:05": "1 part  Edited 2026-12-22 10:05",
+  "Xconda 블로킹보드는 아래 오픈소스 소프트웨어와 데이터를 사용합니다. 각 저작권은 해당 권리자에게 있으며, 각 라이선스 조건을 따릅니다.": "Xconda Blocking Board uses the open source software and data below. Copyright for each item belongs to its respective owner, and use is subject to the terms of each license.",
+  "모션 데이터": "Motion data",
+  "3D 모델": "3D models",
+  "문의": "Contact"
 }
