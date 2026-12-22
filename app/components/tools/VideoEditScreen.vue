@@ -43,12 +43,12 @@ const mode = ref('text')
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'extend'" :class="{ 'toggle-active': mode === 'extend' }">영상 늘리기</XButton>
         <XButton as="a" href="#screen-19" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
       </div>
-      <div class="w-full max-w-[760px] shrink-0 overflow-hidden rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card)">
+      <div class="w-full max-w-190 shrink-0 overflow-hidden rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card)">
         <LazyVideoRangeEditor :poster="resultPoster" @mode-change="(m) => { if (m) mode = m }" />
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="mt-4 shrink-0 text-(length:--x-text-base) font-semibold leading-relaxed">레퍼런스 입력</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">0 / 30장</p></div>
       <div class="flex flex-wrap items-center gap-2"><XButton as="a" href="#screen-19" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">+ @Image1</XButton></div>
-      <div class="flex flex-wrap items-center gap-2"><XReferenceSlot label="@Image2" hint="이미지 넣기" class="w-[124px]" /><XReferenceSlot label="@Image3" hint="이미지 넣기" class="w-[124px]" /><XReferenceSlot label="@Image4" hint="이미지 넣기" class="w-[124px]" /></div>
+      <div class="flex flex-wrap items-center gap-2"><XReferenceSlot label="@Image2" hint="이미지 넣기" class="w-31" /><XReferenceSlot label="@Image3" hint="이미지 넣기" class="w-31" /><XReferenceSlot label="@Image4" hint="이미지 넣기" class="w-31" /></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed font-semibold">필수</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다.</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="mt-4 shrink-0 text-(length:--x-text-base) font-semibold leading-relaxed">프롬프트</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">@를 치면 내 에셋을 불러와요</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">13px</p></div>

@@ -23,7 +23,7 @@ const total = computed(() => payable.value.length * (Number(amount.value) || 0))
 
 <template>
   <div class="fixed inset-0 z-[70] overflow-y-auto bg-(--x-bg)" role="dialog" aria-label="어드민 크레딧 일괄 지급">
-    <div class="mx-auto max-w-[880px] px-4 py-6">
+    <div class="mx-auto max-w-220 px-4 py-6">
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" class="flex h-11 items-center gap-1.5 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) font-bold text-(--x-text) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="emit('close')"><ArrowLeft :size="15" />돌아가기</button>
         <div class="min-w-0 flex-1">

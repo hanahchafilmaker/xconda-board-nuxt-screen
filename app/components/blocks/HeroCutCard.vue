@@ -99,7 +99,7 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
         <div class="flex">
           <div v-for="(slide, i) in heroSlides" :key="slide.alt" class="min-w-0 flex-[0_0_100%]">
             <button type="button" :aria-label="`${slide.title} 영상 재생`" class="block w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="playCut(slide)">
-              <img :src="slide.img" :alt="slide.alt" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" :class="device === 'pc' ? 'x-kenburns h-[248px] w-full object-cover' : 'h-[260px] w-full object-cover'" draggable="false">
+              <img :src="slide.img" :alt="slide.alt" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" :class="device === 'pc' ? 'x-kenburns h-62 w-full object-cover' : 'h-65 w-full object-cover'" draggable="false">
             </button>
           </div>
         </div>

@@ -224,6 +224,25 @@
   --x-tool-video-gen: #759dfa;   --x-tool-video-gen-energy: #aaaaf8;
   --x-tool-lip-sync: #f490e0;    --x-tool-lip-sync-energy: #f6c1db;
   --x-tool-seedaudio: #74dc78;   --x-tool-seedaudio-energy: #a2e2b7;
+  /* Blocking Board 무대 그림 팔레트 (2026-12-22): 도면 종이·잉크·배우 색. 무대 그림만 쓴다 */
+  --x-bb-paper-50: #fbf7ec;
+  --x-bb-paper-100: #f4f0e6;
+  --x-bb-paper-200: #e7e0cd;
+  --x-bb-paper-300: #ddd6c2;
+  --x-bb-paper-400: #cbbc9e;
+  --x-bb-ink-soft: #8a8a7a;
+  --x-bb-ink: #112233;
+  --x-bb-blue-100: #bcd8f5;
+  --x-bb-blue-400: #4a9be8;
+  --x-bb-blue-500: #2470c2;
+  --x-bb-blue-700: #185a94;
+  --x-bb-steel-100: #dfe9ec;
+  --x-bb-steel-300: #b9c4cc;
+  --x-bb-steel-600: #4a6b72;
+  --x-bb-red-100: #f3c6c6;
+  --x-bb-red-800: #93302b;
+  --x-bb-green-100: #c6ecd2;
+  --x-bb-green-700: #1e7a46;
   --x-white: #ffffff;
   --x-black: #000000;
   --x-radius-sm: 6px;

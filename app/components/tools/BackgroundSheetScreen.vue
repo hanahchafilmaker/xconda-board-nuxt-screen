@@ -15,10 +15,10 @@ defineProps({
         <h1 class="x-h1">배경 시트</h1>
         <span class="rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-black">차기</span>
         </div>
-        <p class="x-subtitle max-w-[720px]">공간 사진과 위에서 본 배치로 여러 방향이 한 장에 담긴 배경 시트를 만들어요. 만든 시트는 프로젝트 배경으로 저장돼요.</p>
+        <p class="x-subtitle max-w-180">공간 사진과 위에서 본 배치로 여러 방향이 한 장에 담긴 배경 시트를 만들어요. 만든 시트는 프로젝트 배경으로 저장돼요.</p>
       </div>
       <div class="flex flex-col gap-4 lg:flex-row">
-      <XCard class="gap-0 py-0 w-full shrink-0 lg:w-[300px]">
+      <XCard class="gap-0 py-0 w-full shrink-0 lg:w-75">
         <CardContent class="space-y-0 px-5 pt-5 pb-4">
           <p class="text-(length:--x-text-xs)">사진 넣기</p>
           <div class="mt-2 flex h-[198px] items-center justify-center rounded-md border border-dashed border-(--x-border) bg-[rgba(255,255,255,0.03)]">

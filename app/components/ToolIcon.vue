@@ -61,7 +61,7 @@ const toolStyle = computed(() => ({
   <span
     v-if="variant === 'thumb'"
     aria-hidden="true"
-    class="tool-icon tool-icon-box flex h-[60px] w-[80px] shrink-0 items-center justify-center rounded-sm border"
+    class="tool-icon tool-icon-box flex h-15 w-20 shrink-0 items-center justify-center rounded-sm border"
     :data-tool="tool"
     :style="toolStyle"
   >

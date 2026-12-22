@@ -159,7 +159,7 @@ const reorder = useReferenceReorder({
       <div
         v-for="(asset, i) in slots" :key="asset.id" v-bind="reorder.bind(asset, i)"
         tabindex="0" :aria-label="`${slotTags[i]} ${asset.name}, 전체 ${slots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`"
-        class="relative w-[176px] max-w-full shrink-0 rounded-xl border border-(--x-border) bg-(--x-card-muted) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+        class="relative w-44 max-w-full shrink-0 rounded-xl border border-(--x-border) bg-(--x-card-muted) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
         :class="limit > 0 && i >= limit ? 'opacity-40 grayscale' : ''"
       >
         <div class="relative aspect-video overflow-hidden bg-(--x-elevated)">

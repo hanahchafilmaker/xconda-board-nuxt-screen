@@ -20,7 +20,7 @@ withDefaults(defineProps<{
   pencilClass?: string
 }>(), {
   gridClass: 'mt-5 flex flex-wrap gap-5',
-  cardClass: 'gap-0 py-0 w-[200px] shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)',
+  cardClass: 'gap-0 py-0 w-50 shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)',
   contentClass: 'p-3',
   kindClass: 'x-aux',
   nameClass: 'mt-1 text-(length:--x-text-sm) font-medium',

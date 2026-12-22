@@ -102,7 +102,7 @@ function onInput(e) {
           <option>파트 1</option><option>파트 2</option><option>파트 3</option>
         </select>
       </label>
-      <input :value="s.playhead" type="range" min="0" max="100" step="0.5" aria-label="스크럽" data-scrub class="min-w-[80px] flex-1 accent-(--x-brand)">
+      <input :value="s.playhead" type="range" min="0" max="100" step="0.5" aria-label="스크럽" data-scrub class="min-w-20 flex-1 accent-(--x-brand)">
       <label class="flex items-center gap-1 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">컷 길이
         <select v-model.number="s.cutLen" aria-label="컷 길이" class="rounded-md border border-(--x-border) bg-(--x-card-muted) px-1.5 text-(length:--x-text-xs) text-(--x-text)" :class="ctl">
           <option v-for="n in [3, 4, 5, 6, 8, 10]" :key="n" :value="n">{{ n }}초</option>

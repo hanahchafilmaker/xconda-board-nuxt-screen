@@ -36,7 +36,7 @@ const kinds = [
     <div class="x-page-head">
       <p class="x-eyebrow">스튜디오 / 오디오</p>
       <h1 class="x-h1">오디오</h1>
-      <p class="x-subtitle max-w-[720px]">음성·효과음·음악은 기존 SeedAudio에서 만들어요. 립싱크는 영상 › 다듬기에 있어요.</p>
+      <p class="x-subtitle max-w-180">음성·효과음·음악은 기존 SeedAudio에서 만들어요. 립싱크는 영상 › 다듬기에 있어요.</p>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">

@@ -235,17 +235,17 @@ const filter = ref('all')
   <div class="flex" style="height:830px">
   <button v-show="sidebarCollapsed" @click="sidebarCollapsed = false" aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-(length:--x-text-sm) text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
   <div class="min-w-0 flex-1 overflow-y-auto px-14 pt-6 pb-4">
-    <div class="flex w-[1120px] flex-col gap-0">
+    <div class="flex w-280 flex-col gap-0">
       <p class="shrink-0 text-(length:--x-text-sm) leading-[20px]">전체 도구</p>
       <div class="flex h-[67px] shrink-0 items-center justify-between">
         <div class="flex shrink-0 flex-col justify-center">
           <h2 class="text-(length:--x-text-2xl) font-semibold leading-[36px]">전체 도구</h2>
           <p class="mt-1 text-sm leading-[21px]">22개 · 하고 싶은 일로 찾으세요</p>
         </div>
-        <BlocksSearchFilterBar search-placeholder="예: 얼굴, 4K, 각도, 립싱크" search-class="h-[45px] w-[320px] shrink-0 border-(--x-border) bg-white/[0.03] text-(length:--x-text-xs) text-(--x-text) placeholder:text-(--x-text-3)" />
+        <BlocksSearchFilterBar search-placeholder="예: 얼굴, 4K, 각도, 립싱크" search-class="h-[45px] w-80 shrink-0 border-(--x-border) bg-white/[0.03] text-(length:--x-text-xs) text-(--x-text) placeholder:text-(--x-text-3)" />
       </div>
       <BlocksSearchFilterBar v-model="toolFilter" :options="toolFilterOptions" filter-class="flex h-[46px] shrink-0 items-center gap-2" button-variant="outline" button-class="h-9 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-xs) text-(--x-text)" active-class="toggle-active" />
-      <BlocksThumbnailCardGrid :items="pcTools" variant="thumb" grid-class="mt-3 grid w-[1120px] shrink-0 grid-cols-6 gap-3" />
+      <BlocksThumbnailCardGrid :items="pcTools" variant="thumb" grid-class="mt-3 grid w-280 shrink-0 grid-cols-6 gap-3" />
     </div>
   </div>
   </div>

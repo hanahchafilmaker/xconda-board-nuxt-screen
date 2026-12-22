@@ -119,7 +119,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
             :class="selected.id === m.id ? 'border-(--x-brand) bg-(--x-card)' : 'border-(--x-border) bg-(--x-card) hover:border-(--x-text-3)'"
             @click="openMeme(m)">
             <span class="relative block">
-              <img :src="poster" :alt="m.name + ' 예시 영상'" class="h-[104px] w-full object-cover" loading="lazy" decoding="async">
+              <img :src="poster" :alt="m.name + ' 예시 영상'" class="h-26 w-full object-cover" loading="lazy" decoding="async">
               <span class="absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded-sm bg-black/60 px-1.5 py-0.5 text-(length:--x-text-xs) text-white"><Play :size="11" aria-hidden="true" />예시</span>
               <span v-if="selected.id === m.id" class="absolute left-1.5 top-1.5 flex items-center gap-1 rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-(--x-on-brand)"><Check :size="11" aria-hidden="true" />선택됨</span>
             </span>
@@ -141,7 +141,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           <div v-if="shareOpen" class="mt-3 rounded-xl border border-(--x-border) bg-(--x-card) p-3">
             <label class="text-(length:--x-text-xs) font-bold" for="my-asset-name">내 에셋 이름</label>
             <div class="mt-1.5 flex flex-wrap gap-2">
-              <XInput id="my-asset-name" v-model="myAssetName" placeholder="예: 우리 주인공 시트" class="min-w-[180px] flex-1" />
+              <XInput id="my-asset-name" v-model="myAssetName" placeholder="예: 우리 주인공 시트" class="min-w-45 flex-1" />
               <button v-for="c in ['캐릭터', '배경', '소품']" :key="c" type="button" :aria-pressed="myAssetCat === c"
                 :class="[chip, myAssetCat === c ? chipOn : chipOff]" @click="myAssetCat = c">{{ c }}</button>
               <button type="button" class="flex h-9 items-center gap-2 rounded-md bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary" @click="shareMyAsset"><Share2 :size="13" aria-hidden="true" />공유하기</button>

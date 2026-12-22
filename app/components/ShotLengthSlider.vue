@@ -12,7 +12,7 @@ const current = computed(() => props.options[index.value]?.label ?? '')
 </script>
 
 <template>
-  <span class="flex min-w-[220px] flex-1 items-center gap-3">
+  <span class="flex min-w-55 flex-1 items-center gap-3">
     <span class="flex min-w-0 flex-1 flex-col">
       <input
         v-model.number="index"

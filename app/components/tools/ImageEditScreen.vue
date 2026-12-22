@@ -58,7 +58,7 @@ const pcAiTools = computed(() => [
         <XButton as="a" href="#screen-19" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">참조 이미지</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">0 / 10장</p></div>
-      <div class="flex flex-wrap items-center gap-2"><XReferenceSlot label="@Image1" hint="이미지 넣기" class="w-[124px]" /><XReferenceSlot label="@Image2" hint="이미지 넣기" class="w-[124px]" /><XReferenceSlot label="@Image3" hint="이미지 넣기" class="w-[124px]" /><XReferenceSlot label="@Image4" hint="이미지 넣기" class="w-[124px]" /></div>
+      <div class="flex flex-wrap items-center gap-2"><XReferenceSlot label="@Image1" hint="이미지 넣기" class="w-31" /><XReferenceSlot label="@Image2" hint="이미지 넣기" class="w-31" /><XReferenceSlot label="@Image3" hint="이미지 넣기" class="w-31" /><XReferenceSlot label="@Image4" hint="이미지 넣기" class="w-31" /></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. 정적 PNG·JPE</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이번만 쓰기</XButton>
