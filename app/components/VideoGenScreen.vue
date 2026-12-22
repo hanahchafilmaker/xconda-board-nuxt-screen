@@ -26,8 +26,8 @@ const pfx = computed(() => (props.device === 'mo' ? '#mo-' : props.device === 't
 const failLinks = computed(() => ({ retryHref: `${pfx.value}35`, editHref: `${pfx.value}14`, guideHref: `${pfx.value}24` }))
 
 // 상태 화면·조직 결제 보류·결과 카드의 작은 상태 (원본 초기값 그대로:
-// 삭제 모달은 PC만 닫힌 채 시작하고 태블릿·모바일은 열린 채 시작한다)
-const showDelete = ref(props.state === 'delete-confirm' && props.device !== 'pc')
+// 삭제 확인 화면(38)은 모든 기기에서 확인 창이 열린 채 시작한다 — PC만 닫혀 있어 창이 보이지 않던 것 수정)
+const showDelete = ref(props.state === 'delete-confirm')
 function onDeleteClick() {
   if (props.state === 'delete-confirm') showDelete.value = true
 }
@@ -173,7 +173,7 @@ watch(videoModel, (id, prevId) => {
   <div class="flex" style="height:830px" @click="onSidebarToggle">
   <button v-show="sidebarCollapsed" data-sidebar-toggle aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch border-r border-(--x-border) text-(length:--x-text-sm) text-(--x-text) hover:bg-white/5" title="메뉴 펼치기">»</button>
   <div class="min-w-0 flex-1 overflow-y-auto x-page-pc pt-6 pb-4">
-    <div class="flex w-full max-w-[1178px] flex-col gap-0">
+    <div class="flex w-full flex-col gap-0">
       <h2 class="flex h-[42px] shrink-0 items-center x-h1">영상 생성</h2>
       <div class="flex gap-1 service-tool-layout">
         <!-- 3열 (Cha 확정 2026-12-19): 레퍼런스 / 프롬프트·생성 / 결과. 열 위치는 service-shell.css 그리드. -->

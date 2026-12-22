@@ -1447,7 +1447,8 @@ main .service-studio-modes { padding:8px 0; border-bottom: 0; background: transp
   .service-tool-layout:has(> .service-tool-refcol) { grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1fr); }
 }
 .service-tool-layout:has(> .service-tool-refcol) > .service-tool-refcol { grid-column: 1; }
-.service-tool-layout:has(> .service-tool-refcol) > .service-tool-panel { grid-column: 2; }
+/* 패널의 고정폭(w-[520px])이 가운데 칸보다 넓어 결과 칸 위로 겹치던 문제 (13번 화면, 2026-12-22) */
+.service-tool-layout:has(> .service-tool-refcol) > .service-tool-panel { grid-column: 2; width: auto; max-width: 100%; }
 .service-tool-layout:has(> .service-tool-refcol) > .service-tool-results { grid-column: 3; width: auto !important; max-width: 100%; }
 /* 3열 그리드에 남은 구분선(w-[10px]) 등이 가운데 칸을 차지해 패널이 아래 줄로 밀리던 문제 (2026-12-20 전체 검수) */
 .service-tool-layout:has(> .service-tool-refcol) > :is(.service-tool-refcol, .service-tool-panel, .service-tool-results) { grid-row: 1; }
