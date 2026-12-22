@@ -255,6 +255,19 @@ for (const exc of Object.keys(MODAL_EXCEPTIONS)) {
   if (!existsSync(join(root, exc)) || !/aria-modal/.test(readFileSync(join(root, exc), 'utf8'))) notes.push(`MODAL_EXCEPTIONS의 ${exc}에 이제 aria-modal이 없어요 — 목록에서 지울 것`)
 }
 
+// ── 6-4. 탭은 XTabs 하나 (2026-12-22, 로드맵 4-2단계) ──────────────────
+// 보기를 바꾸는 탭은 common/XTabs.vue로만 만든다 (선택 = 테두리 강조, ←/→·Home/End, 선택 탭만 Tab 진입).
+// 값을 고르는 2~3지선다는 SegmentControl. 아래는 예외(이유와 함께). 그 밖에 role="tablist"를 쓰면 실패한다.
+const TAB_EXCEPTIONS = {
+  'app/components/VibePanel.vue': '열린 대화 탭(닫기 X·새 탭 버튼이 붙은 브라우저식 탭)',
+  'app/pages/service.vue': '셸이 문자열로 그리는 화면 탭 — 클래스는 x-tabs/x-tab으로 같은 모양 (셸 이전 때 XTabs로)',
+}
+for (const file of walk(join(root, 'app'), ['.vue', '.ts'])) {
+  const relPath = relative(root, file).split(sep).join('/')
+  if (relPath === 'app/components/common/XTabs.vue' || TAB_EXCEPTIONS[relPath]) continue
+  if (/role="tablist"|role: 'tablist'/.test(readFileSync(file, 'utf8'))) errors.push(`${relPath}: 탭을 직접 만들지 말고 <XTabs>를 쓸 것 (예외면 scripts/check.mjs TAB_EXCEPTIONS에 이유와 함께 추가)`)
+}
+
 // ── 7. UI 라이브러리 하나 (2026-12-21) ─────────────────────────────────
 // 화면은 common/X* 공통 부품(바탕: shadcn-vue·Reka)만 쓴다. Nuxt UI·PrimeVue 등
 // 다른 UI 라이브러리를 다시 들이지 않는다. 시험은 /labs(app/components/labs, app/pages/labs.vue)에서만.

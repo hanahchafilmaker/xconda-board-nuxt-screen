@@ -20,25 +20,11 @@ const SERVER_URL = 'https://mcp.xconda.ai/mcp'
 
 type Tab = 'connect' | 'usage' | 'manage'
 const tab = ref<Tab>('connect')
-const tabs: { id: Tab; label: string }[] = [
-  { id: 'connect', label: '연결' },
-  { id: 'usage', label: '진행 중 · 사용량' },
-  { id: 'manage', label: '연결 관리' },
+const tabs: { value: Tab; label: string }[] = [
+  { value: 'connect', label: '연결' },
+  { value: 'usage', label: '진행 중 · 사용량' },
+  { value: 'manage', label: '연결 관리' },
 ]
-const tabRefs = ref<(HTMLButtonElement | null)[]>([])
-function onTabKeydown(e: KeyboardEvent) {
-  const idx = tabs.findIndex((t) => t.id === tab.value)
-  let next = -1
-  if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length
-  else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length
-  else if (e.key === 'Home') next = 0
-  else if (e.key === 'End') next = tabs.length - 1
-  const nextTab = tabs[next]
-  if (next < 0 || !nextTab) return
-  e.preventDefault()
-  tab.value = nextTab.id
-  tabRefs.value[next]?.focus()
-}
 
 // ---- 연결 상태 (상단 MCP 목적지 분기와 공유, 기본은 연결 전) ----
 const connected = useMcpConnection()
@@ -201,21 +187,12 @@ const connectSteps = [
           <p class="x-subtitle lead-claude"><ClaudeLogo :size="18" /><span>Claude에서 Xconda 사용 · 연결 상태와 사용량 관리</span></p>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="MCP 연결 관리 탭" @keydown="onTabKeydown">
-          <button
-            v-for="(t, i) in tabs" :key="t.id"
-            :ref="(el) => { tabRefs[i] = el as HTMLButtonElement | null }"
-            type="button" role="tab" class="tab-btn" :class="{ on: tab === t.id }"
-            :id="`mcp-tab-${device}-${t.id}`"
-            :aria-selected="tab === t.id" :aria-controls="`mcp-panel-${device}-${t.id}`"
-            :tabindex="tab === t.id ? 0 : -1" @click="tab = t.id"
-          >{{ t.label }}</button>
-        </div>
+        <XTabs v-model="tab" label="MCP 연결 관리 탭" :id-prefix="`mcp-${device}`" :fill="device === 'mo'" :tabs="tabs" />
 
         <!-- 연결 탭 -->
         <section
-          v-show="tab === 'connect'" :id="`mcp-panel-${device}-connect`" role="tabpanel"
-          :aria-labelledby="`mcp-tab-${device}-connect`" class="panel-grid"
+          v-show="tab === 'connect'" :id="`mcp-${device}-panel-connect`" role="tabpanel"
+          :aria-labelledby="`mcp-${device}-tab-connect`" class="panel-grid"
         >
           <article class="card">
             <p class="card-eyebrow">단계 01</p>
@@ -282,8 +259,8 @@ const connectSteps = [
 
         <!-- 진행 중 · 사용량 탭 -->
         <section
-          v-show="tab === 'usage'" :id="`mcp-panel-${device}-usage`" role="tabpanel"
-          :aria-labelledby="`mcp-tab-${device}-usage`"
+          v-show="tab === 'usage'" :id="`mcp-${device}-panel-usage`" role="tabpanel"
+          :aria-labelledby="`mcp-${device}-tab-usage`"
         >
           <p v-if="jobNotice" class="notice" role="status">{{ jobNotice }}</p>
           <div class="panel-grid">
@@ -365,8 +342,8 @@ const connectSteps = [
 
         <!-- 연결 관리 탭 -->
         <section
-          v-show="tab === 'manage'" :id="`mcp-panel-${device}-manage`" role="tabpanel"
-          :aria-labelledby="`mcp-tab-${device}-manage`"
+          v-show="tab === 'manage'" :id="`mcp-${device}-panel-manage`" role="tabpanel"
+          :aria-labelledby="`mcp-${device}-tab-manage`"
         >
           <p v-if="jobNotice" class="notice" role="status">{{ jobNotice }}</p>
           <div v-if="connected" class="panel-grid">
@@ -464,16 +441,7 @@ h1 { font-size: var(--x-text-2xl); font-weight: 900; letter-spacing: -0.015em; m
 .dev-mo h1 { font-size: var(--x-text-xl); }
 h2 { font-size: var(--x-text-xl); font-weight: 900; margin: 6px 0 0; }
 .lead { margin: 8px 0 0; color: var(--x-text-2); font-size: var(--x-text-sm); }
-.tabs { display: flex; align-items: center; gap: 8px; margin-top: 0; }
-.tab-btn {
-  box-sizing: border-box; flex: 1; height: 44px; min-height: 44px; padding: 0 16px; border: 1px solid var(--x-border); border-radius: var(--x-radius-pill);
-  background: var(--x-card-muted); color: var(--x-text-2); font-size: var(--x-text-sm); line-height: 20px; font-weight: 800; cursor: pointer; white-space: nowrap;
-}
-.dev-mo .tab-btn { flex: 1; }
-.dev-mo .tab-btn { font-size: var(--x-text-sm); padding: 0 4px; }
-.tab-btn:hover { color: var(--x-text); }
-.tab-btn.on { background: var(--x-white); border-color: var(--x-white); color: var(--x-on-brand); }
-.tab-btn:focus-visible, .btn:focus-visible, .text-link:focus-visible, .mini-link:focus-visible, .intro-link:focus-visible {
+.btn:focus-visible, .text-link:focus-visible, .mini-link:focus-visible, .intro-link:focus-visible {
   outline: 2px solid var(--x-brand); outline-offset: 2px;
 }
 .panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--x-space-16); margin-top: var(--x-space-16); align-items: start; }

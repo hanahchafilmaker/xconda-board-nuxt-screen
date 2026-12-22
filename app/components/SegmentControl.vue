@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<{
   options: SegmentOption[]
   ariaLabel?: string
   variant?: 'segment' | 'chips'
-  /** segment 선택 표시 색: yellow(브랜드) / neutral(회색) */
+  /** segment 선택 표시: yellow = 노란 테두리 강조(채우지 않음, 노란 채움은 주요 행동 하나에만) / neutral = 회색 */
   tone?: 'yellow' | 'neutral'
   size?: 'md' | 'sm'
   /** 비활성: 선택은 보이되 바꿀 수 없음 (예: 소리 상시 생성 모델).
@@ -75,9 +75,8 @@ function onKeydown(e: KeyboardEvent) {
     <span
       aria-hidden="true"
       class="absolute bottom-[3px] top-[3px] rounded-(--x-radius-md) transition-transform duration-200 ease-out"
-      :class="tone === 'yellow' ? 'bg-(--x-brand)' : 'bg-(--x-border)'"
+      :class="tone === 'yellow' ? 'border border-(--x-brand) bg-(--x-brand)/10' : 'bg-(--x-border)'"
       :style="{
-        backgroundColor: tone === 'yellow' ? 'var(--x-brand)' : undefined,
         left: '3px',
         width: `calc((100% - 6px) / ${options.length})`,
         transform: `translateX(${activeIndex * 100}%)`,
@@ -97,7 +96,7 @@ function onKeydown(e: KeyboardEvent) {
         disabled ? 'cursor-not-allowed' : '',
         size === 'sm' ? 'h-11 text-(length:--x-text-xs)' : 'h-11 text-(length:--x-text-xs)',
         opt.value === modelValue
-          ? (tone === 'yellow' ? 'font-bold text-(--x-on-brand)' : 'font-semibold text-(--x-text)')
+          ? (tone === 'yellow' ? 'font-bold text-(--x-brand)' : 'font-semibold text-(--x-text)')
           : 'font-normal text-(--x-text-2) hover:text-(--x-text)',
       ]"
       @click="pick(opt.value)"

@@ -8,6 +8,7 @@ import XDropdown from '../../app/components/common/XDropdown.vue'
 import XFooter from '../../app/components/common/XFooter.vue'
 import XInput from '../../app/components/common/XInput.vue'
 import XModal from '../../app/components/common/XModal.vue'
+import XTabs from '../../app/components/common/XTabs.vue'
 import XReferenceSlot from '../../app/components/common/XReferenceSlot.vue'
 import XToggle from '../../app/components/common/XToggle.vue'
 
@@ -106,6 +107,20 @@ export const HeaderFooter: Story = {
             <strong style="color:var(--x-text)">Xconda</strong><span>Hub</span><span>회사</span><span>커뮤니티</span><span>약관</span>
           </div>
         </XFooter>
+      </div>`,
+  }),
+}
+
+export const Tabs: Story = {
+  name: 'XTabs · 탭',
+  render: () => ({
+    components: { XTabs },
+    setup: () => ({ a: ref('history'), b: ref('camera') }),
+    template: `
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:420px">
+        <XTabs v-model="a" label="프로젝트 보기" :tabs="[{ value: 'history', label: '생성 기록', count: 12 }, { value: 'assets', label: '에셋', count: 30 }]" />
+        <XTabs v-model="b" size="sm" fill label="촬영 탭" :tabs="[{ value: 'camera', label: '카메라' }, { value: 'lens', label: '렌즈 · 컷 무빙' }]" />
+        <p style="font-size:12px;color:var(--x-text-3);margin:0">선택 = 노란 테두리 강조. 노란 채움은 화면의 주요 행동 하나에만.</p>
       </div>`,
   }),
 }

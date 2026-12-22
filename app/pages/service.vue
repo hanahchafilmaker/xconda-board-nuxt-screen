@@ -948,7 +948,7 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
   el.innerHTML = `<div class="service-shell-screen-inner service-uiux-inner">
     <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
     <h2 class="x-h1">${spec.title}</h2><p class="service-shell-screen-desc x-subtitle">${spec.desc}</p>
-    ${spec.tabs.length > 1 ? `<div class="service-uiux-tabs" role="tablist">${spec.tabs.map(([label], i) => `<button type="button" role="tab" aria-selected="${i === tab}" class="${i === tab ? 'is-on' : ''}" data-uiux-tab="${i}">${label}</button>`).join('')}</div>` : ''}
+    ${spec.tabs.length > 1 ? `<div class="x-tabs service-uiux-tabs" role="tablist" aria-label="${spec.title}">${spec.tabs.map(([label], i) => `<button type="button" role="tab" aria-selected="${i === tab}" tabindex="${i === tab ? 0 : -1}" class="x-tab${i === tab ? ' is-on' : ''}" data-uiux-tab="${i}">${label}</button>`).join('')}</div>` : ''}
     <div class="service-uiux-body">${spec.tabs[tab]?.[1] ?? ''}</div></div>`
   // 인증하기는 개인 지갑 화면에만, 인증 완료 후에는 숨긴다 (Cha 2026-12-19)
   const verifySlot = el.querySelector('[data-verify-slot]')
