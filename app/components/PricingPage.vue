@@ -79,11 +79,14 @@ const href = computed(() => {
     <p class="x-notice max-w-[860px]">개인 구독은 매월 자동 결제돼요 · 쓰지 않은 구독 크레딧은 다음 결제일에 사라져요 · 해지하면 다음 결제일부터 자동 결제가 멈추고 일할 환불은 없어요.</p>
     <p class="x-body-sm max-w-[860px] text-(--x-text-2)">480p 초안으로 먼저 확인하세요.</p>
 
-    <h2 class="x-h2 mt-8">워크스페이스</h2>
-    <p class="x-subtitle max-w-[860px]">조직 구독·Enterprise 전용이에요.</p>
+    <div class="mt-8 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 class="x-h2">워크스페이스</h2>
+        <p class="x-subtitle max-w-[860px]">조직 구독·Enterprise 전용이에요.</p>
+      </div>
+      <XButton as="a" :href="href.apply" title="신청 후 심사해 안내해요" class="h-11 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold" data-apply>이용 신청</XButton>
+    </div>
     <PricingOrgCompare />
-    <p class="x-aux leading-relaxed">신청 후 심사해 안내해요.</p>
-    <XButton as="a" :href="href.apply" class="h-11 self-start whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">이용 신청</XButton>
     <XFaq class="mt-10" />
 
     <!-- 결제 확인 (21) -->

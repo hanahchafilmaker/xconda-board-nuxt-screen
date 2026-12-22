@@ -583,6 +583,10 @@ button.rounded-full.h-6.w-6 { min-height: 24px; height: 24px; width: 24px; }
    반응형) device-mo 클래스가 아니라 화면 폭으로 판단한다. 가려지는 끝부분은
    화면 아래 여백으로 비운다. AI 제작 맡기기 버튼은 service.vue 회피 로직이
    .x-gen-bar 위로 비킨다. */
+/* 넓은 화면: 바가 옵션 줄을 덮지 않게 흐름 안에 둔다 */
+@media (min-width: 768px) {
+  .x-gen-bar { position: static; }
+}
 @media (max-width: 767px) {
   .x-gen-bar {
     position: fixed;

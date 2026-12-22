@@ -189,16 +189,16 @@ watch(videoModel, (id, prevId) => {
           </div>
         </div>
         <div class="flex w-[520px] shrink-0 flex-col gap-0 px-5 service-tool-panel">
-          <div class="flex h-[28px] shrink-0 items-center"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">모델</p></div>
+          <div class="flex shrink-0 items-center pb-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">모델</p></div>
           <div class="flex h-[40px] shrink-0 items-center"><SelectMenu v-model="videoModel" searchable aria-label="모델" :options="videoModels"><template #default="{ selected }"><XButton variant="outline" class="h-10 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu></div>
-          <div class="flex h-[42px] shrink-0 items-center justify-between"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">모드</p></div>
-          <div class="flex h-[77px] shrink-0 items-center gap-1" role="radiogroup" aria-label="모드" @click="onModeClick">
+          <div class="flex shrink-0 items-center pt-4 pb-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">모드</p></div>
+          <div class="flex shrink-0 items-center gap-1" role="radiogroup" aria-label="모드" @click="onModeClick">
             <XButton variant="outline" class="flex h-11 w-[91.2px] shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" data-mode="reference" :class="{ 'toggle-active': mode === 'reference' }">레퍼런스 영상</XButton>
             <XButton variant="outline" class="flex h-11 w-[91.2px] shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="extend" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
             <XButton variant="outline" class="flex h-11 w-[91.2px] shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'extend'" v-if="modeEnabled('extend')" data-mode="extend" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
             <XButton variant="outline" class="flex h-11 w-[91.2px] shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'firstlast'" v-if="modeEnabled('firstlast')" data-mode="extend" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
           </div>
-          <div @click="onVidSlotClick">
+          <div class="pt-3" @click="onVidSlotClick">
           <p v-if="mode === 'reference'" class="py-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 유무로 자동 판정돼요 — 없으면 텍스트만으로, 넣으면 참조해서 만들어요.</p>
           <div v-if="mode === 'edit' || mode === 'extend'" class="flex shrink-0 flex-col gap-1.5 py-1">
             <p class="text-(length:--x-text-sm) leading-relaxed">원본 영상 <span class="text-(length:--x-text-xs) text-(--x-text-3)">필수{{ mode === 'edit' && spec.id.startsWith('seedance') ? ' · 정확히 1개' : '' }}</span></p>
@@ -214,7 +214,7 @@ watch(videoModel, (id, prevId) => {
           </div>
           </div>
           <ShellStudioModeBar studio="video" current="general" />
-          <div class="flex h-[46px] shrink-0 items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">프롬프트</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">@를 치면 내 에셋을 불러와요</p></div>
+          <div class="flex shrink-0 items-center gap-1.5 pt-4 pb-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">프롬프트</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">@를 치면 내 에셋을 불러와요</p></div>
           <div class="relative flex h-[110px] shrink-0"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-full w-full resize-none bg-transparent px-3 pt-2 text-sm leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
           <div class="flex min-h-[24px] shrink-0 flex-wrap items-center gap-1.5"><span class="ml-auto shrink-0 leading-relaxed x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
           <div class="flex shrink-0 flex-col gap-0 pt-3">

@@ -244,7 +244,7 @@ function onClick(e) {
     </figure>
 
     <!-- 추가 메뉴 (빈 곳 길게 누르기 / 타임라인 +) -->
-    <div v-if="s.addModal === 'add'" class="absolute bottom-20 left-1/2 z-40 w-[min(300px,92%)] -translate-x-1/2 rounded-xl bg-[#23262b] p-2.5 shadow-2xl" role="menu" aria-label="추가">
+    <div v-if="s.addModal === 'add'" class="absolute bottom-20 left-1/2 z-40 max-h-[calc(100%-96px)] w-[min(300px,92%)] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-xl bg-[#23262b] p-2.5 shadow-2xl" role="menu" aria-label="추가">
       <p class="m-0 px-1 pb-1.5 text-(length:--x-text-xs) text-white/50">추가</p>
       <input type="search" aria-label="소품·동물 검색·만들기" placeholder="소품·동물 검색·만들기 (예: 빨간 오토바이)" class="h-10 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-(length:--x-text-xs) text-white outline-none placeholder:text-white/40">
       <button type="button" class="mt-1.5 flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="add-item" data-val="카메라">🎥 카메라</button>
@@ -434,7 +434,7 @@ function onClick(e) {
       <span class="shrink-0 text-(length:--x-text-sm) font-bold tabular-nums text-[#ffc400]">00:{{ String(Math.floor(s.playhead / 10)).padStart(2, '0') }}</span>
       <button type="button" aria-label="끝으로" class="shrink-0 px-1 text-(length:--x-text-sm) text-white/70 hover:text-white" data-act="seek-end">»⏭</button>
       <span class="relative min-w-10 flex-1">
-        <button v-for="m in keyMarks" :key="m" type="button" :aria-label="`키프레임 ${m}% 선택`" class="absolute -top-1.5 z-10 h-3 w-3 rotate-45 border border-black/40 bg-[#ffd34d] hover:bg-white" :style="{ left: `calc(${m}% - 6px)` }" data-act="key-select" :data-val="m" />
+        <button v-for="m in keyMarks" :key="m" type="button" :aria-label="`키프레임 ${m}% 선택`" class="absolute -top-1.5 z-10 h-3 min-h-0! w-3 min-w-0! rotate-45 p-0 border border-black/40 bg-[#ffd34d] hover:bg-white" :style="{ left: `calc(${m}% - 6px)` }" data-act="key-select" :data-val="m" />
         <input type="range" min="0" max="100" :value="s.playhead" aria-label="재생 위치" class="w-full accent-[#ffc400]" @input="s.playhead = Number($event.target.value)">
       </span>
       <button type="button" aria-label="추가" class="shrink-0 px-1 text-(length:--x-text-base) text-white/80 hover:text-white" data-act="add-menu">＋</button>
