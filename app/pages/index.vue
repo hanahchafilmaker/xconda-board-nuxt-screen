@@ -1,9 +1,10 @@
 <script setup>
-navigateTo('/1208', { redirectCode: 302 })
+// 첫 화면 = 실제 서비스처럼 바로 쓰는 화면(/service). 화면 모음판은 /1208 주소로만 연다.
+navigateTo('/service', { redirectCode: 302 })
 </script>
 
 <template>
   <main>
-    <p><a href="/1208">1208 대표공지 화면으로 이동합니다…</a></p>
+    <p><a href="/service">Xconda로 이동합니다…</a></p>
   </main>
 </template>
