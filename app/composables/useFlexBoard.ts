@@ -1,9 +1,9 @@
 // Flex Board(41) 공통 상태 — 운영레포 flexboard-v2 UI 구조(탭 분리: ①② 설정 열, ③ 결과 캔버스만)를
 // 목업으로 재구현한다. 계산/서버 로직 복사 없음. PC·태블릿·모바일은 배치만 다르고
 // 상태·옵션·클릭 위임(onFlexClick, data-act)을 여기서 공유한다.
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
-import { buildScenePackage, saveFlexBlockingProjectLink, sendCutToBlocking, useFlexBlockingArrive, useFlexBlockingLink, useFlexBlockingProjectLink, validateScenePackage } from '~/composables/useFlexBlockingLink'
+import { buildScenePackage, saveFlexBlockingProjectLink, sendCutToBlocking, useFlexBlockingArrive, useFlexBlockingLink, useFlexCurrentCuts, useFlexBlockingProjectLink, validateScenePackage } from '~/composables/useFlexBlockingLink'
 import { parseVoiceCommand } from '~/composables/useVoiceCommands'
 import { useReferenceReorder } from '~/composables/useReferenceReorder'
 import cut1 from '~/assets/img/1208/dc6fd0a1d9c236caeea17caab072fe6226f9534f.webp'
@@ -193,6 +193,9 @@ export function useFlexBoard() {
   const scenePackage = computed(() => buildScenePackage(cuts.value))
   const projectLink = useFlexBlockingProjectLink()
   const flexArrive = useFlexBlockingArrive()
+  // 지금 컷 목록을 Blocking과 공유 — 보낸 뒤 순서·길이·개수가 바뀌면 Blocking에 다시 반영이 나온다
+  const currentCuts = useFlexCurrentCuts()
+  watch(() => scenePackage.value.items.map((it) => ({ id: it.cutId, sec: it.durationSec ?? 0 })), (v) => { currentCuts.value = v }, { immediate: true, deep: true })
   function sendToBlocking(event: Event | undefined) {
     const check = validateScenePackage(scenePackage.value, parseInt(scene.value.shotLength, 10))
     if (check.errors.length) {
@@ -205,7 +208,7 @@ export function useFlexBoard() {
     const cutToSend = cuts.value[i]
     if (cutToSend) sendCutToBlocking(bbLink.value, cutToSend, i + 1)
     // 프로젝트 1:1 연결 저장
-    projectLink.value = { flexProjectId: 'flex-cafe-scene', blockingProjectId: 'blocking-cafe-scene', linkedAt: new Date().toISOString(), cuts: scenePackage.value.items.map((it) => ({ id: it.cutId, sec: it.durationSec ?? 0 })) }
+    projectLink.value = { flexProjectId: 'flex-cafe-scene', blockingProjectId: 'blocking-cafe-scene', linkedAt: new Date().toISOString(), flexProjectName: projectName.value, cuts: scenePackage.value.items.map((it) => ({ id: it.cutId, sec: it.durationSec ?? 0 })) }
     saveFlexBlockingProjectLink(projectLink.value)
     flexArrive.value = true
   }

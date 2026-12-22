@@ -10,7 +10,7 @@ import { toast } from 'vue-sonner'
 import BbExportPanel from './BbExportPanel.vue'
 import BbSidePanel from './BbSidePanel.vue'
 import BbStage from './BbStage.vue'
-import { FLEX_SAMPLE_CUTS, useFlexBlockingArrive, useFlexBlockingLink, useFlexBlockingProjectLink } from '~/composables/useFlexBlockingLink'
+import { FLEX_SAMPLE_CUTS, flexCutsChanged, saveFlexBlockingProjectLink, useFlexBlockingArrive, useFlexBlockingLink, useFlexBlockingProjectLink, useFlexCurrentCuts } from '~/composables/useFlexBlockingLink'
 
 const props = defineProps({ device: { type: String, default: 'pc' } })
 const isMo = computed(() => props.device === 'mo')
@@ -24,6 +24,17 @@ const bbLink = useFlexBlockingLink()
 const flexArrive = useFlexBlockingArrive()
 const flexCuts = computed(() => (flexLink.value?.cuts?.length ? flexLink.value.cuts : FLEX_SAMPLE_CUTS))
 const flexTotal = computed(() => flexCuts.value.reduce((t, c) => t + c.sec, 0))
+// 보낸 뒤 Flex 컷(순서·길이·개수)이 바뀌었을 때만 다시 반영을 보여 준다
+const flexNow = useFlexCurrentCuts()
+const flexChanged = computed(() => flexCutsChanged(flexLink.value?.cuts, flexNow.value))
+// 헤더 배지 호버: 연결된 Flex 프로젝트 이름 · 보낸 시각
+const flexBadgeTitle = computed(() => {
+  const l = flexLink.value
+  if (!l) return ''
+  const d = new Date(l.linkedAt)
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${l.flexProjectName || '카페 장면'} · 보낸 시각 ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
+})
 
 const s = reactive({
   viewState: 'list',
@@ -119,7 +130,7 @@ const menus = computed(() => ({
       { label: '라이브러리에 저장', act: 'save' },
       { label: 'Blender JSON 내보내기', act: 'toast:Blender JSON 내보내기 — 목업이라 파일은 만들지 않아요' },
       { label: '오류 보고 복사', act: 'toast:오류 보고를 복사했어요 — 목업이에요' },
-      { label: '오픈소스 고지', act: 'toast:오픈소스 고지 — 목업이에요' },
+      { label: '오픈소스 고지', act: 'open-oss' },
     ],
   },
   edit: {
@@ -216,7 +227,12 @@ function runAction(a, v, el, e) {
   // 메뉴 항목 액션 접두사 파싱: view:2d / toggle:grid / add:인물
   const prefixed = a.match(/^(view|toggle|add):(.+)$/)
   if (prefixed) { a = prefixed[1]; v = prefixed[2] }
-  if (a === 'go-list') { s.viewState = 'list'; s.exportOpen = false }
+  if (a === 'open-oss') {
+    // 오픈소스 고지 페이지(/legal/open-source)를 새 탭으로, 지금 언어를 이어서
+    const lang = new URLSearchParams(location.search).get('lang')
+    window.open(`/legal/open-source/${lang && lang !== 'ko' ? `?lang=${lang}` : ''}`, '_blank', 'noopener')
+  }
+  else if (a === 'go-list') { s.viewState = 'list'; s.exportOpen = false }
   else if (a === 'go-create') { s.viewState = 'start'; s.createStep = 0; s.step = 2; s.exportOpen = false }
   else if (a === 'go-space') { s.viewState = 'start'; s.createStep = 1; s.exportOpen = false }
   else if (a === 'go-export') { s.viewState = 'workbench'; s.exportOpen = true; s.step = 5 }
@@ -260,7 +276,9 @@ function runAction(a, v, el, e) {
   }
   else if (a === 'flex-cut') s.selectedCut = Number(v)
   else if (a === 'flex-reapply') s.reapplyOpen = true
-  else if (a === 'flex-reapply-confirm') { s.reapplyOpen = false; toast.success('컷 시간과 카메라 정보를 갱신했어요. 짜 둔 동선은 그대로예요') }
+  else if (a === 'flex-reapply-confirm') {
+    s.reapplyOpen = false
+    if (flexLink.value && flexNow.value) { flexLink.value = { ...flexLink.value, cuts: flexNow.value.map((c) => ({ ...c })), linkedAt: new Date().toISOString() }; saveFlexBlockingProjectLink(flexLink.value) } toast.success('컷 시간과 카메라 정보를 갱신했어요. 짜 둔 동선은 그대로예요') }
   else if (a === 'flex-camera') { bbLink.value.confirmed = true; toast.success(`Flex Board 컷 ${flexCuts.value.length}개에 카메라를 반영했어요`) }
   else if (a === 'project-new') { s.viewState = 'start'; s.createStep = 0; s.step = 2 }
   else if (a === 'create-step') s.createStep = Number(v)
@@ -333,6 +351,7 @@ function onFocusout(e) {
 
         <div class="min-w-2 flex-1" />
         <span v-if="!isMo" class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">폴더를 열면 자동 저장이 켜집니다</span>
+        <a v-if="flexLink" :href="flexHref" :title="flexBadgeTitle" class="flex shrink-0 items-center rounded-full border border-(--x-brand)/45 bg-(--x-brand)/10 px-2.5 text-(length:--x-text-xs) font-bold text-(--x-brand) hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-6'" data-flex-badge>Flex Board 연결</a>
         <span class="shrink-0 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">프로젝트 없음</span>
 
         <button type="button" aria-label="도움말" title="도움말" class="flex shrink-0 items-center justify-center rounded-md border border-(--x-border) text-(length:--x-text-sm) font-bold text-(--x-text-2) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="help">?</button>
@@ -546,11 +565,10 @@ function onFocusout(e) {
     <!-- ===== view: workbench (작업공간 — 실제 화면 기준: 무대 전체, 레일·패널 없음) ===== -->
     <template v-else>
       <section v-if="flexLink" class="flex shrink-0 flex-wrap items-center gap-2 border-b border-(--x-border) bg-(--x-card-muted) px-4 py-2" aria-label="Flex Board 연결" data-flex-strip>
-        <XChip active class="shrink-0 px-2 py-0.5 text-(length:--x-text-xs) font-bold" :title="`Flex Board 프로젝트와 연결됐어요 · ${flexCuts.length}컷 · ${flexTotal.toFixed(1)}초`">Flex Board 연결</XChip>
-        <div class="flex min-w-[200px] flex-1 gap-1" role="listbox" aria-label="Flex Board 컷 목록">
+        <div class="flex min-w-[200px] flex-1 gap-1" role="listbox" aria-label="Flex Board 컷 목록" :title="`${flexCuts.length}컷 · ${flexTotal.toFixed(1)}초`">
           <button v-for="(c, i) in flexCuts" :key="c.id" type="button" role="option" :aria-selected="s.selectedCut === i + 1" :title="`CUT ${i + 1} · ${c.sec.toFixed(1)}초`" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-sm border px-1 text-(length:--x-text-xs) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ flexGrow: c.sec }" :class="[ctl, s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card) text-(--x-text-3) hover:text-(--x-text)']" data-act="flex-cut" :data-val="i + 1">CUT {{ i + 1 }}</button>
         </div>
-        <button type="button" title="Flex Board에서 바뀐 컷 시간과 카메라 정보만 가져와요. 짜 둔 동선은 그대로예요" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="flex-reapply">플렉스 내용 다시 반영</button>
+        <button v-if="flexChanged" type="button" title="Flex Board에서 바뀐 컷 시간과 카메라 정보만 가져와요. 짜 둔 동선은 그대로예요" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="flex-reapply">플렉스 내용 다시 반영</button>
         <button type="button" title="무대에서 정한 카메라를 Flex Board 컷에 넣어요" class="shrink-0 whitespace-nowrap rounded-md border border-(--x-border) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="flex-camera">플렉스에 카메라 반영</button>
       </section>
       <main class="relative flex min-h-0 flex-1 flex-col" aria-label="무대" @pointerdown="onStagePointerDown" @pointerup="onStagePointerUp" @pointerleave="onStagePointerUp">

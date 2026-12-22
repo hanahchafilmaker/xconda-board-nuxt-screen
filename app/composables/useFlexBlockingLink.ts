@@ -110,6 +110,8 @@ export interface FlexBlockingProjectLink {
   flexProjectId: string
   blockingProjectId: string
   linkedAt: string
+  /** 보낼 때의 Flex 프로젝트 이름 — Blocking 헤더 배지 호버에 표시 */
+  flexProjectName?: string
   /** 보낼 때의 컷 목록 — Blocking 위쪽 연결 띠(UI1219-P0-01)에 그린다 */
   cuts?: { id: number, sec: number }[]
 }
@@ -127,6 +129,17 @@ export function useFlexBlockingProjectLink() {
     }
     return null
   })
+}
+
+/** Flex(41)의 지금 컷 목록 — 보낸 뒤 바뀌었는지 Blocking(42)이 비교한다 */
+export function useFlexCurrentCuts() {
+  return useState<{ id: number, sec: number }[] | null>('flex-current-cuts', () => null)
+}
+
+/** 보낸 컷 목록과 지금 컷 목록이 다른지 (순서·길이·개수) */
+export function flexCutsChanged(sent?: { id: number, sec: number }[], now?: { id: number, sec: number }[] | null) {
+  if (!sent?.length || !now?.length) return false
+  return sent.length !== now.length || sent.some((c, i) => c.id !== now[i]?.id || c.sec !== now[i]?.sec)
 }
 
 /** Flex(41)에서 보내기를 눌러 Blocking(42)으로 막 넘어왔는지 — 무대를 바로 연다 */
