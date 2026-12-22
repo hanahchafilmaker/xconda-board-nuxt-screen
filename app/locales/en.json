@@ -5191,5 +5191,8 @@
   "영상은 받아서 새 조직 워크스페이스에 올려 주세요.": "Download your videos and upload them to the new organization's workspace.",
   "ZIP으로 받기": "Download ZIP",
   "영상 {n}개를 ZIP으로 준비했어요": "{n} videos ready as a ZIP",
-  "이 프로젝트에는 영상이 없어요": "This project has no videos"
+  "이 프로젝트에는 영상이 없어요": "This project has no videos",
+  "영상으로 만들기": "Make a video",
+  "선택한 CUT을 참조로 영상 생성에 넘겨요": "Sends the selected CUT to video generation as a reference",
+  "무대의 동선과 카메라를 참조로 영상 생성에 넘겨요": "Sends the stage blocking and camera to video generation as a reference"
 }

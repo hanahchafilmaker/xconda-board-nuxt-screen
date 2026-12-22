@@ -9,13 +9,15 @@
 import { toast } from 'vue-sonner'
 import { useFlexBoard } from '~/composables/useFlexBoard'
 import FlexCutCard from '~/components/FlexCutCard.vue'
-import { ArrowLeft, GripVertical, Plus, Search, Sparkles, Trash2, Upload } from '@lucide/vue'
+import { ArrowLeft, Clapperboard, GripVertical, Plus, Search, Sparkles, Trash2, Upload } from '@lucide/vue'
 import { VueDraggableNext } from 'vue-draggable-next'
 import { vAutoAnimate } from '@formkit/auto-animate/vue'
 
-defineProps({
+const props = defineProps({
   device: { type: String, required: true }, // 'pc' | 'ta' | 'mo'
 })
+// 보드에서 만든 컷을 영상 생성(13)으로 넘긴다 — 기기별 화면 주소
+const videoHref = computed(() => (props.device === 'ta' ? '#screen-ta-13' : props.device === 'mo' ? '#mo-13' : '#screen-13'))
 
 const { screen, loading, filteredProjects, pagedProjects, projectPage, totalPages, pageNumbers, searchQuery, sortMode, genreFilter, sortOptions, genreFilterOptions, projectName, saveState, imageModel, imageModelOptions, textModel, textModelOptions, viewMode, viewModeOptions, step, stepOptions, stepModel, scenes, activeSceneId, scene, genreOptions, toneOptions, shotLengthOptions, promptModeOptions, promptModeDesc, refChips, refItems, refLightboxIndex, refReorder, castForm, bgForm, cuts, selectedId, selectedCut, selectedIndex, cutItems, cutLightboxIndex, quickEdits, retouch, regenAsk, continuity, quickEditOpen, linkPanelOpen, selectCut, onVoiceCommand, bbLink, scenePackage, projectLink, onFlexClick, onFlexKey } = useFlexBoard()
 // 헤더·사이드바는 셸 헤더 하나로 통일 (Cha 2026-12-17). 보드 안에는 도구 영역만 둔다.
@@ -184,7 +186,8 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <div class="flex-1" />
               <XButton variant="outline" data-act="upload-cut" :class="btn"><Upload :size="13" />이미지 업로드</XButton>
               <button type="button" data-act="link-toggle" :aria-pressed="linkPanelOpen" class="flex h-9 shrink-0 items-center gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-transparent px-3 text-(length:--x-text-sm) text-(--x-text)">블로킹 연계<XChip class="px-1.5 py-px text-(length:--x-text-xs) font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip></button>
-              <XButton as="a" href="#screen-42" data-act="blocking" class="h-9 shrink-0 whitespace-nowrap bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand)">Send to Blocking Board</XButton>
+              <XButton as="a" href="#screen-42" data-act="blocking" variant="outline" :class="btn">Blocking Board로 보내기</XButton>
+              <XButton as="a" :href="videoHref" data-act="to-video" title="선택한 CUT을 참조로 영상 생성에 넘겨요" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold"><Clapperboard :size="14" aria-hidden="true" />영상으로 만들기</XButton>
             </div>
             <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">버튼 순서: 텍스트 프리뷰 → 이미지 생성 → Seedance · 스토리보드 검토에는 크레딧이 들지 않습니다 · 편집할 CUT을 선택해 이미지 설정을 수정하세요 · 끌어서 순서 바꾸기</p>
             <VueDraggableNext v-model="cuts" tag="div" class="mt-3 grid shrink-0 auto-rows-max content-start gap-3 pr-1" :class="viewMode === 'sheet' ? 'grid-cols-4' : 'grid-cols-3'" handle=".cut-drag-handle" :animation="150" ghost-class="cut-drag-ghost" chosen-class="cut-drag-chosen" v-auto-animate>
@@ -237,6 +240,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <div class="flex-1" />
                 <EditCommandBar @command="onVoiceCommand" />
                 <XButton as="a" href="#screen-42" data-act="blocking" variant="outline" :class="btn">Blocking Board로 보내기 (컷 그림→3D 위치)</XButton>
+                <XButton as="a" :href="videoHref" data-act="to-video" title="선택한 CUT을 참조로 영상 생성에 넘겨요" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold"><Clapperboard :size="14" aria-hidden="true" />영상으로 만들기</XButton>
               </div>
             </div>
           </div>
