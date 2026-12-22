@@ -195,7 +195,18 @@ npx --yes wrangler@4 pages deploy .output/public --project-name xconda-ui-previe
 
 - 다른 UI 라이브러리(Nuxt UI, PrimeVue 등)는 쓰지 않는다. `/labs` 밖에서 쓰면 lint가 실패한다.
 - `app/components/blocks/`는 홈·랜딩·이미지 도구 화면이 쓰는 카드 그리드·검색 막대 블록이다. 같은 모양이 필요하면 여기서 가져온다.
-- 공통 부품 대신 직접 만든 모달·입력칸·탭이 아직 많다([doc/component-audit.md](doc/component-audit.md) 7~14번). 새로 만들 때 따라 하지 않는다.
+- **모달은 `XModal` 하나**로 만든다. 직접 `role="dialog"`·`aria-modal`을 쓰면 lint가 실패한다.
+  ```vue
+  <XModal v-if="open" title="프로젝트 이름 변경" size="md" sheet @close="open = false">
+    …본문·버튼…
+  </XModal>
+  ```
+  - `size`: `sm` 400(확인) · `md` 440(입력·폼, 기본) · `lg` 560(상세) · `xl` 680(목록·고르기)
+  - `title`(+`subtitle`)을 주면 제목 줄과 닫기 X를 그린다. 사진이 위에 꽉 차는 상세는 `flush closable`
+  - `sheet`: 좁은 화면(639px 이하)에서만 아래 시트, PC는 가운데 카드
+  - 위험한 확인 창은 `role="alertdialog"`, 처음 포커스를 줄 버튼에 `data-autofocus`(예: 취소)
+  - Esc 닫기·첫 포커스·Tab 순환·연 버튼으로 포커스 복귀는 XModal이 한다. 화면에서 다시 만들지 않는다.
+- 공통 부품 대신 직접 만든 입력칸·탭이 아직 많다([doc/component-audit.md](doc/component-audit.md) 8~14번). 새로 만들 때 따라 하지 않는다.
 
 ## 검사 스크립트
 

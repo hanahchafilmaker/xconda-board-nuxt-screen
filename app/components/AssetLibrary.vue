@@ -123,7 +123,10 @@ function sendToTool(tool) {
   referenceTransfer.stage(tool.id, list)
   closeSend()
 }
-function onSendKey(e) { onDialogKey(e) }
+// 모달의 Esc·포커스는 XModal이 맡는다. 여기서는 프로젝트 ⋯ 메뉴만 Esc로 닫는다.
+function onMenuKey(e) {
+  if (e.key === 'Escape') projMenuOpen.value = false
+}
 
 function removeItems(list) {
   deletedBackup.value = { tab: tab.value, items: list }
@@ -247,17 +250,6 @@ async function copyPrompt(item) {
   try { await navigator.clipboard.writeText(item.prompt || '') } catch { /* 클립보드 불가 환경에서도 안내는 띄운다 */ }
   toast.success('프롬프트를 복사했어요')
 }
-// 다이얼로그가 열리면 안쪽 첫 입력/버튼으로 포커스 이동 (Esc·Tab 순환 시작점)
-const dialogEls = {}
-watch([sendOpen, copyOpen, renameOpen, detail, downloadOpen], ([send, copy, rename, det, dl]) => {
-  const el = send ? dialogEls.send : copy ? dialogEls.copy
-    : rename ? dialogEls.rename : det ? dialogEls.detail : dl ? dialogEls.download : null
-  if (el) nextTick(() => el.querySelector('input,button,a[href]')?.focus())
-})
-function onDialogKey(e) {
-  if (e.key !== 'Escape') return
-  closeSend(); detail.value = null; copyOpen.value = false; renameOpen.value = false; downloadOpen.value = false; projMenuOpen.value = false
-}
 function onUpload(e) {
   const files = [...(e.target.files || [])]
   for (const f of files) {
@@ -312,7 +304,7 @@ watch([tab, scope, currentProject, view], () => {
 </script>
 
 <template>
-<div class="relative flex min-h-0 flex-1 flex-col" @keydown="onSendKey">
+<div class="relative flex min-h-0 flex-1 flex-col" @keydown="onMenuKey">
   <!-- 머리말 -->
   <div :class="isMo ? 'px-4 pt-4' : 'px-6 pt-6'">
     <p v-if="!isMo" class="text-(length:--x-text-xs) text-(--x-text-3)">홈 / 프로젝트</p>
@@ -536,15 +528,8 @@ watch([tab, scope, currentProject, view], () => {
   </div>
 
   <!-- 어느 툴로 보낼지 -->
-  <XModal sheet v-if="sendOpen" class="z-40 p-4 sm:items-center" @close="closeSend">
-    <div :ref="(el) => { dialogEls.send = el }" role="dialog" aria-modal="true" aria-label="어느 도구에서 쓸까요?" class="x-modal w-full max-w-[420px] rounded-2xl border border-(--x-border) bg-(--x-card) p-3 shadow-2xl">
-      <div class="flex items-center gap-2 px-2 pb-2 pt-1">
-        <div class="min-w-0 flex-1">
-          <p class="text-(length:--x-text-sm) font-bold text-(--x-text)">어느 도구에서 쓸까요?</p>
-          <p class="mt-0.5 truncate text-(length:--x-text-xs) text-(--x-text-3)">{{ sendTarget ? sendTarget.name : '' }}<span v-if="!sendTarget"><span>{{ sendCount }}</span><span>개 에셋을 레퍼런스로 가져갑니다</span></span></p>
-        </div>
-        <button type="button" aria-label="닫기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="closeSend"><X :size="18" /></button>
-      </div>
+  <XModal sheet v-if="sendOpen" class="z-40" title="어느 도구에서 쓸까요?" @close="closeSend">
+    <template #subtitle>{{ sendTarget ? sendTarget.name : '' }}<span v-if="!sendTarget"><span>{{ sendCount }}</span><span>개 에셋을 레퍼런스로 가져갑니다</span></span></template>
       <a v-for="tool in tools" :key="tool.id" :href="href(tool.screen)" class="flex min-h-[48px] items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="sendToTool(tool)">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-(--x-brand)"><component :is="tool.icon" :size="19" /></span>
         <span class="min-w-0 flex-1">
@@ -553,20 +538,11 @@ watch([tab, scope, currentProject, view], () => {
         </span>
         <span class="text-(--x-text-3)">›</span>
       </a>
-    </div>
   </XModal>
 
   <!-- 프로젝트 복사 -->
-  <XModal sheet v-if="copyOpen" class="z-40 p-4 sm:items-center" @close="copyOpen = false">
-    <div :ref="(el) => { dialogEls.copy = el }" role="dialog" aria-modal="true" aria-label="프로젝트 복사" class="x-modal w-full max-w-[440px] rounded-2xl border border-(--x-border) bg-(--x-card) p-5 shadow-2xl">
-      <div class="flex items-start gap-2">
-        <div class="min-w-0 flex-1">
-          <p class="text-(length:--x-text-base) font-bold text-(--x-text)">프로젝트 복사</p>
-          <p class="mt-0.5 truncate text-(length:--x-text-xs) text-(--x-text-3)">{{ currentProject }}</p>
-        </div>
-        <button type="button" aria-label="닫기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="copyOpen = false"><X :size="18" /></button>
-      </div>
-      <label class="mt-4 block text-(length:--x-text-xs) font-bold text-(--x-text-2)">새 프로젝트 이름</label>
+  <XModal sheet v-if="copyOpen" class="z-40" title="프로젝트 복사" :subtitle="currentProject" @close="copyOpen = false">
+      <label class="block text-(length:--x-text-xs) font-bold text-(--x-text-2)">새 프로젝트 이름</label>
       <input v-model="copyName" type="text" aria-label="새 프로젝트 이름" class="mt-1.5 h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-sm text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @keydown.enter="doCopyProject">
       <p class="mt-4 text-(length:--x-text-xs) font-bold text-(--x-text-2)">포함 범위</p>
       <div role="radiogroup" aria-label="포함 범위" class="mt-1.5 flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
@@ -581,27 +557,21 @@ watch([tab, scope, currentProject, view], () => {
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="copyOpen = false">취소</button>
         <button type="button" class="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white x-btn-primary" @click="doCopyProject"><CopyPlus :size="16" />복사하기</button>
       </div>
-    </div>
   </XModal>
 
   <!-- 프로젝트 이름 변경 -->
-  <XModal sheet v-if="renameOpen" class="z-40 p-4 sm:items-center" @close="renameOpen = false">
-    <div :ref="(el) => { dialogEls.rename = el }" role="dialog" aria-modal="true" aria-label="프로젝트 이름 변경" class="x-modal w-full max-w-[440px] rounded-2xl border border-(--x-border) bg-(--x-card) p-5 shadow-2xl">
-      <p class="text-(length:--x-text-base) font-bold text-(--x-text)">프로젝트 이름 변경</p>
-      <label class="mt-4 block text-(length:--x-text-xs) font-bold text-(--x-text-2)">새 프로젝트 이름</label>
+  <XModal sheet v-if="renameOpen" class="z-40" title="프로젝트 이름 변경" @close="renameOpen = false">
+      <label class="block text-(length:--x-text-xs) font-bold text-(--x-text-2)">새 프로젝트 이름</label>
       <input v-model="renameName" type="text" aria-label="새 프로젝트 이름" class="mt-1.5 h-11 w-full rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-sm text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @keydown.enter="doRenameProject">
       <div class="mt-4 flex gap-2">
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="renameOpen = false">취소</button>
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white x-btn-primary" @click="doRenameProject">이름 변경</button>
       </div>
-    </div>
   </XModal>
 
   <!-- 영상 전체 다운로드 -->
-  <XModal sheet v-if="downloadOpen" class="z-40 p-4 sm:items-center" @close="downloadOpen = false">
-    <div :ref="(el) => { dialogEls.download = el }" role="dialog" aria-modal="true" aria-label="영상 전체 다운로드" class="x-modal w-full max-w-[440px] rounded-2xl border border-(--x-border) bg-(--x-card) p-5 shadow-2xl">
-      <p class="text-(length:--x-text-base) font-bold text-(--x-text)">영상 전체 다운로드</p>
-      <p class="mt-2 text-(length:--x-text-sm) text-(--x-text-2)">{{ `${currentProject}의 영상 ${projectVideos.length}개를 ZIP 파일 하나로 받아요.` }}</p>
+  <XModal sheet v-if="downloadOpen" class="z-40" title="영상 전체 다운로드" @close="downloadOpen = false">
+      <p class="text-(length:--x-text-sm) text-(--x-text-2)">{{ `${currentProject}의 영상 ${projectVideos.length}개를 ZIP 파일 하나로 받아요.` }}</p>
       <div class="mt-4 flex gap-2.5 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-3.5">
         <Info :size="16" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
         <div class="text-(length:--x-text-xs) text-(--x-text-2)">
@@ -613,18 +583,15 @@ watch([tab, scope, currentProject, view], () => {
         <button type="button" class="flex h-11 flex-1 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="downloadOpen = false">취소</button>
         <button type="button" class="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white x-btn-primary" data-own-action @click="doDownloadAll"><Download :size="15" />ZIP으로 받기</button>
       </div>
-    </div>
   </XModal>
 
   <!-- 생성물 상세: 프롬프트 보관 -->
-  <XModal sheet v-if="detail" class="z-40 sm:items-center sm:p-4" @close="detail = null">
-    <div :ref="(el) => { dialogEls.detail = el }" role="dialog" aria-modal="true" aria-label="상세 보기" class="x-modal max-h-[92dvh] w-full max-w-[560px] overflow-y-auto rounded-t-2xl border border-(--x-border) bg-(--x-card) shadow-2xl sm:rounded-2xl">
+  <XModal sheet v-if="detail" class="z-40" size="lg" label="상세 보기" closable flush @close="detail = null">
       <div class="relative aspect-video bg-(--x-elevated)">
         <div v-if="detail.kind === 'video'" class="absolute inset-0">
           <ResultVideoPlayer :key="detail.id" :poster="detail.thumb" autoplay class="h-full w-full" />
         </div>
         <img v-else :src="detail.thumb" :alt="detail.name" class="h-full w-full object-cover">
-        <button type="button" aria-label="닫기" class="absolute right-3 top-3 z-30 flex h-11 w-11 items-center justify-center rounded-xl bg-black/55 text-white transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="detail = null"><X :size="18" /></button>
         <span v-if="detail.kind !== 'video'" class="absolute bottom-3 left-3 rounded-md bg-black/70 px-1.5 py-0.5 text-(length:--x-text-xs) font-semibold text-white">{{ detail.type }}</span>
         <span v-if="detail.kind !== 'video' && detail.duration" class="absolute bottom-3 right-3 rounded-md bg-black/70 px-1.5 py-0.5 text-(length:--x-text-xs) text-white">{{ detail.duration }}</span>
       </div>
@@ -666,7 +633,6 @@ watch([tab, scope, currentProject, view], () => {
           <a :href="detail.thumb" :download="detail.name" aria-label="다운로드" title="다운로드" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="16" /></a>
         </div>
       </div>
-    </div>
   </XModal>
   <CardEditScreen v-if="cardEditOpen" :project="currentProject" :kind="projectKind" :thumbs="thumbs" :device="device" @close="cardEditOpen = false" />
 </div>

@@ -212,10 +212,8 @@
 
 /* 셸 액션: 확인 모달·카드 패널·메뉴 접기·프롬프트 펼침.
    비용 확인 등 셸 다이얼로그는 XModal 스크림(.service .x-scrim, fixed·flex center)으로
-   화면 가운데 모달로 뜬다. XModal 안쪽 박스 껍데기는 벗기고 .shell-dialog만 남긴다. */
+   화면 가운데 모달(XModal size="sm")로 뜬다. */
 .service .x-scrim:has(.shell-dialog), .service .x-scrim:has(.community-detail-modal), .service .x-scrim:has(.community-share-modal) { z-index: 95; }
-.service .x-modal-common:has(> .shell-dialog) { background: transparent; border: 0; box-shadow: none; padding:0; width: auto; max-width: none; display: flex; align-items: center; justify-content: center; }
-.shell-dialog { width: min(400px, calc(100vw - 32px)); border-radius: var(--x-radius-lg); border: 1px solid var(--x-border-strong); background: var(--x-elevated); padding:20px; box-shadow: 0 24px 64px rgba(0,0,0,.6); }
 .shell-dialog-title { margin:0; font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--x-text); } /* 작은 확인 창 제목 = x-h3 */
 .shell-dialog-desc { margin:8px 0 0; font-size: var(--x-text-sm); line-height: 1.55; color: var(--x-text-2); }
 .shell-dialog-input { margin-top:14px; width: 100%; height: var(--x-input-height); border-radius: var(--x-radius-md); border: 1px solid var(--x-border); background: var(--x-bg); color: var(--x-text); padding:0 12px; font-size: var(--x-text-sm); }
@@ -707,16 +705,6 @@
   border: 1px solid var(--x-border-strong) !important; justify-content: space-between !important;
 }
 .service-model-btn::after { content: '▾'; margin-left:auto; padding-left:10px; color: var(--x-text-3); }
-/* 라이브러리 상세 모달: 가운데 */
-.service .x-modal-common--sheet:has(> .x-modal) {
-  background: transparent; border: 0; box-shadow: none; padding:0;
-  display: flex; align-items: center; justify-content: center; width: 100%;
-}
-.service .x-modal-common--sheet > .x-modal { margin-inline:auto; }
-.service-stage.device-pc .x-modal-common--sheet, .service-stage.device-ta .x-modal-common--sheet {
-  align-self: center; max-width: min(680px, 100%); border-radius: var(--x-radius-lg);
-}
-.service-stage.device-mo .x-modal-common--sheet { align-self: flex-end; }
 /* 어떻게 시작할까요 단계·카드 */
 .service-start-steps {
   flex-wrap: wrap; gap:10px !important; padding:14px 16px;
@@ -1605,7 +1593,7 @@ body:has(.generic-menu) .service-ai-fab {
   .service-footer-wrap, .service-footer-nav--standalone { padding-bottom: 112px; }
   .signup-actions { flex-direction: column !important; }
   .signup-actions > * { width: 100% !important; }
-  .x-modal { max-width: calc(100vw - 24px) !important; }
+  .x-modal:not(.x-modal-common) { max-width: calc(100vw - 24px) !important; }
 }
 @media (max-width: 640px) {
   .service-tool-panel button span:first-child { flex-shrink: 0; }
@@ -1630,7 +1618,7 @@ body:has(.generic-menu) .service-ai-fab {
   /* 고정 px 열 그리드(요금제 비교표 등) 쌓기 */
   .screen [class*="grid-cols-["][class*="px_"] { grid-template-columns: minmax(0, 1fr) !important; }
   /* 모달 카드가 화면보다 넓지 않게 */
-  .screen .x-modal { max-width: calc(100vw - 24px) !important; }
+  .screen .x-modal:not(.x-modal-common) { max-width: calc(100vw - 24px) !important; }
   /* 블로킹보드 단계 칩: 세로로 눌리지 않게 줄바꿈 */
   .screen .bb-ui nav { flex-wrap: wrap !important; height: auto !important; }
   .screen .bb-ui nav button { white-space: nowrap; min-height: 44px; height: auto !important; }
@@ -1704,7 +1692,11 @@ body:has(.generic-menu) .service-ai-fab {
 /* 모달 전부 가운데 정렬 (Cha 2026-12-19): 고정폭(420px 등)이 모바일 폭을 넘어
    오른쪽으로 밀리던 것 방지 */
 .service .x-scrim { display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
-.service .x-modal, .service .x-modal-common, .service [role="dialog"], .service [role="alertdialog"] {
+/* XModal sheet: 좁은 화면에서는 아래에 붙는 시트 (위 가운데 정렬보다 뒤에 와야 이긴다) */
+@media (max-width: 639px) {
+  .service .x-scrim:has(> .x-modal-common--sheet) { align-items: flex-end; padding: 16px 0 0; }
+}
+.service .x-modal:not(.x-modal-common), .service [role="dialog"]:not(.x-modal-common), .service [role="alertdialog"]:not(.x-modal-common) {
   max-width: calc(100vw - 32px) !important; margin-inline: auto; box-sizing: border-box;
 }
 
@@ -1715,12 +1707,7 @@ body:has(.generic-menu) .service-ai-fab {
    2) 플로팅: background:transparent 단축 속성이 로고 포스터 background-image까지
       지웠고, 로고 영상은 재생 전 opacity:0이라 로고가 통째로 사라졌다.
       배경색·테두리만 투명하게 하고 포스터 이미지는 되살린다. */
-.service .x-scrim > * { max-width: 100% !important; min-width: 0; box-sizing: border-box; }
-.service .x-modal-common { width: min(440px, 100%); max-width: 100% !important; }
-.service .x-modal-common > * {
-  width: 100% !important; max-width: 100% !important;
-  margin-inline: auto; box-sizing: border-box; min-width: 0;
-}
+.service .x-scrim > *:not(.x-modal-common) { max-width: 100% !important; min-width: 0; box-sizing: border-box; }
 .service-ai-fab, .service-ai-fab:hover, .service-ai-fab.is-solid, .service-ai-fab.is-docked {
   background-color: transparent !important;
   background-image: url('/logo-motion/xconda-motion-poster.png') !important;

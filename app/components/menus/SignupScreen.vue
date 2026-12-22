@@ -76,21 +76,14 @@ const pcHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
   </div>
 
 
-  <XModal v-show="pcShowSignup" class="z-10" @close="pcShowSignup = false">
-    <XCard role="dialog" aria-modal="true" aria-label="가입하고 시작하기" class="x-modal gap-0 py-0 w-[420px] gap-0 px-5 pt-8 pb-5">
-      <div class="flex items-start gap-3">
-        <CardTitle class="text-(length:--x-text-base) text-(--x-text)">가입하고 시작하기</CardTitle>
-        <div class="flex-1" />
-        <XButton variant="outline" class="h-10 w-[55px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcShowSignup = false">닫기</XButton>
-      </div>
-      <p class="mt-3 text-(length:--x-text-xs) text-(--x-text-3)">가입하면 고른 화면으로 바로 돌아가요.</p>
-      <p class="mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">신규 가입 인증 보상(500 크레딧)은 2026년 11월 29일부터 일시 중단됐어요. 재개되면 따로 알려 드려요.</p>
-      <div class="signup-actions mt-4 flex gap-2">
-        <XButton as="a" href="#screen-13" class="h-10 w-[184px] whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">가입하고 계속</XButton>
-        <XButton variant="outline" class="h-10 w-[186px] whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcShowSignup = false">이미 계정이 있어요</XButton>
-      </div>
-      <p class="mt-2 text-center text-(length:--x-text-xs) text-(--x-text-3)">이용약관 · 개인정보 처리방침</p>
-    </XCard>
+  <XModal v-show="pcShowSignup" class="z-10" title="가입하고 시작하기" @close="pcShowSignup = false">
+    <p class="text-(length:--x-text-xs) text-(--x-text-3)">가입하면 고른 화면으로 바로 돌아가요.</p>
+    <p class="mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">신규 가입 인증 보상(500 크레딧)은 2026년 11월 29일부터 일시 중단됐어요. 재개되면 따로 알려 드려요.</p>
+    <div class="signup-actions mt-4 flex gap-2">
+      <XButton as="a" href="#screen-13" class="h-10 flex-1 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">가입하고 계속</XButton>
+      <XButton variant="outline" class="h-10 flex-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcShowSignup = false">이미 계정이 있어요</XButton>
+    </div>
+    <p class="mt-2 text-center text-(length:--x-text-xs) text-(--x-text-3)">이용약관 · 개인정보 처리방침</p>
   </XModal>
   <PublicCutLightbox v-model="pcPlayingCut" />
 

@@ -361,47 +361,39 @@ function onClick(e) {
     </div>
 
     <!-- 키 선택 모달: 모션 / 카메라 수정 -->
-    <div v-if="keyModal" class="absolute inset-0 z-50 flex items-center justify-center bg-black/60 p-4" @click.self="keyModal = ''">
-      <div role="dialog" aria-modal="true" :aria-label="keyModal === 'motion' ? '키 모션 수정' : '키 카메라 수정'" class="max-h-[92%] w-[min(380px,94%)] overflow-y-auto rounded-2xl bg-[#1d1f24] p-4 shadow-2xl">
-        <div class="flex items-center gap-2">
-          <p class="m-0 text-(length:--x-text-base) font-bold text-white">{{ keyModal === 'motion' ? '키 모션 수정' : '키 카메라 수정' }}</p>
-          <span class="rounded-full bg-[#ffc400]/15 px-2 py-0.5 text-(length:--x-text-xs) font-bold text-[#ffd34d]">{{ Math.round(s.playhead / 10) }}초 키</span>
-          <span class="flex-1" />
-          <button type="button" aria-label="닫기" class="flex h-8 w-8 items-center justify-center rounded-sm text-white/60 hover:text-white" data-act="key-modal-close">✕</button>
-        </div>
-        <div class="mt-3 flex gap-2" role="tablist" aria-label="키 종류">
-          <button type="button" role="tab" :aria-selected="keyModal === 'motion'" class="flex-1 rounded-lg text-(length:--x-text-sm) font-bold" :class="isMo ? 'h-11' : 'h-9'" :style="keyModal === 'motion' ? 'background:#ffc400;color:#000' : 'background:rgba(255,255,255,.1);color:#fff'" data-act="key-modal-tab" data-val="motion">인물 모션</button>
-          <button type="button" role="tab" :aria-selected="keyModal === 'camera'" class="flex-1 rounded-lg text-(length:--x-text-sm) font-bold" :class="isMo ? 'h-11' : 'h-9'" :style="keyModal === 'camera' ? 'background:#ffc400;color:#000' : 'background:rgba(255,255,255,.1);color:#fff'" data-act="key-modal-tab" data-val="camera">카메라</button>
-        </div>
-        <template v-if="keyModal === 'motion'">
-          <p class="m-0 mt-3 text-(length:--x-text-sm) font-bold text-white">{{ s.selected.type === '인물' ? s.selected.name : '진서' }}</p>
-          <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-white/55">· 의도: 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서</p>
-          <input type="search" aria-label="동작 검색" placeholder="동작 검색 · 문장을 적고 Enter = AI가 바꾸기" class="mt-2.5 h-10 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-(length:--x-text-xs) text-white outline-none placeholder:text-white/40">
-          <p class="m-0 mt-2.5 text-(length:--x-text-xs) font-semibold text-[#ffd34d]">★ 추천</p>
-          <button v-for="[title, meta] in [['물건 앞으로 가서 몸 숙여 집어 다른 곳에 놓기','물건 다루기 · 8.2s · 0.0m/s · CMU 전체 목록'],['물건 앞으로 가서 쪼그려 집어 다른 곳에 놓기','앉기·일어서기 · 8.8s · 0.0m/s · CMU 전체 목록'],['물건 앞으로 가서 집어 다른 곳에 놓기','물건 다루기 · 9.4s · 0.0m/s · CMU 전체 목록']]" :key="meta" type="button" class="block w-full rounded-md px-3 py-1.5 text-left hover:bg-white/10" data-act="motion-pick" :data-val="title">
-            <span class="block text-(length:--x-text-xs) font-semibold text-white">{{ title }}</span>
-            <span class="block text-(length:--x-text-xs) text-white/45">{{ meta }}</span>
-          </button>
-        </template>
-        <template v-else>
-          <p class="m-0 mt-3 text-(length:--x-text-xs) font-semibold text-white/60">▶ 표준 화각 (FOV Anchor Scale)</p>
-          <div class="mt-1.5 flex flex-wrap gap-1">
-            <button v-for="[deg, name] in [['180°','EWS'],['107°','WS'],['84°','MW'],['63°','W'],['47°','MID'],['29°','CU'],['18°','MCU'],['12°','TIGHT'],['8°','ECU']]" :key="deg" type="button" class="rounded-md px-1.5 py-1 text-center leading-tight" :class="fov === deg ? 'bg-[#ffc400] font-bold text-black' : 'bg-white/10 text-white/80 hover:bg-white/15'" data-act="fov" :data-val="deg"><span class="block text-(length:--x-text-xs)">{{ deg }}</span><span class="block text-(length:--x-text-xs)">{{ name }}</span></button>
-          </div>
-          <div class="mt-3 flex flex-col gap-2 text-(length:--x-text-xs)">
-            <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">↗ 렌즈 (Lens)</span><select aria-label="렌즈" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>8mm (원형 어안) - 180°</option><option>24mm - 84°</option><option>35mm - 63°</option></select></label>
-            <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">🎬 카메라 무브 (Move)</span><select aria-label="카메라 무브" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>Static (고정)</option><option>아크(오빗)</option><option>돌리 인</option></select></label>
-            <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">▶ 앵글 (Angle)</span><select aria-label="앵글" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>Eye-Level (아이레벨)</option><option>하이앵글</option><option>로우앵글</option></select></label>
-          </div>
-          <div class="mt-3 flex items-center gap-2 text-(length:--x-text-xs) text-white/70"><span>↕ 높이 Z (m)</span><span class="flex-1" /><span class="rounded-sm bg-black/40 px-2.5 py-1 tabular-nums text-white">{{ camZ.toFixed(2) }}</span></div>
-          <input type="range" min="0" max="8" step="0.05" :value="camZ" aria-label="카메라 높이" class="mt-1.5 w-full accent-[#ffc400]" @input="camZ = Number($event.target.value)">
-          <div class="mt-1.5 flex flex-wrap gap-1">
-            <button v-for="[label, z] in [['웜즈 0.15',0.15],['로우 0.5',0.5],['눈높이 1.55',1.55],['하이 2.8',2.8],['부감 7.5',7.5]]" :key="label" type="button" class="rounded-full px-2.5 py-1 text-(length:--x-text-xs) font-semibold" :class="camZ === z ? 'bg-[#ffc400] text-black' : 'bg-white/10 text-white/75 hover:bg-white/15'" data-act="cam-z" :data-val="z">{{ label }}</button>
-          </div>
-        </template>
-        <button type="button" class="mt-4 h-11 w-full rounded-lg text-(length:--x-text-sm) font-bold text-black" style="background:#ffc400" data-act="key-modal-close">수정 적용</button>
+    <XModal v-if="keyModal" class="z-50" size="sm" :title="keyModal === 'motion' ? '키 모션 수정' : '키 카메라 수정'" :subtitle="`${Math.round(s.playhead / 10)}초 키`" @close="keyModal = ''">
+      <div class="flex gap-2" role="tablist" aria-label="키 종류">
+        <button type="button" role="tab" :aria-selected="keyModal === 'motion'" class="flex-1 rounded-lg text-(length:--x-text-sm) font-bold" :class="isMo ? 'h-11' : 'h-9'" :style="keyModal === 'motion' ? 'background:#ffc400;color:#000' : 'background:rgba(255,255,255,.1);color:#fff'" data-act="key-modal-tab" data-val="motion">인물 모션</button>
+        <button type="button" role="tab" :aria-selected="keyModal === 'camera'" class="flex-1 rounded-lg text-(length:--x-text-sm) font-bold" :class="isMo ? 'h-11' : 'h-9'" :style="keyModal === 'camera' ? 'background:#ffc400;color:#000' : 'background:rgba(255,255,255,.1);color:#fff'" data-act="key-modal-tab" data-val="camera">카메라</button>
       </div>
-    </div>
+      <template v-if="keyModal === 'motion'">
+        <p class="m-0 mt-3 text-(length:--x-text-sm) font-bold text-white">{{ s.selected.type === '인물' ? s.selected.name : '진서' }}</p>
+        <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-white/55">· 의도: 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서</p>
+        <input type="search" aria-label="동작 검색" placeholder="동작 검색 · 문장을 적고 Enter = AI가 바꾸기" class="mt-2.5 h-10 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-(length:--x-text-xs) text-white outline-none placeholder:text-white/40">
+        <p class="m-0 mt-2.5 text-(length:--x-text-xs) font-semibold text-[#ffd34d]">★ 추천</p>
+        <button v-for="[title, meta] in [['물건 앞으로 가서 몸 숙여 집어 다른 곳에 놓기','물건 다루기 · 8.2s · 0.0m/s · CMU 전체 목록'],['물건 앞으로 가서 쪼그려 집어 다른 곳에 놓기','앉기·일어서기 · 8.8s · 0.0m/s · CMU 전체 목록'],['물건 앞으로 가서 집어 다른 곳에 놓기','물건 다루기 · 9.4s · 0.0m/s · CMU 전체 목록']]" :key="meta" type="button" class="block w-full rounded-md px-3 py-1.5 text-left hover:bg-white/10" data-act="motion-pick" :data-val="title">
+          <span class="block text-(length:--x-text-xs) font-semibold text-white">{{ title }}</span>
+          <span class="block text-(length:--x-text-xs) text-white/45">{{ meta }}</span>
+        </button>
+      </template>
+      <template v-else>
+        <p class="m-0 mt-3 text-(length:--x-text-xs) font-semibold text-white/60">▶ 표준 화각 (FOV Anchor Scale)</p>
+        <div class="mt-1.5 flex flex-wrap gap-1">
+          <button v-for="[deg, name] in [['180°','EWS'],['107°','WS'],['84°','MW'],['63°','W'],['47°','MID'],['29°','CU'],['18°','MCU'],['12°','TIGHT'],['8°','ECU']]" :key="deg" type="button" class="rounded-md px-1.5 py-1 text-center leading-tight" :class="fov === deg ? 'bg-[#ffc400] font-bold text-black' : 'bg-white/10 text-white/80 hover:bg-white/15'" data-act="fov" :data-val="deg"><span class="block text-(length:--x-text-xs)">{{ deg }}</span><span class="block text-(length:--x-text-xs)">{{ name }}</span></button>
+        </div>
+        <div class="mt-3 flex flex-col gap-2 text-(length:--x-text-xs)">
+          <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">↗ 렌즈 (Lens)</span><select aria-label="렌즈" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>8mm (원형 어안) - 180°</option><option>24mm - 84°</option><option>35mm - 63°</option></select></label>
+          <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">🎬 카메라 무브 (Move)</span><select aria-label="카메라 무브" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>Static (고정)</option><option>아크(오빗)</option><option>돌리 인</option></select></label>
+          <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">▶ 앵글 (Angle)</span><select aria-label="앵글" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>Eye-Level (아이레벨)</option><option>하이앵글</option><option>로우앵글</option></select></label>
+        </div>
+        <div class="mt-3 flex items-center gap-2 text-(length:--x-text-xs) text-white/70"><span>↕ 높이 Z (m)</span><span class="flex-1" /><span class="rounded-sm bg-black/40 px-2.5 py-1 tabular-nums text-white">{{ camZ.toFixed(2) }}</span></div>
+        <input type="range" min="0" max="8" step="0.05" :value="camZ" aria-label="카메라 높이" class="mt-1.5 w-full accent-[#ffc400]" @input="camZ = Number($event.target.value)">
+        <div class="mt-1.5 flex flex-wrap gap-1">
+          <button v-for="[label, z] in [['웜즈 0.15',0.15],['로우 0.5',0.5],['눈높이 1.55',1.55],['하이 2.8',2.8],['부감 7.5',7.5]]" :key="label" type="button" class="rounded-full px-2.5 py-1 text-(length:--x-text-xs) font-semibold" :class="camZ === z ? 'bg-[#ffc400] text-black' : 'bg-white/10 text-white/75 hover:bg-white/15'" data-act="cam-z" :data-val="z">{{ label }}</button>
+        </div>
+      </template>
+      <button type="button" class="mt-4 h-11 w-full rounded-lg text-(length:--x-text-sm) font-bold text-black" style="background:#ffc400" data-act="key-modal-close">수정 적용</button>
+    </XModal>
 
     <!-- 하단 타임라인 바 -->
 

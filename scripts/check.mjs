@@ -10,7 +10,7 @@
 //
 // CSS 파일(app/assets/css/*)은 토큰 정의처라 색상 검사에서 제외한다.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { dirname, join, relative } from 'node:path'
+import { dirname, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -219,7 +219,7 @@ const SHELL_BUDGET = {
   '.style.': { re: /\.style\./g, max: 34 },
   querySelector: { re: /querySelector/g, max: 96 },
   '시간차 재실행': { re: /setTimeout\(\s*\(\)\s*=>\s*enhanceScreen/g, max: 0 },
-  줄: { lines: true, max: 2242 },
+  줄: { lines: true, max: 2239 },
 }
 if (existsSync(SHELL_FILE)) {
   const shellText = readFileSync(SHELL_FILE, 'utf8')
@@ -231,6 +231,28 @@ if (existsSync(SHELL_FILE)) {
     shellParts.push(`${name} ${count}`)
   }
   notes.push(`셸 DOM 수정: ${shellParts.join(', ')}`)
+}
+
+// ── 6-3. 모달은 XModal 하나 (2026-12-22, 로드맵 4-1단계) ────────────────
+// 딤+카드 모달은 common/XModal.vue로만 만든다 (크기 sm·md·lg·xl, sheet, Esc·포커스·Tab 순환 내장).
+// 아래는 모달이 아닌 예외: 전체 화면 뷰어·편집 서랍·패널 안 시트·셸이 띄우는 도구 패널.
+// 여기 없는 파일에 aria-modal을 새로 쓰면 실패한다. 예외를 XModal로 옮기면 목록에서 지운다.
+const MODAL_EXCEPTIONS = {
+  'app/components/ReferenceLightbox.vue': '전체 화면 사진 뷰어',
+  'app/components/PublicCutLightbox.vue': '전체 화면 영상 뷰어',
+  'app/components/blocking/BlockingBoardWorkbench.vue': '내보내기 서랍(작업대 전체를 덮는 패널)',
+  'app/components/VibePanel.vue': 'Vibe 패널 안의 설정·라이브러리 시트(패널 밖으로 못 나감)',
+  'app/pages/1208.vue': '시안 크게 보기 오버레이',
+  'app/pages/service.vue': '셸 도구 패널·사이드 패널 (+ 열린 다이얼로그 찾기 셀렉터)',
+}
+for (const file of walk(join(root, 'app'), ['.vue', '.ts'])) {
+  const relPath = relative(root, file).split(sep).join('/')
+  if (relPath === 'app/components/common/XModal.vue' || MODAL_EXCEPTIONS[relPath]) continue
+  const text = readFileSync(file, 'utf8')
+  if (/aria-modal/.test(text)) errors.push(`${relPath}: 모달을 직접 만들지 말고 <XModal>을 쓸 것 (예외면 scripts/check.mjs MODAL_EXCEPTIONS에 이유와 함께 추가)`)
+}
+for (const exc of Object.keys(MODAL_EXCEPTIONS)) {
+  if (!existsSync(join(root, exc)) || !/aria-modal/.test(readFileSync(join(root, exc), 'utf8'))) notes.push(`MODAL_EXCEPTIONS의 ${exc}에 이제 aria-modal이 없어요 — 목록에서 지울 것`)
 }
 
 // ── 7. UI 라이브러리 하나 (2026-12-21) ─────────────────────────────────

@@ -87,13 +87,8 @@ const href = computed(() => {
     <XFaq class="mt-10" />
 
     <!-- 결제 확인 (21) -->
-    <XModal v-show="showPay" class="z-10" label="구독 결제" @close="showPay = false">
-      <div class="pp-modal">
-        <div class="flex items-center justify-between gap-2">
-          <strong class="text-(length:--x-text-xl)">{{ selected.name }} 구독</strong>
-          <XButton variant="ghost" class="h-10 px-3 text-(length:--x-text-sm) text-(--x-text-3)" @click="showPay = false">닫기</XButton>
-        </div>
-        <SegmentControl v-model="payMode" class="x-seg-keep mt-5 w-full" aria-label="결제 방식" :options="[{ value: 'personal', label: '개인 월간' }, { value: 'org', label: '조직 연간' }]" />
+    <XModal v-show="showPay" class="z-10" :title="`${selected.name} 구독`" @close="showPay = false">
+        <SegmentControl v-model="payMode" class="x-seg-keep w-full" aria-label="결제 방식" :options="[{ value: 'personal', label: '개인 월간' }, { value: 'org', label: '조직 연간' }]" />
         <div class="pay-rows">
       <div class="pay-row"><span class="pay-row-label">이번 결제</span><span>₩{{ fmt(payAmount) }} · 부가세 포함{{ payMode === 'org' ? ' · 연 1회 일시불' : ' · 매월 자동결제' }}</span></div>
       <div class="pay-row"><span class="pay-row-label">크레딧 지급</span><span v-if="payMode === 'org'">매월 {{ fmt(selected.credits) }} 크레딧 지급(지급일부터 1년)</span><span v-else>결제 즉시 {{ fmt(selected.credits) }} 크레딧 · 이월 없음</span></div>
@@ -106,17 +101,11 @@ const href = computed(() => {
           <XButton variant="outline" class="h-11 px-5" @click="showPay = false">취소</XButton>
           <XButton as="a" :href="href.afterPay" class="h-11 px-6 font-bold">결제하기</XButton>
         </div>
-      </div>
     </XModal>
 
     <!-- 승인 실패 (37) -->
-    <XModal v-show="showFail" class="z-10" label="결제를 승인하지 못했어요" @close="showFail = false">
-      <div class="pp-modal">
-        <div class="flex items-center justify-between gap-3">
-          <strong class="text-(length:--x-text-base)">결제를 승인하지 못했어요</strong>
-          <XButton variant="ghost" class="h-10 px-3 text-(length:--x-text-sm) text-(--x-text-3)" @click="showFail = false">닫기</XButton>
-        </div>
-        <p class="m-0 mt-4 text-(length:--x-text-sm) font-medium text-(--x-text)">카드 승인 거절</p>
+    <XModal v-show="showFail" class="z-10" title="결제를 승인하지 못했어요" @close="showFail = false">
+        <p class="m-0 text-(length:--x-text-sm) font-medium text-(--x-text)">카드 승인 거절</p>
         <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">카드 정보나 결제 한도를 확인한 뒤 다시 결제해 주세요.</p>
         <div class="pay-rows">
           <div class="pay-row"><span class="pay-row-label">선택한 요금제</span><span>{{ selected.name }} · {{ payMode === 'org' ? '연간 일시불' : '월간 자동결제' }}</span></div>
@@ -132,7 +121,6 @@ const href = computed(() => {
           <XButton variant="outline" class="h-11 px-5" @click="showFail = false">요금제 보기</XButton>
           <XButton class="h-11 px-6 font-bold" @click="showFail = false; showPay = true">결제 다시 시도</XButton>
         </div>
-      </div>
     </XModal>
   </div>
 </template>
@@ -152,7 +140,6 @@ const href = computed(() => {
   border: 1px solid var(--x-border-strong); background: var(--x-elevated); color: var(--x-text); }
 .pp-cta:hover { background: var(--x-hover); }
 .pp-cta--rec { border-color: color-mix(in srgb, var(--x-brand) 60%, transparent); background: color-mix(in srgb, var(--x-brand) 10%, transparent); color: var(--x-brand); }
-.pp-modal { width: 100%; }
 .pay-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; font-size: var(--x-text-sm); }
 .pay-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .pay-row-label { flex-shrink: 0; color: var(--x-text-3); white-space: nowrap; }

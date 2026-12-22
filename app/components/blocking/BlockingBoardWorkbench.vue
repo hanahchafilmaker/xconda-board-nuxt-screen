@@ -211,7 +211,6 @@ function runAction(a, v, el, e) {
   else if (a === 'go-workbench') { s.viewState = 'workbench'; s.exportOpen = false; s.step = 3 }
   else if (a === 'save') { s.saved = true; toast.success('서버 라이브러리에 저장했어요 — 라이브러리에서 다시 열 수 있어요') }
   else if (a === 'help') s.helpOpen = true
-  else if (a === 'help-close') { if (!el || e.target === el || el.dataset.val === 'btn') s.helpOpen = false }
   else if (a === 'step') goStep(Number(v))
   else if (a === 'edit-name') s.editingName = true
   else if (a === 'lang') toast('언어: 한국어 (KO) — 영문 전환은 목업이에요')
@@ -271,7 +270,6 @@ function runAction(a, v, el, e) {
     toast.success('장면을 만들었어요 — AI 처음 실행 ✦100')
   }
   else if (a === 'add-modal') s.addModal = 'add'
-  else if (a === 'add-modal-close') { if (!el || e.target === el || el.dataset.val === 'btn') s.addModal = null }
   else if (a === 'motion-modal') s.addModal = 'motion'
   else if (a === 'motion-pick') s.motion = v
   else if (a === 'motion-apply') { s.addModal = null; s.selected = { type: '인물', name: '주인공' }; s.timelineOpen = true; s.dockTab = 'actor'; toast.success(`모션 '${s.motion}'을 적용했어요 — AI 처음 실행 ✦100 · 재생성 ✦50`) }
@@ -557,29 +555,23 @@ function onFocusout(e) {
 
 
     <!-- 추가 모달 (왼쪽 추가 버튼·무대 빈 공간 길게 누르기) / 인물=모션 모달 -->
-    <div v-if="s.addModal === 'motion'" class="x-scrim absolute inset-0 z-50 flex items-center justify-center bg-(--x-black)/60 p-4" data-act="add-modal-close">
-      <div role="dialog" aria-modal="true" :aria-label="s.addModal === 'motion' ? '모션 모달' : '추가'" class="x-modal w-full max-w-[420px] rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-5 shadow-[var(--x-shadow-pop)]">
-        <div class="flex items-start justify-between gap-3">
-          <h2 class="m-0 text-(length:--x-text-lg) font-bold">{{ s.addModal === 'motion' ? '인물 모션' : '무대에 추가' }}</h2>
-          <button type="button" aria-label="닫기" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="add-modal-close" data-val="btn">✕</button>
+    <XModal v-if="s.addModal === 'motion'" class="z-50" :title="s.addModal === 'motion' ? '인물 모션' : '무대에 추가'" @close="s.addModal = null">
+      <template v-if="s.addModal === 'add'">
+        <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">카메라·소품·인물을 골라 무대에 넣어요</p>
+        <div class="mt-4 grid grid-cols-3 gap-2">
+          <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-(length:--x-text-sm) font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="add" data-val="카메라"><Camera :size="20" />카메라</button>
+          <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-(length:--x-text-sm) font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="add" data-val="소품"><Plus :size="20" />소품</button>
+          <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-(length:--x-text-sm) font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="motion-modal"><Sparkles :size="20" />인물</button>
         </div>
-        <template v-if="s.addModal === 'add'">
-          <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">카메라·소품·인물을 골라 무대에 넣어요</p>
-          <div class="mt-4 grid grid-cols-3 gap-2">
-            <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-(length:--x-text-sm) font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="add" data-val="카메라"><Camera :size="20" />카메라</button>
-            <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-(length:--x-text-sm) font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="add" data-val="소품"><Plus :size="20" />소품</button>
-            <button type="button" class="flex h-20 flex-col items-center justify-center gap-2 rounded-(--x-radius-md) border border-(--x-border) text-(length:--x-text-sm) font-bold hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="motion-modal"><Sparkles :size="20" />인물</button>
-          </div>
-        </template>
-        <template v-else>
-          <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">인물을 넣고 모션을 지정해요 · AI 처음 <strong class="text-(--x-brand)">✦100</strong> · 재생성 <strong class="text-(--x-brand)">✦50</strong></p>
-          <div class="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="모션 선택">
-            <button v-for="m in ['걷기', '앉기', '일어서기', '돌아보기', '손 흔들기', '뛰기']" :key="m" type="button" role="radio" :aria-checked="s.motion === m" class="h-9 rounded-full border px-3.5 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="s.motion === m ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3) hover:text-(--x-text)'" data-act="motion-pick" :data-val="m">{{ m }}</button>
-          </div>
-          <button type="button" class="mt-5 h-11 w-full rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" data-act="motion-apply">인물 추가하고 모션 적용 · ✦100</button>
-        </template>
-      </div>
-    </div>
+      </template>
+      <template v-else>
+        <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">인물을 넣고 모션을 지정해요 · AI 처음 <strong class="text-(--x-brand)">✦100</strong> · 재생성 <strong class="text-(--x-brand)">✦50</strong></p>
+        <div class="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="모션 선택">
+          <button v-for="m in ['걷기', '앉기', '일어서기', '돌아보기', '손 흔들기', '뛰기']" :key="m" type="button" role="radio" :aria-checked="s.motion === m" class="h-9 rounded-full border px-3.5 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="s.motion === m ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3) hover:text-(--x-text)'" data-act="motion-pick" :data-val="m">{{ m }}</button>
+        </div>
+        <button type="button" class="mt-5 h-11 w-full rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" data-act="motion-apply">인물 추가하고 모션 적용 · ✦100</button>
+      </template>
+    </XModal>
 
     <!-- 내보내기 서랍 — 영상 툴로 보내기 없음 (Cha 2026-12-17, Vibe 다듬기로 보내기만 유지) -->
     <div v-if="s.exportOpen" class="absolute inset-0 z-40 bg-(--x-panel)" role="dialog" aria-modal="true" aria-label="내보내기">
@@ -587,23 +579,17 @@ function onFocusout(e) {
     </div>
 
     <!-- 도움말 / 단축키 안내 -->
-    <div v-if="s.helpOpen" class="x-scrim absolute inset-0 z-50 flex items-center justify-center bg-(--x-black)/60 p-4" data-act="help-close">
-      <div role="dialog" aria-modal="true" aria-label="도움말과 단축키 안내" class="x-modal max-h-[86%] w-full max-w-[480px] overflow-y-auto rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-5 shadow-[var(--x-shadow-pop)]">
-        <div class="flex items-start justify-between gap-3">
-          <h2 class="m-0 text-(length:--x-text-lg) font-bold">도움말 · 단축키 안내</h2>
-          <button type="button" aria-label="닫기" class="flex shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="help-close" data-val="btn">✕</button>
-        </div>
-        <p class="m-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">① 탑뷰에서 공간을 잡고 ② 프롬프트로 장면을 만들고 ③ PLAN에서 동선·카메라를 다듬은 뒤 ④ 사이드 패널에서 검사하고 ⑤ 내보내기로 영문 프롬프트와 무빙 영상을 받아 가세요.</p>
-        <table class="mt-4 w-full border-collapse text-left text-(length:--x-text-sm)">
-          <tbody>
-            <tr v-for="[key, label] in shortcuts" :key="key" class="border-b border-(--x-border)">
-              <td class="py-2 pr-3"><kbd class="rounded-sm border border-(--x-border-strong) bg-(--x-chip) px-1.5 py-0.5 font-mono text-(length:--x-text-xs) text-(--x-text)">{{ key }}</kbd></td>
-              <td class="py-2 text-(--x-text-soft)">{{ label }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <XModal v-if="s.helpOpen" class="z-50" title="도움말 · 단축키 안내" @close="s.helpOpen = false">
+      <p class="m-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">① 탑뷰에서 공간을 잡고 ② 프롬프트로 장면을 만들고 ③ PLAN에서 동선·카메라를 다듬은 뒤 ④ 사이드 패널에서 검사하고 ⑤ 내보내기로 영문 프롬프트와 무빙 영상을 받아 가세요.</p>
+      <table class="mt-4 w-full border-collapse text-left text-(length:--x-text-sm)">
+        <tbody>
+          <tr v-for="[key, label] in shortcuts" :key="key" class="border-b border-(--x-border)">
+            <td class="py-2 pr-3"><kbd class="rounded-sm border border-(--x-border-strong) bg-(--x-chip) px-1.5 py-0.5 font-mono text-(length:--x-text-xs) text-(--x-text)">{{ key }}</kbd></td>
+            <td class="py-2 text-(--x-text-soft)">{{ label }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </XModal>
   </div>
 </template>
 
