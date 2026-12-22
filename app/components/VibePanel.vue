@@ -30,10 +30,10 @@
               <span class="vibe-conn"><i class="vibe-dot" />에이전트 연결됨</span>
             </div>
             <div class="vibe-head-btns">
-              <button type="button" class="vibe-mini" :aria-expanded="listOpen" @click="listOpen = !listOpen">대화 목록</button>
-              <button type="button" class="vibe-mini" @click="newConversation">새 대화</button>
-              <button type="button" class="vibe-mini" :aria-expanded="settingsOpen" @click="settingsOpen = true">설정</button>
-              <button type="button" class="vibe-mini vibe-mini-icon" aria-label="패널 닫기" @click="$emit('close')"><X :size="15" /></button>
+              <XButton variant="outline" size="sm" class="vibe-mini" :aria-expanded="listOpen" @click="listOpen = !listOpen">대화 목록</XButton>
+              <XButton variant="outline" size="sm" class="vibe-mini" @click="newConversation">새 대화</XButton>
+              <XButton variant="outline" size="sm" class="vibe-mini" :aria-expanded="settingsOpen" @click="settingsOpen = true">설정</XButton>
+              <XButton variant="outline" size="icon-sm" class="vibe-mini vibe-mini-icon" aria-label="패널 닫기" @click="$emit('close')"><X :size="15" /></XButton>
             </div>
           </div>
 
@@ -42,7 +42,7 @@
             <div class="vibe-settings-modal" role="dialog" aria-modal="true" aria-label="플로팅 버튼 설정">
               <div class="vibe-settings-head">
                 <strong>설정</strong>
-                <button type="button" class="vibe-mini vibe-mini-icon" aria-label="설정 닫기" @click="settingsOpen = false"><X :size="15" /></button>
+                <XButton variant="outline" size="icon-sm" class="vibe-mini vibe-mini-icon" aria-label="설정 닫기" @click="settingsOpen = false"><X :size="15" /></XButton>
               </div>
               <div class="vibe-fab-settings">
                 <label>버튼 투명도
@@ -224,10 +224,10 @@
                 </div>
                 <p class="vibe-note">이 레퍼런스를 기준으로 프롬프트를 쓰고, 견적에서 다시 확인할 수 있어요.</p>
                 <div class="vibe-actions">
-                  <button v-if="!hasSheet('character')" type="button" class="vibe-btn ghost" data-ref-action="sheet-character">인물시트 추가</button>
-                  <button v-if="!hasSheet('space')" type="button" class="vibe-btn ghost" data-ref-action="sheet-space">공간시트 추가</button>
-                  <button type="button" class="vibe-btn ghost" data-ref-action="library">다른 레퍼런스 첨부</button>
-                  <button type="button" class="vibe-btn primary" data-ref-action="confirm">이 레퍼런스로 프롬프트 쓰기</button>
+                  <XButton variant="outline" v-if="!hasSheet('character')" class="vibe-btn" data-ref-action="sheet-character">인물시트 추가</XButton>
+                  <XButton variant="outline" v-if="!hasSheet('space')" class="vibe-btn" data-ref-action="sheet-space">공간시트 추가</XButton>
+                  <XButton variant="outline" class="vibe-btn" data-ref-action="library">다른 레퍼런스 첨부</XButton>
+                  <XButton class="vibe-btn" data-ref-action="confirm">이 레퍼런스로 프롬프트 쓰기</XButton>
                 </div>
               </template>
               <div v-else class="vibe-ref-choices">
@@ -243,9 +243,9 @@
                   </button>
                 </div>
                 <div class="vibe-actions">
-                  <button type="button" class="vibe-btn ghost" data-ref-action="generate">첫 프레임 생성</button>
-                  <button type="button" class="vibe-btn ghost" data-ref-action="library">라이브러리에서 가져오기</button>
-                  <button type="button" class="vibe-btn ghost" data-ref-action="upload">파일 올리기</button>
+                  <XButton variant="outline" class="vibe-btn" data-ref-action="generate">첫 프레임 생성</XButton>
+                  <XButton variant="outline" class="vibe-btn" data-ref-action="library">라이브러리에서 가져오기</XButton>
+                  <XButton variant="outline" class="vibe-btn" data-ref-action="upload">파일 올리기</XButton>
                 </div>
                 <p class="vibe-note">시트·첫 프레임 생성은 Seedream 5.5 1장(✦ 13)씩 견적에 더해져요. 직접 첨부하면 추가 비용이 없어요.</p>
               </div>
@@ -279,11 +279,11 @@
                 <li v-for="r in SKILL_RULES" :key="r"><span>{{ r }}</span></li>
               </ul>
               <div class="vibe-actions">
-                <button type="button" class="vibe-btn ghost" @click="copyPrompt">프롬프트 복사</button>
-                <button v-if="!promptEditing" type="button" class="vibe-btn ghost" @click="startPromptEdit">직접 고치기</button>
+                <XButton variant="outline" class="vibe-btn" @click="copyPrompt">프롬프트 복사</XButton>
+                <XButton variant="outline" v-if="!promptEditing" class="vibe-btn" @click="startPromptEdit">직접 고치기</XButton>
                 <template v-else>
-                  <button type="button" class="vibe-btn ghost" @click="promptEditing = false">취소</button>
-                  <button type="button" class="vibe-btn primary" @click="applyPromptEdit">수정 반영</button>
+                  <XButton variant="outline" class="vibe-btn" @click="promptEditing = false">취소</XButton>
+                  <XButton class="vibe-btn" @click="applyPromptEdit">수정 반영</XButton>
                 </template>
               </div>
             </section>
@@ -328,9 +328,9 @@
               </dl>
               <p class="vibe-note">청구는 여유 구간을 포함한 실제 생성 길이 기준이에요. 승인하는 순간에만 차감되고, 생성에 실패하면 전액 환불됩니다.</p>
               <div class="vibe-actions">
-                <button type="button" class="vibe-btn ghost" @click="cancelQuote">취소</button>
-                <button type="button" class="vibe-btn ghost" @click="requestRevision">수정 요청</button>
-                <button type="button" class="vibe-btn primary" @click="approveQuote">승인하고 생성</button>
+                <XButton variant="outline" class="vibe-btn" @click="cancelQuote">취소</XButton>
+                <XButton variant="outline" class="vibe-btn" @click="requestRevision">수정 요청</XButton>
+                <XButton class="vibe-btn" @click="approveQuote">승인하고 생성</XButton>
               </div>
             </section>
 
@@ -339,8 +339,8 @@
               <p class="vibe-card-title">견적이 만료됐어요</p>
               <p class="vibe-card-desc">유효 시간 10분이 지나 견적이 닫혔어요. 크레딧은 차감되지 않았습니다. 같은 조건으로 다시 견적을 받을 수 있어요.</p>
               <div class="vibe-actions">
-                <button type="button" class="vibe-btn ghost" @click="resetPanel">새 작업</button>
-                <button type="button" class="vibe-btn primary" @click="requote">다시 견적 받기</button>
+                <XButton variant="outline" class="vibe-btn" @click="resetPanel">새 작업</XButton>
+                <XButton class="vibe-btn" @click="requote">다시 견적 받기</XButton>
               </div>
             </section>
 
@@ -349,8 +349,8 @@
               <p class="vibe-card-title vibe-running-title"><XcondaLogoLoader :size="22" label="생성 중" />생성 중이에요</p>
               <p class="vibe-card-desc">패널을 닫아도 작업은 계속돼요. 방향을 바꾸고 싶으면 아래에 적어주세요. 다음 단계부터 반영해요. 중지하면 남은 작업은 취소돼요.</p>
               <div class="vibe-actions">
-                <button type="button" class="vibe-btn ghost" @click="takeOver">직접 이어받기</button>
-                <button type="button" class="vibe-btn danger" @click="stopGeneration">중지하기</button>
+                <XButton variant="outline" class="vibe-btn" @click="takeOver">직접 이어받기</XButton>
+                <XButton variant="outline" class="vibe-btn text-(--x-error) border-(--x-error-bg)" @click="stopGeneration">중지하기</XButton>
               </div>
               <p class="vibe-card-desc">직접 이어받으면 AI가 멈추고 입력창으로 넘어가요.</p>
               <button type="button" class="vibe-sim-link" @click="failGeneration">프로토타입: 실패 상황 미리보기</button>
@@ -364,8 +364,8 @@
               </p>
               <p v-if="stage === 'failed'" class="vibe-refund"><RotateCcw :size="14" /><span>✦ {{ totalQuoteCredit.toLocaleString() }} 전액 환불됐어요</span></p>
               <div class="vibe-actions">
-                <button type="button" class="vibe-btn ghost" @click="resetPanel">새 작업</button>
-                <button type="button" class="vibe-btn primary" @click="retryGeneration">같은 조건으로 다시 시도</button>
+                <XButton variant="outline" class="vibe-btn" @click="resetPanel">새 작업</XButton>
+                <XButton class="vibe-btn" @click="retryGeneration">같은 조건으로 다시 시도</XButton>
               </div>
             </section>
 
@@ -376,7 +376,7 @@
               <div class="vibe-chips vibe-result-chips"><span>8초</span><span>16:9 · 720p</span><span>{{ selectedModel }}</span><span v-if="attachedRefs.length"><span>레퍼런스</span> <span>{{ attachedRefs.length }}</span><span>개</span></span><span v-else>레퍼런스 없음</span></div>
               <p class="vibe-saved"><FolderCheck :size="14" /><span>라이브러리에 저장됐어요</span><span class="vibe-saved-sub">프롬프트와 설정도 함께 보관돼요</span></p>
               <div class="vibe-result-actions">
-                <button v-for="a in RESULT_ACTIONS" :key="a.id" type="button" class="vibe-btn" :class="a.id === 'library' ? 'primary' : 'ghost'" @click="onResultAction(a.id)">{{ a.label }}</button>
+                <XButton variant="outline" v-for="a in RESULT_ACTIONS" :key="a.id" class="vibe-btn" :class="a.id === 'library' ? 'primary' : 'ghost'" @click="onResultAction(a.id)">{{ a.label }}</XButton>
               </div>
             </section>
 
@@ -403,10 +403,10 @@
             <!-- 하단 축소 (Cha 2026-12-19): 레퍼런스·소스·명령·모델을 입력창 위
                  작은 아이콘 한 줄로. 기능 삭제 아님, 배치 축소. -->
             <div class="vibe-promptbar">
-              <button type="button" class="vibe-prompt-btn" aria-label="레퍼런스 첨부: 라이브러리에서 가져오기" title="라이브러리에서 가져오기" @click="openLibrarySheet"><FolderOpen :size="15" /><span>라이브러리</span></button>
-              <button type="button" class="vibe-prompt-btn" aria-label="레퍼런스 첨부: 파일 올리기" title="파일 올리기" @click="fileInputRef?.click()"><Upload :size="15" /><span>파일</span></button>
-              <button type="button" class="vibe-prompt-btn" aria-label="라이브러리 소스 첨부" @click="openLibrarySheet"><AtSign :size="15" /><span>소스</span></button>
-              <button type="button" class="vibe-prompt-btn" aria-label="명령 열기" :aria-expanded="commandOpen" @click="commandOpen = !commandOpen"><Slash :size="15" /><span>명령</span></button>
+              <XChip as="button" type="button" class="vibe-prompt-btn" aria-label="레퍼런스 첨부: 라이브러리에서 가져오기" title="라이브러리에서 가져오기" @click="openLibrarySheet"><FolderOpen :size="15" /><span>라이브러리</span></XChip>
+              <XChip as="button" type="button" class="vibe-prompt-btn" aria-label="레퍼런스 첨부: 파일 올리기" title="파일 올리기" @click="fileInputRef?.click()"><Upload :size="15" /><span>파일</span></XChip>
+              <XChip as="button" type="button" class="vibe-prompt-btn" aria-label="라이브러리 소스 첨부" @click="openLibrarySheet"><AtSign :size="15" /><span>소스</span></XChip>
+              <XChip as="button" type="button" class="vibe-prompt-btn" aria-label="명령 열기" :aria-expanded="commandOpen" @click="commandOpen = !commandOpen"><Slash :size="15" /><span>명령</span></XChip>
               <label class="vibe-model-picker">
                 <span>모델</span>
                 <select v-model="selectedModel" aria-label="모델">
@@ -443,7 +443,7 @@
                 <p class="vibe-lib-title">라이브러리에서 가져오기</p>
                 <p class="vibe-lib-sub">쓸 에셋을 골라주세요</p>
               </div>
-              <button type="button" class="vibe-mini vibe-mini-icon" aria-label="닫기" @click="librarySheetOpen = false"><X :size="15" /></button>
+              <XButton variant="outline" size="icon-sm" class="vibe-mini vibe-mini-icon" aria-label="닫기" @click="librarySheetOpen = false"><X :size="15" /></XButton>
             </div>
             <label class="vibe-lib-search">
               <Search :size="15" />
@@ -471,8 +471,8 @@
             </div>
             <div class="vibe-lib-foot">
               <span class="vibe-lib-count"><span>{{ libraryPicked.size }}</span><span>개 선택됨</span></span>
-              <button type="button" class="vibe-btn ghost" @click="librarySheetOpen = false">취소</button>
-              <button type="button" class="vibe-btn primary" :disabled="!libraryPicked.size" @click="confirmLibraryPick"><span>{{ libraryPicked.size }}</span><span>개 가져오기</span></button>
+              <XButton variant="outline" class="vibe-btn" @click="librarySheetOpen = false">취소</XButton>
+              <XButton class="vibe-btn" :disabled="!libraryPicked.size" @click="confirmLibraryPick"><span>{{ libraryPicked.size }}</span><span>개 가져오기</span></XButton>
             </div>
           </div>
         </motion.div>
@@ -491,7 +491,7 @@
     <header class="vibe-float-head" @pointerdown="startWinDrag(w, $event)">
       <strong>{{ convById(w.id)?.title }}</strong>
       <span class="vibe-float-status">{{ w.kind === 'question' ? '질문 · 크레딧 차감 없음' : convById(w.id)?.status }}</span>
-      <button type="button" class="vibe-mini vibe-mini-icon" aria-label="창 닫기 (대화 목록으로 복귀)" @click="closeFloatWin(w.id)"><X :size="14" /></button>
+      <XButton variant="outline" size="icon-sm" class="vibe-mini vibe-mini-icon" aria-label="창 닫기 (대화 목록으로 복귀)" @click="closeFloatWin(w.id)"><X :size="14" /></XButton>
     </header>
     <div class="vibe-float-body" :data-win-id="w.id">
       <div v-for="(m, i) in (convById(w.id)?.messages ?? [])" :key="i" class="vibe-msg" :class="m.role"><p>{{ m.text }}</p></div>
