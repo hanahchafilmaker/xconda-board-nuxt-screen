@@ -18,6 +18,7 @@ import XHint from '../../app/components/common/XHint.vue'
 import XImageSheetTabs from '../../app/components/common/XImageSheetTabs.vue'
 import XInput from '../../app/components/common/XInput.vue'
 import XModal from '../../app/components/common/XModal.vue'
+import XTabs from '../../app/components/common/XTabs.vue'
 import XReferenceSlot from '../../app/components/common/XReferenceSlot.vue'
 import XStartFlow from '../../app/components/common/XStartFlow.vue'
 import XToggle from '../../app/components/common/XToggle.vue'
@@ -83,6 +84,7 @@ setup((app) => {
   app.component('XImageSheetTabs', XImageSheetTabs)
   app.component('XInput', XInput)
   app.component('XModal', XModal)
+  app.component('XTabs', XTabs)
   app.component('XReferenceSlot', XReferenceSlot)
   app.component('XStartFlow', XStartFlow)
   app.component('XToggle', XToggle)

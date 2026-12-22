@@ -111,10 +111,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
     <!-- 에셋 탭: 오른쪽 밈 패널 없이 전체 폭 (Cha 2026-12-17) -->
     <div :class="tab === 'asset' || mo ? '' : 'grid grid-cols-[1fr_380px] items-start gap-5'">
       <div class="min-w-0">
-        <div class="flex gap-2" role="tablist" aria-label="커뮤니티 둘러보기">
-          <button type="button" role="tab" :aria-selected="tab === 'meme'" :class="[chip, tab === 'meme' ? chipOn : chipOff]" @click="tab = 'meme'">밈 프롬프트</button>
-          <button type="button" role="tab" :aria-selected="tab === 'asset'" :class="[chip, tab === 'asset' ? chipOn : chipOff]" @click="tab = 'asset'">에셋</button>
-        </div>
+        <XTabs v-model="tab" label="커뮤니티 둘러보기" :tabs="[{ value: 'meme', label: '밈 프롬프트' }, { value: 'asset', label: '에셋' }]" />
 
         <div v-if="tab === 'meme'" :class="mo ? 'mt-3 grid grid-cols-2 gap-2.5' : 'mt-3 grid grid-cols-2 gap-3'">
           <button v-for="m in memes" :key="m.id" type="button" :aria-pressed="selected.id === m.id"

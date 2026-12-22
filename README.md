@@ -189,7 +189,7 @@ npx --yes wrangler@4 pages deploy .output/public --project-name xconda-ui-previe
 
 1. **`app/components/common/X*.vue`** — 먼저 여기서 찾는다. `XButton`, `XCard`, `XModal`, `XInput`, `XChip`,
    `XToggle`, `XDropdown`, `XFaq`, `XCreditBadge` 등. 접두어 없이 자동 import된다.
-2. `SegmentControl.vue`, `SelectMenu.vue` — 탭·세그먼트, 선택 메뉴.
+2. `SegmentControl.vue`, `SelectMenu.vue` — 값 고르기(2~3지선다), 선택 메뉴.
 3. `app/components/ui/` — shadcn-vue(Reka) 기초 부품. 1번 부품의 바탕이며 화면에서 직접 쓰지 않는다.
 4. 그래도 없으면 화면 안에 새로 만들지 말고 `common/`에 부품을 추가한다.
 
@@ -206,7 +206,14 @@ npx --yes wrangler@4 pages deploy .output/public --project-name xconda-ui-previe
   - `sheet`: 좁은 화면(639px 이하)에서만 아래 시트, PC는 가운데 카드
   - 위험한 확인 창은 `role="alertdialog"`, 처음 포커스를 줄 버튼에 `data-autofocus`(예: 취소)
   - Esc 닫기·첫 포커스·Tab 순환·연 버튼으로 포커스 복귀는 XModal이 한다. 화면에서 다시 만들지 않는다.
-- 공통 부품 대신 직접 만든 입력칸·탭이 아직 많다([doc/component-audit.md](doc/component-audit.md) 8~14번). 새로 만들 때 따라 하지 않는다.
+- **탭은 `XTabs` 하나**로 만든다. 직접 `role="tablist"`를 쓰면 lint가 실패한다.
+  ```vue
+  <XTabs v-model="tab" label="프로젝트 보기" :tabs="[{ value: 'history', label: '생성 기록', count: 12 }, { value: 'assets', label: '에셋' }]" />
+  ```
+  - 탭 = 보이는 내용이 바뀌는 것(XTabs). 값 고르기 = 결제 주기·소리 켬/끔처럼 설정값(SegmentControl)
+  - 선택 표시는 **테두리 강조**. 노란 채움은 화면의 주요 행동(생성·결제) 하나에만 쓴다
+  - `size="sm"`(36px)은 도구 패널·블로킹보드처럼 빽빽한 곳, `fill`은 줄 너비를 똑같이 나눔, `id-prefix`로 패널과 연결
+- 공통 부품 대신 직접 만든 입력칸이 아직 많다([doc/component-audit.md](doc/component-audit.md) 8·10~14번). 새로 만들 때 따라 하지 않는다.
 
 ## 검사 스크립트
 

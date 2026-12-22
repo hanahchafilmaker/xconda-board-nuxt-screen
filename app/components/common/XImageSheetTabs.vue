@@ -4,21 +4,15 @@
 import { ref } from 'vue'
 const tab = ref('image')
 const tabs = [
-  { id: 'image', label: '이미지 생성' },
-  { id: 'character', label: '캐릭터 시트' },
-  { id: 'background', label: '배경 시트' },
+  { value: 'image', label: '이미지 생성' },
+  { value: 'character', label: '캐릭터 시트' },
+  { value: 'background', label: '배경 시트' },
 ]
 </script>
 
 <template>
   <div class="x-sheet-tabs">
-    <div class="x-sheet-tabbar" role="tablist" aria-label="이미지 생성 종류">
-      <button
-        v-for="t in tabs" :key="t.id" type="button" role="tab"
-        :aria-selected="tab === t.id" :class="{ on: tab === t.id }"
-        @click="tab = t.id"
-      >{{ t.label }}</button>
-    </div>
+    <XTabs v-model="tab" label="이미지 생성 종류" :tabs="tabs" />
 
     <section v-if="tab === 'character'" class="x-sheet-panel">
       <h2>캐릭터 시트</h2>
@@ -47,9 +41,6 @@ const tabs = [
 
 <style scoped>
 .x-sheet-tabs { margin: 16px 0 4px; }
-.x-sheet-tabbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.x-sheet-tabbar button { box-sizing: border-box; flex: 0 0 auto; height: 40px; min-height: 40px; padding: 0 16px; border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); background: transparent; color: var(--x-text-2, var(--x-text)); font-size: var(--x-text-sm); line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-.x-sheet-tabbar button.on { background: var(--x-brand); border-color: var(--x-brand); color: #111; }
 .x-sheet-panel { margin-top: 12px; padding: 16px; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg, 14px); background: var(--x-card); }
 .x-sheet-panel h2 { font-size: var(--x-text-base); font-weight: 700; }
 .x-sheet-panel p { margin-top: 6px; font-size: var(--x-text-sm); line-height: 1.6; color: var(--x-text-3); }

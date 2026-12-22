@@ -58,8 +58,7 @@ function onClick(e) {
   e.stopPropagation()
   const a = el.dataset.act
   const v = el.dataset.val
-  if (a === 'tab') s.dockTab = v
-  else if (a === 'shot-list') s.shotListOpen = !s.shotListOpen
+  if (a === 'shot-list') s.shotListOpen = !s.shotListOpen
   else if (a === 'play') { if (s.playhead >= 100) seek(0); s.playing = !s.playing }
   else if (a === 'seek') seek(Number(v))
   else if (a === 'step') seek(s.playhead + Number(v))
@@ -113,9 +112,7 @@ function onInput(e) {
 
     <!-- 탭 + 세부 트랙 토글 -->
     <div class="mt-1.5 flex flex-wrap items-center gap-2">
-      <div class="flex rounded-lg border border-(--x-border) bg-(--x-card-muted) p-0.5" role="tablist" aria-label="타임라인 탭">
-        <button v-for="t in [{ v: 'actor', label: '배우 (모션)' }, { v: 'camera', label: '카메라' }, { v: 'master', label: '마스터 (컷편집)' }]" :key="t.v" type="button" role="tab" :aria-selected="s.dockTab === t.v" class="rounded-sm px-3 text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.dockTab === t.v ? 'bg-(--x-brand)/15 font-bold text-(--x-brand)' : 'text-(--x-text-3) hover:text-(--x-text)']" data-act="tab" :data-val="t.v">{{ t.label }}</button>
-      </div>
+      <XTabs v-model="s.dockTab" size="sm" label="타임라인 탭" :tabs="[{ value: 'actor', label: '배우 (모션)' }, { value: 'camera', label: '카메라' }, { value: 'master', label: '마스터 (컷편집)' }]" />
       <label class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text)"><input v-model="s.detail" type="checkbox" class="h-4 w-4 accent-(--x-brand)">세부 트랙</label>
       <button type="button" :aria-pressed="s.shotListOpen" class="rounded-md border px-3 text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.shotListOpen ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3) hover:text-(--x-text)']" data-act="shot-list">샷 리스트</button>
       <span class="text-(length:--x-text-xs) text-(--x-text-3)">선택 컷 {{ s.selectedCut }} · ◆ 키프레임 {{ s.keyframes }}개</span>

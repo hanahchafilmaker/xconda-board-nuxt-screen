@@ -60,7 +60,6 @@ function onClick(e) {
   else if (a === 'labels') s.toggles.labels = !s.toggles.labels
   else if (a === 'gizmo') camGizmo.value = !camGizmo.value
   else if (a === 'capsule') bigCapsule.value = !bigCapsule.value
-  else if (a === 'master-tab') masterTab.value = v
   else if (a === 'select') { const [type, name] = v.split(':'); s.selected = { type, name }; motionFor.value = type === '인물' ? name : ''; camPopup.value = type === '카메라' }
   else if (a === 'motion-close') motionFor.value = ''
   else if (a === 'motion-pick') { toast.success(`동작: ${v} — 목업이에요`); motionFor.value = ''; keyModal.value = '' }
@@ -69,7 +68,6 @@ function onClick(e) {
   else if (a === 'cam-z') camZ.value = Number(v)
   else if (a === 'cam-delete') { camPopup.value = false; toast('카메라를 삭제했어요 — 목업이에요') }
   else if (a === 'key-select') { s.playhead = Number(v); keyModal.value = s.selected.type === '카메라' ? 'camera' : 'motion' }
-  else if (a === 'key-modal-tab') keyModal.value = v
   else if (a === 'key-modal-close') keyModal.value = ''
   else if (a === 'agent-open') agentOpen.value = !agentOpen.value
   else if (a === 'agent-close') agentOpen.value = false
@@ -343,10 +341,7 @@ function onClick(e) {
         <label class="flex items-center gap-2">fps <select aria-label="fps" class="h-7 rounded-sm bg-black/40 px-1.5 text-white outline-none"><option>24</option><option>30</option></select></label>
         <label class="flex items-center gap-2">무빙 곡선 <select aria-label="무빙 곡선" class="h-7 rounded-sm bg-black/40 px-1.5 text-white outline-none"><option>가감속</option><option>일정</option></select></label>
       </div>
-      <div class="mt-1.5 flex gap-2" role="tablist" aria-label="타임라인 종류">
-        <button type="button" role="tab" :aria-selected="masterTab === 'cut'" class="rounded-full px-3.5 text-(length:--x-text-xs) font-bold" :class="isMo ? 'h-11' : 'h-8'" :style="masterTab === 'cut' ? 'background:#ffc400;color:#000' : 'background:rgba(255,255,255,.1);color:rgba(255,255,255,.85)'" data-act="master-tab" data-val="cut">▦ 컷·액션</button>
-        <button type="button" role="tab" :aria-selected="masterTab === 'master'" class="rounded-full px-3.5 text-(length:--x-text-xs) font-bold" :class="isMo ? 'h-11' : 'h-8'" :style="masterTab === 'master' ? 'background:#ffc400;color:#000' : 'background:rgba(255,255,255,.1);color:rgba(255,255,255,.85)'" data-act="master-tab" data-val="master">◉ 마스터 타임라인</button>
-      </div>
+      <XTabs v-model="masterTab" class="mt-1.5" size="sm" label="타임라인 종류" :tabs="[{ value: 'cut', label: '▦ 컷·액션' }, { value: 'master', label: '◉ 마스터 타임라인' }]" />
       <div class="relative mt-2 overflow-hidden rounded-lg bg-black/60">
         <div class="grid text-(length:--x-text-xs)" style="grid-template-columns:110px 1fr">
           <div class="border-b border-white/10 px-2.5 py-1.5 font-bold tracking-wide text-white/85">MASTER TIME</div>
@@ -362,10 +357,7 @@ function onClick(e) {
 
     <!-- 키 선택 모달: 모션 / 카메라 수정 -->
     <XModal v-if="keyModal" class="z-50" size="sm" :title="keyModal === 'motion' ? '키 모션 수정' : '키 카메라 수정'" :subtitle="`${Math.round(s.playhead / 10)}초 키`" @close="keyModal = ''">
-      <div class="flex gap-2" role="tablist" aria-label="키 종류">
-        <button type="button" role="tab" :aria-selected="keyModal === 'motion'" class="flex-1 rounded-lg text-(length:--x-text-sm) font-bold" :class="isMo ? 'h-11' : 'h-9'" :style="keyModal === 'motion' ? 'background:#ffc400;color:#000' : 'background:rgba(255,255,255,.1);color:#fff'" data-act="key-modal-tab" data-val="motion">인물 모션</button>
-        <button type="button" role="tab" :aria-selected="keyModal === 'camera'" class="flex-1 rounded-lg text-(length:--x-text-sm) font-bold" :class="isMo ? 'h-11' : 'h-9'" :style="keyModal === 'camera' ? 'background:#ffc400;color:#000' : 'background:rgba(255,255,255,.1);color:#fff'" data-act="key-modal-tab" data-val="camera">카메라</button>
-      </div>
+      <XTabs v-model="keyModal" size="sm" fill label="키 종류" :tabs="[{ value: 'motion', label: '인물 모션' }, { value: 'camera', label: '카메라' }]" />
       <template v-if="keyModal === 'motion'">
         <p class="m-0 mt-3 text-(length:--x-text-sm) font-bold text-white">{{ s.selected.type === '인물' ? s.selected.name : '진서' }}</p>
         <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-white/55">· 의도: 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서</p>

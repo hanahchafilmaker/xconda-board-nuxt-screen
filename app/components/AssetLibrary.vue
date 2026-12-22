@@ -351,14 +351,10 @@ watch([tab, scope, currentProject, view], () => {
       </p>
     </div>
     <!-- 탭 -->
-    <div role="tablist" aria-label="프로젝트 보기" class="mt-4 flex w-fit gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1" :class="isMo ? 'w-full' : ''">
-      <button type="button" role="tab" :aria-selected="tab === 'history'" class="flex h-11 items-center justify-center gap-2 rounded-(--x-radius-md) px-4 text-(length:--x-text-sm) font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[tab === 'history' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)', isMo ? 'flex-1' : '']" @click="switchTab('history')">
-        생성 기록<span class="text-(length:--x-text-xs) font-semibold opacity-70">{{ scopedCount('history') }}</span>
-      </button>
-      <button type="button" role="tab" :aria-selected="tab === 'assets'" class="flex h-11 items-center justify-center gap-2 rounded-(--x-radius-md) px-4 text-(length:--x-text-sm) font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[tab === 'assets' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)', isMo ? 'flex-1' : '']" @click="switchTab('assets')">
-        에셋<span class="text-(length:--x-text-xs) font-semibold opacity-70">{{ scopedCount('assets') }}</span>
-      </button>
-    </div>
+    <XTabs
+      v-model="tab" class="mt-4" label="프로젝트 보기" :fill="isMo"
+      :tabs="[{ value: 'history', label: '생성 기록', count: scopedCount('history') }, { value: 'assets', label: '에셋', count: scopedCount('assets') }]"
+    />
   </div>
 
   <!-- 찾기 도구막대 -->
