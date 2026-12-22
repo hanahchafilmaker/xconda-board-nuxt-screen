@@ -540,6 +540,8 @@
 :where(button).x-chip-common:not(.x-chip-common--selected):not(.x-chip-common--active):hover { color: var(--x-text); border-color: var(--x-border-strong); }
 .x-chip-common--active { background: var(--x-brand); color: var(--x-on-brand); border-color: var(--x-brand); font-weight: 600; }
 .x-chip-common--selected { background: color-mix(in srgb, var(--x-brand) 10%, transparent); color: var(--x-brand); border-color: var(--x-brand); font-weight: 600; }
+/* 알약 묶음(.x-chip-seg) 안: 고르지 않은 칩은 면·테두리 없이 글자만 */
+.x-chip-seg > .x-chip-common:not(.x-chip-common--selected) { background: transparent; border-color: transparent; }
 }
 
 /* XFooter.vue */
