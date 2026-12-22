@@ -82,11 +82,11 @@ function onClick(e) {
   <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--x-panel)" @click="onClick">
     <!-- 상단 중앙 플로팅 -->
     <div class="absolute left-1/2 top-2.5 z-30 flex -translate-x-1/2 flex-col items-center gap-2">
-      <div class="flex items-center gap-0.5 rounded-full bg-(--x-chip)/95 p-1 shadow-lg" role="radiogroup" aria-label="도면 무대 전환">
-        <button type="button" role="radio" :aria-checked="s.stageView === '2d'" class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs) font-semibold" :class="[isMo ? 'h-11' : 'h-7', s.stageView === '2d' ? 'bb-fill-brand border border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand-hover)' : 'border border-transparent text-white/85 hover:text-white']" data-act="view" data-val="2d"><LayoutGrid :size="13" />도면</button>
-        <button type="button" role="radio" :aria-checked="s.stageView === '3d'" class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs) font-semibold" :class="[isMo ? 'h-11' : 'h-7', s.stageView === '3d' ? 'bb-fill-brand border border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand-hover)' : 'border border-transparent text-white/85 hover:text-white']" data-act="view" data-val="3d"><Layers :size="13" />무대</button>
+      <div class="x-chip-seg flex items-center gap-0.5 rounded-full bg-(--x-chip)/95 p-1 shadow-lg" role="radiogroup" aria-label="도면 무대 전환">
+        <XChip as="button" type="button" :selected="s.stageView === '2d'" role="radio" :aria-checked="s.stageView === '2d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="view" data-val="2d"><LayoutGrid :size="13" />도면</XChip>
+        <XChip as="button" type="button" :selected="s.stageView === '3d'" role="radio" :aria-checked="s.stageView === '3d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="view" data-val="3d"><Layers :size="13" />무대</XChip>
         <button type="button" :aria-pressed="s.drawPath" class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs) font-semibold" :class="[isMo ? 'h-11' : 'h-7', s.drawPath ? 'bb-fill-error bg-(--x-error-soft) text-black' : 'text-white/85 hover:text-white']" data-act="draw-path"><Pencil :size="12" class="text-(--x-error-soft)" />{{ s.drawPath ? '그리는 중 · 끝내기' : '동선 그리기' }}</button>
-        <button v-if="s.stageView === '2d'" type="button" class="flex items-center gap-1 rounded-full border px-3 text-(length:--x-text-xs) font-semibold" :class="[isMo ? 'h-11' : 'h-7', camPreview ? 'border-(--x-brand) text-(--x-brand-hover)' : 'border-white/25 text-white/90']" data-act="cam-view"><Camera :size="13" />카메라 보기</button>
+        <XChip as="button" type="button" :selected="camPreview" v-if="s.stageView === '2d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="cam-view"><Camera :size="13" />카메라 보기</XChip>
       </div>
       <button v-if="s.stageView === '3d'" type="button" class="rounded-full px-3 py-1 text-(length:--x-text-xs) font-bold text-white shadow" style="background:var(--x-chip)" data-act="toast" data-val="CAM1 · 와이드 — 카메라 선택은 목업이에요">[1] CAM1 · 와이드⌄</button>
     </div>
@@ -280,7 +280,7 @@ function onClick(e) {
       </div>
       <p class="m-0 mt-3 text-(length:--x-text-xs) font-semibold text-white/60">▶ 표준 화각 (FOV Anchor Scale)</p>
       <div class="mt-1.5 flex flex-wrap gap-1">
-        <button v-for="[deg, name] in [['180°','EWS'],['107°','WS'],['84°','MW'],['63°','W'],['47°','MID'],['29°','CU'],['18°','MCU'],['12°','TIGHT'],['8°','ECU']]" :key="deg" type="button" class="rounded-md px-1.5 py-1 text-center leading-tight" :class="fov === deg ? 'bb-fill-brand border border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand-hover) font-bold' : 'border border-transparent bg-white/10 text-white/80 hover:bg-white/15'" data-act="fov" :data-val="deg"><span class="block text-(length:--x-text-xs)">{{ deg }}</span><span class="block text-(length:--x-text-xs)">{{ name }}</span></button>
+        <XChip as="button" type="button" :selected="fov === deg" v-for="[deg, name] in [['180°','EWS'],['107°','WS'],['84°','MW'],['63°','W'],['47°','MID'],['29°','CU'],['18°','MCU'],['12°','TIGHT'],['8°','ECU']]" :key="deg" class="rounded-md px-1.5 py-1 text-center leading-tight"  data-act="fov" :data-val="deg"><span class="block text-(length:--x-text-xs)">{{ deg }}</span><span class="block text-(length:--x-text-xs)">{{ name }}</span></XChip>
       </div>
       <div class="mt-3 flex flex-col gap-2 text-(length:--x-text-xs)">
         <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">↗ 렌즈 (Lens)</span><select aria-label="렌즈" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>8mm (원형 어안) - 180°</option><option>24mm - 84°</option><option>35mm - 63°</option></select></label>
@@ -291,7 +291,7 @@ function onClick(e) {
       <div class="mt-3 flex items-center gap-2 text-(length:--x-text-xs) text-white/70"><span>↕ 높이 Z (m)</span><span class="flex-1" /><span class="rounded-sm bg-black/40 px-2.5 py-1 tabular-nums text-white">{{ camZ.toFixed(2) }}</span></div>
       <input type="range" min="0" max="8" step="0.05" :value="camZ" aria-label="카메라 높이" class="mt-1.5 w-full accent-(--x-brand)" @input="camZ = Number($event.target.value)">
       <div class="mt-1.5 flex flex-wrap gap-1">
-        <button v-for="[label, z] in [['웜즈 0.15',0.15],['로우 0.5',0.5],['눈높이 1.55',1.55],['하이 2.8',2.8],['부감 7.5',7.5]]" :key="label" type="button" class="rounded-full px-2.5 py-1 text-(length:--x-text-xs) font-semibold" :class="camZ === z ? 'bb-fill-brand border border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand-hover)' : 'border border-transparent bg-white/10 text-white/75 hover:bg-white/15'" data-act="cam-z" :data-val="z">{{ label }}</button>
+        <XChip as="button" type="button" :selected="camZ === z" v-for="[label, z] in [['웜즈 0.15',0.15],['로우 0.5',0.5],['눈높이 1.55',1.55],['하이 2.8',2.8],['부감 7.5',7.5]]" :key="label" class="px-2.5 py-1 text-(length:--x-text-xs)"  data-act="cam-z" :data-val="z">{{ label }}</XChip>
       </div>
       <p class="m-0 mt-2 text-(length:--x-text-xs) text-white/45">피사체 눈높이 -0.10m</p>
       <button type="button" class="mt-3 h-10 w-full rounded-lg border border-(--x-error)/50 bg-(--x-error)/15 text-(length:--x-text-sm) font-bold text-(--x-error-soft) hover:bg-(--x-error)/25" data-act="cam-delete">🗑 이 카메라 삭제</button>
@@ -310,10 +310,10 @@ function onClick(e) {
     <!-- 실행취소·캡처·이름 태그 팝업 -->
     <div v-if="toolMenu" class="absolute bottom-[76px] right-3 z-40 max-h-[calc(100%-96px)] w-[min(240px,calc(100%-24px))] overflow-y-auto rounded-xl bg-(--x-chip) p-2 shadow-2xl" role="menu" aria-label="실행 취소와 표시">
       <div class="flex gap-2">
-        <button type="button" class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/15 text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="undo"><Undo2 :size="14" />실행 취소</button>
-        <button type="button" class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/15 text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="redo"><Redo2 :size="14" />다시 실행</button>
+        <XButton variant="outline" class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="undo"><Undo2 :size="14" />실행 취소</XButton>
+        <XButton variant="outline" class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="redo"><Redo2 :size="14" />다시 실행</XButton>
       </div>
-      <button type="button" class="mt-1.5 flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="capture"><Camera :size="14" />캡쳐</button>
+      <XButton variant="outline" class="mt-1.5 flex w-full items-center justify-center gap-2 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="capture"><Camera :size="14" />캡쳐</XButton>
       <p class="m-0 px-1 pb-1 pt-2.5 text-(length:--x-text-xs) text-white/50">표시</p>
       <button type="button" :aria-pressed="s.toggles.labels" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-white/10" data-act="labels">
         <span class="flex h-6 w-6 items-center justify-center rounded-sm bg-(--x-warning-bg) text-(--x-brand-hover)">🏷</span>
@@ -371,7 +371,7 @@ function onClick(e) {
       <template v-else>
         <p class="m-0 mt-3 text-(length:--x-text-xs) font-semibold text-white/60">▶ 표준 화각 (FOV Anchor Scale)</p>
         <div class="mt-1.5 flex flex-wrap gap-1">
-          <button v-for="[deg, name] in [['180°','EWS'],['107°','WS'],['84°','MW'],['63°','W'],['47°','MID'],['29°','CU'],['18°','MCU'],['12°','TIGHT'],['8°','ECU']]" :key="deg" type="button" class="rounded-md px-1.5 py-1 text-center leading-tight" :class="fov === deg ? 'bb-fill-brand border border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand-hover) font-bold' : 'border border-transparent bg-white/10 text-white/80 hover:bg-white/15'" data-act="fov" :data-val="deg"><span class="block text-(length:--x-text-xs)">{{ deg }}</span><span class="block text-(length:--x-text-xs)">{{ name }}</span></button>
+          <XChip as="button" type="button" :selected="fov === deg" v-for="[deg, name] in [['180°','EWS'],['107°','WS'],['84°','MW'],['63°','W'],['47°','MID'],['29°','CU'],['18°','MCU'],['12°','TIGHT'],['8°','ECU']]" :key="deg" class="rounded-md px-1.5 py-1 text-center leading-tight"  data-act="fov" :data-val="deg"><span class="block text-(length:--x-text-xs)">{{ deg }}</span><span class="block text-(length:--x-text-xs)">{{ name }}</span></XChip>
         </div>
         <div class="mt-3 flex flex-col gap-2 text-(length:--x-text-xs)">
           <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">↗ 렌즈 (Lens)</span><select aria-label="렌즈" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>8mm (원형 어안) - 180°</option><option>24mm - 84°</option><option>35mm - 63°</option></select></label>
@@ -381,7 +381,7 @@ function onClick(e) {
         <div class="mt-3 flex items-center gap-2 text-(length:--x-text-xs) text-white/70"><span>↕ 높이 Z (m)</span><span class="flex-1" /><span class="rounded-sm bg-black/40 px-2.5 py-1 tabular-nums text-white">{{ camZ.toFixed(2) }}</span></div>
         <input type="range" min="0" max="8" step="0.05" :value="camZ" aria-label="카메라 높이" class="mt-1.5 w-full accent-(--x-brand)" @input="camZ = Number($event.target.value)">
         <div class="mt-1.5 flex flex-wrap gap-1">
-          <button v-for="[label, z] in [['웜즈 0.15',0.15],['로우 0.5',0.5],['눈높이 1.55',1.55],['하이 2.8',2.8],['부감 7.5',7.5]]" :key="label" type="button" class="rounded-full px-2.5 py-1 text-(length:--x-text-xs) font-semibold" :class="camZ === z ? 'bb-fill-brand border border-(--x-brand) bg-(--x-brand)/15 text-(--x-brand-hover)' : 'border border-transparent bg-white/10 text-white/75 hover:bg-white/15'" data-act="cam-z" :data-val="z">{{ label }}</button>
+          <XChip as="button" type="button" :selected="camZ === z" v-for="[label, z] in [['웜즈 0.15',0.15],['로우 0.5',0.5],['눈높이 1.55',1.55],['하이 2.8',2.8],['부감 7.5',7.5]]" :key="label" class="px-2.5 py-1 text-(length:--x-text-xs)"  data-act="cam-z" :data-val="z">{{ label }}</XChip>
         </div>
       </template>
       <button type="button" class="mt-4 h-11 w-full rounded-lg text-(length:--x-text-sm) font-bold text-black" style="background:var(--x-brand)" data-act="key-modal-close">수정 적용</button>
@@ -399,7 +399,7 @@ function onClick(e) {
       <label class="mt-3 block text-(length:--x-text-xs) font-semibold text-white/70">자연어 지시
         <textarea v-model="agentInstruction" rows="3" aria-label="자연어 지시 입력" class="mt-1.5 w-full resize-y rounded-lg border border-white/15 bg-black/50 p-2.5 text-(length:--x-text-sm) leading-relaxed text-white outline-none placeholder:text-white/40 focus:border-(--x-brand)" placeholder="예: 장독대를 1.2m 옮기고 렌즈를 35mm로 바꿔줘" />
       </label>
-      <button type="button" style="background:var(--x-brand);color:var(--x-black)" class="mt-2 w-full rounded-lg text-(length:--x-text-sm) font-bold" :class="isMo ? 'h-11' : 'h-9'" data-act="agent-preview">diff 미리보기</button>
+      <XButton class="mt-2 w-full text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="agent-preview">diff 미리보기</XButton>
       <div v-if="agentDiff" class="mt-3 rounded-lg border border-white/12 bg-black/40 p-3" aria-label="diff 미리보기">
         <p class="m-0 text-(length:--x-text-xs) font-bold text-white">변경 diff {{ agentDiff === 'applied' ? '· 반영됨' : '· 승인 전' }}</p>
         <ul class="m-0 mt-2 list-none space-y-1 p-0 font-mono text-(length:--x-text-xs) leading-relaxed">
@@ -410,8 +410,8 @@ function onClick(e) {
         </ul>
         <p class="m-0 mt-2 text-(length:--x-text-xs) text-white/50">의도 외 변경 0건 · 승인해야 반영돼요</p>
         <div class="mt-2.5 flex gap-2">
-          <button v-if="agentDiff === 'preview'" type="button" style="background:var(--x-brand);color:var(--x-black)" class="flex-1 rounded-lg text-(length:--x-text-sm) font-bold" :class="isMo ? 'h-11' : 'h-8'" data-act="agent-apply">승인 후 반영</button>
-          <button type="button" class="flex-1 rounded-lg border border-white/20 text-(length:--x-text-sm) font-bold text-white hover:border-(--x-brand)" :class="isMo ? 'h-11' : 'h-8'" data-act="agent-rollback">롤백</button>
+          <XButton v-if="agentDiff === 'preview'" class="flex-1 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-8'" data-act="agent-apply">승인 후 반영</XButton>
+          <XButton variant="outline" class="flex-1 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-8'" data-act="agent-rollback">롤백</XButton>
         </div>
         <p v-if="agentSnapshot" class="m-0 mt-2 text-(length:--x-text-xs) text-(--x-success)">{{ agentSnapshot }}</p>
       </div>
@@ -429,7 +429,7 @@ function onClick(e) {
 
     <div class="absolute bottom-3 left-1/2 z-30 flex w-[min(880px,96%)] -translate-x-1/2 items-center gap-1 bg-(--x-chip)/97 px-2.5 py-1.5 shadow-2xl" :class="expanded ? 'rounded-b-2xl rounded-t-none' : 'rounded-full'" aria-label="타임라인">
       <button type="button" :aria-expanded="expanded" aria-label="타임라인 확장" class="flex shrink-0 items-center justify-center rounded-full text-white/70 hover:text-white" :class="isMo ? 'h-11 w-8' : 'h-8 w-6'" data-act="expand">⠿⌃</button>
-      <button type="button" :aria-label="s.playing ? '일시정지' : '재생'" class="bb-fill-brand flex shrink-0 items-center justify-center rounded-full border border-(--x-brand) font-bold text-(--x-brand-hover) hover:bg-(--x-brand)/15" :class="isMo ? 'h-11 w-11' : 'h-9 w-9'" data-act="play"><Pause v-if="s.playing" :size="15" /><Play v-else :size="15" /></button>
+      <XButton :aria-label="s.playing ? '일시정지' : '재생'" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-9 w-9'" data-act="play"><Pause v-if="s.playing" :size="15" /><Play v-else :size="15" /></XButton>
       <button type="button" aria-label="처음으로" class="shrink-0 px-1 text-(length:--x-text-sm) text-white/70 hover:text-white" data-act="seek-start">«</button>
       <span class="shrink-0 text-(length:--x-text-sm) font-bold tabular-nums text-(--x-brand)">00:{{ String(Math.floor(s.playhead / 10)).padStart(2, '0') }}</span>
       <button type="button" aria-label="끝으로" class="shrink-0 px-1 text-(length:--x-text-sm) text-white/70 hover:text-white" data-act="seek-end">»⏭</button>
@@ -438,13 +438,13 @@ function onClick(e) {
         <input type="range" min="0" max="100" :value="s.playhead" aria-label="재생 위치" class="w-full accent-(--x-brand)" @input="s.playhead = Number($event.target.value)">
       </span>
       <button type="button" aria-label="추가" class="shrink-0 px-1 text-(length:--x-text-base) text-white/80 hover:text-white" data-act="add-menu">＋</button>
-      <button type="button" :aria-expanded="viewMenu" aria-label="시점과 인물 모양" class="flex shrink-0 items-center justify-center rounded-full text-white/80 hover:text-white" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="view-menu"><Eye :size="15" /></button>
+      <XButton variant="ghost" :aria-expanded="viewMenu" aria-label="시점과 인물 모양" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="view-menu"><Eye :size="15" /></XButton>
       <span class="group relative shrink-0">
-        <button type="button" class="bb-fill-brand flex items-center gap-1 rounded-full border border-(--x-brand) px-3 text-(length:--x-text-xs) font-bold text-(--x-brand-hover) hover:bg-(--x-brand)/15" :class="isMo ? 'h-11' : 'h-8'" data-act="key-add">◆ 키 넣기</button>
+        <XButton class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="key-add">◆ 키 넣기</XButton>
         <span role="tooltip" class="pointer-events-none absolute bottom-full right-0 z-50 mb-2 hidden w-72 rounded-lg bg-(--x-elevated) p-3 text-left text-(length:--x-text-xs) leading-relaxed text-white/90 shadow-2xl group-hover:block"><strong class="text-white">지금 시각에 키 넣기·K</strong> — 고른 인물·소품(없으면 카메라), 카메라 시점에서는 보이는 구도 — 현재 화면이나 선택 항목에 이 기능을 실행합니다. 실행 전 주변 설명과 현재 선택을 확인하세요.</span>
       </span>
-      <button type="button" aria-label="폴더" class="hidden shrink-0 items-center justify-center rounded-full text-white/80 hover:text-white sm:flex" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="toast" data-val="폴더를 열면 자동 저장이 켜집니다 — 목업이에요"><FolderOpen :size="14" /></button>
-      <button type="button" :aria-expanded="toolMenu" aria-label="실행 취소·캡쳐·표시 메뉴" class="flex shrink-0 items-center justify-center rounded-full text-white/80 hover:text-white" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="tool-menu"><Settings :size="15" /></button>
+      <XButton variant="ghost" aria-label="폴더" class="hidden shrink-0 items-center justify-center rounded-full px-0 sm:flex" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="toast" data-val="폴더를 열면 자동 저장이 켜집니다 — 목업이에요"><FolderOpen :size="14" /></XButton>
+      <XButton variant="ghost" :aria-expanded="toolMenu" aria-label="실행 취소·캡쳐·표시 메뉴" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="tool-menu"><Settings :size="15" /></XButton>
     </div>
   </div>
 </template>

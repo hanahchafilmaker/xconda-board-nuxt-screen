@@ -22,7 +22,7 @@
     "button": 8
   },
   "app/components/blocking/BbStage.vue": {
-    "button": 42
+    "button": 24
   },
   "app/components/blocking/BbTimeline.vue": {
     "button": 12
