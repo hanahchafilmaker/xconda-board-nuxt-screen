@@ -99,7 +99,7 @@ function generate() {
         </section>
         <section class="service-op-result" aria-label="결과">
           <p class="service-op-col-label">결과</p>
-          <p class="service-project-area-empty">{{ resultText }}</p><div data-op-actions><ResultActions v-if="result === 'done'" /></div>
+          <div class="service-project-area-empty mt-3"><p>{{ resultText }}</p></div><div data-op-actions><ResultActions v-if="result === 'done'" /></div>
         </section>
       </div>
     </div>
