@@ -19,7 +19,8 @@ const props = withDefaults(defineProps<{
   retryHref?: string
   editHref?: string
   guideHref?: string
-  /** 기본 행동 대신(또는 앞에) 둘 행동 — Flex의 순화해서 다시 보내기 등 */
+  /** 기본 행동 대신(또는 앞에) 둘 행동 — Flex의 순화해서 다시 보내기 등.
+   *  primary는 노란 테두리 강조. 노란 채움은 화면의 주요 행동(생성·영상으로 만들기) 하나에만 쓴다 */
   actions?: Action[]
   compact?: boolean
 }>(), { meta: '', retryHref: undefined, editHref: undefined, guideHref: undefined, actions: () => [], compact: false })
@@ -61,12 +62,12 @@ const allActions = computed(() => [...props.actions, defaultAction.value])
         :as="a.href ? 'a' : 'button'"
         :href="a.href"
         :type="a.href ? undefined : 'button'"
-        :variant="a.primary ? undefined : 'outline'"
+        variant="outline"
         :data-act="a.act"
         :data-arg="a.arg"
         :title="a.title"
         class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm)"
-        :class="a.primary ? 'font-bold' : ''"
+        :class="a.primary ? 'border-(--x-brand) font-bold text-(--x-brand)' : ''"
       >{{ a.label }}</XButton>
     </div>
   </XCard>

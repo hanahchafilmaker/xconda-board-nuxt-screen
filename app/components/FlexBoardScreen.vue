@@ -95,7 +95,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
           <div class="flex-1" />
           <span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ saveState }}</span>
           <XButton variant="outline" data-act="preview-gen" :class="btn">텍스트 프리뷰 · ✦ 100</XButton>
-          <XButton data-act="image-gen" class="h-11 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">그림 생성 · 장당 ✦8~14</XButton>
+          <XButton variant="outline" data-act="image-gen" :class="btn">그림 생성 · 장당 ✦8~14</XButton>
           <XButton variant="outline" data-act="clear-sheet" :class="btn">시트 비우기</XButton>
           <XButton variant="outline" data-act="sheet-download" :class="btn">CUT ZIP 내려받기</XButton>
         </div>
@@ -134,7 +134,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <button type="button" data-act="save-project" title="저장하면 장면 설정에서 캐스트, 배경, 샷 길이를 이어서 정할 수 있어요" class="mt-3 h-11 w-full rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">프로젝트 저장</button>
             </template>
             <template v-else-if="step === 2">
-              <div class="mt-4 flex items-center justify-between gap-2"><h3 class="m-0 text-(length:--x-text-base) font-bold">참조 에셋</h3><button type="button" data-act="add-reference" class="h-9 shrink-0 whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">+ 참조 추가</button></div>
+              <div class="mt-4 flex items-center justify-between gap-2"><h3 class="m-0 text-(length:--x-text-base) font-bold">참조 에셋</h3><button type="button" data-act="add-reference" class="h-9 shrink-0 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(--x-text) hover:border-(--x-brand) px-3 text-(length:--x-text-sm) font-bold">+ 참조 추가</button></div>
               <div class="mt-3">
                 <div class="flex items-center justify-between gap-2"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">캐스트 + 배경</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ refChips.length }}개 참조</span></div>
                 <div class="mt-2 flex gap-2 overflow-x-auto pb-1" role="list" aria-label="캐스트와 배경 참조">
@@ -228,7 +228,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <button v-for="q in quickEdits" :key="q" type="button" data-act="quick-edit" :data-arg="q" class="h-8 rounded-full border px-3 text-(length:--x-text-xs)" :class="retouch === q ? 'border-(--x-brand) bg-(--x-brand)/10 font-semibold text-(--x-brand)' : 'border-(--x-border) bg-(--x-chip) text-(--x-text)'">{{ q }}</button>
               </div>
               <label class="mt-3 block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">리터치</span><XTextarea v-model="retouch" rows="2" aria-label="리터치 지시" placeholder="고치고 싶은 부분을 적어 주세요" class="mt-1 resize-none" /></label>
-              <button v-if="!regenAsk" type="button" data-act="regen-ask" class="mt-3 h-10 w-full rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) x-btn-primary">이 CUT 다시 생성 · ✦ 50</button>
+              <button v-if="!regenAsk" type="button" data-act="regen-ask" class="mt-3 h-10 w-full rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) text-(--x-text) hover:border-(--x-brand) text-(length:--x-text-sm) font-bold">이 CUT 다시 생성 · ✦ 50</button>
               <div v-else class="mt-3 rounded-(--x-radius-lg) border border-(--x-border-strong) bg-(--x-card-muted) p-3">
                 <p class="m-0 text-(length:--x-text-xs) leading-snug text-(--x-text-2)">CUT {{ selectedIndex + 1 }}을(를) 다시 생성할까요? 수정 재실행으로 ✦ 50이 차감돼요.</p>
                 <div class="mt-2.5 flex gap-2">
@@ -280,7 +280,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <li>{{ scenePackage.missingLengthIds.length ? '길이가 비어 있는 컷이 있어요' : '✓ 길이 입력 완료' }}</li>
                 <li>{{ scenePackage.totalSec >= 4 && scenePackage.totalSec <= 30 ? '✓ 장면 길이 권장 범위 안이에요' : '장면 길이는 4~30초를 권장해요' }}</li>
               </ul>
-              <XButton as="a" href="#screen-42" data-act="blocking" class="mt-4 h-11 w-full whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">Blocking Board로 보내기 (컷 그림→3D 위치)</XButton>
+              <XButton as="a" href="#screen-42" data-act="blocking" variant="outline" class="mt-4 h-11 w-full whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">Blocking Board로 보내기 (컷 그림→3D 위치)</XButton>
             </aside>
           </div>
         </div>
