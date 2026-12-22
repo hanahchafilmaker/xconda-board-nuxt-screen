@@ -10,7 +10,7 @@
   },
   "app/components/AssetLibrary.vue": {
     "px": 1,
-    "button": 41
+    "button": 14
   },
   "app/components/AudioWavePlayer.vue": {
     "button": 1
@@ -188,7 +188,7 @@
   },
   "app/components/WorkspaceScreen.vue": {
     "px": 1,
-    "button": 24
+    "button": 3
   },
   "app/pages/1208.vue": {
     "button": 3

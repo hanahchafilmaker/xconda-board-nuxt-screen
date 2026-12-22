@@ -401,7 +401,7 @@ watch(previewRole, (value) => {
             </div>
             <!-- F12: 일상 묶음의 대표 행동(멤버 초대)은 머리말 오른쪽 주 버튼 — 관리 묶음은 좌석 카드에 같은 버튼이 있어 숨김 -->
             <div v-if="isAdmin" class="flex w-full flex-wrap items-center gap-2 md:w-auto">
-              <button v-if="group === 'daily'" type="button" class="ws-primary-btn shrink-0" :disabled="seatsLeft !== null && seatsLeft <= 0" :title="seatsLeft !== null && seatsLeft <= 0 ? '빈자리가 없어요. 플랜을 올리거나 대기 중인 초대를 취소하세요.' : undefined" @click="goInvite"><UserPlus :size="16" aria-hidden="true" />멤버 초대</button>
+              <XButton v-if="group === 'daily'" class="ws-primary-btn shrink-0" :disabled="seatsLeft !== null && seatsLeft <= 0" :title="seatsLeft !== null && seatsLeft <= 0 ? '빈자리가 없어요. 플랜을 올리거나 대기 중인 초대를 취소하세요.' : undefined" @click="goInvite"><UserPlus :size="16" aria-hidden="true" />멤버 초대</XButton>
               <SegmentControl v-model="group" tone="neutral" size="sm" class="w-full shrink-0 md:w-52" aria-label="워크스페이스 묶음" :options="groupOptions" />
             </div>
           </div>
@@ -420,9 +420,9 @@ watch(previewRole, (value) => {
             <CircleCheck v-else :size="16" class="shrink-0 text-(--x-brand)" aria-hidden="true" />
             <span class="min-w-0 flex-1">{{ notice }}</span>
             <button v-if="lastCancelledInvite" type="button" class="ws-text-btn" @click="undoCancelInvite">되돌리기</button>
-            <button type="button" class="ws-icon-btn !h-11 !w-11" aria-label="알림 닫기" @click="notice = ''; lastCancelledInvite = null">
+            <XButton variant="outline" size="icon" class="ws-icon-btn !h-11 !w-11" aria-label="알림 닫기" @click="notice = ''; lastCancelledInvite = null">
               <X :size="15" />
-            </button>
+            </XButton>
           </div>
 
           <template v-if="group === 'daily'">
@@ -495,7 +495,7 @@ watch(previewRole, (value) => {
                   <div class="flex items-center gap-2">
                     <SelectMenu v-model="planValue" aria-label="플랜 미리보기" :options="planOptions">
                       <template #default="{ selected }">
-                        <button type="button" class="ws-chip !border-(--x-brand) !text-(--x-brand)">{{ selected?.label }}<ChevronDown :size="14" aria-hidden="true" /></button>
+                        <XChip as="button" type="button" selected class="ws-chip">{{ selected?.label }}<ChevronDown :size="14" aria-hidden="true" /></XChip>
                       </template>
                     </SelectMenu>
                     <span class="text-(length:--x-text-xs) text-(--x-text-2)">{{ plan.limitText }} · 멤버 {{ members.length }}명 · 대기 초대 {{ invites.length }}명</span>
@@ -504,7 +504,7 @@ watch(previewRole, (value) => {
               </div>
               <p v-if="overBy > 0" role="alert" class="m-0 mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-error-soft)">한도를 넘으면 최근 가입자부터 빠져요(소유자 제외). 효력일: 다음 결제일</p>
               <p class="m-0 mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">대기 중인 초대도 인원 한도에 포함돼요. 플랜이 없으면 소유자 1명만 쓸 수 있어요.</p>
-              <a :href="hrefs.apply" class="ws-outline-btn mt-3">조직 워크스페이스 신청</a>
+              <XButton as="a" variant="outline" :href="hrefs.apply" class="ws-outline-btn mt-3">조직 워크스페이스 신청</XButton>
             </details>
           </section>
 
@@ -572,7 +572,7 @@ watch(previewRole, (value) => {
                       @update:model-value="(v) => onMemberAction(member, v, $event)"
                     >
                       <template #default>
-                        <button type="button" class="ws-icon-btn" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 구성원을 바꿀 수 없어요. 소유자에게 요청하세요.' : undefined" :aria-label="`${member.name} 작업 메뉴`"><Ellipsis :size="16" /></button>
+                        <XButton variant="outline" size="icon" class="ws-icon-btn" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 구성원을 바꿀 수 없어요. 소유자에게 요청하세요.' : undefined" :aria-label="`${member.name} 작업 메뉴`"><Ellipsis :size="16" /></XButton>
                       </template>
                     </SelectMenu>
                     <span v-else class="ws-icon-btn opacity-50" title="본인 이름은 직접 바꿀 수 없어요" aria-hidden="true"><Lock :size="15" /></span>
@@ -596,17 +596,17 @@ watch(previewRole, (value) => {
                         @input="renameError = ''" />
                       <p v-if="renameError" :id="id('rename-error')" role="alert" class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-error-soft)">{{ renameError }}</p>
                     </div>
-                    <button type="submit" class="ws-outline-btn" :aria-label="`${member.name} 이름 저장`">
+                    <XButton variant="outline" type="submit" class="ws-outline-btn" :aria-label="`${member.name} 이름 저장`">
                       <Check :size="15" aria-hidden="true" />저장
-                    </button>
-                    <button type="button" class="ws-outline-btn" :aria-label="`${member.name} 이름 변경 취소`" @click="cancelRename">취소</button>
+                    </XButton>
+                    <XButton variant="outline" class="ws-outline-btn" :aria-label="`${member.name} 이름 변경 취소`" @click="cancelRename">취소</XButton>
                   </form>
 
                   <!-- 제거 확인 -->
                   <div v-if="confirmRemoveId === member.id" class="mt-2.5 flex flex-wrap items-center gap-2 rounded-(--x-radius-md) border border-(--x-error-bg) bg-(--x-error-bg) px-3 py-2.5 pl-3">
                     <p class="m-0 min-w-0 flex-1 text-(length:--x-text-xs) text-(--x-error-soft)">{{ member.name }}님을 조직에서 제거할까요? 프로젝트 접근 권한이 바로 사라져요.</p>
-                    <button type="button" class="ws-danger-btn" :aria-label="`${member.name} 제거 확정`" @click="removeMember(member)">제거</button>
-                    <button type="button" class="ws-outline-btn" @click="confirmRemoveId = ''">취소</button>
+                    <XButton variant="danger" class="ws-danger-btn" :aria-label="`${member.name} 제거 확정`" @click="removeMember(member)">제거</XButton>
+                    <XButton variant="outline" class="ws-outline-btn" @click="confirmRemoveId = ''">취소</XButton>
                   </div>
                 </li>
               </ul>
@@ -614,7 +614,7 @@ watch(previewRole, (value) => {
                 <Search :size="22" class="mx-auto text-(--x-disabled)" aria-hidden="true" />
                 <p class="m-0 mt-2 text-(length:--x-text-sm) font-semibold">검색 결과가 없어요</p>
                 <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">검색어나 역할 필터를 바꿔 보세요.</p>
-                <button type="button" class="ws-outline-btn mt-3" @click="resetMemberFilter">필터 초기화</button>
+                <XButton variant="outline" class="ws-outline-btn mt-3" @click="resetMemberFilter">필터 초기화</XButton>
               </div>
             </section>
 
@@ -661,9 +661,9 @@ watch(previewRole, (value) => {
                   <Lock :size="14" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
                   <span>일반 멤버는 초대할 수 없어요. 소유자에게 요청하세요.</span>
                 </p>
-                <button type="submit" class="ws-primary-btn mt-3.5 w-full" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 초대할 수 없어요. 소유자에게 요청하세요.' : undefined">
+                <XButton type="submit" class="ws-primary-btn mt-3.5 w-full" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 초대할 수 없어요. 소유자에게 요청하세요.' : undefined">
                   <Send :size="15" aria-hidden="true" />초대 보내기
-                </button>
+                </XButton>
               </form>
 
               <div class="mt-4 border-t border-(--x-chip) pt-3.5">
@@ -697,7 +697,7 @@ watch(previewRole, (value) => {
                       @update:model-value="(v) => onInviteAction(invite, v, $event)"
                     >
                       <template #default>
-                        <button type="button" class="ws-icon-btn" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 초대를 바꿀 수 없어요. 소유자에게 요청하세요.' : undefined" :aria-label="`${invite.name} 초대 작업 메뉴`"><Ellipsis :size="16" /></button>
+                        <XButton variant="outline" size="icon" class="ws-icon-btn" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 초대를 바꿀 수 없어요. 소유자에게 요청하세요.' : undefined" :aria-label="`${invite.name} 초대 작업 메뉴`"><Ellipsis :size="16" /></XButton>
                       </template>
                     </SelectMenu>
                   </div>
@@ -719,10 +719,10 @@ watch(previewRole, (value) => {
                         @input="renameError = ''" />
                       <p v-if="renameError" :id="id('rename-error')" role="alert" class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-error-soft)">{{ renameError }}</p>
                     </div>
-                    <button type="submit" class="ws-outline-btn" :aria-label="`${invite.name} 이름 저장`">
+                    <XButton variant="outline" type="submit" class="ws-outline-btn" :aria-label="`${invite.name} 이름 저장`">
                       <Check :size="15" aria-hidden="true" />저장
-                    </button>
-                    <button type="button" class="ws-outline-btn" :aria-label="`${invite.name} 이름 변경 취소`" @click="cancelRename">취소</button>
+                    </XButton>
+                    <XButton variant="outline" class="ws-outline-btn" :aria-label="`${invite.name} 이름 변경 취소`" @click="cancelRename">취소</XButton>
                   </form>
 
                 </li>
@@ -748,7 +748,7 @@ watch(previewRole, (value) => {
                   <span>Flex Board를 실행하면 프로젝트 예산에서 차감돼요. 개인 크레딧은 쓰지 않아요.</span>
                 </p>
               </div>
-              <a :href="hrefs.flex" class="ws-outline-btn shrink-0">Flex Board 열기<ArrowRight :size="15" aria-hidden="true" /></a>
+              <XButton as="a" variant="outline" :href="hrefs.flex" class="ws-outline-btn shrink-0">Flex Board 열기<ArrowRight :size="15" aria-hidden="true" /></XButton>
             </div>
 
             <dl class="m-0 mt-4 grid grid-cols-2 gap-2" aria-label="개인 크레딧과 조직 크레딧">
@@ -835,16 +835,15 @@ watch(previewRole, (value) => {
             </ul>
 
             <div class="mt-2 flex flex-wrap items-center gap-2 border-t border-(--x-chip) pt-4">
-              <button
-                type="button"
+              <XButton variant="outline"
                 class="ws-outline-btn"
                 :disabled="!isAdmin || overBudget || !budgetDirty"
                 :title="!isAdmin ? '일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.' : overBudget ? '배정 합계가 조직 잔액을 넘어서 저장할 수 없어요. 어느 프로젝트든 줄여주세요.' : !budgetDirty ? '저장할 변경이 없어요. 예산을 바꾸면 저장할 수 있어요.' : undefined"
                 @click="saveBudget"
               >
                 <Check :size="15" aria-hidden="true" />예산 저장
-              </button>
-              <button type="button" class="ws-outline-btn" :disabled="!isAdmin || !budgetDirty" :title="!isAdmin ? '일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.' : !budgetDirty ? '되돌릴 변경이 없어요.' : undefined" @click="resetBudget">되돌리기</button>
+              </XButton>
+              <XButton variant="outline" class="ws-outline-btn" :disabled="!isAdmin || !budgetDirty" :title="!isAdmin ? '일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.' : !budgetDirty ? '되돌릴 변경이 없어요.' : undefined" @click="resetBudget">되돌리기</XButton>
               <p class="m-0 min-w-0 flex-1 text-(length:--x-text-xs) text-(--x-text-3)" role="status" aria-live="polite">
                 <template v-if="!isAdmin">일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.</template>
                 <template v-else-if="overBudget">조직 잔액을 넘어서 저장할 수 없어요.</template>
@@ -962,7 +961,7 @@ watch(previewRole, (value) => {
                 <span :style="{ width: `${gaugePct}%` }" />
               </div>
               <div class="mt-4 flex flex-wrap items-center gap-2">
-                <button type="button" class="ws-primary-btn" :disabled="!isAdmin || (seatsLeft !== null && seatsLeft <= 0)" :title="!isAdmin ? '초대는 소유자만 할 수 있어요.' : seatsLeft !== null && seatsLeft <= 0 ? '빈자리가 없어요. 플랜을 올리거나 대기 중인 초대를 취소하세요.' : undefined" @click="goInvite"><UserPlus :size="16" aria-hidden="true" />멤버 초대</button>
+                <XButton class="ws-primary-btn" :disabled="!isAdmin || (seatsLeft !== null && seatsLeft <= 0)" :title="!isAdmin ? '초대는 소유자만 할 수 있어요.' : seatsLeft !== null && seatsLeft <= 0 ? '빈자리가 없어요. 플랜을 올리거나 대기 중인 초대를 취소하세요.' : undefined" @click="goInvite"><UserPlus :size="16" aria-hidden="true" />멤버 초대</XButton>
                 <a :href="hrefs.pricing" class="ws-text-btn inline-flex items-center">플랜 비교<ArrowRight :size="14" class="ml-1" aria-hidden="true" /></a>
               </div>
               <p class="m-0 mt-3 rounded-(--x-radius-md) bg-(--x-chip) px-3 py-2 x-aux">조직 결제는 준비 중이에요. 결제가 열리면 소유자가 플랜을 올려 자리를 늘릴 수 있어요(차액 일시불).</p>
@@ -1023,8 +1022,8 @@ watch(previewRole, (value) => {
               <label class="flex items-center gap-2 text-(length:--x-text-sm)">종료일
                 <input v-model="cohortEndDate" type="date" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-2 text-(length:--x-text-sm) text-(--x-text)" :disabled="cohortCleaned" aria-label="회차 종료일">
               </label>
-              <button v-if="!cohortCleaned" type="button" class="ws-primary-btn" :disabled="!cohortAutoClean" @click="simulateCohortEnd">종료 시뮬레이션 미리보기</button>
-              <button v-else type="button" class="ws-outline-btn" @click="resetCohort">미리보기 되돌리기</button>
+              <XButton v-if="!cohortCleaned" class="ws-primary-btn" :disabled="!cohortAutoClean" @click="simulateCohortEnd">종료 시뮬레이션 미리보기</XButton>
+              <XButton variant="outline" v-else class="ws-outline-btn" @click="resetCohort">미리보기 되돌리기</XButton>
             </div>
             <ol class="m-0 mt-4 list-none space-y-2 p-0 text-(length:--x-text-sm) leading-relaxed">
               <li>{{ cohortCleaned ? '✓' : '1.' }} 수강생 접근 종료{{ cohortCleaned ? ' — 완료' : '' }}</li>
@@ -1056,9 +1055,9 @@ watch(previewRole, (value) => {
                 <XToggle v-model="orgSessionKeep" label="조직 로그인 유지" />
                 활동 중 자동 연장
               </label>
-              <button type="button" class="ws-outline-btn" @click="simulateSession('expiring')">만료 임박 미리보기</button>
-              <button type="button" class="ws-outline-btn" @click="simulateSession('expired')">만료 미리보기</button>
-              <button v-if="orgSessionState === 'expired'" type="button" class="ws-primary-btn" @click="simulateSession('restored')">다시 로그인하고 원래 화면으로</button>
+              <XButton variant="outline" class="ws-outline-btn" @click="simulateSession('expiring')">만료 임박 미리보기</XButton>
+              <XButton variant="outline" class="ws-outline-btn" @click="simulateSession('expired')">만료 미리보기</XButton>
+              <XButton v-if="orgSessionState === 'expired'" class="ws-primary-btn" @click="simulateSession('restored')">다시 로그인하고 원래 화면으로</XButton>
             </div>
             <p v-if="orgSessionState === 'expired'" class="m-0 mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">조직 로그인이 만료됐어요. 작성 중이던 내용과 조직 컨텍스트는 보존돼 있고, 진행 중이던 생성의 차감·결과도 끊기지 않아요.</p>
           </section>
@@ -1076,8 +1075,8 @@ watch(previewRole, (value) => {
                 <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">개인 지갑과 조직 지갑은 분리돼요. 조직에 할당한 크레딧은 개인 지갑으로 되돌릴 수 없고, 조직이 직접 크레딧 팩을 살 수 없어요(개인 지갑을 거쳐 조직으로 옮겨요). 삭제한 조직·프로젝트는 30일 안에 원래 소유자만 복원할 수 있고, 개인 지갑으로 자동 이관되지 않아요.</p>
               </div>
               <div class="flex shrink-0 flex-wrap gap-2">
-                <a :href="hrefs.pricing" class="ws-outline-btn">조직 플랜 보기</a>
-                <a :href="hrefs.apply" class="ws-outline-btn">조직 워크스페이스 신청<ArrowRight :size="15" aria-hidden="true" /></a>
+                <XButton as="a" variant="outline" :href="hrefs.pricing" class="ws-outline-btn">조직 플랜 보기</XButton>
+                <XButton as="a" variant="outline" :href="hrefs.apply" class="ws-outline-btn">조직 워크스페이스 신청<ArrowRight :size="15" aria-hidden="true" /></XButton>
               </div>
             </div>
           </section>
@@ -1202,43 +1201,11 @@ watch(previewRole, (value) => {
   white-space: nowrap;
 }
 .ws-nav-link:hover { background: var(--x-elevated); }
-.ws-chip {
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--x-border);
-  border-radius: var(--x-radius-pill);
-  background: var(--x-card);
-  color: var(--x-text);
-  font-size: var(--x-text-xs);
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.ws-chip:hover { background: var(--x-chip); }
+/* 모양(색·테두리·모서리)은 XButton·XChip이 정한다. 여기는 크기·배치만 (통일 2026-12-22) */
+.ws-chip { min-height: 44px; padding: 0 14px; }
 .ws-primary-btn,
 .ws-outline-btn,
-.ws-danger-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: var(--x-radius-md);
-  font-size: var(--x-text-sm);
-  font-weight: 700;
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-}
-.ws-primary-btn { border: 1px solid var(--x-brand); background: var(--x-brand); color: var(--x-on-brand); }
-.ws-primary-btn:hover:not(:disabled) { background: var(--x-brand-hover); }
-.ws-outline-btn { border: 1px solid var(--x-border); background: var(--x-elevated); color: var(--x-text); }
-.ws-outline-btn:hover:not(:disabled) { background: var(--x-chip); }
-.ws-danger-btn { border: 1px solid var(--x-error-soft); background: var(--x-error-soft); color: var(--x-error-bg); }
-.ws-primary-btn:disabled,
-.ws-outline-btn:disabled,
-.ws-danger-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ws-danger-btn { gap: 6px; min-height: 44px; padding: 0 16px; font-size: var(--x-text-sm); text-decoration: none; }
 .ws-upgrade-link {
   display: inline-flex; align-items: center; gap: 2px; min-height: 24px;
   font-weight: 700; color: var(--x-brand); text-decoration: none;
@@ -1257,22 +1224,7 @@ watch(previewRole, (value) => {
   cursor: pointer;
   border-radius: var(--x-radius-md);
 }
-.ws-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border: 1px solid var(--x-border);
-  border-radius: var(--x-radius-md);
-  background: var(--x-elevated);
-  color: var(--x-text);
-  text-decoration: none;
-  cursor: pointer;
-}
-.ws-icon-btn:hover:not(:disabled) { background: var(--x-chip); }
-.ws-icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ws-icon-btn { width: 44px; height: 44px; flex-shrink: 0; text-decoration: none; }
 .ws-bottom-link {
   display: flex;
   flex: 1;
