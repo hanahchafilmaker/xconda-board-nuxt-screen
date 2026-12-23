@@ -1326,20 +1326,12 @@ function flowAction(el: HTMLElement): boolean {
     pricing: 20, pay: 21, post: 16, studio: 6,
   }
   const inChrome = !!el.closest('header, nav, aside')
-  if (labelIs(label, '가입하고 계속')) {
-    toast.success(t('가입했어요. 만들던 화면으로 돌아가요'))
-    let back = S.gen
+  if (labelIs(label, '가입하고 계속', '이미 계정이 있어요')) {
+    const login = labelIs(label, '이미 계정이 있어요') // 로그인 기본은 이미지 생성(개발시트 연결명세 3)
+    toast.success(t(login ? '로그인했어요. 만들던 화면으로 돌아가요' : '가입했어요. 만들던 화면으로 돌아가요'))
+    let back = login ? S.imgGen : S.gen
     try { const r = Number(sessionStorage.getItem(GUEST_RETURN_KEY)); if (r > 2) back = r; sessionStorage.removeItem(GUEST_RETURN_KEY) } catch { /* noop */ }
-    setGuest(false)
-    goTo(back); return true
-  }
-  // 로그인: 기존 계정은 고른 화면으로, 없으면 로그인 후 홈 = 이미지 생성(개발시트 연결명세 3, 2026-12-20 결정)
-  if (labelIs(label, '이미 계정이 있어요')) {
-    toast.success(t('로그인했어요. 만들던 화면으로 돌아가요'))
-    let back = S.imgGen
-    try { const r = Number(sessionStorage.getItem(GUEST_RETURN_KEY)); if (r > 2) back = r; sessionStorage.removeItem(GUEST_RETURN_KEY) } catch { /* noop */ }
-    setGuest(false)
-    goTo(back); return true
+    setGuest(false); goTo(back); return true
   }
   // 둘러보기 중 생성(크레딧 필요) → 가입 창. 가입 후 이 화면으로 돌아온다.
   if (isGuest() && screenN.value > 2 && !inChrome && /^(생성하기|생성 ·|생성$|영상 만들기|이미지 만들기)/.test(label)) {
