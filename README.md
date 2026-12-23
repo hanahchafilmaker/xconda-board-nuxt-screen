@@ -297,10 +297,13 @@ npx playwright test --update-snapshots # 기준선 생성·갱신
 ```
 
 `playwright.config.ts`의 기본 브라우저 경로는 특정 로컬 경로라, 다른 환경에서는
-`CHROME_PATH`를 꼭 넘긴다. 레포에는 CDP 캡처 기준선(`baseline-pages-cdp/`,
-`baseline-storybook-cdp/`)만 있고 Playwright 기준선(`baseline-pages/`)은 커밋되어 있지 않다.
-그래서 CI의 시각 회귀 단계는 `continue-on-error`이며, UI가 확정되면 기준선을 만들어
-커밋한 뒤 게이트로 올린다.
+`CHROME_PATH`를 꼭 넘긴다. Playwright 기준선(`baseline-pages/`, 35장)은
+2026-12-23 CI 환경(ubuntu-latest·Playwright Chromium)에서 만들어 커밋했다. 로컬에서
+`--update-snapshots`로 만든 이미지는 OS·폰트가 달라 CI와 어긋나므로 커밋하지 않는다.
+기준선을 갱신할 때는 바뀐 화면의 PNG를 지우고 PR을 올리면, CI가 새로 찍은 이미지를
+`visual-baseline-candidates` 아티팩트로 남긴다. 그 파일을 받아 커밋한다.
+의도된 UI 변경과 깨짐을 아직 사람이 가려야 해서 CI의 시각 회귀 단계는
+`continue-on-error`로 둔다.
 
 ### 컴포넌트 카탈로그 — `catalog/`
 
