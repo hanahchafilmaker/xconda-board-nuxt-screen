@@ -295,9 +295,9 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
               <a :href="workspaceHref" class="flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card)">워크스페이스 보기</a>
               <a :href="pricingHref" class="flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-semibold text-(--x-text) outline-none transition hover:bg-(--x-hover) focus-visible:ring-2 focus-visible:ring-(--x-brand)">요금제 보기</a>
             </div>
-            <button type="button" class="mt-2 flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-(--x-radius-md) px-4 text-(length:--x-text-sm) font-medium text-(--x-text-soft) outline-none transition hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="resetForm">
+            <XMenuItem type="button" class="mt-2 flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-(--x-radius-md) px-4 text-(length:--x-text-sm) font-medium text-(--x-text-soft) outline-none transition hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="resetForm">
               새 신청 작성하기
-            </button>
+            </XMenuItem>
           </div>
 
           <!-- 신청 폼 -->
@@ -383,7 +383,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                 </span>
                 <SelectMenu v-model="form.plan" aria-label="희망 플랜" :options="planOptions" content-class="min-w-70" @update:model-value="onInput('plan')">
                   <template #default="{ selected }">
-                    <button
+                    <XMenuItem
                       :id="uid('plan')" type="button" :disabled="submitting"
                       :aria-labelledby="uid('plan-label')"
                       :aria-invalid="!!shownErrors.plan"
@@ -393,7 +393,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                     >
                       <span class="min-w-0 truncate">{{ selected?.label }}</span>
                       <ChevronDown :size="16" class="shrink-0 text-(--x-text-3)" aria-hidden="true" />
-                    </button>
+                    </XMenuItem>
                   </template>
                 </SelectMenu>
                 <p :id="uid('plan-hint')" :class="hintClass">플랜별 가격은 요금제 화면에서 확인할 수 있어요</p>
@@ -410,7 +410,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                 </span>
                 <SelectMenu v-model="form.usage" aria-label="월 사용량" :options="usageOptions" content-class="min-w-65">
                   <template #default="{ selected }">
-                    <button
+                    <XMenuItem
                       :id="uid('usage')" type="button" :disabled="submitting"
                       :aria-labelledby="uid('usage-label')"
                       class="flex h-12 w-full items-center justify-between gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-left text-(length:--x-text-sm) outline-none transition focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
@@ -418,7 +418,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                     >
                       <span class="min-w-0 truncate">{{ selected?.label }}</span>
                       <ChevronDown :size="16" class="shrink-0 text-(--x-text-3)" aria-hidden="true" />
-                    </button>
+                    </XMenuItem>
                   </template>
                 </SelectMenu>
               </div>
@@ -499,14 +499,14 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                       <span>[필수] 개인정보 수집·이용에 동의해요</span>
                     </span>
                   </label>
-                  <button
+                  <XTextButton
                     type="button" :aria-expanded="showConsentDetail" :aria-controls="uid('consent-detail')"
                     class="flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-(--x-radius-md) px-3 text-(length:--x-text-sm) font-medium text-(--x-text-soft) underline decoration-(--x-disabled) underline-offset-4 outline-none transition hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-(--x-brand)"
                     @click="showConsentDetail = !showConsentDetail"
                   >
                     <span>{{ showConsentDetail ? '접기' : '자세히 보기' }}</span>
                     <ChevronDown :size="14" class="transition-transform" :class="{ 'rotate-180': showConsentDetail }" aria-hidden="true" />
-                  </button>
+                  </XTextButton>
                 </div>
                 <p :id="uid('consent-summary')" class="m-0 pb-2 pl-8 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">
                   신청 심사와 결과 안내에 필요한 정보만 수집해요. 동의하지 않으면 신청할 수 없어요.

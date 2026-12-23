@@ -732,3 +732,11 @@ img[alt="Xconda"] {
   .x-btn-secondary, .x-btn-ghost, .x-btn--outline { font-weight: 500; }
 }
 .service .screen :is(button, a.x-btn):not([class*="font-"]):not(.x-btn-primary):not(.x-chip-common--selected):not(.x-chip-common--active) { font-weight: 500; }
+
+/* 공통 버튼 부품(XIconButton·XMenuItem·XHitArea·XTextButton) — 포커스·커서·비활성만 같게 */
+@layer components {
+  .x-press { cursor: pointer; }
+  .x-press:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
+  .x-press--hit:focus-visible { outline-offset: -2px; }
+  .x-press:disabled { cursor: not-allowed; }
+}

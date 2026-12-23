@@ -81,20 +81,20 @@ function onInput(e) {
         <span class="text-(length:--x-text-xs) tabular-nums text-(--x-text-3)">{{ cuts.length }}컷 · {{ TOTAL.toFixed(1) }}초</span>
       </div>
       <div class="mt-1 flex gap-1" role="listbox" aria-label="Flex 연계 컷 시간표">
-        <button v-for="(w, i) in cuts" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" :title="shots[i].move === '고정' ? '카메라 고정' : undefined" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-sm border px-1 text-(length:--x-text-sm) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ flexGrow: w }" :class="[device === 'mo' ? 'h-11' : 'h-7', s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" data-act="cut" :data-val="i + 1">
+        <XMenuItem v-for="(w, i) in cuts" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" :title="shots[i].move === '고정' ? '카메라 고정' : undefined" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-sm border px-1 text-(length:--x-text-sm) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ flexGrow: w }" :class="[device === 'mo' ? 'h-11' : 'h-7', s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" data-act="cut" :data-val="i + 1">
           <span class="truncate">S#{{ String(i + 1).padStart(2, '0') }}</span><span v-if="device !== 'mo'" class="shrink-0">{{ (w * TOTAL / 100).toFixed(1) }}초</span><span v-if="shots[i].move === '고정'" aria-hidden="true" class="shrink-0">●</span>
-        </button>
+        </XMenuItem>
       </div>
     </div>
 
     <!-- 재생바 -->
     <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
       <div class="flex items-center gap-0.5" aria-label="재생 컨트롤">
-        <button type="button" aria-label="처음으로" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="seek" data-val="0"><SkipBack :size="14" /></button>
-        <button type="button" aria-label="이전 프레임" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="step" data-val="-2"><StepBack :size="14" /></button>
+        <XIconButton type="button" aria-label="처음으로" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="seek" data-val="0"><SkipBack :size="14" /></XIconButton>
+        <XIconButton type="button" aria-label="이전 프레임" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="step" data-val="-2"><StepBack :size="14" /></XIconButton>
         <XButton :aria-label="s.playing ? '일시정지' : '재생'" class="flex items-center justify-center" :class="device === 'mo' ? 'h-11 w-11' : 'h-7 w-9'" data-act="play"><Pause v-if="s.playing" :size="14" /><Play v-else :size="14" /></XButton>
-        <button type="button" aria-label="다음 프레임" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="step" data-val="2"><StepForward :size="14" /></button>
-        <button type="button" aria-label="끝으로" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="seek" data-val="100"><SkipForward :size="14" /></button>
+        <XIconButton type="button" aria-label="다음 프레임" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="step" data-val="2"><StepForward :size="14" /></XIconButton>
+        <XIconButton type="button" aria-label="끝으로" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="seek" data-val="100"><SkipForward :size="14" /></XIconButton>
       </div>
       <span class="whitespace-nowrap text-(length:--x-text-xs) tabular-nums text-(--x-text-3)" aria-label="재생 시간">{{ clock }}</span>
       <label class="flex items-center gap-1 text-(length:--x-text-xs) text-(--x-text-3)">파트
@@ -124,17 +124,17 @@ function onInput(e) {
 
     <!-- 샷 리스트 (컷 목록) -->
     <div v-if="s.shotListOpen" class="mt-1.5 max-h-44 overflow-y-auto rounded-md border border-(--x-border) bg-(--x-card-muted)/60 p-1" role="listbox" aria-label="샷 리스트">
-      <button v-for="(shot, i) in shots" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" class="flex w-full items-center gap-2 rounded-sm px-3 text-left text-(length:--x-text-sm) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[device === 'mo' ? 'h-11' : 'h-8', s.selectedCut === i + 1 ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="cut" :data-val="i + 1">
+      <XMenuItem v-for="(shot, i) in shots" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" class="flex w-full items-center gap-2 rounded-sm px-3 text-left text-(length:--x-text-sm) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[device === 'mo' ? 'h-11' : 'h-8', s.selectedCut === i + 1 ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="cut" :data-val="i + 1">
         <span class="shrink-0 font-bold">컷 {{ i + 1 }}</span>
         <span class="min-w-0 flex-1 truncate">카메라 {{ shot.cam }} · {{ shot.lens }} · {{ shot.move }}</span>
         <span class="shrink-0 text-(--x-text-3)">{{ (cuts[i] * TOTAL / 100).toFixed(1) }}초</span>
-      </button>
+      </XMenuItem>
     </div>
 
     <!-- 컷 행 + 트랙 -->
     <div class="relative mt-1.5">
       <div class="ml-14 flex gap-1" role="listbox" aria-label="컷 목록">
-        <button v-for="(w, i) in cuts" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" class="flex min-w-0 items-center justify-center truncate rounded-md border px-1 text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ width: `${w}%` }" :class="[device === 'mo' ? 'h-11' : 'h-8', s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" data-act="cut" :data-val="i + 1">컷 {{ i + 1 }}</button>
+        <XMenuItem v-for="(w, i) in cuts" :key="i" type="button" role="option" :aria-selected="s.selectedCut === i + 1" class="flex min-w-0 items-center justify-center truncate rounded-md border px-1 text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ width: `${w}%` }" :class="[device === 'mo' ? 'h-11' : 'h-8', s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)']" data-act="cut" :data-val="i + 1">컷 {{ i + 1 }}</XMenuItem>
       </div>
       <div v-if="s.detail" class="mt-1 flex flex-col gap-1 text-(length:--x-text-xs)">
         <div v-for="t in (s.dockTab === 'actor' ? tracks : s.dockTab === 'camera' ? cameraTracks : masterTracks)" :key="t.label" class="flex items-center gap-2">

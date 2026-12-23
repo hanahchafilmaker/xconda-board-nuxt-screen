@@ -64,11 +64,11 @@ function confirmPick() {
             <div v-for="slot in [{ id: 'outfit', label: '의상' }, { id: 'prop', label: '소품' }]" :key="slot.id">
               <p class="text-(length:--x-text-xs)">{{ slot.label }}</p>
               <div v-if="picks[slot.id]" class="relative mt-2 overflow-hidden rounded-(--x-radius-md) border border-(--x-border)" :title="`${picks[slot.id].name} · ${picks[slot.id].project}`">
-                <button type="button" class="block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :aria-label="`${slot.label} 바꾸기`" :data-pick="slot.id" @click="openPicker(slot.id)">
+                <XMenuItem type="button" class="block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :aria-label="`${slot.label} 바꾸기`" :data-pick="slot.id" @click="openPicker(slot.id)">
                   <img :src="picks[slot.id].thumb" :alt="picks[slot.id].name" class="block aspect-square w-full object-cover">
                   <span class="block truncate px-2 py-1 text-left text-(length:--x-text-xs) text-(--x-text)">{{ picks[slot.id].name }}</span>
-                </button>
-                <button type="button" :aria-label="`${slot.label} 빼기`" title="빼기" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-black)/60 text-(--x-white)" @click="picks[slot.id] = null"><X :size="13" /></button>
+                </XMenuItem>
+                <XIconButton type="button" :aria-label="`${slot.label} 빼기`" title="빼기" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-black)/60 text-(--x-white)" @click="picks[slot.id] = null"><X :size="13" /></XIconButton>
               </div>
               <XButton v-else variant="outline" class="mt-2 h-8 gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="프로젝트 에셋에서 골라요" :data-pick="slot.id" @click="openPicker(slot.id)"><Plus :size="14" />프로젝트에서</XButton>
             </div>
@@ -103,11 +103,11 @@ function confirmPick() {
           <XChip v-for="p in projects" :key="p" as="button" type="button" role="radio" :aria-checked="project === p" :active="project === p" class="px-2.5 py-1 text-(length:--x-text-xs)" @click="project = p">{{ p }}</XChip>
         </div>
         <div class="mt-3 grid max-h-[50vh] grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-4" role="listbox" :aria-label="pickerTitle">
-          <button v-for="a in items" :key="a.id" type="button" role="option" :aria-selected="draft === a.id" :title="`${a.name} · ${a.project}`" class="relative overflow-hidden rounded-(--x-radius-md) border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="draft === a.id ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border) hover:border-(--x-border-strong)'" data-pick-item @click="draft = a.id">
+          <XMenuItem v-for="a in items" :key="a.id" type="button" role="option" :aria-selected="draft === a.id" :title="`${a.name} · ${a.project}`" class="relative overflow-hidden rounded-(--x-radius-md) border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="draft === a.id ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border) hover:border-(--x-border-strong)'" data-pick-item @click="draft = a.id">
             <img :src="a.thumb" :alt="a.name" class="block aspect-square w-full object-cover" loading="lazy">
             <span class="block truncate px-2 py-1 text-(length:--x-text-xs) text-(--x-text)">{{ a.name }}</span>
             <span v-if="draft === a.id" class="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-(--x-on-brand)"><Check :size="12" /></span>
-          </button>
+          </XMenuItem>
         </div>
         <div class="mt-4 flex justify-end gap-2">
           <XButton variant="outline" class="h-9 px-4" @click="pickerFor = null">취소</XButton>

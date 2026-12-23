@@ -57,9 +57,9 @@ const pcHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
     <div class="min-w-0 flex-1">
       <XCard class="gap-0 py-0 overflow-hidden">
         <div class="relative">
-          <button type="button" aria-label="Division 0 영상 재생" class="block w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="pcPlayingCut = pcHeroCut"><img :src="hero0" alt="Division 0 장면" class="h-90 w-full object-cover" draggable="false" loading="eager" decoding="async"></button>
+          <XIconButton type="button" aria-label="Division 0 영상 재생" class="block w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="pcPlayingCut = pcHeroCut"><img :src="hero0" alt="Division 0 장면" class="h-90 w-full object-cover" draggable="false" loading="eager" decoding="async"></XIconButton>
           <span class="pointer-events-none absolute top-3 left-3 rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">방송급 웹드라마</span>
-          <button type="button" aria-label="Division 0 영상 재생" class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-(length:--x-text-xl) leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pcPlayingCut = pcHeroCut"><Play :size="22" /></button>
+          <XIconButton type="button" aria-label="Division 0 영상 재생" class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-(length:--x-text-xl) leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="pcPlayingCut = pcHeroCut"><Play :size="22" /></XIconButton>
         </div>
         <CardContent class="p-4">
           <div class="flex items-center gap-3">

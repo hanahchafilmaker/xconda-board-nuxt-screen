@@ -70,8 +70,8 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
             <img :src="p.thumb" :alt="`${p.name} 썸네일`" class="block h-32 w-full object-cover" loading="lazy">
             <div class="p-3">
               <div class="flex items-start justify-between gap-2">
-                <button type="button" data-act="open-project" :data-arg="p.id" :aria-label="`${p.name} 열기`" class="m-0 min-w-0 truncate bg-transparent p-0 text-left text-(length:--x-text-sm) font-bold text-(--x-text)">{{ p.name }}</button>
-                <button type="button" data-act="delete-project" :data-arg="p.id" :aria-label="`${p.name} 삭제`" title="프로젝트 삭제" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:text-(--x-error)"><Trash2 :size="14" /></button>
+                <XMenuItem type="button" data-act="open-project" :data-arg="p.id" :aria-label="`${p.name} 열기`" class="m-0 min-w-0 truncate bg-transparent p-0 text-left text-(length:--x-text-sm) font-bold text-(--x-text)">{{ p.name }}</XMenuItem>
+                <XIconButton type="button" data-act="delete-project" :data-arg="p.id" :aria-label="`${p.name} 삭제`" title="프로젝트 삭제" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:text-(--x-error)"><Trash2 :size="14" /></XIconButton>
               </div>
               <p class="m-0 mt-1 flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><XChip class="px-2 py-0.5">{{ p.genre }}</XChip>CUT {{ p.cuts }}개 · 수정 {{ p.updatedLabel }}</p>
             </div>
@@ -81,7 +81,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
     <XButton variant="outline" data-act="page-prev" :disabled="projectPage <= 1" aria-label="이전 페이지" class="flex h-9 w-9 items-center justify-center text-(length:--x-text-sm) disabled:opacity-40">‹</XButton>
     <XChip as="button" type="button" :selected="n === projectPage" v-for="n in pageNumbers" :key="n" data-act="page" :data-arg="n" :aria-current="n === projectPage ? 'page' : undefined" class="h-9 min-w-9 px-3 text-(length:--x-text-sm)" >{{ n }}</XChip>
     <span class="px-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ projectPage }} / {{ totalPages }}</span>
-    <button type="button" data-act="page-next" :disabled="projectPage >= totalPages" aria-label="다음 페이지" class="flex h-9 w-9 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40">›</button>
+    <XTextButton type="button" data-act="page-next" :disabled="projectPage >= totalPages" aria-label="다음 페이지" class="flex h-9 w-9 items-center justify-center rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-(length:--x-text-sm) text-(--x-text) disabled:opacity-40">›</XTextButton>
   </nav>
        </div>
       </div>
@@ -138,7 +138,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <div class="mt-3">
                 <div class="flex items-center justify-between gap-2"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">캐스트 + 배경</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">{{ refChips.length }}개 참조</span></div>
                 <div class="mt-2 flex gap-2 overflow-x-auto pb-1" role="list" aria-label="캐스트와 배경 참조" title="끌어서 순서 바꾸기 · 프롬프트에서는 @Image1부터 이 순서로 불러요">
-                  <button v-for="(chip, i) in refChips" :key="chip.id" v-bind="refReorder.bind(chip, i)" type="button" data-act="ref-open" :data-arg="i" style="--ref-radius:12px" :aria-label="`${chip.text}, @Image${i + 1}, 전체 ${refChips.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="w-37 shrink-0 overflow-hidden rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-left transition hover:border-(--x-border-strong) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
+                  <XMenuItem v-for="(chip, i) in refChips" :key="chip.id" v-bind="refReorder.bind(chip, i)" type="button" data-act="ref-open" :data-arg="i" style="--ref-radius:12px" :aria-label="`${chip.text}, @Image${i + 1}, 전체 ${refChips.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="w-37 shrink-0 overflow-hidden rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card-muted) text-left transition hover:border-(--x-border-strong) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">
                     <span class="relative block">
                       <img :src="chip.img" :alt="chip.text" class="block aspect-[16/10] w-full object-cover" loading="lazy">
                       <span class="absolute left-1.5 top-1.5 rounded-full bg-(--x-brand) px-2 py-0.5 text-(length:--x-text-xs) font-bold leading-none text-(--x-on-brand)">@Image{{ i + 1 }}</span>
@@ -148,7 +148,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                       <span class="min-w-0 truncate text-(length:--x-text-sm) font-semibold text-(--x-text)">{{ chip.label }}</span>
                       <span class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">{{ chip.type }}</span>
                     </span>
-                  </button>
+                  </XMenuItem>
                 </div>
                 <span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span>
               </div>
@@ -214,10 +214,10 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               </div>
               <div class="mt-3 flex flex-wrap items-center gap-2" aria-label="컷 버전">
                 <span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">버전</span>
-                <button v-for="v in selectedCut.versions" :key="v.id" type="button" data-act="version-select" :data-arg="v.id" :aria-pressed="v.id === selectedCut.currentVersionId" class="relative overflow-hidden rounded-(--x-radius-sm) border text-left" :class="v.id === selectedCut.currentVersionId ? 'border-(--x-brand) ring-2 ring-(--x-brand)/40' : 'border-(--x-border)'">
+                <XMenuItem v-for="v in selectedCut.versions" :key="v.id" type="button" data-act="version-select" :data-arg="v.id" :aria-pressed="v.id === selectedCut.currentVersionId" class="relative overflow-hidden rounded-(--x-radius-sm) border text-left" :class="v.id === selectedCut.currentVersionId ? 'border-(--x-brand) ring-2 ring-(--x-brand)/40' : 'border-(--x-border)'">
                   <img :src="v.img" :alt="`CUT ${selectedIndex + 1} ${v.label}`" class="block aspect-[18/11] h-11 w-18 object-cover" loading="lazy">
                   <span class="absolute bottom-0 left-0 bg-(--x-black)/60 px-1.5 py-px text-(length:--x-text-xs) font-bold text-(--x-white)">{{ v.label }}<template v-if="v.id === selectedCut.currentVersionId"> · 현재</template></span>
-                </button>
+                </XMenuItem>
               </div>
               <div class="mt-3 flex flex-wrap items-center gap-2" aria-label="컷 참조">
                 <span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">참조</span>
@@ -246,7 +246,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <div class="flex flex-wrap items-center gap-2">
                 <XButton variant="outline" data-act="prompt-fix" :class="btn"><Sparkles :size="13" />프롬프트 자동 보정</XButton>
                 <XButton variant="outline" data-act="flex-check" :aria-pressed="checkOpen" title="프롬프트·시간·공간을 검사해요" :class="btn"><ScanSearch :size="13" aria-hidden="true" />검사</XButton>
-                <button type="button" data-act="continuity" :aria-pressed="continuity" class="flex items-center gap-2 text-(length:--x-text-sm) text-(--x-text-soft)"><span class="flex h-5 w-9 items-center rounded-full px-0.5 transition-colors" :class="continuity ? 'bg-(--x-brand)' : 'bg-(--x-border)'"><span class="h-4 w-4 rounded-full transition-transform" :class="continuity ? 'translate-x-4 bg-(--x-on-brand)' : 'translate-x-0 bg-(--x-text)'" /></span>연속성 참조</button>
+                <XTextButton type="button" data-act="continuity" :aria-pressed="continuity" class="flex items-center gap-2 text-(length:--x-text-sm) text-(--x-text-soft)"><span class="flex h-5 w-9 items-center rounded-full px-0.5 transition-colors" :class="continuity ? 'bg-(--x-brand)' : 'bg-(--x-border)'"><span class="h-4 w-4 rounded-full transition-transform" :class="continuity ? 'translate-x-4 bg-(--x-on-brand)' : 'translate-x-0 bg-(--x-text)'" /></span>연속성 참조</XTextButton>
                 <span class="text-(length:--x-text-xs) text-(--x-text-3)">장면 패키지 총 {{ scenePackage.totalSec }}초 · 컷 {{ scenePackage.items.length }}개<span v-if="projectLink"> · 프로젝트 연결됨</span></span>
                 <div class="flex-1" />
                 <EditCommandBar @command="onVoiceCommand" />

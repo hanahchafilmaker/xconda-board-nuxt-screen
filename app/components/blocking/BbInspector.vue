@@ -43,7 +43,7 @@ function onClick(e) {
         <span class="rounded-full border border-(--x-brand)/50 bg-(--x-brand)/10 px-2 py-0.5 font-bold text-(--x-brand)">{{ s.selected.type }}</span>
         <p class="m-0 mt-1.5 truncate text-(length:--x-text-sm) font-bold text-(--x-text)">{{ s.selected.name }}</p>
       </div>
-      <button type="button" aria-label="인스펙터 닫기" class="flex shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11 w-11' : 'h-7 w-7'" data-act="close"><X :size="14" /></button>
+      <XIconButton type="button" aria-label="인스펙터 닫기" class="flex shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11 w-11' : 'h-7 w-7'" data-act="close"><X :size="14" /></XIconButton>
     </div>
 
     <!-- 인물 -->

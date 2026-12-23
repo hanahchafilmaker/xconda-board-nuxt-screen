@@ -82,7 +82,7 @@ function onKeydown(e: KeyboardEvent) {
         transform: `translateX(${activeIndex * 100}%)`,
       }"
     />
-    <button
+    <XMenuItem
       v-for="opt in options"
       :key="opt.value"
       type="button"
@@ -103,7 +103,7 @@ function onKeydown(e: KeyboardEvent) {
     >
       <component :is="opt.icon" v-if="opt.icon" :size="20" />
       <span class="max-w-full truncate">{{ opt.label }}</span>
-    </button>
+    </XMenuItem>
   </div>
 
   <!-- 칩 라디오 그룹 -->

@@ -76,7 +76,7 @@ const statusTone = (v: string | number) => {
       <nav class="admin-nav" aria-label="관리 메뉴">
         <div v-for="group in ADMIN_GROUPS" :key="group.label" class="admin-nav-group">
           <p class="x-label admin-nav-label">{{ group.label }}</p>
-          <button
+          <XTextButton
             v-for="item in group.items" :key="item.id" type="button"
             class="admin-nav-item" :class="{ 'is-on': item.id === active }"
             :aria-current="item.id === active ? 'page' : undefined"
@@ -84,7 +84,7 @@ const statusTone = (v: string | number) => {
           >
             <component :is="ICONS[item.icon]" :size="16" aria-hidden="true" />
             <span>{{ item.label }}</span>
-          </button>
+          </XTextButton>
         </div>
       </nav>
 
@@ -226,10 +226,10 @@ const statusTone = (v: string | number) => {
           </section>
           <XCard class="p-5 admin-form">
             <h2 class="x-h2 m-0">팝업 내용</h2>
-            <button type="button" class="admin-drop">
+            <XTextButton type="button" class="admin-drop">
               <Upload :size="20" aria-hidden="true" />
               <span class="x-body-sm">이미지나 동영상을 끌어 놓거나 눌러서 고르세요</span>
-            </button>
+            </XTextButton>
             <label class="admin-field"><span class="x-label">다시 보지 않기 일수 (N일) *</span><XInput v-model="popupDays" inputmode="numeric" /></label>
             <label class="admin-field"><span class="x-label">클릭 링크 (선택)</span><XInput v-model="popupLink" placeholder="https://" /></label>
             <div class="admin-switch"><XToggle v-model="popupOn" label="팝업 활성화" /><span class="x-body-sm">활성화</span></div>

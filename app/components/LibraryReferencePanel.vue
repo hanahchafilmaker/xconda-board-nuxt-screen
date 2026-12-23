@@ -163,9 +163,9 @@ const reorder = useReferenceReorder({
         :class="limit > 0 && i >= limit ? 'opacity-40 grayscale' : ''"
       >
         <div class="relative aspect-video overflow-hidden bg-(--x-elevated)">
-          <button type="button" data-ref-nodrag :aria-label="`${asset.name} 크게 보기`" class="block h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="lightboxIndex = i">
+          <XHitArea type="button" data-ref-nodrag :aria-label="`${asset.name} 크게 보기`" class="block h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="lightboxIndex = i">
             <img :src="asset.thumb" :alt="asset.name" class="h-full w-full object-cover">
-          </button>
+          </XHitArea>
           <span v-if="asset.kind === 'video'" class="absolute inset-0 flex items-center justify-center text-white"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/55"><Play :size="13" /></span></span>
           <span class="absolute bottom-1 left-1 rounded-sm bg-black/70 px-1 py-px text-(length:--x-text-xs) font-semibold text-white">역할 · {{ asset.type }}</span>
           <span class="absolute left-1 top-1 rounded-sm bg-(--x-brand) px-1 py-px text-(length:--x-text-xs) font-bold text-black">{{ slotTags[i] }}</span>
@@ -174,7 +174,7 @@ const reorder = useReferenceReorder({
         <div class="p-1.5">
           <p class="truncate text-(length:--x-text-xs) font-semibold text-(--x-text)" :title="asset.name">{{ asset.name }}</p>
         </div>
-        <button type="button" data-ref-nodrag :aria-label="`${asset.name} 빼기`" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="removeSlot(asset.id)"><X :size="12" /></button>
+        <XIconButton type="button" data-ref-nodrag :aria-label="`${asset.name} 빼기`" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/85 text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="removeSlot(asset.id)"><X :size="12" /></XIconButton>
       </div>
     </div>
     <div v-if="!external && (slots.length || undoStack.length)" class="mb-2 flex items-center gap-2">
@@ -191,14 +191,14 @@ const reorder = useReferenceReorder({
     </div>
     <div class="rounded-xl border-[1.5px] border-dashed border-(--x-border-strong) bg-white/[0.02] p-3 text-center">
       <p class="mb-2 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">참조 이미지를 여기에 넣어요 · 복사한 이미지는 Ctrl+V로 붙여넣기</p>
-      <button
+      <XMenuItem
         type="button"
         class="service-ref-import-btn flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border-[1.5px] border-(--x-brand) bg-(--x-brand)/10 px-4 text-(length:--x-text-sm) font-bold text-(--x-brand) transition hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
         :class="compact ? 'w-full justify-center' : ''"
         @click="openPicker"
       >
         <FolderOpen :size="16" />라이브러리에서 가져오기
-      </button>
+      </XMenuItem>
       <XButton variant="outline"
         class="mt-2 flex h-11 items-center gap-2 whitespace-nowrap px-4 text-(length:--x-text-sm)"
         :class="compact ? 'w-full justify-center' : ''"
@@ -227,7 +227,7 @@ const reorder = useReferenceReorder({
             <div v-for="n in 8" :key="n" class="picker-skeleton-card"><div class="picker-skeleton-thumb" /><div class="picker-skeleton-line" /></div>
           </div>
           <div v-else-if="pickerItems.length" class="grid grid-cols-2 items-start gap-2.5 [grid-auto-rows:max-content] sm:grid-cols-3">
-            <button
+            <XMenuItem
               v-for="item in pickerItems" :key="item.id" type="button" :aria-pressed="picked.has(item.id)"
               class="overflow-hidden rounded-xl border bg-(--x-card-muted) text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
               :class="picked.has(item.id) ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border) hover:border-(--x-border-strong)'"
@@ -242,7 +242,7 @@ const reorder = useReferenceReorder({
                 <span class="block truncate text-(length:--x-text-xs) font-semibold text-(--x-text)">{{ item.name }}</span>
                 <span class="mt-0.5 block truncate text-(length:--x-text-xs) text-(--x-text-3)">{{ item.project }}</span>
               </span>
-            </button>
+            </XMenuItem>
           </div>
           <p v-else class="py-14 text-center text-(length:--x-text-sm) text-(--x-text-3)">검색 결과가 없어요</p>
         </div>

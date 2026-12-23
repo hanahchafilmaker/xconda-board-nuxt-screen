@@ -62,7 +62,7 @@ function onClick(e) {
           <h2 class="m-0 text-(length:--x-text-xl) font-bold text-(--x-text)">📤 내보내기</h2>
           <p class="m-0 mt-1 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">{{ s.projectName }} · 컷 {{ s.selectedCut }} · 카메라 {{ s.camera }} {{ s.lens }} · {{ s.move }}</p>
         </div>
-        <button type="button" :class="[btnGhost, btn]" class="flex items-center gap-1" data-act="back"><ArrowLeft :size="13" />워크벤치로 돌아가기</button>
+        <XTextButton type="button" :class="[btnGhost, btn]" class="flex items-center gap-1" data-act="back"><ArrowLeft :size="13" />워크벤치로 돌아가기</XTextButton>
       </div>
 
       <div class="mt-4 grid gap-3" :class="device === 'mo' ? 'grid-cols-1' : 'grid-cols-2'">
@@ -71,14 +71,14 @@ function onClick(e) {
           <h3 class="m-0 text-(length:--x-text-base) font-bold text-(--x-text)">🎬 영문 프롬프트 <span class="rounded-full border border-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-(--x-brand)">핵심 1</span></h3>
           <p class="m-0 mt-2 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">복사할 소스 구성</p>
           <div class="mt-1.5 flex flex-wrap gap-2" role="radiogroup" aria-label="소스 구성">
-            <button v-for="c in [{ v: 'T0', label: 'T0 · 텍스트만' }, { v: 'F1', label: 'F1 · 첫·끝 프레임' }, { v: 'V1', label: 'V1 · 프리비즈 영상' }, { v: 'R1', label: 'R1 · 인물·공간 레퍼런스' }, { v: 'ALL', label: 'ALL · 전체 소스' }]" :key="c.v" type="button" role="radio" :aria-checked="sourceConfig === c.v" :class="[btn, sourceConfig === c.v ? 'border border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : btnGhost]" class="rounded-full" data-act="source-config" :data-val="c.v">{{ c.label }}</button>
+            <XMenuItem v-for="c in [{ v: 'T0', label: 'T0 · 텍스트만' }, { v: 'F1', label: 'F1 · 첫·끝 프레임' }, { v: 'V1', label: 'V1 · 프리비즈 영상' }, { v: 'R1', label: 'R1 · 인물·공간 레퍼런스' }, { v: 'ALL', label: 'ALL · 전체 소스' }]" :key="c.v" type="button" role="radio" :aria-checked="sourceConfig === c.v" :class="[btn, sourceConfig === c.v ? 'border border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : btnGhost]" class="rounded-full" data-act="source-config" :data-val="c.v">{{ c.label }}</XMenuItem>
           </div>
           <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">AI 제작 처음 <strong class="text-(--x-brand)">✦100</strong> · 재생성 <strong class="text-(--x-brand)">✦50</strong> · 손편집 무료 · 좌표 없이 자연어로 바꿔요</p>
           <label class="mt-3 block text-(length:--x-text-xs) font-semibold text-(--x-text-3)" for="bb-export-prompt">English · 영상 도구 입력용</label>
           <textarea id="bb-export-prompt" v-model="promptResult" rows="3" class="mt-1.5 w-full resize-y rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)" placeholder="변환 실행을 누르면 영문 프롬프트가 여기에 나와요" />
           <div class="mt-3 flex flex-wrap gap-2">
-            <button type="button" :class="[btnBrand, btn]" data-act="convert">변환 실행</button>
-            <button type="button" :class="[btnGhost, btn]" data-act="copy-prompt">결과 복사</button>
+            <XTextButton type="button" :class="[btnBrand, btn]" data-act="convert">변환 실행</XTextButton>
+            <XTextButton type="button" :class="[btnGhost, btn]" data-act="copy-prompt">결과 복사</XTextButton>
           </div>
         </section>
 
@@ -92,8 +92,8 @@ function onClick(e) {
             <li>광원 {{ s.sunDir }} · {{ s.sunTime }} · 180° 축선 정상</li>
           </ul>
           <div class="mt-3 flex flex-wrap gap-2">
-            <button type="button" :class="[btnBrand, btn]" data-act="note">연출 노트 만들기</button>
-            <button type="button" :class="[btnGhost, btn]" data-act="copy-note">복사</button>
+            <XTextButton type="button" :class="[btnBrand, btn]" data-act="note">연출 노트 만들기</XTextButton>
+            <XTextButton type="button" :class="[btnGhost, btn]" data-act="copy-note">복사</XTextButton>
           </div>
         </section>
 
@@ -106,7 +106,7 @@ function onClick(e) {
             <span class="flex items-center gap-2">인물 표현: <strong>{{ s.actorStyle === 'block' ? '블록프리비즈 (사람 → 블록 대역)' : '마네킹' }}</strong><span class="text-(--x-text-3)">(무대 상단에서 선택)</span></span>
           </div>
           <div class="mt-3 flex flex-wrap gap-2">
-            <button type="button" :class="[btnBrand, btn]" data-act="mp4">🎥 무빙 영상 (MP4) 내보내기</button>
+            <XTextButton type="button" :class="[btnBrand, btn]" data-act="mp4">🎥 무빙 영상 (MP4) 내보내기</XTextButton>
           </div>
         </section>
 
@@ -117,7 +117,7 @@ function onClick(e) {
             <label v-for="item in zipItems" :key="item.label" class="flex items-center gap-2"><input v-model="item.on" type="checkbox" class="h-4 w-4 accent-(--x-brand)">{{ item.label }}</label>
           </div>
           <div class="mt-3 flex flex-wrap gap-2">
-            <button type="button" :class="[btnBrand, btn]" data-act="zip">⚡ ZIP 한 번에 내려받기</button>
+            <XTextButton type="button" :class="[btnBrand, btn]" data-act="zip">⚡ ZIP 한 번에 내려받기</XTextButton>
           </div>
         </section>
 
@@ -126,7 +126,7 @@ function onClick(e) {
           <h3 class="m-0 text-(length:--x-text-base) font-bold text-(--x-text)">🖼 이미지 PNG</h3>
           <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">도면·첫 프레임·끝 프레임을 이미지로 저장해요</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <button v-for="p in ['도면 탑뷰', '첫 프레임', '끝 프레임', '무대 레이아웃', '콘택트 시트']" :key="p" type="button" :class="[btnGhost, btn]" class="rounded-full" data-act="png" :data-val="p">{{ p }}</button>
+            <XTextButton v-for="p in ['도면 탑뷰', '첫 프레임', '끝 프레임', '무대 레이아웃', '콘택트 시트']" :key="p" type="button" :class="[btnGhost, btn]" class="rounded-full" data-act="png" :data-val="p">{{ p }}</XTextButton>
           </div>
         </section>
 
@@ -135,7 +135,7 @@ function onClick(e) {
           <h3 class="m-0 text-(length:--x-text-base) font-bold text-(--x-text)">📖 샷북</h3>
           <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">컷별 도면·카메라·대사를 한 문서로 묶어요</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <button type="button" :class="[btnGhost, btn]" data-act="shotbook">샷북 만들기</button>
+            <XTextButton type="button" :class="[btnGhost, btn]" data-act="shotbook">샷북 만들기</XTextButton>
           </div>
           <h3 class="m-0 mt-5 text-(length:--x-text-base) font-bold text-(--x-text)">🎬 Flex Board로 보내기</h3>
           <div class="mt-3 flex flex-wrap gap-2">

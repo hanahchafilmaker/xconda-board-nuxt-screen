@@ -86,10 +86,10 @@ function onChange(e) {
 <template>
   <div class="flex flex-col text-(length:--x-text-xs)" @click="onClick" @change="onChange">
     <section v-for="sec in sections" :key="sec.key" class="border-b border-(--x-border)">
-      <button type="button" class="flex w-full items-center gap-2 px-3 text-(length:--x-text-sm) font-bold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-9'" :aria-expanded="s.openSec[sec.key]" data-act="sec" :data-val="sec.key">
+      <XMenuItem type="button" class="flex w-full items-center gap-2 px-3 text-(length:--x-text-sm) font-bold text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-9'" :aria-expanded="s.openSec[sec.key]" data-act="sec" :data-val="sec.key">
         <component :is="sec.icon" :size="14" class="text-(--x-brand)" />{{ sec.title }}
         <ChevronDown :size="14" class="ml-auto text-(--x-text-3) transition-transform" :class="s.openSec[sec.key] ? '' : '-rotate-90'" />
-      </button>
+      </XMenuItem>
 
       <!-- ✦ 촬영 -->
       <div v-if="sec.key === 'shoot' && s.openSec.shoot" class="px-3 pb-3">
@@ -97,8 +97,8 @@ function onChange(e) {
         <template v-if="s.shootTab === 'camera'">
           <p :class="lab" class="mt-2.5">카메라 슬롯</p>
           <div class="mt-1.5 grid grid-cols-4 gap-1" role="radiogroup" aria-label="카메라 선택">
-            <button v-for="n in s.cameras" :key="n" type="button" role="radio" :aria-checked="s.camera === n" class="flex items-center justify-center" :class="[chip, ctl, s.camera === n ? chipOn : chipOff]" data-act="camera" :data-val="n">{{ n }}</button>
-            <button type="button" aria-label="카메라 추가" title="카메라 추가" class="flex items-center justify-center border-dashed" :class="[chip, ctl, chipOff]" data-act="camera-add"><Plus :size="13" /></button>
+            <XMenuItem v-for="n in s.cameras" :key="n" type="button" role="radio" :aria-checked="s.camera === n" class="flex items-center justify-center" :class="[chip, ctl, s.camera === n ? chipOn : chipOff]" data-act="camera" :data-val="n">{{ n }}</XMenuItem>
+            <XIconButton type="button" aria-label="카메라 추가" title="카메라 추가" class="flex items-center justify-center border-dashed" :class="[chip, ctl, chipOff]" data-act="camera-add"><Plus :size="13" /></XIconButton>
           </div>
           <p class="m-0 mt-2 leading-snug text-(--x-text-3)">카메라 {{ s.camera }} 선택됨 · 무대에서 끌어 위치를 옮겨요</p>
         </template>
@@ -111,11 +111,11 @@ function onChange(e) {
           </div>
           <p :class="lab" class="mt-2.5">컷 무빙</p>
           <div class="mt-1.5 flex flex-wrap gap-1" role="radiogroup" aria-label="컷 무빙">
-            <button v-for="m in moves" :key="m" type="button" role="radio" :aria-checked="s.move === m" :class="[chip, ctl, s.move === m ? chipOn : chipOff]" data-act="move" :data-val="m">{{ m }}</button>
+            <XMenuItem v-for="m in moves" :key="m" type="button" role="radio" :aria-checked="s.move === m" :class="[chip, ctl, s.move === m ? chipOn : chipOff]" data-act="move" :data-val="m">{{ m }}</XMenuItem>
           </div>
           <p :class="lab" class="mt-2.5">무빙 속도</p>
           <div class="mt-1.5 flex flex-wrap gap-1" role="radiogroup" aria-label="무빙 속도">
-            <button v-for="sp in speeds" :key="sp" type="button" role="radio" :aria-checked="s.speed === sp" :class="[chip, ctl, s.speed === sp ? chipOn : chipOff]" data-act="speed" :data-val="sp">{{ sp }}</button>
+            <XMenuItem v-for="sp in speeds" :key="sp" type="button" role="radio" :aria-checked="s.speed === sp" :class="[chip, ctl, s.speed === sp ? chipOn : chipOff]" data-act="speed" :data-val="sp">{{ sp }}</XMenuItem>
           </div>
         </template>
       </div>
@@ -147,7 +147,7 @@ function onChange(e) {
           <label class="flex items-center gap-2"><input v-model="s.checkAxis" type="checkbox" class="h-4 w-4 accent-(--x-brand)">180° 축선 검사</label>
           <label class="flex items-center gap-2"><input v-model="s.checkSight" type="checkbox" class="h-4 w-4 accent-(--x-brand)">시야 차단 검사</label>
         </div>
-        <button type="button" class="mt-2.5 w-full rounded-md border border-(--x-brand)/60 bg-(--x-brand)/10 font-bold text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-8'" data-act="run-check">검사 실행</button>
+        <XMenuItem type="button" class="mt-2.5 w-full rounded-md border border-(--x-brand)/60 bg-(--x-brand)/10 font-bold text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-8'" data-act="run-check">검사 실행</XMenuItem>
         <ul v-if="s.checked" class="m-0 mt-2.5 flex list-none flex-col gap-2 p-0" aria-label="검사 결과">
           <li v-for="r in results" :key="r.label" class="flex gap-2">
             <Check v-if="r.ok" :size="14" class="mt-0.5 shrink-0 text-(--x-success)" />
@@ -164,9 +164,9 @@ function onChange(e) {
         <div v-if="s.listTab === 'objects'" class="mt-2">
           <template v-for="g in tree" :key="g.group">
             <p class="m-0 mt-2 font-bold text-(--x-text-3) first:mt-0">{{ g.group }}</p>
-            <button v-for="item in g.items" :key="item.name" type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.selected.name === item.name ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="select" :data-val="`${item.type}:${item.name}`">
+            <XMenuItem v-for="item in g.items" :key="item.name" type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.selected.name === item.name ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="select" :data-val="`${item.type}:${item.name}`">
               <span aria-hidden="true" class="text-(--x-text-3)">└</span>{{ item.name }}
-            </button>
+            </XMenuItem>
           </template>
         </div>
         <ul v-else-if="s.listTab === 'verify'" class="m-0 mt-2 flex list-none flex-col gap-2 p-0" aria-label="검증 결과">

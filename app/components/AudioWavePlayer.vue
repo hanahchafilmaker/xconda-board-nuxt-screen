@@ -57,7 +57,7 @@ function toggle() {
 
 <template>
   <div class="flex items-center gap-3">
-    <button
+    <XIconButton
       type="button"
       :aria-label="playing ? '일시정지' : '재생'"
       class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-(--x-brand) text-black hover:bg-(--x-brand)/90"
@@ -65,7 +65,7 @@ function toggle() {
     >
       <Pause v-if="playing" :size="19" fill="currentColor" />
       <Play v-else :size="19" fill="currentColor" class="ml-0.5" />
-    </button>
+    </XIconButton>
     <div ref="container" class="min-w-0 flex-1 cursor-pointer" />
     <span class="shrink-0 text-(length:--x-text-xs) tabular-nums text-(--x-text-2)">{{ timeLabel }}</span>
   </div>

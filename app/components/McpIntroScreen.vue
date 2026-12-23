@@ -94,9 +94,9 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
           <ClaudeLogo :size="16" /><span>Claude 설정 바로가기</span><ExternalLink :size="14" aria-hidden="true" />
         </a>
         <span class="dot-sep" aria-hidden="true">·</span>
-        <button type="button" class="text-link" @click="scrollToConnect">
+        <XTextButton type="button" class="text-link" @click="scrollToConnect">
           <span>3단계 연결 방법</span><ArrowDown :size="14" aria-hidden="true" />
-        </button>
+        </XTextButton>
       </div>
       <video
         ref="heroVideoEl" class="hero-video" :poster="heroPoster"

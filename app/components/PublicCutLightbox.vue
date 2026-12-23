@@ -143,9 +143,9 @@ onBeforeUnmount(() => {
             <p class="m-0 mt-5 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">레퍼런스</p>
             <div class="mt-2 flex flex-wrap gap-2">
               <figure v-for="r in refs" :key="r.label" class="m-0 w-30">
-                <button type="button" class="block w-full cursor-zoom-in rounded-lg p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :aria-label="`${r.label} 레퍼런스 크게 보기`" @click="zoomRef = r">
+                <XIconButton type="button" class="block w-full cursor-zoom-in rounded-lg p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :aria-label="`${r.label} 레퍼런스 크게 보기`" @click="zoomRef = r">
                   <img :src="r.img" :alt="`${r.label} ${r.role} 레퍼런스`" class="aspect-video w-full rounded-lg border border-(--x-border) object-cover transition hover:border-(--x-brand)">
-                </button>
+                </XIconButton>
                 <figcaption class="mt-1 text-(length:--x-text-xs) text-(--x-text-2)"><strong class="text-(--x-text)">{{ r.label }}</strong> · 역할 {{ r.role }}</figcaption>
               </figure>
             </div>

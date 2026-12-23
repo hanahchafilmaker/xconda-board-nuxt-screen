@@ -30,7 +30,7 @@ function pick(hit: (typeof entries)[number]) {
   <div class="service-studio-search">
     <input v-model="q" type="search" :placeholder="ctx.t('도구 찾기')" :aria-label="ctx.t('도구 찾기')" @click.stop>
     <div class="service-studio-search-results" :hidden="!hits.length">
-      <button
+      <XTextButton
         v-for="hit in hits"
         :key="`${hit.def.id}-${hit.mode.id}`"
         type="button"
@@ -38,7 +38,7 @@ function pick(hit: (typeof entries)[number]) {
         @click.prevent.stop="pick(hit)"
       >
         <strong>{{ studioModeLabel(hit.mode, ctx.lang.value) }}</strong><span>{{ ctx.t(hit.def.head) }} · {{ studioScreenLabel(hit.def, ctx.lang.value) }}</span>
-      </button>
+      </XTextButton>
     </div>
   </div>
 </template>
