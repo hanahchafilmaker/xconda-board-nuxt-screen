@@ -80,7 +80,7 @@ function start() {
   min-height: 44px; max-height: none;
   padding: var(--x-space-24, 24px) var(--x-space-20, 20px) var(--x-space-48, 48px);
   border: 0; background:
-    radial-gradient(120% 140% at 50% 0%, rgba(253, 203, 29, 0.14), transparent 55%),
+    radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--x-brand) 14%, transparent), transparent 55%),
     var(--x-panel);
   color: var(--x-text);
   cursor: pointer; text-align: center;
@@ -90,7 +90,7 @@ function start() {
   display: grid; place-items: center;
   width: 64px; height: 64px; border-radius: 50%;
   background: var(--x-brand); color: var(--x-on-brand);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--x-black) 45%, transparent);
 }
 .guide-video-text { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
 .guide-video-title {
@@ -102,11 +102,11 @@ function start() {
   position: absolute; left: 0; right: 0; bottom: 0;
   display: flex; align-items: center; gap: 12px;
   min-height: 44px; padding: 0 16px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  background: linear-gradient(transparent, color-mix(in srgb, var(--x-black) 55%, transparent));
 }
 .guide-video-track {
   position: relative; flex: 1; height: 4px; border-radius: var(--x-radius-pill);
-  background: rgba(255, 255, 255, 0.28);
+  background: color-mix(in srgb, var(--x-white) 28%, transparent);
 }
 .guide-video-fill {
   position: absolute; left: 0; top: 0; bottom: 0; width: 0;

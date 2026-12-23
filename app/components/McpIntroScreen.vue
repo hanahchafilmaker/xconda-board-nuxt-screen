@@ -180,7 +180,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
 .section { padding-top: var(--x-space-96); }
 .dev-mo .section { padding-top: 48px; }
 /* 크기·굵기는 공통 .x-display (위계 통일 2026-12-20) — 여기서는 간격·정렬만 */
-h2 { font-size: 34px; font-weight: 900; letter-spacing: -0.015em; margin: 10px 0 0; }
+h2 { font-size: var(--x-text-h2-lg); font-weight: 900; letter-spacing: -0.015em; margin: 10px 0 0; }
 .dev-mo h2 { font-size: var(--x-text-2xl); }
 h3 { margin: 0; }
 /* 피그마 1:2 — 구간 라벨은 노란 대시 + 회색 작은 글자 */

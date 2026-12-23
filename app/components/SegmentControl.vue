@@ -74,7 +74,7 @@ function onKeydown(e: KeyboardEvent) {
   >
     <span
       aria-hidden="true"
-      class="absolute bottom-[3px] top-[3px] rounded-(--x-radius-md) transition-transform duration-200 ease-out"
+      class="absolute bottom-0.75 top-0.75 rounded-(--x-radius-md) transition-transform duration-200 ease-out"
       :class="tone === 'yellow' ? 'border border-(--x-brand) bg-(--x-brand)/10' : 'bg-(--x-border)'"
       :style="{
         left: '3px',

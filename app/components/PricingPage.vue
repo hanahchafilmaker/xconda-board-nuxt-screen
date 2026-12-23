@@ -135,7 +135,7 @@ const href = computed(() => {
 .pp-span { grid-column: 1 / -1; margin: 0; }
 .pp-card { display: flex; flex-direction: column; gap: 12px; border-radius: 16px; padding: 20px; }
 .pp-name { font-size: var(--x-text-xl); font-weight: 700; letter-spacing: -0.2px; color: var(--x-text-strong); }
-.pp-price { font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -0.8px; color: var(--x-text-strong); }
+.pp-price { font-size: var(--x-text-h1); font-weight: 800; line-height: 1; letter-spacing: -0.8px; color: var(--x-text-strong); }
 .pp-credits { font-size: var(--x-text-sm); font-weight: 600; color: var(--x-text); }
 .pp-rate { display: flex; justify-content: space-between; gap: 8px; font-size: var(--x-text-xs); line-height: 1.6; }
 .pp-rate strong { font-weight: 600; }

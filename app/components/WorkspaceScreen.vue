@@ -1120,7 +1120,7 @@ watch(previewRole, (value) => {
 
 /* 관리 대시보드 */
 .ws-kpi {
-  margin: 6px 0 2px; font-size: 26px; font-weight: 800; line-height: 1.2;
+  margin: 6px 0 2px; font-size: var(--x-text-h1-sm); font-weight: 800; line-height: 1.2;
   color: var(--x-text); font-variant-numeric: tabular-nums;
 }
 .ws-kpi-unit { margin-left: 4px; font-size: var(--x-text-sm); font-weight: 500; color: var(--x-text-3); }
@@ -1257,7 +1257,7 @@ watch(previewRole, (value) => {
   border-radius: var(--x-radius-pill);
   border: 2px solid var(--x-brand);
   background: var(--x-bg);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--x-black) 50%, transparent);
 }
 .ws-range::-moz-range-track { height: 8px; border-radius: var(--x-radius-pill); background: var(--x-border); }
 .ws-range::-moz-range-progress { height: 8px; border-radius: var(--x-radius-pill); background: var(--x-brand); }

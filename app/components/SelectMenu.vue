@@ -107,7 +107,7 @@ function onSearchKeydown(e: KeyboardEvent) {
         :align="align"
         :side-offset="6"
         :collision-padding="12"
-        class="select-menu-content z-[85] max-h-[min(340px,70dvh)] min-w-45 max-w-[min(340px,calc(100vw-24px))] overflow-y-auto overflow-x-hidden rounded-(--x-radius-lg) border border-(--x-border-strong) bg-(--x-elevated) p-1.5 text-(--x-text) shadow-[0_20px_56px_rgba(0,0,0,0.62)] outline-none"
+        class="select-menu-content z-[85] max-h-[min(340px,70dvh)] min-w-45 max-w-[min(340px,calc(100vw-24px))] overflow-y-auto overflow-x-hidden rounded-(--x-radius-lg) border border-(--x-border-strong) bg-(--x-elevated) p-1.5 text-(--x-text) shadow-[0_20px_56px_color-mix(in_srgb,var(--x-black)_62%,transparent)] outline-none"
         :class="contentClass"
         @open-auto-focus="searchable && $event.preventDefault()"
       >
@@ -182,6 +182,6 @@ button[aria-haspopup='menu']:focus-visible {
   box-shadow: 0 0 0 2px var(--x-bg), 0 0 0 4px var(--x-brand) !important;
 }
 button[aria-haspopup='menu'][data-state='open'] {
-  border-color: rgba(253, 203, 29, 0.55) !important;
+  border-color: color-mix(in srgb, var(--x-brand) 55%, transparent) !important;
 }
 </style>

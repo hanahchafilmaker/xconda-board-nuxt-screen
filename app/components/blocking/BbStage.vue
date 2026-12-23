@@ -298,7 +298,7 @@ function onClick(e) {
     </div>
 
     <!-- 시점/인물 모양 팝업 -->
-    <div v-if="viewMenu" class="absolute bottom-[76px] right-3 z-40 max-h-[calc(100%-96px)] w-[min(192px,calc(100%-24px))] overflow-y-auto rounded-xl bg-(--x-chip) p-2 shadow-2xl" role="menu" aria-label="시점과 인물 모양">
+    <div v-if="viewMenu" class="absolute bottom-19 right-3 z-40 max-h-[calc(100%-96px)] w-[min(192px,calc(100%-24px))] overflow-y-auto rounded-xl bg-(--x-chip) p-2 shadow-2xl" role="menu" aria-label="시점과 인물 모양">
       <p class="m-0 px-2 pb-1 pt-1 text-(length:--x-text-xs) text-white/50">시점</p>
       <XMenuItem v-for="[label, key] in [['카메라','0'],['정면','1'],['측면','3'],['탑뷰','7']]" :key="label" type="button" class="flex w-full items-center justify-between rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-8'" data-act="viewpoint" :data-val="label">{{ label }}<span class="text-white/45">{{ key }}</span></XMenuItem>
       <div class="my-1.5 border-t border-white/10" />
@@ -308,7 +308,7 @@ function onClick(e) {
     </div>
 
     <!-- 실행취소·캡처·이름 태그 팝업 -->
-    <div v-if="toolMenu" class="absolute bottom-[76px] right-3 z-40 max-h-[calc(100%-96px)] w-[min(240px,calc(100%-24px))] overflow-y-auto rounded-xl bg-(--x-chip) p-2 shadow-2xl" role="menu" aria-label="실행 취소와 표시">
+    <div v-if="toolMenu" class="absolute bottom-19 right-3 z-40 max-h-[calc(100%-96px)] w-[min(240px,calc(100%-24px))] overflow-y-auto rounded-xl bg-(--x-chip) p-2 shadow-2xl" role="menu" aria-label="실행 취소와 표시">
       <div class="flex gap-2">
         <XButton variant="outline" class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="undo"><Undo2 :size="14" />실행 취소</XButton>
         <XButton variant="outline" class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="redo"><Redo2 :size="14" />다시 실행</XButton>
@@ -334,7 +334,7 @@ function onClick(e) {
 
     <!-- 타임라인 확장 패널 (실제 화면: 컷·액션/마스터, MASTER TIME 트랙) -->
     <!-- 캡슐과 한 덩어리 (Cha 2026-12-16): 같은 너비·같은 중심, 캡슐 바로 위에 붙음 -->
-    <div v-if="expanded" class="absolute left-1/2 z-30 w-[min(880px,96%)] -translate-x-1/2 rounded-t-2xl bg-(--x-elevated) p-2.5 shadow-2xl" :class="isMo ? 'bottom-[68px]' : 'bottom-[60px]'" aria-label="마스터 타임라인 패널">
+    <div v-if="expanded" class="absolute left-1/2 z-30 w-[min(880px,96%)] -translate-x-1/2 rounded-t-2xl bg-(--x-elevated) p-2.5 shadow-2xl" :class="isMo ? 'bottom-17' : 'bottom-15'" aria-label="마스터 타임라인 패널">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-1 py-1 text-(length:--x-text-xs) text-white/80">
         <span class="tabular-nums">{{ Math.round(s.playhead / 100 * 240) }} / 240 f · {{ (s.playhead / 10).toFixed(2) }}s</span>
         <label class="flex items-center gap-2">컷 길이 <XInput size="sm" model-value="10" aria-label="컷 길이 초" class="w-14" /> s</label>

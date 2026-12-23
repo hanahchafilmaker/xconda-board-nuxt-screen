@@ -472,7 +472,7 @@ h2 { font-size: var(--x-text-xl); font-weight: 900; margin: 6px 0 0; }
 .status-main { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--x-text-base); }
 .status-main .ok { color: var(--x-success); }
 .status-main .bad-icon { color: var(--x-error-soft); }
-.status-error { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--x-radius-md); background: rgba(225,29,72,0.12); color: var(--x-error-soft); font-size: var(--x-text-sm); line-height: 1.6; }
+.status-error { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--x-radius-md); background: color-mix(in srgb, var(--x-rose) 12%, transparent); color: var(--x-error-soft); font-size: var(--x-text-sm); line-height: 1.6; }
 .meta-list { margin: 16px 0 0; display: flex; flex-direction: column; }
 .meta-list > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0; border-top: 1px solid var(--x-elevated); }
 .meta-list dt { color: var(--x-text-dim); font-size: var(--x-text-sm); font-weight: 700; white-space: nowrap; }
@@ -487,9 +487,9 @@ h2 { font-size: var(--x-text-xl); font-weight: 900; margin: 6px 0 0; }
 .step-num { color: var(--x-text-dim); font-weight: 900; font-size: var(--x-text-sm); padding-top: 1px; }
 .step-body { display: flex; flex-direction: column; gap: 2px; font-size: var(--x-text-sm); }
 .step-body span { color: var(--x-text-dim); font-size: var(--x-text-xs); }
-.notice { margin: 20px 0 0; padding: 14px var(--x-space-16); border: 1px solid rgba(253,203,29,0.4); border-radius: var(--x-radius-md); background: rgba(253,203,29,0.08); color: var(--x-warning-soft); font-size: var(--x-text-sm); line-height: 1.6; }
+.notice { margin: 20px 0 0; padding: 14px var(--x-space-16); border: 1px solid color-mix(in srgb, var(--x-brand) 40%, transparent); border-radius: var(--x-radius-md); background: color-mix(in srgb, var(--x-brand) 8%, transparent); color: var(--x-warning-soft); font-size: var(--x-text-sm); line-height: 1.6; }
 .usage-big { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 0; color: var(--x-text-2); font-size: var(--x-text-sm); }
-.usage-big strong { color: var(--x-text); font-size: 46px; font-weight: 900; line-height: 1; }
+.usage-big strong { color: var(--x-text); font-size: var(--x-text-stat); font-weight: 900; line-height: 1; }
 .usage-bar { height: 10px; margin-top: 16px; border-radius: var(--x-radius-pill); background: var(--x-border); overflow: hidden; }
 .usage-bar span { display: block; height: 100%; border-radius: var(--x-radius-pill); background: var(--x-brand); transition: width 0.6s ease; }
 .auto-note { color: var(--x-text-dim); font-size: var(--x-text-xs); }
@@ -532,9 +532,9 @@ h2 { font-size: var(--x-text-xl); font-weight: 900; margin: 6px 0 0; }
 .empty-card h2 { color: var(--x-text); font-size: var(--x-text-xl); margin-top: 14px; }
 .empty-card .card-desc { max-width: 520px; margin-left: auto; margin-right: auto; }
 .empty-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: var(--x-space-20); }
-.modal-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: var(--x-radius-lg); background: rgba(225,29,72,0.14); color: var(--x-error-soft); }
+.modal-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: var(--x-radius-lg); background: color-mix(in srgb, var(--x-rose) 14%, transparent); color: var(--x-error-soft); }
 .modal-title { font-size: var(--x-text-xl); margin-top: 16px; }
-.modal-warn { display: flex; gap: 8px; margin: var(--x-space-16) 0 0; padding: 12px 14px; border-radius: var(--x-radius-md); background: rgba(253,203,29,0.09); border: 1px solid rgba(253,203,29,0.35); color: var(--x-warning-soft); font-size: var(--x-text-sm); line-height: 1.6; }
+.modal-warn { display: flex; gap: 8px; margin: var(--x-space-16) 0 0; padding: 12px 14px; border-radius: var(--x-radius-md); background: color-mix(in srgb, var(--x-brand) 9%, transparent); border: 1px solid color-mix(in srgb, var(--x-brand) 35%, transparent); color: var(--x-warning-soft); font-size: var(--x-text-sm); line-height: 1.6; }
 .modal-warn svg { flex-shrink: 0; margin-top: 2px; }
 .modal-actions { display: flex; gap: 10px; margin-top: var(--x-space-24); }
 .modal-actions .btn { flex: 1; }

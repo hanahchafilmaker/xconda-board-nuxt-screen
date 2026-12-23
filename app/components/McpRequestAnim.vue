@@ -241,19 +241,19 @@ onBeforeUnmount(() => {
 .fitem span { font-size: var(--x-text-base); line-height: 26px; color: var(--x-mcp-text-3); transition: color .45s; }
 .fitem.edge { opacity: .55; }
 .fitem.far { opacity: 0; pointer-events: none; }
-.fitem.active { background: var(--x-mcp-active); border-color: rgba(255,210,31,.45); }
+.fitem.active { background: var(--x-mcp-active); border-color: color-mix(in srgb, var(--x-brand) 45%, transparent); }
 .fitem.active span { color: var(--x-mcp-text); font-weight: 700; }
 .fitem .prog { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--x-brand); }
-.line { position: absolute; top: 301px; height: 1px; background: rgba(255,210,31,.6); }
+.line { position: absolute; top: 301px; height: 1px; background: color-mix(in srgb, var(--x-brand) 60%, transparent); }
 .line.l { left: 389px; width: 62px; }
 .line.r { left: 751px; width: 54px; }
-.line::after { content: ""; position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--x-brand); box-shadow: 0 0 8px rgba(255,210,31,.7); opacity: 0; }
+.line::after { content: ""; position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--x-brand); box-shadow: 0 0 8px color-mix(in srgb, var(--x-brand) 70%, transparent); opacity: 0; }
 .line.pulse::after { animation: mcp-anim-pulse .5s ease-out forwards; }
 .line.r.pulse::after { animation-delay: .12s; }
 @keyframes mcp-anim-pulse { 0% { width: 0; opacity: 1; } 80% { width: 100%; opacity: 1; } 100% { width: 100%; opacity: 0; } }
-.arrowhead { position: absolute; left: 801px; top: 294px; font-size: var(--x-text-xs); color: rgba(255,210,31,.8); }
+.arrowhead { position: absolute; left: 801px; top: 294px; font-size: var(--x-text-xs); color: color-mix(in srgb, var(--x-brand) 80%, transparent); }
 .input { position: absolute; left: 451px; top: 275px; width: 300px; height: 52px; background: var(--x-mcp-input); border: 1px solid var(--x-mcp-input-border); border-radius: var(--x-radius-sm); }
-.input .txt { position: absolute; left: 16px; top: 14px; font-size: 16px; line-height: 24px; color: var(--x-mcp-input-text); white-space: nowrap; display: flex; align-items: center; }
+.input .txt { position: absolute; left: 16px; top: 14px; font-size: var(--x-text-md); line-height: 24px; color: var(--x-mcp-input-text); white-space: nowrap; display: flex; align-items: center; }
 .input .caret { display: inline-block; width: 2px; height: 18px; margin-left: 1px; background: var(--x-mcp-input-text); animation: mcp-anim-blink 1s steps(1) infinite; }
 @keyframes mcp-anim-blink { 50% { opacity: 0; } }
 .input .send {
@@ -275,7 +275,7 @@ onBeforeUnmount(() => {
 .meta { margin-left: 14px; display: flex; flex-direction: column; }
 .meta .fn { font-size: var(--x-text-sm); line-height: 23px; color: var(--x-mcp-text-3); font-family: ui-monospace, monospace; }
 .meta .sub { font-size: var(--x-text-xs); line-height: 19px; color: var(--x-mcp-text-4); }
-.stage { position: absolute; left: 0; top: 200px; width: 360px; height: 202px; border: 1px solid rgba(255,210,31,.6); background: var(--x-mcp-stage); overflow: hidden; }
+.stage { position: absolute; left: 0; top: 200px; width: 360px; height: 202px; border: 1px solid color-mix(in srgb, var(--x-brand) 60%, transparent); background: var(--x-mcp-stage); overflow: hidden; }
 .stage .media { position: absolute; inset: 0; opacity: 0; transform: scale(1.03); transition: opacity .55s ease, transform .9s ease; }
 .stage .media.show { opacity: 1; transform: none; }
 .stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -283,7 +283,7 @@ onBeforeUnmount(() => {
 .stage .seq img { flex: 1 1 0; min-width: 0; }
 .stage .play {
   position: absolute; left: 158px; top: 79px; width: 44px; height: 44px;
-  background: rgba(14,14,14,.55); border: 1px solid rgba(255,255,255,.28);
+  background: rgba(14,14,14,.55); border: 1px solid color-mix(in srgb, var(--x-white) 28%, transparent);
   display: flex; align-items: center; justify-content: center; color: var(--x-white); font-size: var(--x-text-base);
 }
 .stage .loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; opacity: 0; transition: opacity .25s; }

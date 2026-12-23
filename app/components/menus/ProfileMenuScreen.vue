@@ -125,7 +125,7 @@ const pcShowVerify = ref(false)
       </div>
     </main>
   </div>
-  <XDropdown v-show="pcShowProfile" class="x-popover absolute top-[53px] right-[16px] z-10 w-55 gap-0 py-0 shadow-xl">
+  <XDropdown v-show="pcShowProfile" class="x-popover absolute top-13.25 right-4 z-10 w-55 gap-0 py-0 shadow-xl">
     <CardContent class="space-y-0 p-4">
       <a href="#screen-18" class="contents"><div class="flex h-9 items-center justify-between px-2 py-0"><span class="text-(length:--x-text-xs)">프로젝트</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">에셋 29개</span></div></a>
       <div class="my-1 border-t border-(--x-border)" />

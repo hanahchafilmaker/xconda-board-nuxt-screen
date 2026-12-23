@@ -50,7 +50,7 @@ watch(plan, (p) => { recommended.value = p ? p.name : 'Enterprise' }, { immediat
       </SliderTrack>
       <SliderThumb
         aria-label="한 달에 만들 영상 길이"
-        class="block size-4.5 rounded-full bg-(--x-brand) shadow-[0_2px_8px_rgba(253,203,29,0.45)] ring-2 ring-black/20 outline-(--x-brand)/25 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:ring-(--x-brand)/60"
+        class="block size-4.5 rounded-full bg-(--x-brand) shadow-[0_2px_8px_color-mix(in_srgb,var(--x-brand)_45%,transparent)] ring-2 ring-black/20 outline-(--x-brand)/25 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:ring-(--x-brand)/60"
       />
     </SliderRoot>
     <div class="mt-1 flex justify-between text-(length:--x-text-xs) text-(--x-text-3)">

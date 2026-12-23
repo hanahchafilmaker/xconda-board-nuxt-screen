@@ -196,7 +196,7 @@ function resetForm() {
   nextTick(() => focusField('company'))
 }
 
-const inputClass = 'h-12 w-full rounded-(--x-radius-md) border bg-(--x-panel) px-3.5 text-(length:--x-text-sm) text-(--x-text) outline-none transition placeholder:text-(--x-text-dim) focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50'
+const inputClass = 'h-12 w-full rounded-(--x-radius-md) border bg-(--x-panel) px-3.5 text-(length:--x-text-sm) text-(--x-text) outline-none transition placeholder:text-(--x-text-dim) focus:border-(--x-brand)/65 focus:ring-2 focus:ring-(--x-brand)/35 disabled:opacity-50'
 const inputBorder = (key: FieldKey) => (shownErrors.value[key] ? 'border-(--x-error-soft)' : 'border-(--x-border)')
 const labelClass = 'mb-1.5 flex items-center gap-1 text-(length:--x-text-sm) font-semibold text-(--x-text)'
 const hintClass = 'mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)'
@@ -235,7 +235,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
               팀과 함께 쓸 워크스페이스를 신청해 주세요. 신청 내용을 심사한 뒤 담당자 이메일로 결과를 안내해 드려요.
             </p>
           </div>
-          <div class="flex items-start gap-2.5 rounded-(--x-radius-lg) border border-[rgba(253,203,29,0.4)] bg-(--x-brand)/[0.07] px-4 py-3.5" role="note">
+          <div class="flex items-start gap-2.5 rounded-(--x-radius-lg) border border-(--x-brand)/40 bg-(--x-brand)/[0.07] px-4 py-3.5" role="note">
             <ShieldCheck :size="18" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
             <p class="m-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text)">
               조직 워크스페이스 신청 화면이에요(Enterprise 포함). 신청만으로 워크스페이스가 바로 열리지는 않아요. 심사에서 승인된 뒤에 워크스페이스를 열어 드려요. <span>조직 결제는 준비 중이라 지금은 결제 없이 신청할 수 있어요.</span>
@@ -388,7 +388,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                       :aria-labelledby="uid('plan-label')"
                       :aria-invalid="!!shownErrors.plan"
                       :aria-describedby="shownErrors.plan ? `${uid('plan-hint')} ${uid('plan-error')}` : uid('plan-hint')"
-                      class="flex h-12 w-full items-center justify-between gap-2 rounded-(--x-radius-md) border bg-(--x-panel) px-3 text-left text-(length:--x-text-sm) outline-none transition focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
+                      class="flex h-12 w-full items-center justify-between gap-2 rounded-(--x-radius-md) border bg-(--x-panel) px-3 text-left text-(length:--x-text-sm) outline-none transition focus:border-(--x-brand)/65 focus:ring-2 focus:ring-(--x-brand)/35 disabled:opacity-50"
                       :class="[inputBorder('plan'), form.plan ? 'text-(--x-text)' : 'text-(--x-text-dim)']"
                     >
                       <span class="min-w-0 truncate">{{ selected?.label }}</span>
@@ -413,7 +413,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
                     <XMenuItem
                       :id="uid('usage')" type="button" :disabled="submitting"
                       :aria-labelledby="uid('usage-label')"
-                      class="flex h-12 w-full items-center justify-between gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-left text-(length:--x-text-sm) outline-none transition focus:border-[rgba(253,203,29,0.65)] focus:ring-2 focus:ring-[rgba(253,203,29,0.35)] disabled:opacity-50"
+                      class="flex h-12 w-full items-center justify-between gap-2 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-3 text-left text-(length:--x-text-sm) outline-none transition focus:border-(--x-brand)/65 focus:ring-2 focus:ring-(--x-brand)/35 disabled:opacity-50"
                       :class="form.usage ? 'text-(--x-text)' : 'text-(--x-text-dim)'"
                     >
                       <span class="min-w-0 truncate">{{ selected?.label }}</span>
@@ -485,7 +485,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
 
             <!-- 동의 -->
             <div class="mt-6 space-y-2 border-t border-(--x-border) pt-5">
-              <div class="rounded-(--x-radius-lg) border px-4 py-2" :class="shownErrors.consent ? 'border-[rgba(255,138,122,0.65)]' : 'border-(--x-border)'">
+              <div class="rounded-(--x-radius-lg) border px-4 py-2" :class="shownErrors.consent ? 'border-(--x-error-soft)/65' : 'border-(--x-border)'">
                 <div class="flex items-center gap-2">
                   <label :for="uid('consent')" class="flex min-h-11 flex-1 cursor-pointer items-center gap-2.5 py-1">
                     <input

@@ -34,7 +34,7 @@ defineProps({
               <div class="flex h-23 flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">오른쪽</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
               <div class="flex h-23 flex-col items-center justify-center rounded-xl border border-(--x-border) p-3 text-center"><p class="text-(length:--x-text-xs) font-medium">뒤</p><p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)">+ 선택 (없어도 돼요)</p></div>
             </div>
-            <div class="pt-4"><p class="text-(length:--x-text-xs)">또는 글로 설명</p><p class="mt-2 min-h-22.5 rounded-md border border-(--x-border) bg-[rgba(255,255,255,0.03)] px-3 py-2 text-(length:--x-text-xs)">현대식 2층 주택 앞마당과 차고, 맑은 여름 아침</p></div>
+            <div class="pt-4"><p class="text-(length:--x-text-xs)">또는 글로 설명</p><p class="mt-2 min-h-22.5 rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs)">현대식 2층 주택 앞마당과 차고, 맑은 여름 아침</p></div>
             <div class="flex items-center gap-2.5 pt-3"><p class="shrink-0 whitespace-nowrap text-(length:--x-text-xs)">저장 위치</p><p class="min-w-0 flex-1 text-(length:--x-text-xs) leading-snug text-(--x-text-3)">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
             <div class="mt-auto pt-3.5">
               <XButton as="a" href="#screen-35" variant="outline" class="h-10 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 만들기<span class="text-(length:--x-text-xs) font-medium text-(--x-text-3)">✦90~156</span></XButton>
@@ -44,8 +44,8 @@ defineProps({
         <XCard class="gap-0 py-0 min-w-0 flex-1 overflow-hidden">
           <div class="relative">
             <img src="~/assets/img/1208/07f523cf674f1c9d90eb9bcf9d60bd529af556f3.webp" alt="Turn 360° 공간" class="h-70 w-full object-cover sm:h-95 lg:h-114.5" loading="eager" decoding="async">
-            <span class="absolute top-[11px] left-[11px] rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">0° · 정면</span>
-            <span class="absolute bottom-[10px] right-[12px] rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">끌어서 둘러보기</span>
+            <span class="absolute top-2.75 left-2.75 rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">0° · 정면</span>
+            <span class="absolute bottom-2.5 right-3 rounded-sm bg-black/60 px-2 py-1 text-(length:--x-text-xs)">끌어서 둘러보기</span>
           </div>
           <CardContent class="space-y-0 px-4 py-3">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2">

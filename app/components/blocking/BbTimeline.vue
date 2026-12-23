@@ -140,7 +140,7 @@ function onInput(e) {
         <div v-for="t in (s.dockTab === 'actor' ? tracks : s.dockTab === 'camera' ? cameraTracks : masterTracks)" :key="t.label" class="flex items-center gap-2">
           <span class="w-12 shrink-0 text-right text-(--x-text-3)">{{ t.label }}</span>
           <div class="relative h-4 flex-1 rounded-sm bg-(--x-card-muted)">
-            <span v-for="([left, width], bi) in t.bars" :key="bi" class="absolute top-[3px] h-2.5 rounded-sm" :style="{ left: `${left}%`, width: `${width}%`, background: t.color }" />
+            <span v-for="([left, width], bi) in t.bars" :key="bi" class="absolute top-0.75 h-2.5 rounded-sm" :style="{ left: `${left}%`, width: `${width}%`, background: t.color }" />
             <span v-for="k in t.keys" :key="k" aria-hidden="true" class="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-(--x-panel) bg-(--x-brand)" :style="{ left: `${k}%` }" />
           </div>
         </div>
