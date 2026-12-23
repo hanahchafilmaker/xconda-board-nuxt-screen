@@ -85,6 +85,17 @@ jobs:
         working-directory: visual-tests
         run: npx playwright test
 
+      # 기준선이 없는 화면은 playwright가 이번 실행의 캡처를 baseline-pages/에 새로 쓴다.
+      # 그 파일을 아티팩트로 남겨, CI와 같은 OS·폰트로 만든 기준선을 내려받아 커밋할 수 있게 한다.
+      - name: 새 기준선 후보 보관
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baseline-candidates
+          path: visual-tests/baseline-pages/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: 시각 회귀 결과물 보관
         if: always()
         uses: actions/upload-artifact@v4
