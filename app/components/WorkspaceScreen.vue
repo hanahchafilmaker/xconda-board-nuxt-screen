@@ -964,7 +964,7 @@ watch(previewRole, (value) => {
                 <XButton class="ws-primary-btn" :disabled="!isAdmin || (seatsLeft !== null && seatsLeft <= 0)" :title="!isAdmin ? '초대는 소유자만 할 수 있어요.' : seatsLeft !== null && seatsLeft <= 0 ? '빈자리가 없어요. 플랜을 올리거나 대기 중인 초대를 취소하세요.' : undefined" @click="goInvite"><UserPlus :size="16" aria-hidden="true" />멤버 초대</XButton>
                 <a :href="hrefs.pricing" class="ws-text-btn inline-flex items-center">플랜 비교<ArrowRight :size="14" class="ml-1" aria-hidden="true" /></a>
               </div>
-              <p class="m-0 mt-3 rounded-(--x-radius-md) bg-(--x-chip) px-3 py-2 x-aux">조직 결제는 준비 중이에요. 결제가 열리면 소유자가 플랜을 올려 자리를 늘릴 수 있어요(차액 일시불).</p>
+              <p class="m-0 mt-3 rounded-(--x-radius-md) bg-(--x-chip) px-3 py-2 x-aux">자리를 늘리려면 소유자가 요금제에서 플랜을 올려요.</p>
             </section>
 
             <!-- 프로젝트별 배정 · 소비 · 잔여 (정책: 조직 크레딧은 프로젝트에 배정, 제13조의2 · 결정 67) -->

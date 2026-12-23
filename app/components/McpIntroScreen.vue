@@ -41,7 +41,7 @@ const faqs = [
   { q: 'Claude가 Xconda를 안 쓰고 대답해요', a: '채팅창 + 버튼(도구 메뉴)에서 Xconda 켜짐 확인. 요청 앞에 "Xconda로"를 붙이면 확실하게 사용.' },
   { q: '이미지 주소를 넣었는데 실패해요', a: '페이지 주소가 아닌 이미지 주소 필요. 이미지 위 오른쪽 클릭 → 이미지 주소 복사, 보통 .jpg, .png로 끝남.' },
   { q: '잔액이 안 바뀌어요', a: 'Xconda 화면은 자동 새로고침 없음. F5(맥은 Cmd+R)로 새로고침, 그래도 같으면 Claude 대화창에서 생성 진행 여부 확인.' },
-  { q: '크레딧은 얼마나 차감되나요', a: 'Xconda 웹에서 생성할 때와 같은 기준으로 차감. 예: Auto Angle 뒷모습 1장 59 크레딧.' },
+  { q: '크레딧은 얼마나 차감되나요', a: 'Xconda 웹에서 생성할 때와 같은 기준으로 차감. 예: 자동 앵글 뒷모습 1장 59 크레딧.' },
 ]
 
 const requestSection = ref<HTMLElement | null>(null)
@@ -84,7 +84,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
         <div class="x-page-head mb-0!">
           <p class="x-eyebrow">MCP</p>
           <h1 :id="`mcp-hero-title-${device}`" class="x-h1">Claude에서 바로 이미지·영상 생성</h1>
-          <p class="x-subtitle">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 Library에 자동 저장.</p>
+          <p class="x-subtitle">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 라이브러리에 자동 저장.</p>
         </div>
         <XButton as="a" :href="href(44)" class="h-11 shrink-0 gap-1.5 px-5 font-bold"><span>연결하기</span><ArrowRight :size="16" aria-hidden="true" /></XButton>
       </div>
@@ -100,14 +100,14 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
       </div>
       <video
         ref="heroVideoEl" class="hero-video" :poster="heroPoster"
-        muted loop playsinline preload="metadata" aria-label="Claude 대화에서 Xconda로 이미지·영상을 생성해 Library에 저장하는 영상"
+        muted loop playsinline preload="metadata" aria-label="Claude 대화에서 Xconda로 이미지·영상을 생성해 라이브러리에 저장하는 영상"
         @mouseenter="evPlay" @mouseleave="evPause" @click="evToggle"
       ><source :src="heroVideoWebm" type="video/webm"><source :src="heroVideo" type="video/mp4"></video>
     </section>
 
     <!-- 3단계 연결: 영상 크게, 버튼은 영상 아래 따로 (Cha 2026-12-18) -->
     <section :id="`mcp-connect-${device}`" ref="connectSection" class="wrap section connect" :aria-labelledby="`mcp-connect-title-${device}`">
-      <p class="eyebrow"><span>CONNECT · 약 1분</span></p>
+      <p class="eyebrow"><span>연결 · 약 1분</span></p>
       <h2 :id="`mcp-connect-title-${device}`">3단계로 연결하세요.</h2>
       <video
         ref="connectVideoEl" class="connect-video" :poster="connectPoster"
@@ -126,12 +126,12 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
 
     <!-- 요청 예시 -->
     <section ref="requestSection" class="wrap section request-scroll" :aria-labelledby="`mcp-request-title-${device}`"><div class="request-sticky">
-      <p class="eyebrow"><span>REQUEST</span></p>
+      <p class="eyebrow"><span>요청</span></p>
       <h2 :id="`mcp-request-title-${device}`">요청해보세요.</h2>
-      <p class="lead small">Claude 대화창에 말하듯 요청하면 Xconda 기능이 실행되고, 결과물은 Library에 저장됩니다.</p>
+      <p class="lead small">Claude 대화창에 말하듯 요청하면 Xconda 기능이 실행되고, 결과물은 라이브러리에 저장됩니다.</p>
       <video
         ref="requestVideoEl" class="request-video" :poster="requestPoster"
-        muted loop playsinline preload="metadata" aria-label="Claude에 요청하면 Xconda 기능이 실행되고 결과가 Library에 저장되는 영상"
+        muted loop playsinline preload="metadata" aria-label="Claude에 요청하면 Xconda 기능이 실행되고 결과가 라이브러리에 저장되는 영상"
         @mouseenter="evPlay" @mouseleave="evPause" @click="evToggle"
       ><source :src="requestVideoWebm" type="video/webm"><source :src="requestVideo" type="video/mp4"></video>
       </div>
@@ -145,7 +145,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
           <h2 :id="`mcp-faq-title-${device}`">자주 묻는 질문</h2>
         </div>
         <a class="text-link" href="https://hub.xconda.ai" target="_blank" rel="noopener">
-          <span>Hub Q&amp;A 전체 보기</span><ArrowRight :size="15" aria-hidden="true" />
+          <span>허브 Q&amp;A 전체 보기</span><ArrowRight :size="15" aria-hidden="true" />
         </a>
       </div>
       <div class="faq-grid">

@@ -238,7 +238,7 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
           <div class="flex items-start gap-2.5 rounded-(--x-radius-lg) border border-(--x-brand)/40 bg-(--x-brand)/[0.07] px-4 py-3.5" role="note">
             <ShieldCheck :size="18" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
             <p class="m-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text)">
-              조직 워크스페이스 신청 화면이에요(Enterprise 포함). 신청만으로 워크스페이스가 바로 열리지는 않아요. 심사에서 승인된 뒤에 워크스페이스를 열어 드려요. <span>조직 결제는 준비 중이라 지금은 결제 없이 신청할 수 있어요.</span>
+              조직 워크스페이스 신청 화면이에요(Enterprise 포함). 신청만으로 워크스페이스가 바로 열리지는 않아요. 심사에서 승인된 뒤에 워크스페이스를 열어 드려요. <span>신청은 결제 없이 할 수 있어요.</span>
             </p>
           </div>
 

@@ -44,7 +44,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
           <div class="x-page-head mb-0!">
             <p class="x-eyebrow">스튜디오 / Flex Board</p>
             <h1 class="x-h1">Flex Board</h1>
-            <p class="x-subtitle">Seedance 2.5에 최적화된 AI 스토리보드 툴이에요. 시나리오를 CUT으로 나누고, 컷마다 그림·대사·효과음을 다듬어요.</p>
+            <p class="x-subtitle">Seedance 2.5에 최적화된 AI 스토리보드 툴이에요. 시나리오를 컷으로 나누고, 컷마다 그림·대사·효과음을 다듬어요.</p>
           </div>
           <XButton data-act="new-project" class="h-11 shrink-0 gap-1.5 px-5 font-bold"><Plus :size="18" aria-hidden="true" />새 프로젝트</XButton>
         </div>
@@ -73,7 +73,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <XMenuItem type="button" data-act="open-project" :data-arg="p.id" :aria-label="`${p.name} 열기`" class="m-0 min-w-0 truncate bg-transparent p-0 text-left text-(length:--x-text-sm) font-bold text-(--x-text)">{{ p.name }}</XMenuItem>
                 <XIconButton type="button" data-act="delete-project" :data-arg="p.id" :aria-label="`${p.name} 삭제`" title="프로젝트 삭제" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:text-(--x-error)"><Trash2 :size="14" /></XIconButton>
               </div>
-              <p class="m-0 mt-1 flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><XChip class="px-2 py-0.5">{{ p.genre }}</XChip>CUT {{ p.cuts }}개 · 수정 {{ p.updatedLabel }}</p>
+              <p class="m-0 mt-1 flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><XChip class="px-2 py-0.5">{{ p.genre }}</XChip>컷 {{ p.cuts }}개 · 수정 {{ p.updatedLabel }}</p>
             </div>
           </article>
         </div>
@@ -97,7 +97,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
           <XButton variant="outline" data-act="preview-gen" :class="btn">텍스트 프리뷰 · ✦ 100</XButton>
           <XButton variant="outline" data-act="image-gen" :class="btn">그림 생성 · 장당 ✦8~14</XButton>
           <XButton variant="outline" data-act="clear-sheet" :class="btn">시트 비우기</XButton>
-          <XButton variant="outline" data-act="sheet-download" :class="btn">CUT ZIP 내려받기</XButton>
+          <XButton variant="outline" data-act="sheet-download" :class="btn">컷 ZIP 내려받기</XButton>
         </div>
         <div class="flex flex-wrap items-center gap-3 border-b border-(--x-border) px-5 py-2.5">
           <SegmentControl v-model="stepModel" aria-label="설정 단계" tone="neutral" size="sm" class="w-115 max-w-full" :options="stepOptions" />
@@ -199,14 +199,14 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <XButton as="a" href="#screen-42" data-act="blocking" variant="outline" :class="btn">Blocking Board로 보내기</XButton>
               <XButton as="a" :href="videoHref" data-act="to-video" title="선택한 CUT을 참조로 영상 생성에 넘겨요" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold"><Clapperboard :size="14" aria-hidden="true" />영상으로 만들기</XButton>
             </div>
-            <GenFailCard v-if="genFail && genFailIndex >= 0" class="mt-3 shrink-0" :title="`CUT ${genFailIndex + 1} 그림 생성`" meta="장당 ✦8~14" :reason="genFail.reason" :credit="genFail.credit" :guide-href="guideHref" :actions="genFail.reason === 'policy' ? [{ label: '순화해서 다시 보내기', act: 'soften-resend', primary: true, title: '걸린 표현을 순화한 프롬프트로 다시 생성해요' }, { label: '입력 수정', act: 'fail-edit' }] : []" />
+            <GenFailCard v-if="genFail && genFailIndex >= 0" class="mt-3 shrink-0" :title="`컷 ${genFailIndex + 1} 그림 생성`" meta="장당 ✦8~14" :reason="genFail.reason" :credit="genFail.credit" :guide-href="guideHref" :actions="genFail.reason === 'policy' ? [{ label: '순화해서 다시 보내기', act: 'soften-resend', primary: true, title: '걸린 표현을 순화한 프롬프트로 다시 생성해요' }, { label: '입력 수정', act: 'fail-edit' }] : []" />
             <VueDraggableNext v-model="cuts" tag="div" title="편집할 CUT을 골라 이미지 설정을 고치고, 끌어서 순서를 바꿔요" class="mt-3 grid shrink-0 auto-rows-max content-start gap-3 pr-1" :class="viewMode === 'sheet' ? 'grid-cols-4' : 'grid-cols-3'" handle=".cut-drag-handle" :animation="150" ghost-class="cut-drag-ghost" chosen-class="cut-drag-chosen" v-auto-animate>
-              <FlexCutCard v-for="(cut, i) in cuts" :key="cut.id" :cut="cut" :index="i" :selected="cut.id === selectedId" :confirmed="bbLink.confirmed && bbLink.cutId === cut.id" :bb-desc="bbLink.desc" :bb-meta="`${bbLink.camera} · ${bbLink.people}`" :variant="viewMode === 'sheet' ? 'sheet' : 'pc'" @select="selectCut(cut)" @expand="cutLightboxIndex = i" @edit="onCutEdit(cut)" @download="toast('CUT 이미지를 다운로드해요 (목업)')" @upload="toast('CUT 이미지를 업로드해요 (목업)')" />
+              <FlexCutCard v-for="(cut, i) in cuts" :key="cut.id" :cut="cut" :index="i" :selected="cut.id === selectedId" :confirmed="bbLink.confirmed && bbLink.cutId === cut.id" :bb-desc="bbLink.desc" :bb-meta="`${bbLink.camera} · ${bbLink.people}`" :variant="viewMode === 'sheet' ? 'sheet' : 'pc'" @select="selectCut(cut)" @expand="cutLightboxIndex = i" @edit="onCutEdit(cut)" @download="toast('컷 이미지를 다운로드해요 (목업)')" @upload="toast('컷 이미지를 업로드해요 (목업)')" />
             </VueDraggableNext>
             <section v-if="quickEditOpen" aria-label="선택 컷 빠른 수정" class="relative mt-3 max-h-80 shrink-0 overflow-y-auto rounded-(--x-radius-md) border border-(--x-brand)/60 bg-(--x-elevated) p-3 shadow-lg">
               <span aria-hidden="true" class="absolute -top-2 left-10 h-4 w-4 rotate-45 border-l border-t border-(--x-brand)/60 bg-(--x-elevated)" />
               <div class="flex flex-wrap items-center gap-2">
-                <h3 class="m-0 text-(length:--x-text-sm) font-bold">CUT {{ selectedIndex + 1 }} 빠른 수정</h3>
+                <h3 class="m-0 text-(length:--x-text-sm) font-bold">컷 {{ selectedIndex + 1 }} 빠른 수정</h3>
                 <XChip class="px-2 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">{{ selectedCut.currentVersionId }} 버전</XChip>
                 <div class="flex-1" />
                 <XButton variant="outline" data-act="quick-expand" class="h-9 px-3 text-(length:--x-text-sm)">상세 편집</XButton>
@@ -215,7 +215,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <div class="mt-3 flex flex-wrap items-center gap-2" aria-label="컷 버전">
                 <span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">버전</span>
                 <XMenuItem v-for="v in selectedCut.versions" :key="v.id" type="button" data-act="version-select" :data-arg="v.id" :aria-pressed="v.id === selectedCut.currentVersionId" class="relative overflow-hidden rounded-(--x-radius-sm) border text-left" :class="v.id === selectedCut.currentVersionId ? 'border-(--x-brand) ring-2 ring-(--x-brand)/40' : 'border-(--x-border)'">
-                  <img :src="v.img" :alt="`CUT ${selectedIndex + 1} ${v.label}`" class="block aspect-[18/11] h-11 w-18 object-cover" loading="lazy">
+                  <img :src="v.img" :alt="`컷 ${selectedIndex + 1} ${v.label}`" class="block aspect-[18/11] h-11 w-18 object-cover" loading="lazy">
                   <span class="absolute bottom-0 left-0 bg-(--x-black)/60 px-1.5 py-px text-(length:--x-text-xs) font-bold text-(--x-white)">{{ v.label }}<template v-if="v.id === selectedCut.currentVersionId"> · 현재</template></span>
                 </XMenuItem>
               </div>
@@ -233,9 +233,9 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <XChip as="button" type="button" :selected="retouch === q" v-for="q in quickEdits" :key="q" data-act="quick-edit" :data-arg="q" class="h-8 px-3 text-(length:--x-text-xs)" >{{ q }}</XChip>
               </div>
               <label class="mt-3 block"><span class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">리터치</span><XTextarea v-model="retouch" rows="2" aria-label="리터치 지시" placeholder="고치고 싶은 부분을 적어 주세요" class="mt-1 resize-none" /></label>
-              <XButton variant="outline" v-if="!regenAsk" data-act="regen-ask" class="mt-3 h-10 w-full text-(length:--x-text-sm)">이 CUT 다시 생성 · ✦ 50</XButton>
+              <XButton variant="outline" v-if="!regenAsk" data-act="regen-ask" class="mt-3 h-10 w-full text-(length:--x-text-sm)">이 컷 다시 생성 · ✦ 50</XButton>
               <div v-else class="mt-3 rounded-(--x-radius-lg) border border-(--x-border-strong) bg-(--x-card-muted) p-3">
-                <p class="m-0 text-(length:--x-text-xs) leading-snug text-(--x-text-2)">CUT {{ selectedIndex + 1 }}을(를) 다시 생성할까요? 수정 재실행으로 ✦ 50이 차감돼요.</p>
+                <p class="m-0 text-(length:--x-text-xs) leading-snug text-(--x-text-2)">컷 {{ selectedIndex + 1 }}을(를) 다시 생성할까요? 수정 재실행으로 ✦ 50이 차감돼요.</p>
                 <div class="mt-2.5 flex gap-2">
                   <XButton variant="outline" data-act="regen-cancel" class="h-9 flex-1 text-(length:--x-text-sm)">취소</XButton>
                   <XButton data-act="regen-confirm" class="h-9 flex-1 text-(length:--x-text-sm)">다시 생성</XButton>

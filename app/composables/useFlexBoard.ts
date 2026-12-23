@@ -147,7 +147,7 @@ export function useFlexBoard() {
   const selectedIndex = computed(() => cuts.value.findIndex((c) => c.id === selectedId.value))
   const cutLightboxIndex = ref<number | null>(null)
   const cutItems = computed(() => cuts.value.map((cut, i) => ({
-    src: cut.img, label: `CUT ${i + 1}`, kind: '이미지', meta: cut.desc,
+    src: cut.img, label: `컷 ${i + 1}`, kind: '이미지', meta: cut.desc,
   })))
 
   // 편집 패널 (단계 3): 빠른 편집·리터치·재생성 확인
@@ -225,7 +225,7 @@ export function useFlexBoard() {
     const timeOk = !pkg.missingLengthIds.length && pkg.totalSec >= 4 && pkg.totalSec <= 30
     const promptOk = !genFail.value || genFail.value.reason !== 'policy'
     return [
-      { key: 'prompt', label: '프롬프트 검사', ok: promptOk, detail: promptOk ? '검수에 걸릴 표현이 없어요' : `CUT ${genFailIndex.value + 1}에 검수에 걸릴 수 있는 표현이 있어요` },
+      { key: 'prompt', label: '프롬프트 검사', ok: promptOk, detail: promptOk ? '검수에 걸릴 표현이 없어요' : `컷 ${genFailIndex.value + 1}에 검수에 걸릴 수 있는 표현이 있어요` },
       { key: 'time', label: '시간 검사', ok: timeOk, detail: timeOk ? `장면 총 ${pkg.totalSec}초로 권장 범위 안이에요` : pkg.missingLengthIds.length ? '길이가 비어 있는 컷이 있어요' : '장면 길이는 4~30초를 권장해요' },
       { key: 'space', label: '공간 검사', ok: true, detail: '컷 그림의 인물 위치가 배경 시트와 맞아요' },
     ]
@@ -237,8 +237,8 @@ export function useFlexBoard() {
     'sheet-download': '시트를 다운로드해요 (목업)',
     'all-download': '전체 CUT을 다운로드해요 (목업)',
     'prompt-fix': '프롬프트를 자동 보정했어요 (목업)',
-    'upload-cut': 'CUT 이미지를 업로드해요 (목업)',
-    'download-cut': 'CUT 이미지를 다운로드해요 (목업)',
+    'upload-cut': '컷 이미지를 업로드해요 (목업)',
+    'download-cut': '컷 이미지를 다운로드해요 (목업)',
     'face-upload': '얼굴 원본을 업로드해요 (목업)',
     'bg-upload': '배경 이미지를 업로드해요 (목업)',
     'clear-sheet': '시트를 비워요 (목업)',
@@ -358,7 +358,7 @@ export function useFlexBoard() {
         if (version) {
           selectedCut.value.currentVersionId = version.id
           selectedCut.value.img = version.img
-          toast(`CUT ${selectedIndex.value + 1} ${version.label} 버전을 선택했어요 (목업)`)
+          toast(`컷 ${selectedIndex.value + 1} ${version.label} 버전을 선택했어요 (목업)`)
           markSaved()
         }
         break
@@ -383,7 +383,7 @@ export function useFlexBoard() {
         const nextNo = selectedCut.value.versions.length + 1
         selectedCut.value.versions.push({ id: `v${nextNo}`, label: `v${nextNo}`, img: selectedCut.value.img })
         selectedCut.value.currentVersionId = `v${nextNo}`
-        toast(`CUT ${selectedIndex.value + 1}을(를) 다시 생성해요 · ✦ 50 (목업)`)
+        toast(`컷 ${selectedIndex.value + 1}을(를) 다시 생성해요 · ✦ 50 (목업)`)
         markSaved()
         break
       }

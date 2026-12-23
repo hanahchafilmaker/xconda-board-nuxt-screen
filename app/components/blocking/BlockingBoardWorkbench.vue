@@ -365,7 +365,7 @@ function onFocusout(e) {
       <XChip as="button" type="button" :selected="s.viewState === 'start'" class="px-3" :class="ctl" :aria-current="s.viewState === 'start' ? 'step' : undefined" data-act="go-create">2 공간/프롬프트 (새 프로젝트)</XChip>
       <span aria-hidden="true" class="text-(--x-text-3)">→</span>
       <XChip as="button" type="button" :selected="s.viewState === 'workbench'" class="px-3" :class="ctl" :aria-current="s.viewState === 'workbench' ? 'step' : undefined" data-act="go-workbench">3 무대</XChip>
-      <a :href="flexHref" class="ml-1 flex items-center gap-2 rounded-full border border-(--x-border) px-3.5 font-bold text-(--x-text) hover:border-(--x-brand)" :class="ctl">플렉스 보드로 보내기</a>
+      <a :href="flexHref" class="ml-1 flex items-center gap-2 rounded-full border border-(--x-border) px-3.5 font-bold text-(--x-text) hover:border-(--x-brand)" :class="ctl">플렉스보드로 보내기</a>
       <a :href="videoHref" title="무대의 동선과 카메라를 참조로 영상 생성에 넘겨요" class="flex items-center gap-2 rounded-full bg-(--x-brand) px-3.5 font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) x-btn-primary" :class="ctl" data-act="to-video">영상으로 만들기</a>
     </nav>
 
@@ -565,7 +565,7 @@ function onFocusout(e) {
     <template v-else>
       <section v-if="flexLink" class="flex shrink-0 flex-wrap items-center gap-2 border-b border-(--x-border) bg-(--x-card-muted) px-4 py-2" aria-label="Flex Board 연결" data-flex-strip>
         <div class="flex min-w-50 flex-1 gap-1" role="listbox" aria-label="Flex Board 컷 목록" :title="`${flexCuts.length}컷 · ${flexTotal.toFixed(1)}초`">
-          <button v-for="(c, i) in flexCuts" :key="c.id" type="button" role="option" :aria-selected="s.selectedCut === i + 1" :title="`CUT ${i + 1} · ${c.sec.toFixed(1)}초`" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-sm border px-1 text-(length:--x-text-xs) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ flexGrow: c.sec }" :class="[ctl, s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card) text-(--x-text-3) hover:text-(--x-text)']" data-act="flex-cut" :data-val="i + 1">CUT {{ i + 1 }}</button>
+          <button v-for="(c, i) in flexCuts" :key="c.id" type="button" role="option" :aria-selected="s.selectedCut === i + 1" :title="`컷 ${i + 1} · ${c.sec.toFixed(1)}초`" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-sm border px-1 text-(length:--x-text-xs) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ flexGrow: c.sec }" :class="[ctl, s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card) text-(--x-text-3) hover:text-(--x-text)']" data-act="flex-cut" :data-val="i + 1">컷 {{ i + 1 }}</button>
         </div>
         <XButton variant="outline" v-if="flexChanged" title="Flex Board에서 바뀐 컷 시간과 카메라 정보만 가져와요. 짜 둔 동선은 그대로예요" class="shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="ctl" data-act="flex-reapply">플렉스 내용 다시 반영</XButton>
         <XButton variant="outline" title="무대에서 정한 카메라를 Flex Board 컷에 넣어요" class="shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="ctl" data-act="flex-camera">플렉스에 카메라 반영</XButton>
