@@ -26,7 +26,10 @@ export type ShellLink = {
 
 // PC 상단 주 메뉴: 스튜디오 ▾(드롭다운, data/studio.ts) 다음에 이 순서로.
 // 체험하기는 랜딩 CTA와 중복이라 헤더에서 뺀다 (Cha 2026-12-19 메뉴 축소).
+// 프로젝트·커뮤니티는 헤더에 바로 둔다 (정책 결정 98, 2026-12-23 확인).
 export const TOP_NAV: ShellLink[] = [
+  { label: '프로젝트', screen: 18 },
+  { label: '커뮤니티', screen: 22 },
   { label: '가이드', screen: 24 },
   { label: '허브', href: HUB_URL },
   { label: 'MCP', screen: 43, raw: true },

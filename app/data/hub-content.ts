@@ -138,7 +138,7 @@ export const HUB_ITEMS: HubItem[] = [
     slug: 'credit-policy-guide', kind: 'article', category: 'guide', date: '2026.12.12',
     title: '크레딧 차감·환불·유효기간 안내', thumbnail: thumbB,
     summary: '생성 전 예상 크레딧, 실패 시 처리, 크레딧 유효기간을 정리했어요.',
-    body: ['크레딧은 생성 실행 시점에 차감되며, 예상 금액은 실행 전에 표시됩니다.', '조직 연간 계약은 한 번에 결제하고 크레딧은 계약 기간 동안 매월 지급됩니다.'],
+    body: ['크레딧은 생성 실행 시점에 차감되며, 예상 금액은 실행 전에 표시됩니다.', '조직 구독은 매월 자동결제되고 크레딧은 매월 지급됩니다.'],
     related: ['video-model-pricing', 'generation-failed-qna'],
   },
   {

@@ -2,7 +2,7 @@
  * 요금 정본 — 가격·크레딧·조직 인원은 여기 한 곳만 고친다 (Cha 2026-12-20).
  * 요금제(PC·태블릿·모바일)·결제 확인·승인 실패·요금 계산기·워크스페이스 플랜·어드민 가격 정책이 모두 이 값을 쓴다.
  * price = 월 요금(원, 부가세 포함) · credits = 매달 지급 크레딧 · seats = 조직 구독 시 워크스페이스 인원(본인 포함)
- * 조직 연간 = 월 요금 × 12 (할인 없음, 연 1회 일시불)
+ * 조직 구독 = 월 요금 매월 자동결제 (결정 104, 2026-12-23: 1단계 월 결제 먼저, 연 일시불은 2단계 추후)
  */
 export const PRICING_PLANS = [
   { name: 'Lite', price: 9900, credits: 2000, seats: 1 },
@@ -12,8 +12,8 @@ export const PRICING_PLANS = [
   { name: 'Max', price: 199000, credits: 46800, seats: 20 },
 ]
 /** Seedance 2.5 초당 차감 크레딧 (해상도별) */
-// 조직 결제 준비 여부 (정책: 준비 중). false면 조직 결제 버튼을 끄고 안내만 보여 준다.
-export const ORG_BILLING_READY = false
+// 조직 결제 준비 여부. 결정 104(2026-12-23): 월 결제 기준 보류 게이트 해제. false면 조직 결제 버튼을 끄고 안내만 보여 준다.
+export const ORG_BILLING_READY = true
 export const ORG_BILLING_NOTICE = '조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요.'
 
 export const VIDEO_RATES = { p480: 41, p720: 92, p1080: 226 }
@@ -38,8 +38,8 @@ export const PRICING_FAQ: { q: string, a: string }[] = [
   { q: '요금제마다 쓸 수 있는 모델이 다른가요?', a: '아니요. 모든 요금제에서 모든 기능과 모든 AI 모델을 씁니다. 차이는 크레딧 양뿐이에요.' },
   { q: '생성이 실패하면 크레딧은요?', a: '생성이 실패하면 쓴 크레딧은 자동으로 돌려받아요. 사용 내역에 + 로 남고 바로 다시 실행할 수 있어요.' },
   { q: '환불은 어떻게 하나요?', a: '결제 후 7일 이내라면, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.' },
-  { q: '조직 연간 계약은 할부로 낼 수 있나요?', a: '연간 계약은 연 1회 일시불이에요. 카드 할부는 카드사에서 나누는 거라 Xconda 청구는 일시불로 나가요. 환불은 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요.' },
-  { q: '해지하면 어떻게 되나요?', a: '개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 연간 계약을 중도 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요.' },
+  { q: '조직 구독은 어떻게 결제하나요?', a: '조직 구독은 매월 자동결제예요. 크레딧은 매달 지급되고 지급일부터 1년 동안 쓸 수 있어요. 연간 요금을 한 번에 내는 결제는 추후 열려요.' },
+  { q: '해지하면 어떻게 되나요?', a: '개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 구독을 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요.' },
 ]
 
 /**
@@ -48,7 +48,7 @@ export const PRICING_FAQ: { q: string, a: string }[] = [
  */
 export const ORG_COMPARE_COLUMNS = [
   { key: 'personal', title: '개인 구독', sub: '워크스페이스 없음' },
-  { key: 'org', title: '조직 구독', sub: '연간 계약 · 연 1회 일시불' },
+  { key: 'org', title: '조직 구독', sub: '월 결제 · 매월 자동결제' },
   { key: 'ent', title: 'Enterprise', sub: '신청 후 심사' },
 ] as const
 export const ORG_COMPARE_ROWS: { label: string, values: [string, string, string] }[] = [
@@ -60,5 +60,5 @@ export const ORG_COMPARE_ROWS: { label: string, values: [string, string, string]
   { label: '만료 예정 크레딧 확인·7일 전 알림', values: ['✕', '✓', '✓'] },
   { label: '크레딧 추가 요청', values: ['✕', '✕', '✓'] },
   { label: '크레딧 기한', values: ['다음 결제일에 사라짐', '지급일부터 1년', '별도 협의'] },
-  { label: '가격', values: [PRICE_FROM_LABEL, '플랜별 월 요금 × 12 / 년(연 1회 일시불)', '별도 협의'] },
+  { label: '가격', values: [PRICE_FROM_LABEL, '플랜별 월 요금 / 월', '별도 협의'] },
 ]

@@ -36,6 +36,7 @@ const href = computed(() => {
         <SegmentControl v-model="billing" tone="neutral" class="x-seg-keep w-50" aria-label="결제 주기" :options="[{ value: 'monthly', label: '월간 결제' }, { value: 'yearly', label: '연간 결제' }]" />
         <XHint text="연간 결제도 할인 없이 같은 금액이에요(월 요금 × 12, 연 1회 일시불 · 크레딧은 매월 지급)" side="bottom" />
       </template>
+      <XHint v-else-if="planTab === 'org'" text="조직 구독은 매월 자동결제예요. 연간 요금을 한 번에 내는 결제는 추후 열려요." side="bottom" />
     </div>
 
     <PlanCalculator v-show="planTab === 'sub'" v-model:recommended="recommended" cta />
@@ -56,10 +57,10 @@ const href = computed(() => {
     <div v-show="planTab === 'org'" class="pp-grid">
       <XCard v-for="p in plans" :key="'org-' + p.name" class="pp-card border-(--x-border)">
         <div class="flex flex-wrap items-center gap-2"><span class="pp-name">{{ p.name }}</span><span class="x-eyebrow ml-auto">워크스페이스 {{ p.seats }}명</span></div>
-        <div class="flex flex-wrap items-baseline gap-2"><span class="pp-price">₩{{ fmt(p.price * 12) }}</span><span class="x-aux">/년 · 연 1회 일시불</span></div>
-        <span class="x-aux">부가세 포함 · 월 요금 × 12</span>
+        <div class="flex flex-wrap items-baseline gap-2"><span class="pp-price">₩{{ fmt(p.price) }}</span><span class="x-aux">/월</span></div>
+        <span class="x-aux">부가세 포함</span>
         <span class="pp-credits">매달 {{ fmt(p.credits) }} 크레딧 지급 (지급일부터 1년)</span>
-        <XButton class="pp-cta" :disabled="!ORG_BILLING_READY" @click="openPay(p, 'org')">조직 연간 결제</XButton>
+        <XButton class="pp-cta" :disabled="!ORG_BILLING_READY" @click="openPay(p, 'org')">조직 구독 시작하기</XButton>
       </XCard>
     </div>
 
@@ -91,14 +92,14 @@ const href = computed(() => {
 
     <!-- 결제 확인 (21) -->
     <XModal v-show="showPay" class="z-10" :title="`${selected.name} 구독`" @close="showPay = false">
-        <SegmentControl v-model="payMode" class="x-seg-keep w-full" aria-label="결제 방식" :options="[{ value: 'personal', label: '개인 월간' }, { value: 'org', label: '조직 연간' }]" />
+        <SegmentControl v-model="payMode" class="x-seg-keep w-full" aria-label="결제 방식" :options="[{ value: 'personal', label: '개인 월간' }, { value: 'org', label: '조직 월간' }]" />
         <div class="pay-rows">
-      <div class="pay-row"><span class="pay-row-label">이번 결제</span><span>₩{{ fmt(payAmount) }} · 부가세 포함{{ payMode === 'org' ? ' · 연 1회 일시불' : ' · 매월 자동결제' }}</span></div>
+      <div class="pay-row"><span class="pay-row-label">이번 결제</span><span>₩{{ fmt(payAmount) }} · 부가세 포함 · 매월 자동결제</span></div>
       <div class="pay-row"><span class="pay-row-label">크레딧 지급</span><span v-if="payMode === 'org'">매월 {{ fmt(selected.credits) }} 크레딧 지급(지급일부터 1년)</span><span v-else>결제 즉시 {{ fmt(selected.credits) }} 크레딧 · 이월 없음</span></div>
-      <div class="pay-row"><span class="pay-row-label">{{ payMode === 'org' ? '다음 갱신일' : '다음 결제일' }}</span><span>{{ renewDate }}</span></div>
+      <div class="pay-row"><span class="pay-row-label">다음 결제일</span><span>{{ renewDate }}</span></div>
       <div class="pay-row"><span class="pay-row-label">해지하면</span><span v-if="payMode === 'org'" class="pay-row-value">해지한 달 말일까지 유지되고 그 뒤 종료돼요</span><span v-else class="pay-row-value">다음 결제일부터 자동 결제가 멈춰요 · 일할 환불은 없어요 · 쓰지 않은 크레딧은 다음 결제일에 사라져요</span></div>
         </div>
-        <p class="m-0 mt-5 border-t border-(--x-border) pt-4 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><span v-if="payMode === 'org'">계약 총액: ₩{{ fmt(payAmount) }} (연간 일시불) 실제 청구 금액: ₩{{ fmt(payAmount) }} · 부가세 포함 크레딧은 매월 지급되고 지급일부터 1년 동안 쓸 수 있어요. 다음 갱신일: {{ renewDate }} 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</span><span v-else>실제 청구 금액: ₩{{ fmt(payAmount) }} · 부가세 포함 매월 자동결제돼요. 다음 결제일: {{ renewDate }} 쓰지 않은 구독 크레딧은 다음 결제일에 사라지고 이월되지 않아요. 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요.</span></p>
+        <p class="m-0 mt-5 border-t border-(--x-border) pt-4 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><span v-if="payMode === 'org'">실제 청구 금액: ₩{{ fmt(payAmount) }} · 부가세 포함 매월 자동결제돼요. 크레딧은 매월 지급되고 지급일부터 1년 동안 쓸 수 있어요. 다음 결제일: {{ renewDate }} 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</span><span v-else>실제 청구 금액: ₩{{ fmt(payAmount) }} · 부가세 포함 매월 자동결제돼요. 다음 결제일: {{ renewDate }} 쓰지 않은 구독 크레딧은 다음 결제일에 사라지고 이월되지 않아요. 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요.</span></p>
         <p v-if="payMode === 'personal'" class="m-0 mt-3 text-(length:--x-text-sm) text-(--x-brand)">요금제를 바꾸면 지금 남은 구독 크레딧 <XCreditBadge variant="amount" />개는 사라져요</p>
         <div class="mt-6 flex justify-end gap-2">
           <XButton variant="outline" class="h-11 px-5" @click="showPay = false">취소</XButton>
@@ -111,7 +112,7 @@ const href = computed(() => {
         <p class="m-0 text-(length:--x-text-sm) font-medium text-(--x-text)">카드 승인 거절</p>
         <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">카드 정보나 결제 한도를 확인한 뒤 다시 결제해 주세요.</p>
         <div class="pay-rows">
-          <div class="pay-row"><span class="pay-row-label">선택한 요금제</span><span>{{ selected.name }} · {{ payMode === 'org' ? '연간 일시불' : '월간 자동결제' }}</span></div>
+          <div class="pay-row"><span class="pay-row-label">선택한 요금제</span><span>{{ selected.name }} · {{ payMode === 'org' ? '조직 월간 자동결제' : '월간 자동결제' }}</span></div>
           <div class="pay-row"><span class="pay-row-label">결제 예정 금액</span><span>₩{{ fmt(payAmount) }} · 부가세 포함</span></div>
         </div>
         <p class="m-0 mt-4 text-(length:--x-text-sm) text-(--x-text)">청구되지 않았고 기존 요금제와 크레딧은 그대로예요.</p>
