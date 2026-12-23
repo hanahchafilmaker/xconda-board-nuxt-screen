@@ -7,7 +7,7 @@ name: CI
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write  # [임시, PR 80] 기준선 커밋용. 다음 커밋에서 read로 되돌린다
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -87,6 +87,17 @@ jobs:
 
       # 기준선이 없는 화면은 playwright가 이번 실행의 캡처를 baseline-pages/에 새로 쓴다.
       # 그 파일을 아티팩트로 남겨, CI와 같은 OS·폰트로 만든 기준선을 내려받아 커밋할 수 있게 한다.
+      # [임시, PR 80 전용] CI가 만든 기준선을 이 브랜치에 커밋한다. 다음 커밋에서 지운다.
+      - name: 기준선 커밋 (임시)
+        if: always() && github.head_ref == 'claude/visual-baselines-1798001876'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$GITHUB_HEAD_REF"
+          git checkout -B "$GITHUB_HEAD_REF" "origin/$GITHUB_HEAD_REF"
+          git add visual-tests/baseline-pages
+          git commit -m "시각 회귀 기준 이미지 추가 (CI 환경에서 생성)" && git push origin "HEAD:$GITHUB_HEAD_REF"
+
       - name: 새 기준선 후보 보관
         if: always()
         uses: actions/upload-artifact@v4
