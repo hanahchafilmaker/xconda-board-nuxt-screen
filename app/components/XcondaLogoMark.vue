@@ -76,8 +76,8 @@ onMounted(() => {
 
 .is-loading { animation: mark-loading 1.4s ease-in-out infinite; }
 @keyframes mark-loading {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(253, 203, 29, .3)); }
-  50% { transform: scale(1.12); filter: brightness(1.15) drop-shadow(0 0 9px rgba(253, 203, 29, .8)); }
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px color-mix(in srgb, var(--x-brand) 30%, transparent)); }
+  50% { transform: scale(1.12); filter: brightness(1.15) drop-shadow(0 0 9px color-mix(in srgb, var(--x-brand) 80%, transparent)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

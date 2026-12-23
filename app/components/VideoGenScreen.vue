@@ -607,5 +607,5 @@ watch(videoModel, (id, prevId) => {
 </template>
 
 <style scoped>
-.toggle-active { background-color: rgba(255,255,255,0.14) !important; border-color: var(--x-brand) !important; }
+.toggle-active { background-color: color-mix(in srgb, var(--x-white) 14%, transparent) !important; border-color: var(--x-brand) !important; }
 </style>

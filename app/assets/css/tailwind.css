@@ -307,6 +307,8 @@
   --x-w-560: 560px;
   --x-w-638: 638px;
   --x-w-885: 885px;
+  --x-brand-deep: #f59e0b; /* 브랜드 그라데이션 끝색 */
+  --x-rose: #e11d48;
   --x-white: #ffffff;
   --x-black: #000000;
   --x-radius-sm: 6px;
@@ -345,6 +347,14 @@
   --x-text-lg: 18px;
   --x-text-xl: 22px;
   --x-text-2xl: 30px;
+  /* 제목·큰 숫자 (2026-12-23 px 글자 크기 정리) */
+  --x-text-md: 16px;
+  --x-text-h1-sm: 26px;
+  --x-text-h1: 32px;
+  --x-text-h2-lg: 34px;
+  --x-text-display: 36px;
+  --x-text-hero: 44px;
+  --x-text-stat: 46px;
 
   /* shadcn 변수 -> 정본 매핑 */
   --background: var(--x-bg);
@@ -498,8 +508,8 @@
    * 채택 안 함: 본문 16px 일괄(15px 한국어 조밀 앱 스케일과 충돌),
    *   터치 44px 전역 강제(버튼 감사와 중복·조밀 툴바 파괴), 디자인 시스템
    *   생성기 팔레트/폰트 교체(브랜드 #fdcb1d·Noto Sans KR 정본 유지). */
-  .x-display { font-size: 36px; line-height: 1.2; font-weight: 800; letter-spacing: -0.8px; color: var(--x-text-strong); text-wrap: balance; }
-  .x-h1 { font-size: 32px; line-height: 1.3; font-weight: 800; letter-spacing: -0.03em; color: var(--x-text-strong); text-wrap: balance; }
+  .x-display { font-size: var(--x-text-display); line-height: 1.2; font-weight: 800; letter-spacing: -0.8px; color: var(--x-text-strong); text-wrap: balance; }
+  .x-h1 { font-size: var(--x-text-h1); line-height: 1.3; font-weight: 800; letter-spacing: -0.03em; color: var(--x-text-strong); text-wrap: balance; }
   .x-h2 { font-size: var(--x-text-xl); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; color: var(--x-text-strong); text-wrap: balance; }
   .x-h3 { font-size: var(--x-text-base); line-height: 1.45; font-weight: 700; letter-spacing: -0.01em; color: var(--x-text-strong); text-wrap: balance; }
   .x-subtitle { font-size: var(--x-text-base); line-height: 1.6; letter-spacing: -0.01em; font-weight: 400; color: var(--x-text-2); text-wrap: pretty; }
@@ -517,7 +527,7 @@
   /* 모바일 폭에서 제목 한 단계 축소 (/service 밖 화면 포함) */
   @media (max-width: 767px) {
     .x-display { font-size: var(--x-text-2xl); }
-    .x-h1 { font-size: 26px; }
+    .x-h1 { font-size: var(--x-text-h1-sm); }
   }
   /* 섹션 눈썹 라벨: 제목 위 작은 브랜드 라벨로 섹션 시작을 또렷하게 */
   .x-eyebrow { font-size: var(--x-text-xs); line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; color: var(--x-brand); }

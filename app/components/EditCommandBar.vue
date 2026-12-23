@@ -55,7 +55,7 @@ function run() {
   color: var(--x-text); font-size: var(--x-text-sm); outline: none;
 }
 .edit-command-input::placeholder { color: var(--x-text-3); }
-.edit-command-input:focus-visible { border-color: var(--x-brand); box-shadow: 0 0 0 2px rgba(253, 203, 29, .25); }
+.edit-command-input:focus-visible { border-color: var(--x-brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--x-brand) 25%, transparent); }
 .edit-command-run {
   flex: none; height: 40px; padding: 0 14px; border-radius: var(--x-radius-md); cursor: pointer;
   background: var(--x-elevated); border: 1px solid var(--x-border);

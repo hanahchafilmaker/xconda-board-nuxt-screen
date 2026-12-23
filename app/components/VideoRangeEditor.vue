@@ -345,7 +345,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
         />
         <!-- 재생 헤드 -->
         <div class="pointer-events-none absolute inset-y-0 z-10 w-(--x-w-2) bg-white shadow" :style="{ left: `calc(${playPct}% - 1px)` }">
-          <span class="absolute -left-[5px] top-0 h-3 w-3 rounded-full bg-white shadow" />
+          <span class="absolute -left-1.25 top-0 h-3 w-3 rounded-full bg-white shadow" />
         </div>
         <!-- 시작 핸들 -->
         <div

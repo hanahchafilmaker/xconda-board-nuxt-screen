@@ -63,5 +63,5 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 <style scoped>
 /* PC 이미지 도구 필터 활성 표시 — 원본 pc-12 scoped 스타일 그대로.
    버튼이 이 블록 안으로 들어와 부모 scoped 스타일이 닿지 않으므로 여기서 둔다. */
-.toggle-active { background-color: rgba(255,255,255,0.14) !important; border-color: var(--x-brand) !important; }
+.toggle-active { background-color: color-mix(in srgb, var(--x-white) 14%, transparent) !important; border-color: var(--x-brand) !important; }
 </style>

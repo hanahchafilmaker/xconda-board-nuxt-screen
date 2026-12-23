@@ -62,7 +62,7 @@ const hubHref = 'https://hub.xconda.ai'
 .hub-related-thumb { position:relative; display:block; width:116px; flex-shrink:0; overflow:hidden; aspect-ratio:16/10; border-radius:var(--x-radius-md); background:var(--x-elevated); }
 .hub-related-thumb img { width:100%; height:100%; object-fit:cover; }
 .hub-related-play { position:absolute; left:50%; top:50%; display:flex; width:36px; height:36px; align-items:center; justify-content:center; transform:translate(-50%,-50%); border-radius:var(--x-radius-pill); background:var(--x-brand); color:var(--x-black); }
-.hub-related-duration { position:absolute; right:6px; bottom:6px; padding:2px 6px; border-radius:var(--x-radius-pill); background:rgba(0,0,0,.78); color:var(--x-white); font-size:var(--x-text-xs); font-weight:750; }
+.hub-related-duration { position:absolute; right:6px; bottom:6px; padding:2px 6px; border-radius:var(--x-radius-pill); background:color-mix(in srgb, var(--x-black) 78%, transparent); color:var(--x-white); font-size:var(--x-text-xs); font-weight:750; }
 .hub-related-copy { display:flex; min-width:0; flex:1; flex-direction:column; gap:4px; }
 .hub-related-copy small { color:var(--x-brand); font-size:var(--x-text-xs); font-weight:800; }
 .hub-related-copy strong { font-size:var(--x-text-sm); line-height:1.42; }

@@ -25,7 +25,7 @@
     transparent 250deg,
     color-mix(in srgb, var(--x-beam-color, var(--x-brand)) 35%, transparent) 300deg,
     var(--x-beam-color, var(--x-brand)) 335deg,
-    var(--x-beam-hot, #fff7d6) 360deg
+    var(--x-beam-hot) 360deg
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;

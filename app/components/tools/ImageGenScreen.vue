@@ -95,7 +95,7 @@ const layerDefaults = [
   { id: 'text', name: '텍스트', visible: true, x: 6, y: 6, w: 52, h: 20, radius: '8px', bg: 'rgba(17,17,17,0.72)', fg: 'var(--x-brand)', caption: '여름 세일' },
   { id: 'prop', name: '소품', visible: true, x: 66, y: 52, w: 24, h: 34, radius: '999px', bg: 'linear-gradient(160deg,var(--x-sample-prop-from),var(--x-sample-prop-to))', fg: 'var(--x-sample-prop-fg)', caption: '소품' },
   { id: 'person', name: '인물', visible: true, x: 34, y: 30, w: 30, h: 62, radius: '46% 46% 12px 12px', bg: 'linear-gradient(180deg,var(--x-sample-person-from),var(--x-sample-person-to))', fg: 'var(--x-sample-person-fg)', caption: '인물' },
-  { id: 'background', name: '배경', visible: true, x: 0, y: 0, w: 100, h: 100, radius: '0px', bg: 'linear-gradient(180deg,var(--x-sample-scene-sky-from) 0%,var(--x-sample-scene-sky-to) 46%,var(--x-sample-scene-ground-from) 46.2%,var(--x-sample-scene-ground-to) 100%)', fg: 'rgba(255,255,255,0.85)', caption: '배경' },
+  { id: 'background', name: '배경', visible: true, x: 0, y: 0, w: 100, h: 100, radius: '0px', bg: 'linear-gradient(180deg,var(--x-sample-scene-sky-from) 0%,var(--x-sample-scene-sky-to) 46%,var(--x-sample-scene-ground-from) 46.2%,var(--x-sample-scene-ground-to) 100%)', fg: 'color-mix(in srgb, var(--x-white) 85%, transparent)', caption: '배경' },
 ]
 const layers = ref(layerDefaults.map((l) => ({ ...l })))
 const selectedLayerId = ref('person')
@@ -201,7 +201,7 @@ const onLayerKeydown = (event, layer) => {
             </div>
             <div>
               <div class="x-prompt-head"><p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">프롬프트<XHint text="@를 치면 내 에셋을 불러와요. 작성하는 동안 프롬프트·레퍼런스가 자동 저장돼요." /></p></div>
-              <div class="x-prompt-box"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-24 w-full resize-none rounded-lg border border-(--x-border) bg-[rgba(255,255,255,0.03)] p-3 pb-12 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
+              <div class="x-prompt-box"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-24 w-full resize-none rounded-lg border border-(--x-border) bg-(--x-white)/3 p-3 pb-12 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
               <div class="x-prompt-meta"><span class="flex-1" /><span class="shrink-0 pt-0.5 tabular-nums x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
             </div>
             <div class="flex flex-wrap gap-2">

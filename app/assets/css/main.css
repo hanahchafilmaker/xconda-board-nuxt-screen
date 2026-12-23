@@ -574,7 +574,7 @@ button.rounded-full.h-6.w-6 { min-height: 24px; height: 24px; width: 24px; }
   gap: var(--x-space-4, 4px);
   margin-top: var(--x-space-8, 8px);
   padding: var(--x-space-8, 8px) 0 var(--x-space-4, 4px);
-  background: var(--x-panel, #111);
+  background: var(--x-panel);
   border-top: 1px solid var(--x-border);
 }
 /* 모바일 폭에서는 생성 바를 화면 하단에 고정한다 (UX F4 보정 2026-12-20).

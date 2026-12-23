@@ -105,7 +105,7 @@ function onDownload() { toast.success('다운로드를 시작했어요') }
 .dl-icon {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   width: 48px; height: 48px; border-radius: var(--x-radius-md);
-  background: rgba(253,203,29,0.12); color: var(--x-brand);
+  background: color-mix(in srgb, var(--x-brand) 12%, transparent); color: var(--x-brand);
 }
 .dl-title h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--x-text-base); font-weight: 900; color: var(--x-text); }
 .dl-beta {
@@ -137,7 +137,7 @@ function onDownload() { toast.success('다운로드를 시작했어요') }
 .dl-step-num {
   flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   width: 22px; height: 22px; border-radius: 50%; margin-top: 1px;
-  background: rgba(253,203,29,0.14); color: var(--x-brand); font-size: var(--x-text-xs); font-weight: 900;
+  background: color-mix(in srgb, var(--x-brand) 14%, transparent); color: var(--x-brand); font-size: var(--x-text-xs); font-weight: 900;
 }
 .dl-note { margin: 14px 0 0; color: var(--x-text-dim); font-size: var(--x-text-xs); line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .dl-chevron { transition: none; } }

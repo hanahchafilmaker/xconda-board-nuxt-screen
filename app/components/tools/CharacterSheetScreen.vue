@@ -57,7 +57,7 @@ function confirmPick() {
       <XCard class="gap-0 py-0 w-full shrink-0 lg:w-75">
         <CardContent class="space-y-0 px-5 pt-5 pb-4">
           <p class="text-(length:--x-text-xs)">사진 넣기</p>
-          <div class="mt-2 flex h-49.5 items-center justify-center rounded-md border border-dashed border-(--x-border) bg-[rgba(255,255,255,0.03)]">
+          <div class="mt-2 flex h-49.5 items-center justify-center rounded-md border border-dashed border-(--x-border) bg-(--x-white)/3">
             <XButton as="a" href="#screen-07" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">사진 넣기</XButton>
           </div>
           <div class="mt-4 grid grid-cols-2 gap-4">
@@ -73,7 +73,7 @@ function confirmPick() {
               <XButton v-else variant="outline" class="mt-2 h-8 gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="프로젝트 에셋에서 골라요" :data-pick="slot.id" @click="openPicker(slot.id)"><Plus :size="14" />프로젝트에서</XButton>
             </div>
           </div>
-          <div class="pt-4"><label for="pc-07-name" class="block text-(length:--x-text-xs)">이름</label><XInput id="pc-07-name" v-model="sheetName" placeholder="예) 유나 — 해변 운전자" class="mt-2 h-10 border-(--x-border) bg-[rgba(255,255,255,0.03)] text-(--x-text)" /></div>
+          <div class="pt-4"><label for="pc-07-name" class="block text-(length:--x-text-xs)">이름</label><XInput id="pc-07-name" v-model="sheetName" placeholder="예) 유나 — 해변 운전자" class="mt-2 h-10 border-(--x-border) bg-(--x-white)/3 text-(--x-text)" /></div>
           <div class="flex items-center gap-3 pt-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
           <div class="pt-2">
             <XButton type="button" class="h-10 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="makeSheet">캐릭터 시트 만들기<span class="text-(length:--x-text-xs) font-normal text-black/70">크레딧 확인 중</span></XButton>

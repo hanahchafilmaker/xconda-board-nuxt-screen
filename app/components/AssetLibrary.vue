@@ -335,7 +335,7 @@ watch([tab, scope, currentProject, view], () => {
         <XButton variant="outline" aria-label="프로젝트 메뉴" aria-haspopup="menu" :aria-expanded="projMenuOpen" :disabled="!canManageProject"
           class="flex h-11 w-11 items-center justify-center disabled:opacity-40"
           @click="projMenuOpen = !projMenuOpen"><MoreHorizontal :size="18" /></XButton>
-        <div v-if="projMenuOpen" class="x-popover absolute left-0 top-[48px] z-30 w-55 rounded-xl border border-(--x-border) bg-(--x-elevated) p-1.5 shadow-2xl" role="menu" aria-label="프로젝트 메뉴">
+        <div v-if="projMenuOpen" class="x-popover absolute left-0 top-12 z-30 w-55 rounded-xl border border-(--x-border) bg-(--x-elevated) p-1.5 shadow-2xl" role="menu" aria-label="프로젝트 메뉴">
           <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openCopy"><CopyPlus :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 복사</XMenuItem>
           <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openRename"><Pencil :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 이름 변경</XMenuItem>
         </div>
@@ -503,7 +503,7 @@ watch([tab, scope, currentProject, view], () => {
   </div>
 
   <!-- 선택 액션 바 -->
-  <div v-if="selected.size" class="inset-x-0 z-20 px-4 pb-4" :class="isMo ? 'sticky bottom-[76px]' : 'absolute bottom-0'">
+  <div v-if="selected.size" class="inset-x-0 z-20 px-4 pb-4" :class="isMo ? 'sticky bottom-19' : 'absolute bottom-0'">
     <div class="mx-auto flex max-w-215 flex-wrap items-center gap-2 rounded-2xl border border-(--x-border-strong) bg-(--x-elevated)/97 p-2 shadow-2xl backdrop-blur">
       <span class="px-2 text-(length:--x-text-sm) font-bold text-(--x-text)"><span>{{ selected.size }}</span><span>개 선택됨</span></span>
       <XTextButton type="button" class="flex h-11 items-center rounded-xl px-3 text-(length:--x-text-sm) font-bold text-(--x-text-soft) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="selectAllVisible">보이는 것 모두 선택</XTextButton>

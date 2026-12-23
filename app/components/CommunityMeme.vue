@@ -274,10 +274,10 @@ function shareMyAsset() {
 .community-asset-thumb {
   display: flex; aspect-ratio: 16 / 9; width: 100%;
   flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  color: rgba(255,255,255,.82); font-size: var(--x-text-sm); font-weight: 700;
+  color: color-mix(in srgb, var(--x-white) 82%, transparent); font-size: var(--x-text-sm); font-weight: 700;
   background:
-    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--x-white) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--x-white) 5%, transparent) 1px, transparent 1px),
     linear-gradient(135deg, var(--x-thumb-from), var(--x-thumb-to));
   background-size: 36px 36px, 36px 36px, cover;
 }

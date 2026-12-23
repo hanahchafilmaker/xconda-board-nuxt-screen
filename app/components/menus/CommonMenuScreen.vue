@@ -124,7 +124,7 @@ const { onDragPointerDown: moOnDragPointerDown, onDragClickCapture: moOnDragClic
       </div>
     </main>
   </div>
-  <XDropdown v-show="pcShowStudio" class="x-popover absolute top-[52px] left-[157px] z-10 w-125 gap-0 py-0 shadow-xl">
+  <XDropdown v-show="pcShowStudio" class="x-popover absolute top-13 left-39.25 z-10 w-125 gap-0 py-0 shadow-xl">
     <CardContent class="space-y-1 p-2">
       <div>
         <p class="pt-2 pb-1 text-(length:--x-text-xs) text-(--x-text-3)">시작</p>

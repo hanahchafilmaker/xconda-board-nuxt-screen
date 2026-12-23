@@ -112,7 +112,7 @@ function selectTool(slug: string) {
 .guide-tabs { display:flex; gap:var(--x-space-8); overflow-x:auto; padding:var(--x-space-12) var(--x-space-16); border-bottom:1px solid var(--x-border); scrollbar-width:none; }
 .guide-tabs::-webkit-scrollbar { display:none; }
 .guide-tab { height:44px; min-height:44px; flex-shrink:0; padding:0 var(--x-space-16) !important; border:0; border-radius:var(--x-radius-md); background:var(--x-elevated); color:var(--x-text-2); font-size:var(--x-text-sm); font-weight:600; cursor:pointer; white-space:nowrap; }
-.guide-tab.active { background:rgba(253,203,29,0.14); color:var(--x-brand); font-weight:800; box-shadow:inset 0 0 0 1px rgba(253,203,29,0.55); }
+.guide-tab.active { background:color-mix(in srgb, var(--x-brand) 14%, transparent); color:var(--x-brand); font-weight:800; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--x-brand) 55%, transparent); }
 /* 타이포는 공통 .x-eyebrow/.x-h1/.x-subtitle (위계 통일 2026-12-20) — 여기서는 간격만 */
 .guide-video-wrap { margin-top:var(--x-space-24); }
 .guide-card { margin-top:var(--x-space-16); padding:var(--x-space-20); }

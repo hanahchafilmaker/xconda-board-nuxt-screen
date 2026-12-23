@@ -64,7 +64,7 @@ function onClick() {
 .mic-btn:hover { border-color: var(--x-brand); color: var(--x-brand); }
 .mic-btn:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
 .mic-btn.listening {
-  background: rgba(255, 90, 79, .14); border-color: var(--x-error, var(--x-error));
+  background: color-mix(in srgb, var(--x-error) 14%, transparent); border-color: var(--x-error, var(--x-error));
   color: var(--x-error, var(--x-error));
   animation: mic-pulse 1.2s ease-in-out infinite;
 }
@@ -74,8 +74,8 @@ function onClick() {
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 @keyframes mic-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 79, .35); }
-  50% { box-shadow: 0 0 0 7px rgba(255, 90, 79, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--x-error) 35%, transparent); }
+  50% { box-shadow: 0 0 0 7px transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mic-btn.listening { animation: none; }
