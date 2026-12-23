@@ -246,7 +246,7 @@ function onClick(e) {
     <!-- 추가 메뉴 (빈 곳 길게 누르기 / 타임라인 +) -->
     <div v-if="s.addModal === 'add'" class="absolute bottom-20 left-1/2 z-40 max-h-[calc(100%-96px)] w-[min(300px,92%)] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-xl bg-(--x-chip) p-2.5 shadow-2xl" role="menu" aria-label="추가">
       <p class="m-0 px-1 pb-1.5 text-(length:--x-text-xs) text-white/50">추가</p>
-      <input type="search" aria-label="소품·동물 검색·만들기" placeholder="소품·동물 검색·만들기 (예: 빨간 오토바이)" class="h-10 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-(length:--x-text-xs) text-white outline-none placeholder:text-white/40">
+      <XInput type="search" aria-label="소품·동물 검색·만들기" placeholder="소품·동물 검색·만들기 (예: 빨간 오토바이)" />
       <XMenuItem type="button" class="mt-1.5 flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="add-item" data-val="카메라">🎥 카메라</XMenuItem>
       <XMenuItem v-for="person in ['남자 (1.75m)', '여자 (1.62m)', '어린이 (1.2m)']" :key="person" type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="add-item" :data-val="person">♟ {{ person }}</XMenuItem>
       <div class="my-1.5 border-t border-white/10" />
@@ -261,7 +261,7 @@ function onClick(e) {
         <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-white/55">· 의도: {{ motionFor }}은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고</p></div>
         <XTextButton type="button" aria-label="닫기" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-white/60 hover:text-white" data-act="motion-close">✕</XTextButton>
       </div>
-      <input type="search" aria-label="동작 검색" placeholder="동작 검색 · 문장을 적고 Enter = AI가 바꾸기" class="mt-2.5 h-10 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-(length:--x-text-xs) text-white outline-none placeholder:text-white/40">
+      <XInput type="search" aria-label="동작 검색" placeholder="동작 검색 · 문장을 적고 Enter = AI가 바꾸기" class="mt-2.5" />
       <p class="m-0 mt-2.5 text-(length:--x-text-xs) font-semibold text-(--x-brand-hover)">★ 추천</p>
       <div class="mt-1 flex flex-col">
         <XMenuItem v-for="[title, meta] in [['의자에 앉기','앉기·일어서기 · 8.0s · 의도 전용 클립'],['바닥에 앉아 쉬기','앉기·일어서기 · 8.0s · 의도 전용 클립'],['앉았다 일어서기','앉기·일어서기 · 7.7s · 의도 전용 클립'],['의자에 앉기','앉기·일어서기 · 4.5s · 태그 일치 3'],['앉아서 기지개','앉기·일어서기 · 8.0s · 태그 일치 2']]" :key="meta" type="button" class="rounded-md px-3 py-1.5 text-left hover:bg-white/10" data-act="motion-pick" :data-val="title">
@@ -283,10 +283,10 @@ function onClick(e) {
         <XChip as="button" type="button" :selected="fov === deg" v-for="[deg, name] in [['180°','EWS'],['107°','WS'],['84°','MW'],['63°','W'],['47°','MID'],['29°','CU'],['18°','MCU'],['12°','TIGHT'],['8°','ECU']]" :key="deg" class="rounded-md px-1.5 py-1 text-center leading-tight"  data-act="fov" :data-val="deg"><span class="block text-(length:--x-text-xs)">{{ deg }}</span><span class="block text-(length:--x-text-xs)">{{ name }}</span></XChip>
       </div>
       <div class="mt-3 flex flex-col gap-2 text-(length:--x-text-xs)">
-        <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">↗ 렌즈 (Lens)</span><select aria-label="렌즈" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>8mm (원형 어안) - 180°</option><option>24mm - 84°</option><option>35mm - 63°</option></select></label>
-        <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">◎ 추적 피사체 (Target)</span><select aria-label="추적 피사체" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>👤 진서</option><option>예은</option><option>서영</option></select></label>
-        <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">🎬 카메라 무브 (Move)</span><select aria-label="카메라 무브" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>Static (고정)</option><option>아크(오빗)</option><option>돌리 인</option></select></label>
-        <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">▶ 앵글 (Angle)</span><select aria-label="앵글" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>Eye-Level (아이레벨)</option><option>하이앵글</option><option>로우앵글</option></select></label>
+        <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">↗ 렌즈 (Lens)</span><XSelect aria-label="렌즈" class="min-w-0 flex-1"><option>8mm (원형 어안) - 180°</option><option>24mm - 84°</option><option>35mm - 63°</option></XSelect></label>
+        <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">◎ 추적 피사체 (Target)</span><XSelect aria-label="추적 피사체" class="min-w-0 flex-1"><option>👤 진서</option><option>예은</option><option>서영</option></XSelect></label>
+        <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">🎬 카메라 무브 (Move)</span><XSelect aria-label="카메라 무브" class="min-w-0 flex-1"><option>Static (고정)</option><option>아크(오빗)</option><option>돌리 인</option></XSelect></label>
+        <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">▶ 앵글 (Angle)</span><XSelect aria-label="앵글" class="min-w-0 flex-1"><option>Eye-Level (아이레벨)</option><option>하이앵글</option><option>로우앵글</option></XSelect></label>
       </div>
       <div class="mt-3 flex items-center gap-2 text-(length:--x-text-xs) text-white/70"><span>↕ 높이 Z (m)</span><span class="flex-1" /><span class="rounded-sm bg-black/40 px-2.5 py-1 tabular-nums text-white">{{ camZ.toFixed(2) }}</span></div>
       <input type="range" min="0" max="8" step="0.05" :value="camZ" aria-label="카메라 높이" class="mt-1.5 w-full accent-(--x-brand)" @input="camZ = Number($event.target.value)">
@@ -337,9 +337,9 @@ function onClick(e) {
     <div v-if="expanded" class="absolute left-1/2 z-30 w-[min(880px,96%)] -translate-x-1/2 rounded-t-2xl bg-(--x-elevated) p-2.5 shadow-2xl" :class="isMo ? 'bottom-[68px]' : 'bottom-[60px]'" aria-label="마스터 타임라인 패널">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-1 py-1 text-(length:--x-text-xs) text-white/80">
         <span class="tabular-nums">{{ Math.round(s.playhead / 100 * 240) }} / 240 f · {{ (s.playhead / 10).toFixed(2) }}s</span>
-        <label class="flex items-center gap-2">컷 길이 <input value="10" aria-label="컷 길이 초" class="h-7 w-14 rounded-sm bg-black/40 px-2 text-white outline-none"> s</label>
-        <label class="flex items-center gap-2">fps <select aria-label="fps" class="h-7 rounded-sm bg-black/40 px-1.5 text-white outline-none"><option>24</option><option>30</option></select></label>
-        <label class="flex items-center gap-2">무빙 곡선 <select aria-label="무빙 곡선" class="h-7 rounded-sm bg-black/40 px-1.5 text-white outline-none"><option>가감속</option><option>일정</option></select></label>
+        <label class="flex items-center gap-2">컷 길이 <XInput size="sm" model-value="10" aria-label="컷 길이 초" class="w-14" /> s</label>
+        <label class="flex items-center gap-2">fps <XSelect size="sm" aria-label="fps"><option>24</option><option>30</option></XSelect></label>
+        <label class="flex items-center gap-2">무빙 곡선 <XSelect size="sm" aria-label="무빙 곡선"><option>가감속</option><option>일정</option></XSelect></label>
       </div>
       <XTabs v-model="masterTab" class="mt-1.5" size="sm" label="타임라인 종류" :tabs="[{ value: 'cut', label: '▦ 컷·액션' }, { value: 'master', label: '◉ 마스터 타임라인' }]" />
       <div class="relative mt-2 overflow-hidden rounded-lg bg-black/60">
@@ -361,7 +361,7 @@ function onClick(e) {
       <template v-if="keyModal === 'motion'">
         <p class="m-0 mt-3 text-(length:--x-text-sm) font-bold text-white">{{ s.selected.type === '인물' ? s.selected.name : '진서' }}</p>
         <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-white/55">· 의도: 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서</p>
-        <input type="search" aria-label="동작 검색" placeholder="동작 검색 · 문장을 적고 Enter = AI가 바꾸기" class="mt-2.5 h-10 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-(length:--x-text-xs) text-white outline-none placeholder:text-white/40">
+        <XInput type="search" aria-label="동작 검색" placeholder="동작 검색 · 문장을 적고 Enter = AI가 바꾸기" class="mt-2.5" />
         <p class="m-0 mt-2.5 text-(length:--x-text-xs) font-semibold text-(--x-brand-hover)">★ 추천</p>
         <XMenuItem v-for="[title, meta] in [['물건 앞으로 가서 몸 숙여 집어 다른 곳에 놓기','물건 다루기 · 8.2s · 0.0m/s · CMU 전체 목록'],['물건 앞으로 가서 쪼그려 집어 다른 곳에 놓기','앉기·일어서기 · 8.8s · 0.0m/s · CMU 전체 목록'],['물건 앞으로 가서 집어 다른 곳에 놓기','물건 다루기 · 9.4s · 0.0m/s · CMU 전체 목록']]" :key="meta" type="button" class="block w-full rounded-md px-3 py-1.5 text-left hover:bg-white/10" data-act="motion-pick" :data-val="title">
           <span class="block text-(length:--x-text-xs) font-semibold text-white">{{ title }}</span>
@@ -374,9 +374,9 @@ function onClick(e) {
           <XChip as="button" type="button" :selected="fov === deg" v-for="[deg, name] in [['180°','EWS'],['107°','WS'],['84°','MW'],['63°','W'],['47°','MID'],['29°','CU'],['18°','MCU'],['12°','TIGHT'],['8°','ECU']]" :key="deg" class="rounded-md px-1.5 py-1 text-center leading-tight"  data-act="fov" :data-val="deg"><span class="block text-(length:--x-text-xs)">{{ deg }}</span><span class="block text-(length:--x-text-xs)">{{ name }}</span></XChip>
         </div>
         <div class="mt-3 flex flex-col gap-2 text-(length:--x-text-xs)">
-          <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">↗ 렌즈 (Lens)</span><select aria-label="렌즈" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>8mm (원형 어안) - 180°</option><option>24mm - 84°</option><option>35mm - 63°</option></select></label>
-          <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">🎬 카메라 무브 (Move)</span><select aria-label="카메라 무브" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>Static (고정)</option><option>아크(오빗)</option><option>돌리 인</option></select></label>
-          <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">▶ 앵글 (Angle)</span><select aria-label="앵글" class="h-9 min-w-0 flex-1 rounded-md bg-black/40 px-2 text-white outline-none"><option>Eye-Level (아이레벨)</option><option>하이앵글</option><option>로우앵글</option></select></label>
+          <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">↗ 렌즈 (Lens)</span><XSelect aria-label="렌즈" class="min-w-0 flex-1"><option>8mm (원형 어안) - 180°</option><option>24mm - 84°</option><option>35mm - 63°</option></XSelect></label>
+          <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">🎬 카메라 무브 (Move)</span><XSelect aria-label="카메라 무브" class="min-w-0 flex-1"><option>Static (고정)</option><option>아크(오빗)</option><option>돌리 인</option></XSelect></label>
+          <label class="flex items-center gap-2 text-white/70"><span class="w-28 shrink-0">▶ 앵글 (Angle)</span><XSelect aria-label="앵글" class="min-w-0 flex-1"><option>Eye-Level (아이레벨)</option><option>하이앵글</option><option>로우앵글</option></XSelect></label>
         </div>
         <div class="mt-3 flex items-center gap-2 text-(length:--x-text-xs) text-white/70"><span>↕ 높이 Z (m)</span><span class="flex-1" /><span class="rounded-sm bg-black/40 px-2.5 py-1 tabular-nums text-white">{{ camZ.toFixed(2) }}</span></div>
         <input type="range" min="0" max="8" step="0.05" :value="camZ" aria-label="카메라 높이" class="mt-1.5 w-full accent-(--x-brand)" @input="camZ = Number($event.target.value)">
@@ -397,7 +397,7 @@ function onClick(e) {
       </div>
       <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-white/55">블렌더와 연동해 장면을 편집해요. 제품 내장·사용자 배포가 아니며, 실제 Baku 실행은 목업이에요.</p>
       <label class="mt-3 block text-(length:--x-text-xs) font-semibold text-white/70">자연어 지시
-        <textarea v-model="agentInstruction" rows="3" aria-label="자연어 지시 입력" class="mt-1.5 w-full resize-y rounded-lg border border-white/15 bg-black/50 p-2.5 text-(length:--x-text-sm) leading-relaxed text-white outline-none placeholder:text-white/40 focus:border-(--x-brand)" placeholder="예: 장독대를 1.2m 옮기고 렌즈를 35mm로 바꿔줘" />
+        <XTextarea v-model="agentInstruction" rows="3" aria-label="자연어 지시 입력" class="mt-1.5" placeholder="예: 장독대를 1.2m 옮기고 렌즈를 35mm로 바꿔줘" />
       </label>
       <XButton class="mt-2 w-full text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="agent-preview">diff 미리보기</XButton>
       <div v-if="agentDiff" class="mt-3 rounded-lg border border-white/12 bg-black/40 p-3" aria-label="diff 미리보기">

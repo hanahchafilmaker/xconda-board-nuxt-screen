@@ -10,7 +10,6 @@ const props = defineProps({
 })
 const s = props.s
 const ctl = props.device === 'mo' ? 'h-11' : 'h-8'
-const inp = 'mt-1 w-full rounded-md border border-(--x-border) bg-(--x-panel) px-2 text-(length:--x-text-xs) text-(--x-text) outline-none focus:border-(--x-brand)'
 const lab = 'text-(length:--x-text-xs) text-(--x-text-3)'
 
 // AI 제작 일괄 차감(처음 100·재생성 50)에 포함
@@ -48,55 +47,55 @@ function onClick(e) {
 
     <!-- 인물 -->
     <div v-if="s.selected.type === '인물'" class="grid grid-cols-2 gap-2">
-      <label :class="lab" class="col-span-2">이름<input :value="s.selected.name" aria-label="인물 이름" :class="[inp, ctl]"></label>
+      <label :class="lab" class="col-span-2">이름<XInput size="sm" :model-value="s.selected.name" aria-label="인물 이름" /></label>
       <label :class="lab">역할
-        <select aria-label="역할" :class="[inp, ctl]"><option>주연</option><option>조연</option><option>단역</option></select>
+        <XSelect size="sm" aria-label="역할" class="mt-1"><option>주연</option><option>조연</option><option>단역</option></XSelect>
       </label>
-      <label :class="lab">키<input value="1.75m" aria-label="키" :class="[inp, ctl]"></label>
-      <label :class="lab">위치 X<input value="2.4m" aria-label="위치 X" :class="[inp, ctl]"></label>
-      <label :class="lab">위치 Y<input value="3.1m" aria-label="위치 Y" :class="[inp, ctl]"></label>
-      <label :class="lab">바라보는 방향<input value="45°" aria-label="바라보는 방향" :class="[inp, ctl]"></label>
+      <label :class="lab">키<XInput size="sm" model-value="1.75m" aria-label="키" /></label>
+      <label :class="lab">위치 X<XInput size="sm" model-value="2.4m" aria-label="위치 X" /></label>
+      <label :class="lab">위치 Y<XInput size="sm" model-value="3.1m" aria-label="위치 Y" /></label>
+      <label :class="lab">바라보는 방향<XInput size="sm" model-value="45°" aria-label="바라보는 방향" /></label>
       <label :class="lab">동선 속도
-        <select aria-label="동선 속도" :class="[inp, ctl]"><option>느림</option><option selected>보통</option><option>빠름</option></select>
+        <XSelect size="sm" aria-label="동선 속도" class="mt-1"><option>느림</option><option selected>보통</option><option>빠름</option></XSelect>
       </label>
-      <label :class="lab" class="col-span-2">동선 메모<input value="테이블 쪽으로 걸어감" aria-label="동선 메모" :class="[inp, ctl]"></label>
+      <label :class="lab" class="col-span-2">동선 메모<XInput size="sm" model-value="테이블 쪽으로 걸어감" aria-label="동선 메모" /></label>
     </div>
 
     <!-- 카메라 -->
     <div v-else-if="s.selected.type === '카메라'" class="grid grid-cols-2 gap-2">
-      <label :class="lab" class="col-span-2">이름<input :value="s.selected.name" aria-label="카메라 이름" :class="[inp, ctl]"></label>
+      <label :class="lab" class="col-span-2">이름<XInput size="sm" :model-value="s.selected.name" aria-label="카메라 이름" /></label>
       <label :class="lab">렌즈
-        <select v-model="s.lens" aria-label="렌즈" :class="[inp, ctl]"><option v-for="l in lensOptions" :key="l">{{ l }}</option></select>
+        <XSelect size="sm" v-model="s.lens" aria-label="렌즈" class="mt-1"><option v-for="l in lensOptions" :key="l">{{ l }}</option></XSelect>
       </label>
       <label :class="lab">샷 사이즈
-        <select aria-label="샷 사이즈" :class="[inp, ctl]"><option>와이드</option><option selected>미디엄 투샷</option><option>미디엄</option><option>클로즈업</option></select>
+        <XSelect size="sm" aria-label="샷 사이즈" class="mt-1"><option>와이드</option><option selected>미디엄 투샷</option><option>미디엄</option><option>클로즈업</option></XSelect>
       </label>
-      <label :class="lab">높이<input value="1.6m" aria-label="카메라 높이" :class="[inp, ctl]"></label>
-      <label :class="lab">각도<input value="아이레벨" aria-label="카메라 각도" :class="[inp, ctl]"></label>
-      <label :class="lab">위치 X<input value="6.8m" aria-label="위치 X" :class="[inp, ctl]"></label>
-      <label :class="lab">위치 Y<input value="5.2m" aria-label="위치 Y" :class="[inp, ctl]"></label>
+      <label :class="lab">높이<XInput size="sm" model-value="1.6m" aria-label="카메라 높이" /></label>
+      <label :class="lab">각도<XInput size="sm" model-value="아이레벨" aria-label="카메라 각도" /></label>
+      <label :class="lab">위치 X<XInput size="sm" model-value="6.8m" aria-label="위치 X" /></label>
+      <label :class="lab">위치 Y<XInput size="sm" model-value="5.2m" aria-label="위치 Y" /></label>
       <label :class="lab" class="col-span-2">컷 무빙
-        <select v-model="s.move" aria-label="컷 무빙" :class="[inp, ctl]"><option v-for="m in ['고정', '팬', '틸트', '돌리 인', '돌리 아웃', '트래킹', '핸드헬드']" :key="m">{{ m }}</option></select>
+        <XSelect size="sm" v-model="s.move" aria-label="컷 무빙" class="mt-1"><option v-for="m in ['고정', '팬', '틸트', '돌리 인', '돌리 아웃', '트래킹', '핸드헬드']" :key="m">{{ m }}</option></XSelect>
       </label>
     </div>
 
     <!-- 소품 -->
     <div v-else-if="s.selected.type === '소품'" class="grid grid-cols-2 gap-2">
-      <label :class="lab" class="col-span-2">이름<input :value="s.selected.name" aria-label="소품 이름" :class="[inp, ctl]"></label>
-      <label :class="lab">위치 X<input value="4.0m" aria-label="위치 X" :class="[inp, ctl]"></label>
-      <label :class="lab">위치 Y<input value="3.0m" aria-label="위치 Y" :class="[inp, ctl]"></label>
-      <label :class="lab">회전<input value="0°" aria-label="회전" :class="[inp, ctl]"></label>
-      <label :class="lab">크기<input value="100%" aria-label="크기" :class="[inp, ctl]"></label>
+      <label :class="lab" class="col-span-2">이름<XInput size="sm" :model-value="s.selected.name" aria-label="소품 이름" /></label>
+      <label :class="lab">위치 X<XInput size="sm" model-value="4.0m" aria-label="위치 X" /></label>
+      <label :class="lab">위치 Y<XInput size="sm" model-value="3.0m" aria-label="위치 Y" /></label>
+      <label :class="lab">회전<XInput size="sm" model-value="0°" aria-label="회전" /></label>
+      <label :class="lab">크기<XInput size="sm" model-value="100%" aria-label="크기" /></label>
       <label class="col-span-2 flex items-center gap-2 text-(--x-text)"><input type="checkbox" class="h-4 w-4 accent-(--x-brand)">위치 고정 (동선 검사에서 장애물로 취급)</label>
     </div>
 
     <!-- 방 -->
     <div v-else class="grid grid-cols-2 gap-2">
-      <label :class="lab" class="col-span-2">공간 이름<input v-model="s.projectName" aria-label="공간 이름" :class="[inp, ctl]"></label>
-      <label :class="lab">가로 (m)<input v-model.number="s.roomW" type="number" min="1" aria-label="가로" :class="[inp, ctl]"></label>
-      <label :class="lab">세로 (m)<input v-model.number="s.roomD" type="number" min="1" aria-label="세로" :class="[inp, ctl]"></label>
-      <label :class="lab">천장 높이 (m)<input v-model.number="s.roomH" type="number" min="1" step="0.1" aria-label="천장 높이" :class="[inp, ctl]"></label>
-      <label :class="lab">문 · 창<input value="문 1 · 창 2" aria-label="문과 창" :class="[inp, ctl]"></label>
+      <label :class="lab" class="col-span-2">공간 이름<XInput size="sm" v-model="s.projectName" aria-label="공간 이름" /></label>
+      <label :class="lab">가로 (m)<XInput size="sm" v-model.number="s.roomW" type="number" min="1" aria-label="가로" /></label>
+      <label :class="lab">세로 (m)<XInput size="sm" v-model.number="s.roomD" type="number" min="1" aria-label="세로" /></label>
+      <label :class="lab">천장 높이 (m)<XInput size="sm" v-model.number="s.roomH" type="number" min="1" step="0.1" aria-label="천장 높이" /></label>
+      <label :class="lab">문 · 창<XInput size="sm" model-value="문 1 · 창 2" aria-label="문과 창" /></label>
     </div>
 
     <div class="flex gap-2">

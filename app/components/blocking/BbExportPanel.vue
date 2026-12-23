@@ -75,7 +75,7 @@ function onClick(e) {
           </div>
           <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">AI 제작 처음 <strong class="text-(--x-brand)">✦100</strong> · 재생성 <strong class="text-(--x-brand)">✦50</strong> · 손편집 무료 · 좌표 없이 자연어로 바꿔요</p>
           <label class="mt-3 block text-(length:--x-text-xs) font-semibold text-(--x-text-3)" for="bb-export-prompt">English · 영상 도구 입력용</label>
-          <textarea id="bb-export-prompt" v-model="promptResult" rows="3" class="mt-1.5 w-full resize-y rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3 text-(length:--x-text-sm) leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)" placeholder="변환 실행을 누르면 영문 프롬프트가 여기에 나와요" />
+          <XTextarea id="bb-export-prompt" v-model="promptResult" rows="3" class="mt-1.5" placeholder="변환 실행을 누르면 영문 프롬프트가 여기에 나와요" />
           <div class="mt-3 flex flex-wrap gap-2">
             <XTextButton type="button" :class="[btnBrand, btn]" data-act="convert">변환 실행</XTextButton>
             <XTextButton type="button" :class="[btnGhost, btn]" data-act="copy-prompt">결과 복사</XTextButton>

@@ -1,6 +1,7 @@
 {
   "app/components/blocking/BlockingBoardWorkbench.vue": {
-    "button": 1
+    "button": 1,
+    "field": 1
   },
   "app/components/shell/ServiceHeader.vue": {
     "button": 3
@@ -9,6 +10,28 @@
     "button": 3
   },
   "app/pages/service.vue": {
-    "button": 14
+    "button": 14,
+    "field": 2
+  },
+  "app/components/McpCopyField.vue": {
+    "field": 1
+  },
+  "app/components/EditCommandBar.vue": {
+    "field": 1
+  },
+  "app/components/VibePanel.vue": {
+    "field": 4
+  },
+  "app/components/VideoGenScreen.vue": {
+    "field": 3
+  },
+  "app/components/ui/input/Input.vue": {
+    "field": 1
+  },
+  "app/components/shell/ShellStudioSearch.vue": {
+    "field": 1
+  },
+  "app/components/tools/ImageGenScreen.vue": {
+    "field": 1
   }
 }
