@@ -208,8 +208,8 @@ watch(videoModel, (id, prevId) => {
           <div v-if="mode === 'firstlast'" class="flex shrink-0 flex-col gap-1.5 py-1">
             <p class="text-(length:--x-text-sm) leading-relaxed">프레임</p>
             <div class="flex gap-2">
-              <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></XTextButton>
-              <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></XTextButton>
+              <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">첫 프레임</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></XTextButton>
+              <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">끝 프레임</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></XTextButton>
             </div>
           </div>
           </div>
@@ -288,8 +288,8 @@ watch(videoModel, (id, prevId) => {
       <div v-if="mode === 'firstlast'" class="flex shrink-0 flex-col gap-1.5 py-1">
         <p class="text-(length:--x-text-sm) leading-relaxed">프레임</p>
         <div class="flex gap-2">
-          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></XTextButton>
-          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></XTextButton>
+          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">첫 프레임</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></XTextButton>
+          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">끝 프레임</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></XTextButton>
         </div>
       </div>
       </div>
@@ -366,8 +366,8 @@ watch(videoModel, (id, prevId) => {
       <div v-if="mode === 'firstlast'" class="flex shrink-0 flex-col gap-1.5 py-1">
         <p class="text-(length:--x-text-sm) leading-relaxed">프레임</p>
         <div class="flex gap-2">
-          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></XTextButton>
-          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></XTextButton>
+          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">첫 프레임</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></XTextButton>
+          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">끝 프레임</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></XTextButton>
         </div>
       </div>
       </div>
