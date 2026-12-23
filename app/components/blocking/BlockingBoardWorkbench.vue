@@ -361,11 +361,11 @@ function onFocusout(e) {
 
     <!-- 뎁스: 프로젝트 → 공간/프롬프트 → 무대 (Cha 2026-12-16) -->
     <nav class="flex shrink-0 items-center gap-2 border-b border-(--x-border) px-4 py-2 text-(length:--x-text-xs)" aria-label="블로킹보드 단계">
-      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'list' ? 'border border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'list' ? 'step' : undefined" data-act="go-list">1 프로젝트</button>
+      <XChip as="button" type="button" :selected="s.viewState === 'list'" class="px-3" :class="ctl" :aria-current="s.viewState === 'list' ? 'step' : undefined" data-act="go-list">1 프로젝트</XChip>
       <span aria-hidden="true" class="text-(--x-text-3)">→</span>
-      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'start' ? 'border border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'start' ? 'step' : undefined" data-act="go-create">2 공간/프롬프트 (새 프로젝트)</button>
+      <XChip as="button" type="button" :selected="s.viewState === 'start'" class="px-3" :class="ctl" :aria-current="s.viewState === 'start' ? 'step' : undefined" data-act="go-create">2 공간/프롬프트 (새 프로젝트)</XChip>
       <span aria-hidden="true" class="text-(--x-text-3)">→</span>
-      <button type="button" class="rounded-full px-3 font-bold" :class="[ctl, s.viewState === 'workbench' ? 'border border-(--x-brand) bg-(--x-brand)/10 text-(--x-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.viewState === 'workbench' ? 'step' : undefined" data-act="go-workbench">3 무대</button>
+      <XChip as="button" type="button" :selected="s.viewState === 'workbench'" class="px-3" :class="ctl" :aria-current="s.viewState === 'workbench' ? 'step' : undefined" data-act="go-workbench">3 무대</XChip>
       <a :href="flexHref" class="ml-1 flex items-center gap-2 rounded-full border border-(--x-border) px-3.5 font-bold text-(--x-text) hover:border-(--x-brand)" :class="ctl">플렉스 보드로 보내기</a>
       <a :href="videoHref" title="무대의 동선과 카메라를 참조로 영상 생성에 넘겨요" class="flex items-center gap-2 rounded-full bg-(--x-brand) px-3.5 font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) x-btn-primary" :class="ctl" data-act="to-video">영상으로 만들기</a>
     </nav>
@@ -405,9 +405,9 @@ function onFocusout(e) {
       <div class="mx-auto w-full max-w-245">
         <h2 v-if="s.createStep === 1" class="m-0 text-(length:--x-text-xl) font-bold">새 장면 만들기</h2>
         <nav v-if="s.createStep === 1" class="mt-3 flex items-center gap-2 text-(length:--x-text-sm)" aria-label="만들기 단계">
-          <button type="button" class="rounded-full px-3.5 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', s.createStep === 1 ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.createStep === 1 ? 'step' : undefined" data-act="create-step" data-val="1">① 공간</button>
+          <XChip as="button" type="button" :active="s.createStep === 1" class="px-3.5" :class="isMo ? 'h-11' : 'h-8'" :aria-current="s.createStep === 1 ? 'step' : undefined" data-act="create-step" data-val="1">① 공간</XChip>
           <span aria-hidden="true" class="text-(--x-text-3)">→</span>
-          <button type="button" class="rounded-full px-3.5 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', s.createStep === 2 ? 'bg-(--x-brand) text-(--x-on-brand)' : 'border border-(--x-border) text-(--x-text-3)']" :aria-current="s.createStep === 2 ? 'step' : undefined" data-act="create-step" data-val="2">② 프롬프트</button>
+          <XChip as="button" type="button" :active="s.createStep === 2" class="px-3.5" :class="isMo ? 'h-11' : 'h-8'" :aria-current="s.createStep === 2 ? 'step' : undefined" data-act="create-step" data-val="2">② 프롬프트</XChip>
           <div class="flex-1" />
           <XButton variant="outline" class="px-3 text-(length:--x-text-sm)" :class="ctl" data-act="go-list">목록으로</XButton>
         </nav>
@@ -555,7 +555,7 @@ function onFocusout(e) {
               <p class="m-0">· 카메라 1대: CAM 1 · arc(left) · 와이드/아이레벨 · 예은 팔로우</p>
               <p class="m-0 truncate">· 비트 1개 (총 10.0초): 0~10초 · 예은은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고, 서영은 카운터 뒤에서 커피머신으로 커피를 내리고, 진서가 정문으로 들어와 서쪽 복도를…</p>
             </div>
-            <button type="button" class="mt-4 w-full rounded-xl text-(length:--x-text-base) font-bold" style="background:var(--x-brand);color:var(--x-black)" :class="isMo ? 'h-12' : 'h-12'" data-act="make">장면 만들기 · 처음 ✦100 · 재생성 ✦50</button>
+            <XButton class="mt-4 w-full text-(length:--x-text-base)" :class="isMo ? 'h-12' : 'h-12'" data-act="make">장면 만들기 · 처음 ✦100 · 재생성 ✦50</XButton>
             <p class="m-0 mt-3 rounded-lg border border-(--x-brand)/25 bg-(--x-brand)/5 px-3.5 py-2.5 text-(length:--x-text-xs) text-white/60">⚠ 다시 배치하면 현재 장면은 <strong class="text-(--x-brand-hover)">새로 분석</strong>됩니다. 기존 장면에 이어 붙이지 않습니다. 되돌리기 Ctrl+Z</p>
           </div>
         </section>

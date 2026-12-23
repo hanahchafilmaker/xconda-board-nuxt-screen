@@ -390,16 +390,15 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
 
       <!-- 구간 액션 -->
       <div class="mt-3 grid grid-cols-1 gap-2">
-        <button
-          type="button"
+        <XChip as="button" type="button" :active="mode === 'extend'"
           :aria-pressed="mode === 'extend'"
-          class="flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
-          :class="mode === 'extend' ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-strong) hover:bg-(--x-elevated)'"
+          class="flex min-h-11 flex-col items-center justify-center gap-0.5 px-3 py-2"
+          
           @click="setMode('extend')"
         >
           <span class="flex items-center gap-2 whitespace-nowrap font-bold" :class="compact ? 'text-(length:--x-text-xs)' : 'text-(length:--x-text-sm)'"><StretchHorizontal :size="15" />영상 늘리기</span>
           <span class="text-(length:--x-text-xs)" :class="mode === 'extend' ? 'text-black/70' : 'text-(--x-text-2)'">연장</span>
-        </button>
+        </XChip>
       </div>
 
       <!-- 모드 패널 -->
@@ -462,13 +461,12 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           rows="2" class="w-full resize-none"
           placeholder="예: 불씨가 커지면서 남자가 고개를 들어 카메라를 봐요" />
 
-        <button
-          type="button"
-          class="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-(--x-brand) px-3 text-(length:--x-text-sm) font-bold text-black hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card-muted)"
+        <XButton
+          class="mt-3 flex min-h-11 w-full items-center justify-center px-3 text-(length:--x-text-sm)"
           @click="submitted = true"
         >
 선택 구간 늘리기 시작
-        </button>
+        </XButton>
         <p class="mb-0 mt-2 text-center text-(length:--x-text-xs) leading-5 text-(--x-text-3)">크레딧은 시작 전에 확인해요.</p>
         <p v-if="submitted" role="status" class="mb-0 mt-2 rounded-(--x-radius-md) border border-(--x-brand)/50 bg-(--x-brand)/10 p-2.5 text-center text-(length:--x-text-xs) leading-5 text-(--x-text-strong)">
 선택 구간으로 늘리기를 시작할 준비가 됐어요.

@@ -3,7 +3,7 @@
     "button": 2
   },
   "app/components/ApplicationScreen.vue": {
-    "button": 5
+    "button": 4
   },
   "app/components/AssetLibrary.vue": {
     "px": 1,
@@ -16,20 +16,20 @@
     "button": 10
   },
   "app/components/blocking/BbInspector.vue": {
-    "button": 4
+    "button": 1
   },
   "app/components/blocking/BbSidePanel.vue": {
-    "button": 8
+    "button": 7
   },
   "app/components/blocking/BbStage.vue": {
-    "button": 23
+    "button": 22
   },
   "app/components/blocking/BbTimeline.vue": {
-    "button": 12
+    "button": 7
   },
   "app/components/blocking/BlockingBoardWorkbench.vue": {
     "px": 1,
-    "button": 19
+    "button": 13
   },
   "app/components/blocks/AssetCardGrid.vue": {
     "px": 1
@@ -49,7 +49,7 @@
     "button": 1
   },
   "app/components/FlexBoardScreen.vue": {
-    "button": 7
+    "button": 6
   },
   "app/components/FlexCutCard.vue": {
     "button": 9
@@ -67,7 +67,7 @@
     "px": 1
   },
   "app/components/LibraryReferencePanel.vue": {
-    "button": 5
+    "button": 4
   },
   "app/components/lists/ImageToolsScreen.vue": {
     "px": 45
@@ -148,7 +148,7 @@
     "px": 1
   },
   "app/components/VerifySheet.vue": {
-    "button": 5
+    "button": 2
   },
   "app/components/VibePanel.vue": {
     "button": 23
@@ -159,7 +159,7 @@
   },
   "app/components/VideoRangeEditor.vue": {
     "px": 3,
-    "button": 6
+    "button": 4
   },
   "app/components/WorkspaceScreen.vue": {
     "px": 1,

@@ -551,14 +551,14 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
 
             <!-- F12: 신청 버튼은 폼 아래쪽에 고정 — 첫 화면에서도 대표 행동이 보이게 (버튼은 하나) -->
             <div class="app-submit-bar">
-            <button
+            <XButton
               type="submit" :disabled="submitting" :aria-busy="submitting"
-              class="flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card) disabled:cursor-not-allowed disabled:opacity-60"
+              class="flex min-h-11 w-full items-center justify-center gap-2 px-4 text-(length:--x-text-sm)"
             >
               <LoaderCircle v-if="submitting" :size="18" class="animate-spin" aria-hidden="true" />
               <Check v-else :size="18" aria-hidden="true" />
               <span>{{ submitting ? '신청 중이에요' : '이용 신청하기' }}</span>
-            </button>
+            </XButton>
             <p class="m-0 mt-3 text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)" aria-live="polite">
               <span v-if="submitting">신청을 접수하고 있어요. 잠시만 기다려 주세요</span>
               <span v-else>신청 후 심사를 거쳐 승인 여부를 이메일로 안내해 드려요</span>

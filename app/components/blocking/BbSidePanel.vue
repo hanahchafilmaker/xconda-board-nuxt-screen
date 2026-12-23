@@ -181,7 +181,7 @@ function onChange(e) {
     </section>
     <!-- ④에서 ⑤ 내보내기 서랍으로 -->
     <div class="p-3">
-      <button type="button" class="w-full rounded-full bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) shadow-[var(--x-shadow-pop)] hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-9'" data-act="next-export">다음 →</button>
+      <XButton class="w-full text-(length:--x-text-sm)" :class="device === 'mo' ? 'h-11' : 'h-9'" data-act="next-export">다음 →</XButton>
     </div>
   </div>
 </template>
