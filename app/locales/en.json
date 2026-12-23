@@ -5335,5 +5335,11 @@
   "· 부가세 포함 매월 자동결제돼요. 크레딧은 매월 지급되고 지급일부터 1년 동안 쓸 수 있어요. 다음 결제일:": "· VAT included, billed automatically every month. Credits are granted monthly and usable for 1 year from grant. Next billing date:",
   "월 결제 · 매월 자동결제 · 매월 크레딧 지급. 크레딧은 다음 주기로 넘어가고, 지급일부터 1년 동안 써요.": "Monthly billing · auto-renews monthly · credits granted monthly. Credits carry over and can be used for 1 year from the grant date.",
   "조직 구독은 매월 자동결제되고 크레딧은 매월 지급됩니다.": "Organization plans are billed monthly, and credits are granted every month.",
-  "신청 후 심사해 안내해요": "We review your application and get back to you"
+  "신청 후 심사해 안내해요": "We review your application and get back to you",
+  "최대 30초 · 4K · 오디오 항상 포함": "Up to 30s · 4K · Audio always included",
+  "최대 30초 · 1080p · 오디오 항상 포함": "Up to 30s · 1080p · Audio always included",
+  "참조 개수 한도는 확인 중이에요.": "Reference limits are being confirmed.",
+  "길이 4~30초. 오디오는 항상 포함돼요. 16:9 외 비율은 확인 중이에요.": "Length 4–30 seconds. Audio is always included. Ratios other than 16:9 are being confirmed.",
+  "크레딧은 아직 미정이에요.": "Credits are not set yet.",
+  "한도 확인 중": "Limit TBC"
 }
