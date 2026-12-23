@@ -14,8 +14,6 @@ const ctl = props.device === 'mo' ? 'h-11' : 'h-8'
 const chip = 'rounded-md border px-2 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'
 const chipOn = 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)'
 const chipOff = 'border-(--x-border) bg-(--x-card-muted) text-(--x-text-3) hover:text-(--x-text)'
-const sel = 'w-full rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-(length:--x-text-xs) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'
-const inp = 'w-full rounded-md border border-(--x-border) bg-(--x-card-muted) px-2 text-(length:--x-text-xs) text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)'
 const lab = 'm-0 text-(length:--x-text-xs) font-semibold text-(--x-text-3)'
 
 const sections = [
@@ -105,9 +103,9 @@ function onChange(e) {
         <template v-else>
           <div class="mt-2.5 flex items-center justify-between gap-2">
             <label for="bb-lens" :class="lab">렌즈</label>
-            <select id="bb-lens" v-model="s.lens" class="w-28" :class="[sel, ctl]">
+            <XSelect size="sm" id="bb-lens" v-model="s.lens" class="w-28">
               <option v-for="l in lensOptions" :key="l">{{ l }}</option>
-            </select>
+            </XSelect>
           </div>
           <p :class="lab" class="mt-2.5">컷 무빙</p>
           <div class="mt-1.5 flex flex-wrap gap-1" role="radiogroup" aria-label="컷 무빙">
@@ -122,26 +120,26 @@ function onChange(e) {
 
       <!-- ➕ 오브젝트 추가 -->
       <div v-else-if="sec.key === 'add' && s.openSec.add" class="flex flex-col gap-2 px-3 pb-3">
-        <select v-for="g in addGroups" :key="g.label" :aria-label="g.label" :class="[sel, ctl]" data-chg="add">
+        <XSelect size="sm" v-for="g in addGroups" :key="g.label" :aria-label="g.label" data-chg="add">
           <option value="">＋ {{ g.label }}</option>
           <option v-for="item in g.items" :key="item" :value="item">{{ item }}</option>
-        </select>
+        </XSelect>
       </div>
 
       <!-- 연출 검사 -->
       <div v-else-if="sec.key === 'check' && s.openSec.check" class="px-3 pb-3">
         <label :class="lab" for="bb-scene-input">Scene</label>
-        <input id="bb-scene-input" v-model="s.sceneInput" :class="[inp, ctl]" class="mt-1" placeholder="예: 사무실, 낮">
+        <XInput size="sm" id="bb-scene-input" v-model="s.sceneInput" class="mt-1" placeholder="예: 사무실, 낮" />
         <label :class="lab" for="bb-shot-input" class="mt-2 block">Shot</label>
-        <input id="bb-shot-input" v-model="s.shotInput" :class="[inp, ctl]" class="mt-1" placeholder="예: 미디엄 투샷">
+        <XInput size="sm" id="bb-shot-input" v-model="s.shotInput" class="mt-1" placeholder="예: 미디엄 투샷" />
         <div class="mt-2 flex items-center gap-2">
           <span class="shrink-0 font-semibold text-(--x-text)">☀ 광원</span>
-          <select v-model="s.sunDir" aria-label="광원 방향" class="min-w-0 flex-1" :class="[sel, ctl]">
+          <XSelect size="sm" v-model="s.sunDir" aria-label="광원 방향" class="min-w-0 flex-1">
             <option v-for="d in ['지정 안 함', '북', '북동', '동', '남동', '남', '남서', '서', '북서']" :key="d">{{ d }}</option>
-          </select>
-          <select v-model="s.sunTime" aria-label="시간대" class="w-20 shrink-0" :class="[sel, ctl]">
+          </XSelect>
+          <XSelect size="sm" v-model="s.sunTime" aria-label="시간대" class="w-20 shrink-0">
             <option v-for="t in ['주간', '석양', '밤', '흐림']" :key="t">{{ t }}</option>
-          </select>
+          </XSelect>
         </div>
         <div class="mt-2 flex flex-col gap-2">
           <label class="flex items-center gap-2"><input v-model="s.checkAxis" type="checkbox" class="h-4 w-4 accent-(--x-brand)">180° 축선 검사</label>

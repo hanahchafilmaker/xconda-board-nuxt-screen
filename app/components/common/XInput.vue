@@ -8,7 +8,7 @@
 import { computed, ref, useAttrs } from 'vue'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ class?: unknown, invalid?: boolean }>()
+const props = defineProps<{ class?: unknown, invalid?: boolean, size?: 'sm' }>()
 const attrs = useAttrs()
 // 오류 표시: invalid 또는 aria-invalid(true/'true')
 const ariaInvalid = computed(() => (props.invalid || attrs['aria-invalid'] === true || attrs['aria-invalid'] === 'true') ? 'true' : undefined)
@@ -27,8 +27,8 @@ defineExpose({ el, focus: () => el.value?.focus(), select: () => el.value?.selec
 <template>
   <span v-if="$slots.icon || $slots.end" :class="['x-field-wrap', props.class]">
     <span v-if="$slots.icon" class="x-field-icon" aria-hidden="true"><slot name="icon" /></span>
-    <input ref="el" v-model="model" v-bind="$attrs" :class="['x-field', $slots.icon ? 'x-field--with-icon' : '', $slots.end ? 'x-field--with-end' : '']" :aria-invalid="ariaInvalid">
+    <input ref="el" v-model="model" v-bind="$attrs" :class="['x-field', $slots.icon ? 'x-field--with-icon' : '', $slots.end ? 'x-field--with-end' : '', size === 'sm' ? 'x-field--sm' : '']" :aria-invalid="ariaInvalid">
     <span v-if="$slots.end" class="x-field-end"><slot name="end" /></span>
   </span>
-  <input v-else ref="el" v-model="model" v-bind="$attrs" :class="['x-field', props.class]" :aria-invalid="ariaInvalid">
+  <input v-else ref="el" v-model="model" v-bind="$attrs" :class="['x-field', size === 'sm' ? 'x-field--sm' : '', props.class]" :aria-invalid="ariaInvalid">
 </template>

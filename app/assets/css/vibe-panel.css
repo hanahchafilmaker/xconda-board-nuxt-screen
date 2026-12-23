@@ -235,7 +235,7 @@
 /* 모양은 XChip이 정한다. 여기는 크기만 (통일 2026-12-22) */
 .vibe-prompt-btn { min-height: 44px; padding:6px 12px; }
 .vibe-model-picker { margin-left:auto; display: inline-flex; align-items: center; gap:6px; font-size: var(--x-text-xs); font-weight: 700; color: var(--x-text-3); }
-.vibe-model-picker select { min-height: 44px; background: var(--x-elevated); border: 1px solid var(--x-border); color: var(--x-text); border-radius: var(--x-radius-pill); padding:6px 10px; font-size: var(--x-text-xs); font-weight: 600; cursor: pointer; }
+.vibe-model-picker .x-select { min-width: 120px; } /* 모양은 공통 선택칸(XSelect size="sm") */
 .vibe-command-menu { display: flex; flex-direction: column; gap:4px; background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding:6px; margin-bottom:8px; }
 .vibe-command-item { min-height: 44px; display: flex; align-items: baseline; gap:8px; text-align: left; background: none; border: 0; border-radius: var(--x-radius-md); color: var(--x-text); cursor: pointer; padding:8px 10px; }
 .vibe-command-item:hover { background: var(--x-hover); }
@@ -326,7 +326,7 @@
 .vibe-promptbar::-webkit-scrollbar { display: none; }
 .vibe-prompt-btn { min-height: 36px; height: 36px; padding: 0 10px; flex-shrink: 0; }
 .vibe-model-picker { flex-shrink: 0; }
-.vibe-model-picker select { min-height: 36px; height: 36px; padding: 0 8px; max-width: 128px; }
+.vibe-model-picker .x-select { max-width: 140px; }
 .vibe-hint { margin-top: 4px; }
 .vibe-panel-sheet { max-height: 62dvh; }
 .vibe-settings-backdrop { position: fixed; inset: 0; z-index: 220; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgb(0 0 0 / 55%); }
@@ -359,7 +359,7 @@
 .vibe-composer { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
 .vibe-promptbar { margin-bottom: 4px; }
 .vibe-prompt-btn { min-height: 32px; height: 32px; padding: 0 8px; font-size: var(--x-text-xs); }
-.vibe-model-picker select { min-height: 32px; height: 32px; }
+.vibe-model-picker .x-select .x-field.x-field--sm { height: 32px; } /* 옆 칩과 같은 높이 */
 .vibe-input { height: var(--x-touch-min); }
 .vibe-send { width: 40px; height: 40px; aspect-ratio: 1; }
 .vibe-hint { margin-top: 2px; font-size: var(--x-text-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

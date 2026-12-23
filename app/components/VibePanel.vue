@@ -409,9 +409,9 @@
               <XChip as="button" type="button" class="vibe-prompt-btn" aria-label="명령 열기" :aria-expanded="commandOpen" @click="commandOpen = !commandOpen"><Slash :size="15" /><span>명령</span></XChip>
               <label class="vibe-model-picker">
                 <span>모델</span>
-                <select v-model="selectedModel" aria-label="모델">
+                <XSelect size="sm" v-model="selectedModel" aria-label="모델">
                   <option v-for="m in MODEL_OPTIONS" :key="m" :value="m">{{ m }}</option>
-                </select>
+                </XSelect>
               </label>
             </div>
             <div v-if="commandOpen" class="vibe-command-menu" role="menu" aria-label="명령">

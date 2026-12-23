@@ -445,7 +445,7 @@ function onFocusout(e) {
               <span class="text-(length:--x-text-xs) text-white/45">가구를 고른 뒤 판을 누르면 놓여요 · 방 크기는 오른쪽 아래 노란 점을 끌어요</span>
             </div>
             <label class="mt-3 flex items-center gap-2 text-(length:--x-text-xs) text-white/60">방 이름
-              <input value="내 공간" aria-label="방 이름" class="h-9 w-32 rounded-md border border-white/15 bg-black/50 px-2.5 text-(length:--x-text-sm) font-semibold text-white outline-none">
+              <XInput size="sm" model-value="내 공간" aria-label="방 이름" class="w-32" />
             </label>
             <div class="mt-3 flex flex-wrap items-center gap-2">
               <XButton variant="outline" v-for="tool in ['▭ 문', '▭ 창문', '✎ 벽 긋기', '+ 책상', '+ 의자', '+ 나무', '+ 자동차', '+ 건물']" :key="tool" class="px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" :data-val="tool">{{ tool }}</XButton>
@@ -464,7 +464,7 @@ function onFocusout(e) {
               <XTextButton type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="돌리기">⟳ 돌리기 (R)</XTextButton>
               <XTextButton type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="지우기">🗑 지우기 (Del)</XTextButton>
               <XTextButton type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="전부 비우기">전부 비우기</XTextButton>
-              <select aria-label="예시로 채우기" class="rounded-lg bg-white/10 px-2.5 text-(length:--x-text-xs) font-semibold text-white outline-none" :class="isMo ? 'h-11' : 'h-9'"><option>예시로 채우기…</option><option>카페</option><option>오피스</option></select>
+              <XSelect size="sm" aria-label="예시로 채우기"><option>예시로 채우기…</option><option>카페</option><option>오피스</option></XSelect>
               <span class="flex-1" />
               <XTextButton type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-json">{ } JSON으로 보기</XTextButton>
               <XButton class="bb-fill-brand px-4 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-apply">이 공간 적용</XButton>
@@ -485,16 +485,16 @@ function onFocusout(e) {
             </div>
             <div class="mt-4 grid grid-cols-3 gap-2">
               <label class="col-span-3 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">장소
-                <input v-model="s.place" aria-label="장소" placeholder="예: 오피스" class="mt-1 w-full rounded-md border border-(--x-border) bg-(--x-panel) px-2 text-(length:--x-text-sm) text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)" :class="ctl">
+                <XInput size="sm" v-model="s.place" aria-label="장소" placeholder="예: 오피스" class="mt-1" />
               </label>
               <label class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">가로 (m)
-                <input v-model.number="s.roomW" type="number" min="1" aria-label="가로 미터" class="mt-1 w-full rounded-md border border-(--x-border) bg-(--x-panel) px-2 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)" :class="ctl">
+                <XInput size="sm" v-model.number="s.roomW" type="number" min="1" aria-label="가로 미터" class="mt-1" />
               </label>
               <label class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">세로 (m)
-                <input v-model.number="s.roomD" type="number" min="1" aria-label="세로 미터" class="mt-1 w-full rounded-md border border-(--x-border) bg-(--x-panel) px-2 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)" :class="ctl">
+                <XInput size="sm" v-model.number="s.roomD" type="number" min="1" aria-label="세로 미터" class="mt-1" />
               </label>
               <label class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)">높이 (m)
-                <input v-model.number="s.roomH" type="number" min="1" step="0.1" aria-label="높이 미터" class="mt-1 w-full rounded-md border border-(--x-border) bg-(--x-panel) px-2 text-(length:--x-text-sm) text-(--x-text) outline-none focus:border-(--x-brand)" :class="ctl">
+                <XInput size="sm" v-model.number="s.roomH" type="number" min="1" step="0.1" aria-label="높이 미터" class="mt-1" />
               </label>
             </div>
             <div class="mt-4 flex flex-wrap gap-2">
@@ -505,7 +505,7 @@ function onFocusout(e) {
             </div>
             <div v-if="s.showJson" class="mt-3">
               <label class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)" for="bb-space-json">공간 JSON 붙여넣기</label>
-              <textarea id="bb-space-json" v-model="s.spaceJson" rows="3" class="mt-1.5 w-full resize-y rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) p-3 font-mono text-(length:--x-text-xs) text-(--x-text) outline-none placeholder:text-(--x-text-3) focus:border-(--x-brand)" placeholder='{"room": {"w": 8, "d": 6}}' />
+              <XTextarea id="bb-space-json" v-model="s.spaceJson" rows="3" class="mt-1.5" placeholder='{"room": {"w": 8, "d": 6}}' />
               <XButton class="mt-2 px-3 text-(length:--x-text-sm)" :class="ctl" data-act="json-apply">JSON 적용</XButton>
             </div>
           </section>
@@ -546,7 +546,7 @@ function onFocusout(e) {
               <span class="rounded-full border border-(--x-brand)/60 px-3 py-1 text-(length:--x-text-xs) font-semibold text-(--x-brand-hover)">입력 도움말</span>
             </div>
             <XButton variant="outline" class="mt-3.5 px-3.5 text-(length:--x-text-sm)" :class="ctl" data-act="example-fill">✓ 3명 장면 프롬프트</XButton>
-            <textarea id="bb-scene-prompt" v-model="s.scenePrompt" rows="7" aria-label="장면 프롬프트 입력" class="mt-3 w-full resize-y rounded-xl border border-white/15 bg-black/50 p-4 text-(length:--x-text-base) font-semibold leading-[1.9] text-white outline-none placeholder:text-white/40 focus:border-(--x-brand)" placeholder="장면: 콘크리트 카페 / 겨울 오후, 창가 바와 왼쪽 카운터가 있는 따뜻한 카페&#10;인물: 예은, 진서, 서영&#10;0-10초: 예은은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고, 서영은 카운터 뒤에서 커피머신으로 커피를 내리고, 진서가 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서 서영을 마주보고 주문한다&#10;카메라 1대: 카페 전체를 와이드로 촬영, 남쪽 바닥을 따라 천천히 아크로 이동하며 진서를 따라간다" />
+            <XTextarea id="bb-scene-prompt" v-model="s.scenePrompt" rows="7" aria-label="장면 프롬프트 입력" class="mt-3" placeholder="장면: 콘크리트 카페 / 겨울 오후, 창가 바와 왼쪽 카운터가 있는 따뜻한 카페&#10;인물: 예은, 진서, 서영&#10;0-10초: 예은은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고, 서영은 카운터 뒤에서 커피머신으로 커피를 내리고, 진서가 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서 서영을 마주보고 주문한다&#10;카메라 1대: 카페 전체를 와이드로 촬영, 남쪽 바닥을 따라 천천히 아크로 이동하며 진서를 따라간다" />
             <div class="mt-3 border-t border-dashed border-white/15 pt-3 text-(length:--x-text-sm) leading-[1.9] text-white/55" aria-label="미리보기">
               <p class="m-0">미리보기 — 아래 ✦ 1-Click 을 눌러야 반영됩니다:</p>
               <p class="m-0">· 장소: 카페</p>

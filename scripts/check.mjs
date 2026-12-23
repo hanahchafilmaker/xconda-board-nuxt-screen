@@ -318,11 +318,13 @@ const UI_METRICS = {
   hex: /#[0-9a-fA-F]{3,8}\b/g,
   px: /\b(?:min-|max-)?[hw]-\[[0-9.]+px\]/g,
   button: /<button\b/g,
+  // field : 날 <select>·<textarea>·글자 <input> → XSelect·XTextarea·XInput (슬라이더·체크박스·파일 등은 제외)
+  field: /<(?:select|textarea)\b|<input\b(?![^>]*type="(?:range|checkbox|radio|file|hidden|color)")/g,
 }
 const baselinePath = join(root, 'scripts/ui-baseline.json')
 const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : {}
 const current = {}
-const totals = { hex: 0, px: 0, button: 0 }
+const totals = { hex: 0, px: 0, button: 0, field: 0 }
 for (const file of vueFiles) {
   const r = rel(file).split(sep).join('/')
   if (r.startsWith('app/components/common/')) continue
@@ -348,11 +350,11 @@ if (process.argv.includes('--update-baseline')) {
   }
   const sorted = Object.fromEntries(Object.entries(current).sort(([a], [b]) => a.localeCompare(b)))
   writeFileSync(baselinePath, `${JSON.stringify(sorted, null, 2)}\n`)
-  console.log(`ui-baseline 갱신: hex ${totals.hex} · px ${totals.px} · button ${totals.button}`)
+  console.log(`ui-baseline 갱신: hex ${totals.hex} · px ${totals.px} · button ${totals.button} · field ${totals.field}`)
   process.exit(0)
 }
 for (const g of grew) errors.push(`통일 래칫: ${g} (토큰·공통 부품을 쓸 것)`)
-notes.push(`통일 남은 수: hex ${totals.hex} · px ${totals.px} · 날 button ${totals.button}`)
+notes.push(`통일 남은 수: hex ${totals.hex} · px ${totals.px} · 날 button ${totals.button} · 날 입력칸 ${totals.field}`)
 
 // ── 결과 ─────────────────────────────────────────────────────────────
 for (const note of notes) console.log(`  ${note}`)

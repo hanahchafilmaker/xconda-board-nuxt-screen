@@ -1020,7 +1020,7 @@ watch(previewRole, (value) => {
                 종료일 자동 정리
               </label>
               <label class="flex items-center gap-2 text-(length:--x-text-sm)">종료일
-                <input v-model="cohortEndDate" type="date" class="h-9 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-panel) px-2 text-(length:--x-text-sm) text-(--x-text)" :disabled="cohortCleaned" aria-label="회차 종료일">
+                <XInput v-model="cohortEndDate" type="date" :disabled="cohortCleaned" aria-label="회차 종료일" />
               </label>
               <XButton v-if="!cohortCleaned" class="ws-primary-btn" :disabled="!cohortAutoClean" @click="simulateCohortEnd">종료 시뮬레이션 미리보기</XButton>
               <XButton variant="outline" v-else class="ws-outline-btn" @click="resetCohort">미리보기 되돌리기</XButton>
