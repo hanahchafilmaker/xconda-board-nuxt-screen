@@ -52,5 +52,5 @@ const tabs = [
 .x-sheet-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 .x-sheet-actions button { box-sizing: border-box; flex: 0 0 auto; height: 40px; min-height: 40px; padding: 0 16px; border-radius: var(--x-radius-md); font-size: var(--x-text-sm); line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .x-sheet-actions .ghost { border: 1px solid var(--x-border); background: transparent; color: var(--x-text); }
-.x-sheet-actions .cta { border: 1px solid var(--x-brand); background: var(--x-brand); color: #111; }
+.x-sheet-actions .cta { border: 1px solid var(--x-brand); background: var(--x-brand); color: var(--x-on-brand); }
 </style>

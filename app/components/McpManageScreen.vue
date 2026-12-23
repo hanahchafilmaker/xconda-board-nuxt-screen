@@ -224,11 +224,11 @@ const connectSteps = [
                 </div>
               </dl>
               <div class="card-actions">
-                <button type="button" class="btn btn-outline" style="background: var(--x-elevated); border: 1px solid var(--x-border-strong); color: var(--x-text)" :disabled="testing" @click="runTest">
+                <XButton variant="outline" class="btn" :disabled="testing" @click="runTest">
                   <LoaderCircle v-if="testing" :size="16" aria-hidden="true" class="spin" />
                   <RefreshCw v-else :size="16" aria-hidden="true" />
                   <span>{{ testing ? '테스트 중…' : '연결 테스트' }}</span>
-                </button>
+                </XButton>
               </div>
             </div>
           </article>
@@ -244,9 +244,9 @@ const connectSteps = [
                 <Play :size="15" aria-hidden="true" /><span>가이드 영상</span><span class="soon-badge">준비 중</span>
               </button>
             </div>
-            <a class="btn btn-outline btn-wide" style="background: var(--x-elevated); border: 1px solid var(--x-border-strong); color: var(--x-text)" href="https://claude.ai/settings" target="_blank" rel="noopener">
+            <XButton as="a" variant="outline" class="btn btn-wide" href="https://claude.ai/settings" target="_blank" rel="noopener">
               <ClaudeLogo :size="16" /><span>Claude 커넥터 설정 열기</span><ExternalLink :size="16" aria-hidden="true" />
-            </a>
+            </XButton>
             <p class="steps-head"><strong>진행 순서</strong><span>약 1분</span></p>
             <ol class="connect-steps">
               <li v-for="(s, i) in connectSteps" :key="s.title">
@@ -304,16 +304,16 @@ const connectSteps = [
                 </div>
                 <p class="card-desc job-note">완료되면 Library에 자동 저장돼요 · 출처: MCP</p>
                 <div class="card-actions">
-                  <button type="button" class="btn btn-outline danger" @click="cancelJob">
+                  <XButton variant="outline" class="btn text-(--x-error-soft) hover:border-(--x-error)" @click="cancelJob">
                     <Ban :size="16" aria-hidden="true" /><span>작업 취소</span>
-                  </button>
+                  </XButton>
                 </div>
               </template>
               <div v-else class="empty-box">
                 <Check :size="28" aria-hidden="true" />
                 <p class="empty-title">진행 중인 작업이 없어요</p>
                 <p class="card-desc">Claude 대화창에서 요청하면 여기에 진행 상태가 표시돼요.</p>
-                <a class="btn btn-outline" :href="href(43)"><span>요청 예시 보기</span><ArrowRight :size="16" aria-hidden="true" /></a>
+                <XButton as="a" variant="outline" class="btn" :href="href(43)"><span>요청 예시 보기</span><ArrowRight :size="16" aria-hidden="true" /></XButton>
               </div>
             </article>
           </div>
@@ -355,9 +355,9 @@ const connectSteps = [
                   <p class="app-name">Claude</p>
                   <p class="app-state"><span class="dot on" aria-hidden="true" /><span>연결됨</span></p>
                 </div>
-                <button type="button" class="btn btn-outline danger" @click="openModal">
+                <XButton variant="outline" class="btn text-(--x-error-soft) hover:border-(--x-error)" @click="openModal">
                   <LinkOff :size="16" aria-hidden="true" /><span>연결 해제</span>
-                </button>
+                </XButton>
               </div>
               <dl class="meta-list">
                 <div><dt>연결일</dt><dd>{{ connectedAt }}</dd></div>
@@ -385,10 +385,10 @@ const connectSteps = [
             <h2>연결된 앱이 없어요</h2>
             <p class="card-desc">Claude 연결이 해제된 상태예요. 다시 쓰려면 연결 탭에서 서버 URL을 복사해 Claude에 커넥터를 추가하세요.</p>
             <div class="card-actions center">
-              <button type="button" class="btn btn-yellow" @click="tab = 'connect'">
+              <XButton class="btn" @click="tab = 'connect'">
                 <Link :size="16" aria-hidden="true" /><span>다시 연결하기</span>
-              </button>
-              <a class="btn btn-outline" :href="href(43)"><span>MCP 소개 보기</span></a>
+              </XButton>
+              <XButton as="a" variant="outline" class="btn" :href="href(43)"><span>MCP 소개 보기</span></XButton>
             </div>
             <p class="card-desc empty-note"><Wallet :size="15" aria-hidden="true" /><span>해제해도 잔여 크레딧 {{ remaining.toLocaleString() }} cr과 Library 결과물은 그대로 남아요.</span></p>
           </article>
@@ -413,13 +413,13 @@ const connectSteps = [
         <span>진행 중인 작업 1건 · {{ running.title }} — 해제하면 취소되고 크레딧은 차감되지 않아요.</span>
       </p>
       <div class="modal-actions">
-        <button type="button" class="btn btn-outline" data-autofocus :disabled="disconnecting" @click="closeModal">
+        <XButton variant="outline" class="btn" data-autofocus :disabled="disconnecting" @click="closeModal">
           <span>취소</span>
-        </button>
-        <button type="button" class="btn btn-danger" :disabled="disconnecting" @click="confirmDisconnect">
+        </XButton>
+        <XButton variant="danger" class="btn" :disabled="disconnecting" @click="confirmDisconnect">
           <LoaderCircle v-if="disconnecting" :size="16" aria-hidden="true" class="spin" />
           <span>{{ disconnecting ? '해제 중…' : '연결 해제' }}</span>
-        </button>
+        </XButton>
       </div>
     </XModal>
   </div>
@@ -453,20 +453,9 @@ h2 { font-size: var(--x-text-xl); font-weight: 900; margin: 6px 0 0; }
 .card-desc { margin: 8px 0 0; color: var(--x-text-2); font-size: var(--x-text-sm); line-height: 1.65; }
 .card .mcp-copy { margin-top: var(--x-space-16); }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 48px; padding: 0 var(--x-space-16); border-radius: var(--x-radius-md); border: 1px solid transparent;
-  font-size: var(--x-text-sm); font-weight: 800; text-decoration: none; cursor: pointer; white-space: nowrap;
+  gap: 6px; height: 48px; min-height: 48px; padding: 0 var(--x-space-16); font-size: var(--x-text-sm); text-decoration: none;
 }
-.btn-yellow { background: var(--x-brand); color: var(--x-on-brand); }
-.btn-yellow:hover { background: var(--x-brand-hover); }
-.btn-outline { background: var(--x-elevated); border-color: var(--x-border); color: var(--x-text); }
-.btn-outline:hover { border-color: var(--x-border-strong); }
-.btn-outline.danger { color: var(--x-error-soft); }
-.btn-outline.danger:hover { border-color: var(--x-error); }
-.btn-danger { background: var(--x-error); color: var(--x-white); }
-.btn-danger:hover { background: var(--x-error); }
 .btn-wide { width: 100%; margin-top: var(--x-space-16); }
-.btn[disabled] { opacity: 0.55; cursor: wait; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .card-actions.center { justify-content: center; }
 .text-link {
