@@ -82,16 +82,15 @@ function onClick(e) {
   <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--x-panel)" @click="onClick">
     <!-- 상단 중앙 플로팅 -->
     <div class="absolute left-1/2 top-2.5 z-30 flex -translate-x-1/2 flex-col items-center gap-2">
-      <div class="x-chip-seg flex items-center gap-0.5 rounded-full bg-(--x-chip)/95 p-1 shadow-lg" role="radiogroup" aria-label="도면 무대 전환">
-        <XChip as="button" type="button" :selected="s.stageView === '2d'" role="radio" :aria-checked="s.stageView === '2d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="view" data-val="2d"><LayoutGrid :size="13" />도면</XChip>
-        <XChip as="button" type="button" :selected="s.stageView === '3d'" role="radio" :aria-checked="s.stageView === '3d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="view" data-val="3d"><Layers :size="13" />무대</XChip>
-        <XTextButton type="button" :aria-pressed="s.drawPath" class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs) font-semibold" :class="[isMo ? 'h-11' : 'h-7', s.drawPath ? 'bb-fill-error bg-(--x-error-soft) text-black' : 'text-white/85 hover:text-white']" data-act="draw-path"><Pencil :size="12" class="text-(--x-error-soft)" />{{ s.drawPath ? '그리는 중 · 끝내기' : '동선 그리기' }}</XTextButton>
-        <XChip as="button" type="button" :selected="camPreview" v-if="s.stageView === '2d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="cam-view"><Camera :size="13" />카메라 보기</XChip>
+      <div class="x-chip-seg x-seg-keep flex flex-nowrap items-center gap-0.5 whitespace-nowrap rounded-full bg-(--x-chip)/95 p-1 shadow-lg" role="radiogroup" aria-label="도면 무대 전환">
+        <XChip as="button" type="button" :selected="s.stageView === '2d'" role="radio" :aria-checked="s.stageView === '2d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="view" data-val="2d" title="탑뷰 · 선택 · 이동"><LayoutGrid :size="13" /><span :class="isMo ? 'sr-only' : ''">도면</span></XChip>
+        <XChip as="button" type="button" :selected="s.stageView === '3d'" role="radio" :aria-checked="s.stageView === '3d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="view" data-val="3d"><Layers :size="13" /><span :class="isMo ? 'sr-only' : ''">무대</span></XChip>
+        <XTextButton type="button" :aria-pressed="s.drawPath" class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs) font-semibold" :class="[isMo ? 'h-11' : 'h-7', s.drawPath ? 'bb-fill-error bg-(--x-error-soft) text-black' : 'text-white/85 hover:text-white']" data-act="draw-path"><Pencil :size="12" class="text-(--x-error-soft)" /><span :class="isMo ? 'sr-only' : ''">{{ s.drawPath ? '그리는 중 · 끝내기' : '동선 그리기' }}</span></XTextButton>
+        <XChip as="button" type="button" :selected="camPreview" v-if="s.stageView === '2d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="cam-view"><Camera :size="13" /><span :class="isMo ? 'sr-only' : ''">카메라 보기</span></XChip>
       </div>
       <XTextButton v-if="s.stageView === '3d'" type="button" class="rounded-full px-3 py-1 text-(length:--x-text-xs) font-bold text-white shadow" style="background:var(--x-chip)" data-act="toast" data-val="CAM1 · 와이드 — 카메라 선택은 목업이에요">[1] CAM1 · 와이드⌄</XTextButton>
     </div>
     <span v-if="s.drawPath" class="absolute left-2.5 top-2.5 z-30 rounded-full bg-(--x-chip) px-3 py-1.5 text-(length:--x-text-xs) font-bold text-(--x-brand-hover)">✎ 동선 그리기 — {{ s.selected.name }} · 클릭 경유점 · Enter/Esc 완료</span>
-    <span v-else-if="s.stageView === '2d'" class="absolute left-2.5 top-2.5 z-30 rounded-full border border-white/15 bg-(--x-chip)/80 px-2.5 py-1 text-(length:--x-text-xs) text-white/70">탑뷰 · 선택 · 이동</span>
 
     <!-- ===== 도면 뷰 ===== -->
     <div v-if="s.stageView === '2d'" class="relative min-h-0 flex-1" style="background:var(--x-bb-paper-100);background-image:linear-gradient(var(--x-bb-paper-300) 1px,transparent 1px),linear-gradient(90deg,var(--x-bb-paper-300) 1px,transparent 1px);background-size:44px 44px">

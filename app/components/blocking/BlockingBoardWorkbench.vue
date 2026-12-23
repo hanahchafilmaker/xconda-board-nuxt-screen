@@ -126,7 +126,6 @@ const menus = computed(() => ({
     items: [
       { label: '새 씬 · 프롬프트', act: 'go-create' },
       { label: 'JSON 불러오기', act: 'toast:JSON 불러오기 — 목업이라 파일은 열지 않아요' },
-      { label: 'XCONDA 씬', act: 'toast:XCONDA 씬 — 목업이에요' },
       { label: '라이브러리에 저장', act: 'save' },
       { label: 'Blender JSON 내보내기', act: 'toast:Blender JSON 내보내기 — 목업이라 파일은 만들지 않아요' },
       { label: '오류 보고 복사', act: 'toast:오류 보고를 복사했어요 — 목업이에요' },
