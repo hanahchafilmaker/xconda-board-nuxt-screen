@@ -126,14 +126,14 @@ function confirmPhone() {
               placeholder="name@example.com"
               aria-label="이메일 주소" class="min-w-0 flex-1"
               @input="error = ''" />
-            <button
+            <XTextButton
               type="button"
               :disabled="resendLeft > 0"
               class="h-11 shrink-0 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:bg-(--x-border) disabled:opacity-50"
               @click="sendEmailCode"
             >
               {{ emailSent ? '재발송' : '인증번호 보내기' }}
-            </button>
+            </XTextButton>
           </div>
           <template v-if="emailSent">
             <label class="mt-3.5 block text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">인증번호</label>
@@ -165,14 +165,14 @@ function confirmPhone() {
               placeholder="010-0000-0000"
               aria-label="휴대폰 번호" class="min-w-0 flex-1"
               @input="error = ''" />
-            <button
+            <XTextButton
               type="button"
               :disabled="resendLeft > 0"
               class="h-11 shrink-0 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 text-(length:--x-text-sm) font-semibold text-(--x-text) hover:bg-(--x-border) disabled:opacity-50"
               @click="sendPhoneCode"
             >
               {{ phoneSent ? '재발송' : '인증번호 보내기' }}
-            </button>
+            </XTextButton>
           </div>
           <template v-if="phoneSent">
             <label class="mt-3.5 block text-(length:--x-text-xs) font-semibold text-(--x-text-soft)">인증번호</label>

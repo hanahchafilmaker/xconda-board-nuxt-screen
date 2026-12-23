@@ -202,14 +202,14 @@ watch(videoModel, (id, prevId) => {
           <p v-if="mode === 'reference'" class="py-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 유무로 자동 판정돼요 — 없으면 텍스트만으로, 넣으면 참조해서 만들어요.</p>
           <div v-if="mode === 'edit' || mode === 'extend'" class="flex shrink-0 flex-col gap-1.5 py-1">
             <p class="text-(length:--x-text-sm) leading-relaxed">원본 영상 <span class="text-(length:--x-text-xs) text-(--x-text-3)">필수{{ mode === 'edit' && spec.id.startsWith('seedance') ? ' · 정확히 1개' : '' }}</span></p>
-            <button type="button" class="flex h-11 w-37.5 shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</button>
+            <XTextButton type="button" class="flex h-11 w-37.5 shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</XTextButton>
             <p class="text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ mode === 'edit' ? '원본 영상을 고쳐서 새로 만들어요.' : '원본 영상 뒤를 이어서 만들어요.' }}</p>
           </div>
           <div v-if="mode === 'firstlast'" class="flex shrink-0 flex-col gap-1.5 py-1">
             <p class="text-(length:--x-text-sm) leading-relaxed">프레임</p>
             <div class="flex gap-2">
-              <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></button>
-              <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></button>
+              <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></XTextButton>
+              <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></XTextButton>
             </div>
           </div>
           </div>
@@ -271,7 +271,7 @@ watch(videoModel, (id, prevId) => {
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
       </div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <button type="button" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" class="x-mode-chip" :class="{ 'toggle-active': mode === 'reference' }" data-mode="reference">레퍼런스 영상</button>
+        <XMenuItem type="button" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" class="x-mode-chip" :class="{ 'toggle-active': mode === 'reference' }" data-mode="reference">레퍼런스 영상</XMenuItem>
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="extend" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'extend'" v-if="modeEnabled('extend')" data-mode="extend" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'firstlast'" v-if="modeEnabled('firstlast')" data-mode="extend" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
@@ -282,14 +282,14 @@ watch(videoModel, (id, prevId) => {
       <p v-if="mode === 'reference'" class="py-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 유무로 자동 판정돼요 — 없으면 텍스트만으로, 넣으면 참조해서 만들어요.</p>
       <div v-if="mode === 'edit' || mode === 'extend'" class="flex shrink-0 flex-col gap-1.5 py-1">
         <p class="text-(length:--x-text-sm) leading-relaxed">원본 영상 <span class="text-(length:--x-text-xs) text-(--x-text-3)">필수{{ mode === 'edit' && spec.id.startsWith('seedance') ? ' · 정확히 1개' : '' }}</span></p>
-        <button type="button" class="flex h-11 w-37.5 shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</button>
+        <XTextButton type="button" class="flex h-11 w-37.5 shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</XTextButton>
         <p class="text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ mode === 'edit' ? '원본 영상을 고쳐서 새로 만들어요.' : '원본 영상 뒤를 이어서 만들어요.' }}</p>
       </div>
       <div v-if="mode === 'firstlast'" class="flex shrink-0 flex-col gap-1.5 py-1">
         <p class="text-(length:--x-text-sm) leading-relaxed">프레임</p>
         <div class="flex gap-2">
-          <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></button>
-          <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></button>
+          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></XTextButton>
+          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></XTextButton>
         </div>
       </div>
       </div>
@@ -349,7 +349,7 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">참조: 이미지 30 · 영상 10 · 오디오 10 (최대 50개)</p></div>
       <div class="flex flex-wrap items-center gap-1.5"><h2 class="text-(length:--x-text-2xl) font-bold leading-tight tracking-[-0.02em]">영상 생성</h2></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <button type="button" class="x-mode-chip" :class="{ 'toggle-active': mode === 'reference' }" @click="mode = 'reference'">레퍼런스 영상</button>
+        <XTextButton type="button" class="x-mode-chip" :class="{ 'toggle-active': mode === 'reference' }" @click="mode = 'reference'">레퍼런스 영상</XTextButton>
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'edit'" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'extend'" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'firstlast'" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
@@ -360,14 +360,14 @@ watch(videoModel, (id, prevId) => {
       <p v-if="mode === 'reference'" class="py-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 유무로 자동 판정돼요 — 없으면 텍스트만으로, 넣으면 참조해서 만들어요.</p>
       <div v-if="mode === 'edit' || mode === 'extend'" class="flex shrink-0 flex-col gap-1.5 py-1">
         <p class="text-(length:--x-text-sm) leading-relaxed">원본 영상 <span class="text-(length:--x-text-xs) text-(--x-text-3)">필수{{ mode === 'edit' && spec.id.startsWith('seedance') ? ' · 정확히 1개' : '' }}</span></p>
-        <button type="button" class="flex h-11 w-37.5 shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</button>
+        <XTextButton type="button" class="flex h-11 w-37.5 shrink-0 items-center justify-center rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="sourceFilled" data-vid-slot="source">{{ sourceFilled ? '원본 영상 · 넣음 (눌러서 빼기)' : '+ 원본 영상 넣기' }}</XTextButton>
         <p class="text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ mode === 'edit' ? '원본 영상을 고쳐서 새로 만들어요.' : '원본 영상 뒤를 이어서 만들어요.' }}</p>
       </div>
       <div v-if="mode === 'firstlast'" class="flex shrink-0 flex-col gap-1.5 py-1">
         <p class="text-(length:--x-text-sm) leading-relaxed">프레임</p>
         <div class="flex gap-2">
-          <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></button>
-          <button type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></button>
+          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.first" data-vid-slot="first"><span class="font-semibold">First frame</span><span>{{ frameFilledPc.first ? '넣음' : '+ 넣기' }}</span></XTextButton>
+          <XTextButton type="button" class="flex h-11 w-27.5 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-(--x-border) bg-white/[0.03] text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="frameFilledPc.last" data-vid-slot="last"><span class="font-semibold">Last frame</span><span>{{ frameFilledPc.last ? '넣음' : '+ 넣기' }}</span></XTextButton>
         </div>
       </div>
       </div>

@@ -77,13 +77,13 @@ function onDownload() { toast.success('다운로드를 시작했어요') }
         >
           <Download :size="17" aria-hidden="true" /><span>다운로드</span>
         </a>
-        <button
+        <XTextButton
           type="button" class="dl-ghost" :aria-expanded="openId === t.id"
           :aria-controls="`dl-steps-${t.id}`" @click="toggle(t.id)"
         >
           <span>설치 방법</span>
           <ChevronDown :size="16" aria-hidden="true" class="dl-chevron" :class="{ open: openId === t.id }" />
-        </button>
+        </XTextButton>
       </div>
       <div v-show="openId === t.id" :id="`dl-steps-${t.id}`" class="dl-steps" role="region" :aria-label="`${t.name} 설치 방법`">
         <ol>

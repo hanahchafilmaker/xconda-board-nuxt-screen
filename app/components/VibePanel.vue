@@ -63,21 +63,21 @@
           <!-- 제작 대화 탭 (Cha 2026-12-20): 새 대화는 플로팅 창이 아니라 패널 안 탭, 최대 3개 -->
           <div v-if="openTabs.length" class="vibe-tabs" role="tablist" aria-label="열린 제작 대화">
             <div v-for="id in openTabs" :key="id" class="vibe-tab" :class="{ active: id === activeId }">
-              <button type="button" role="tab" :aria-selected="id === activeId" class="vibe-tab-btn" @click="loadConversation(id)">{{ convById(id)?.title }}</button>
-              <button type="button" class="vibe-tab-close" aria-label="탭 닫기" @click.stop="closeTab(id)"><X :size="12" /></button>
+              <XMenuItem type="button" role="tab" :aria-selected="id === activeId" class="vibe-tab-btn" @click="loadConversation(id)">{{ convById(id)?.title }}</XMenuItem>
+              <XIconButton type="button" class="vibe-tab-close" aria-label="탭 닫기" @click.stop="closeTab(id)"><X :size="12" /></XIconButton>
             </div>
-            <button v-if="openTabs.length < MAX_TABS" type="button" class="vibe-tab-add" aria-label="새 대화 탭" @click="newConversation">+</button>
+            <XTextButton v-if="openTabs.length < MAX_TABS" type="button" class="vibe-tab-add" aria-label="새 대화 탭" @click="newConversation">+</XTextButton>
           </div>
 
           <!-- 대화 목록: 제목 자동 생성·최근 시간·상태. 눌러 열면 탭으로 -->
           <div v-if="listOpen" class="vibe-conv-list" aria-label="대화 목록">
-            <button v-for="c in sortedConversations" :key="c.id" type="button" class="vibe-conv-row" :class="{ active: c.id === activeId }" @click="loadConversation(c.id)">
+            <XTextButton v-for="c in sortedConversations" :key="c.id" type="button" class="vibe-conv-row" :class="{ active: c.id === activeId }" @click="loadConversation(c.id)">
               <span class="vibe-conv-main">
                 <strong>{{ c.title }}</strong>
                 <small>{{ convTime(c.updatedAt) }} · {{ c.status }}{{ openTabs.includes(c.id) ? ' · 탭' : '' }}</small>
               </span>
-            </button>
-            <button type="button" class="vibe-conv-new" @click="newConversation">+ 새 대화</button>
+            </XTextButton>
+            <XTextButton type="button" class="vibe-conv-new" @click="newConversation">+ 새 대화</XTextButton>
           </div>
 
           <div ref="bodyRef" class="vibe-body">
@@ -116,7 +116,7 @@
             <!-- 후속 제안 칩 (Streaming Text 패턴) -->
             <div v-if="followUps.length && stage !== 'planning' && stage !== 'running'" class="vibe-followups" aria-label="후속 제안">
               <span class="vibe-followups-label">후속 제안</span>
-              <button v-for="f in followUps" :key="f" type="button" class="vibe-followup-chip" @click="submitRequest(f)">{{ f }}</button>
+              <XTextButton v-for="f in followUps" :key="f" type="button" class="vibe-followup-chip" @click="submitRequest(f)">{{ f }}</XTextButton>
             </div>
 
             <!-- 픽셀 그리드 로더 + 경과 시간 (Loading State 패턴) -->
@@ -133,25 +133,25 @@
               <template>
               <p class="vibe-examples-label">제작 요청 예시</p>
               <div class="vibe-suggest">
-                <button type="button" class="vibe-sug" @click="submitRequest(CREATE_EXAMPLES[0])">
+                <XTextButton type="button" class="vibe-sug" @click="submitRequest(CREATE_EXAMPLES[0])">
                   <strong>8초 영상 만들기</strong><span>레퍼런스부터 정하고 프롬프트와 견적을 확인해요</span>
-                </button>
-                <button type="button" class="vibe-sug" @click="submitRequest(CREATE_EXAMPLES[1])">
+                </XTextButton>
+                <XTextButton type="button" class="vibe-sug" @click="submitRequest(CREATE_EXAMPLES[1])">
                   <strong>컷 3개로 나눠 스토리보드 만들기</strong><span>현재 장면을 기준으로 구도를 먼저 잡아요</span>
-                </button>
+                </XTextButton>
               </div>
               </template>
             </div>
 
             <!-- 에이전트 작업 로그: 도구 호출 단위 카드 -->
             <section v-if="tools.length" class="vibe-tools" aria-label="생각 과정">
-              <button type="button" class="vibe-thinking-head" :aria-expanded="thinkingOpen" @click="thinkingOpen = !thinkingOpen">
+              <XTextButton type="button" class="vibe-thinking-head" :aria-expanded="thinkingOpen" @click="thinkingOpen = !thinkingOpen">
                 <Sparkles :size="14" class="vibe-thinking-icon" />
                 <span class="vibe-thinking-title">생각 과정</span>
                 <span class="vibe-thinking-meta"><span>{{ toolsDoneCount }}</span><span>/</span><span>{{ tools.length }}</span><span>단계</span><span>·</span><span>{{ elapsedLabel }}</span></span>
                 <span v-if="charged" class="vibe-charged">✦ {{ charged.toLocaleString() }} 차감됨</span>
                 <ChevronDown :size="14" class="vibe-tool-chevron" :class="{ open: thinkingOpen }" />
-              </button>
+              </XTextButton>
               <div v-if="thinkingOpen" class="vibe-tool-chips" aria-label="도구 호출">
                 <span v-for="t in tools" :key="'chip-' + t.id" class="vibe-tool-chip" :class="t.status">
                   <Check v-if="t.status === 'done'" :size="11" />
@@ -163,7 +163,7 @@
               </div>
               <template v-if="thinkingOpen">
               <div v-for="t in tools" :key="t.id" class="vibe-tool" :class="t.status">
-                <button
+                <XTextButton
                   type="button"
                   class="vibe-tool-head"
                   :aria-expanded="t.expanded"
@@ -179,7 +179,7 @@
                   <span v-if="t.credit" class="vibe-tool-credit">✦ {{ t.credit.toLocaleString() }}</span>
                   <span class="vibe-tool-status">{{ toolStatusLabel(t.status) }}</span>
                   <ChevronDown :size="14" class="vibe-tool-chevron" :class="{ open: t.expanded }" />
-                </button>
+                </XTextButton>
                 <div v-if="t.expanded" class="vibe-tool-detail">
                   <p>{{ t.detail }}</p>
                   <div v-if="t.id === 'generate' && stage === 'running'" class="vibe-progress" role="progressbar" :aria-valuenow="genProgress" aria-valuemin="0" aria-valuemax="100" aria-label="생성 진행률">
@@ -233,14 +233,14 @@
               <div v-else class="vibe-ref-choices">
                 <XCharacterSheet />
                 <div class="vibe-sheet-choices">
-                  <button type="button" class="vibe-sheet-choice" data-ref-action="sheet-character">
+                  <XTextButton type="button" class="vibe-sheet-choice" data-ref-action="sheet-character">
                     <strong>인물시트 만들기</strong>
                     <span>회색 배경 · 정면 전신 · 후면 전신 · 얼굴 클로즈업</span>
-                  </button>
-                  <button type="button" class="vibe-sheet-choice" data-ref-action="sheet-space">
+                  </XTextButton>
+                  <XTextButton type="button" class="vibe-sheet-choice" data-ref-action="sheet-space">
                     <strong>공간시트 만들기</strong>
                     <span>도면 · 분위기 레퍼런스 2종</span>
-                  </button>
+                  </XTextButton>
                 </div>
                 <div class="vibe-actions">
                   <XButton variant="outline" class="vibe-btn" data-ref-action="generate">첫 프레임 생성</XButton>
@@ -271,10 +271,10 @@
                 rows="7"
                 aria-label="생성 프롬프트 수정"
               />
-              <button type="button" class="vibe-skill-toggle" :aria-expanded="skillOpen" @click="skillOpen = !skillOpen">
+              <XTextButton type="button" class="vibe-skill-toggle" :aria-expanded="skillOpen" @click="skillOpen = !skillOpen">
                 <span>적용된 스킬 규칙</span>
                 <ChevronDown :size="14" class="vibe-tool-chevron" :class="{ open: skillOpen }" />
-              </button>
+              </XTextButton>
               <ul v-if="skillOpen" class="vibe-skill-rules">
                 <li v-for="r in SKILL_RULES" :key="r"><span>{{ r }}</span></li>
               </ul>
@@ -353,7 +353,7 @@
                 <XButton variant="outline" class="vibe-btn text-(--x-error) border-(--x-error-bg)" @click="stopGeneration">중지하기</XButton>
               </div>
               <p class="vibe-card-desc">직접 이어받으면 AI가 멈추고 입력창으로 넘어가요.</p>
-              <button type="button" class="vibe-sim-link" @click="failGeneration">프로토타입: 실패 상황 미리보기</button>
+              <XTextButton type="button" class="vibe-sim-link" @click="failGeneration">프로토타입: 실패 상황 미리보기</XTextButton>
             </section>
 
             <!-- 실패: 환불 + 재시도 / 중지: 남은 작업 취소만 (결정 68) -->
@@ -394,9 +394,9 @@
                   <span class="vibe-ref-name" :title="r.name">{{ r.name }}</span>
                 </span>
                 <span class="vibe-ref-btns">
-                  <button type="button" class="vibe-ref-btn" :disabled="i === 0" :aria-label="`${r.name} 앞으로 이동`" @click="moveRef(i, -1)"><ChevronLeft :size="13" /></button>
-                  <button type="button" class="vibe-ref-btn" :disabled="i === attachedRefs.length - 1" :aria-label="`${r.name} 뒤로 이동`" @click="moveRef(i, 1)"><ChevronRight :size="13" /></button>
-                  <button type="button" class="vibe-ref-btn vibe-ref-del" :aria-label="`${r.name} 삭제`" @click="removeRef(i)"><X :size="13" /></button>
+                  <XIconButton type="button" class="vibe-ref-btn" :disabled="i === 0" :aria-label="`${r.name} 앞으로 이동`" @click="moveRef(i, -1)"><ChevronLeft :size="13" /></XIconButton>
+                  <XIconButton type="button" class="vibe-ref-btn" :disabled="i === attachedRefs.length - 1" :aria-label="`${r.name} 뒤로 이동`" @click="moveRef(i, 1)"><ChevronRight :size="13" /></XIconButton>
+                  <XIconButton type="button" class="vibe-ref-btn vibe-ref-del" :aria-label="`${r.name} 삭제`" @click="removeRef(i)"><X :size="13" /></XIconButton>
                 </span>
               </div>
             </div>
@@ -415,9 +415,9 @@
               </label>
             </div>
             <div v-if="commandOpen" class="vibe-command-menu" role="menu" aria-label="명령">
-              <button v-for="c in COMMANDS" :key="c.id" type="button" role="menuitem" class="vibe-command-item" @click="runCommand(c.id)">
+              <XMenuItem v-for="c in COMMANDS" :key="c.id" type="button" role="menuitem" class="vibe-command-item" @click="runCommand(c.id)">
                 <strong>{{ c.label }}</strong><span>{{ c.desc }}</span>
-              </button>
+              </XMenuItem>
             </div>
             <div class="vibe-input-row">
               <input
@@ -429,9 +429,9 @@
                 @input="commandOpen = panelInput.startsWith('/')"
               />
               <MicButton @transcript="appendVoiceText" />
-              <button type="button" class="vibe-send" :disabled="!panelInput.trim()" aria-label="보내기" @click="sendPanelMessage"><ArrowUp :size="16" /></button>
+              <XIconButton type="button" class="vibe-send" :disabled="!panelInput.trim()" aria-label="보내기" @click="sendPanelMessage"><ArrowUp :size="16" /></XIconButton>
             </div>
-            <p class="vibe-hint">{{ composerHint }} <button type="button" class="vibe-hint-toggle" :aria-expanded="hintOpen" @click="hintOpen = !hintOpen">도움말</button></p>
+            <p class="vibe-hint">{{ composerHint }} <XTextButton type="button" class="vibe-hint-toggle" :aria-expanded="hintOpen" @click="hintOpen = !hintOpen">도움말</XTextButton></p>
             <p v-if="hintOpen" class="vibe-hint vibe-hint-full">{{ composerHintFull }}</p>
           </div>
 
@@ -450,10 +450,10 @@
               <input v-model="libraryQuery" type="search" placeholder="이름·프로젝트로 찾기" aria-label="이름·프로젝트로 찾기" />
             </label>
             <div class="vibe-lib-kinds" role="group" aria-label="종류 필터">
-              <button v-for="k in libraryKinds" :key="k.id" type="button" :aria-pressed="libraryKind === k.id" :class="{ active: libraryKind === k.id }" @click="libraryKind = k.id">{{ k.label }}</button>
+              <XTextButton v-for="k in libraryKinds" :key="k.id" type="button" :aria-pressed="libraryKind === k.id" :class="{ active: libraryKind === k.id }" @click="libraryKind = k.id">{{ k.label }}</XTextButton>
             </div>
             <div class="vibe-lib-grid">
-              <button
+              <XTextButton
                 v-for="item in libraryItems" :key="item.id" type="button"
                 class="vibe-lib-item" :class="{ picked: libraryPicked.has(item.id) }"
                 :aria-pressed="libraryPicked.has(item.id)"
@@ -466,7 +466,7 @@
                 </span>
                 <span class="vibe-lib-name">{{ item.name }}</span>
                 <span class="vibe-lib-proj">{{ item.project }}</span>
-              </button>
+              </XTextButton>
               <p v-if="!libraryItems.length" class="vibe-lib-none">검색 결과가 없어요</p>
             </div>
             <div class="vibe-lib-foot">
@@ -499,7 +499,7 @@
     </div>
     <form class="vibe-float-form" @submit.prevent="sendFloatMessage(w)">
       <input v-model="w.draft" type="text" placeholder="궁금한 점을 물어보세요" aria-label="플로팅 대화 입력">
-      <button type="submit">보내기</button>
+      <XTextButton type="submit">보내기</XTextButton>
     </form>
   </section>
 </template>

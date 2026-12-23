@@ -27,12 +27,12 @@ function selectTool(slug: string) {
 
     <!-- 도구 탭 행 -->
     <nav class="guide-tabs" aria-label="도구 가이드">
-      <button
+      <XTextButton
         v-for="item in GUIDE_TOOLS" :key="item.slug" type="button"
         class="guide-tab" :class="{ active: item.slug === tool.slug }"
         :aria-current="item.slug === tool.slug ? 'page' : undefined"
         @click="selectTool(item.slug)"
-      >{{ item.tab.replace('FlexBoard', 'Flex Board') }}</button>
+      >{{ item.tab.replace('FlexBoard', 'Flex Board') }}</XTextButton>
     </nav>
 
     <main class="guide-main x-page">

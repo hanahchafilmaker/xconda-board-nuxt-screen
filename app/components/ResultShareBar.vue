@@ -2,7 +2,7 @@
      버튼 동작은 셸이 data-uiux로 받아 같은 안내 창(저장 위치·공유)을 연다. -->
 <template>
   <div class="service-uiux-bar-actions is-result">
-    <button type="button" data-uiux="result-save">저장 위치·공유 상태</button>
-    <button type="button" data-uiux="share">공유하기</button>
+    <XTextButton type="button" data-uiux="result-save">저장 위치·공유 상태</XTextButton>
+    <XTextButton type="button" data-uiux="share">공유하기</XTextButton>
   </div>
 </template>

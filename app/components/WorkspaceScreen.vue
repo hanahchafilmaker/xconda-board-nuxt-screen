@@ -419,7 +419,7 @@ watch(previewRole, (value) => {
             <TriangleAlert v-if="noticeKind === 'error'" :size="16" class="shrink-0" aria-hidden="true" />
             <CircleCheck v-else :size="16" class="shrink-0 text-(--x-brand)" aria-hidden="true" />
             <span class="min-w-0 flex-1">{{ notice }}</span>
-            <button v-if="lastCancelledInvite" type="button" class="ws-text-btn" @click="undoCancelInvite">되돌리기</button>
+            <XTextButton v-if="lastCancelledInvite" type="button" class="ws-text-btn" @click="undoCancelInvite">되돌리기</XTextButton>
             <XButton variant="outline" size="icon" class="ws-icon-btn !h-11 !w-11" aria-label="알림 닫기" @click="notice = ''; lastCancelledInvite = null">
               <X :size="15" />
             </XButton>
@@ -914,7 +914,7 @@ watch(previewRole, (value) => {
                 <span v-for="(d, i) in usageSeries" :key="d.label">{{ usageSeries.length <= 7 || i % 5 === 4 ? d.label : '' }}</span>
               </div>
             </div>
-            <button type="button" class="ws-text-btn mt-2 -ml-2.5" :aria-expanded="usageTableOpen" @click="usageTableOpen = !usageTableOpen">{{ usageTableOpen ? '표 닫기' : '표로 보기' }}</button>
+            <XTextButton type="button" class="ws-text-btn mt-2 -ml-2.5" :aria-expanded="usageTableOpen" @click="usageTableOpen = !usageTableOpen">{{ usageTableOpen ? '표 닫기' : '표로 보기' }}</XTextButton>
             <table v-if="usageTableOpen" class="ws-table mt-2">
               <caption class="sr-only">일별 사용량</caption>
               <thead><tr><th scope="col">날짜</th><th scope="col" class="text-right">크레딧</th></tr></thead>

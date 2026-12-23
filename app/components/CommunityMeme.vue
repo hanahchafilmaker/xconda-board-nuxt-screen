@@ -111,7 +111,7 @@ function shareMyAsset() {
         <XTabs v-model="tab" label="커뮤니티 둘러보기" :tabs="[{ value: 'meme', label: '밈 프롬프트' }, { value: 'asset', label: '에셋' }]" />
 
         <div v-if="tab === 'meme'" :class="mo ? 'mt-3 grid grid-cols-2 gap-2.5' : 'mt-3 grid grid-cols-2 gap-3'">
-          <button v-for="m in memes" :key="m.id" type="button" :aria-pressed="selected.id === m.id"
+          <XMenuItem v-for="m in memes" :key="m.id" type="button" :aria-pressed="selected.id === m.id"
             class="overflow-hidden rounded-xl border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
             :class="selected.id === m.id ? 'border-(--x-brand) bg-(--x-card)' : 'border-(--x-border) bg-(--x-card) hover:border-(--x-text-3)'"
             @click="openMeme(m)">
@@ -124,7 +124,7 @@ function shareMyAsset() {
               <span class="flex items-center justify-between gap-2"><strong class="text-(length:--x-text-sm)">{{ m.name }}</strong><span class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">{{ m.uses }}회 사용</span></span>
               <span class="mt-1 line-clamp-2 block min-h-10 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ m.prompt }}</span>
             </span>
-          </button>
+          </XMenuItem>
         </div>
 
         <div v-else class="mt-3">
@@ -147,7 +147,7 @@ function shareMyAsset() {
           <!-- 카드: 썸네일 + 프로젝트로 가져오기만. 나머지는 모달에서 (Cha 2026-12-17) -->
           <div :class="mo ? 'mt-3 grid grid-cols-2 gap-2.5' : ta ? 'mt-3 grid grid-cols-2 gap-3' : 'mt-3 grid grid-cols-3 gap-3'">
             <div v-for="a in shownAssets" :key="a.id" class="overflow-hidden rounded-xl border border-(--x-border) bg-(--x-card)">
-              <button type="button" class="relative block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :aria-label="a.name + ' 자세히 보기'" @click="openAsset(a)">
+              <XMenuItem type="button" class="relative block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :aria-label="a.name + ' 자세히 보기'" @click="openAsset(a)">
                 <span class="community-asset-thumb" :data-cat="a.cat" role="img" :aria-label="a.name + ' 썸네일 자리'">
                   <User v-if="a.cat === '캐릭터'" :size="44" aria-hidden="true" />
                   <Home v-else-if="a.cat === '배경'" :size="44" aria-hidden="true" />
@@ -160,7 +160,7 @@ function shareMyAsset() {
                   <Home v-else-if="a.cat === '배경'" :size="11" aria-hidden="true" />
                   <Package v-else :size="11" aria-hidden="true" />{{ a.cat }} 3D
                 </span>
-              </button>
+              </XMenuItem>
               <div class="p-3">
                 <strong class="block truncate text-(length:--x-text-sm)">{{ a.name }}</strong>
                 <p class="mb-0 mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)"><span v-if="a.mine">내가 공유함 · </span>{{ imported.has(a.id) ? '프로젝트에 있음' : '블로킹보드·블렌더 연동' }}</p>
@@ -231,9 +231,9 @@ function shareMyAsset() {
         <p class="mb-0 mt-3 text-(length:--x-text-xs) font-bold text-(--x-text-3)">프롬프트</p>
         <div class="mt-1.5 rounded-md border border-(--x-border) bg-(--x-panel) px-3 py-2.5">
           <p class="mb-0 text-(length:--x-text-sm) leading-relaxed">{{ detailPrompt }}</p>
-          <button type="button" class="mt-2 flex items-center gap-1 text-(length:--x-text-sm) font-bold text-(--x-brand)" @click="copyPrompt">
+          <XTextButton type="button" class="mt-2 flex items-center gap-1 text-(length:--x-text-sm) font-bold text-(--x-brand)" @click="copyPrompt">
             <Check v-if="copied" :size="12" aria-hidden="true" /><Copy v-else :size="12" aria-hidden="true" />{{ copied ? '복사됨' : '프롬프트 복사' }}
-          </button>
+          </XTextButton>
         </div>
 
         <p class="mb-0 mt-3 text-(length:--x-text-xs) font-bold text-(--x-text-3)">레퍼런스</p>

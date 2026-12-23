@@ -41,7 +41,7 @@
       :style="{ left: genericMenu.x + 'px', top: genericMenu.y + 'px' }"
       @keydown="onGenericMenuKeydown"
     >
-      <button
+      <XMenuItem
         v-for="opt in genericMenu.options"
         :key="opt.value"
         type="button"
@@ -54,7 +54,7 @@
         <span class="generic-menu-check">{{ opt.value === genericMenu.current ? '✓' : '' }}</span>
         <span class="generic-menu-label">{{ opt.label }}</span>
         <span v-if="opt.desc" class="generic-menu-desc">{{ opt.desc }}</span>
-      </button>
+      </XMenuItem>
     </div>
     <!-- 셸 확인/입력 모달: 삭제·결제처럼 되돌리기 어려운 액션과 이름 바꾸기를
          가짜 성공으로 처리하지 않고 여기서 확인받는다. -->
@@ -71,8 +71,8 @@
           @keydown.enter.prevent="confirmShellDialog"
         >
         <div class="shell-dialog-actions">
-          <button type="button" class="shell-dialog-cancel" @click="closeShellDialog">취소</button>
-          <button type="button" class="shell-dialog-confirm" :class="{ danger: shellDialog.danger }" @click="confirmShellDialog">{{ shellDialog.confirmLabel }}</button>
+          <XTextButton type="button" class="shell-dialog-cancel" @click="closeShellDialog">취소</XTextButton>
+          <XTextButton type="button" class="shell-dialog-confirm" :class="{ danger: shellDialog.danger }" @click="confirmShellDialog">{{ shellDialog.confirmLabel }}</XTextButton>
         </div>
       </div>
     </XModal>
@@ -946,7 +946,7 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
   el.className = 'service-shell-screen service-uiux-screen'
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', spec.title)
   el.innerHTML = `<div class="service-shell-screen-inner service-uiux-inner">
-    <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
+    <XTextButton type="button" class="service-shell-screen-close" aria-label="닫기">✕</XTextButton>
     <h2 class="x-h1">${spec.title}</h2><p class="service-shell-screen-desc x-subtitle">${spec.desc}</p>
     ${spec.tabs.length > 1 ? `<div class="x-tabs service-uiux-tabs" role="tablist" aria-label="${spec.title}">${spec.tabs.map(([label], i) => `<button type="button" role="tab" aria-selected="${i === tab}" tabindex="${i === tab ? 0 : -1}" class="x-tab${i === tab ? ' is-on' : ''}" data-uiux-tab="${i}">${label}</button>`).join('')}</div>` : ''}
     <div class="service-uiux-body">${spec.tabs[tab]?.[1] ?? ''}</div></div>`
@@ -1099,14 +1099,14 @@ function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
   const qa = QNA_ITEMS
   el.innerHTML = kind === 'qna' ? `
     <div class="service-shell-screen-inner">
-      <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
+      <XTextButton type="button" class="service-shell-screen-close" aria-label="닫기">✕</XTextButton>
       <h2 class="x-h1">Q&A</h2>
       <p class="service-shell-screen-desc x-subtitle">허브(hub.xconda.ai) Q&A에서 가져온 질문이에요. 답을 못 찾으면 상담 신청으로 이어져요.</p>
       ${qa.map(({ q, a }) => `<details class="service-qna-item"><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('')}
       <a class="service-shell-screen-cta" href="${prefix}46">상담 신청하기</a>
     </div>` : `
     <div class="service-shell-screen-inner">
-      <button type="button" class="service-shell-screen-close" aria-label="닫기">✕</button>
+      <XTextButton type="button" class="service-shell-screen-close" aria-label="닫기">✕</XTextButton>
       <h2 class="x-h1">체험 선택</h2>
       <p class="service-shell-screen-desc x-subtitle">가입 없이 먼저 눌러 볼 수 있어요. 로그인해도 고른 체험이 이어져요.</p>
       <div class="service-trial-grid">

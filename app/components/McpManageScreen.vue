@@ -240,9 +240,9 @@ const connectSteps = [
                 <h2>Claude에 추가하고 허용</h2>
                 <p class="card-desc">Claude 설정 화면에서 진행해요.</p>
               </div>
-              <button type="button" class="text-link" @click="guideVideo">
+              <XTextButton type="button" class="text-link" @click="guideVideo">
                 <Play :size="15" aria-hidden="true" /><span>가이드 영상</span><span class="soon-badge">준비 중</span>
-              </button>
+              </XTextButton>
             </div>
             <XButton as="a" variant="outline" class="btn btn-wide" href="https://claude.ai/settings" target="_blank" rel="noopener">
               <ClaudeLogo :size="16" /><span>Claude 커넥터 설정 열기</span><ExternalLink :size="16" aria-hidden="true" />
@@ -267,10 +267,10 @@ const connectSteps = [
             <article class="card">
               <div class="card-head">
                 <p class="card-eyebrow">사용량 · 이번 달</p>
-                <button type="button" class="text-link" :disabled="refreshing" @click="refreshUsage">
+                <XTextButton type="button" class="text-link" :disabled="refreshing" @click="refreshUsage">
                   <RefreshCw :size="15" aria-hidden="true" :class="{ spin: refreshing }" />
                   <span>{{ refreshing ? '새로고침 중…' : '새로고침' }}</span>
-                </button>
+                </XTextButton>
               </div>
               <p class="usage-big"><strong>{{ used }}</strong><span>cr 소모</span></p>
               <p class="card-desc">{{ refreshedAt }} 기준</p>

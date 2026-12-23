@@ -340,11 +340,11 @@ function onFocusout(e) {
         <!-- 메뉴 파일/편집/보기/추가 -->
         <nav class="flex shrink-0 items-center gap-0.5" aria-label="블로킹 보드 메뉴">
           <div v-for="(menu, key) in { file: menus.file }" :key="key" class="relative">
-            <button type="button" class="rounded-md px-3 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.menu === key ? 'bg-(--x-chip) font-bold' : '']" aria-haspopup="menu" :aria-expanded="s.menu === key" data-act="menu" :data-val="key">{{ menu.label }}</button>
+            <XTextButton type="button" class="rounded-md px-3 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.menu === key ? 'bg-(--x-chip) font-bold' : '']" aria-haspopup="menu" :aria-expanded="s.menu === key" data-act="menu" :data-val="key">{{ menu.label }}</XTextButton>
             <div v-if="s.menu === key" role="menu" :aria-label="menu.label" class="x-popover absolute left-0 top-full z-40 mt-1 w-56 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-1 shadow-[var(--x-shadow-pop)]">
-              <button v-for="item in menu.items" :key="item.label" type="button" role="menuitem" class="flex w-full items-center gap-2 whitespace-nowrap rounded-md px-3 text-left text-(length:--x-text-sm) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:bg-(--x-hover)" :class="[isMo ? 'h-11' : 'h-8', item.check ? 'font-semibold text-(--x-brand)' : 'text-(--x-text)']" data-act="menu-item" :data-val="item.act">
+              <XMenuItem v-for="item in menu.items" :key="item.label" type="button" role="menuitem" class="flex w-full items-center gap-2 whitespace-nowrap rounded-md px-3 text-left text-(length:--x-text-sm) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:bg-(--x-hover)" :class="[isMo ? 'h-11' : 'h-8', item.check ? 'font-semibold text-(--x-brand)' : 'text-(--x-text)']" data-act="menu-item" :data-val="item.act">
                 <Check v-if="item.check" :size="13" class="shrink-0" /><span v-else class="w-[13px] shrink-0" />{{ item.label }}
-              </button>
+              </XMenuItem>
             </div>
           </div>
         </nav>
@@ -384,7 +384,7 @@ function onFocusout(e) {
 
         <div v-if="filteredProjects.length" class="mt-4 grid gap-3" :class="isMo ? 'grid-cols-1' : isTa ? 'grid-cols-2' : 'grid-cols-3'">
           <article v-for="p in filteredProjects" :key="p.id" class="flex min-h-33 flex-col rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5">
-            <div class="flex min-w-0 items-center gap-2"><button type="button" class="min-w-0 truncate text-left text-(length:--x-text-base) font-bold text-(--x-text) hover:text-(--x-brand)" data-act="project-open" :data-val="p.id">{{ p.title }}</button><XChip v-if="p.flex" active class="shrink-0 px-2 py-0.5 text-(length:--x-text-xs) font-bold" title="Flex Board 프로젝트와 1:1로 연결돼 있어요">Flex Board</XChip></div>
+            <div class="flex min-w-0 items-center gap-2"><XMenuItem type="button" class="min-w-0 truncate text-left text-(length:--x-text-base) font-bold text-(--x-text) hover:text-(--x-brand)" data-act="project-open" :data-val="p.id">{{ p.title }}</XMenuItem><XChip v-if="p.flex" active class="shrink-0 px-2 py-0.5 text-(length:--x-text-xs) font-bold" title="Flex Board 프로젝트와 1:1로 연결돼 있어요">Flex Board</XChip></div>
             <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ p.parts }}파트&nbsp;&nbsp;수정 {{ p.updated }}</p>
             <div class="mt-auto flex gap-2 pt-3">
               <XButton class="flex-1 text-(length:--x-text-sm)" :class="ctl" data-act="project-open" :data-val="p.id">열기</XButton>
@@ -429,10 +429,10 @@ function onFocusout(e) {
               <span class="block text-(length:--x-text-lg) text-(--x-brand-hover)">&lt;/&gt;</span><span class="mt-2 block text-(length:--x-text-base) font-bold text-white">JSON 코드로 넣기</span>
               <span class="mt-1 block text-(length:--x-text-xs) leading-relaxed text-white/50">공간 JSON을 붙여넣거나 파일로 불러와요</span>
             </XButton>
-            <button type="button" class="min-h-11 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-elevated) p-4 text-left hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="skip">
+            <XMenuItem type="button" class="min-h-11 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-(--x-elevated) p-4 text-left hover:border-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="skip">
               <span class="block text-(length:--x-text-lg) text-(--x-brand-hover)">»</span><span class="mt-2 block text-(length:--x-text-base) font-bold text-white">건너뛰기</span>
               <span class="mt-1 block text-(length:--x-text-xs) leading-relaxed text-white/50">공간 없이 바로 장면 프롬프트로</span>
-            </button>
+            </XMenuItem>
           </div>
         </div>
 
@@ -461,12 +461,12 @@ function onFocusout(e) {
               </div>
             </div>
             <div class="mt-3 flex flex-wrap items-center gap-2">
-              <button type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="돌리기">⟳ 돌리기 (R)</button>
-              <button type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="지우기">🗑 지우기 (Del)</button>
-              <button type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="전부 비우기">전부 비우기</button>
+              <XTextButton type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="돌리기">⟳ 돌리기 (R)</XTextButton>
+              <XTextButton type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="지우기">🗑 지우기 (Del)</XTextButton>
+              <XTextButton type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-tool" data-val="전부 비우기">전부 비우기</XTextButton>
               <select aria-label="예시로 채우기" class="rounded-lg bg-white/10 px-2.5 text-(length:--x-text-xs) font-semibold text-white outline-none" :class="isMo ? 'h-11' : 'h-9'"><option>예시로 채우기…</option><option>카페</option><option>오피스</option></select>
               <span class="flex-1" />
-              <button type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-json">{ } JSON으로 보기</button>
+              <XTextButton type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-json">{ } JSON으로 보기</XTextButton>
               <XButton class="bb-fill-brand px-4 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-apply">이 공간 적용</XButton>
             </div>
           </section>
@@ -475,10 +475,10 @@ function onFocusout(e) {
         <div v-else-if="s.createStep === 1" class="mt-4 grid gap-4" :class="isMo ? 'grid-cols-1' : 'grid-cols-2'">
           <section class="rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5" aria-label="공간 설정">
             <h3 class="m-0 text-(length:--x-text-base) font-bold">공간</h3>
-            <button type="button" class="mt-3 flex w-full flex-col items-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-transparent px-4 py-5 text-(length:--x-text-sm) font-bold text-(--x-text-2) hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="plan-image">
+            <XMenuItem type="button" class="mt-3 flex w-full flex-col items-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) bg-transparent px-4 py-5 text-(length:--x-text-sm) font-bold text-(--x-text-2) hover:border-(--x-brand) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" data-act="plan-image">
               도면 이미지 선택
               <span class="text-(length:--x-text-xs) font-normal text-(--x-text-3)">그림 생성은 장당 별도 · 도면·현장 사진을 밑그림으로 깔아요</span>
-            </button>
+            </XMenuItem>
             <p class="m-0 mt-4 text-(length:--x-text-xs) font-semibold text-(--x-text-3)">샘플 공간</p>
             <div class="mt-1.5 flex flex-wrap gap-2" role="radiogroup" aria-label="샘플 공간">
               <XChip as="button" type="button" :selected="s.sample === sample" v-for="sample in ['오피스', '한옥 마당', '골목']" :key="sample" role="radio" :aria-checked="s.sample === sample" class="px-3.5 text-(length:--x-text-xs)" :class="ctl" data-act="sample" :data-val="sample">{{ sample }}</XChip>
@@ -539,7 +539,7 @@ function onFocusout(e) {
 
         <!-- ② 장면 프롬프트 (실제 화면 기준) -->
         <section v-else-if="s.createStep === 2" class="mt-6" aria-label="장면 프롬프트">
-          <button type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="create-step" data-val="0">← 공간 준비로 돌아가기</button>
+          <XTextButton type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="create-step" data-val="0">← 공간 준비로 돌아가기</XTextButton>
           <div class="mt-3 rounded-2xl border border-(--x-brand)/40 bg-(--x-panel) p-5">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="text-(length:--x-text-lg) font-extrabold text-white">장면 프롬프트</span>
@@ -577,10 +577,10 @@ function onFocusout(e) {
       <aside v-if="s.historyOpen" class="absolute z-40 w-70 max-w-[86%] rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated)/97 p-2 shadow-[var(--x-shadow-pop)]" :class="isMo ? 'left-2 top-14' : 'left-3 top-16'" aria-label="되돌리기 기록">
         <div class="flex items-center justify-between gap-2 px-1">
           <h3 class="m-0 flex items-center gap-2 text-(length:--x-text-sm) font-bold text-(--x-text)"><History :size="14" class="text-(--x-brand)" />히스토리</h3>
-          <button type="button" aria-label="닫기" class="flex shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'" data-act="history-close"><X :size="14" /></button>
+          <XIconButton type="button" aria-label="닫기" class="flex shrink-0 items-center justify-center rounded-md text-(--x-text-3) hover:bg-(--x-chip) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11 w-11' : 'h-7 w-7'" data-act="history-close"><X :size="14" /></XIconButton>
         </div>
         <div class="mt-1 flex flex-col" role="listbox" aria-label="히스토리 목록">
-          <button v-for="(entry, i) in historyEntries" :key="entry" type="button" role="option" :aria-selected="s.historyIdx === i" class="flex items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', s.historyIdx === i ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="history-pick" :data-val="i">{{ entry }}</button>
+          <XMenuItem v-for="(entry, i) in historyEntries" :key="entry" type="button" role="option" :aria-selected="s.historyIdx === i" class="flex items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[isMo ? 'h-11' : 'h-8', s.historyIdx === i ? 'bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'text-(--x-text) hover:bg-(--x-chip)']" data-act="history-pick" :data-val="i">{{ entry }}</XMenuItem>
         </div>
       </aside>
 

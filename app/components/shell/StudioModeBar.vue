@@ -30,7 +30,7 @@ const activeId = computed(() => {
     :aria-label="def.id === 'video' ? '연출 선택' : `${def.label || def.stage} 모드`"
   >
     <span v-if="def.id === 'video'" class="service-studio-modes-label">{{ ctx.t('연출') }}</span>
-    <button
+    <XTextButton
       v-for="mode in def.modes"
       :key="mode.id"
       type="button"
@@ -39,6 +39,6 @@ const activeId = computed(() => {
       :data-mode="mode.id"
       :aria-pressed="mode.id === activeId"
       @click.prevent.stop="ctx.select(def, mode)"
-    >{{ studioModeLabel(mode, ctx.lang.value) }}</button>
+    >{{ studioModeLabel(mode, ctx.lang.value) }}</XTextButton>
   </nav>
 </template>

@@ -2,7 +2,7 @@
      녹음 중에는 빨간 펄스 + "듣는 중" 표시, 미지원 브라우저에서는 안내 토스트. -->
 <template>
   <span class="mic-wrap">
-    <button
+    <XTextButton
       type="button"
       class="mic-btn"
       :class="{ listening }"
@@ -14,7 +14,7 @@
       <Mic v-if="!listening" :size="16" />
       <Square v-else :size="13" />
       <span v-if="listening" class="mic-live">듣는 중</span>
-    </button>
+    </XTextButton>
     <span class="mic-sr" role="status" aria-live="polite">{{ statusText }}</span>
   </span>
 </template>

@@ -245,10 +245,10 @@ const onLayerKeydown = (event, layer) => {
                   </div>
                   <ul class="mt-2.5 space-y-1.5" @click="onLayerListClick">
                     <li v-for="(layer, index) in layers" :key="layer.id" class="flex items-center gap-2 rounded-xl border px-2 py-1.5" :class="selectedLayerId === layer.id ? 'border-(--x-brand)/60 bg-(--x-elevated)' : 'border-(--x-border) bg-(--x-card-muted)'">
-                      <button type="button" :aria-label="`${layer.name} 레이어 고르기`" class="flex min-w-0 flex-1 items-center gap-2.5 text-left" :data-layer-action="'select'" :data-layer-index="index">
+                      <XMenuItem type="button" :aria-label="`${layer.name} 레이어 고르기`" class="flex min-w-0 flex-1 items-center gap-2.5 text-left" :data-layer-action="'select'" :data-layer-index="index">
                         <span aria-hidden="true" class="h-8 w-11 shrink-0 rounded-md border border-(--x-border)" :style="{ background: layer.bg }"></span>
                         <span class="min-w-0 flex-1 truncate text-(length:--x-text-sm) font-semibold" :class="layer.visible ? 'text-(--x-text)' : 'text-(--x-text-3) line-through'">{{ layer.name }}</span>
-                      </button>
+                      </XMenuItem>
                       <XButton variant="outline" :aria-pressed="layer.visible" :aria-label="layer.visible ? `${layer.name} 레이어 숨기기` : `${layer.name} 레이어 보이기`" class="flex h-8 w-8 shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'toggle'" :data-layer-index="index"><Eye v-if="layer.visible" :size="18" :stroke-width="2" class="text-(--x-brand)" /><EyeOff v-else :size="18" :stroke-width="2" class="text-(--x-text-dim)" /></XButton>
                       <XButton variant="outline" :disabled="index === 0" :title="index === 0 ? '이미 맨 앞 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 앞으로`" class="flex h-8 w-8 shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'up'" :data-layer-index="index"><ChevronUp :size="16" /></XButton>
                       <XButton variant="outline" :disabled="index === layers.length - 1" :title="index === layers.length - 1 ? '이미 맨 뒤 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 뒤로`" class="flex h-8 w-8 shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'down'" :data-layer-index="index"><ChevronDown :size="16" /></XButton>

@@ -255,7 +255,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
         alt=""
         class="pointer-events-none absolute inset-0 h-full w-full object-cover"
       >
-      <button
+      <XHitArea
         v-if="!playing"
         type="button"
         aria-label="재생"
@@ -265,9 +265,9 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
         <span class="flex h-14 w-14 items-center justify-center rounded-full bg-(--x-brand) text-black shadow-lg">
           <Play :size="26" fill="currentColor" class="ml-0.5" />
         </span>
-      </button>
+      </XHitArea>
       <div class="absolute inset-x-0 bottom-0 z-20 flex items-center gap-2 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-6">
-        <button
+        <XIconButton
           type="button"
           :aria-label="playing ? '일시정지' : '재생'"
           class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
@@ -275,7 +275,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
         >
           <Pause v-if="playing" :size="17" fill="currentColor" />
           <Play v-else :size="17" fill="currentColor" />
-        </button>
+        </XIconButton>
         <input
           type="range"
           aria-label="재생 위치"
@@ -287,14 +287,14 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           @input="seekTo(Number($event.target.value))"
         >
         <span class="shrink-0 text-(length:--x-text-xs) tabular-nums text-white/90">{{ fmtShort(current) }} / {{ fmtShort(duration) }}</span>
-        <button
+        <XIconButton
           type="button"
           aria-label="전체화면"
           class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
           @click="fullscreen"
         >
           <Maximize :size="16" />
-        </button>
+        </XIconButton>
       </div>
     </div>
 
@@ -408,14 +408,14 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
             <p class="m-0 text-(length:--x-text-sm) font-bold text-(--x-text-strong)">영상 늘리기</p>
             <p class="mb-0 mt-1 text-(length:--x-text-xs) leading-5 text-(--x-text-2)">선택한 구간의 끝에 새 장면을 이어 붙여요.</p>
           </div>
-          <button
+          <XIconButton
             type="button"
             aria-label="닫기"
             class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-(--x-text-2) hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
             @click="setMode(mode)"
           >
             <X :size="16" />
-          </button>
+          </XIconButton>
         </div>
 
         <div class="mt-3 flex flex-wrap items-center gap-2">

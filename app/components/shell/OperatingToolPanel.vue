@@ -72,13 +72,13 @@ function generate() {
 <template>
   <div class="service-op-tool" :data-op-tool="toolKey">
     <div class="service-op-card" role="region" :aria-label="label">
-      <div class="service-op-head"><button v-if="!studio" type="button" class="service-op-close" aria-label="돌아가기" @click.prevent.stop="ctx.close()">← 돌아가기</button><h2>{{ label }}</h2><span class="service-op-head-spacer" /></div>
+      <div class="service-op-head"><XTextButton v-if="!studio" type="button" class="service-op-close" aria-label="돌아가기" @click.prevent.stop="ctx.close()">← 돌아가기</XTextButton><h2>{{ label }}</h2><span class="service-op-head-spacer" /></div>
       <p class="service-op-desc">{{ spec.desc }}</p>
       <div class="service-op-body">
         <section class="service-op-ref" aria-label="레퍼런스">
           <p class="service-op-col-label">레퍼런스</p>
           <template v-if="refFields.length">
-            <label v-for="f in refFields" :key="f.index" :ref="el => el && fieldEls.set(f.index, el as HTMLElement)" class="service-op-field" :class="{ 'service-op-missing': f.missing }"><span>{{ f.field.label }}</span><button type="button" class="service-op-upload" :class="{ 'service-selected': f.filled }" @click.prevent.stop="toggleUpload(f)">{{ f.filled ? `선택됨 · ${f.field.label} 샘플 파일` : '파일 올리기 · 라이브러리에서 고르기' }}</button><small v-if="f.field.hint">{{ f.field.hint }}</small></label>
+            <label v-for="f in refFields" :key="f.index" :ref="el => el && fieldEls.set(f.index, el as HTMLElement)" class="service-op-field" :class="{ 'service-op-missing': f.missing }"><span>{{ f.field.label }}</span><XTextButton type="button" class="service-op-upload" :class="{ 'service-selected': f.filled }" @click.prevent.stop="toggleUpload(f)">{{ f.filled ? `선택됨 · ${f.field.label} 샘플 파일` : '파일 올리기 · 라이브러리에서 고르기' }}</XTextButton><small v-if="f.field.hint">{{ f.field.hint }}</small></label>
           </template>
           <p v-else class="service-op-col-empty">레퍼런스 없이 만들 수 있어요</p>
         </section>
@@ -89,13 +89,13 @@ function generate() {
             <label v-for="f in promptFields" :key="f.index" :ref="el => el && fieldEls.set(f.index, el as HTMLElement)" class="service-op-field" :class="{ 'service-op-missing': f.missing }"><span>{{ f.field.label }}</span>
               <XTextarea v-if="f.field.kind === 'textarea'" v-model="f.value" rows="3" :invalid="f.missing" :placeholder="f.field.hint || ''" @input="f.missing = false" />
               <XInput v-else-if="f.field.kind === 'text'" v-model="f.value" :invalid="f.missing" :placeholder="f.field.hint || ''" @input="f.missing = false" />
-              <div v-else-if="f.field.kind === 'chips'" class="service-op-chips"><button v-for="o in f.field.options || ['기본']" :key="o" type="button" :class="{ 'service-selected': f.chip === o }" @click.prevent.stop="pickChip(f, o)">{{ o }}</button></div>
-              <button v-else type="button" class="service-op-select" :class="{ 'service-selected': f.filled }" @click.prevent.stop="pickDefault(f)">{{ f.filled ? '기본값 선택됨 ▾' : '고르기 ▾' }}</button>
+              <div v-else-if="f.field.kind === 'chips'" class="service-op-chips"><XTextButton v-for="o in f.field.options || ['기본']" :key="o" type="button" :class="{ 'service-selected': f.chip === o }" @click.prevent.stop="pickChip(f, o)">{{ o }}</XTextButton></div>
+              <XTextButton v-else type="button" class="service-op-select" :class="{ 'service-selected': f.filled }" @click.prevent.stop="pickDefault(f)">{{ f.filled ? '기본값 선택됨 ▾' : '고르기 ▾' }}</XTextButton>
               <small v-if="f.field.kind !== 'textarea' && f.field.kind !== 'text' && f.field.hint">{{ f.field.hint }}</small></label>
           </template>
           <p v-else class="service-op-col-empty">추가 입력 없이 생성해요</p>
           <p class="service-op-quote">개인 지갑에서 차감 · 개인 라이브러리 자동 저장 · 프로젝트 연결은 선택 · 청구는 여유 구간 포함 실제 생성 길이 기준</p>
-          <button type="button" class="service-op-cta" @click.prevent.stop="generate">생성하기</button>
+          <XTextButton type="button" class="service-op-cta" @click.prevent.stop="generate">생성하기</XTextButton>
         </section>
         <section class="service-op-result" aria-label="결과">
           <p class="service-op-col-label">결과</p>

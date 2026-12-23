@@ -116,9 +116,12 @@ for (const file of vueFiles) {
     }
   }
 
-  for (const m of text.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
-    const [, attrs, inner] = m
+  // 날 <button>과 공통 버튼 부품(XButton·XIconButton·XMenuItem·XHitArea·XTextButton) 모두 검사.
+  // 부품 정의 안의 <slot />은 쓰는 화면이 내용을 채우므로 제외한다.
+  for (const m of text.matchAll(/<(button|XButton|XIconButton|XMenuItem|XHitArea|XTextButton)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+    const [, , attrs, inner] = m
     if (/aria-label/.test(attrs) || /\btitle\s*=/.test(attrs)) continue
+    if (/<slot\b/.test(inner)) continue
     if (inner.includes('{{')) continue // 보간 텍스트가 라벨 역할
     const textOnly = inner
       .replace(/<!--[\s\S]*?-->/g, '')

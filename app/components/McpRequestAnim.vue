@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
     >
       <div class="features">
         <div class="ftrack" :class="{ anim: sliding }" :style="{ transform: `translateY(${slideY}px)` }">
-          <button
+          <XTextButton
             v-for="f in features" :key="`${f.k}-${f.i}`" type="button"
             class="fitem" :class="{ active: f.k === 2, edge: f.k === 0 || f.k === 4, far: f.k < 0 || f.k > 4 }"
             :style="{ top: `${80 + f.k * 80}px` }" :tabindex="f.k >= 0 && f.k <= 4 ? 0 : -1"
@@ -178,7 +178,7 @@ onBeforeUnmount(() => {
           >
             <span>{{ f.d.name }}</span>
             <i v-if="f.k === 2" class="prog" :style="{ width: `${progress}%` }" />
-          </button>
+          </XTextButton>
         </div>
       </div>
 
@@ -192,7 +192,7 @@ onBeforeUnmount(() => {
 
       <div class="results">
         <div class="rtrack" :class="{ anim: sliding }" :style="{ transform: `translateY(${slideY ? Math.sign(slideY) * 80 : 0}px)` }">
-          <button
+          <XTextButton
             v-for="r in rows" :key="`${r.o}-${r.i}`" type="button"
             class="row" :class="{ edge: r.o === -2 || r.o === 2, far: r.o === -3 || r.o === 3 }"
             :style="{ top: `${ROW_TOP[r.o]}px` }" tabindex="-1"
@@ -203,7 +203,7 @@ onBeforeUnmount(() => {
               <span class="fn">{{ r.d.file }}</span>
               <span class="sub">Library 저장됨 · 출처: MCP</span>
             </span>
-          </button>
+          </XTextButton>
         </div>
         <div class="stage">
           <div class="media" :class="{ show: mediaShow && !loading }">

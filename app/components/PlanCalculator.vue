@@ -60,7 +60,7 @@ watch(plan, (p) => { recommended.value = p ? p.name : 'Enterprise' }, { immediat
     <div class="mt-3 flex items-center gap-2">
       <span class="shrink-0 text-(length:--x-text-sm) text-(--x-text-2)">해상도</span>
       <div class="flex flex-1 gap-2" role="radiogroup" aria-label="해상도">
-        <button
+        <XMenuItem
           v-for="r in rates"
           :key="r.value"
           type="button"
@@ -71,7 +71,7 @@ watch(plan, (p) => { recommended.value = p ? p.name : 'Enterprise' }, { immediat
           @click="resolution = r.value"
         >
           {{ r.label }} <span class="text-(length:--x-text-xs) font-medium">초당 {{ r.rate }}cr</span>
-        </button>
+        </XMenuItem>
       </div>
     </div>
 

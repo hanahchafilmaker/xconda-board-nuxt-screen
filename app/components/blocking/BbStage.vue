@@ -85,10 +85,10 @@ function onClick(e) {
       <div class="x-chip-seg flex items-center gap-0.5 rounded-full bg-(--x-chip)/95 p-1 shadow-lg" role="radiogroup" aria-label="도면 무대 전환">
         <XChip as="button" type="button" :selected="s.stageView === '2d'" role="radio" :aria-checked="s.stageView === '2d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="view" data-val="2d"><LayoutGrid :size="13" />도면</XChip>
         <XChip as="button" type="button" :selected="s.stageView === '3d'" role="radio" :aria-checked="s.stageView === '3d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="view" data-val="3d"><Layers :size="13" />무대</XChip>
-        <button type="button" :aria-pressed="s.drawPath" class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs) font-semibold" :class="[isMo ? 'h-11' : 'h-7', s.drawPath ? 'bb-fill-error bg-(--x-error-soft) text-black' : 'text-white/85 hover:text-white']" data-act="draw-path"><Pencil :size="12" class="text-(--x-error-soft)" />{{ s.drawPath ? '그리는 중 · 끝내기' : '동선 그리기' }}</button>
+        <XTextButton type="button" :aria-pressed="s.drawPath" class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs) font-semibold" :class="[isMo ? 'h-11' : 'h-7', s.drawPath ? 'bb-fill-error bg-(--x-error-soft) text-black' : 'text-white/85 hover:text-white']" data-act="draw-path"><Pencil :size="12" class="text-(--x-error-soft)" />{{ s.drawPath ? '그리는 중 · 끝내기' : '동선 그리기' }}</XTextButton>
         <XChip as="button" type="button" :selected="camPreview" v-if="s.stageView === '2d'" class="flex items-center gap-1 px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-7'" data-act="cam-view"><Camera :size="13" />카메라 보기</XChip>
       </div>
-      <button v-if="s.stageView === '3d'" type="button" class="rounded-full px-3 py-1 text-(length:--x-text-xs) font-bold text-white shadow" style="background:var(--x-chip)" data-act="toast" data-val="CAM1 · 와이드 — 카메라 선택은 목업이에요">[1] CAM1 · 와이드⌄</button>
+      <XTextButton v-if="s.stageView === '3d'" type="button" class="rounded-full px-3 py-1 text-(length:--x-text-xs) font-bold text-white shadow" style="background:var(--x-chip)" data-act="toast" data-val="CAM1 · 와이드 — 카메라 선택은 목업이에요">[1] CAM1 · 와이드⌄</XTextButton>
     </div>
     <span v-if="s.drawPath" class="absolute left-2.5 top-2.5 z-30 rounded-full bg-(--x-chip) px-3 py-1.5 text-(length:--x-text-xs) font-bold text-(--x-brand-hover)">✎ 동선 그리기 — {{ s.selected.name }} · 클릭 경유점 · Enter/Esc 완료</span>
     <span v-else-if="s.stageView === '2d'" class="absolute left-2.5 top-2.5 z-30 rounded-full border border-white/15 bg-(--x-chip)/80 px-2.5 py-1 text-(length:--x-text-xs) text-white/70">탑뷰 · 선택 · 이동</span>
@@ -228,7 +228,7 @@ function onClick(e) {
 
     <!-- CAM1 미리보기 창 (카메라 보기 토글) -->
     <figure v-if="camPreview && s.stageView === '2d'" class="absolute right-3 top-14 z-30 m-0 w-[min(560px,92%)] overflow-hidden rounded-md shadow-2xl" aria-label="CAM1 와이드 미리보기">
-      <figcaption class="flex items-center gap-2 bg-(--x-elevated) px-3 py-1.5 text-(length:--x-text-xs) font-semibold text-white/85"><span class="h-2 w-2 rounded-full bg-(--x-error)" />CAM1 · 와이드<span class="flex-1" /><button type="button" aria-label="미리보기 닫기" class="flex h-7 w-7 items-center justify-center rounded-sm text-white/70 hover:text-white" data-act="cam-close">✕</button></figcaption>
+      <figcaption class="flex items-center gap-2 bg-(--x-elevated) px-3 py-1.5 text-(length:--x-text-xs) font-semibold text-white/85"><span class="h-2 w-2 rounded-full bg-(--x-error)" />CAM1 · 와이드<span class="flex-1" /><XTextButton type="button" aria-label="미리보기 닫기" class="flex h-7 w-7 items-center justify-center rounded-sm text-white/70 hover:text-white" data-act="cam-close">✕</XTextButton></figcaption>
       <svg viewBox="0 0 640 360" class="block w-full" role="img" aria-label="CAM1 미리보기 3D 목업">
         <rect class="fill-(--x-bb-paper-100)" width="640" height="360" />
         <polygon class="fill-(--x-bb-paper-300)" points="0,0 190,60 190,360 0,360" />
@@ -247,10 +247,10 @@ function onClick(e) {
     <div v-if="s.addModal === 'add'" class="absolute bottom-20 left-1/2 z-40 max-h-[calc(100%-96px)] w-[min(300px,92%)] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-xl bg-(--x-chip) p-2.5 shadow-2xl" role="menu" aria-label="추가">
       <p class="m-0 px-1 pb-1.5 text-(length:--x-text-xs) text-white/50">추가</p>
       <input type="search" aria-label="소품·동물 검색·만들기" placeholder="소품·동물 검색·만들기 (예: 빨간 오토바이)" class="h-10 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-(length:--x-text-xs) text-white outline-none placeholder:text-white/40">
-      <button type="button" class="mt-1.5 flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="add-item" data-val="카메라">🎥 카메라</button>
-      <button v-for="person in ['남자 (1.75m)', '여자 (1.62m)', '어린이 (1.2m)']" :key="person" type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="add-item" :data-val="person">♟ {{ person }}</button>
+      <XMenuItem type="button" class="mt-1.5 flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="add-item" data-val="카메라">🎥 카메라</XMenuItem>
+      <XMenuItem v-for="person in ['남자 (1.75m)', '여자 (1.62m)', '어린이 (1.2m)']" :key="person" type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="add-item" :data-val="person">♟ {{ person }}</XMenuItem>
       <div class="my-1.5 border-t border-white/10" />
-      <button v-for="cat in ['🏠 장소', '🚪 벽·문·창', '🧺 소품 락']" :key="cat" type="button" class="flex w-full items-center justify-between rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="add-item" :data-val="cat">{{ cat }}<span class="text-white/45">›</span></button>
+      <XMenuItem v-for="cat in ['🏠 장소', '🚪 벽·문·창', '🧺 소품 락']" :key="cat" type="button" class="flex w-full items-center justify-between rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-9'" data-act="add-item" :data-val="cat">{{ cat }}<span class="text-white/45">›</span></XMenuItem>
     </div>
 
 
@@ -259,15 +259,15 @@ function onClick(e) {
       <div class="flex items-start justify-between gap-2">
         <div><p class="m-0 text-(length:--x-text-sm) font-bold text-white">{{ motionFor }}</p>
         <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-white/55">· 의도: {{ motionFor }}은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고</p></div>
-        <button type="button" aria-label="닫기" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-white/60 hover:text-white" data-act="motion-close">✕</button>
+        <XTextButton type="button" aria-label="닫기" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-white/60 hover:text-white" data-act="motion-close">✕</XTextButton>
       </div>
       <input type="search" aria-label="동작 검색" placeholder="동작 검색 · 문장을 적고 Enter = AI가 바꾸기" class="mt-2.5 h-10 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-(length:--x-text-xs) text-white outline-none placeholder:text-white/40">
       <p class="m-0 mt-2.5 text-(length:--x-text-xs) font-semibold text-(--x-brand-hover)">★ 추천</p>
       <div class="mt-1 flex flex-col">
-        <button v-for="[title, meta] in [['의자에 앉기','앉기·일어서기 · 8.0s · 의도 전용 클립'],['바닥에 앉아 쉬기','앉기·일어서기 · 8.0s · 의도 전용 클립'],['앉았다 일어서기','앉기·일어서기 · 7.7s · 의도 전용 클립'],['의자에 앉기','앉기·일어서기 · 4.5s · 태그 일치 3'],['앉아서 기지개','앉기·일어서기 · 8.0s · 태그 일치 2']]" :key="meta" type="button" class="rounded-md px-3 py-1.5 text-left hover:bg-white/10" data-act="motion-pick" :data-val="title">
+        <XMenuItem v-for="[title, meta] in [['의자에 앉기','앉기·일어서기 · 8.0s · 의도 전용 클립'],['바닥에 앉아 쉬기','앉기·일어서기 · 8.0s · 의도 전용 클립'],['앉았다 일어서기','앉기·일어서기 · 7.7s · 의도 전용 클립'],['의자에 앉기','앉기·일어서기 · 4.5s · 태그 일치 3'],['앉아서 기지개','앉기·일어서기 · 8.0s · 태그 일치 2']]" :key="meta" type="button" class="rounded-md px-3 py-1.5 text-left hover:bg-white/10" data-act="motion-pick" :data-val="title">
           <span class="block text-(length:--x-text-xs) font-semibold leading-snug text-white">{{ title }}</span>
           <span class="block text-(length:--x-text-xs) text-white/45">{{ meta }}</span>
-        </button>
+        </XMenuItem>
       </div>
     </div>
 
@@ -276,7 +276,7 @@ function onClick(e) {
       <div class="flex items-center gap-2">
         <p class="m-0 text-(length:--x-text-sm) font-bold text-white">🎥 CAM1 · 와이드 (CAM1)</p><span class="flex-1" />
         <span class="rounded-sm border border-(--x-success)/60 px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-(--x-success)">샷: 와이드</span>
-        <button type="button" aria-label="닫기" class="flex h-7 w-7 items-center justify-center rounded-sm text-white/60 hover:text-white" data-act="cam-close-popup">✕</button>
+        <XTextButton type="button" aria-label="닫기" class="flex h-7 w-7 items-center justify-center rounded-sm text-white/60 hover:text-white" data-act="cam-close-popup">✕</XTextButton>
       </div>
       <p class="m-0 mt-3 text-(length:--x-text-xs) font-semibold text-white/60">▶ 표준 화각 (FOV Anchor Scale)</p>
       <div class="mt-1.5 flex flex-wrap gap-1">
@@ -300,11 +300,11 @@ function onClick(e) {
     <!-- 시점/인물 모양 팝업 -->
     <div v-if="viewMenu" class="absolute bottom-[76px] right-3 z-40 max-h-[calc(100%-96px)] w-[min(192px,calc(100%-24px))] overflow-y-auto rounded-xl bg-(--x-chip) p-2 shadow-2xl" role="menu" aria-label="시점과 인물 모양">
       <p class="m-0 px-2 pb-1 pt-1 text-(length:--x-text-xs) text-white/50">시점</p>
-      <button v-for="[label, key] in [['카메라','0'],['정면','1'],['측면','3'],['탑뷰','7']]" :key="label" type="button" class="flex w-full items-center justify-between rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-8'" data-act="viewpoint" :data-val="label">{{ label }}<span class="text-white/45">{{ key }}</span></button>
+      <XMenuItem v-for="[label, key] in [['카메라','0'],['정면','1'],['측면','3'],['탑뷰','7']]" :key="label" type="button" class="flex w-full items-center justify-between rounded-md px-3 text-left text-(length:--x-text-sm) font-bold text-white hover:bg-white/10" :class="isMo ? 'h-11' : 'h-8'" data-act="viewpoint" :data-val="label">{{ label }}<span class="text-white/45">{{ key }}</span></XMenuItem>
       <div class="my-1.5 border-t border-white/10" />
       <p class="m-0 px-2 pb-1 text-(length:--x-text-xs) text-white/50">인물 모양</p>
-      <button type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold" :class="[isMo ? 'h-11' : 'h-8', s.actorStyle === 'mannequin' ? 'bg-(--x-warning-bg) text-(--x-brand-hover)' : 'text-white hover:bg-white/10']" data-act="actor-style" data-val="mannequin">♟ 마네킹</button>
-      <button type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold" :class="[isMo ? 'h-11' : 'h-8', s.actorStyle === 'block' ? 'bg-(--x-warning-bg) text-(--x-brand-hover)' : 'text-white hover:bg-white/10']" data-act="actor-style" data-val="block">⬡ 블록 프리비즈</button>
+      <XMenuItem type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold" :class="[isMo ? 'h-11' : 'h-8', s.actorStyle === 'mannequin' ? 'bg-(--x-warning-bg) text-(--x-brand-hover)' : 'text-white hover:bg-white/10']" data-act="actor-style" data-val="mannequin">♟ 마네킹</XMenuItem>
+      <XMenuItem type="button" class="flex w-full items-center gap-2 rounded-md px-3 text-left text-(length:--x-text-sm) font-bold" :class="[isMo ? 'h-11' : 'h-8', s.actorStyle === 'block' ? 'bg-(--x-warning-bg) text-(--x-brand-hover)' : 'text-white hover:bg-white/10']" data-act="actor-style" data-val="block">⬡ 블록 프리비즈</XMenuItem>
     </div>
 
     <!-- 실행취소·캡처·이름 태그 팝업 -->
@@ -315,21 +315,21 @@ function onClick(e) {
       </div>
       <XButton variant="outline" class="mt-1.5 flex w-full items-center justify-center gap-2 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="capture"><Camera :size="14" />캡쳐</XButton>
       <p class="m-0 px-1 pb-1 pt-2.5 text-(length:--x-text-xs) text-white/50">표시</p>
-      <button type="button" :aria-pressed="s.toggles.labels" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-white/10" data-act="labels">
+      <XMenuItem type="button" :aria-pressed="s.toggles.labels" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-white/10" data-act="labels">
         <span class="flex h-6 w-6 items-center justify-center rounded-sm bg-(--x-warning-bg) text-(--x-brand-hover)">🏷</span>
         <span class="min-w-0 flex-1"><span class="block text-(length:--x-text-sm) font-bold text-white">이름 태그</span><span class="block text-(length:--x-text-xs) text-white/50">인물·카메라 이름표</span></span>
         <span class="relative h-6 w-11 shrink-0 rounded-full" :class="s.toggles.labels ? 'bg-(--x-brand)' : 'bg-white/25'"><span class="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow" :class="s.toggles.labels ? 'right-0.5' : 'left-0.5'" /></span>
-      </button>
-      <button type="button" :aria-pressed="camGizmo" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-white/10" data-act="gizmo">
+      </XMenuItem>
+      <XMenuItem type="button" :aria-pressed="camGizmo" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-white/10" data-act="gizmo">
         <span class="flex h-6 w-6 items-center justify-center rounded-sm bg-white/10 text-white/80">◎</span>
         <span class="min-w-0 flex-1"><span class="block text-(length:--x-text-sm) font-bold text-white">카메라 기즈모</span><span class="block text-(length:--x-text-xs) text-white/50">도면·무대 표시 · 촬영본은 유지</span></span>
         <span class="relative h-6 w-11 shrink-0 rounded-full" :class="camGizmo ? 'bg-(--x-brand)' : 'bg-white/25'"><span class="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow" :class="camGizmo ? 'right-0.5' : 'left-0.5'" /></span>
-      </button>
-      <button type="button" :aria-pressed="bigCapsule" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-white/10" data-act="capsule">
+      </XMenuItem>
+      <XMenuItem type="button" :aria-pressed="bigCapsule" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-white/10" data-act="capsule">
         <span class="flex h-6 w-6 items-center justify-center rounded-sm bg-(--x-warning-bg) text-(--x-brand-hover)">✎</span>
         <span class="min-w-0 flex-1"><span class="block text-(length:--x-text-sm) font-bold text-white">큰 툴 캡슐</span><span class="block text-(length:--x-text-xs) text-white/50">꺼도 도면·무대 전환은 남습니다</span></span>
         <span class="relative h-6 w-11 shrink-0 rounded-full" :class="bigCapsule ? 'bg-(--x-brand)' : 'bg-white/25'"><span class="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow" :class="bigCapsule ? 'right-0.5' : 'left-0.5'" /></span>
-      </button>
+      </XMenuItem>
     </div>
 
     <!-- 타임라인 확장 패널 (실제 화면: 컷·액션/마스터, MASTER TIME 트랙) -->
@@ -363,10 +363,10 @@ function onClick(e) {
         <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-white/55">· 의도: 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서</p>
         <input type="search" aria-label="동작 검색" placeholder="동작 검색 · 문장을 적고 Enter = AI가 바꾸기" class="mt-2.5 h-10 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-(length:--x-text-xs) text-white outline-none placeholder:text-white/40">
         <p class="m-0 mt-2.5 text-(length:--x-text-xs) font-semibold text-(--x-brand-hover)">★ 추천</p>
-        <button v-for="[title, meta] in [['물건 앞으로 가서 몸 숙여 집어 다른 곳에 놓기','물건 다루기 · 8.2s · 0.0m/s · CMU 전체 목록'],['물건 앞으로 가서 쪼그려 집어 다른 곳에 놓기','앉기·일어서기 · 8.8s · 0.0m/s · CMU 전체 목록'],['물건 앞으로 가서 집어 다른 곳에 놓기','물건 다루기 · 9.4s · 0.0m/s · CMU 전체 목록']]" :key="meta" type="button" class="block w-full rounded-md px-3 py-1.5 text-left hover:bg-white/10" data-act="motion-pick" :data-val="title">
+        <XMenuItem v-for="[title, meta] in [['물건 앞으로 가서 몸 숙여 집어 다른 곳에 놓기','물건 다루기 · 8.2s · 0.0m/s · CMU 전체 목록'],['물건 앞으로 가서 쪼그려 집어 다른 곳에 놓기','앉기·일어서기 · 8.8s · 0.0m/s · CMU 전체 목록'],['물건 앞으로 가서 집어 다른 곳에 놓기','물건 다루기 · 9.4s · 0.0m/s · CMU 전체 목록']]" :key="meta" type="button" class="block w-full rounded-md px-3 py-1.5 text-left hover:bg-white/10" data-act="motion-pick" :data-val="title">
           <span class="block text-(length:--x-text-xs) font-semibold text-white">{{ title }}</span>
           <span class="block text-(length:--x-text-xs) text-white/45">{{ meta }}</span>
-        </button>
+        </XMenuItem>
       </template>
       <template v-else>
         <p class="m-0 mt-3 text-(length:--x-text-xs) font-semibold text-white/60">▶ 표준 화각 (FOV Anchor Scale)</p>
@@ -393,7 +393,7 @@ function onClick(e) {
     <section v-if="agentOpen" class="absolute right-3 top-14 z-40 max-h-[calc(100%-130px)] w-[min(360px,94%)] overflow-y-auto rounded-xl bg-(--x-elevated) p-4 shadow-2xl" role="dialog" aria-label="블렌더 연동해서 편집하기">
       <div class="flex items-start justify-between gap-2">
         <h3 class="m-0 text-(length:--x-text-base) font-bold text-white">블렌더 연동해서 편집하기 <span class="rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-black">내부 전용</span></h3>
-        <button type="button" aria-label="닫기" class="flex h-7 w-7 items-center justify-center rounded-md text-white/60 hover:bg-white/10 hover:text-white" data-act="agent-close">✕</button>
+        <XTextButton type="button" aria-label="닫기" class="flex h-7 w-7 items-center justify-center rounded-md text-white/60 hover:bg-white/10 hover:text-white" data-act="agent-close">✕</XTextButton>
       </div>
       <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-white/55">블렌더와 연동해 장면을 편집해요. 제품 내장·사용자 배포가 아니며, 실제 Baku 실행은 목업이에요.</p>
       <label class="mt-3 block text-(length:--x-text-xs) font-semibold text-white/70">자연어 지시
@@ -428,16 +428,16 @@ function onClick(e) {
     </section>
 
     <div class="absolute bottom-3 left-1/2 z-30 flex w-[min(880px,96%)] -translate-x-1/2 items-center gap-1 bg-(--x-chip)/97 px-2.5 py-1.5 shadow-2xl" :class="expanded ? 'rounded-b-2xl rounded-t-none' : 'rounded-full'" aria-label="타임라인">
-      <button type="button" :aria-expanded="expanded" aria-label="타임라인 확장" class="flex shrink-0 items-center justify-center rounded-full text-white/70 hover:text-white" :class="isMo ? 'h-11 w-8' : 'h-8 w-6'" data-act="expand">⠿⌃</button>
+      <XTextButton type="button" :aria-expanded="expanded" aria-label="타임라인 확장" class="flex shrink-0 items-center justify-center rounded-full text-white/70 hover:text-white" :class="isMo ? 'h-11 w-8' : 'h-8 w-6'" data-act="expand">⠿⌃</XTextButton>
       <XButton :aria-label="s.playing ? '일시정지' : '재생'" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-9 w-9'" data-act="play"><Pause v-if="s.playing" :size="15" /><Play v-else :size="15" /></XButton>
-      <button type="button" aria-label="처음으로" class="shrink-0 px-1 text-(length:--x-text-sm) text-white/70 hover:text-white" data-act="seek-start">«</button>
+      <XTextButton type="button" aria-label="처음으로" class="shrink-0 px-1 text-(length:--x-text-sm) text-white/70 hover:text-white" data-act="seek-start">«</XTextButton>
       <span class="shrink-0 text-(length:--x-text-sm) font-bold tabular-nums text-(--x-brand)">00:{{ String(Math.floor(s.playhead / 10)).padStart(2, '0') }}</span>
-      <button type="button" aria-label="끝으로" class="shrink-0 px-1 text-(length:--x-text-sm) text-white/70 hover:text-white" data-act="seek-end">»⏭</button>
+      <XTextButton type="button" aria-label="끝으로" class="shrink-0 px-1 text-(length:--x-text-sm) text-white/70 hover:text-white" data-act="seek-end">»⏭</XTextButton>
       <span class="relative min-w-10 flex-1">
-        <button v-for="m in keyMarks" :key="m" type="button" :aria-label="`키프레임 ${m}% 선택`" class="bb-fill-brand-hover absolute -top-1.5 z-10 h-3 min-h-0! w-3 min-w-0! rotate-45 p-0 border border-black/40 bg-(--x-brand-hover) hover:bg-white" :style="{ left: `calc(${m}% - 6px)` }" data-act="key-select" :data-val="m" />
+        <XIconButton v-for="m in keyMarks" :key="m" type="button" :aria-label="`키프레임 ${m}% 선택`" class="bb-fill-brand-hover absolute -top-1.5 z-10 h-3 min-h-0! w-3 min-w-0! rotate-45 p-0 border border-black/40 bg-(--x-brand-hover) hover:bg-white" :style="{ left: `calc(${m}% - 6px)` }" data-act="key-select" :data-val="m" />
         <input type="range" min="0" max="100" :value="s.playhead" aria-label="재생 위치" class="w-full accent-(--x-brand)" @input="s.playhead = Number($event.target.value)">
       </span>
-      <button type="button" aria-label="추가" class="shrink-0 px-1 text-(length:--x-text-base) text-white/80 hover:text-white" data-act="add-menu">＋</button>
+      <XTextButton type="button" aria-label="추가" class="shrink-0 px-1 text-(length:--x-text-base) text-white/80 hover:text-white" data-act="add-menu">＋</XTextButton>
       <XButton variant="ghost" :aria-expanded="viewMenu" aria-label="시점과 인물 모양" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="view-menu"><Eye :size="15" /></XButton>
       <span class="group relative shrink-0">
         <XButton class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="key-add">◆ 키 넣기</XButton>

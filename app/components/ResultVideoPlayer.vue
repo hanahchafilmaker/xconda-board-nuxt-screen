@@ -163,7 +163,7 @@ function fullscreen() {
     >
 
     <!-- 일시정지 상태: 가운데 큰 재생 버튼 -->
-    <button
+    <XHitArea
       v-if="paused"
       type="button"
       aria-label="재생"
@@ -173,11 +173,11 @@ function fullscreen() {
       <span class="flex h-14 w-14 items-center justify-center rounded-full bg-(--x-brand) text-black shadow-lg">
         <Play :size="26" fill="currentColor" class="ml-0.5" />
       </span>
-    </button>
+    </XHitArea>
 
     <!-- 하단 컨트롤 바 -->
     <div class="absolute inset-x-0 bottom-0 z-20 flex items-center gap-2 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-6">
-      <button
+      <XIconButton
         type="button"
         :aria-label="paused ? '재생' : '일시정지'"
         class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15"
@@ -185,7 +185,7 @@ function fullscreen() {
       >
         <Play v-if="paused" :size="17" fill="currentColor" />
         <Pause v-else :size="17" fill="currentColor" />
-      </button>
+      </XIconButton>
       <input
         type="range"
         aria-label="재생 위치"
@@ -197,7 +197,7 @@ function fullscreen() {
         @input="seek"
       >
       <span class="shrink-0 text-(length:--x-text-xs) tabular-nums text-white/90">{{ timeLabel }}</span>
-      <button
+      <XIconButton
         type="button"
         :aria-label="muted ? '소리 켜기' : '음소거'"
         :aria-pressed="muted"
@@ -206,15 +206,15 @@ function fullscreen() {
       >
         <VolumeX v-if="muted" :size="17" />
         <Volume2 v-else :size="17" />
-      </button>
-      <button
+      </XIconButton>
+      <XIconButton
         type="button"
         aria-label="전체화면"
         class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15"
         @click="fullscreen"
       >
         <Maximize :size="16" />
-      </button>
+      </XIconButton>
     </div>
   </div>
 </template>

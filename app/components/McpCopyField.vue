@@ -61,11 +61,11 @@ async function copy() {
         aria-label="MCP 서버 URL"
         @focus="($event.target as HTMLInputElement).select()"
       >
-      <button type="button" class="mcp-copy-btn" :class="{ primary }" :aria-label="ariaLabel" @click.stop="copy">
+      <XTextButton type="button" class="mcp-copy-btn" :class="{ primary }" :aria-label="ariaLabel" @click.stop="copy">
         <Check v-if="state === 'copied'" :size="16" aria-hidden="true" />
         <Copy v-else :size="16" aria-hidden="true" />
         <span>{{ state === 'copied' ? '복사됨' : '복사' }}</span>
-      </button>
+      </XTextButton>
     </div>
     <p class="mcp-copy-status" role="status" aria-live="polite">
       <span v-if="state === 'copied'">복사했어요. Claude의 서버 URL 칸에 붙여넣으세요.</span>

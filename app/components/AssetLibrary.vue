@@ -336,8 +336,8 @@ watch([tab, scope, currentProject, view], () => {
           class="flex h-11 w-11 items-center justify-center disabled:opacity-40"
           @click="projMenuOpen = !projMenuOpen"><MoreHorizontal :size="18" /></XButton>
         <div v-if="projMenuOpen" class="x-popover absolute left-0 top-[48px] z-30 w-55 rounded-xl border border-(--x-border) bg-(--x-elevated) p-1.5 shadow-2xl" role="menu" aria-label="프로젝트 메뉴">
-          <button type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openCopy"><CopyPlus :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 복사</button>
-          <button type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openRename"><Pencil :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 이름 변경</button>
+          <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openCopy"><CopyPlus :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 복사</XMenuItem>
+          <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openRename"><Pencil :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 이름 변경</XMenuItem>
         </div>
       </div>
       <span class="flex h-11 items-center rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-xs) font-bold text-(--x-text-2)">{{ projectKind }} 프로젝트</span>
@@ -361,15 +361,15 @@ watch([tab, scope, currentProject, view], () => {
   <div class="sticky top-0 z-10 border-b border-(--x-elevated) bg-(--x-panel)/95 backdrop-blur" :class="isMo ? 'px-4 py-3' : 'px-6 py-3'">
     <div class="flex flex-wrap items-center gap-2">
       <label class="relative min-w-50 flex-1" :class="isMo ? 'w-full basis-full' : 'max-w-75'">
-        <XInput v-model="query" type="search" placeholder="이름·프로젝트·프롬프트로 찾기" aria-label="이름·프로젝트·프롬프트로 찾기" class="w-full"><template #icon><Search :size="16" /></template><template #end><button v-if="query" type="button" aria-label="검색어 지우기" class="flex h-8 w-8 items-center justify-center rounded-lg text-(--x-text-2) hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="query = ''"><X :size="16" /></button></template></XInput>
+        <XInput v-model="query" type="search" placeholder="이름·프로젝트·프롬프트로 찾기" aria-label="이름·프로젝트·프롬프트로 찾기" class="w-full"><template #icon><Search :size="16" /></template><template #end><XIconButton v-if="query" type="button" aria-label="검색어 지우기" class="flex h-8 w-8 items-center justify-center rounded-lg text-(--x-text-2) hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="query = ''"><X :size="16" /></XIconButton></template></XInput>
       </label>
       <XSelect v-model="sort" aria-label="정렬"><template #icon><ArrowUpDown :size="14" /></template>
           <option value="recent">최신순</option>
           <option value="name">이름순</option>
         </XSelect>
       <div role="group" aria-label="보기 방식" class="flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
-        <button type="button" aria-label="그리드 보기" :aria-pressed="view === 'grid'" class="flex h-9 w-11 items-center justify-center rounded-(--x-radius-md) transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="view === 'grid' ? 'bg-white/10 text-(--x-text)' : 'text-(--x-text-3) hover:bg-white/5'" @click="view = 'grid'"><LayoutGrid :size="17" /></button>
-        <button type="button" aria-label="리스트 보기" :aria-pressed="view === 'list'" class="flex h-9 w-11 items-center justify-center rounded-(--x-radius-md) transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="view === 'list' ? 'bg-white/10 text-(--x-text)' : 'text-(--x-text-3) hover:bg-white/5'" @click="view = 'list'"><List :size="17" /></button>
+        <XIconButton type="button" aria-label="그리드 보기" :aria-pressed="view === 'grid'" class="flex h-9 w-11 items-center justify-center rounded-(--x-radius-md) transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="view === 'grid' ? 'bg-white/10 text-(--x-text)' : 'text-(--x-text-3) hover:bg-white/5'" @click="view = 'grid'"><LayoutGrid :size="17" /></XIconButton>
+        <XIconButton type="button" aria-label="리스트 보기" :aria-pressed="view === 'list'" class="flex h-9 w-11 items-center justify-center rounded-(--x-radius-md) transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="view === 'list' ? 'bg-white/10 text-(--x-text)' : 'text-(--x-text-3) hover:bg-white/5'" @click="view = 'list'"><List :size="17" /></XIconButton>
       </div>
       <!-- F7: 종류 필터·즐겨찾기를 같은 줄에 (도구막대 1줄) -->
       <div class="flex gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" :class="isMo ? 'w-full basis-full' : ''" role="group" aria-label="종류 필터">
@@ -402,23 +402,23 @@ watch([tab, scope, currentProject, view], () => {
         class="group overflow-hidden rounded-2xl border bg-(--x-card-muted) transition"
         :class="selected.has(item.id) ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border) hover:border-(--x-border-strong)'">
         <div class="relative aspect-video overflow-hidden bg-(--x-elevated)">
-          <button type="button" aria-label="상세 보기" class="absolute inset-0 block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="detail = item">
+          <XHitArea type="button" aria-label="상세 보기" class="absolute inset-0 block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="detail = item">
             <img :src="item.thumb" :alt="item.name" class="h-full w-full object-cover" loading="lazy">
             <span v-if="item.kind === 'video'" class="absolute inset-0 flex items-center justify-center text-white"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-black/55"><Play :size="18" /></span></span>
             <span v-if="item.kind === 'audio'" class="absolute inset-0 flex items-center justify-center bg-black/35 text-(--x-brand)"><AudioLines :size="30" /></span>
-          </button>
-          <button type="button" :aria-pressed="selected.has(item.id)" aria-label="선택"
+          </XHitArea>
+          <XIconButton type="button" :aria-pressed="selected.has(item.id)" aria-label="선택"
             class="absolute left-1.5 top-1.5 z-10 flex h-11 w-11 items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
             @click="toggleSelect(item)">
             <span class="flex h-6 w-6 items-center justify-center rounded-md border transition" :class="selected.has(item.id) ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-white/50 bg-black/50 text-transparent group-hover:border-white'">
               <Check :size="15" stroke-width="3" />
             </span>
-          </button>
-          <button type="button" :aria-pressed="item.fav" aria-label="즐겨찾기"
+          </XIconButton>
+          <XIconButton type="button" :aria-pressed="item.fav" aria-label="즐겨찾기"
             class="absolute right-1.5 top-1.5 z-10 flex h-11 w-11 items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
             @click="item.fav = !item.fav">
             <Star :size="18" :class="item.fav ? 'fill-(--x-brand) text-(--x-brand)' : 'fill-black/45 text-white'" />
-          </button>
+          </XIconButton>
           <span class="absolute bottom-2 left-2 rounded-md bg-black/70 px-1.5 py-0.5 text-(length:--x-text-xs) font-semibold text-white">{{ item.type }}</span>
           <span v-if="item.duration" class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-(length:--x-text-xs) text-white">{{ item.duration }}</span>
         </div>
@@ -450,9 +450,9 @@ watch([tab, scope, currentProject, view], () => {
         :style="{ transform: `translateY(${vrow.start}px)` }"
         :class="selected.has(rows[vrow.index][0].id) ? 'bg-(--x-brand)/[0.07]' : 'hover:bg-white/[0.03]'">
         <template v-for="item in rows[vrow.index]" :key="item.id">
-        <button type="button" :aria-pressed="selected.has(item.id)" aria-label="선택" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="toggleSelect(item)">
+        <XIconButton type="button" :aria-pressed="selected.has(item.id)" aria-label="선택" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="toggleSelect(item)">
           <span class="flex h-6 w-6 items-center justify-center rounded-md border transition" :class="selected.has(item.id) ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-(--x-border-strong) text-transparent'"><Check :size="15" stroke-width="3" /></span>
-        </button>
+        </XIconButton>
         <div class="relative h-13.5 w-24 shrink-0 overflow-hidden rounded-lg bg-(--x-elevated)">
           <img :src="item.thumb" :alt="item.name" class="h-full w-full object-cover" loading="lazy">
           <span v-if="item.duration" class="absolute bottom-1 right-1 rounded-sm bg-black/70 px-1 py-px text-(length:--x-text-xs) text-white">{{ item.duration }}</span>
@@ -499,20 +499,20 @@ watch([tab, scope, currentProject, view], () => {
   <!-- 삭제 되돌리기 -->
   <div v-if="deletedBackup" class="absolute bottom-24 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-(--x-border) bg-(--x-elevated) py-2 pl-4 pr-2 shadow-2xl" role="status">
     <span class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><span>{{ deletedBackup.items.length }}</span><span>개를 삭제했어요</span></span>
-    <button type="button" class="flex h-11 items-center gap-1 rounded-lg px-3 text-(length:--x-text-sm) font-bold text-(--x-brand) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="undoDelete"><RotateCcw :size="15" />되돌리기</button>
+    <XTextButton type="button" class="flex h-11 items-center gap-1 rounded-lg px-3 text-(length:--x-text-sm) font-bold text-(--x-brand) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="undoDelete"><RotateCcw :size="15" />되돌리기</XTextButton>
   </div>
 
   <!-- 선택 액션 바 -->
   <div v-if="selected.size" class="inset-x-0 z-20 px-4 pb-4" :class="isMo ? 'sticky bottom-[76px]' : 'absolute bottom-0'">
     <div class="mx-auto flex max-w-215 flex-wrap items-center gap-2 rounded-2xl border border-(--x-border-strong) bg-(--x-elevated)/97 p-2 shadow-2xl backdrop-blur">
       <span class="px-2 text-(length:--x-text-sm) font-bold text-(--x-text)"><span>{{ selected.size }}</span><span>개 선택됨</span></span>
-      <button type="button" class="flex h-11 items-center rounded-xl px-3 text-(length:--x-text-sm) font-bold text-(--x-text-soft) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="selectAllVisible">보이는 것 모두 선택</button>
+      <XTextButton type="button" class="flex h-11 items-center rounded-xl px-3 text-(length:--x-text-sm) font-bold text-(--x-text-soft) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="selectAllVisible">보이는 것 모두 선택</XTextButton>
       <span class="flex-1" />
       <XButton variant="outline" v-if="tab === 'assets' && scope === 'all' && importableSelected.length" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="importItems(importableSelected)"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
       <XButton class="flex h-11 items-center gap-1 px-4 text-(length:--x-text-sm)" @click="openSend()">레퍼런스로 쓰기<ChevronDown :size="15" /></XButton>
       <a v-if="selectedItems[0]" :href="selectedItems[0].thumb" :download="selectedItems[0].name" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) px-3.5 text-(length:--x-text-sm) font-semibold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="15" />다운로드</a>
       <XButton variant="outline" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm) text-(--x-error-soft)" @click="removeItems(selectedItems)"><Trash2 :size="15" />삭제</XButton>
-      <button type="button" aria-label="선택 해제" class="flex h-11 w-11 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="clearSelection"><X :size="17" /></button>
+      <XIconButton type="button" aria-label="선택 해제" class="flex h-11 w-11 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="clearSelection"><X :size="17" /></XIconButton>
     </div>
   </div>
 
@@ -535,8 +535,8 @@ watch([tab, scope, currentProject, view], () => {
       <XInput v-model="copyName" aria-label="새 프로젝트 이름" class="mt-1.5 w-full" @keydown.enter="doCopyProject" />
       <p class="mt-4 text-(length:--x-text-xs) font-bold text-(--x-text-2)">포함 범위</p>
       <div role="radiogroup" aria-label="포함 범위" class="mt-1.5 flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted) p-1">
-        <button type="button" role="radio" :aria-checked="copyScope === 'assets'" class="flex h-11 flex-1 items-center justify-center rounded-(--x-radius-md) text-(length:--x-text-sm) font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="copyScope === 'assets' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)'" @click="copyScope = 'assets'">에셋 포함</button>
-        <button type="button" role="radio" :aria-checked="copyScope === 'settings'" class="flex h-11 flex-1 items-center justify-center rounded-(--x-radius-md) text-(length:--x-text-sm) font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="copyScope === 'settings' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)'" @click="copyScope = 'settings'">설정만</button>
+        <XMenuItem type="button" role="radio" :aria-checked="copyScope === 'assets'" class="flex h-11 flex-1 items-center justify-center rounded-(--x-radius-md) text-(length:--x-text-sm) font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="copyScope === 'assets' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)'" @click="copyScope = 'assets'">에셋 포함</XMenuItem>
+        <XMenuItem type="button" role="radio" :aria-checked="copyScope === 'settings'" class="flex h-11 flex-1 items-center justify-center rounded-(--x-radius-md) text-(length:--x-text-sm) font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="copyScope === 'settings' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)'" @click="copyScope = 'settings'">설정만</XMenuItem>
       </div>
       <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">생성 기록은 복사되지 않아요. 복사된 에셋에는 원본 프로젝트가 출처로 표시됩니다.</p>
       <label class="mt-3 flex min-h-11 cursor-pointer items-center gap-2.5 text-(length:--x-text-sm) font-semibold text-(--x-text)">

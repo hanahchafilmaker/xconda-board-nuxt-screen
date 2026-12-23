@@ -187,7 +187,7 @@ onBeforeUnmount(() => {
     </nav>
     <div class="flex-1" />
     <a v-if="mo" href="#" class="service-topnav-item service-mo-qna-header" @click.prevent="ctx.openShell('qna')">Q&amp;A</a>
-    <button type="button" class="service-common-ko" :aria-label="`${langLabel} 언어 선택`" aria-haspopup="menu" @click.prevent.stop="onLang">{{ langLabel }}</button>
+    <XTextButton type="button" class="service-common-ko" :aria-label="`${langLabel} 언어 선택`" aria-haspopup="menu" @click.prevent.stop="onLang">{{ langLabel }}</XTextButton>
     <template v-if="loggedOut">
       <a :href="`${prefix}02`" class="service-topnav-item service-common-login">{{ t('로그인') }}</a>
       <a :href="`${prefix}02`" class="service-topnav-item service-common-join">{{ t(mo ? '가입' : '가입하고 시작하기') }}</a>

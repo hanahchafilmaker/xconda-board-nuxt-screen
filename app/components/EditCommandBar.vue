@@ -14,7 +14,7 @@
       @keyup.enter="run"
     >
     <MicButton @transcript="onTranscript" />
-    <button type="button" class="edit-command-run" :disabled="!text.trim()" @click="run">실행</button>
+    <XTextButton type="button" class="edit-command-run" :disabled="!text.trim()" @click="run">실행</XTextButton>
   </div>
 </template>
 

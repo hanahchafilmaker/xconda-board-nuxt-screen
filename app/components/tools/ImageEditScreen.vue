@@ -101,10 +101,10 @@ const pcAiTools = computed(() => [
           </div>
         </div>
         <div class="ie-layer-list" role="listbox" aria-label="레이어 선택">
-          <button v-for="(row, i) in layerRows" :key="row.name" type="button" role="option" :aria-selected="pcLayer === i" class="ie-layer-row" :class="{ 'is-active': pcLayer === i, 'is-hidden': !row.visible }" @click="pcLayer = i">
+          <XMenuItem v-for="(row, i) in layerRows" :key="row.name" type="button" role="option" :aria-selected="pcLayer === i" class="ie-layer-row" :class="{ 'is-active': pcLayer === i, 'is-hidden': !row.visible }" @click="pcLayer = i">
             <span class="min-w-0 flex-1 truncate">{{ row.name }}</span>
             <EyeOff v-if="!row.visible" :size="15" aria-label="숨김" />
-          </button>
+          </XMenuItem>
         </div>
         <SegmentControl v-model="pcEditMode" :options="pcEditModes" aria-label="편집 종류" size="sm" />
         <p class="x-aux flex flex-wrap gap-x-2"><span class="font-semibold text-(--x-text-2)">{{ layerRows[pcLayer].name }}</span><span>{{ pcEditMode === 'basic' ? '바로 적용 · 크레딧 없음' : '크레딧은 옵션을 고르면 표시돼요' }}</span></p>

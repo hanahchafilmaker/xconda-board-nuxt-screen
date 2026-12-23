@@ -41,7 +41,7 @@ function start() {
       :aria-label="`${title} 가이드 영상`"
       @error="failed = true"
     />
-    <button
+    <XTextButton
       v-else
       type="button"
       class="guide-video-placeholder aspect-video"
@@ -57,7 +57,7 @@ function start() {
         <span class="guide-video-track"><span class="guide-video-fill" /></span>
         <span class="guide-video-time">0:00{{ durationLabel ? ` / ${durationLabel}` : '' }}</span>
       </span>
-    </button>
+    </XTextButton>
   </div>
 </template>
 
