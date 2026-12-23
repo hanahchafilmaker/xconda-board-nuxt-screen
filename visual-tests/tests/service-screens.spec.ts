@@ -28,6 +28,11 @@ for (const [device, list] of Object.entries(screens)) {
     for (const s of list) {
       test(`${device}-${String(s.n).padStart(2, '0')}-${s.name}`, async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== device, '기기 프로젝트 전용')
+        // 스튜디오 온보딩 투어는 진입 900ms 뒤 자동으로 뜬다(plugins/studio-tour.client.ts).
+        // 캡처 시점과 겹치면 실행마다 화면이 달라지므로 '본 적 있음'으로 막는다.
+        await page.addInitScript(() => {
+          try { localStorage.setItem('xconda-studio-tour-seen', '1') } catch {}
+        })
         await page.goto(`/service/?s=${s.n}&device=${device}`)
         await page.waitForLoadState('networkidle')
         await page.addStyleTag({
