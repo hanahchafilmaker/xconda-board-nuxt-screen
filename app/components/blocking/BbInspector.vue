@@ -100,15 +100,15 @@ function onClick(e) {
     </div>
 
     <div class="flex gap-2">
-      <button type="button" class="flex-1 rounded-md border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="dup">복제</button>
-      <button type="button" class="flex-1 rounded-md border border-(--x-border) bg-transparent text-(length:--x-text-sm) text-(--x-error-soft) hover:bg-(--x-error-bg) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="del">삭제</button>
+      <XButton variant="outline" class="flex-1 text-(length:--x-text-sm)" :class="ctl" data-act="dup">복제</XButton>
+      <XButton variant="outline" class="flex-1 text-(length:--x-text-sm) text-(--x-error-soft)" :class="ctl" data-act="del">삭제</XButton>
     </div>
 
     <!-- AI 단가 유지 -->
     <section class="border-t border-(--x-border) pt-3" aria-label="AI 제작 맡기기 단가">
       <p class="m-0 flex items-center gap-2 text-(length:--x-text-sm) font-bold text-(--x-text)"><Sparkles :size="13" class="text-(--x-brand)" />AI 제작 맡기기</p>
       <div class="mt-2 grid grid-cols-2 gap-1">
-        <button v-for="item in aiPrices" :key="item.label" type="button" class="flex items-center justify-between gap-1 rounded-md border border-(--x-border) bg-transparent px-3 text-left text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="device === 'mo' ? 'h-11' : 'h-8'" data-act="price" :data-val="`${item.label} ${item.price}`"><span class="min-w-0 truncate">{{ item.label }}</span><span class="shrink-0 font-semibold text-(--x-brand)">{{ item.price }}</span></button>
+        <XButton variant="outline" v-for="item in aiPrices" :key="item.label" class="flex items-center justify-between gap-1 px-3 text-left text-(length:--x-text-sm)" :class="device === 'mo' ? 'h-11' : 'h-8'" data-act="price" :data-val="`${item.label} ${item.price}`"><span class="min-w-0 truncate">{{ item.label }}</span><span class="shrink-0 font-semibold text-(--x-brand)">{{ item.price }}</span></XButton>
       </div>
     </section>
   </div>

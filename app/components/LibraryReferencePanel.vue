@@ -250,7 +250,7 @@ const reorder = useReferenceReorder({
           <span class="px-1 text-(length:--x-text-sm) font-bold text-(--x-text)"><span>{{ picked.size }}</span><span>개 선택됨</span></span>
           <span class="flex-1" />
           <XButton variant="outline" class="flex h-11 items-center px-4 text-(length:--x-text-sm)" @click="pickerOpen = false">취소</XButton>
-          <button type="button" :disabled="!picked.size" class="flex h-11 items-center rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40 x-btn-primary" @click="confirmPick">{{ confirmText }}</button>
+          <XButton :disabled="!picked.size" class="flex h-11 items-center px-4 text-(length:--x-text-sm)" @click="confirmPick">{{ confirmText }}</XButton>
         </div>
     </XModal>
     <ReferenceLightbox v-model="lightboxIndex" :items="lightboxItems" />

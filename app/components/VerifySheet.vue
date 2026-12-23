@@ -145,12 +145,12 @@ function confirmPhone() {
               @input="error = ''" />
           </template>
           <p v-if="error" role="alert" class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-error-soft)">{{ error }}</p>
-          <button
+          <XButton
             type="submit"
-            class="mt-4 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90 x-btn-primary"
+            class="mt-4 h-11 w-full text-(length:--x-text-sm)"
           >
             {{ emailSent ? '이메일 인증 확인' : '인증번호 보내기' }}
-          </button>
+          </XButton>
         </form>
 
         <form v-else class="mt-4" novalidate @submit.prevent="confirmPhone">
@@ -184,12 +184,12 @@ function confirmPhone() {
               @input="error = ''" />
           </template>
           <p v-if="error" role="alert" class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-error-soft)">{{ error }}</p>
-          <button
+          <XButton
             type="submit"
-            class="mt-4 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90 x-btn-primary"
+            class="mt-4 h-11 w-full text-(length:--x-text-sm)"
           >
             {{ phoneSent ? '휴대폰 인증 확인' : '인증번호 보내기' }}
-          </button>
+          </XButton>
         </form>
 
         <p class="mb-0 mt-3.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">인증번호는 10분 동안 유효하고, 5회까지 입력할 수 있어요. 재발송은 30초 뒤에 할 수 있어요.<span v-if="resendLeft > 0"> 재발송까지 {{ resendLeft }}초 남았어요.</span></p>
@@ -199,13 +199,12 @@ function confirmPhone() {
         <CircleCheck :size="40" class="mx-auto text-(--x-brand)" aria-hidden="true" />
         <p class="mb-0 mt-3 text-(length:--x-text-base) font-bold">인증이 완료됐어요</p>
         <p class="mb-0 mt-1.5 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">무료 도구 하루 1회 제한이 풀렸어요. 이제 제한 없이 쓸 수 있어요.</p>
-        <button
-          type="button"
-          class="mt-5 h-11 w-full whitespace-nowrap rounded-(--x-radius-md) bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand) hover:bg-(--x-brand)/90 x-btn-primary"
+        <XButton
+          class="mt-5 h-11 w-full text-(length:--x-text-sm)"
           @click="emit('close')"
         >
           닫기
-        </button>
+        </XButton>
       </div>
   </XModal>
 </template>

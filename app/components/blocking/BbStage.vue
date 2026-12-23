@@ -384,7 +384,7 @@ function onClick(e) {
           <XChip as="button" type="button" :selected="camZ === z" v-for="[label, z] in [['웜즈 0.15',0.15],['로우 0.5',0.5],['눈높이 1.55',1.55],['하이 2.8',2.8],['부감 7.5',7.5]]" :key="label" class="px-2.5 py-1 text-(length:--x-text-xs)"  data-act="cam-z" :data-val="z">{{ label }}</XChip>
         </div>
       </template>
-      <button type="button" class="mt-4 h-11 w-full rounded-lg text-(length:--x-text-sm) font-bold text-black" style="background:var(--x-brand)" data-act="key-modal-close">수정 적용</button>
+      <XButton class="mt-4 h-11 w-full text-(length:--x-text-sm)" data-act="key-modal-close">수정 적용</XButton>
     </XModal>
 
     <!-- 하단 타임라인 바 -->

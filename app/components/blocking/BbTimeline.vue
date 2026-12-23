@@ -92,7 +92,7 @@ function onInput(e) {
       <div class="flex items-center gap-0.5" aria-label="재생 컨트롤">
         <button type="button" aria-label="처음으로" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="seek" data-val="0"><SkipBack :size="14" /></button>
         <button type="button" aria-label="이전 프레임" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="step" data-val="-2"><StepBack :size="14" /></button>
-        <button type="button" :aria-label="s.playing ? '일시정지' : '재생'" class="flex items-center justify-center rounded-md bg-(--x-brand) font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) x-btn-primary" :class="device === 'mo' ? 'h-11 w-11' : 'h-7 w-9'" data-act="play"><Pause v-if="s.playing" :size="14" /><Play v-else :size="14" /></button>
+        <XButton :aria-label="s.playing ? '일시정지' : '재생'" class="flex items-center justify-center" :class="device === 'mo' ? 'h-11 w-11' : 'h-7 w-9'" data-act="play"><Pause v-if="s.playing" :size="14" /><Play v-else :size="14" /></XButton>
         <button type="button" aria-label="다음 프레임" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="step" data-val="2"><StepForward :size="14" /></button>
         <button type="button" aria-label="끝으로" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="seek" data-val="100"><SkipForward :size="14" /></button>
       </div>
@@ -114,12 +114,12 @@ function onInput(e) {
     <div class="mt-1.5 flex flex-wrap items-center gap-2">
       <XTabs v-model="s.dockTab" size="sm" label="타임라인 탭" :tabs="[{ value: 'actor', label: '배우 (모션)' }, { value: 'camera', label: '카메라' }, { value: 'master', label: '마스터 (컷편집)' }]" />
       <label class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text)"><input v-model="s.detail" type="checkbox" class="h-4 w-4 accent-(--x-brand)">세부 트랙</label>
-      <button type="button" :aria-pressed="s.shotListOpen" class="rounded-md border px-3 text-(length:--x-text-sm) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.shotListOpen ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) text-(--x-text-3) hover:text-(--x-text)']" data-act="shot-list">샷 리스트</button>
+      <XChip as="button" type="button" :selected="s.shotListOpen" :aria-pressed="s.shotListOpen" class="px-3 text-(length:--x-text-sm)" :class="ctl" data-act="shot-list">샷 리스트</XChip>
       <span class="text-(length:--x-text-xs) text-(--x-text-3)">선택 컷 {{ s.selectedCut }} · ◆ 키프레임 {{ s.keyframes }}개</span>
-      <button type="button" class="flex items-center gap-1 rounded-md border border-(--x-border) px-3 text-(length:--x-text-sm) text-(--x-text) hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="key-add"><Plus :size="13" />키프레임 넣기</button>
-      <button type="button" class="flex items-center gap-1 rounded-md border border-(--x-border) px-3 text-(length:--x-text-sm) text-(--x-text) hover:text-(--x-error-soft) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="key-del"><Trash2 :size="13" />키프레임 삭제</button>
+      <XButton variant="outline" class="flex items-center gap-1 px-3 text-(length:--x-text-sm)" :class="ctl" data-act="key-add"><Plus :size="13" />키프레임 넣기</XButton>
+      <XButton variant="outline" class="flex items-center gap-1 px-3 text-(length:--x-text-sm) hover:text-(--x-error-soft)" :class="ctl" data-act="key-del"><Trash2 :size="13" />키프레임 삭제</XButton>
       <div class="flex-1" />
-      <button v-if="device === 'pc'" type="button" class="rounded-full border border-(--x-border) px-3 text-(length:--x-text-xs) text-(--x-text-3) hover:text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="ctl" data-act="capsule">캡슐로 접기</button>
+      <XButton variant="outline" v-if="device === 'pc'" class="px-3 text-(length:--x-text-xs)" :class="ctl" data-act="capsule">캡슐로 접기</XButton>
     </div>
 
     <!-- 샷 리스트 (컷 목록) -->
