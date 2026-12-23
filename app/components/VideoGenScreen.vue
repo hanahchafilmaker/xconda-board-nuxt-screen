@@ -108,8 +108,11 @@ const draftFinalText = computed(() => {
 const ctaText = computed(() => !prompt.value.trim() ? '프롬프트를 입력해 주세요' : (mode.value === 'edit' || mode.value === 'extend') && !sourceFilled.value ? '원본 영상을 넣어 주세요' : !duration.value
   ? '길이를 골라 주세요'
   : price.value == null ? '생성 · 단가 확인 중' : `생성 · ${price.value.toLocaleString()} 크레딧`)
-const promptOver = computed(() => prompt.value.length > spec.value.promptMax)
-const counterText = computed(() => `${prompt.value.length.toLocaleString()} / ${spec.value.promptMax.toLocaleString()}`)
+const promptOver = computed(() => spec.value.promptMax != null && prompt.value.length > spec.value.promptMax)
+const counterText = computed(() => spec.value.promptMax == null
+  ? prompt.value.length.toLocaleString()
+  : `${prompt.value.length.toLocaleString()} / ${spec.value.promptMax.toLocaleString()}`)
+const refCountText = computed(() => !spec.value.ref ? '참조 없음' : spec.value.ref.image == null ? '한도 확인 중' : `0 / ${spec.value.ref.image}장`)
 function modeEnabled(m) {
   return spec.value.modes.includes(m)
 }
@@ -184,7 +187,7 @@ watch(videoModel, (id, prevId) => {
             <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ spec.refNote }}</p></div>
           </div>
           <div v-if="spec.ref" class="flex shrink-0 flex-col gap-0">
-            <div class="flex h-(--x-h-31) shrink-0 items-center justify-between"><div class="flex items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">레퍼런스 입력</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ spec.ref ? '0 / ' + spec.ref.image + '장' : '참조 없음' }}</p></div><XButton as="a" href="#screen-19" variant="outline" class="h-8 w-(--x-w-101) shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton></div>
+            <div class="flex h-(--x-h-31) shrink-0 items-center justify-between"><div class="flex items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">레퍼런스 입력</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ refCountText }}</p></div><XButton as="a" href="#screen-19" variant="outline" class="h-8 w-(--x-w-101) shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton></div>
             <LibraryReferencePanel target="video" compact :accept="['image','character','background','video','audio']" :limit="spec.ref?.total || spec.ref?.image || 0" class="my-2" />
           </div>
         </div>
@@ -194,9 +197,9 @@ watch(videoModel, (id, prevId) => {
           <div class="flex shrink-0 items-center pt-4 pb-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">모드</p></div>
           <div class="flex shrink-0 items-center gap-1" role="radiogroup" aria-label="모드" @click="onModeClick">
             <XButton variant="outline" class="flex h-11 w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" data-mode="reference" :class="{ 'toggle-active': mode === 'reference' }">레퍼런스 영상</XButton>
-            <XButton variant="outline" class="flex h-11 w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="extend" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
+            <XButton variant="outline" class="flex h-11 w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="edit" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
             <XButton variant="outline" class="flex h-11 w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'extend'" v-if="modeEnabled('extend')" data-mode="extend" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
-            <XButton variant="outline" class="flex h-11 w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'firstlast'" v-if="modeEnabled('firstlast')" data-mode="extend" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
+            <XButton variant="outline" class="flex h-11 w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'firstlast'" v-if="modeEnabled('firstlast')" data-mode="firstlast" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
           </div>
           <div class="pt-3" @click="onVidSlotClick">
           <p v-if="mode === 'reference'" class="py-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 유무로 자동 판정돼요 — 없으면 텍스트만으로, 넣으면 참조해서 만들어요.</p>
@@ -253,7 +256,7 @@ watch(videoModel, (id, prevId) => {
       <p class="service-tool-refcol-head">레퍼런스</p>
       <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed">{{ spec.guide }}</p></div>
       <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ spec.refNote }}</p></div>
-      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">레퍼런스 입력</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ spec.ref ? '0 / ' + spec.ref.image + '장' : '참조 없음' }}</p></div>
+      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">레퍼런스 입력</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ refCountText }}</p></div>
       <LibraryReferencePanel v-if="spec.ref" target="video" compact :accept="['image','character','background','video','audio']" :limit="spec.ref?.total || spec.ref?.image || 0" class="my-2" />
       <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" ><span data-ref-handle aria-hidden="true" class="ref-chip-handle flex h-8 w-5 shrink-0 items-center justify-center text-(--x-text-dim)"><GripVertical :size="13" /></span><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><XButton variant="outline" data-ref-nodrag class="flex h-9 w-7 shrink-0 items-center justify-center px-0" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></XButton></div><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span></div>
       <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. <span>슬롯을 끌어서 순서를 바꿀 수 있어요.</span></p></div>
@@ -272,9 +275,9 @@ watch(videoModel, (id, prevId) => {
       </div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <XMenuItem type="button" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" class="x-mode-chip" :class="{ 'toggle-active': mode === 'reference' }" data-mode="reference">레퍼런스 영상</XMenuItem>
-        <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="extend" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
+        <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="edit" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'extend'" v-if="modeEnabled('extend')" data-mode="extend" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
-        <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'firstlast'" v-if="modeEnabled('firstlast')" data-mode="extend" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
+        <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'firstlast'" v-if="modeEnabled('firstlast')" data-mode="firstlast" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
         <XButton v-if="spec.ref" as="a" href="#screen-19" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
       </div>
       </div>

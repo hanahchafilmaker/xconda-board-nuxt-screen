@@ -74,3 +74,10 @@ describe('레지스트리', () => {
     })
   })
 })
+
+test('영상 생성 모드 버튼은 자기 모드를 선택한다', () => {
+  const src = readFileSync(new URL('../app/components/VideoGenScreen.vue', import.meta.url), 'utf8')
+  const buttons = [...src.matchAll(/:aria-checked="mode === '(\w+)'"[^>]*data-mode="(\w+)"/g)]
+  assert.equal(buttons.length, 8)
+  for (const [, shown, selected] of buttons) assert.equal(selected, shown)
+})

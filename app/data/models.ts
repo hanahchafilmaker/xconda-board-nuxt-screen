@@ -12,7 +12,7 @@ export interface VideoModelSpec {
   badge?: string
   desc: string
   promptMin: number
-  promptMax: number
+  promptMax: number | null // null=상한 미확인
   resolutions: string[]
   ratios: string[]
   durationMin: number
@@ -24,7 +24,7 @@ export interface VideoModelSpec {
   // T2V/I2V는 모드가 아니다 — Ref-to-video 안에서 에셋 참조 유무로 자동 판정한다 (2026-12-17 Cha 지시). Video edit는 생성 모드이며 타임라인 편집(다듬기)과 다르다
   frames: string[] // ['Start'] / ['Start','End'] / ['Start','Mid','End'], 없으면 []
   frameRequired?: boolean // Grok 1.5 Start 필수
-  ref: { image: number; video: number; audio: number; total: number; voice?: number; doc?: number } | null // null=참조 불가
+  ref: { image: number | null; video: number | null; audio: number | null; total: number | null; voice?: number; doc?: number } | null // null=참조 불가, 개수 null=한도 미확인
   refNote: string // 한도 설명 한 줄
   guide: string
   placeholder: string
@@ -95,6 +95,47 @@ export const VIDEO_MODELS: VideoModelSpec[] = [
     highQuality: true,
     draft: true,
     priceNote: '영상 입력이 있으면 할인 단가가 적용돼요.',
+  },
+  // Seedance 2.6·2.6 flash: 정책시트 별표3 확정값만 (2026-12-17). 단가·글자수·16:9 외 비율·프레임·참조 개수는 확인 #62 대기.
+  {
+    id: 'seedance-2.6',
+    label: 'Seedance 2.6',
+    desc: '최대 30초 · 4K · 오디오 항상 포함',
+    promptMin: 1,
+    promptMax: null,
+    resolutions: ['720p', '1080p', '4K'],
+    ratios: ['16:9'],
+    durationMin: 4,
+    durationMax: 30,
+    durationOptions: [4, 5, 10, 15, 30],
+    audio: 'always',
+    modes: ['reference', 'edit', 'extend'],
+    frames: [],
+    ref: { image: null, video: null, audio: null, total: null },
+    refNote: '참조 개수 한도는 확인 중이에요.',
+    guide: '길이 4~30초. 오디오는 항상 포함돼요. 16:9 외 비율은 확인 중이에요.',
+    placeholder: '만들고 싶은 장면을 설명해 주세요.',
+    priceNote: '크레딧은 아직 미정이에요.',
+  },
+  {
+    id: 'seedance-2.6-flash',
+    label: 'Seedance 2.6 flash',
+    desc: '최대 30초 · 1080p · 오디오 항상 포함',
+    promptMin: 1,
+    promptMax: null,
+    resolutions: ['720p', '1080p'],
+    ratios: ['16:9'],
+    durationMin: 4,
+    durationMax: 30,
+    durationOptions: [4, 5, 10, 15, 30],
+    audio: 'always',
+    modes: ['reference', 'edit', 'extend'],
+    frames: [],
+    ref: { image: null, video: null, audio: null, total: null },
+    refNote: '참조 개수 한도는 확인 중이에요.',
+    guide: '길이 4~30초. 오디오는 항상 포함돼요. 16:9 외 비율은 확인 중이에요.',
+    placeholder: '만들고 싶은 장면을 설명해 주세요.',
+    priceNote: '크레딧은 아직 미정이에요.',
   },
   {
     id: 'kling-4.0',
@@ -618,6 +659,9 @@ export function videoPrice(
           ? { '480p': 24, '720p': 55, '1080p': 135 }
           : { '480p': 41, '720p': 92, '1080p': 226 },
       )
+    case 'seedance-2.6':
+    case 'seedance-2.6-flash':
+      return null // 단가 미확정 (정책시트 확인 #62)
     case 'kling-4.0':
       return null // 단가 미확인
     case 'veo-3.1':

@@ -31,12 +31,12 @@ describe('모델 목록 정합', () => {
   test('영상 모델 길이·프롬프트 범위가 뒤집히지 않았다', () => {
     for (const m of VIDEO_MODELS) {
       assert.ok(m.durationMin <= m.durationMax, m.id)
-      assert.ok(m.promptMin <= m.promptMax, m.id)
+      if (m.promptMax != null) assert.ok(m.promptMin <= m.promptMax, m.id)
       assert.ok(m.modes.length > 0, m.id)
       for (const d of m.durationOptions) {
         assert.ok(d >= m.durationMin && d <= m.durationMax, `${m.id} duration ${d}`)
       }
-      if (m.ref) {
+      if (m.ref && m.ref.total != null) {
         assert.ok(
           m.ref.total >= Math.max(m.ref.image, m.ref.video, m.ref.audio),
           `${m.id} ref.total`,
@@ -79,6 +79,13 @@ describe('videoPrice', () => {
   test('미확인 단가 모델은 null (화면에 숫자 표시 금지)', () => {
     assert.equal(videoPrice(video('kling-4.0'), '1080p', 5, noRef), null)
     assert.equal(videoPrice(video('seedance-2.0-mini'), '720p', 5, noRef), null)
+  })
+
+  test('Seedance 2.6은 확정된 해상도만, 단가는 미정(null)', () => {
+    assert.deepEqual(video('seedance-2.6').resolutions, ['720p', '1080p', '4K'])
+    assert.deepEqual(video('seedance-2.6-flash').resolutions, ['720p', '1080p'])
+    for (const id of ['seedance-2.6', 'seedance-2.6-flash'])
+      for (const r of video(id).resolutions) assert.equal(videoPrice(video(id), r, 5, noRef), null)
   })
 
   test('지원하지 않는 해상도는 null', () => {
