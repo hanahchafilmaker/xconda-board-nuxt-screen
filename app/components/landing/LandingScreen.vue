@@ -25,7 +25,7 @@ const pcStartCards = [
   
 
   <main class="landing-hero mx-auto flex w-full max-w-320 flex-1 items-center gap-12 px-10 py-8">
-    <div class="landing-hero-left flex w-[520px] shrink-0 flex-col">
+    <div class="landing-hero-left flex w-(--x-w-520) shrink-0 flex-col">
       <p class="x-eyebrow x-rise" style="--i:0">AI로 영상 한 컷부터 작품까지</p>
       <h1 class="x-display x-rise mt-2" style="--i:1">무엇부터 만들까요?</h1>
       <XButton as="a" href="#screen-13" class="x-rise mt-8 h-14 w-full justify-center gap-2 text-(length:--x-text-base) font-bold" style="--i:2"><Play :size="18" aria-hidden="true" />영상 한 컷 만들기</XButton>

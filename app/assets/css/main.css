@@ -97,7 +97,7 @@ body{font-size:var(--x-text-sm)}
    화면 끝에 붙지 않았다. 실제 폰 너비(≤768)에서는 화면을 꽉 채우고,
    데스크톱 뷰어(>768)의 390 프레임은 그대로 둔다. */
 .screen[id^="mo-"]{width:100%!important;max-width:100%!important}
-.screen[id^="mo-"]>div[class*="w-[390px]"]{width:100%!important}
+.screen[id^="mo-"]>div:is([class*="w-[390px]"], [class*="w-(--x-w-390)"]){width:100%!important}
 .screen table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .screen input,.screen textarea,.screen select{width:100%}
 /* 체크박스·라디오는 꽉 채우지 않는다 (w-5 등 지정 크기로) */

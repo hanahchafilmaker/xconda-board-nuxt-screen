@@ -45,7 +45,7 @@ watch(plan, (p) => { recommended.value = p ? p.name : 'Enterprise' }, { immediat
       :step="1"
       class="relative mt-3 flex w-full touch-none select-none items-center"
     >
-      <SliderTrack class="relative h-[9px] grow overflow-hidden rounded-full bg-(--x-hover)">
+      <SliderTrack class="relative h-(--x-h-9) grow overflow-hidden rounded-full bg-(--x-hover)">
         <SliderRange class="absolute h-full rounded-full bg-(--x-brand)" />
       </SliderTrack>
       <SliderThumb

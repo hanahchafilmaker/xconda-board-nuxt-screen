@@ -125,10 +125,10 @@
 .service:has(.device-pc) .service-ai-fab { right: 20px; bottom: 76px; }
 .service:has(.device-pc) .lang-switcher { right: 12px; bottom: 12px; }
 /* 고정 높이 행은 EN 줄바꿈 시 텍스트가 넘쳐 겹치지 않게 최소 높이로 바꾼다 */
-.service .screen div[class*="h-[18px]"] { height:auto; min-height:18px; }
-.service .screen div[class*="h-[28px]"] { height:auto; min-height:28px; }
-.service .screen div[class*="h-[32px]"] { height:auto; min-height:32px; }
-.service .screen div[class*="h-[34px]"] { height:auto; min-height:34px; }
+.service .screen div:is([class*="h-[18px]"], [class*="h-(--x-h-18)"]) { height:auto; min-height:18px; }
+.service .screen div:is([class*="h-[28px]"], [class*="h-(--x-h-28)"]) { height:auto; min-height:28px; }
+.service .screen div:is([class*="h-[32px]"], [class*="h-(--x-h-32)"]) { height:auto; min-height:32px; }
+.service .screen div:is([class*="h-[34px]"], [class*="h-(--x-h-34)"]) { height:auto; min-height:34px; }
 /* flex-wrap 행의 shrink-0 문구가 옆 칩을 덮지 않게 줄어들 수 있게 */
 .service .screen .flex-wrap > p { flex-shrink:1; min-width:0; }
 
@@ -146,7 +146,7 @@
 .service .screen main:has(> .hub-related-links) > div:first-child { flex-shrink: 1; min-width: 0; }
 .service .screen main > .hub-related-links { flex: 0 0 320px; min-width: 0; margin-top:0; }
 .service .screen main > .hub-related-links .hub-related-grid { grid-template-columns: 1fr; }
-.service .screen main [class*="w-[91.2px]"] span { white-space: normal; text-align: center; }
+.service .screen main :is([class*="w-[91.2px]"], [class*="w-(--x-w-91-2)"]) span { white-space: normal; text-align: center; }
 .service-loading { min-height: 60vh; }
 .x-selected-pulse { animation: x-selected-pulse .45s ease-out; }
 @keyframes x-selected-pulse { 0% { box-shadow: 0 0 0 0 rgba(253,203,29,.55); } 100% { box-shadow: 0 0 0 8px rgba(253,203,29,0); } }
@@ -283,14 +283,14 @@
 /* 개수 뱃지(29 등): 오른쪽 정렬·흐림·숫자 고정폭 */
 
 /* 태블릿 가로 내비도 같은 위계 */
-.service-stage.device-ta .screen nav[class*="h-[48px]"] {
+.service-stage.device-ta .screen nav:is([class*="h-[48px]"], [class*="h-(--x-h-48)"]) {
   height: auto !important; min-height: 48px; overflow-y: hidden;
   padding-top:6px; padding-bottom:6px; scroll-padding-inline:32px;
 }
-.service-stage.device-ta .screen nav[class*="h-[48px]"] > * { flex-shrink: 0; }
-.service-stage.device-ta .screen nav[class*="h-[48px]"] > p { font-size: var(--x-text-xs) !important; font-weight: 700; letter-spacing: .06em; color: var(--x-text-dim) !important; }
-.service-stage.device-ta .screen nav[class*="h-[48px]"] > button { font-size: var(--x-text-sm) !important; color: var(--x-text-2) !important; height: 44px !important; }
-.service-stage.device-ta .screen nav[class*="h-[48px]"] > a > div[class*="border"] {
+.service-stage.device-ta .screen nav:is([class*="h-[48px]"], [class*="h-(--x-h-48)"]) > * { flex-shrink: 0; }
+.service-stage.device-ta .screen nav:is([class*="h-[48px]"], [class*="h-(--x-h-48)"]) > p { font-size: var(--x-text-xs) !important; font-weight: 700; letter-spacing: .06em; color: var(--x-text-dim) !important; }
+.service-stage.device-ta .screen nav:is([class*="h-[48px]"], [class*="h-(--x-h-48)"]) > button { font-size: var(--x-text-sm) !important; color: var(--x-text-2) !important; height: 44px !important; }
+.service-stage.device-ta .screen nav:is([class*="h-[48px]"], [class*="h-(--x-h-48)"]) > a > div[class*="border"] {
   background: color-mix(in srgb, var(--x-brand) 13%, transparent) !important; border-color: transparent !important;
   box-shadow: inset 0 -2px 0 var(--x-brand); font-weight: 700; color: var(--x-text-strong);
 }
@@ -558,44 +558,44 @@
    두 줄 카드·리스트형은 내용만큼 자란다. */
 .service .screen :is(button, a.x-btn):not(:has(img, video)):not(:is(
   [class*="aspect-"],
-  [class*="h-[6"],
-  [class*="h-[7"],
-  [class*="h-[8"],
-  [class*="h-[9"],
-  [class*="h-[104"],
-  [class*="h-[109"],
-  [class*="h-[110"],
-  [class*="h-[118"],
-  [class*="h-[120"],
-  [class*="h-[130"],
-  [class*="h-[133"],
-  [class*="h-[150"],
-  [class*="h-[190"],
-  [class*="h-[198"],
-  [class*="h-[200"],
-  [class*="h-[206"],
-  [class*="h-[248"],
-  [class*="h-[260"],
-  [class*="h-[268"],
-  [class*="h-[280"],
-  [class*="h-[300"],
-  [class*="h-[320"],
-  [class*="h-[334"],
-  [class*="h-[360"],
-  [class*="h-[380"],
-  [class*="h-[420"],
-  [class*="h-[458"],
-  [class*="min-h-[64"],
-  [class*="min-h-[67"],
-  [class*="min-h-[78"],
-  [class*="min-h-[84"],
-  [class*="min-h-[90"],
-  [class*="min-h-[118"],
-  [class*="min-h-[120"],
-  [class*="min-h-[132"],
-  [class*="min-h-[212"],
-  [class*="min-h-[232"],
-  [class*="min-h-[844"],
+  :is([class*="h-[6"], [class*="h-(--x-h-6"]),
+  :is([class*="h-[7"], [class*="h-(--x-h-7"]),
+  :is([class*="h-[8"], [class*="h-(--x-h-8"]),
+  :is([class*="h-[9"], [class*="h-(--x-h-9"]),
+  :is([class*="h-[104"], [class*="h-(--x-h-104"]),
+  :is([class*="h-[109"], [class*="h-(--x-h-109"]),
+  :is([class*="h-[110"], [class*="h-(--x-h-110"]),
+  :is([class*="h-[118"], [class*="h-(--x-h-118"]),
+  :is([class*="h-[120"], [class*="h-(--x-h-120"]),
+  :is([class*="h-[130"], [class*="h-(--x-h-130"]),
+  :is([class*="h-[133"], [class*="h-(--x-h-133"]),
+  :is([class*="h-[150"], [class*="h-(--x-h-150"]),
+  :is([class*="h-[190"], [class*="h-(--x-h-190"]),
+  :is([class*="h-[198"], [class*="h-(--x-h-198"]),
+  :is([class*="h-[200"], [class*="h-(--x-h-200"]),
+  :is([class*="h-[206"], [class*="h-(--x-h-206"]),
+  :is([class*="h-[248"], [class*="h-(--x-h-248"]),
+  :is([class*="h-[260"], [class*="h-(--x-h-260"]),
+  :is([class*="h-[268"], [class*="h-(--x-h-268"]),
+  :is([class*="h-[280"], [class*="h-(--x-h-280"]),
+  :is([class*="h-[300"], [class*="h-(--x-h-300"]),
+  :is([class*="h-[320"], [class*="h-(--x-h-320"]),
+  :is([class*="h-[334"], [class*="h-(--x-h-334"]),
+  :is([class*="h-[360"], [class*="h-(--x-h-360"]),
+  :is([class*="h-[380"], [class*="h-(--x-h-380"]),
+  :is([class*="h-[420"], [class*="h-(--x-h-420"]),
+  :is([class*="h-[458"], [class*="h-(--x-h-458"]),
+  :is([class*="min-h-[64"], [class*="min-h-(--x-h-64"]),
+  :is([class*="min-h-[67"], [class*="min-h-(--x-h-67"]),
+  :is([class*="min-h-[78"], [class*="min-h-(--x-h-78"]),
+  :is([class*="min-h-[84"], [class*="min-h-(--x-h-84"]),
+  :is([class*="min-h-[90"], [class*="min-h-(--x-h-90"]),
+  :is([class*="min-h-[118"], [class*="min-h-(--x-h-118"]),
+  :is([class*="min-h-[120"], [class*="min-h-(--x-h-120"]),
+  :is([class*="min-h-[132"], [class*="min-h-(--x-h-132"]),
+  :is([class*="min-h-[212"], [class*="min-h-(--x-h-212"]),
+  :is([class*="min-h-[232"], [class*="min-h-(--x-h-232"]),
+  :is([class*="min-h-[844"], [class*="min-h-(--x-h-844"]),
   [class~="h-16"],
   [class~="h-20"],
   [class~="h-24"],
@@ -1455,7 +1455,7 @@ main .service-studio-modes { padding:8px 0; border-bottom: 0; background: transp
 .service-tool-layout:has(> .service-tool-refcol) > :is(.service-tool-refcol, .service-tool-panel, .service-tool-results) { grid-row: 1; }
 .service-tool-layout:has(> .service-tool-refcol) > :not(.service-tool-refcol, .service-tool-panel, .service-tool-results) { display: none; }
 /* 결과 열 안의 고정폭 자리표시(482px 등)가 열 밖으로 나가지 않게 */
-.service-tool-results [style*="width:482px"], .service-tool-results [class*="w-[482px]"] { max-width: 100%; }
+.service-tool-results [style*="width:482px"], .service-tool-results :is([class*="w-[482px]"], [class*="w-(--x-w-482)"]) { max-width: 100%; }
 
 /* X 플로팅 버튼 정사각형 고정 (Cha 2026-12-19): 세로로 눌린 모양 방지.
    크기 조절(--fab-scale) 시에도 가로=세로, 로고 원본 비율 유지. */
@@ -1546,13 +1546,13 @@ body:has(.generic-menu) .service-ai-fab {
   .screen [class*="grid-cols-[320px_minmax(0,1fr)_280px]"] {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-  .screen .flex:not(.flex-col):not(.service-tool-layout):has(> [class*="shrink-0"][class*="w-["]) { flex-wrap: wrap !important; }
-  .screen .flex > :not(button):not(a)[class*="shrink-0"][class*="w-[4"],
-  .screen .flex > :not(button):not(a)[class*="shrink-0"][class*="w-[5"],
-  .screen .flex > :not(button):not(a)[class*="shrink-0"][class*="w-[6"],
-  .screen .flex > :not(button):not(a)[class*="shrink-0"][class*="w-[7"],
-  .screen .flex > :not(button):not(a)[class*="shrink-0"][class*="w-[8"],
-  .screen .flex > :not(button):not(a)[class*="shrink-0"][class*="w-[9"] {
+  .screen .flex:not(.flex-col):not(.service-tool-layout):has(> [class*="shrink-0"]:is([class*="w-["], [class*="w-(--x-w-"])) { flex-wrap: wrap !important; }
+  .screen .flex > :not(button):not(a)[class*="shrink-0"]:is([class*="w-[4"], [class*="w-(--x-w-4"]),
+  .screen .flex > :not(button):not(a)[class*="shrink-0"]:is([class*="w-[5"], [class*="w-(--x-w-5"]),
+  .screen .flex > :not(button):not(a)[class*="shrink-0"]:is([class*="w-[6"], [class*="w-(--x-w-6"]),
+  .screen .flex > :not(button):not(a)[class*="shrink-0"]:is([class*="w-[7"], [class*="w-(--x-w-7"]),
+  .screen .flex > :not(button):not(a)[class*="shrink-0"]:is([class*="w-[8"], [class*="w-(--x-w-8"]),
+  .screen .flex > :not(button):not(a)[class*="shrink-0"]:is([class*="w-[9"], [class*="w-(--x-w-9"]) {
     width: 100% !important; max-width: 100% !important; flex-shrink: 1 !important;
   }
 }
@@ -1563,8 +1563,8 @@ body:has(.generic-menu) .service-ai-fab {
   .screen h1, .screen h2 { word-break: keep-all; overflow-wrap: break-word; min-width: 0; }
   .screen .flex:not(.flex-col):has(> h1), .screen .flex:not(.flex-col):has(> h2) { flex-wrap: wrap !important; }
   /* 고정 높이 행이 wrap된 버튼과 겹치지 않게 높이를 푼다 */
-  .service-tool-panel [class*="h-[77px]"], .service-tool-panel [class*="h-[52px]"],
-  .service-tool-panel [class*="h-[46px]"], .service-tool-panel [class*="h-[42px]"] {
+  .service-tool-panel :is([class*="h-[77px]"], [class*="h-(--x-h-77)"]), .service-tool-panel :is([class*="h-[52px]"], [class*="h-(--x-h-52)"]),
+  .service-tool-panel :is([class*="h-[46px]"], [class*="h-(--x-h-46)"]), .service-tool-panel :is([class*="h-[42px]"], [class*="h-(--x-h-42)"]) {
     height: auto !important; min-height: 44px;
   }
   /* .x-seg-keep: 한 줄로 두는 짧은 세그먼트(요금 종류·결제 주기 등)는 접지 않는다 */
@@ -1608,8 +1608,8 @@ body:has(.generic-menu) .service-ai-fab {
   .screen .panel-grid, .screen .faq-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .screen .panel-grid > *, .screen .faq-grid > * { min-width: 0; }
   /* 영상 생성 상태 화면: 왼쪽 제목 열 + 오른쪽 520px 열이 넘치던 행 */
-  .screen .flex:has(> [class*="w-[520px]"]) { flex-direction: column !important; flex-wrap: nowrap !important; }
-  .screen .flex:has(> [class*="w-[520px]"]) > * { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
+  .screen .flex:has(> :is([class*="w-[520px]"], [class*="w-(--x-w-520)"])) { flex-direction: column !important; flex-wrap: nowrap !important; }
+  .screen .flex:has(> :is([class*="w-[520px]"], [class*="w-(--x-w-520)"])) > * { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
   /* 고정 px 열 그리드(요금제 비교표 등) 쌓기 */
   .screen [class*="grid-cols-["][class*="px_"] { grid-template-columns: minmax(0, 1fr) !important; }
   /* 모달 카드가 화면보다 넓지 않게 */
@@ -1668,8 +1668,8 @@ body:has(.generic-menu) .service-ai-fab {
 }
 @media (max-width: 1023px) {
   /* s11 레이어 열(w-[638px])처럼 큰 고정폭 열이 화면 밖으로 밀리는 행 */
-  .screen .flex:not(.flex-col):has(> [class*="w-[638px]"], > [class*="w-[560px]"], > [class*="w-[520px]"]) { flex-direction: column !important; flex-wrap: nowrap !important; }
-  .screen [class*="w-[638px]"], .screen [class*="w-[560px]"] { width: 100% !important; max-width: 100% !important; flex-shrink: 1 !important; }
+  .screen .flex:not(.flex-col):has(> :is([class*="w-[638px]"], [class*="w-(--x-w-638)"]), > :is([class*="w-[560px]"], [class*="w-(--x-w-560)"]), > :is([class*="w-[520px]"], [class*="w-(--x-w-520)"])) { flex-direction: column !important; flex-wrap: nowrap !important; }
+  .screen :is([class*="w-[638px]"], [class*="w-(--x-w-638)"]), .screen :is([class*="w-[560px]"], [class*="w-(--x-w-560)"]) { width: 100% !important; max-width: 100% !important; flex-shrink: 1 !important; }
 }
 @media (max-width: 1023px) {
   .screen button.service-model-btn { display: block !important; }
@@ -1767,8 +1767,8 @@ body:has(.generic-menu) .service-ai-fab {
    세로 방향 + wrap + 높이 제한이 겹치면 열이 오른쪽 화면 밖으로 새로 생겨
    태블릿·모바일에서 가로 스크롤이 났다(s11·s15, 2026-12-19). */
 @media (max-width: 1023px) {
-  .service .screen .flex.flex:not(.flex-col):has(> [class*="w-[638px]"], > [class*="w-[560px]"], > [class*="w-[520px]"]) { flex-wrap: nowrap !important; flex-direction: column !important; height: auto; }
-  .service .screen .flex.flex:not(.flex-col):has(> [class*="w-[638px]"], > [class*="w-[560px]"], > [class*="w-[520px]"]) > * { flex: none !important; height: auto !important; max-height: none !important; overflow-y: visible !important; }
+  .service .screen .flex.flex:not(.flex-col):has(> :is([class*="w-[638px]"], [class*="w-(--x-w-638)"]), > :is([class*="w-[560px]"], [class*="w-(--x-w-560)"]), > :is([class*="w-[520px]"], [class*="w-(--x-w-520)"])) { flex-wrap: nowrap !important; flex-direction: column !important; height: auto; }
+  .service .screen .flex.flex:not(.flex-col):has(> :is([class*="w-[638px]"], [class*="w-(--x-w-638)"]), > :is([class*="w-[560px]"], [class*="w-(--x-w-560)"]), > :is([class*="w-[520px]"], [class*="w-(--x-w-520)"])) > * { flex: none !important; height: auto !important; max-height: none !important; overflow-y: visible !important; }
 }
 @media (max-width: 480px) {
   .service .screen .service-common-header { padding-left: var(--x-space-8); padding-right: var(--x-space-8); }

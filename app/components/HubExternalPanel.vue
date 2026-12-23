@@ -5,7 +5,7 @@ import { ArrowUpRight, Library } from '@lucide/vue'
 </script>
 
 <template>
-  <section aria-label="허브" class="mx-auto flex w-full max-w-[560px] flex-col items-start gap-4 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5 text-(--x-text)">
+  <section aria-label="허브" class="mx-auto flex w-full max-w-(--x-w-560) flex-col items-start gap-4 rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5 text-(--x-text)">
     <span class="flex h-11 w-11 items-center justify-center rounded-full bg-(--x-brand) text-black">
       <Library :size="20" aria-hidden="true" />
     </span>
@@ -15,7 +15,7 @@ import { ArrowUpRight, Library } from '@lucide/vue'
       href="https://hub.xconda.ai"
       target="_blank"
       rel="noopener"
-      class="inline-flex min-h-[48px] items-center gap-2 rounded-(--x-radius-md) bg-(--x-brand) px-5 text-(length:--x-text-sm) font-bold text-black no-underline hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+      class="inline-flex min-h-(--x-h-48) items-center gap-2 rounded-(--x-radius-md) bg-(--x-brand) px-5 text-(length:--x-text-sm) font-bold text-black no-underline hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
     >허브 열기 <ArrowUpRight :size="17" aria-hidden="true" /></a>
     <p class="m-0 text-(length:--x-text-xs) text-(--x-text-3)">새 창에서 열려요</p>
   </section>

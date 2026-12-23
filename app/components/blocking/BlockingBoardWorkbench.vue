@@ -343,7 +343,7 @@ function onFocusout(e) {
             <XTextButton type="button" class="rounded-md px-3 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-chip) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="[ctl, s.menu === key ? 'bg-(--x-chip) font-bold' : '']" aria-haspopup="menu" :aria-expanded="s.menu === key" data-act="menu" :data-val="key">{{ menu.label }}</XTextButton>
             <div v-if="s.menu === key" role="menu" :aria-label="menu.label" class="x-popover absolute left-0 top-full z-40 mt-1 w-56 rounded-(--x-radius-md) border border-(--x-border-strong) bg-(--x-elevated) p-1 shadow-[var(--x-shadow-pop)]">
               <XMenuItem v-for="item in menu.items" :key="item.label" type="button" role="menuitem" class="flex w-full items-center gap-2 whitespace-nowrap rounded-md px-3 text-left text-(length:--x-text-sm) hover:bg-(--x-hover) focus-visible:outline-none focus-visible:bg-(--x-hover)" :class="[isMo ? 'h-11' : 'h-8', item.check ? 'font-semibold text-(--x-brand)' : 'text-(--x-text)']" data-act="menu-item" :data-val="item.act">
-                <Check v-if="item.check" :size="13" class="shrink-0" /><span v-else class="w-[13px] shrink-0" />{{ item.label }}
+                <Check v-if="item.check" :size="13" class="shrink-0" /><span v-else class="w-(--x-w-13) shrink-0" />{{ item.label }}
               </XMenuItem>
             </div>
           </div>

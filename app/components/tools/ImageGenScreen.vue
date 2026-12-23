@@ -186,7 +186,7 @@ const onLayerKeydown = (event, layer) => {
           </div>
           <p v-else class="x-aux">참조 없이 글만으로 만드는 모델이에요</p>
         </div>
-        <XCard class="gap-0 py-0 h-fit w-[520px] shrink-0 service-tool-panel">
+        <XCard class="gap-0 py-0 h-fit w-(--x-w-520) shrink-0 service-tool-panel">
           <CardContent class="space-y-4 p-5">
             <XImageSheetTabs />
             <div>

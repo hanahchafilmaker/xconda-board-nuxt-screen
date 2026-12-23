@@ -33,7 +33,7 @@ const STATE_CFG = {
     moEyebrow: '생성 기록 없음',
     moHeadingClass: 'text-(length:--x-text-sm) font-bold',
     moCtaVariant: 'primary',
-    moCtaClass: 'h-[46.5px] w-full justify-center whitespace-nowrap font-bold',
+    moCtaClass: 'h-(--x-h-46-5) w-full justify-center whitespace-nowrap font-bold',
   },
   'asset-empty': {
     projectCount: 29,
@@ -57,7 +57,7 @@ const STATE_CFG = {
     moEyebrow: '에셋 검색 결과 없음',
     moHeadingClass: 'text-(length:--x-text-sm) font-bold',
     moCtaVariant: 'outline',
-    moCtaClass: 'h-[41px] w-full justify-center whitespace-nowrap bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover)',
+    moCtaClass: 'h-(--x-h-41) w-full justify-center whitespace-nowrap bg-(--x-elevated) text-(--x-text) hover:bg-(--x-hover)',
   },
   'load-failed': {
     projectCount: 29,
@@ -80,7 +80,7 @@ const STATE_CFG = {
     moEyebrow: '생성 기록 불러오기 실패',
     moHeadingClass: 'text-(length:--x-text-sm) font-bold text-(--x-error)',
     moCtaVariant: 'primary',
-    moCtaClass: 'h-[46.5px] w-full justify-center whitespace-nowrap font-bold',
+    moCtaClass: 'h-(--x-h-46-5) w-full justify-center whitespace-nowrap font-bold',
   },
 }
 
@@ -109,7 +109,7 @@ const tab = ref(STATE_CFG[props.state].tab)
       </div>
 <div class="flex flex-wrap items-center gap-1.5">
       <XButton as="a" :href="cfg.historyHref" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">생성 기록 {{ cfg.historyCount }}</XButton>
-      <span class="h-[25px] w-px shrink-0 bg-(--x-border)"></span>
+      <span class="h-(--x-h-25) w-px shrink-0 bg-(--x-border)"></span>
       <span class="shrink-0 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">에셋</span>
       <XButton as="a" :href="cfg.assetHref" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">전체 {{ cfg.counts.all }}</XButton>
       <XButton as="a" :href="cfg.assetHref" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">인물 {{ cfg.counts.person }}</XButton>
@@ -120,7 +120,7 @@ const tab = ref(STATE_CFG[props.state].tab)
     </div>
     <div v-if="state === 'asset-empty'" class="flex items-center gap-2.5 pt-4">
       <XButton as="a" href="#screen-32" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] w-37.5 shrink-0 justify-start whitespace-nowrap px-3 text-(length:--x-text-sm)">전체</XButton>
-      <XInput aria-label="에셋 검색" value="야경" readonly class="h-[39px] w-40.5 shrink-0 border-(--x-border) bg-(--x-card) text-xs text-(--x-text)" />
+      <XInput aria-label="에셋 검색" value="야경" readonly class="h-(--x-h-39) w-40.5 shrink-0 border-(--x-border) bg-(--x-card) text-xs text-(--x-text)" />
       <XButton as="a" href="#screen-32" variant="outline" class="h-11 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)"><Star :size="15" aria-hidden="true" class="shrink-0" />즐겨찾기만</XButton>
       <span class="ml-auto whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">썸네일</span>
     </div>

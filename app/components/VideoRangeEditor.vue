@@ -344,7 +344,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           :style="{ left: startPct + '%', width: (endPct - startPct) + '%' }"
         />
         <!-- 재생 헤드 -->
-        <div class="pointer-events-none absolute inset-y-0 z-10 w-[2px] bg-white shadow" :style="{ left: `calc(${playPct}% - 1px)` }">
+        <div class="pointer-events-none absolute inset-y-0 z-10 w-(--x-w-2) bg-white shadow" :style="{ left: `calc(${playPct}% - 1px)` }">
           <span class="absolute -left-[5px] top-0 h-3 w-3 rounded-full bg-white shadow" />
         </div>
         <!-- 시작 핸들 -->
@@ -361,7 +361,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           @keydown="onHandleKey('start', $event)"
         >
           <span class="flex h-full w-3.5 items-center justify-center rounded-l-sm bg-(--x-brand) text-black">
-            <span class="block h-5 w-[3px] rounded-sm bg-black/50" />
+            <span class="block h-5 w-(--x-w-3) rounded-sm bg-black/50" />
           </span>
         </div>
         <!-- 끝 핸들 -->
@@ -378,7 +378,7 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           @keydown="onHandleKey('end', $event)"
         >
           <span class="flex h-full w-3.5 items-center justify-center rounded-r-sm bg-(--x-brand) text-black">
-            <span class="block h-5 w-[3px] rounded-sm bg-black/50" />
+            <span class="block h-5 w-(--x-w-3) rounded-sm bg-black/50" />
           </span>
         </div>
       </div>

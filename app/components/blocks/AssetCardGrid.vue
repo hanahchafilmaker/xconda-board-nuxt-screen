@@ -26,7 +26,7 @@ withDefaults(defineProps<{
   nameClass: 'mt-1 text-(length:--x-text-sm) font-medium',
   metaClass: 'mt-1 x-aux',
   actionsClass: 'mt-3 flex flex-row flex-wrap items-center gap-2',
-  actionClass: 'h-[32px] whitespace-nowrap border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)',
+  actionClass: 'h-(--x-h-32) whitespace-nowrap border-(--x-border) bg-transparent px-3 text-(length:--x-text-xs) text-(--x-text)',
   pencilClass: 'ml-0.5 inline shrink-0 align-[-2px] text-(--x-text-3)',
 })
 </script>

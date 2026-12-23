@@ -80,7 +80,7 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
     <div ref="emblaRef" class="mt-3 overflow-hidden" @pointerdown="onDragPointerDown" @click.capture="onDragClickCapture">
       <div class="flex gap-2.5 pb-1">
         <XMenuItem v-for="slide in cutSlides" :key="slide.title" type="button" :aria-label="`${slide.title} 영상 재생`" class="w-37.5 shrink-0 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="playCut(slide)">
-          <img :src="slide.img" :alt="slide.alt" class="block h-[83px] w-full object-cover" draggable="false" loading="lazy" decoding="async">
+          <img :src="slide.img" :alt="slide.alt" class="block h-(--x-h-83) w-full object-cover" draggable="false" loading="lazy" decoding="async">
           <p class="mb-0 mt-1.5 text-(length:--x-text-sm) font-bold">{{ slide.title }}</p>
           <p class="mb-0 mt-0.5 text-xs text-(--x-text-3)">{{ slide.sub }}</p>
         </XMenuItem>
@@ -122,7 +122,7 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
       </div>
       <p :class="device === 'pc' ? 'mt-0 text-(length:--x-text-xs) text-(--x-text-3)' : 'mt-1 text-(length:--x-text-xs) text-(--x-text-3)'">{{ currentSlide.sub }}</p>
       <p class="mt-2 text-(length:--x-text-xs) font-medium">이 컷의 설명</p>
-      <p v-if="device === 'pc'" class="mt-1.5 line-clamp-2 min-h-[42px] text-(length:--x-text-xs) leading-relaxed">{{ currentSlide.desc || currentSlide.sub }}</p>
+      <p v-if="device === 'pc'" class="mt-1.5 line-clamp-2 min-h-(--x-h-42) text-(length:--x-text-xs) leading-relaxed">{{ currentSlide.desc || currentSlide.sub }}</p>
       <p v-else class="mt-2 text-(length:--x-text-xs) leading-relaxed">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
       <XButton v-if="device === 'pc'" variant="outline" class="mt-2.5 h-8 w-auto whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="copyText(currentSlide.desc || currentSlide.sub)">프롬프트 복사</XButton>
       <XButton v-else variant="outline" class="h-8 mt-2.5 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="copyText(promptText)">프롬프트 복사</XButton>

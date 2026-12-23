@@ -519,7 +519,7 @@ watch([tab, scope, currentProject, view], () => {
   <!-- 어느 툴로 보낼지 -->
   <XModal sheet v-if="sendOpen" class="z-40" title="어느 도구에서 쓸까요?" @close="closeSend">
     <template #subtitle>{{ sendTarget ? sendTarget.name : '' }}<span v-if="!sendTarget"><span>{{ sendCount }}</span><span>개 에셋을 레퍼런스로 가져갑니다</span></span></template>
-      <a v-for="tool in tools" :key="tool.id" :href="href(tool.screen)" class="flex min-h-[48px] items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="sendToTool(tool)">
+      <a v-for="tool in tools" :key="tool.id" :href="href(tool.screen)" class="flex min-h-(--x-h-48) items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="sendToTool(tool)">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-(--x-brand)"><component :is="tool.icon" :size="19" /></span>
         <span class="min-w-0 flex-1">
           <span class="block text-(length:--x-text-sm) font-bold text-(--x-text)">{{ tool.label }}</span>
