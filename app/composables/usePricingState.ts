@@ -24,12 +24,11 @@ export function usePricingState(state: string) {
   const selected = ref(plans[1])
   const today = ref<Date | null>(null)
   onMounted(() => { today.value = new Date() })
-  const payAmount = computed(() => (payMode.value === 'org' ? selected.value!.price * 12 : selected.value!.price))
+  const payAmount = computed(() => selected.value!.price) // 개인·조직 모두 월 결제 (결정 104)
   const renewDate = computed(() => {
     if (!today.value) return ''
     const d = new Date(today.value)
-    if (payMode.value === 'org') d.setFullYear(d.getFullYear() + 1)
-    else d.setMonth(d.getMonth() + 1)
+    d.setMonth(d.getMonth() + 1)
     return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`
   })
   const openPay = (p: typeof plans[number], mode?: 'personal' | 'org') => {

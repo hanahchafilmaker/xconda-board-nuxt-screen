@@ -5321,5 +5321,19 @@
   "텍스트 프리뷰를 생성했어요 · ✦ 100 (목업)": "Text preview generated · ✦ 100 (mock)",
   "프로젝트에서": "From project",
   "이미지 제작": "Image production",
-  "영상 제작": "Video production"
+  "영상 제작": "Video production",
+  "조직 구독은 매월 자동결제예요. 연간 요금을 한 번에 내는 결제는 추후 열려요.": "Organization plans are billed monthly. Paying the annual fee at once will open later.",
+  "조직 구독 시작하기": "Start organization plan",
+  "월 결제 · 매월 자동결제": "Monthly billing · Auto-renews monthly",
+  "플랜별 월 요금 / 월": "Monthly fee by plan / month",
+  "조직 구독은 어떻게 결제하나요?": "How is an organization plan billed?",
+  "조직 구독은 매월 자동결제예요. 크레딧은 매달 지급되고 지급일부터 1년 동안 쓸 수 있어요. 연간 요금을 한 번에 내는 결제는 추후 열려요.": "Organization plans are billed monthly. Credits are granted every month and can be used for 1 year from the grant date. Paying the annual fee at once will open later.",
+  "개인 구독은 다음 결제일부터 자동 결제가 멈추고, 일할 환불은 없어요. 조직 구독을 해지하면 해지한 달 말일까지 쓸 수 있고 그 뒤 종료돼요. 결제 후 7일이 지났으면 남은 금액은 환불하지 않아요.": "For personal subscriptions, automatic payments stop from the next billing date, with no prorated refund. If you cancel an organization plan, you can use it until the end of that month, then it ends. After 7 days from payment, the remaining amount is not refunded.",
+  "조직 월간": "Organization monthly",
+  "조직 월간 자동결제": "Organization · billed monthly",
+  "실제 청구 금액: ₩{n} · 부가세 포함 매월 자동결제돼요. 크레딧은 매월 지급되고 지급일부터 1년 동안 쓸 수 있어요. 다음 결제일: {v} 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.": "Amount charged: ₩{n} · VAT included, billed automatically every month. Credits are granted monthly and usable for 1 year from grant. Next billing date: {v} Refunds: within 7 days of payment, unused credits are fully refunded. No fees. Credits allocated to the organization count as used.",
+  "· 부가세 포함 매월 자동결제돼요. 크레딧은 매월 지급되고 지급일부터 1년 동안 쓸 수 있어요. 다음 결제일:": "· VAT included, billed automatically every month. Credits are granted monthly and usable for 1 year from grant. Next billing date:",
+  "월 결제 · 매월 자동결제 · 매월 크레딧 지급. 크레딧은 다음 주기로 넘어가고, 지급일부터 1년 동안 써요.": "Monthly billing · auto-renews monthly · credits granted monthly. Credits carry over and can be used for 1 year from the grant date.",
+  "조직 구독은 매월 자동결제되고 크레딧은 매월 지급됩니다.": "Organization plans are billed monthly, and credits are granted every month.",
+  "신청 후 심사해 안내해요": "We review your application and get back to you"
 }

@@ -1070,7 +1070,7 @@ watch(previewRole, (value) => {
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="min-w-0">
                 <h2 :id="id('apply-title')" class="m-0 x-h2">조직 구독과 Enterprise</h2>
-                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">연간 계약 · 연 1회 일시불 결제 · 매월 크레딧 지급. 크레딧은 다음 주기로 넘어가고, 지급일부터 1년 동안 써요.</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">월 결제 · 매월 자동결제 · 매월 크레딧 지급. 크레딧은 다음 주기로 넘어가고, 지급일부터 1년 동안 써요.</p>
                 <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">Enterprise는 신청 후 심사하며, 멤버 수와 생성 크레딧은 따로 정해져요.</p>
                 <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">개인 지갑과 조직 지갑은 분리돼요. 조직에 할당한 크레딧은 개인 지갑으로 되돌릴 수 없고, 조직이 직접 크레딧 팩을 살 수 없어요(개인 지갑을 거쳐 조직으로 옮겨요). 삭제한 조직·프로젝트는 30일 안에 원래 소유자만 복원할 수 있고, 개인 지갑으로 자동 이관되지 않아요.</p>
               </div>
