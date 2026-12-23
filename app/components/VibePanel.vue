@@ -30,7 +30,18 @@
               <span class="vibe-conn"><i class="vibe-dot" />에이전트 연결됨</span>
             </div>
             <div class="vibe-head-btns">
-              <XButton variant="outline" size="sm" class="vibe-mini" :aria-expanded="listOpen" @click="listOpen = !listOpen">대화 목록</XButton>
+              <div ref="convAnchor" class="vibe-conv-anchor">
+                <XButton variant="outline" size="sm" class="vibe-mini" aria-haspopup="menu" :aria-expanded="listOpen" @click="listOpen = !listOpen">대화 목록</XButton>
+              <!-- 대화 목록: 버튼 아래 떠 있는 목록. 바깥 누르기·Esc로 닫힘 -->
+              <div v-if="listOpen" class="vibe-conv-list" role="menu" aria-label="대화 목록">
+                <XTextButton v-for="c in sortedConversations" :key="c.id" type="button" class="vibe-conv-row" :class="{ active: c.id === activeId }" @click="loadConversation(c.id)">
+                  <span class="vibe-conv-main">
+                    <strong>{{ c.title }}</strong>
+                    <small>{{ convTime(c.updatedAt) }} · {{ c.status }}{{ openTabs.includes(c.id) ? ' · 탭' : '' }}</small>
+                  </span>
+                </XTextButton>
+              </div>
+              </div>
               <XButton variant="outline" size="sm" class="vibe-mini" @click="newConversation">새 대화</XButton>
               <XButton variant="outline" size="sm" class="vibe-mini" :aria-expanded="settingsOpen" @click="settingsOpen = true">설정</XButton>
               <XButton variant="outline" size="icon-sm" class="vibe-mini vibe-mini-icon" aria-label="패널 닫기" @click="$emit('close')"><X :size="15" /></XButton>
@@ -67,17 +78,6 @@
               <XIconButton type="button" class="vibe-tab-close" aria-label="탭 닫기" @click.stop="closeTab(id)"><X :size="12" /></XIconButton>
             </div>
             <XTextButton v-if="openTabs.length < MAX_TABS" type="button" class="vibe-tab-add" aria-label="새 대화 탭" @click="newConversation">+</XTextButton>
-          </div>
-
-          <!-- 대화 목록: 제목 자동 생성·최근 시간·상태. 눌러 열면 탭으로 -->
-          <div v-if="listOpen" class="vibe-conv-list" aria-label="대화 목록">
-            <XTextButton v-for="c in sortedConversations" :key="c.id" type="button" class="vibe-conv-row" :class="{ active: c.id === activeId }" @click="loadConversation(c.id)">
-              <span class="vibe-conv-main">
-                <strong>{{ c.title }}</strong>
-                <small>{{ convTime(c.updatedAt) }} · {{ c.status }}{{ openTabs.includes(c.id) ? ' · 탭' : '' }}</small>
-              </span>
-            </XTextButton>
-            <XTextButton type="button" class="vibe-conv-new" @click="newConversation">+ 새 대화</XTextButton>
           </div>
 
           <div ref="bodyRef" class="vibe-body">
@@ -784,6 +784,22 @@ const activeId = ref(0)
 const MAX_TABS = 3
 const openTabs = ref<number[]>([])
 const listOpen = ref(false)
+const convAnchor = ref<HTMLElement | null>(null)
+// 목록이 열려 있을 때만 바깥 누르기·Esc로 닫는다
+function onDocPointer(e: PointerEvent) {
+  if (convAnchor.value && !convAnchor.value.contains(e.target as Node)) listOpen.value = false
+}
+function onDocKey(e: KeyboardEvent) {
+  if (e.key !== 'Escape') return
+  e.stopImmediatePropagation() // 목록만 닫고 패널은 그대로
+  listOpen.value = false
+}
+watch(listOpen, (v) => {
+  if (typeof document === 'undefined') return
+  if (v) { document.addEventListener('pointerdown', onDocPointer, true); window.addEventListener('keydown', onDocKey, true) }
+  else { document.removeEventListener('pointerdown', onDocPointer, true); window.removeEventListener('keydown', onDocKey, true) }
+})
+onBeforeUnmount(() => { if (typeof document !== 'undefined') { document.removeEventListener('pointerdown', onDocPointer, true); window.removeEventListener('keydown', onDocKey, true) } })
 const settingsOpen = ref(false)
 // 플로팅 버튼 투명도·크기 (기본 투명도 70%·축소 크기, localStorage 유지)
 const fabOpacityPct = ref(70)
@@ -1006,7 +1022,7 @@ onMounted(() => {
 // 모드를 제작으로 고정해 작업 흐름이 끊기지 않게 한다.
 watch([() => props.open, () => props.openNonce], ([next]) => {
   if (!next) return
-  listOpen.value = true // X 버튼 진입: 대화 목록/새 대화부터 (Cha 확정 2026-12-19)
+  listOpen.value = false // 패널은 대화 화면으로 열고, 목록은 버튼으로 연다 (2026-12-23)
   mode.value = 'create' // 사이드 패널은 제작 전용
   scrollToBottom()
 })
