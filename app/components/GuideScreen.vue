@@ -65,7 +65,7 @@ function selectTool(slug: string) {
       <section v-if="tool.steps.length" class="guide-steps" aria-labelledby="guide-steps-title">
         <div class="guide-section-head">
           <h2 id="guide-steps-title">사용 순서</h2>
-          <span class="guide-steps-count">{{ tool.steps.length }} STEPS</span>
+          <span class="guide-steps-count"><span>{{ tool.steps.length }}</span> <span>단계</span></span>
         </div>
         <ol class="guide-step-list">
           <li v-for="(step, index) in tool.steps" :key="step" class="guide-step">
@@ -87,10 +87,9 @@ function selectTool(slug: string) {
       </a>
       <a :href="tool.href[props.device]" class="guide-use">
         <span>{{ tool.useLabel }}</span>
-        <span class="guide-use-tag">STUDIO</span>
+        <span class="guide-use-tag">스튜디오</span>
       </a>
 
-      <p v-if="tool.sourceFile" class="guide-source">원본 파일: {{ tool.sourceFile }} · YouTube</p>
     </main>
   </div>
 </template>
@@ -132,7 +131,6 @@ function selectTool(slug: string) {
 .guide-cta { display:flex; box-sizing:border-box; width:100%; min-height:44px; align-items:center; justify-content:space-between; gap:var(--x-space-16); margin-top:var(--x-space-40); padding:0 var(--x-space-20); border-radius:var(--x-radius-md); background:var(--x-brand); color:var(--x-on-brand); font-size:var(--x-text-base); font-weight:800; text-decoration:none; }
 .guide-use { display:flex; box-sizing:border-box; width:100%; min-height:44px; align-items:center; justify-content:space-between; gap:var(--x-space-16); margin-top:var(--x-space-8); padding:0 var(--x-space-20); border:1px solid var(--x-border-strong); border-radius:var(--x-radius-md); color:var(--x-text); font-size:var(--x-text-base); font-weight:700; text-decoration:none; }
 .guide-use-tag { color:var(--x-text-3); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:var(--x-text-sm); font-weight:700; letter-spacing:.22em; }
-.guide-source { margin:var(--x-space-24) 0 0; color:var(--x-text-dim); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:var(--x-text-sm); }
 .guide button:focus-visible, .guide a:focus-visible { outline:2px solid var(--x-brand); outline-offset:3px; }
 
 /* PC·태블릿: 운영 구조 유지, 본문 칼럼만 넓힘 */
