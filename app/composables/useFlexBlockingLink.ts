@@ -95,7 +95,7 @@ export function validateScenePackage(pkg: ScenePackage, selectedShotSec?: number
   const errors: string[] = []
   const warnings: string[] = []
   if (pkg.missingLengthIds.length)
-    errors.push(`길이가 비어 있는 컷이 있어요. CUT ${pkg.missingLengthIds.join(', ')} 길이를 먼저 정해주세요.`)
+    errors.push(`길이가 비어 있는 컷이 있어요. 컷 ${pkg.missingLengthIds.join(', ')} 길이를 먼저 정해주세요.`)
   if (pkg.totalSec < 4 || pkg.totalSec > 30)
     warnings.push(`장면 패키지 총 길이가 ${pkg.totalSec}초예요. 4~30초 사이를 권장해요.`)
   if (selectedShotSec !== undefined && (selectedShotSec < 4 || selectedShotSec > 30))

@@ -80,7 +80,7 @@ function refreshUsage() {
 }
 
 interface Job { title: string; elapsed: number; progress: number; expected: number }
-const running = ref<Job | null>(connected.value ? { title: 'Auto Angle · 뒷모습 1장', elapsed: 38, progress: 62, expected: 59 } : null)
+const running = ref<Job | null>(connected.value ? { title: '자동 앵글 · 뒷모습 1장', elapsed: 38, progress: 62, expected: 59 } : null)
 const jobNotice = ref('')
 let jobTimer: ReturnType<typeof setInterval> | undefined
 function stopJobTimer() { if (jobTimer) clearInterval(jobTimer); jobTimer = undefined }
@@ -97,17 +97,17 @@ function startJobTimer() {
 if (running.value) startJobTimer()
 function startMockJob() {
   if (running.value) return
-  running.value = { title: 'Auto Angle · 뒷모습 1장', elapsed: 0, progress: 4, expected: 59 }
+  running.value = { title: '자동 앵글 · 뒷모습 1장', elapsed: 0, progress: 4, expected: 59 }
   if (!history.value.some((r) => r.status === 'running')) {
-    history.value.unshift({ id: Date.now(), status: 'running', title: 'Auto Angle · 뒷모습 1장', desc: 'Claude에서 요청한 생성', when: nowLabel().slice(5), credits: '예상 59 cr' })
+    history.value.unshift({ id: Date.now(), status: 'running', title: '자동 앵글 · 뒷모습 1장', desc: 'Claude에서 요청한 생성', when: nowLabel().slice(5), credits: '예상 59 cr' })
   }
   startJobTimer()
 }
 
 interface HistoryRow { id: number; status: 'running' | 'done' | 'cancelled' | 'lookup'; title: string; desc: string; when: string; credits: string }
 const history = ref<HistoryRow[]>([
-  { id: 2, status: 'done', title: 'Auto Angle · 뒷모습 1장', desc: 'Claude에서 요청한 생성', when: '12-04 14:12', credits: '59 cr' },
-  { id: 3, status: 'done', title: 'Auto Angle · 1앵글 2K', desc: 'Claude에서 요청한 생성', when: '12-04 00:28', credits: '59 cr' },
+  { id: 2, status: 'done', title: '자동 앵글 · 뒷모습 1장', desc: 'Claude에서 요청한 생성', when: '12-04 14:12', credits: '59 cr' },
+  { id: 3, status: 'done', title: '자동 앵글 · 1앵글 2K', desc: 'Claude에서 요청한 생성', when: '12-04 00:28', credits: '59 cr' },
   { id: 4, status: 'lookup', title: '크레딧 잔액 확인', desc: '조회만 했어요', when: '12-04 00:20', credits: '0 cr' },
 ])
 const statusLabel = { running: '진행 중', done: '완료', cancelled: '취소됨', lookup: '조회' } as const
@@ -126,8 +126,8 @@ function completeJob() {
   remaining.value = Math.max(0, remaining.value - 59)
   generations.value += 1
   lastUsed.value = nowLabel()
-  jobNotice.value = 'Auto Angle 뒷모습 1장이 완료돼 Library에 저장됐어요. 59 cr이 차감됐어요.'
-  toast.success('생성이 완료돼 Library에 저장됐어요')
+  jobNotice.value = '자동 앵글 뒷모습 1장이 완료돼 라이브러리에 저장됐어요. 59 cr이 차감됐어요.'
+  toast.success('생성이 완료돼 라이브러리에 저장됐어요')
 }
 function cancelJob() {
   if (!running.value) return
@@ -275,7 +275,7 @@ const connectSteps = [
               <p class="usage-big"><strong>{{ used }}</strong><span>cr 소모</span></p>
               <p class="card-desc">{{ refreshedAt }} 기준</p>
               <dl class="meta-list">
-                <div><dt>생성 횟수</dt><dd>{{ generations }}회 · Auto Angle</dd></div>
+                <div><dt>생성 횟수</dt><dd>{{ generations }}회 · 자동 앵글</dd></div>
                 <div>
                   <dt>잔여 크레딧</dt>
                   <dd class="remain"><strong>{{ remaining.toLocaleString() }} cr</strong><a class="mini-link" :href="href(20)">충전하기</a></dd>
@@ -291,7 +291,7 @@ const connectSteps = [
               </div>
               <template v-if="running">
                 <div class="job-row">
-                  <img :src="imgCut2" alt="생성 중인 Auto Angle 뒷모습 이미지 미리보기" class="job-img">
+                  <img :src="imgCut2" alt="생성 중인 자동 앵글 뒷모습 이미지 미리보기" class="job-img">
                   <div class="job-body">
                     <p class="job-title">{{ running.title }}</p>
                     <p class="card-desc">Claude 요청 · {{ running.elapsed }}초 경과 · 예상 {{ running.expected }} cr</p>
@@ -302,7 +302,7 @@ const connectSteps = [
                     ><span :style="{ width: `${running.progress}%` }" /></div>
                   </div>
                 </div>
-                <p class="card-desc job-note">완료되면 Library에 자동 저장돼요 · 출처: MCP</p>
+                <p class="card-desc job-note">완료되면 라이브러리에 자동 저장돼요 · 출처: MCP</p>
                 <div class="card-actions">
                   <XButton variant="outline" class="btn text-(--x-error-soft) hover:border-(--x-error)" @click="cancelJob">
                     <Ban :size="16" aria-hidden="true" /><span>작업 취소</span>
@@ -321,7 +321,7 @@ const connectSteps = [
           <article class="card history-card">
             <div class="card-head">
               <p class="card-eyebrow">작업 내역</p>
-              <a class="text-link" :href="href(18)"><span>Library에서 보기</span><ArrowRight :size="15" aria-hidden="true" /></a>
+              <a class="text-link" :href="href(18)"><span>라이브러리에서 보기</span><ArrowRight :size="15" aria-hidden="true" /></a>
             </div>
             <ul class="history-list">
               <li v-for="row in history" :key="row.id">
@@ -331,8 +331,8 @@ const connectSteps = [
                 <span class="history-main"><strong>{{ row.title }}</strong><span>{{ row.desc }}</span></span>
                 <span class="history-when">{{ row.when }}</span>
                 <span class="history-credits">{{ row.credits }}</span>
-                <a v-if="row.status === 'done'" class="mini-link history-link" :href="href(18)" :aria-label="`${row.title} Library에서 보기`">
-                  <span>Library</span><ExternalLink :size="13" aria-hidden="true" />
+                <a v-if="row.status === 'done'" class="mini-link history-link" :href="href(18)" :aria-label="`${row.title} 라이브러리에서 보기`">
+                  <span>라이브러리</span><ExternalLink :size="13" aria-hidden="true" />
                 </a>
                 <span v-else class="history-link" aria-hidden="true" />
               </li>
