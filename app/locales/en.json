@@ -5386,5 +5386,6 @@
   "Seedance 2.5에 최적화된 AI 스토리보드 툴이에요. 시나리오를 컷으로 나누고, 컷마다 그림·대사·효과음을 다듬어요.": "An AI storyboard tool optimized for Seedance 2.5. Split your scenario into cuts and refine the image, dialogue, and sound effects for each cut.",
   "조직 결제는 조직 소유자만 할 수 있어요. 관리자는 결제 상태만 볼 수 있어요.": "Only the organization owner can pay. Admins can only view the billing status.",
   "신청은 결제 없이 할 수 있어요.": "You can apply without paying.",
-  "자리를 늘리려면 소유자가 요금제에서 플랜을 올려요.": "To add seats, the owner upgrades the plan on the Pricing page."
+  "자리를 늘리려면 소유자가 요금제에서 플랜을 올려요.": "To add seats, the owner upgrades the plan on the Pricing page.",
+  "로그인했어요. 만들던 화면으로 돌아가요": "Logged in. Taking you back to where you were"
 }

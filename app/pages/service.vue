@@ -1333,6 +1333,14 @@ function flowAction(el: HTMLElement): boolean {
     setGuest(false)
     goTo(back); return true
   }
+  // 로그인: 기존 계정은 고른 화면으로, 없으면 로그인 후 홈 = 이미지 생성(개발시트 연결명세 3, 2026-12-20 결정)
+  if (labelIs(label, '이미 계정이 있어요')) {
+    toast.success(t('로그인했어요. 만들던 화면으로 돌아가요'))
+    let back = S.imgGen
+    try { const r = Number(sessionStorage.getItem(GUEST_RETURN_KEY)); if (r > 2) back = r; sessionStorage.removeItem(GUEST_RETURN_KEY) } catch { /* noop */ }
+    setGuest(false)
+    goTo(back); return true
+  }
   // 둘러보기 중 생성(크레딧 필요) → 가입 창. 가입 후 이 화면으로 돌아온다.
   if (isGuest() && screenN.value > 2 && !inChrome && /^(생성하기|생성 ·|생성$|영상 만들기|이미지 만들기)/.test(label)) {
     openShellDialog({
@@ -2008,7 +2016,7 @@ function shellAction(a: HTMLAnchorElement, btn: HTMLElement): boolean {
     })
   }
   // 로그인/계정: 입력칸으로 포커스
-  if (labelIs(label, '로그인', '이미 계정이 있어요')) {
+  if (labelIs(label, '로그인')) {
     return done(() => {
       const input = screen?.querySelector('input') as HTMLInputElement | null
       input?.focus()
