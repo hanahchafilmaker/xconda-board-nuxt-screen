@@ -23,7 +23,7 @@ const pcTools = [
     "description": "같은 인물·공간으로 컷마다 스토리보드",
     "href": "#screen-41",
     "titleClass": "text-(length:--x-text-sm) leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[133.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-133-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Blocking Board",
@@ -31,7 +31,7 @@ const pcTools = [
     "category": "스튜디오",
     "description": "프롬프트로 3D 동선·카메라, Seedance로 바로",
     "titleClass": "text-sm leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[133.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-133-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Turn",
@@ -40,7 +40,7 @@ const pcTools = [
     "description": "사진 1장으로 360° 가상 세트",
     "href": "#screen-09",
     "titleClass": "text-sm leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[133.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-133-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "이미지 생성",
@@ -49,7 +49,7 @@ const pcTools = [
     "description": "Seedream 5.5 · GPT Image 2 · Nano Banana 등",
     "href": "#screen-10",
     "titleClass": "text-xs leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[133.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-133-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Director's Cut",
@@ -58,7 +58,7 @@ const pcTools = [
     "description": "그림체 + 대본 → 9컷 스토리보드",
     "href": "#screen-16",
     "titleClass": "text-xs leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[133.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-133-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Art Director Pro",
@@ -66,7 +66,7 @@ const pcTools = [
     "category": "이미지",
     "description": "이미지 1장에서 키프레임 6장",
     "titleClass": "text-xs leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "SceneSnap",
@@ -75,7 +75,7 @@ const pcTools = [
     "description": "모든 컷에서 같은 인물",
     "href": "#screen-10",
     "titleClass": "text-sm leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "YouTube Ref",
@@ -84,7 +84,7 @@ const pcTools = [
     "description": "유튜브 영상의 느낌으로 스토리보드",
     "href": "#screen-10",
     "titleClass": "text-sm leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Director's Sequence",
@@ -93,7 +93,7 @@ const pcTools = [
     "description": "키프레임 + 줄거리 → 8장면",
     "href": "#screen-10",
     "titleClass": "text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Face Swap",
@@ -102,7 +102,7 @@ const pcTools = [
     "description": "원래 얼굴을 다른 얼굴로 정확히",
     "href": "#screen-11",
     "titleClass": "text-sm leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Expression Transformer",
@@ -111,7 +111,7 @@ const pcTools = [
     "description": "표정·시점·크기를 바꿔요",
     "href": "#screen-11",
     "titleClass": "text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "ClothSwap",
@@ -120,7 +120,7 @@ const pcTools = [
     "description": "옷 부분을 칠하면 참고 옷으로",
     "href": "#screen-11",
     "titleClass": "text-sm leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "이미지 업스케일",
@@ -129,7 +129,7 @@ const pcTools = [
     "description": "저화질 사진 → 4K (Topaz)",
     "href": "#screen-11",
     "titleClass": "text-xs leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "배경 지우기",
@@ -137,7 +137,7 @@ const pcTools = [
     "category": "이미지",
     "href": "#screen-11",
     "titleClass": "text-xs leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[97.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-97-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "CineGrade · AI 색보정",
@@ -145,7 +145,7 @@ const pcTools = [
     "category": "이미지",
     "description": "영화 장면의 색을 AI가 그대로",
     "titleClass": "text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Cinematic Image Blender",
@@ -153,7 +153,7 @@ const pcTools = [
     "category": "이미지",
     "description": "인물 + 배경 합치기",
     "titleClass": "text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Auto Angle Generator",
@@ -162,7 +162,7 @@ const pcTools = [
     "description": "이미지 1장에서 최대 34각도",
     "href": "#screen-11",
     "titleClass": "text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "SpinAngle",
@@ -171,7 +171,7 @@ const pcTools = [
     "description": "원 위에서 카메라 자리 고르기",
     "href": "#screen-11",
     "titleClass": "text-sm leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[118.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-118-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Arrow View",
@@ -180,7 +180,7 @@ const pcTools = [
     "description": "화살표를 그리면 그 시점으로",
     "href": "#screen-11",
     "titleClass": "text-sm leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[97.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-97-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "영상 생성",
@@ -189,7 +189,7 @@ const pcTools = [
     "description": "Seedance 2.5 · Kling 4.0 · Veo 3.1 등",
     "href": "#screen-13",
     "titleClass": "text-xs leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[133.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-133-5) w-(--x-w-176-66) shrink-0"
   },
   {
     "tool": "Lip Sync",
@@ -198,7 +198,7 @@ const pcTools = [
     "description": "어떤 목소리에도 입 모양 맞추기",
     "href": "#screen-16",
     "titleClass": "text-(length:--x-text-sm) leading-relaxed font-semibold",
-    "cardClass": "gap-1 p-1 h-[97.5px] w-[176.66px] shrink-0"
+    "cardClass": "gap-1 p-1 h-(--x-h-97-5) w-(--x-w-176-66) shrink-0"
   }
 ]
 
@@ -237,14 +237,14 @@ const filter = ref('all')
   <div class="min-w-0 flex-1 overflow-y-auto px-14 pt-6 pb-4">
     <div class="flex w-280 flex-col gap-0">
       <p class="shrink-0 text-(length:--x-text-sm) leading-[20px]">전체 도구</p>
-      <div class="flex h-[67px] shrink-0 items-center justify-between">
+      <div class="flex h-(--x-h-67) shrink-0 items-center justify-between">
         <div class="flex shrink-0 flex-col justify-center">
           <h2 class="text-(length:--x-text-2xl) font-semibold leading-[36px]">전체 도구</h2>
           <p class="mt-1 text-sm leading-[21px]">22개 · 하고 싶은 일로 찾으세요</p>
         </div>
-        <BlocksSearchFilterBar search-placeholder="예: 얼굴, 4K, 각도, 립싱크" search-class="h-[45px] w-80 shrink-0 border-(--x-border) bg-white/[0.03] text-(length:--x-text-xs) text-(--x-text) placeholder:text-(--x-text-3)" />
+        <BlocksSearchFilterBar search-placeholder="예: 얼굴, 4K, 각도, 립싱크" search-class="h-(--x-h-45) w-80 shrink-0 border-(--x-border) bg-white/[0.03] text-(length:--x-text-xs) text-(--x-text) placeholder:text-(--x-text-3)" />
       </div>
-      <BlocksSearchFilterBar v-model="toolFilter" :options="toolFilterOptions" filter-class="flex h-[46px] shrink-0 items-center gap-2" button-variant="outline" button-class="h-9 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-xs) text-(--x-text)" active-class="toggle-active" />
+      <BlocksSearchFilterBar v-model="toolFilter" :options="toolFilterOptions" filter-class="flex h-(--x-h-46) shrink-0 items-center gap-2" button-variant="outline" button-class="h-9 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-xs) text-(--x-text)" active-class="toggle-active" />
       <BlocksThumbnailCardGrid :items="pcTools" variant="thumb" grid-class="mt-3 grid w-280 shrink-0 grid-cols-6 gap-3" />
     </div>
   </div>

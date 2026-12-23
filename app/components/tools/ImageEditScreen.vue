@@ -41,7 +41,7 @@ const pcAiTools = computed(() => [
   <div class="flex" style="height:830px">
   <XButton variant="outline" v-show="sidebarCollapsed" @click="sidebarCollapsed = false" aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch text-(length:--x-text-sm) px-0" title="메뉴 펼치기">»</XButton>
   <div class="flex min-h-0 flex-1 gap-1 px-6 pt-6 pb-4">
-    <div class="service-ref-zone flex w-[520px] shrink-0 flex-col gap-2 overflow-y-auto pr-1">
+    <div class="service-ref-zone flex w-(--x-w-520) shrink-0 flex-col gap-2 overflow-y-auto pr-1">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton as="a" href="#screen-24" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
       </div>
@@ -84,8 +84,8 @@ const pcAiTools = computed(() => [
       <ResultShareBar />
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
     </div>
-    <div class="w-[10px] shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
-    <div class="flex w-[638px] shrink-0 flex-col gap-3 overflow-y-auto pr-1">
+    <div class="w-(--x-w-10) shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
+    <div class="flex w-(--x-w-638) shrink-0 flex-col gap-3 overflow-y-auto pr-1">
       <img src="~/assets/img/1208/dc2a47acb66531c78e3400c39895132d33ea5a39.webp" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:360px" loading="lazy" decoding="async">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>

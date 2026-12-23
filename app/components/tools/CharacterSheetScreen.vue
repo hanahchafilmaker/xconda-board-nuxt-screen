@@ -51,7 +51,7 @@ function confirmPick() {
         <h1 class="x-h1">캐릭터 시트</h1>
         <span class="rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-black">차기</span>
         </div>
-        <p class="x-subtitle max-w-[885px]">회색 배경에 정면 전신 · 후면 전신 · 얼굴 클로즈업 3패널로 만들어요. 항상 이 템플릿 형태예요.</p>
+        <p class="x-subtitle max-w-(--x-w-885)">회색 배경에 정면 전신 · 후면 전신 · 얼굴 클로즈업 3패널로 만들어요. 항상 이 템플릿 형태예요.</p>
       </div>
       <div class="flex flex-col gap-4 lg:flex-row">
       <XCard class="gap-0 py-0 w-full shrink-0 lg:w-75">
@@ -81,7 +81,7 @@ function confirmPick() {
         </CardContent>
       </XCard>
       <div class="min-w-0 flex-1 pt-4">
-      <p class="text-(length:--x-text-xs) text-(--x-text-3)">시트 미리보기 · 템플릿</p><XCharacterSheet class="mt-2 max-w-[560px]" />
+      <p class="text-(length:--x-text-xs) text-(--x-text-3)">시트 미리보기 · 템플릿</p><XCharacterSheet class="mt-2 max-w-(--x-w-560)" />
       <h2 class="mt-4 text-(length:--x-text-sm) font-semibold">만든 시트 · {{ sheets.length }}장</h2>
       <div class="mt-2 grid grid-cols-2 gap-2 pb-4 xl:grid-cols-4" data-made-sheets>
         <XCard v-for="sh in sheets" :key="sh.id" class="w-full min-w-0 gap-0 overflow-hidden py-0" data-sheet-card>

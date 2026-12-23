@@ -278,11 +278,11 @@ function shareMyAsset() {
   background:
     linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
-    linear-gradient(135deg, #2a2d33, #17191d);
+    linear-gradient(135deg, var(--x-thumb-from), var(--x-thumb-to));
   background-size: 36px 36px, 36px 36px, cover;
 }
-.community-asset-thumb[data-cat="캐릭터"] { background-color: #23201a; }
-.community-asset-thumb[data-cat="배경"] { background-color: #182028; }
-.community-asset-thumb[data-cat="소품"] { background-color: #201a24; }
+.community-asset-thumb[data-cat="캐릭터"] { background-color: var(--x-thumb-character); }
+.community-asset-thumb[data-cat="배경"] { background-color: var(--x-thumb-background); }
+.community-asset-thumb[data-cat="소품"] { background-color: var(--x-thumb-prop); }
 .community-asset-thumb--large { font-size: var(--x-text-base); }
 </style>

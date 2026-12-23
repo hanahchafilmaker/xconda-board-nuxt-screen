@@ -128,19 +128,19 @@ const { onDragPointerDown: moOnDragPointerDown, onDragClickCapture: moOnDragClic
     <CardContent class="space-y-1 p-2">
       <div>
         <p class="pt-2 pb-1 text-(length:--x-text-xs) text-(--x-text-3)">시작</p>
-        <a href="#screen-06" class="contents"><div class="flex min-h-[48px] flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><p class="text-(length:--x-text-xs) font-bold">어떻게 시작할까요?</p><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">대본·동선·공간 중 어디서 시작할지 골라요</p></div></a>
+        <a href="#screen-06" class="contents"><div class="flex min-h-(--x-h-48) flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><p class="text-(length:--x-text-xs) font-bold">어떻게 시작할까요?</p><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">대본·동선·공간 중 어디서 시작할지 골라요</p></div></a>
       </div>
       <div class="flex gap-1">
         <div class="flex flex-1 flex-col gap-0.5">
           <p class="pt-2 pb-1 text-(length:--x-text-xs) text-(--x-text-3)">인물·공간 준비</p>
-          <a href="#screen-07" class="contents"><div class="flex min-h-[48px] flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><p class="text-(length:--x-text-xs) font-bold">캐릭터 시트</p><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">얼굴·의상·소품 → 시트 · 차기</p></div></a>
-          <a href="#screen-08" class="contents"><div class="flex min-h-[48px] flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><p class="text-(length:--x-text-xs) font-bold">배경 시트</p><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">위에서 본 배치 → 시트 · 차기</p></div></a>
-          <a href="#screen-09" class="contents"><div class="flex min-h-[48px] flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><div class="flex items-center gap-2"><p class="text-(length:--x-text-sm) font-bold">턴</p><span class="rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-black">신규</span></div><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">360° 공간 → 에셋</p></div></a>
+          <a href="#screen-07" class="contents"><div class="flex min-h-(--x-h-48) flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><p class="text-(length:--x-text-xs) font-bold">캐릭터 시트</p><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">얼굴·의상·소품 → 시트 · 차기</p></div></a>
+          <a href="#screen-08" class="contents"><div class="flex min-h-(--x-h-48) flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><p class="text-(length:--x-text-xs) font-bold">배경 시트</p><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">위에서 본 배치 → 시트 · 차기</p></div></a>
+          <a href="#screen-09" class="contents"><div class="flex min-h-(--x-h-48) flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><div class="flex items-center gap-2"><p class="text-(length:--x-text-sm) font-bold">턴</p><span class="rounded-sm bg-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-black">신규</span></div><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">360° 공간 → 에셋</p></div></a>
         </div>
         <div class="flex flex-1 flex-col gap-0.5">
           <p class="pt-2 pb-1 text-(length:--x-text-xs) text-(--x-text-3)">연출 — 둘 중 하나를 골라요</p>
-          <a href="#screen-41" class="contents"><div class="flex min-h-[48px] flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><p class="text-(length:--x-text-sm) font-bold">플렉스보드</p><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">대본 → 컷 → 영상</p></div></a>
-          <a href="#screen-42" class="contents"><div class="flex min-h-[48px] flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><p class="text-(length:--x-text-sm) font-bold">블로킹보드</p><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">동선·카메라 → 영상</p></div></a>
+          <a href="#screen-41" class="contents"><div class="flex min-h-(--x-h-48) flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><p class="text-(length:--x-text-sm) font-bold">플렉스보드</p><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">대본 → 컷 → 영상</p></div></a>
+          <a href="#screen-42" class="contents"><div class="flex min-h-(--x-h-48) flex-col justify-center rounded-lg px-2 py-2 hover:bg-(--x-chip)"><p class="text-(length:--x-text-sm) font-bold">블로킹보드</p><p class="mt-0 text-(length:--x-text-xs) italic text-(--x-text-3)">동선·카메라 → 영상</p></div></a>
         </div>
       </div>
     </CardContent>

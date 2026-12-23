@@ -378,7 +378,7 @@ watch(previewRole, (value) => {
         ? 'position:relative;width:768px;height:1024px;overflow:hidden;background:var(--x-bg);color:var(--x-text)'
         : 'background:var(--x-bg);color:var(--x-text);max-width:390px;margin:0 auto 32px;border:1px solid var(--x-border);border-radius:var(--x-radius-md);overflow:hidden'"
   >
-    <div class="flex h-full flex-col" :class="isMo ? 'mx-auto h-211 w-[390px] max-w-full' : ''">
+    <div class="flex h-full flex-col" :class="isMo ? 'mx-auto h-211 w-(--x-w-390) max-w-full' : ''">
       <!-- 상단 바 -->
 
       <!-- 본문 (내부 스크롤) -->

@@ -52,7 +52,7 @@ function onClick(e) {
 .x-ref-slot:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--x-brand); }
 .x-ref-slot--filled { border-style: solid; border-color: var(--x-border); padding: 0; }
 .x-ref-slot-img, .x-ref-slot-demo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.x-ref-slot-demo { background: linear-gradient(135deg, #2b3a4a 0%, #4a5d3a 55%, #8a6d3b 100%); }
+.x-ref-slot-demo { background: linear-gradient(135deg, var(--x-demo-1) 0%, var(--x-demo-2) 55%, var(--x-demo-3) 100%); }
 .x-ref-slot-plus { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--x-radius-pill); border: 1.5px dashed currentColor; font-size: var(--x-text-xl); line-height: 1; }
 .x-ref-slot-hint { font-size: var(--x-text-xs); font-weight: 700; }
 .x-ref-slot-label {

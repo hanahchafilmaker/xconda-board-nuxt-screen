@@ -65,7 +65,7 @@ const pcHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
           <div class="flex items-center gap-3">
             <p class="text-(length:--x-text-sm) font-medium">Division 0</p>
             <div class="flex-1" />
-            <XButton variant="outline" class="h-10 w-[111px] justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcPlayingCut = pcHeroCut"><span class="text-(length:--x-text-xl) leading-none"><Play :size="22" /></span>예시 보기</XButton>
+            <XButton variant="outline" class="h-10 w-(--x-w-111) justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcPlayingCut = pcHeroCut"><span class="text-(length:--x-text-xl) leading-none"><Play :size="22" /></span>예시 보기</XButton>
           </div>
           <p class="mt-0 text-(length:--x-text-xs) text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
           <p class="mt-3 text-(length:--x-text-xs) font-medium">이 컷의 설명</p>

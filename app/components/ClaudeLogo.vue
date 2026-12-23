@@ -5,7 +5,7 @@ withDefaults(defineProps<{ size?: number }>(), { size: 20 })
 
 <template>
   <svg class="claude-logo" :width="size" :height="size" viewBox="0 0 24 24" role="img" aria-label="Claude">
-    <g fill="#D97757">
+    <g style="fill: var(--x-claude)">
     <path d="M12 12 L10.9 1 Q12 0 13.1 1 Z" transform="rotate(0 12 12)"/>
     <path d="M12 12 L10.9 2.5 Q12 1.5 13.1 2.5 Z" transform="rotate(30 12 12)"/>
     <path d="M12 12 L10.9 0.5 Q12 -0.5 13.1 0.5 Z" transform="rotate(60 12 12)"/>
