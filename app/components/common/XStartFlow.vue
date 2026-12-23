@@ -80,7 +80,7 @@ const current = computed(() => steps[step.value - 1])
 .x-start-step.is-now { border-color: var(--x-brand); color: var(--x-text); background: color-mix(in srgb, var(--x-brand) 10%, transparent); }
 .x-start-step.is-done { color: var(--x-text-2); }
 .x-start-num { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: var(--x-radius-pill); background: var(--x-chip, rgba(255,255,255,.08)); font-size: var(--x-text-sm); font-weight: 800; }
-.is-now .x-start-num, .is-done .x-start-num { background: var(--x-brand); color: #000; }
+.is-now .x-start-num, .is-done .x-start-num { background: var(--x-brand); color: var(--x-on-brand); }
 .x-start-label { font-size: var(--x-text-sm); font-weight: 700; white-space: nowrap; }
 .x-start-arrow { color: var(--x-text-3); }
 .x-start-title { font-size: var(--x-text-lg); font-weight: 800; color: var(--x-text); }
@@ -97,7 +97,7 @@ const current = computed(() => steps[step.value - 1])
 .x-start-total strong { color: var(--x-brand); font-size: var(--x-text-base); }
 .x-start-ellipsis { max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .x-start-actions { display: flex; align-items: center; gap: 10px; margin-top: var(--x-space-16); }
-.x-start-next { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--x-space-20); border: 0; border-radius: var(--x-radius-lg); background: var(--x-brand); color: #000; font-size: var(--x-text-sm); font-weight: 800; cursor: pointer; text-decoration: none; }
+.x-start-next { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--x-space-20); border: 0; border-radius: var(--x-radius-lg); background: var(--x-brand); color: var(--x-on-brand); font-size: var(--x-text-sm); font-weight: 800; cursor: pointer; text-decoration: none; }
 .x-start-next:hover { filter: brightness(1.06); }
 .x-start-back { min-height: 44px; padding: 0 14px; border-radius: var(--x-radius-lg); border: 1px solid var(--x-border); background: transparent; color: var(--x-text-2); font-size: var(--x-text-sm); font-weight: 700; cursor: pointer; }
 </style>

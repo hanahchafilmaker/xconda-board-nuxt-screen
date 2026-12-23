@@ -95,9 +95,6 @@ function shareMyAsset() {
   toast.success('내 에셋을 커뮤니티에 공유했어요 (목업)')
 }
 
-const chip = 'flex h-9 items-center gap-2 whitespace-nowrap rounded-md border px-2.5 text-(length:--x-text-xs) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)'
-const chipOn = 'border-(--x-brand) bg-(--x-brand)/15 font-bold text-(--x-brand)'
-const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:text-(--x-text)'
 </script>
 
 <template>
@@ -132,18 +129,16 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
 
         <div v-else class="mt-3">
           <div class="flex flex-wrap gap-2" aria-label="에셋 분류">
-            <button v-for="c in ['전체', '캐릭터', '배경', '소품']" :key="c" type="button" :aria-pressed="assetCat === c"
-              :class="[chip, assetCat === c ? chipOn : chipOff]" @click="assetCat = c">{{ c }}</button>
+            <XChip as="button" type="button" v-for="c in ['전체', '캐릭터', '배경', '소품']" :key="c" :aria-pressed="assetCat === c" :selected="assetCat === c" class="gap-2 text-(length:--x-text-xs)" @click="assetCat = c">{{ c }}</XChip>
             <span class="flex-1" />
-            <button type="button" :class="[chip, chipOff]" @click="shareOpen = !shareOpen"><Plus :size="13" aria-hidden="true" />내 에셋 공유하기</button>
+            <XButton variant="outline" size="sm" class="gap-2 text-(length:--x-text-xs)" @click="shareOpen = !shareOpen"><Plus :size="13" aria-hidden="true" />내 에셋 공유하기</XButton>
           </div>
 
           <div v-if="shareOpen" class="mt-3 rounded-xl border border-(--x-border) bg-(--x-card) p-3">
             <label class="text-(length:--x-text-xs) font-bold" for="my-asset-name">내 에셋 이름</label>
             <div class="mt-1.5 flex flex-wrap gap-2">
               <XInput id="my-asset-name" v-model="myAssetName" placeholder="예: 우리 주인공 시트" class="min-w-45 flex-1" />
-              <button v-for="c in ['캐릭터', '배경', '소품']" :key="c" type="button" :aria-pressed="myAssetCat === c"
-                :class="[chip, myAssetCat === c ? chipOn : chipOff]" @click="myAssetCat = c">{{ c }}</button>
+              <XChip as="button" type="button" v-for="c in ['캐릭터', '배경', '소품']" :key="c" :aria-pressed="myAssetCat === c" :selected="myAssetCat === c" class="gap-2 text-(length:--x-text-xs)" @click="myAssetCat = c">{{ c }}</XChip>
               <XButton class="flex h-9 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="shareMyAsset"><Share2 :size="13" aria-hidden="true" />공유하기</XButton>
             </div>
             <p class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-text-3)">가격·판매 정책은 확정 전이라 무료로만 공유돼요. (확인 필요)</p>
@@ -173,7 +168,7 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
                   <XButton class="flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm)" @click="importAsset(a)">
                     <FolderOpen :size="13" aria-hidden="true" />프로젝트로 가져오기
                   </XButton>
-                  <button type="button" :class="[chip, chipOff]" @click="openAsset(a)">자세히</button>
+                  <XButton variant="outline" size="sm" class="gap-2 text-(length:--x-text-xs)" @click="openAsset(a)">자세히</XButton>
                 </div>
               </div>
             </div>
@@ -191,11 +186,11 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
 
         <p class="mt-4 text-(length:--x-text-xs) font-bold text-(--x-text-3)">2 · 레퍼런스 넣기</p>
         <div class="mt-1.5 flex flex-wrap gap-2">
-          <button type="button" :class="[chip, chipOff]" @click="fileInput?.click()"><Upload :size="13" aria-hidden="true" />파일 올리기</button>
+          <XButton variant="outline" size="sm" class="gap-2 text-(length:--x-text-xs)" @click="fileInput?.click()"><Upload :size="13" aria-hidden="true" />파일 올리기</XButton>
           <input ref="fileInput" type="file" accept="image/*" class="hidden" aria-label="레퍼런스 파일 올리기" @change="onFile">
-          <button type="button" :class="[chip, reference === '라이브러리에서 고름' ? chipOn : chipOff]" @click="setRef('라이브러리에서 고름')"><FolderOpen :size="13" aria-hidden="true" />라이브러리</button>
-          <button type="button" :class="[chip, reference === '인물 시트' ? chipOn : chipOff]" @click="setRef('인물 시트')"><User :size="13" aria-hidden="true" />인물 시트</button>
-          <button type="button" :class="[chip, reference === '공간 시트' ? chipOn : chipOff]" @click="setRef('공간 시트')"><Home :size="13" aria-hidden="true" />공간 시트</button>
+          <XChip as="button" type="button" :selected="reference === '라이브러리에서 고름'" class="gap-2 text-(length:--x-text-xs)" @click="setRef('라이브러리에서 고름')"><FolderOpen :size="13" aria-hidden="true" />라이브러리</XChip>
+          <XChip as="button" type="button" :selected="reference === '인물 시트'" class="gap-2 text-(length:--x-text-xs)" @click="setRef('인물 시트')"><User :size="13" aria-hidden="true" />인물 시트</XChip>
+          <XChip as="button" type="button" :selected="reference === '공간 시트'" class="gap-2 text-(length:--x-text-xs)" @click="setRef('공간 시트')"><Home :size="13" aria-hidden="true" />공간 시트</XChip>
         </div>
         <p id="meme-make-reason" class="mb-0 mt-1.5 text-(length:--x-text-xs)" :class="reference ? 'text-(--x-brand)' : 'text-(--x-text-3)'">
           {{ reference ? '@Image1 · 역할 ' + selected.refRole + ' — ' + reference : '레퍼런스를 넣어야 만들 수 있어요. 추천: ' + selected.refHint }}
@@ -247,16 +242,15 @@ const chipOff = 'border-(--x-border) bg-white/[0.03] text-(--x-text-3) hover:tex
           <template v-else>@Image1 · 역할 {{ detail.item.cat }} — 이 에셋이 레퍼런스로 들어가요</template>
         </p>
         <div v-if="detail.kind === 'meme'" class="mt-2 flex flex-wrap gap-2">
-          <button v-for="r in ['인물 시트', '공간 시트', '라이브러리에서 고름']" :key="r" type="button"
-            :class="[chip, reference === r ? chipOn : chipOff]" @click="setRef(r)">{{ r }}</button>
+          <XChip as="button" type="button" v-for="r in ['인물 시트', '공간 시트', '라이브러리에서 고름']" :key="r" :selected="reference === r" class="gap-2 text-(length:--x-text-xs)" @click="setRef(r)">{{ r }}</XChip>
         </div>
 
         <div v-if="detail.kind === 'asset'" class="mt-3 flex flex-wrap gap-2">
-          <button type="button" :class="[chip, chipOff]" @click="importAsset(detail.item)"><FolderOpen :size="13" aria-hidden="true" />프로젝트로 가져오기</button>
-          <button type="button" :class="[chip, reference === '에셋 · ' + detail.item.name ? chipOn : chipOff]" @click="assetAsRef(detail.item)">레퍼런스로 넣기</button>
-          <a :href="blockingHref" :class="[chip, chipOff]" @click="detail = null"><Box :size="13" aria-hidden="true" />블로킹보드에 배치</a>
-          <button type="button" :class="[chip, chipOff]" @click="exportBlenderJson(detail.item)"><Download :size="13" aria-hidden="true" />블렌더 JSON 내보내기</button>
-          <button type="button" :class="[chip, chipOff]" @click="blenderInput?.click()"><RotateCcw :size="13" aria-hidden="true" />다시 가져오기</button>
+          <XButton variant="outline" size="sm" class="gap-2 text-(length:--x-text-xs)" @click="importAsset(detail.item)"><FolderOpen :size="13" aria-hidden="true" />프로젝트로 가져오기</XButton>
+          <XChip as="button" type="button" :selected="reference === '에셋 · ' + detail.item.name" class="gap-2 text-(length:--x-text-xs)" @click="assetAsRef(detail.item)">레퍼런스로 넣기</XChip>
+          <XButton as="a" variant="outline" size="sm" :href="blockingHref" class="gap-2 text-(length:--x-text-xs)" @click="detail = null"><Box :size="13" aria-hidden="true" />블로킹보드에 배치</XButton>
+          <XButton variant="outline" size="sm" class="gap-2 text-(length:--x-text-xs)" @click="exportBlenderJson(detail.item)"><Download :size="13" aria-hidden="true" />블렌더 JSON 내보내기</XButton>
+          <XButton variant="outline" size="sm" class="gap-2 text-(length:--x-text-xs)" @click="blenderInput?.click()"><RotateCcw :size="13" aria-hidden="true" />다시 가져오기</XButton>
           <input ref="blenderInput" type="file" accept=".json,application/json" class="hidden" aria-label="블렌더 수정본 JSON 다시 가져오기" @change="importBlenderJson">
         </div>
 

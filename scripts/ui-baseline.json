@@ -22,7 +22,7 @@
     "button": 8
   },
   "app/components/blocking/BbStage.vue": {
-    "button": 24
+    "button": 23
   },
   "app/components/blocking/BbTimeline.vue": {
     "button": 12
@@ -43,13 +43,13 @@
   },
   "app/components/CommunityMeme.vue": {
     "hex": 5,
-    "button": 16
+    "button": 3
   },
   "app/components/EditCommandBar.vue": {
     "button": 1
   },
   "app/components/FlexBoardScreen.vue": {
-    "button": 8
+    "button": 7
   },
   "app/components/FlexCutCard.vue": {
     "button": 9
@@ -79,7 +79,7 @@
     "button": 1
   },
   "app/components/McpManageScreen.vue": {
-    "button": 8
+    "button": 2
   },
   "app/components/McpRequestAnim.vue": {
     "hex": 27,
@@ -163,7 +163,7 @@
   },
   "app/components/WorkspaceScreen.vue": {
     "px": 1,
-    "button": 3
+    "button": 2
   },
   "app/pages/1208.vue": {
     "button": 3

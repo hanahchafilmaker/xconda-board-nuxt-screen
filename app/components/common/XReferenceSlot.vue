@@ -57,16 +57,16 @@ function onClick(e) {
 .x-ref-slot-hint { font-size: var(--x-text-xs); font-weight: 700; }
 .x-ref-slot-label {
   position: absolute; left: 6px; bottom: 6px; padding: 1px 6px; border-radius: var(--x-radius-sm);
-  background: rgba(0,0,0,.72); color: #fff; font-size: var(--x-text-xs); font-weight: 800; letter-spacing: .01em;
+  background: rgba(0,0,0,.72); color: var(--x-white); font-size: var(--x-text-xs); font-weight: 800; letter-spacing: .01em;
 }
 .x-ref-slot:not(.x-ref-slot--filled) .x-ref-slot-label { position: static; background: var(--x-chip, rgba(255,255,255,.08)); color: var(--x-text-2); }
 .x-ref-slot-name {
   position: absolute; right: 6px; bottom: 6px; max-width: 55%; padding: 1px 6px; border-radius: var(--x-radius-sm);
-  background: rgba(0,0,0,.72); color: #fff; font-size: var(--x-text-xs); font-weight: 600;
+  background: rgba(0,0,0,.72); color: var(--x-white); font-size: var(--x-text-xs); font-weight: 600;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .x-ref-slot-check {
   position: absolute; right: 6px; top: 6px; display: flex; align-items: center; justify-content: center;
-  width: 20px; height: 20px; border-radius: var(--x-radius-pill); background: var(--x-brand); color: #000;
+  width: 20px; height: 20px; border-radius: var(--x-radius-pill); background: var(--x-brand); color: var(--x-on-brand);
 }
 </style>

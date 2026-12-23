@@ -294,7 +294,7 @@ function onClick(e) {
         <XChip as="button" type="button" :selected="camZ === z" v-for="[label, z] in [['웜즈 0.15',0.15],['로우 0.5',0.5],['눈높이 1.55',1.55],['하이 2.8',2.8],['부감 7.5',7.5]]" :key="label" class="px-2.5 py-1 text-(length:--x-text-xs)"  data-act="cam-z" :data-val="z">{{ label }}</XChip>
       </div>
       <p class="m-0 mt-2 text-(length:--x-text-xs) text-white/45">피사체 눈높이 -0.10m</p>
-      <button type="button" class="mt-3 h-10 w-full rounded-lg border border-(--x-error)/50 bg-(--x-error)/15 text-(length:--x-text-sm) font-bold text-(--x-error-soft) hover:bg-(--x-error)/25" data-act="cam-delete">🗑 이 카메라 삭제</button>
+      <XButton variant="outline" class="mt-3 h-10 w-full text-(length:--x-text-sm) text-(--x-error-soft) border-(--x-error)/50 hover:border-(--x-error)" data-act="cam-delete">🗑 이 카메라 삭제</XButton>
     </div>
 
     <!-- 시점/인물 모양 팝업 -->

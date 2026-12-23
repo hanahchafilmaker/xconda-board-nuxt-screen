@@ -518,9 +518,9 @@ watch(previewRole, (value) => {
                 </h2>
                 <SelectMenu v-model="memberFilter" aria-label="역할로 거르기" :options="memberFilterOptions">
                   <template #default="{ selected }">
-                    <button type="button" class="flex h-11 items-center gap-2 whitespace-nowrap rounded-(--x-radius-md) border border-(--x-border) bg-(--x-elevated) px-3 text-(length:--x-text-sm) text-(--x-text) hover:bg-(--x-chip)">
+                    <XButton variant="outline" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm)">
                       {{ selected?.label }}<ChevronDown :size="14" class="text-(--x-text-2)" aria-hidden="true" />
-                    </button>
+                    </XButton>
                   </template>
                 </SelectMenu>
               </div>

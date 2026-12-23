@@ -109,7 +109,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
             <template v-if="step === 1">
               <div class="mt-4 flex flex-wrap items-center gap-2">
                 <XChip as="button" type="button" :selected="s.id === activeSceneId" v-for="s in scenes" :key="s.id" data-act="scene-select" :data-arg="s.id" class="h-8 px-3 text-(length:--x-text-xs)" >{{ s.name }}</XChip>
-                <button type="button" data-act="scene-add" class="flex h-8 items-center gap-1 rounded-full border border-dashed border-(--x-border-strong) px-3 text-(length:--x-text-xs) text-(--x-text-2)"><Plus :size="13" />장면 추가</button>
+                <XChip as="button" type="button" data-act="scene-add" class="h-8 gap-1 border-dashed px-3 text-(length:--x-text-xs)"><Plus :size="13" />장면 추가</XChip>
                 <XButton variant="outline" data-act="scene-delete" aria-label="장면 삭제" title="장면 삭제" class="flex h-8 w-8 items-center justify-center"><Trash2 :size="13" /></XButton>
               </div>
               <h3 class="m-0 mt-4 text-(length:--x-text-base) font-bold">1. 프로젝트 설정</h3>
