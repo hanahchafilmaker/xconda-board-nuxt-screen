@@ -1479,7 +1479,7 @@ main .service-studio-modes { padding:8px 0; border-bottom: 0; background: transp
 .service-ai-fab { background-size: contain !important; }
 
 /* 카드 편집·어드민 전체 화면에서는 플로팅 버튼이 겹쳐 잘리지 않게 숨긴다 */
-body:has([aria-label="카드 편집"]) .service-ai-fab,
+body:has([data-cut-edit]) .service-ai-fab,
 body:has([aria-label="어드민 크레딧 일괄 지급"]) .service-ai-fab { display: none !important; }
 
 /* 메뉴 열림 시 X 플로팅 숨김 (Cha 2026-12-19): 계정·햄버거·스튜디오·언어
