@@ -9,7 +9,7 @@ import {
   Plus, RotateCcw, Scissors, Search, Star, Trash2, Upload, User, X,
 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
-import { canCreateProject, hasWorkspace, libraryAccount, saveAccount } from '~/composables/useAccount'
+import { isProjectAdmin, hasWorkspace, libraryAccount, saveAccount } from '~/composables/useAccount'
 import { createLibraryCatalog, LIBRARY_PROJECTS, ORG_LIBRARY_PROJECTS } from '~/data/library-assets'
 import { hasLinks, inProject, isLinkedTo, linkTo, renameProjectIn, unlinkFrom } from '~/data/library-links'
 import { useReferenceTransferStore } from '~/stores/reference-transfer'
@@ -387,13 +387,13 @@ watch([tab, scope, currentProject, view], () => {
           </XButton>
         </template>
       </SelectMenu>
-      <XButton v-if="canCreateProject" variant="outline" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm)" data-own-action @click="createOpen = true"><FolderPlus :size="16" />새 프로젝트</XButton>
-      <div class="relative">
+      <XButton v-if="isProjectAdmin" variant="outline" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm)" data-own-action @click="createOpen = true"><FolderPlus :size="16" />새 프로젝트</XButton>
+      <div v-if="isProjectAdmin" class="relative">
         <XButton variant="outline" aria-label="프로젝트 메뉴" aria-haspopup="menu" :aria-expanded="projMenuOpen" :disabled="!canManageProject"
           class="flex h-11 w-11 items-center justify-center disabled:opacity-40"
           @click="projMenuOpen = !projMenuOpen"><MoreHorizontal :size="18" /></XButton>
         <div v-if="projMenuOpen" class="x-popover absolute left-0 top-12 z-30 w-55 rounded-xl border border-(--x-border) bg-(--x-elevated) p-1.5 shadow-2xl" role="menu" aria-label="프로젝트 메뉴">
-          <XMenuItem v-if="canCreateProject" type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openCopy"><CopyPlus :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 복사</XMenuItem>
+          <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openCopy"><CopyPlus :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 복사</XMenuItem>
           <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openRename"><Pencil :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 이름 변경</XMenuItem>
         </div>
       </div>
@@ -403,7 +403,7 @@ watch([tab, scope, currentProject, view], () => {
       <XButton variant="outline" :disabled="!canManageProject || !projectVideos.length" :title="projectVideos.length ? undefined : '이 프로젝트에는 영상이 없어요'" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm) disabled:opacity-40" data-own-action @click="downloadOpen = true"><Download :size="15" />영상 전체 다운로드</XButton>
       <p class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><Lock :size="13" />서버 라이브러리가 원본 · 프로젝트 멤버만 볼 수 있어요</p>
       <a :href="href(45)" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-(length:--x-text-sm) font-semibold text-(--x-text) no-underline transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Building2 :size="16" class="text-(--x-brand)" />워크스페이스</a>
-      <p v-if="!canCreateProject" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><Info :size="13" />새 프로젝트는 조직 관리자(소유자)만 만들 수 있어요</p>
+      <p v-if="!isProjectAdmin" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><Info :size="13" />프로젝트 만들기와 이름 변경은 조직 관리자(소유자)만 할 수 있어요</p>
       <p v-if="scope === 'all'" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-2)">
         <span>현재 프로젝트</span><span class="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-semibold text-(--x-text)">{{ currentProject }}</span><span>가져오기 대상</span>
       </p>

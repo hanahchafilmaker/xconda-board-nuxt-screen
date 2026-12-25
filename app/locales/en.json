@@ -5563,5 +5563,5 @@
   "프로젝트 예산은 워크스페이스에서 배정해요.": "Assign the project budget in Workspace.",
   "생성 기록은 복사되지 않아요. 에셋은 복사하지 않고 원본에 연결해요.": "Generation history is not copied. Assets are linked to the originals, not copied.",
   "에셋은 프로젝트별로 쌓입니다. 전체 보기에서 다른 프로젝트 에셋을 연결해 모든 도구에서 다시 쓸 수 있어요.": "Assets are organized by project. In the all-projects view, link assets from other projects and reuse them in every tool.",
-  "새 프로젝트는 조직 관리자(소유자)만 만들 수 있어요": "Only the organization admin (owner) can create projects"
+  "프로젝트 만들기와 이름 변경은 조직 관리자(소유자)만 할 수 있어요": "Only the organization admin (owner) can create or rename projects"
 }
