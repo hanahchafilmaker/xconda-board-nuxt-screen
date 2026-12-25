@@ -1,95 +1,222 @@
-<!-- 카드 편집 — 타임라인이 아니라 컷 카드 목록 + 에이전트 대화로 편집한다.
-     조작은 카드/Vibe, 실행은 서버. 프로젝트 원본은 서버 라이브러리.
-     프리미어 프로젝트 파일(XML/EDL) 내보내기 1차, 실시간 동기화 후순위. 현재 편집툴 없음. -->
-<script setup>
-import { computed, ref } from 'vue'
-import { useMediaQuery } from '@vueuse/core'
-import { ArrowDown, ArrowLeft, ArrowUp, Clapperboard, Download, GripVertical, RefreshCw, Send, X } from '@lucide/vue'
+<!-- 컷 편집(카드) — 컷 카드로 러프(순서·쓸 구간·할 일·메모)를 정하고 Vibe AI 패널에 맡긴다.
+     타임라인 편집기가 아니다. 순서·길이는 바로 반영하고, 영상을 새로 만드는 일은 패널에서 계획·견적·승인을 거친다.
+     상태·목업 흐름은 useCutEdit, 규칙은 data/cut-edit.ts, 패널은 CutVibePanel. 프로젝트 원본은 서버 라이브러리. -->
+<script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { useEventListener, useOnline, useWindowSize } from '@vueuse/core'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Download, MessageSquare, Pause, Play, Plus, Redo2, Trash2, Undo2, Volume2, VolumeX, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
+import { CUT_TODO_LABEL, MAX_BLANK, cutLength, secLabel, todosFor, totalLength } from '~/data/cut-edit'
+import { useCutEdit } from '~/composables/useCutEdit'
+import type { CutClip } from '~/composables/useCutEdit'
 
-const props = defineProps({
-  project: { type: String, required: true },
-  kind: { type: String, default: '영상' }, // 영상 | 블로킹보드
-  thumbs: { type: Array, default: () => [] },
-  device: { type: String, default: 'pc' },
+const props = withDefaults(defineProps<{
+  project: string
+  kind?: string
+  /** 프로젝트에 있는 영상 (컷 추가·교체에서 고른다) */
+  clips?: CutClip[]
+  /** 샘플 컷에 쓸 그림 (목업) */
+  thumbs?: string[]
+  device?: string
+}>(), { kind: '영상', clips: () => [], thumbs: () => [], device: 'pc' })
+const emit = defineEmits<{ close: [] }>()
+
+const edit = useCutEdit(props.project, props.thumbs)
+const online = useOnline()
+const { width } = useWindowSize()
+const isMo = computed(() => props.device === 'mo' || width.value < 768)
+// 패널을 옆에 붙일 자리가 없으면 편집 화면 위에 띄운다.
+const docked = computed(() => !isMo.value && width.value >= 1280)
+const wide = computed(() => width.value - (docked.value && edit.panelOpen ? 440 : 0) >= 900)
+
+const sheetOpen = ref(false)
+const showMemo = ref(true)
+const root = ref<HTMLElement | null>(null)
+
+// 패널이 오른쪽에 붙어 있을 때는 알림이 입력칸을 가리지 않게 왼쪽에 띄운다.
+function undoToast(text: string) { toast(text, { position: docked.value ? 'bottom-left' : undefined, action: { label: '되돌리기', onClick: () => edit.undo() } }) }
+
+// ---- 이어 보기 ----
+const time = ref(0)
+const playing = ref(false)
+let frame = 0
+let last = 0
+const total = computed(() => totalLength(edit.sequence))
+const current = computed(() => {
+  let from = 0
+  for (const cut of edit.sequence) {
+    const len = cutLength(cut)
+    if (time.value < from + len - 0.001) return { cut, offset: time.value - from }
+    from += len
+  }
+  const cut = edit.sequence.at(-1)
+  return cut ? { cut, offset: cutLength(cut) } : null
 })
-const emit = defineEmits(['close'])
+const marks = computed(() => {
+  let at = 0
+  return edit.sequence.slice(0, -1).map((c) => { at += cutLength(c); return at / total.value * 100 })
+})
+const isProposal = computed(() => edit.view === 'proposal' && edit.undecided.some(i => i.id === current.value?.cut.id))
+function startOf(id: number) {
+  let at = 0
+  for (const c of edit.sequence) { if (c.id === id) return at; at += cutLength(c) }
+  return 0
+}
+function pause() { playing.value = false; cancelAnimationFrame(frame) }
+function tick(now: number) {
+  time.value += (now - last) / 1000
+  last = now
+  if (time.value >= total.value) { time.value = total.value; pause(); return }
+  frame = requestAnimationFrame(tick)
+}
+function play() {
+  if (!total.value) return
+  if (time.value >= total.value - 0.05) time.value = 0
+  playing.value = true
+  last = performance.now()
+  frame = requestAnimationFrame(tick)
+}
+const togglePlay = () => (playing.value ? pause() : play())
+onBeforeUnmount(pause)
+watch(total, t => { time.value = Math.min(time.value, t) })
+const seek = (e: Event) => { pause(); time.value = Number((e.target as HTMLInputElement).value) }
+function setView(v: string) { pause(); edit.view = v as 'mine' | 'proposal'; time.value = 0 }
+function compare() { setView('proposal'); if (!docked.value) edit.panelOpen = false; play() }
 
-// PC 정본 반응형: 기기 prop이 아니라 폭으로 판정한다. 좁으면 카드 목록 위, 대화 아래.
-const narrow = useMediaQuery('(max-width: 1023px)')
-const isMo = computed(() => props.device === 'mo' || narrow.value)
-const seedCuts = [
-  { name: '오프닝 — 전경', sec: 5 }, { name: '주인공 등장', sec: 4 },
-  { name: '제품 클로즈업', sec: 5 }, { name: '사용 장면', sec: 6 },
-  { name: '반응 컷', sec: 3 }, { name: '엔딩 카드', sec: 4 },
-]
-let uid = 0
-const cuts = ref(seedCuts.map((c, i) => ({
-  id: ++uid, ...c, thumb: props.thumbs[i % Math.max(1, props.thumbs.length)] || '',
-  state: '완료', take: 1,
-})))
-const selectedId = ref(cuts.value[0]?.id)
-const selected = computed(() => cuts.value.find(c => c.id === selectedId.value))
-const totalSec = computed(() => cuts.value.reduce((a, c) => a + c.sec, 0))
-const dragId = ref(null)
-
-function move(id, dir) {
-  const i = cuts.value.findIndex(c => c.id === id)
-  const j = i + dir
-  if (i < 0 || j < 0 || j >= cuts.value.length) return
-  const next = [...cuts.value]
-  ;[next[i], next[j]] = [next[j], next[i]]
-  cuts.value = next
+// ---- 고르기 ----
+function select(id: number) {
+  pause()
+  edit.view = 'mine'
+  edit.selectedId = id
+  time.value = startOf(id)
+  if (isMo.value) sheetOpen.value = true
 }
-function onDrop(targetId) {
-  if (!dragId.value || dragId.value === targetId) return
-  const from = cuts.value.findIndex(c => c.id === dragId.value)
-  const to = cuts.value.findIndex(c => c.id === targetId)
-  const next = [...cuts.value]
-  const [item] = next.splice(from, 1)
-  next.splice(to, 0, item)
-  cuts.value = next
-  dragId.value = null
-  log('agent', `컷 순서를 바꿨어요. 지금 순서: ${cuts.value.map((c, i) => `${i + 1}. ${c.name}`).join(' · ')}`)
+const cardEl = (id: number) => root.value?.querySelector<HTMLElement>(`[data-cut="${id}"]`)
+const reveal = (id: number) => nextTick(() => cardEl(id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }))
+function jump(id: number) {
+  if (!edit.numberOf(id)) { toast('목록에서 뺀 컷이에요'); return }
+  select(id)
+  sheetOpen.value = false
+  if (!docked.value) edit.panelOpen = false
+  reveal(id)
 }
-function regenerate(cut) {
-  if (!cut) return
-  cut.state = '재생성 중'
-  setTimeout(() => { cut.state = '완료'; cut.take += 1; log('agent', `${cut.name} 컷을 다시 만들었어요 (테이크 ${cut.take}). 서버에서 실행됐고 라이브러리에 저장됐어요.`) }, 900)
+/** 패널에서 러프를 고치러 올 때: 그 컷의 메모로 바로 간다. */
+function rewrite(id: number) {
+  if (edit.numberOf(id)) select(id)
+  if (!docked.value) edit.panelOpen = false
+  focusMemo()
+}
+const focusMemo = () => nextTick(() => root.value?.querySelector<HTMLTextAreaElement>('#cut-memo')?.focus())
+function move(id: number, dir: number) { edit.moveTo(id, edit.numberOf(id) - 1 + dir); reveal(id) }
+function handOver() {
+  pause()
+  sheetOpen.value = false
+  if (edit.job?.stage === 'running') edit.panelOpen = true
+  else edit.handOver()
 }
 
-// 에이전트 대화: 지시가 카드에 반영되는 흐름
-const messages = ref([
-  { role: 'agent', text: `서버 라이브러리에서 「${props.project}」 프로젝트를 불러왔어요. 컷 ${cuts.value.length}개, 총 ${totalSec.value}초예요. 카드 순서를 끌어서 바꾸거나, 저에게 지시해 주세요.` },
-])
-const input = ref('')
-function log(role, text) { messages.value = [...messages.value, { role, text }] }
-function send() {
-  const text = input.value.trim()
-  if (!text) return
-  input.value = ''
-  log('user', text)
-  const num = text.match(/(\d+)\s*번/)?.[1]
-  const idx = num ? Number(num) - 1 : cuts.value.findIndex(c => c.id === selectedId.value)
-  const cut = cuts.value[idx]
-  if (!cut) { log('agent', '어느 컷인지 못 찾았어요. “3번 컷 재생성”처럼 말해 주세요.'); return }
-  selectedId.value = cut.id
-  if (/재생성|다시/.test(text)) { log('agent', `${idx + 1}번 「${cut.name}」 컷을 재생성할게요. 견적 확인 후 서버에서 실행돼요.`); regenerate(cut) }
-  else if (/앞으로|위로/.test(text)) { move(cut.id, -1); log('agent', `${idx + 1}번 컷을 앞으로 옮겼어요.`) }
-  else if (/뒤로|아래로/.test(text)) { move(cut.id, 1); log('agent', `${idx + 1}번 컷을 뒤로 옮겼어요.`) }
-  else if (/길게|늘려/.test(text)) { cut.sec += 1; log('agent', `${idx + 1}번 컷 길이를 ${cut.sec}초로 늘렸어요. 총 ${totalSec.value}초예요.`) }
-  else if (/짧게|줄여/.test(text)) { cut.sec = Math.max(1, cut.sec - 1); log('agent', `${idx + 1}번 컷 길이를 ${cut.sec}초로 줄였어요. 총 ${totalSec.value}초예요.`) }
-  else log('agent', `「${cut.name}」 컷을 선택했어요. 재생성·순서·길이를 지시할 수 있어요.`)
+// ---- 끌어서 순서 바꾸기 ----
+const dragId = ref(0)
+const overId = ref(0)
+function drop(id: number) {
+  if (dragId.value && dragId.value !== id) edit.moveTo(dragId.value, edit.numberOf(id) - 1)
+  dragId.value = overId.value = 0
 }
+
+// ---- 쓸 구간·메모: 끌거나 쓰는 동안은 바로 보이고, 끝나면 되돌리기 한 칸으로 남긴다 ----
+let before = ''
+const begin = () => { before ||= edit.snapshot() }
+const end = () => { if (before) edit.record(before); before = '' }
+const track = ref<HTMLElement | null>(null)
+let edge: 'start' | 'end' | '' = ''
+function setEdge(which: 'start' | 'end', value: number) {
+  pause()
+  edit.view = 'mine'
+  edit.setRange(which, value)
+  const cut = edit.selected
+  if (cut) time.value = startOf(cut.id) + (which === 'start' ? 0 : Math.max(0, cutLength(cut) - 0.02))
+}
+function dragStart(which: 'start' | 'end', e: PointerEvent) {
+  begin()
+  edge = which
+  ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+}
+function dragMove(e: PointerEvent) {
+  const box = track.value?.getBoundingClientRect()
+  if (edge && box && edit.selected) setEdge(edge, (e.clientX - box.left) / box.width * edit.selected.src)
+}
+function dragEnd() { edge = ''; end() }
+function nudge(which: 'start' | 'end', dir: number) {
+  if (!edit.selected) return
+  begin()
+  setEdge(which, edit.selected[which] + dir * 0.1)
+  end()
+}
+function typeEdge(which: 'start' | 'end', e: Event) {
+  const el = e.target as HTMLInputElement
+  begin()
+  setEdge(which, Number(el.value))
+  end()
+  if (edit.selected) el.value = String(edit.selected[which]) // 범위를 넘게 쓴 숫자를 실제 값으로 되돌린다
+}
+const pct = (n: number) => `${n / (edit.selected?.src || 1) * 100}%`
+
+// ---- 컷 추가·교체 ----
+const picker = ref<'' | 'add' | 'swap'>('')
+const chosen = ref<number[]>([])
+function openPicker(mode: 'add' | 'swap') { pause(); chosen.value = []; picker.value = mode }
+function choose(i: number) {
+  if (picker.value === 'swap') chosen.value = [i]
+  else chosen.value = chosen.value.includes(i) ? chosen.value.filter(x => x !== i) : [...chosen.value, i]
+}
+function confirmPick() {
+  const list = chosen.value.map(i => props.clips[i]!)
+  if (picker.value === 'swap') edit.replaceSelected(list[0]!)
+  else edit.addClips(list)
+  picker.value = ''
+  reveal(edit.selectedId)
+}
+function addBlank() {
+  edit.addBlank()
+  picker.value = ''
+  if (isMo.value) sheetOpen.value = true
+  reveal(edit.selectedId)
+  setTimeout(focusMemo) // 모달이 포커스를 돌려준 다음
+}
+function remove() {
+  edit.removeSelected()
+  sheetOpen.value = false
+  undoToast('목록에서 뺐어요. 원본은 프로젝트에 있어요')
+}
+
+useEventListener('keydown', (e: KeyboardEvent) => {
+  if (picker.value) return
+  const el = e.target as HTMLElement
+  const typing = /INPUT|TEXTAREA|SELECT/.test(el.tagName)
+  if (e.key === 'Escape') {
+    if (sheetOpen.value) sheetOpen.value = false
+    else if (edit.panelOpen) edit.panelOpen = false
+    else return
+    e.preventDefault()
+  }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) {
+    e.preventDefault()
+    if (e.shiftKey) edit.redo()
+    else edit.undo()
+  }
+  else if (e.key === ' ' && !typing && !el.closest('button,a,[role="slider"]')) { e.preventDefault(); togglePlay() }
+})
 
 function exportPremiere() {
-  // 서버 프로젝트 기준 프리미어 XML(xmeml) 내보내기 — 프리뷰에서는 목업 파일 생성
+  // 서버 프로젝트 기준 프리미어 XML(xmeml) 내보내기 — 프리뷰에서는 목업 파일 생성. 빈 컷은 자리만 비운다.
+  const esc = (s: string) => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
   let at = 0
-  const clips = cuts.value.map((c, i) => {
-    const start = at; at += c.sec * 30
-    return `      <clipitem id="clip-${i + 1}"><name>${c.name}</name><start>${start}</start><end>${at}</end><in>0</in><out>${c.sec * 30}</out></clipitem>`
-  }).join('\n')
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Xconda 서버 라이브러리 프로젝트: ${props.project} (프리뷰 목업) -->\n<xmeml version="4"><sequence><name>${props.project}</name><rate><timebase>30</timebase></rate><media><video><track>\n${clips}\n</track></video></media></sequence></xmeml>`
+  const clips = edit.cuts.map((c, i) => {
+    const from = at
+    at += Math.round(cutLength(c) * 30)
+    return c.blank ? '' : `      <clipitem id="clip-${i + 1}"><name>${esc(c.name)}</name><start>${from}</start><end>${at}</end><in>${Math.round(c.start * 30)}</in><out>${Math.round(c.end * 30)}</out></clipitem>`
+  }).filter(Boolean).join('\n')
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<xmeml version="4"><sequence><name>${esc(props.project)}</name><rate><timebase>30</timebase></rate><media><video><track>\n${clips}\n</track></video></media></sequence></xmeml>`
   const url = URL.createObjectURL(new Blob([xml], { type: 'application/xml' }))
   const a = document.createElement('a')
   a.href = url; a.download = `${props.project}-premiere.xml`; a.click()
@@ -99,74 +226,214 @@ function exportPremiere() {
 </script>
 
 <template>
-  <div class="fixed inset-0 z-[60] flex flex-col bg-(--x-bg)" role="dialog" aria-label="카드 편집">
-    <div class="flex min-h-14 flex-wrap items-center gap-2 border-b border-(--x-border) px-4 py-2">
-      <XButton variant="outline" class="flex h-11 items-center gap-1.5 px-3 text-(length:--x-text-sm)" @click="emit('close')">
-        <ArrowLeft :size="15" />라이브러리
-      </XButton>
-      <div class="min-w-0">
-        <p class="truncate text-(length:--x-text-base) font-bold text-(--x-text)">{{ project }} · 카드 편집</p>
-        <p class="text-(length:--x-text-xs) text-(--x-text-3)">{{ kind }} 프로젝트 · 서버 라이브러리가 원본 · 컷 {{ cuts.length }}개 · 총 {{ totalSec }}초</p>
+  <div ref="root" class="fixed inset-0 z-[60] m-0! flex max-w-none! flex-col bg-(--x-bg)" role="dialog" aria-label="카드 편집" data-own-action data-cut-edit>
+    <div data-cut-bar class="flex min-h-14 shrink-0 items-center gap-2 border-b border-(--x-border) px-4 py-1.5">
+      <XButton variant="outline" size="icon" class="w-11 shrink-0" aria-label="라이브러리로 돌아가기" @click="emit('close')"><ArrowLeft :size="16" /></XButton>
+      <div class="mr-auto min-w-0 pl-1">
+        <p class="truncate text-(length:--x-text-base) font-bold text-(--x-text)">{{ project }}</p>
+        <p v-if="!isMo || !online" class="truncate text-(length:--x-text-xs)" :class="online ? 'text-(--x-text-3)' : 'text-(--x-error-soft)'" role="status">{{ online ? '저장됐어요' : '저장하지 못했어요. 연결되면 다시 저장할게요' }}</p>
       </div>
-      <span class="flex-1" />
-      <XButton class="flex h-11 items-center gap-1.5 px-4 text-(length:--x-text-sm) hover:opacity-90" @click="exportPremiere">
-        <Download :size="15" />프리미어 프로젝트 내보내기
-      </XButton>
-      <XButton variant="outline" aria-label="카드 편집 닫기" class="flex h-11 w-11 items-center justify-center px-0" @click="emit('close')"><X :size="16" /></XButton>
+      <XButton variant="outline" size="icon" class="w-11 shrink-0" aria-label="되돌리기" title="되돌리기 (Ctrl+Z)" :disabled="!edit.undoStack.length" @click="edit.undo()"><Undo2 :size="16" /></XButton>
+      <XButton variant="outline" size="icon" class="w-11 shrink-0" aria-label="다시 하기" title="다시 하기 (Shift+Ctrl+Z)" :disabled="!edit.redoStack.length" @click="edit.redo()"><Redo2 :size="16" /></XButton>
+      <XButton v-if="wide && !isMo" variant="outline" :disabled="!edit.cuts.length" @click="exportPremiere"><Download :size="15" />프리미어로 내보내기</XButton>
+      <XButton v-if="!isMo" :variant="edit.panelOpen ? 'outline' : 'primary'" :disabled="!edit.cuts.length" @click="handOver">AI에게 맡기기</XButton>
     </div>
 
-    <div class="grid min-h-0 flex-1" :class="isMo ? 'grid-cols-1 overflow-y-auto' : 'grid-cols-[320px_minmax(0,1fr)_280px]'">
-      <!-- 에이전트 대화 -->
-      <section class="flex min-h-0 flex-col border-(--x-border)" :class="isMo ? 'order-2 border-t' : 'border-r'" aria-label="에이전트 대화">
-        <p class="px-4 pt-3 text-(length:--x-text-xs) font-bold text-(--x-text-2)">에이전트 대화 — 지시하면 카드에 반영돼요</p>
-        <div class="min-h-0 flex-1 space-y-2 overflow-y-auto px-4 py-3" :class="isMo ? 'max-h-60' : ''">
-          <p v-for="(m, i) in messages" :key="i" class="rounded-xl px-3 py-2 text-(length:--x-text-sm) leading-relaxed"
-             :class="m.role === 'user' ? 'ml-8 bg-(--x-brand)/15 text-(--x-text)' : 'mr-4 bg-(--x-elevated) text-(--x-text-2)'">{{ m.text }}</p>
+    <div class="relative flex min-h-0 flex-1">
+      <!-- 빈 상태 -->
+      <div v-if="!edit.cuts.length" class="flex min-w-0 flex-1 flex-col items-center justify-center gap-2 overflow-y-auto p-6 text-center">
+        <div class="mb-4 flex w-full max-w-md gap-2" aria-hidden="true"><span v-for="n in 3" :key="n" class="aspect-video flex-1 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong)" /></div>
+        <p class="text-(length:--x-text-xl) font-bold text-(--x-text)">컷을 넣어 러프 편집을 시작해 보세요</p>
+        <p class="text-(length:--x-text-sm) text-(--x-text-2)">영상이 없어도 빈 컷으로 먼저 짜 볼 수 있어요.</p>
+        <div class="mt-4 flex flex-wrap justify-center gap-2">
+          <XButton @click="openPicker('add')">프로젝트에서 고르기</XButton>
+          <XButton variant="outline" @click="edit.command('러프 짜 줘')">AI에게 초안 맡기기</XButton>
+          <XButton variant="outline" @click="edit.loadSample()">샘플로 시작</XButton>
         </div>
-        <div class="flex gap-2 border-t border-(--x-border) p-3">
-          <XInput v-model="input" placeholder="예: 3번 컷 재생성 / 2번 컷 앞으로" aria-label="에이전트에게 지시" class="min-w-0 flex-1"
-                 @keydown.enter="send" />
-          <XButton aria-label="지시 보내기" class="flex h-11 w-11 shrink-0 items-center justify-center hover:opacity-90 px-0" @click="send"><Send :size="16" /></XButton>
-        </div>
-      </section>
+      </div>
 
-      <!-- 컷 카드 목록 -->
-      <section class="min-h-0 overflow-y-auto p-4" :class="isMo ? 'order-1' : ''" aria-label="컷 카드 목록">
-        <p class="mb-3 flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><Clapperboard :size="14" />카드를 끌어서 순서를 바꾸세요. 타임라인이 아니라 카드로 편집해요.</p>
-        <div class="grid gap-3" :class="isMo ? 'grid-cols-2' : 'grid-cols-3'">
-          <article v-for="(cut, i) in cuts" :key="cut.id" draggable="true"
-                   class="overflow-hidden rounded-2xl border bg-(--x-card-muted) transition"
-                   :class="cut.id === selectedId ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border)'"
-                   @dragstart="dragId = cut.id" @dragover.prevent @drop="onDrop(cut.id)" @click="selectedId = cut.id">
-            <div class="relative aspect-video bg-(--x-elevated)">
-              <img v-if="cut.thumb" :src="cut.thumb" :alt="cut.name" class="h-full w-full object-cover" loading="lazy">
-              <span class="absolute left-2 top-2 rounded-md bg-black/70 px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-white">{{ i + 1 }}번 컷</span>
-              <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-(length:--x-text-xs) text-white">{{ cut.sec }}초</span>
-              <span class="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white" aria-hidden="true"><GripVertical :size="13" /></span>
+      <div v-else class="cut-main min-w-0 flex-1 overflow-y-auto" :class="isMo ? 'pb-4' : 'p-4'">
+        <div class="grid items-start gap-4" :class="wide && !isMo ? 'grid-cols-[minmax(0,1fr)_--spacing(93)]' : 'grid-cols-1'">
+          <div class="min-w-0">
+            <section :class="isMo ? 'sticky top-0 z-10 border-b border-(--x-border) bg-(--x-bg) pb-1' : ''" aria-label="미리보기">
+              <div class="cut-stage" :class="{ 'is-mo': isMo }">
+                <template v-if="current">
+                  <img v-if="current.cut.thumb" :src="current.cut.thumb" :alt="current.cut.name" :style="{ transform: `scale(${1.02 + (current.cut.start + current.offset) / current.cut.src * 0.08})` }">
+                  <p v-else class="grid h-full place-items-center px-6 text-center text-(length:--x-text-base) text-(--x-text-2)">{{ `${current.cut.name} · 아직 영상이 없어요` }}</p>
+                  <span class="cut-tag left-3 top-3">{{ `${edit.numberOf(current.cut.id)}번 컷` }}{{ isProposal ? ' · 제안' : '' }}</span>
+                  <p v-if="showMemo && current.cut.memo" class="cut-caption">{{ current.cut.memo }}</p>
+                </template>
+              </div>
+              <div class="mt-2 flex items-center gap-3" :class="isMo ? 'px-4' : ''">
+                <XButton variant="outline" class="shrink-0" @click="togglePlay"><component :is="playing ? Pause : Play" :size="15" />{{ playing ? '일시정지' : '이어 보기' }}</XButton>
+                <div class="cut-seek">
+                  <input type="range" min="0" :max="total" step="0.1" :value="time" aria-label="재생 위치" :aria-valuetext="`${time.toFixed(1)}초`" :style="{ '--at': `${total ? time / total * 100 : 0}%` }" @input="seek">
+                  <i v-for="m in marks" :key="m" :style="{ left: `${m}%` }" />
+                </div>
+                <span class="shrink-0 whitespace-nowrap text-(length:--x-text-xs) tabular-nums text-(--x-text-2)">{{ `${time.toFixed(1)} / ${total.toFixed(1)}` }}</span>
+                <XButton v-if="!isMo" variant="outline" size="icon" class="w-11 shrink-0" :aria-pressed="showMemo" :aria-label="showMemo ? '메모 숨기기' : '메모 보기'" :title="showMemo ? '메모 숨기기' : '메모 보기'" :class="showMemo ? '' : 'opacity-50'" @click="showMemo = !showMemo"><MessageSquare :size="16" /></XButton>
+              </div>
+              <SegmentControl v-if="edit.undecided.length" class="mt-2 max-w-80" :class="isMo ? 'mx-4' : ''" aria-label="비교" :model-value="edit.view" :options="[{ value: 'mine', label: '이전 (내 러프)' }, { value: 'proposal', label: '이후 (제안)' }]" @update:model-value="setView" />
+            </section>
+
+            <div class="mb-2.5 mt-3 flex flex-wrap items-center gap-3" :class="isMo ? 'px-4' : ''">
+              <p class="whitespace-nowrap text-(length:--x-text-base) font-bold text-(--x-text)">{{ `컷 ${edit.cuts.length}개 · ${secLabel(edit.total)}` }}</p>
+              <XInput v-model="edit.note" class="min-w-44 flex-1" placeholder="전체 메모. 예: 전체적으로 담백하고 조용하게" aria-label="전체 메모" @focus="begin" @blur="end" />
             </div>
-            <div class="p-3">
-              <p class="truncate text-(length:--x-text-sm) font-semibold text-(--x-text)">{{ cut.name }}</p>
-              <p class="mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)">테이크 {{ cut.take }} · {{ cut.state }}</p>
-              <div class="mt-2 flex gap-1.5">
-                <XButton variant="outline" :aria-label="`${i + 1}번 컷 앞으로`" class="flex h-11 w-11 items-center justify-center px-0" @click.stop="move(cut.id, -1)"><ArrowUp :size="15" /></XButton>
-                <XButton variant="outline" :aria-label="`${i + 1}번 컷 뒤로`" class="flex h-11 w-11 items-center justify-center px-0" @click.stop="move(cut.id, 1)"><ArrowDown :size="15" /></XButton>
-                <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center gap-1 text-(length:--x-text-sm)" @click.stop="selectedId = cut.id; regenerate(cut)"><RefreshCw :size="13" />재생성</XButton>
+
+            <section class="cut-cards" :class="{ 'is-mo': isMo }" aria-label="컷 카드 목록">
+              <article v-for="(cut, i) in edit.cuts" :key="cut.id" class="cut-card" draggable="true" :data-cut="cut.id"
+                       :class="{ on: cut.id === edit.selectedId, blank: cut.blank, over: overId === cut.id && dragId !== cut.id }"
+                       @dragstart="dragId = cut.id" @dragover.prevent="overId = cut.id" @dragend="dragId = overId = 0" @drop.prevent="drop(cut.id)">
+                <XHitArea class="cut-pick" :aria-current="cut.id === edit.selectedId ? 'true' : undefined" @click="select(cut.id)">
+                  <span class="cut-thumb">
+                    <img v-if="cut.thumb" :src="cut.thumb" alt="" draggable="false">
+                    <span v-else class="grid h-full place-items-center text-(length:--x-text-xs) text-(--x-text-2)">빈 컷</span>
+                    <span class="cut-tag left-1.5 top-1.5">{{ i + 1 }}</span>
+                    <span class="cut-tag bottom-1.5 right-1.5">{{ secLabel(cutLength(cut)) }}</span>
+                  </span>
+                  <span class="cut-text">
+                    <b>{{ cut.name }}</b>
+                    <span class="text-(--x-text)">{{ CUT_TODO_LABEL[cut.todo] }}</span>
+                    <span>{{ cut.memo || '메모 없음' }}</span>
+                  </span>
+                </XHitArea>
+                <div class="cut-move">
+                  <XButton variant="ghost" size="icon" class="w-11 shrink-0" :aria-label="`${i + 1}번 컷 앞으로`" title="앞으로" :disabled="i === 0" @click="move(cut.id, -1)"><component :is="isMo ? ArrowUp : ArrowLeft" :size="16" /></XButton>
+                  <XButton variant="ghost" size="icon" class="w-11 shrink-0" :aria-label="`${i + 1}번 컷 뒤로`" title="뒤로" :disabled="i === edit.cuts.length - 1" @click="move(cut.id, 1)"><component :is="isMo ? ArrowDown : ArrowRight" :size="16" /></XButton>
+                </div>
+              </article>
+              <XTextButton class="cut-add" @click="openPicker('add')"><Plus :size="18" />컷 추가</XTextButton>
+            </section>
+          </div>
+
+          <!-- 고른 컷 -->
+          <section v-if="edit.selected && (!isMo || sheetOpen)" class="grid gap-4 border border-(--x-border) bg-(--x-card) p-4" :class="isMo ? 'fixed inset-x-0 bottom-0 z-20 max-h-[74dvh] overflow-y-auto rounded-t-(--x-radius-lg) shadow-2xl' : 'rounded-(--x-radius-lg)'" aria-label="고른 컷">
+            <div class="flex items-start gap-2">
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-(length:--x-text-base) font-bold text-(--x-text)">{{ `${edit.selectedIndex + 1}번 컷 · ${edit.selected.name}` }}</p>
+                <p class="text-(length:--x-text-xs) text-(--x-text-2)">{{ edit.selected.blank ? '아직 영상이 없는 컷' : `원본 ${secLabel(edit.selected.src)} · 테이크 ${edit.selected.take}` }}</p>
+              </div>
+              <XButton v-if="isMo" variant="outline" size="icon" class="w-11 shrink-0" aria-label="컷 설정 닫기" @click="sheetOpen = false"><X :size="16" /></XButton>
+            </div>
+
+            <div>
+              <p class="cut-label"><span>쓸 구간</span><span>{{ `${secLabel(cutLength(edit.selected))} 사용` }}</span></p>
+              <div v-if="edit.selected.blank" class="flex items-center gap-2 text-(length:--x-text-sm)">
+                <XInput :key="edit.selectedId" :model-value="edit.selected.end" type="number" min="1" :max="MAX_BLANK" step="0.5" class="w-20!" aria-label="빈 컷 길이(초)" @change="typeEdge('end', $event)" /><span>초</span>
+              </div>
+              <template v-else>
+                <div ref="track" class="cut-trim">
+                  <img v-for="n in 5" :key="n" :src="edit.selected.thumb" alt="" draggable="false">
+                  <i class="shade" :style="{ left: 0, width: pct(edit.selected.start) }" />
+                  <i class="shade" :style="{ right: 0, left: pct(edit.selected.end) }" />
+                  <span v-for="which in (['start', 'end'] as const)" :key="which" role="slider" tabindex="0" class="cut-handle" :class="which"
+                        :style="{ left: pct(edit.selected[which]) }" :aria-label="which === 'start' ? '쓸 구간 시작' : '쓸 구간 끝'"
+                        aria-valuemin="0" :aria-valuemax="edit.selected.src" :aria-valuenow="edit.selected[which]" :aria-valuetext="secLabel(edit.selected[which])"
+                        @pointerdown.prevent="dragStart(which, $event)" @pointermove="dragMove" @pointerup="dragEnd" @pointercancel="dragEnd"
+                        @keydown.left.prevent="nudge(which, -1)" @keydown.right.prevent="nudge(which, 1)" />
+                </div>
+                <div class="mt-2 flex flex-wrap items-center gap-1.5 text-(length:--x-text-sm)">
+                  <XInput :model-value="edit.selected.start" type="number" min="0" :max="edit.selected.src" step="0.1" class="w-18!" aria-label="시작(초)" @change="typeEdge('start', $event)" /><span>부터</span>
+                  <XInput :model-value="edit.selected.end" type="number" min="0" :max="edit.selected.src" step="0.1" class="w-18!" aria-label="끝(초)" @change="typeEdge('end', $event)" /><span>초까지</span>
+                  <XButton variant="ghost" class="ml-auto" :disabled="cutLength(edit.selected) === edit.selected.src" @click="edit.patch({ start: 0, end: edit.selected.src })">처음 길이로</XButton>
+                </div>
+              </template>
+            </div>
+
+            <div>
+              <p class="cut-label"><span>할 일</span></p>
+              <div class="flex flex-wrap gap-1.5" role="group" aria-label="할 일">
+                <XChip v-for="k in todosFor(edit.selected)" :key="k" as="button" type="button" :selected="edit.selected.todo === k" :aria-pressed="edit.selected.todo === k" @click="edit.patch({ todo: k })">{{ CUT_TODO_LABEL[k] }}</XChip>
               </div>
             </div>
-          </article>
-        </div>
-      </section>
 
-      <!-- 선택 컷 -->
-      <aside v-if="!isMo" class="min-h-0 overflow-y-auto border-l border-(--x-border) p-4" aria-label="선택한 컷">
-        <p class="text-(length:--x-text-xs) font-bold text-(--x-text-2)">선택한 컷</p>
-        <template v-if="selected">
-          <img v-if="selected.thumb" :src="selected.thumb" :alt="selected.name" class="mt-3 aspect-video w-full rounded-xl object-cover">
-          <p class="mt-3 text-(length:--x-text-sm) font-bold text-(--x-text)">{{ selected.name }}</p>
-          <p class="mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">길이 {{ selected.sec }}초 · 테이크 {{ selected.take }} · {{ selected.state }}<br>조작은 카드와 에이전트 대화로, 실행은 서버에서 해요. 현재 별도 편집툴은 없어요.</p>
-          <XButton class="mt-3 flex h-11 w-full items-center justify-center gap-1.5 text-(length:--x-text-sm) hover:opacity-90" @click="regenerate(selected)"><RefreshCw :size="14" />이 컷 재생성</XButton>
-        </template>
-      </aside>
+            <div>
+              <label class="cut-label" for="cut-memo"><span>메모</span></label>
+              <XTextarea id="cut-memo" :key="edit.selectedId" v-model="edit.selected.memo" rows="3" :placeholder="edit.selected.todo === 'keep' ? '그대로 두는 컷이라 메모가 없어도 돼요' : '예: 여기서 숨 고르듯 천천히'" @focus="begin" @blur="end" />
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <XButton variant="outline" :aria-pressed="edit.selected.sound" @click="edit.patch({ sound: !edit.selected.sound })"><component :is="edit.selected.sound ? Volume2 : VolumeX" :size="15" />{{ edit.selected.sound ? '소리 켜짐' : '소리 꺼짐' }}</XButton>
+              <XButton variant="outline" @click="openPicker('swap')">컷 교체</XButton>
+              <XButton variant="outline" @click="remove"><Trash2 :size="15" />목록에서 빼기</XButton>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <CutVibePanel v-if="edit.panelOpen" :edit="edit" :compact="!docked" class="border-(--x-border)"
+                    :class="docked ? 'w-110 shrink-0 border-l' : isMo ? 'fixed inset-0 z-30' : 'absolute inset-y-0 right-0 z-30 w-110 max-w-full border-l shadow-2xl'"
+                    @close="edit.panelOpen = false" @jump="jump" @rewrite="rewrite" @compare="compare" @undoable="undoToast" />
     </div>
+
+    <div v-if="isMo && edit.cuts.length && !edit.panelOpen && !sheetOpen" class="border-t border-(--x-border) p-3">
+      <XButton class="w-full" @click="handOver">AI에게 맡기기</XButton>
+    </div>
+
+    <XModal v-if="picker" class="cut-picker" size="xl" sheet :title="picker === 'swap' ? '바꿀 영상을 골라 주세요' : '컷 추가'" :subtitle="picker === 'swap' ? '순서와 메모는 그대로 두고 쓸 구간만 처음으로 돌아가요.' : '프로젝트의 영상을 여러 개 고를 수 있어요.'" @close="picker = ''">
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <XHitArea v-for="(clip, i) in clips" :key="i" class="cut-clip" :class="{ on: chosen.includes(i) }" :aria-pressed="chosen.includes(i)" @click="choose(i)">
+          <span class="cut-thumb"><img :src="clip.thumb" alt="" loading="lazy"><span class="cut-tag bottom-1.5 right-1.5">{{ secLabel(clip.sec) }}</span></span>
+          <span class="block truncate p-2 text-(length:--x-text-sm)">{{ clip.name }}</span>
+        </XHitArea>
+      </div>
+      <p v-if="!clips.length" class="py-6 text-center text-(length:--x-text-sm) text-(--x-text-2)">이 프로젝트에는 아직 영상이 없어요. 빈 컷으로 시작해 보세요.</p>
+      <div class="mt-4 flex flex-wrap justify-end gap-2">
+        <XButton v-if="picker === 'add'" variant="outline" @click="addBlank">빈 컷 넣기</XButton>
+        <XButton :disabled="!chosen.length" @click="confirmPick">{{ picker === 'swap' ? '이 영상으로 교체' : chosen.length ? `영상 ${chosen.length}개 넣기` : '영상 넣기' }}</XButton>
+      </div>
+    </XModal>
   </div>
 </template>
+
+<style scoped>
+.cut-picker { z-index:80 !important; }
+.cut-stage { position:relative; aspect-ratio:16/9; max-width:100%; max-height:max(230px, calc(100dvh - 500px)); margin:0 auto; overflow:hidden; border-radius:var(--x-radius-lg); background:var(--x-card-muted); }
+.cut-stage.is-mo { max-height:34dvh; border-radius:0; }
+.cut-stage img { width:100%; height:100%; object-fit:cover; }
+.cut-tag { position:absolute; border-radius:var(--x-radius-sm); background:rgba(0,0,0,.78); padding:1px 7px; font-size:var(--x-text-xs); font-weight:600; color:var(--x-text-strong); }
+.cut-caption { position:absolute; bottom:14px; left:50%; width:max-content; max-width:88%; transform:translateX(-50%); border-radius:var(--x-radius-md); background:rgba(0,0,0,.78); padding:6px 14px; text-align:center; font-size:var(--x-text-base); color:var(--x-text-strong); }
+.cut-seek { position:relative; min-width:0; flex:1; height:var(--x-touch-min); }
+.cut-seek input { appearance:none; position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0 !important; background:linear-gradient(to right, var(--x-brand) var(--at), var(--x-border-strong) var(--at)) center / 100% 6px no-repeat; cursor:pointer; }
+.cut-seek input::-webkit-slider-thumb { appearance:none; width:16px; height:16px; border-radius:50%; background:var(--x-text-strong); }
+.cut-seek input::-moz-range-thumb { width:16px; height:16px; border:0; border-radius:50%; background:var(--x-text-strong); }
+.cut-seek i { position:absolute; top:calc(50% - 8px); width:2px; height:16px; background:var(--x-bg); pointer-events:none; }
+.cut-cards { display:flex; gap:10px; overflow-x:auto; padding:2px 2px 12px; }
+.cut-card { position:relative; flex:0 0 160px; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--x-border); border-radius:var(--x-radius-lg); background:var(--x-card); transition:border-color .15s ease; }
+.cut-card:hover { border-color:var(--x-disabled); }
+.cut-card.blank { border-style:dashed; border-color:var(--x-disabled); }
+.cut-card.on { border-color:var(--x-brand); box-shadow:0 0 0 1px var(--x-brand); }
+.cut-card.over::before { content:''; position:absolute; z-index:2; inset:0 auto 0 0; width:4px; background:var(--x-brand); }
+.cut-pick { display:flex !important; flex-direction:column; align-items:stretch !important; justify-content:flex-start !important; flex:1; width:100%; min-width:0; text-align:left; }
+.cut-pick:focus-visible { outline-offset:-3px; }
+.cut-thumb { position:relative; display:block; flex:none; aspect-ratio:16/9; overflow:hidden; background:var(--x-elevated); }
+.cut-thumb img { position:absolute; inset:0; width:100%; height:100% !important; object-fit:cover; }
+.cut-text { display:block; min-width:0; padding:8px 10px 2px; font-size:var(--x-text-xs); line-height:1.6; color:var(--x-text-2); }
+.cut-text > * { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cut-text b { font-size:var(--x-text-sm); color:var(--x-text); }
+.cut-move { display:flex; justify-content:space-between; padding:0 4px 4px; }
+.cut-add { flex:0 0 104px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px dashed var(--x-border-strong); border-radius:var(--x-radius-lg); font-size:var(--x-text-sm); color:var(--x-text-2); }
+.cut-add:hover { background:var(--x-card); color:var(--x-text); }
+.cut-cards.is-mo { flex-direction:column; padding:0 16px; }
+.is-mo .cut-card { flex:none; flex-direction:row; }
+.is-mo .cut-pick { flex-direction:row; }
+.is-mo .cut-thumb { flex:0 0 120px; aspect-ratio:auto; min-height:88px; }
+.is-mo .cut-text { flex:1; }
+.is-mo .cut-move { flex-direction:column; padding:0; }
+.is-mo .cut-add { flex:none; flex-direction:row; min-height:56px; }
+.cut-label { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px; font-size:var(--x-text-sm); font-weight:600; color:var(--x-text); }
+.cut-label span + span { font-weight:400; color:var(--x-text-2); }
+.cut-trim { position:relative; display:flex; height:48px; margin:0 12px; background:var(--x-elevated); touch-action:none; }
+.cut-trim img { min-width:0; flex:1; height:100%; object-fit:cover; }
+.cut-trim .shade { position:absolute; top:0; bottom:0; background:rgba(0,0,0,.76); }
+.cut-handle { position:absolute; top:0; bottom:0; width:14px; background:var(--x-brand); cursor:ew-resize; touch-action:none; }
+.cut-handle.start { transform:translateX(-100%); border-radius:var(--x-radius-sm) 0 0 var(--x-radius-sm); }
+.cut-handle.end { border-radius:0 var(--x-radius-sm) var(--x-radius-sm) 0; }
+.cut-handle::before { content:''; position:absolute; inset:0 -8px; }
+.cut-handle::after { content:''; position:absolute; left:6px; top:15px; width:2px; height:18px; background:var(--x-on-brand); }
+.cut-clip { display:block; overflow:hidden; border:1px solid var(--x-border); border-radius:var(--x-radius-md); background:var(--x-card); text-align:left; color:var(--x-text); }
+.cut-clip:hover { border-color:var(--x-text-3); }
+.cut-clip.on { border-color:var(--x-brand); box-shadow:0 0 0 1px var(--x-brand); }
+@media (prefers-reduced-motion: reduce) { .cut-card { transition:none; } }
+</style>

@@ -185,6 +185,11 @@ const projectVideos = computed(() => {
     .filter(i => i.kind === 'video' && i.project === currentProject.value)
     .filter(i => !seen.has(i.name) && seen.add(i.name))
 })
+// 컷 편집에서 고를 영상. 목업 길이("0:08")를 초로 바꾸고, 길이가 없으면 5초로 본다.
+const cardEditClips = computed(() => projectVideos.value.filter(v => !v.expired).map((v) => {
+  const [m, sec] = (v.duration || '').split(':').map(Number)
+  return { name: v.name, thumb: v.thumb, sec: (m || 0) * 60 + (sec || 0) || 5 }
+}))
 function doDownloadAll() {
   downloadOpen.value = false
   toast.success(`영상 ${projectVideos.value.length}개를 ZIP으로 준비했어요`)
@@ -623,7 +628,7 @@ watch([tab, scope, currentProject, view], () => {
         </div>
       </div>
   </XModal>
-  <CardEditScreen v-if="cardEditOpen" :project="currentProject" :kind="projectKind" :thumbs="thumbs" :device="device" @close="cardEditOpen = false" />
+  <CardEditScreen v-if="cardEditOpen" :project="currentProject" :kind="projectKind" :clips="cardEditClips" :thumbs="thumbs" :device="device" @close="cardEditOpen = false" />
 </div>
 </template>
 
