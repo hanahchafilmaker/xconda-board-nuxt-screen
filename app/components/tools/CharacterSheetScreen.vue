@@ -5,6 +5,7 @@
 import { computed, ref } from 'vue'
 import { Check, Plus, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
+import { libraryAccount } from '~/composables/useAccount'
 import { createLibraryCatalog } from '~/data/library-assets'
 import sheetImg from '~/assets/img/character-sheet-template.png'
 
@@ -13,13 +14,13 @@ defineProps({
 })
 
 // 의상·소품: 프로젝트 에셋에서 고르는 모달 (이미지 종류만)
-const catalog = createLibraryCatalog().assets.filter(a => a.kind === 'image')
-const projects = ['전체', ...new Set(catalog.map(a => a.project))]
+const catalog = computed(() => createLibraryCatalog(libraryAccount.value).assets.filter(a => a.kind === 'image'))
+const projects = computed(() => ['전체', ...new Set(catalog.value.map(a => a.project))])
 const picks = ref({ outfit: null, prop: null })
 const pickerFor = ref(null) // 'outfit' | 'prop' | null
 const project = ref('전체')
 const draft = ref(null)
-const items = computed(() => catalog.filter(a => project.value === '전체' || a.project === project.value))
+const items = computed(() => catalog.value.filter(a => project.value === '전체' || a.project === project.value))
 const pickerTitle = computed(() => (pickerFor.value === 'outfit' ? '의상 고르기' : '소품 고르기'))
 function openPicker(kind) { pickerFor.value = kind; project.value = '전체'; draft.value = picks.value[kind]?.id ?? null }
 // 만든 시트: 만들기를 누르면 이 화면에서 바로 목록 맨 앞에 추가(목업). 영상 생성으로는 카드의 보내기 버튼으로만 간다
@@ -38,7 +39,7 @@ function makeSheet() {
   }, 1200)
 }
 function confirmPick() {
-  picks.value[pickerFor.value] = catalog.find(a => a.id === draft.value) ?? null
+  picks.value[pickerFor.value] = catalog.value.find(a => a.id === draft.value) ?? null
   pickerFor.value = null
 }
 </script>
