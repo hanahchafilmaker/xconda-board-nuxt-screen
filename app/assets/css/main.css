@@ -628,3 +628,7 @@ button.rounded-full.h-6.w-6 { min-height: 24px; height: 24px; width: 24px; }
   .x-done-card > .flex > img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .x-done-card .flex-wrap > a { flex: 1 1 auto; }
 }
+
+/* 달러 어림값은 영어 화면에서만 — 언어는 useServiceI18n이 <html lang>에 적는다 (MHW B-2, 2026-12-25) */
+.x-usd { display: none; }
+html[lang="en"] .x-usd { display: inline; }

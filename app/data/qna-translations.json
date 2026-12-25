@@ -150,15 +150,15 @@
     },
     "en": {
       "q": "How do I request a refund, and how long does it take?",
-      "a": "Please contact customer support (cubeberry@cuberry.kr or +82-70-8095-2302, weekdays 10:00–17:00 Korea time). Include your account email, order (transaction) number, payment date and the reason for the refund. Requests are reviewed within 2–3 business days; once approved, the payment is cancelled to the original payment method, and it may take 7–14 business days for the amount to appear. For first subscription payments, renewals, upgrades and credit packs alike, within 7 days of payment we refund the unused portion of the credits you received from that payment (the full amount if you used none; no refund after 7 days). Refunds are processed by the company you purchased from (the US entity for Stripe payments, the Korean entity for PortOne payments)."
+      "a": "Please contact customer support (product@cubeberry.ai). Include your account email, order (transaction) number, payment date and the reason for the refund. Requests are reviewed within 2–3 business days; once approved, the payment is cancelled to the original payment method, and it may take 7–14 business days for the amount to appear. For first subscription payments, renewals, upgrades and credit packs alike, within 7 days of payment we refund the unused portion of the credits you received from that payment (the full amount if you used none; no refund after 7 days). Refunds are processed by the company you purchased from (the US entity for Stripe payments, the Korean entity for PortOne payments)."
     },
     "ja": {
       "q": "返金はどう申請しますか？どのくらいかかりますか？",
-      "a": "カスタマーセンター（cubeberry@cuberry.kr または +82-70-8095-2302、平日10:00〜17:00 韓国時間）までご依頼ください。アカウントのメールアドレス、注文（取引）番号、支払日、返金理由をあわせてお送りください。ご依頼は2〜3営業日以内に確認し、承認後は最初に支払った手段に対して取り消し処理を行います。金額が反映されるまで7〜14営業日かかることがあります。サブスクリプションの初回支払い、更新、アップグレード、クレジットパックのいずれも、支払いから7日以内であれば、その支払いで受け取ったクレジットのうち未使用分を返金します（まったく使っていなければ全額、7日を過ぎると返金なし）。返金は購入した会社（Stripe決済は米国法人、PortOne決済は韓国法人）が処理します。"
+      "a": "カスタマーセンター（product@cubeberry.ai）までご依頼ください。アカウントのメールアドレス、注文（取引）番号、支払日、返金理由をあわせてお送りください。ご依頼は2〜3営業日以内に確認し、承認後は最初に支払った手段に対して取り消し処理を行います。金額が反映されるまで7〜14営業日かかることがあります。サブスクリプションの初回支払い、更新、アップグレード、クレジットパックのいずれも、支払いから7日以内であれば、その支払いで受け取ったクレジットのうち未使用分を返金します（まったく使っていなければ全額、7日を過ぎると返金なし）。返金は購入した会社（Stripe決済は米国法人、PortOne決済は韓国法人）が処理します。"
     },
     "zh": {
       "q": "如何申请退款？需要多长时间？",
-      "a": "请联系客服（cubeberry@cuberry.kr 或 +82-70-8095-2302，工作日 10:00–17:00 韩国时间）。请一并提供账户邮箱、订单（交易）编号、付款日期和退款原因。我们会在 2–3 个工作日内审核申请，批准后将按原付款方式取消交易，款项到账可能需要 7–14 个工作日。订阅首次付款、续费、升级和积分包均适用：付款后 7 天内，我们会退还该笔付款所获积分中未使用的部分（如完全未使用则全额退款，超过 7 天不予退款）。退款由你购买时所对应的公司处理（Stripe 付款由美国法人处理，PortOne 付款由韩国法人处理）。"
+      "a": "请联系客服（product@cubeberry.ai）。请一并提供账户邮箱、订单（交易）编号、付款日期和退款原因。我们会在 2–3 个工作日内审核申请，批准后将按原付款方式取消交易，款项到账可能需要 7–14 个工作日。订阅首次付款、续费、升级和积分包均适用：付款后 7 天内，我们会退还该笔付款所获积分中未使用的部分（如完全未使用则全额退款，超过 7 天不予退款）。退款由你购买时所对应的公司处理（Stripe 付款由美国法人处理，PortOne 付款由韩国法人处理）。"
     }
   },
   "3f62ebc017ad815cb8ecf0ba8f7bcb56": {

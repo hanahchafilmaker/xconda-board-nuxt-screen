@@ -326,6 +326,7 @@
                 <div v-if="refGenCredit"><dt>레퍼런스 이미지 생성</dt><dd>✦ {{ refGenCredit.toLocaleString() }}</dd></div>
                 <div class="vibe-rows-total"><dt>예상 크레딧</dt><dd>✦ {{ totalQuoteCredit.toLocaleString() }}</dd></div>
               </dl>
+              <CostAfterLine :credits="totalQuoteCredit" />
               <p class="vibe-note">청구는 여유 구간을 포함한 실제 생성 길이 기준이에요. 승인하는 순간에만 차감되고, 생성에 실패하면 전액 환불됩니다.</p>
               <div class="vibe-actions">
                 <XButton variant="outline" class="vibe-btn" @click="cancelQuote">취소</XButton>

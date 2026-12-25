@@ -88,6 +88,7 @@ const ratios = computed(() => spec.value.ratios.map((v) => ({ value: v, label: v
 const durations = computed(() => spec.value.durationOptions.map((v) => ({ value: String(v), label: `${v}초` })))
 const recommendedDuration = computed(() => spec.value.durationOptions.includes(5) ? 5 : spec.value.durationOptions[0])
 const price = computed(() => duration.value ? videoPrice(spec.value, quality.value, Number(duration.value), priceOpts.value) : null)
+const finalPrice = computed(() => spec.value.draft && duration.value ? videoPrice(spec.value, '1080p', Number(duration.value), priceOpts.value) : null)
 const summaryText = computed(() => {
   const parts = []
   if (draftOn.value && spec.value.draft) parts.push('초안')
@@ -102,7 +103,7 @@ const summaryText = computed(() => {
 const draftFinalText = computed(() => {
   if (!spec.value.draft) return spec.value.priceNote ?? ''
   if (!duration.value) return '1080p 최종은 결과 카드에서 따로'
-  const p = videoPrice(spec.value, '1080p', Number(duration.value), priceOpts.value)
+  const p = finalPrice.value
   return `1080p 최종은 결과 카드에서 따로 · ${p == null ? '단가 확인 중' : `${p.toLocaleString()} 크레딧`}`
 })
 const ctaText = computed(() => !prompt.value.trim() ? '프롬프트를 입력해 주세요' : (mode.value === 'edit' || mode.value === 'extend') && !sourceFilled.value ? '원본 영상을 넣어 주세요' : !duration.value
@@ -231,7 +232,8 @@ watch(videoModel, (id, prevId) => {
             
             <div class="flex h-(--x-h-57) shrink-0 items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">저장 위치</p><p class="min-w-0 flex-1 leading-relaxed x-aux font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
             <div class="x-gen-bar">
-              <div class="flex h-(--x-h-57) shrink-0 flex-col justify-center gap-1"><div class="flex items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ summaryText }}</p><XButton variant="outline" class="h-(--x-h-32) shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" v-if="!duration" @click="duration = String(recommendedDuration)">{{ recommendedDuration }}초 추천</XButton></div><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ draftFinalText }}</p></div>
+              <div class="flex h-(--x-h-57) shrink-0 flex-col justify-center gap-1"><div class="flex items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ summaryText }}</p><XButton variant="outline" class="h-(--x-h-32) shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" v-if="!duration" @click="duration = String(recommendedDuration)">{{ recommendedDuration }}초 추천</XButton></div><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ draftFinalText }}<UsdApprox v-if="finalPrice != null" :credits="finalPrice" /></p></div>
+              <CostAfterLine :credits="price" />
               <DeductionLine />
               <XButton as="a" href="#screen-14" class="mt-2 h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
             </div>
@@ -317,10 +319,11 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
       <div class="x-gen-bar">
       <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ summaryText }}</p></div>
+      <CostAfterLine :credits="price" />
       <DeductionLine />
       <XButton as="a" href="#screen-34" class="h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
       </div>
-      <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ draftFinalText }}</span></div>
+      <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ draftFinalText }}<UsdApprox v-if="finalPrice != null" :credits="finalPrice" /></span></div>
       
       <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
@@ -397,10 +400,10 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 소유자만 수정할 수 있어요</p></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
       <div class="x-gen-bar">
-      <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 5초 · 480p · 예상 차감 205 크레딧</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 5초 · 480p · 예상 차감 205 크레딧<UsdApprox :credits="205" /></p></div>
       <XButton disabled class="h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold" title="조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요">조직 결제 보류 중</XButton>
       </div>
-      <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 1,130 크레딧</span></div>
+      <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 1,130 크레딧<UsdApprox :credits="1130" /></span></div>
       
       <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><Bell :size="14" aria-hidden="true" class="shrink-0 mr-1" />끝나면 알림</span></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
@@ -544,6 +547,7 @@ watch(videoModel, (id, prevId) => {
             <XButton as="a" :href="cfg.selfHref" variant="outline" class="h-10 whitespace-nowrap px-3 text-(length:--x-text-sm)">영상 보기</XButton>
             <XButton as="a" :href="device === 'ta' ? '#screen-ta-35' : '#screen-35'" class="h-10 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">1080p 최종 만들기 · 1,130 크레딧</XButton>
           </div>
+          <CostAfterLine class="mt-2" :credits="1130" />
         </div>
       </div>
     </XCard>

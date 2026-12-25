@@ -17,6 +17,7 @@ import {
   CREDIT_BALANCE_LABEL,
   PERSONAL_CREDIT_LABEL,
 } from '../app/data/wallet.ts'
+import { USD_BASE_PACK, usdApprox } from '../app/data/usd.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -108,4 +109,13 @@ describe('요금 정본 번역', async () => {
       assert.ok(dict['₩{n} / 월부터'], `${lang} 번역 없음: ₩{n} / 월부터`)
     })
   }
+})
+
+describe('usd', () => {
+  test('크레딧의 달러 어림값은 해외 판매가(Starter V1 $6.90 = 2,020크레딧)를 따른다', () => {
+    assert.equal(usdApprox(205), 'approx. $0.70 before tax')
+    assert.equal(usdApprox(1130), 'approx. $3.86 before tax')
+    const qna = readFileSync(join(root, 'app/data/qna.json'), 'utf8')
+    assert.match(qna, new RegExp(`\\$${USD_BASE_PACK.price.toFixed(2).replace('.', '\\.')}`))
+  })
 })

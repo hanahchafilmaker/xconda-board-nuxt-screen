@@ -143,6 +143,7 @@ watch(() => [props.edit.messages.length, job.value?.stage], () => nextTick(() =>
             <div v-if="job.stage === 'quote'" class="items-center"><dt id="cut-limit">이번 작업 한도</dt><dd><XInput v-model.number="edit.limit" type="number" min="0" step="100" class="w-28! text-right" aria-labelledby="cut-limit" /></dd></div>
             <div class="vibe-rows-total"><dt>예상 크레딧</dt><dd>{{ `✦ ${edit.quote.toLocaleString()}` }}</dd></div>
           </dl>
+          <CostAfterLine v-if="job.stage === 'quote' && edit.quote" :credits="edit.quote" :balance="edit.balance" />
           <template v-if="job.stage === 'quote' || job.stage === 'expired'">
             <p v-if="edit.stale" class="cut-warn" role="status">편집이 바뀌었어요. 계획을 다시 받아 주세요</p>
             <p v-else-if="job.stage === 'expired'" class="cut-warn" role="status">견적 유효 시간이 지났어요. 차감된 크레딧은 없어요</p>
