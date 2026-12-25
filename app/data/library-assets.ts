@@ -33,17 +33,22 @@ export interface LibraryAsset {
   duration?: string
   dateLabel?: string
   expired?: boolean
-  sourceProject?: string
+  /** 이 에셋을 연결해 쓰는 다른 프로젝트. 원본은 project에 하나만 있다 (data/library-links.ts) */
+  links?: string[]
 }
 
 export const LIBRARY_PROJECTS = ['안3 가족 SUV 광고', 'EV 광고', '재즈 바 뮤비', '판타지 숲', '패션 룩북', 'Seedream 배너', '디비전 제로', '겨울 캠페인', '아카이브', '프로젝트 없음']
 
+// 조직 라이브러리의 프로젝트. 워크스페이스 화면의 조직 프로젝트와 같은 이름이다.
+export const ORG_LIBRARY_PROJECTS = ['브랜드 필름', '숏드라마 EP01', '제품 광고', '프로젝트 없음']
+
+// 개인과 조직은 라이브러리가 처음부터 따로다 (2026-12-25 Cha). 에셋도 프로젝트도 섞이지 않는다.
 // 호출할 때마다 독립 복사본을 만든다. 라이브러리에서 삭제·가져오기를 해도
 // 피커 카탈로그 원본이 오염되지 않는다.
-export function createLibraryCatalog(): { assets: LibraryAsset[], history: LibraryAsset[] } {
+export function createLibraryCatalog(account: 'personal' | 'org' = 'personal'): { assets: LibraryAsset[], history: LibraryAsset[] } {
   const thumbs = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10, img11, img12]
   // kind: image|video|audio|character|background · type: 화면 뱃지 · origin: 만든 툴
-  let seq = 0
+  let seq = account === 'org' ? 1000 : 0 // 두 라이브러리의 번호가 겹치지 않게 한다
   // 생성물과 함께 보관되는 생성 정보: 프롬프트·모델·옵션·레퍼런스·크레딧·일시
   const modelByOrigin: Record<string, string> = { '이미지 생성': 'Seedream 5.5', '영상 생성': 'Seedance 2.5', 'Flex Board': 'Flex Board AI', 'Blocking Board': 'Blocking Board AI', '오디오': '오디오 생성', '업로드': '—' }
   const promptByKind: Record<LibraryAssetKind, (n: string) => string> = {
@@ -68,13 +73,32 @@ export function createLibraryCatalog(): { assets: LibraryAsset[], history: Libra
     }
   }
 
+  if (account === 'org') {
+    return {
+      assets: [
+        mk('브랜드 모델 정면', 'character', '인물', '브랜드 필름', '이미지 생성', '2048×2048', { fav: true, links: ['제품 광고'] }),
+        mk('스튜디오 흰 배경', 'background', '배경', '브랜드 필름', '이미지 생성', '2K · 16:9'),
+        mk('브랜드 필름 오프닝', 'video', '영상', '브랜드 필름', '영상 생성', '1080p', { duration: '0:08' }),
+        mk('주인공 — 교복', 'character', '인물', '숏드라마 EP01', '이미지 생성', '2048×2048'),
+        mk('교실 창가', 'background', '배경', '숏드라마 EP01', 'Blocking Board', '2K · 16:9'),
+        mk('EP01 복도 추격', 'video', '영상', '숏드라마 EP01', '영상 생성', '720p', { duration: '0:05' }),
+        mk('제품 정면 컷', 'image', '소품', '제품 광고', '이미지 생성', '2048×2048'),
+      ],
+      history: [
+        mk('브랜드 필름 오프닝 2차', 'video', '영상', '브랜드 필름', '영상 생성', '1080p', { duration: '0:08', dateLabel: '오늘' }),
+        mk('교실 창가 노을', 'image', '이미지', '숏드라마 EP01', '이미지 생성', '2K · 16:9', { dateLabel: '오늘' }),
+        mk('제품 회전 컷', 'video', '영상', '제품 광고', '영상 생성', '720p', { duration: '0:05', dateLabel: '최근 만든 것' }),
+      ],
+    }
+  }
+
   const assets = [
     mk('아빠', 'character', '인물', '안3 가족 SUV 광고', '이미지 생성', '2048×2048', { fav: true }),
     mk('엄마', 'character', '인물', '안3 가족 SUV 광고', '이미지 생성', '2048×2048'),
     mk('아들', 'character', '인물', '안3 가족 SUV 광고', '이미지 생성', '2048×2048'),
     mk('아기', 'character', '인물', '안3 가족 SUV 광고', '이미지 생성', '2048×2048'),
     mk('집 앞 정면', 'background', '배경', '안3 가족 SUV 광고', '이미지 생성', '2K · 16:9', { fav: true }),
-    mk('차 실내 전체', 'background', '배경', '안3 가족 SUV 광고', 'Blocking Board', '2K · 16:9'),
+    mk('차 실내 전체', 'background', '배경', '안3 가족 SUV 광고', 'Blocking Board', '2K · 16:9', { links: ['EV 광고'] }),
     mk('아기 카시트·쪽쪽이', 'image', '소품', '안3 가족 SUV 광고', '이미지 생성', '2048×2048'),
     mk('파트1 · 잘못 탄 가족', 'video', '영상', '안3 가족 SUV 광고', '영상 생성', '1080p', { duration: '0:08' }),
     mk('차 안 · 운전석 아들', 'video', '영상', '안3 가족 SUV 광고', '영상 생성', '720p', { duration: '0:03' }),
@@ -91,7 +115,7 @@ export function createLibraryCatalog(): { assets: LibraryAsset[], history: Libra
     mk('레서판다 캐릭터', 'character', '인물', '판타지 숲', '이미지 생성', '2048×2048'),
     mk('숲길', 'background', '배경', '판타지 숲', '이미지 생성', '2K · 16:9'),
     mk('마법 상점 실내', 'background', '배경', '판타지 숲', '이미지 생성', '2K · 16:9'),
-    mk('서아 — 단발 모델', 'character', '인물', '패션 룩북', '이미지 생성', '2048×2048'),
+    mk('서아 — 단발 모델', 'character', '인물', '패션 룩북', '이미지 생성', '2048×2048', { links: ['안3 가족 SUV 광고'] }),
     mk('두 친구', 'character', '인물', '패션 룩북', '이미지 생성', '2048×2048'),
     mk('티셔츠·모자', 'image', '소품', '패션 룩북', '이미지 생성', '2048×2048'),
     mk('소금 사막 · 흩날리는 사진(가로)', 'background', '배경', 'Seedream 배너', '이미지 생성', '2K · 16:9'),

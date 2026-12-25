@@ -514,6 +514,7 @@ import {
   AtSign, FolderOpen, LoaderCircle, Play, RotateCcw, Search, Slash, Sparkles, Timer,
   MousePointer2, TriangleAlert, Upload, X,
 } from '@lucide/vue'
+import { libraryAccount } from '~/composables/useAccount'
 import { createLibraryCatalog, type LibraryAsset } from '~/data/library-assets'
 import ResultVideoPlayer from '~/components/ResultVideoPlayer.vue'
 import { parseVoiceCommand, VOICE_COMMAND_HELP } from '~/composables/useVoiceCommands'
@@ -1189,7 +1190,7 @@ const librarySheetOpen = ref(false)
 const libraryQuery = ref('')
 const libraryKind = ref('all')
 const libraryPicked = ref(new Set<number>())
-const libraryCatalog: LibraryAsset[] = createLibraryCatalog().assets
+const libraryCatalog = computed<LibraryAsset[]>(() => createLibraryCatalog(libraryAccount.value).assets)
 const libraryKinds = [
   { id: 'all', label: '전체' },
   { id: 'image', label: '이미지' },
@@ -1200,7 +1201,7 @@ const libraryKinds = [
 ]
 const libraryItems = computed(() => {
   const q = libraryQuery.value.trim().toLowerCase()
-  return libraryCatalog.filter(a =>
+  return libraryCatalog.value.filter(a =>
     (libraryKind.value === 'all' || a.kind === libraryKind.value)
     && (!q || `${a.name} ${a.project} ${a.type} ${a.origin}`.toLowerCase().includes(q)))
 })
@@ -1220,7 +1221,7 @@ function toggleLibraryPick(id: number) {
 }
 
 function confirmLibraryPick() {
-  attachRefs(libraryCatalog
+  attachRefs(libraryCatalog.value
     .filter(a => libraryPicked.value.has(a.id))
     .map(a => ({ id: `library-${a.id}`, name: a.name, thumb: a.thumb, kind: a.kind, source: 'library' as const })))
   librarySheetOpen.value = false
@@ -1260,9 +1261,9 @@ function generateSheet(sheet: 'character' | 'space') {
   later(() => {
     refGenerating.value = false
     // 목업: 라이브러리 이미지 3장을 3패널 시트로 쓴다. 실연동 시 이미지 생성(MCP) 결과 시트 1장으로 교체.
-    const pool = libraryCatalog.filter(a => a.kind === (sheet === 'character' ? 'character' : 'background'))
-    const fallback = libraryCatalog.filter(a => a.kind === 'image')
-    const picks = [0, 1, 2].map(i => pool[i] ?? fallback[i] ?? libraryCatalog[i])
+    const pool = libraryCatalog.value.filter(a => a.kind === (sheet === 'character' ? 'character' : 'background'))
+    const fallback = libraryCatalog.value.filter(a => a.kind === 'image')
+    const picks = [0, 1, 2].map(i => pool[i] ?? fallback[i] ?? libraryCatalog.value[i])
     const labels = sheet === 'character' ? ['정면 전신', '후면 전신', '얼굴 클로즈업'] : ['도면', '분위기']
     const name = sheet === 'character' ? '인물시트 — 정면 전신·후면 전신·얼굴 클로즈업' : '공간시트 — 도면·분위기'
     attachedRefs.value = [
@@ -1293,7 +1294,7 @@ function generateReference() {
   later(() => {
     refGenerating.value = false
     // 목업: 라이브러리 카탈로그 이미지 1장을 생성 결과로 쓴다. 실연동 시 Seedream 5.5 결과로 교체.
-    const sample = libraryCatalog.find(a => a.kind === 'image') ?? libraryCatalog[0]
+    const sample = libraryCatalog.value.find(a => a.kind === 'image') ?? libraryCatalog.value[0]
     attachedRefs.value = [
       ...attachedRefs.value.filter(r => !(r.source === 'generated' && !r.sheet)),
       { id: `generated-ref-${Date.now()}`, name: '생성한 레퍼런스 — 첫 프레임', thumb: sample?.thumb ?? '', kind: 'image', source: 'generated' as const },

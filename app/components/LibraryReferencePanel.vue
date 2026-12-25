@@ -7,6 +7,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { Check, FolderOpen, GripVertical, Play, Search, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
+import { libraryAccount } from '~/composables/useAccount'
 import { createLibraryCatalog } from '~/data/library-assets'
 import { useReferenceTransferStore } from '~/stores/reference-transfer'
 import { referenceTags, useReferenceReorder } from '~/composables/useReferenceReorder'
@@ -30,7 +31,7 @@ const query = ref('')
 const kindFilter = ref('all')
 const picked = ref(new Set())
 
-const catalog = createLibraryCatalog().assets
+const catalog = computed(() => createLibraryCatalog(libraryAccount.value).assets)
 const kindChips = computed(() => [
   { id: 'all', label: '전체' },
   { id: 'image', label: '이미지' },
@@ -41,7 +42,7 @@ const kindChips = computed(() => [
 ].filter(c => c.id === 'all' || props.accept.includes(c.id)))
 const pickerItems = computed(() => {
   const q = query.value.trim().toLowerCase()
-  return catalog.filter(a =>
+  return catalog.value.filter(a =>
     props.accept.includes(a.kind)
     && (kindFilter.value === 'all' || a.kind === kindFilter.value)
     && (!q || `${a.name} ${a.project} ${a.type} ${a.origin}`.toLowerCase().includes(q)))
@@ -124,7 +125,7 @@ function togglePick(item) {
   picked.value = next
 }
 function confirmPick() {
-  const list = catalog.filter(a => picked.value.has(a.id))
+  const list = catalog.value.filter(a => picked.value.has(a.id))
   pickerOpen.value = false
   deliver(list)
 }

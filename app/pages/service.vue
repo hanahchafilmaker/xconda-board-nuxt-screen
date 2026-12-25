@@ -134,6 +134,7 @@ import OperatingToolPanel from '~/components/shell/OperatingToolPanel.vue'
 import { STUDIO_CTX, type OpToolCtx, type StudioCtx } from '~/components/shell/studio-ctx'
 import { OPERATING_TOOLS } from '~/data/operating-tools'
 import type { AccountKind, ShellCtx } from '~/components/shell/types'
+import { GUEST_KEY, WS_KEY, currentAccount, hasWorkspace, isGuest, restoreAccount, saveAccount } from '~/composables/useAccount'
 import type { StudioMode, StudioScreen } from '~/data/studio'
 import { GraduationCap, MonitorSmartphone } from '@lucide/vue'
 import { motion } from 'motion-v'
@@ -586,24 +587,15 @@ function syncFromRoute() {
 
 // 둘러보기(비로그인) 상태 (Cha 2026-12-20 B8): 랜딩에서 고른 화면으로 바로 이동하고,
 // 크레딧이 필요한 순간(생성)에만 가입을 부른다. 가입하면 하던 화면으로 돌아간다.
-const GUEST_KEY = 'xconda-guest'
 const GUEST_RETURN_KEY = 'xconda-guest-return'
-function isGuest(): boolean {
-  try { return import.meta.client && sessionStorage.getItem(GUEST_KEY) === '1' } catch { return false }
-}
 function setGuest(on: boolean) {
   try { if (on) sessionStorage.setItem(GUEST_KEY, '1'); else { sessionStorage.removeItem(GUEST_KEY) } } catch { /* noop */ }
 }
 // 워크스페이스 소속 여부 (Cha 2026-12-20): 소속이 없는 사람이 워크스페이스(45)를 누르면
 // 빈 화면 대신 이용 신청(46)으로 보낸다. 둘러보기(비로그인)도 소속 없음이다.
-// 미리보기: 주소에 ?ws=none 을 붙이면 소속 없음, ?ws=on 이면 되돌린다.
-const WS_KEY = 'xconda-workspace'
+// 판정과 계정 상태는 composables/useAccount.ts가 정본이다.
 const WS_SCREEN = 45
 const WS_APPLY_SCREEN = 46
-function hasWorkspace(): boolean {
-  if (isGuest()) return false
-  try { return localStorage.getItem(WS_KEY) !== 'none' } catch { return true }
-}
 function syncWorkspaceFlag(v: unknown) {
   try {
     if (v === 'none') localStorage.setItem(WS_KEY, 'none')
@@ -1126,14 +1118,12 @@ function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
 // 계정 표시 (Cha 확정 2026-12-19): 썸네일은 1개만. 클릭하면 계정 전환 메뉴에서
 // 개인/조직을 바꿔 쓰고, 헤더 크레딧은 현재 선택된 계정 것만 보인다.
 // 헤더·계정 메뉴(components/shell/ServiceHeader.vue)가 이 값을 보고 다시 그린다.
-const currentAccount = ref<AccountKind>('personal')
-try { if (localStorage.getItem('xconda-account') === 'org') currentAccount.value = 'org' } catch { /* 무시 */ }
+restoreAccount()
 function accountCreditLabel(kind: AccountKind) {
   return kind === 'org' ? `${t('조직')} ${ORG_CREDIT_LABEL}` : `${t('개인')} ${CREDIT_BALANCE_LABEL}`
 }
 function switchAccount(kind: AccountKind) {
-  currentAccount.value = kind
-  try { localStorage.setItem('xconda-account', kind) } catch { /* 무시 */ }
+  saveAccount(kind)
   toast(kind === 'org' ? '조직 계정으로 전환했어요.' : '개인 계정으로 전환했어요.')
 }
 

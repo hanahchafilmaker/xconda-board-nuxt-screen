@@ -1,15 +1,17 @@
 <!-- 에셋 라이브러리 허브 — 프로젝트(생성 기록/에셋) 공용. 모든 툴이 여기서 에셋을 가져가고, 여기서 어느 툴로든 보낸다. -->
 <script setup>
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { useMediaQuery } from '@vueuse/core'
 import {
   ArrowUpDown, AudioLines, Box, Building2, Check, ChevronDown, Clapperboard, CopyPlus, Download, Film,
-  Copy, FolderOpen, Image as ImageIcon, Info, LayoutGrid, List, Lock, MoreHorizontal, Orbit, Pencil, Play, RefreshCw,
+  Copy, FolderMinus, FolderOpen, FolderPlus, Image as ImageIcon, Info, LayoutGrid, List, Lock, MoreHorizontal, Orbit, Pencil, Play, RefreshCw,
   Plus, RotateCcw, Scissors, Search, Star, Trash2, Upload, User, X,
 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
-import { createLibraryCatalog, LIBRARY_PROJECTS } from '~/data/library-assets'
+import { hasWorkspace, libraryAccount, saveAccount } from '~/composables/useAccount'
+import { createLibraryCatalog, LIBRARY_PROJECTS, ORG_LIBRARY_PROJECTS } from '~/data/library-assets'
+import { hasLinks, inProject, isLinkedTo, linkTo, renameProjectIn, unlinkFrom } from '~/data/library-links'
 import { useReferenceTransferStore } from '~/stores/reference-transfer'
 
 const props = defineProps({
@@ -30,10 +32,22 @@ const tools = computed(() => [
   { id: 'turn', label: 'Turn', desc: '인물·공간 시트 만들기', icon: Orbit, screen: toolScreens.value.turn },
 ])
 
-const catalog = createLibraryCatalog()
-const assets = ref(catalog.assets)
-const history = ref(catalog.history)
-let seq = Math.max(0, ...assets.value.map(i => i.id), ...history.value.map(i => i.id))
+// 개인과 조직은 라이브러리가 따로다 (2026-12-25 Cha). 헤더의 계정을 따라 통째로 바뀌고 서로 가져오지 못한다.
+const makeLibrary = (account, projects) => ({ ...createLibraryCatalog(account), projects: [...projects], current: projects[0] })
+const libraries = reactive({ personal: makeLibrary('personal', LIBRARY_PROJECTS), org: makeLibrary('org', ORG_LIBRARY_PROJECTS) })
+const libraryField = key => computed({ get: () => libraries[libraryAccount.value][key], set: (v) => { libraries[libraryAccount.value][key] = v } })
+const assets = libraryField('assets')
+const history = libraryField('history')
+const canUseOrg = ref(false)
+onMounted(() => { canUseOrg.value = hasWorkspace() })
+const libraryChoice = computed({
+  get: () => libraryAccount.value,
+  set: (kind) => {
+    saveAccount(kind)
+    toast(kind === 'org' ? '조직 계정으로 전환했어요.' : '개인 계정으로 전환했어요.')
+  },
+})
+let seq = Math.max(...Object.values(libraries).flatMap(l => [...l.assets, ...l.history]).map(i => i.id))
 const thumbs = assets.value.map(i => i.thumb)
 const tab = ref(props.initialTab)
 const loading = ref(true)
@@ -48,8 +62,8 @@ const items = computed(() => tab.value === 'assets' ? assets.value : history.val
 
 // 프로젝트 단위 관리: 기본은 현재 프로젝트만 보고, 전체 보기에서 다른 프로젝트 에셋을 가져온다.
 // 기본 프로젝트는 에셋이 가장 많은 대표 프로젝트(안3 가족 SUV 광고).
-const projects = ref([...LIBRARY_PROJECTS])
-const currentProject = ref('안3 가족 SUV 광고')
+const projects = libraryField('projects')
+const currentProject = libraryField('current')
 const scope = ref('project') // project | all
 const projectValue = computed({
   get: () => scope.value === 'all' ? '__all__' : currentProject.value,
@@ -60,15 +74,15 @@ const projectValue = computed({
     showSkeleton()
   },
 })
-const projectCount = (name, list = items.value) => list.filter(i => i.project === name).length
+const projectCount = (name, list = items.value) => list.filter(i => inProject(i, name)).length
 const projectOptions = computed(() => [
   { value: '__all__', label: '전체 프로젝트', badge: String(items.value.length) },
   ...projects.value.map(name => ({ value: name, label: name, badge: String(projectCount(name)) })),
 ])
-const scopedItems = computed(() => scope.value === 'all' ? items.value : items.value.filter(i => i.project === currentProject.value))
+const scopedItems = computed(() => scope.value === 'all' ? items.value : items.value.filter(i => inProject(i, currentProject.value)))
 const scopedCount = (t) => {
   const list = t === 'assets' ? assets.value : history.value
-  return scope.value === 'all' ? list.length : list.filter(i => i.project === currentProject.value).length
+  return scope.value === 'all' ? list.length : list.filter(i => inProject(i, currentProject.value)).length
 }
 const isProjectEmpty = computed(() => scope.value === 'project' && scopedItems.value.length === 0)
 const query = ref('')
@@ -128,19 +142,44 @@ function onMenuKey(e) {
   if (e.key === 'Escape') projMenuOpen.value = false
 }
 
-function removeItems(list) {
-  deletedBackup.value = { tab: tab.value, items: list }
+// 삭제와 빼기는 다르다: 원본은 삭제, 연결만 된 에셋은 이 프로젝트에서 빼고 원본은 남긴다.
+const linkedHere = item => scope.value === 'project' && isLinkedTo(item, currentProject.value)
+const selectedLinked = computed(() => selectedItems.value.filter(linkedHere))
+const selectedOriginals = computed(() => selectedItems.value.filter(i => !linkedHere(i)))
+const deleteAsk = ref(null) // 연결된 프로젝트가 있는 에셋을 지우기 전 확인
+function askDelete(list) {
+  if (tab.value === 'assets' && list.some(hasLinks)) deleteAsk.value = list
+  else removeItems(list)
+}
+function confirmDelete() {
+  removeItems(deleteAsk.value)
+  deleteAsk.value = null
+}
+function deselect(list) {
   const ids = new Set(list.map(i => i.id))
-  if (tab.value === 'assets') assets.value = assets.value.filter(i => !ids.has(i.id))
-  else history.value = history.value.filter(i => !ids.has(i.id))
-  clearSelection()
+  selected.value = new Set([...selected.value].filter(id => !ids.has(id)))
+  return ids
+}
+function keepBackup(backup) {
+  deletedBackup.value = backup
   clearTimeout(undoTimer)
   undoTimer = setTimeout(() => { deletedBackup.value = null }, 8000)
 }
+function removeItems(list) {
+  const ids = deselect(list)
+  if (tab.value === 'assets') assets.value = assets.value.filter(i => !ids.has(i.id))
+  else history.value = history.value.filter(i => !ids.has(i.id))
+  keepBackup({ tab: tab.value, items: list })
+}
+function unlinkItems(list) {
+  assets.value = unlinkFrom(assets.value, deselect(list), currentProject.value)
+  keepBackup({ unlinkedFrom: currentProject.value, items: list })
+}
 function undoDelete() {
   if (!deletedBackup.value) return
-  const { tab: t, items: list } = deletedBackup.value
-  if (t === 'assets') assets.value = [...list, ...assets.value]
+  const { tab: t, items: list, unlinkedFrom } = deletedBackup.value
+  if (unlinkedFrom) assets.value = linkTo(assets.value, new Set(list.map(i => i.id)), unlinkedFrom)
+  else if (t === 'assets') assets.value = [...list, ...assets.value]
   else history.value = [...list, ...history.value]
   deletedBackup.value = null
 }
@@ -149,19 +188,14 @@ function saveToAssets(item) {
   assets.value = [{ ...item, id: ++seq, date: seq }, ...assets.value]
   toast.success('에셋에 저장했어요')
 }
-// 다른 프로젝트 에셋 가져오기: 복사본을 현재 프로젝트에 만들고 원본 프로젝트를 출처로 남긴다
+// 다른 프로젝트 에셋 가져오기: 복사본을 만들지 않고 원본에 연결한다 (2026-12-25 Cha)
+const canImport = item => tab.value === 'assets' && scope.value === 'all' && canManageProject.value && !inProject(item, currentProject.value)
 function importItems(list) {
-  const targets = list.filter(i => i.project !== currentProject.value)
-  const fresh = targets.filter(i => !assets.value.some(a => a.project === currentProject.value && a.name === i.name && a.sourceProject === i.project))
-  if (!fresh.length) { toast('이미 이 프로젝트에 있어요'); return }
-  assets.value = [
-    ...fresh.map(i => ({ ...i, id: ++seq, date: seq, project: currentProject.value, sourceProject: i.project, fav: false })),
-    ...assets.value,
-  ]
+  assets.value = linkTo(assets.value, new Set(list.map(i => i.id)), currentProject.value)
   clearSelection()
-  toast.success('이 프로젝트로 가져왔어요')
+  toast.success('이 프로젝트에 원본을 연결했어요')
 }
-const importableSelected = computed(() => selectedItems.value.filter(i => i.project !== currentProject.value))
+const importableSelected = computed(() => selectedItems.value.filter(canImport))
 
 // 프로젝트 메뉴(복사·이름 변경)
 const projMenuOpen = ref(false)
@@ -182,7 +216,7 @@ const downloadOpen = ref(false)
 const projectVideos = computed(() => {
   const seen = new Set()
   return [...assets.value, ...history.value]
-    .filter(i => i.kind === 'video' && i.project === currentProject.value)
+    .filter(i => i.kind === 'video' && inProject(i, currentProject.value))
     .filter(i => !seen.has(i.name) && seen.add(i.name))
 })
 // 컷 편집에서 고를 영상. 목업 길이("0:08")를 초로 바꾸고, 길이가 없으면 5초로 본다.
@@ -214,9 +248,7 @@ function doCopyProject() {
   const idx = projects.value.indexOf(from)
   projects.value = [...projects.value.slice(0, idx + 1), name, ...projects.value.slice(idx + 1)]
   if (copyScope.value === 'assets') {
-    const copies = assets.value.filter(a => a.project === from)
-      .map(a => ({ ...a, id: ++seq, date: seq, project: name, sourceProject: from }))
-    assets.value = [...copies, ...assets.value]
+    assets.value = linkTo(assets.value, new Set(assets.value.filter(a => inProject(a, from)).map(a => a.id)), name)
   }
   copyOpen.value = false
   if (copySwitch.value) { currentProject.value = name; scope.value = 'project'; clearSelection() }
@@ -233,16 +265,21 @@ function doRenameProject() {
   if (projects.value.includes(name)) { toast('이미 있는 프로젝트 이름이에요'); return }
   const from = currentProject.value
   projects.value = projects.value.map(p => p === from ? name : p)
-  const fix = list => list.map(i => ({
-    ...i,
-    project: i.project === from ? name : i.project,
-    sourceProject: i.sourceProject === from ? name : i.sourceProject,
-  }))
-  assets.value = fix(assets.value)
-  history.value = fix(history.value)
+  assets.value = renameProjectIn(assets.value, from, name)
+  history.value = renameProjectIn(history.value, from, name)
   currentProject.value = name
+  deletedBackup.value = null
   renameOpen.value = false
   toast.success('프로젝트 이름을 바꿨어요')
+}
+
+// 새 프로젝트: 만들면 바로 그 프로젝트로 옮겨 간다
+const createOpen = ref(false)
+function doCreateProject(name) {
+  projects.value = [name, ...projects.value]
+  projectValue.value = name
+  createOpen.value = false
+  toast.success('프로젝트를 만들었어요')
 }
 
 // 생성물 상세: 프롬프트·모델·옵션·레퍼런스·크레딧·일시
@@ -302,6 +339,18 @@ const totalSize = computed(() => virtualizer.value.getTotalSize())
 function measureRow(el) {
   if (el) virtualizer.value.measureElement(el)
 }
+// 라이브러리(개인/조직)가 바뀌면 고르던 것과 열린 창을 모두 비운다.
+watch(libraryAccount, () => {
+  scope.value = 'project'
+  clearSelection()
+  resetFilters()
+  deletedBackup.value = null
+  deleteAsk.value = null
+  detail.value = null
+  closeSend()
+  projMenuOpen.value = createOpen.value = copyOpen.value = renameOpen.value = downloadOpen.value = cardEditOpen.value = false
+  showSkeleton()
+})
 // 탭·프로젝트·보기 방식이 바뀌면 맨 위부터 보여준다.
 watch([tab, scope, currentProject, view], () => {
   nextTick(() => virtualizer.value.scrollToOffset(0))
@@ -322,8 +371,10 @@ watch([tab, scope, currentProject, view], () => {
       <input ref="fileInput" type="file" accept="image/*,video/*,audio/*" multiple class="hidden" aria-label="에셋 올리기" @change="onUpload">
     </div>
     <p class="mt-1.5 max-w-160 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">
-      {{ tab === 'assets' ? '에셋은 프로젝트별로 쌓입니다. 전체 보기에서 다른 프로젝트 에셋을 가져와 모든 도구에서 다시 쓸 수 있어요.' : '만든 결과와 사용한 프롬프트가 프로젝트별로 기한 없이 보관돼요. 다시 로그인해도 그대로 있어요.' }}
+      {{ tab === 'assets' ? '에셋은 프로젝트별로 쌓입니다. 전체 보기에서 다른 프로젝트 에셋을 연결해 모든 도구에서 다시 쓸 수 있어요.' : '만든 결과와 사용한 프롬프트가 프로젝트별로 기한 없이 보관돼요. 다시 로그인해도 그대로 있어요.' }}
     </p>
+    <!-- 개인·조직 라이브러리는 따로다. 고르면 헤더의 계정과 크레딧도 함께 바뀐다. -->
+    <SegmentControl v-if="canUseOrg" v-model="libraryChoice" class="x-seg-keep mt-4 w-75 max-w-full" aria-label="라이브러리 고르기" :options="[{ value: 'personal', label: '개인 라이브러리' }, { value: 'org', label: '조직 라이브러리' }]" />
     <!-- 프로젝트 선택 -->
     <div class="mt-4 flex flex-wrap items-center gap-2">
       <SelectMenu v-model="projectValue" :options="projectOptions" aria-label="프로젝트 선택" searchable :class="isMo ? 'w-full basis-full' : ''">
@@ -336,6 +387,7 @@ watch([tab, scope, currentProject, view], () => {
           </XButton>
         </template>
       </SelectMenu>
+      <XButton variant="outline" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm)" data-own-action @click="createOpen = true"><FolderPlus :size="16" />새 프로젝트</XButton>
       <div class="relative">
         <XButton variant="outline" aria-label="프로젝트 메뉴" aria-haspopup="menu" :aria-expanded="projMenuOpen" :disabled="!canManageProject"
           class="flex h-11 w-11 items-center justify-center disabled:opacity-40"
@@ -430,7 +482,7 @@ watch([tab, scope, currentProject, view], () => {
         <div class="p-3">
           <p class="line-clamp-2 break-keep text-(length:--x-text-sm) font-semibold leading-snug text-(--x-text)" :title="item.name">{{ item.name }}</p>
           <p class="mt-0.5 truncate text-(length:--x-text-xs) text-(--x-text-3)"><span>{{ item.project }}</span> › <span>{{ item.type }}</span> · <span>{{ item.meta }}</span><span v-if="item.dateLabel"> · </span><span v-if="item.dateLabel">{{ item.dateLabel }}</span></p>
-          <p class="mt-1.5 flex flex-wrap items-center gap-2"><span v-if="item.sourceProject" class="text-(length:--x-text-xs) text-(--x-text-3)">원본 프로젝트</span><span v-if="item.sourceProject" class="rounded-md bg-(--x-brand)/15 px-1.5 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-brand)">{{ item.sourceProject }}</span></p>
+          <p class="mt-1.5 flex flex-wrap items-center gap-2"><span v-if="linkedHere(item)" class="text-(length:--x-text-xs) text-(--x-text-3)">원본 프로젝트</span><span v-if="linkedHere(item)" class="rounded-md bg-(--x-brand)/15 px-1.5 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-brand)">{{ item.project }}</span></p>
           <p v-if="item.expired" class="mt-1.5 text-(length:--x-text-xs) text-(--x-error)">다운로드 링크가 만료됐어요</p>
           <div class="mt-2.5 flex flex-wrap gap-2">
             <XButton variant="outline" class="flex h-11 min-w-35 flex-1 items-center justify-center gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm)" @click="openSend(item)">
@@ -440,7 +492,7 @@ watch([tab, scope, currentProject, view], () => {
             <XButton variant="outline" aria-label="상세 보기" title="상세 보기" class="flex h-11 w-11 shrink-0 items-center justify-center" @click="detail = item"><Info :size="16" /></XButton>
             <a :href="item.thumb" :download="item.name" aria-label="다운로드" title="다운로드" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="16" /></a>
           </div>
-          <XButton variant="outline" v-if="tab === 'assets' && scope === 'all' && item.project !== currentProject"
+          <XButton variant="outline" v-if="canImport(item)"
             class="mt-1.5 flex h-11 w-full items-center justify-center gap-2 px-3 text-(length:--x-text-sm)"
             @click="importItems([item])"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
         </div>
@@ -464,10 +516,10 @@ watch([tab, scope, currentProject, view], () => {
         </div>
         <div class="min-w-0 flex-1">
           <p class="truncate text-(length:--x-text-sm) font-semibold text-(--x-text)">{{ item.name }}</p>
-          <p class="mt-0.5 truncate text-(length:--x-text-xs) text-(--x-text-3)"><span>{{ item.project }}</span> › <span>{{ item.type }}</span> · <span>{{ item.meta }}</span> · <span>{{ item.origin }}</span><span v-if="item.sourceProject"> · </span><span v-if="item.sourceProject">원본 프로젝트</span><span v-if="item.sourceProject"> {{ item.sourceProject }}</span></p>
+          <p class="mt-0.5 truncate text-(length:--x-text-xs) text-(--x-text-3)"><span>{{ item.project }}</span> › <span>{{ item.type }}</span> · <span>{{ item.meta }}</span> · <span>{{ item.origin }}</span><span v-if="linkedHere(item)"> · </span><span v-if="linkedHere(item)">원본 프로젝트</span></p>
         </div>
         <span class="hidden shrink-0 rounded-md bg-white/[0.06] px-1.5 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-text-soft) sm:block">{{ item.type }}</span>
-        <XButton variant="outline" v-if="tab === 'assets' && scope === 'all' && item.project !== currentProject" class="flex h-11 shrink-0 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="importItems([item])"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
+        <XButton variant="outline" v-if="canImport(item)" class="flex h-11 shrink-0 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="importItems([item])"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
         <XButton variant="outline" aria-label="상세 보기" title="상세 보기" class="flex h-11 w-11 shrink-0 items-center justify-center" @click="detail = item"><Info :size="16" /></XButton>
         <XButton variant="outline" class="flex h-11 shrink-0 items-center gap-1 px-3 text-(length:--x-text-sm)" @click="openSend(item)">레퍼런스로 쓰기<ChevronDown :size="14" /></XButton>
         </template>
@@ -503,7 +555,7 @@ watch([tab, scope, currentProject, view], () => {
 
   <!-- 삭제 되돌리기 -->
   <div v-if="deletedBackup" class="absolute bottom-24 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-(--x-border) bg-(--x-elevated) py-2 pl-4 pr-2 shadow-2xl" role="status">
-    <span class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><span>{{ deletedBackup.items.length }}</span><span>개를 삭제했어요</span></span>
+    <span class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><span>{{ deletedBackup.items.length }}</span><span>{{ deletedBackup.unlinkedFrom ? '개를 이 프로젝트에서 뺐어요' : '개를 삭제했어요' }}</span></span>
     <XTextButton type="button" class="flex h-11 items-center gap-1 rounded-lg px-3 text-(length:--x-text-sm) font-bold text-(--x-brand) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="undoDelete"><RotateCcw :size="15" />되돌리기</XTextButton>
   </div>
 
@@ -513,10 +565,11 @@ watch([tab, scope, currentProject, view], () => {
       <span class="px-2 text-(length:--x-text-sm) font-bold text-(--x-text)"><span>{{ selected.size }}</span><span>개 선택됨</span></span>
       <XTextButton type="button" class="flex h-11 items-center rounded-xl px-3 text-(length:--x-text-sm) font-bold text-(--x-text-soft) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="selectAllVisible">보이는 것 모두 선택</XTextButton>
       <span class="flex-1" />
-      <XButton variant="outline" v-if="tab === 'assets' && scope === 'all' && importableSelected.length" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="importItems(importableSelected)"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
+      <XButton variant="outline" v-if="importableSelected.length" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="importItems(importableSelected)"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
       <XButton class="flex h-11 items-center gap-1 px-4 text-(length:--x-text-sm)" @click="openSend()">레퍼런스로 쓰기<ChevronDown :size="15" /></XButton>
       <a v-if="selectedItems[0]" :href="selectedItems[0].thumb" :download="selectedItems[0].name" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) px-3.5 text-(length:--x-text-sm) font-semibold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="15" />다운로드</a>
-      <XButton variant="outline" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm) text-(--x-error-soft)" @click="removeItems(selectedItems)"><Trash2 :size="15" />삭제</XButton>
+      <XButton v-if="selectedLinked.length" variant="outline" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="unlinkItems(selectedLinked)"><FolderMinus :size="15" />이 프로젝트에서 빼기</XButton>
+      <XButton v-if="selectedOriginals.length" variant="outline" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm) text-(--x-error-soft)" @click="askDelete(selectedOriginals)"><Trash2 :size="15" />삭제</XButton>
       <XIconButton type="button" aria-label="선택 해제" class="flex h-11 w-11 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="clearSelection"><X :size="17" /></XIconButton>
     </div>
   </div>
@@ -534,6 +587,17 @@ watch([tab, scope, currentProject, view], () => {
       </a>
   </XModal>
 
+  <!-- 삭제 전 확인: 연결된 프로젝트가 있다는 사실만 알린다 (2026-12-25 Cha) -->
+  <XModal sheet v-if="deleteAsk" class="z-40" title="연결된 프로젝트가 있어요" @close="deleteAsk = null">
+      <p class="text-(length:--x-text-sm) text-(--x-text-2)">삭제하면 연결된 프로젝트에서도 보이지 않아요.</p>
+      <div class="mt-4 flex gap-2">
+        <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center text-(length:--x-text-sm)" @click="deleteAsk = null">취소</XButton>
+        <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center gap-2 text-(length:--x-text-sm) text-(--x-error-soft)" data-own-action @click="confirmDelete"><Trash2 :size="15" />삭제</XButton>
+      </div>
+  </XModal>
+
+  <LibraryCreateProject v-if="createOpen" :account="libraryAccount" :projects="projects" @close="createOpen = false" @create="doCreateProject" />
+
   <!-- 프로젝트 복사 -->
   <XModal sheet v-if="copyOpen" class="z-40" title="프로젝트 복사" :subtitle="currentProject" @close="copyOpen = false">
       <label class="block text-(length:--x-text-xs) font-bold text-(--x-text-2)">새 프로젝트 이름</label>
@@ -543,7 +607,7 @@ watch([tab, scope, currentProject, view], () => {
         <XMenuItem type="button" role="radio" :aria-checked="copyScope === 'assets'" class="flex h-11 flex-1 items-center justify-center rounded-(--x-radius-md) text-(length:--x-text-sm) font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="copyScope === 'assets' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)'" @click="copyScope = 'assets'">에셋 포함</XMenuItem>
         <XMenuItem type="button" role="radio" :aria-checked="copyScope === 'settings'" class="flex h-11 flex-1 items-center justify-center rounded-(--x-radius-md) text-(length:--x-text-sm) font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="copyScope === 'settings' ? 'bg-(--x-brand) text-(--x-on-brand)' : 'text-(--x-text-2) hover:bg-(--x-elevated)'" @click="copyScope = 'settings'">설정만</XMenuItem>
       </div>
-      <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">생성 기록은 복사되지 않아요. 복사된 에셋에는 원본 프로젝트가 출처로 표시됩니다.</p>
+      <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">생성 기록은 복사되지 않아요. 에셋은 복사하지 않고 원본에 연결해요.</p>
       <label class="mt-3 flex min-h-11 cursor-pointer items-center gap-2.5 text-(length:--x-text-sm) font-semibold text-(--x-text)">
         <input v-model="copySwitch" type="checkbox" class="h-5 w-5 accent-(--x-brand)">복사 후 새 프로젝트로 전환
       </label>
@@ -591,7 +655,7 @@ watch([tab, scope, currentProject, view], () => {
       </div>
       <div class="p-5">
         <p class="text-(length:--x-text-base) font-bold text-(--x-text)">{{ detail.name }}</p>
-        <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)"><span>{{ detail.project }}</span><span v-if="detail.sourceProject"> · </span><span v-if="detail.sourceProject">원본 프로젝트</span><span v-if="detail.sourceProject"> {{ detail.sourceProject }}</span></p>
+        <p class="mt-1 text-(length:--x-text-xs) text-(--x-text-3)"><span v-if="linkedHere(detail)">원본 프로젝트</span><span v-if="linkedHere(detail)"> · </span><span>{{ detail.project }}</span></p>
 
         <div class="mt-4 flex items-center gap-2">
           <p class="flex-1 text-(length:--x-text-xs) font-bold text-(--x-text-2)">사용한 프롬프트</p>
