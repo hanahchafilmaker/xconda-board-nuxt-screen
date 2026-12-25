@@ -6,6 +6,7 @@
      본인 이름은 직접 변경 불가, 기존 결과물에는 당시 이름 유지.
      결정 67 Flex Board 실행 시 프로젝트 예산에서 차감. -->
 <script setup>
+import { orgRole } from '~/composables/useAccount'
 import { PRICING_PLANS } from '~/data/pricing'
 import { computed, nextTick, ref, useId, watch } from 'vue'
 import { ArrowRight, Building2, Check, ChevronDown, CircleCheck, Clock, Crown, Ellipsis, Folder, FolderKanban, Info, Lock, Mail, Search, Send, Sparkles, TriangleAlert, UserPlus, Users, Wallet, X } from '@lucide/vue'
@@ -69,7 +70,7 @@ const groupOptions = [
   { value: 'daily', label: '일상' },
   { value: 'manage', label: '관리' },
 ]
-const previewRole = ref('owner')
+const previewRole = orgRole // 라이브러리의 새 프로젝트 권한도 같은 값을 본다
 const isAdmin = computed(() => previewRole.value === 'owner')
 // 플랜 업그레이드 → 요금제 화면의 '조직 요금제' 탭으로 연다
 function toOrgPricing() {
