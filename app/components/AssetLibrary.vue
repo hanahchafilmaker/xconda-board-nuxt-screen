@@ -312,9 +312,9 @@ watch([tab, scope, currentProject, view], () => {
 <div class="relative flex min-h-0 flex-1 flex-col" @keydown="onMenuKey">
   <!-- 머리말 -->
   <div :class="isMo ? 'px-4 pt-4' : 'px-6 pt-6'">
-    <p v-if="!isMo" class="text-(length:--x-text-xs) text-(--x-text-3)">홈 / 프로젝트</p>
+    <p v-if="!isMo" class="text-(length:--x-text-xs) text-(--x-text-3)">홈 / 라이브러리</p>
     <div class="mt-1 flex flex-wrap items-center gap-3">
-      <h2 :class="isMo ? 'text-(length:--x-text-base) font-bold' : 'text-(length:--x-text-xl) font-semibold'">프로젝트</h2>
+      <h2 :class="isMo ? 'text-(length:--x-text-base) font-bold' : 'text-(length:--x-text-xl) font-semibold'">라이브러리</h2>
       <span class="flex-1" />
       <XButton variant="outline" data-asset-upload class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm)" @click="fileInput?.click()">
         <Upload :size="16" />에셋 올리기

@@ -75,7 +75,7 @@ const pcDirectCards = [
 
       <BlocksStartCardGrid variant="tool" :items="pcHeroCards" grid-class="grid grid-cols-3 gap-5" card-class="gap-0 py-0" content-class="px-5 py-4" eyebrow-class="x-eyebrow mt-4" title-class="mt-2 text-(length:--x-text-xl) font-bold tracking-[-0.3px] text-(--x-text-strong)" description-class="mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)" />
 
-      <BlocksScreenSection title="프로젝트 · 최근 에셋" head-class="x-section-head mt-12">
+      <BlocksScreenSection title="라이브러리 · 최근 에셋" head-class="x-section-head mt-12">
         <template #action>
           <XButton as="a" href="#screen-18" variant="outline" class="h-9 whitespace-nowrap px-4 text-(length:--x-text-sm) font-medium text-(--x-text)">모두 보기 →</XButton>
         </template>

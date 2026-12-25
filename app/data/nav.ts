@@ -26,9 +26,10 @@ export type ShellLink = {
 
 // PC 상단 주 메뉴: 스튜디오 ▾(드롭다운, data/studio.ts) 다음에 이 순서로.
 // 체험하기는 랜딩 CTA와 중복이라 헤더에서 뺀다 (Cha 2026-12-19 메뉴 축소).
-// 프로젝트·커뮤니티는 헤더에 바로 둔다 (정책 결정 98, 2026-12-23 확인).
+// 라이브러리·커뮤니티는 헤더에 바로 둔다 (정책 결정 98, 2026-12-23 확인).
+// 이 화면 이름은 어디서나 「라이브러리」, 「프로젝트」는 그 안의 묶음 이름으로만 쓴다 (2026-12-25).
 export const TOP_NAV: ShellLink[] = [
-  { label: '프로젝트', screen: 18 },
+  { label: '라이브러리', screen: 18 },
   { label: '커뮤니티', screen: 22 },
   { label: '가이드', screen: 24 },
   { label: '허브', href: HUB_URL },
@@ -39,7 +40,7 @@ export const TOP_NAV: ShellLink[] = [
 ]
 
 // 좁은 폭 햄버거(≡) 메뉴: 맨 위 "제작"(도구 찾기 + 스튜디오 6화면) 다음에 이 묶음.
-// Q&A·가입은 헤더에도 있고, 프로젝트는 라이브러리(18)와 같은 화면이라 뺀다 (Cha 2026-12-19).
+// Q&A·가입은 헤더에도 있고, 라이브러리는 "내 공간"에 있다 (Cha 2026-12-19).
 export const MOBILE_MENU: { head: string, links: ShellLink[] }[] = [
   { head: '내 공간', links: [{ label: '라이브러리', screen: 18 }, { label: '워크스페이스', screen: 45 }] },
   { head: '둘러보기', links: [
@@ -58,7 +59,7 @@ export const MOBILE_MENU: { head: string, links: ShellLink[] }[] = [
 // 계정 메뉴 (썸네일 클릭). 개인일 때만 "내 계정" 묶음과 로그아웃이 보인다.
 export const ACCOUNT_MENU = {
   personal: [
-    { head: '내 계정', links: [{ label: '프로젝트', screen: 18 }, { label: '어드민', screen: 47 }] },
+    { head: '내 계정', links: [{ label: '라이브러리', screen: 18 }, { label: '어드민', screen: 47 }] },
     { head: '', links: [{ label: '로그아웃', screen: 1 }] },
   ],
   org: [
