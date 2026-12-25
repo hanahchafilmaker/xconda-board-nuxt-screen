@@ -78,7 +78,7 @@ const pcHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
 
   <XModal v-show="pcShowSignup" class="z-10" title="가입하고 시작하기" @close="pcShowSignup = false">
     <p class="text-(length:--x-text-xs) text-(--x-text-3)">가입하면 고른 화면으로 바로 돌아가요.</p>
-    <p class="mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">신규 가입 인증 보상(500 크레딧)은 2026년 11월 29일부터 일시 중단됐어요. 재개되면 따로 알려 드려요.</p>
+    <p class="mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">신규 회원은 이메일이나 휴대폰 인증을 마치면 500 크레딧을 자동으로 받아요. 기존 회원은 제외돼요.</p>
     <div class="signup-actions mt-4 flex gap-2">
       <XButton as="a" href="#screen-13" class="h-10 flex-1 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">가입하고 계속</XButton>
       <XButton variant="outline" class="h-10 flex-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcShowSignup = false">이미 계정이 있어요</XButton>
