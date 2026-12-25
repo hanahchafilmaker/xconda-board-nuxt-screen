@@ -926,7 +926,7 @@ const UIUX_TABS: Record<UiuxKind, { title: string, desc: string, tabs: [string, 
     ['설정', '<div class="service-uiux-list"><span>조직 이름</span><span>기본 저장 위치 · 프로젝트 출력물</span><span>로그인 유지 · 자동 연장</span></div>'],
     ['사용량', '<p class="service-uiux-line">이번 달 사용 <strong>✦ 18,240</strong></p><div class="service-uiux-bar"><i style="width:46%"></i></div><p class="service-uiux-note">조직 지갑 사용량이에요.</p>'],
     ['감사 로그', '<div class="service-uiux-list"><span>멤버 초대 · 오늘</span><span>크레딧 배분 · 어제</span><span>프로젝트 공유 상태 변경 · 어제</span></div>'],
-    ['결제', '<p class="service-uiux-line">조직 결제는 준비 중이에요. 조직 소유자만 결제할 수 있고, 관리자는 결제 상태만 볼 수 있어요.</p><button type="button" class="service-uiux-btn" disabled>조직 결제 (준비 중)</button>'],
+    ['결제', '<p class="service-uiux-line">조직 구독은 매월 자동결제예요. 연간 요금을 한 번에 내는 결제는 추후 열려요.</p><p class="service-uiux-line">조직 결제는 조직 소유자만 할 수 있어요. 관리자는 결제 상태만 볼 수 있어요.</p><a href="#screen-20" class="service-uiux-btn">조직 플랜 보기</a>'],
     ['운영자 콘솔', '<div class="service-uiux-list"><span>상담 신청 승인 대기</span><span>조직 검색</span><span>크레딧 발행·회수</span><span>환불 기록</span></div><p class="service-uiux-note">관리자 화면과 분리해 권한 있는 운영자만 봐요.</p>'],
   ] },
   'result-save': { title: '저장·공유', desc: '결과 저장 위치와 공유 상태를 확인해요.', tabs: [

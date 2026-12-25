@@ -54,6 +54,7 @@ const current = computed(() => steps[step.value - 1])
         <p><span>레퍼런스</span><strong>1장 (@Image1)</strong></p>
         <p><span>길이 · 화질</span><strong>5초 · 초안 480p</strong></p>
         <p class="x-start-total"><span>예상 크레딧</span><strong>✦ 205</strong></p>
+        <CostAfterLine :credits="205" />
       </div>
 
       <div v-else class="x-start-quote">
