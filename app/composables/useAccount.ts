@@ -27,3 +27,8 @@ export function saveAccount(kind: AccountKind) {
 }
 /** 지금 열어야 할 라이브러리. 조직 소속이 없으면 언제나 개인 라이브러리다. */
 export const libraryAccount = computed<AccountKind>(() => currentAccount.value === 'org' && hasWorkspace() ? 'org' : 'personal')
+
+// 조직에서 내 역할. 조직 관리자는 소유자 1명뿐이다(정책 결정 22·61). 워크스페이스의 권한 미리보기가 바꾼다.
+export const orgRole = ref<'owner' | 'member'>('owner')
+/** 새 프로젝트를 만들 수 있는가: 조직에서는 관리자(소유자)만 (2026-12-25 Cha). 복사도 새로 만드는 것이라 같다. */
+export const canCreateProject = computed(() => libraryAccount.value === 'personal' || orgRole.value === 'owner')
