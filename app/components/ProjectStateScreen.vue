@@ -103,8 +103,8 @@ const tab = ref(STATE_CFG[props.state].tab)
   <div class="flex h-207.5">
     <main class="x-page flex min-w-0 flex-1 flex-col">
       <div class="x-page-head">
-        <p class="x-eyebrow">홈 / 프로젝트</p>
-        <h1 class="x-h1">프로젝트</h1>
+        <p class="x-eyebrow">홈 / 라이브러리</p>
+        <h1 class="x-h1">라이브러리</h1>
         <p class="x-subtitle">{{ cfg.subtitle }}</p>
       </div>
 <div class="flex flex-wrap items-center gap-1.5">

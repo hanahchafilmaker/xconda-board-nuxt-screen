@@ -58,7 +58,7 @@ const pcShowVerify = ref(false)
       </div>
 
       <div class="mt-0 flex items-center gap-3 pt-6">
-        <h2 class="text-(length:--x-text-sm) font-semibold">프로젝트 · 최근 에셋</h2>
+        <h2 class="text-(length:--x-text-sm) font-semibold">라이브러리 · 최근 에셋</h2>
         <XButton as="a" href="#screen-18" variant="outline" class="h-8 w-23 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">모두 보기 →</XButton>
       </div>
       <div class="mt-0 flex flex-wrap gap-4 pt-3">
@@ -127,7 +127,7 @@ const pcShowVerify = ref(false)
   </div>
   <XDropdown v-show="pcShowProfile" class="x-popover absolute top-13.25 right-4 z-10 w-55 gap-0 py-0 shadow-xl">
     <CardContent class="space-y-0 p-4">
-      <a href="#screen-18" class="contents"><div class="flex h-9 items-center justify-between px-2 py-0"><span class="text-(length:--x-text-xs)">프로젝트</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">에셋 29개</span></div></a>
+      <a href="#screen-18" class="contents"><div class="flex h-9 items-center justify-between px-2 py-0"><span class="text-(length:--x-text-xs)">라이브러리</span><span class="text-(length:--x-text-xs) text-(--x-text-3)">에셋 29개</span></div></a>
       <div class="my-1 border-t border-(--x-border)" />
       <div class="my-1 border-t border-(--x-border)" />
       <XButton as="a" href="#screen-01" variant="ghost" class="h-9 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">로그아웃</XButton>

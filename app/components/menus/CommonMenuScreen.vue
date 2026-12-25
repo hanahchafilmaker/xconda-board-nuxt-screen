@@ -57,7 +57,7 @@ const { onDragPointerDown: moOnDragPointerDown, onDragClickCapture: moOnDragClic
       </div>
 
       <div class="mt-0 flex items-center gap-3 pt-6">
-        <h2 class="text-(length:--x-text-sm) font-semibold">프로젝트 · 최근 에셋</h2>
+        <h2 class="text-(length:--x-text-sm) font-semibold">라이브러리 · 최근 에셋</h2>
         <XButton as="a" href="#screen-18" variant="outline" class="h-8 w-23 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">모두 보기 →</XButton>
       </div>
       <div class="mt-0 flex flex-wrap gap-4 pt-3">

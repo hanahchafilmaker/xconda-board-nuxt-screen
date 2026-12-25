@@ -69,7 +69,7 @@ export async function startStudioTour(device: 'pc' | 'ta' | 'mo', lang: Lang) {
     {
       element: '[data-tour="studio-projects"]',
       popover: {
-        title: t('내 프로젝트'),
+        title: t('라이브러리'),
         description: t('만든 결과와 에셋이 프로젝트별로 쌓여요. 다른 도구에서 다시 쓸 수 있어요.'),
       },
     },
