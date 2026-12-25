@@ -177,10 +177,10 @@ export const HUB_ITEMS: HubItem[] = [
     related: ['flex-board-guide', 'blocking-board-guide'],
   },
   {
-    slug: 'welcome-credit-notice', kind: 'article', category: 'notice', date: '2026.11.29',
-    title: '웰컴 크레딧 신규 지급을 잠시 멈췄어요', thumbnail: thumbB,
-    summary: '다시 지급하게 되면 공지로 알려 드려요. 가입 후 만들기는 바로 할 수 있어요.',
-    body: ['웰컴 크레딧 신규 지급은 현재 잠시 중단된 상태입니다.', '지급이 재개되면 허브 공지와 서비스 화면으로 안내합니다.'],
+    slug: 'welcome-credit-notice', kind: 'article', category: 'notice', date: '2026.12.18',
+    title: '웰컴 크레딧 500 지급을 다시 시작했어요', thumbnail: thumbB,
+    summary: '신규 회원이 인증을 마치면 500 크레딧을 자동으로 드려요.',
+    body: ['가입한 뒤 이메일이나 휴대폰 인증을 마치면 웰컴 크레딧 500이 자동으로 지급됩니다.', '신규 회원만 받을 수 있으며 기존 회원은 제외됩니다.'],
     related: ['credit-policy-guide'],
   },
   {

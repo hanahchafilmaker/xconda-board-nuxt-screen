@@ -957,7 +957,7 @@ function openUiuxScreen(screen: HTMLElement, kind: UiuxKind, tab = 0) {
     try { verified = localStorage.getItem('xconda-verified') === '1' } catch { /* 무시 */ }
     verifySlot.innerHTML = verified
       ? '<p class="service-uiux-note">인증 완료 · 이용 제한이 풀렸어요.</p>'
-      : '<p class="service-uiux-note">신규 가입 인증 보상(500 크레딧)은 2026년 11월 29일부터 일시 중단됐어요. 재개되면 따로 알려 드려요.</p>'
+      : '<p class="service-uiux-note">신규 회원은 이메일이나 휴대폰 인증을 마치면 500 크레딧을 자동으로 받아요. 기존 회원은 제외돼요.</p>'
     // 버튼은 한 줄 액션 영역에 간격을 두고 나란히 (2026-12-20 간격 검수)
     if (!verified) el.querySelector('[data-verify-actions]')?.insertAdjacentHTML('afterbegin', '<button type="button" class="service-uiux-btn" data-uiux-verify>인증하기</button>')
   }
