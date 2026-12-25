@@ -230,8 +230,11 @@ function exportPremiere() {
     <div data-cut-bar class="flex min-h-14 shrink-0 items-center gap-2 border-b border-(--x-border) px-4 py-1.5">
       <XButton variant="outline" size="icon" class="w-11 shrink-0" aria-label="라이브러리로 돌아가기" @click="emit('close')"><ArrowLeft :size="16" /></XButton>
       <div class="mr-auto min-w-0 pl-1">
-        <p class="truncate text-(length:--x-text-base) font-bold text-(--x-text)">{{ project }}</p>
-        <p v-if="!isMo || !online" class="truncate text-(length:--x-text-xs)" :class="online ? 'text-(--x-text-3)' : 'text-(--x-error-soft)'" role="status">{{ online ? '저장됐어요' : '저장하지 못했어요. 연결되면 다시 저장할게요' }}</p>
+        <p class="truncate text-(length:--x-text-base) font-bold text-(--x-text)">컷 편집</p>
+        <p class="truncate text-(length:--x-text-xs) text-(--x-text-2)">{{ project }}</p>
+      </div>
+      <div v-if="!isMo || !online" class="min-w-0">
+        <p class="truncate text-(length:--x-text-xs)" :class="online ? 'text-(--x-text-3)' : 'text-(--x-error-soft)'" role="status">{{ online ? '저장됐어요' : '저장하지 못했어요. 연결되면 다시 저장할게요' }}</p>
       </div>
       <XButton variant="outline" size="icon" class="w-11 shrink-0" aria-label="되돌리기" title="되돌리기 (Ctrl+Z)" :disabled="!edit.undoStack.length" @click="edit.undo()"><Undo2 :size="16" /></XButton>
       <XButton variant="outline" size="icon" class="w-11 shrink-0" aria-label="다시 하기" title="다시 하기 (Shift+Ctrl+Z)" :disabled="!edit.redoStack.length" @click="edit.redo()"><Redo2 :size="16" /></XButton>

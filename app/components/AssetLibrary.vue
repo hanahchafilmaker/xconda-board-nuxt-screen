@@ -6,7 +6,7 @@ import { useMediaQuery } from '@vueuse/core'
 import {
   ArrowUpDown, AudioLines, Box, Building2, Check, ChevronDown, Clapperboard, CopyPlus, Download, Film,
   Copy, FolderOpen, Image as ImageIcon, Info, LayoutGrid, List, Lock, MoreHorizontal, Orbit, Pencil, Play, RefreshCw,
-  Plus, RotateCcw, Search, Star, Trash2, Upload, User, X,
+  Plus, RotateCcw, Scissors, Search, Star, Trash2, Upload, User, X,
 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { createLibraryCatalog, LIBRARY_PROJECTS } from '~/data/library-assets'
@@ -347,7 +347,7 @@ watch([tab, scope, currentProject, view], () => {
       </div>
       <span class="flex h-11 items-center rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-xs) font-bold text-(--x-text-2)">{{ projectKind }} 프로젝트</span>
       <a v-if="projectKind === '블로킹보드'" :href="href(42)" class="flex h-11 items-center gap-2 rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) no-underline hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><FolderOpen :size="15" />블로킹보드에서 열기</a>
-      <XButton variant="outline" v-else :disabled="!canManageProject" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm) disabled:opacity-40" @click="cardEditOpen = true"><FolderOpen :size="15" />프로젝트 불러오기</XButton>
+      <XButton variant="outline" :disabled="!canManageProject" title="영상을 컷 카드로 이어 붙이고 AI에게 맡겨요" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm) disabled:opacity-40" data-own-action @click="cardEditOpen = true"><Scissors :size="15" />컷 편집</XButton>
       <XButton variant="outline" :disabled="!canManageProject || !projectVideos.length" :title="projectVideos.length ? undefined : '이 프로젝트에는 영상이 없어요'" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm) disabled:opacity-40" data-own-action @click="downloadOpen = true"><Download :size="15" />영상 전체 다운로드</XButton>
       <p class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><Lock :size="13" />서버 라이브러리가 원본 · 프로젝트 멤버만 볼 수 있어요</p>
       <a :href="href(45)" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-(length:--x-text-sm) font-semibold text-(--x-text) no-underline transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Building2 :size="16" class="text-(--x-brand)" />워크스페이스</a>
