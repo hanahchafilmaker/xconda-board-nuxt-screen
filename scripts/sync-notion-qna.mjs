@@ -136,6 +136,14 @@ async function mapLimit(list, n, fn) {
   }))
   return out
 }
+// 노션에 남은 옛 문장 → 지금 안내. 웰컴 크레딧 500은 2026-12-18에 재개됐다.
+// 똑같은 문장만 바꾸므로 노션을 고치면 아무 일도 하지 않는다(그때 지우면 된다).
+// 허브 저장소의 src/content/factFixes.js와 같은 문장을 쓴다.
+const FACT_FIXES = [
+  ['현재 가입 시 무료 크레딧은 제공하지 않습니다.', '신규 회원은 이메일이나 휴대폰 인증을 마치면 웰컴 크레딧 500을 자동으로 받습니다.'],
+  ['신규 가입 웰컴 크레딧 지급은 일시 중단되었습니다.', '신규 회원은 인증을 마치면 웰컴 크레딧 500을 받을 수 있습니다(기존 회원 제외).'],
+]
+const fixFacts = text => FACT_FIXES.reduce((t, [from, to]) => t.replaceAll(from, to), text)
 const rank = (v) => {
   const n = Number.parseFloat(String(v ?? ''))
   return Number.isFinite(n) ? n : Infinity
@@ -174,7 +182,7 @@ try {
   const all = kept.map((r, i) => {
     const langs = splitLanguages(trees[i])
     const q = plain(r.properties[titleKey].title)
-    const a = (answerKey ? plain(r.properties[answerKey].rich_text) : langs.ko?.a) || ''
+    const a = fixFacts((answerKey ? plain(r.properties[answerKey].rich_text) : langs.ko?.a) || '')
     // 노션 번역이 없으면 저장소 번역 — 한국어가 그때와 같을 때만
     const s = saved[r.id.replace(/-/g, '')]
     const fresh = s && s.ko?.q === q && s.ko?.a === a

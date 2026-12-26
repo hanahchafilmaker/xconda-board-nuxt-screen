@@ -100,6 +100,15 @@ describe('노션 Q&A 동기화', () => {
     assert.equal(loc.ja['답a'], 'JA a')
     assert.match(log, /1개는 노션 한국어가 바뀌어/)
   })
+  it('웰컴 크레딧 중단 문장은 지급 중 문장으로 바꾸고 저장소 번역을 그대로 쓴다', () => {
+    const now = '신규 회원은 이메일이나 휴대폰 인증을 마치면 웰컴 크레딧 500을 자동으로 받습니다.'
+    const saved = { a: { ko: { q: '질문a', a: `앞. ${now}` }, en: { q: 'EN', a: 'EN a' }, ja: { q: 'JA', a: 'JA a' }, zh: { q: 'ZH', a: 'ZH a' } } }
+    for (const text of ['현재 가입 시 무료 크레딧은 제공하지 않습니다.', now]) {
+      const { items, loc } = run([page('a', '질문a')], body('a', `앞. ${text}`, []), { saved })
+      assert.deepEqual(items, [{ q: '질문a', a: `앞. ${now}` }])
+      assert.equal(loc.en[`앞. ${now}`], 'EN a')
+    }
+  })
   it('QNA_DUMP는 파일을 쓰지 않고 후보만 출력한다', () => {
     const { items, log } = run([page('a', '질문a')], body('a', '답a', []), { dump: 5 })
     assert.deepEqual(items, [{ q: '기존', a: '그대로' }])
