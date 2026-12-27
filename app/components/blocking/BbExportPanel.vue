@@ -1,10 +1,11 @@
 <!-- Blocking Board 내보내기 서랍(BbExportDrawer 형태) — 작업공간 위에 오른쪽 서랍으로 열림. 📤 내보내기 제목 + 2열 카드
-     (🎬영문 프롬프트/📋연출 노트/🎥무빙 영상/⚡한 번에 내보내기 ZIP/이미지 PNG/샷북/Flex Board로 보내기).
+     (🎬영문 프롬프트/📋연출 노트/🎥무빙 영상/⚡한 번에 내보내기 ZIP/✂️만든 영상 잇기/이미지 PNG/샷북/Flex Board로 보내기).
      목업만(변환·녹화·ZIP 생성 없음), @click 위임 1개. -->
 <script setup>
 import { computed, ref } from 'vue'
 import { ArrowLeft } from '@lucide/vue'
 import { toast } from 'vue-sonner'
+import BbClipJoin from './BbClipJoin.vue'
 import { SPLIT_GROUPS, SPLIT_MODELS, splitByModel, withReference } from '~/data/model-split'
 
 const props = defineProps({
@@ -164,6 +165,9 @@ function onClick(e) {
             <XTextButton type="button" :class="[btnBrand, btn]" data-act="zip">⚡ ZIP 한 번에 내려받기</XTextButton>
           </div>
         </section>
+
+        <!-- ✂️ 만든 영상 자동으로 잇기 -->
+        <BbClipJoin :device="device" :parts="splitParts" :max="splitLimit.max" :class="device === 'mo' ? '' : 'col-span-2'" />
 
         <!-- 이미지 PNG -->
         <section :class="card" aria-label="이미지 PNG">
