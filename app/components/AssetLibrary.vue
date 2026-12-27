@@ -460,20 +460,20 @@ watch([tab, scope, currentProject, view], () => {
         class="group overflow-hidden rounded-2xl border bg-(--x-card-muted) transition"
         :class="selected.has(item.id) ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border) hover:border-(--x-border-strong)'">
         <div class="relative aspect-video overflow-hidden bg-(--x-elevated)">
-          <XHitArea type="button" aria-label="상세 보기" class="absolute inset-0 block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="detail = item">
+          <XHitArea type="button" aria-label="상세 보기" title="상세 보기" class="absolute inset-0 block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--x-brand)" @click="detail = item">
             <img :src="item.thumb" :alt="item.name" class="h-full w-full object-cover" loading="lazy">
             <span v-if="item.kind === 'video'" class="absolute inset-0 flex items-center justify-center text-white"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-black/55"><Play :size="18" /></span></span>
             <span v-if="item.kind === 'audio'" class="absolute inset-0 flex items-center justify-center bg-black/35 text-(--x-brand)"><AudioLines :size="30" /></span>
           </XHitArea>
-          <XIconButton type="button" :aria-pressed="selected.has(item.id)" aria-label="선택"
-            class="absolute left-1.5 top-1.5 z-10 flex h-11 w-11 items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          <XIconButton type="button" :aria-pressed="selected.has(item.id)" aria-label="선택" :class="{ 'is-shown': selected.size > 0 }"
+            class="lib-hover-action absolute left-1.5 top-1.5 z-10 flex h-11 w-11 items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
             @click="toggleSelect(item)">
             <span class="flex h-6 w-6 items-center justify-center rounded-md border transition" :class="selected.has(item.id) ? 'border-(--x-brand) bg-(--x-brand) text-black' : 'border-white/50 bg-black/50 text-transparent group-hover:border-white'">
               <Check :size="15" stroke-width="3" />
             </span>
           </XIconButton>
-          <XIconButton type="button" :aria-pressed="item.fav" aria-label="즐겨찾기"
-            class="absolute right-1.5 top-1.5 z-10 flex h-11 w-11 items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          <XIconButton type="button" :aria-pressed="item.fav" aria-label="즐겨찾기" :class="{ 'is-shown': item.fav }"
+            class="lib-hover-action absolute right-1.5 top-1.5 z-10 flex h-11 w-11 items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
             @click="item.fav = !item.fav">
             <Star :size="18" :class="item.fav ? 'fill-(--x-brand) text-(--x-brand)' : 'fill-black/45 text-white'" />
           </XIconButton>
@@ -490,7 +490,6 @@ watch([tab, scope, currentProject, view], () => {
               레퍼런스로 쓰기<ChevronDown :size="14" />
             </XButton>
             <XButton variant="outline" v-if="tab === 'history'" aria-label="에셋으로 저장" title="에셋으로 저장" class="flex h-11 w-11 shrink-0 items-center justify-center" @click="saveToAssets(item)"><Plus :size="17" /></XButton>
-            <XButton variant="outline" aria-label="상세 보기" title="상세 보기" class="flex h-11 w-11 shrink-0 items-center justify-center" @click="detail = item"><Info :size="16" /></XButton>
             <a :href="item.thumb" :download="item.name" aria-label="다운로드" title="다운로드" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="16" /></a>
           </div>
           <XButton variant="outline" v-if="canImport(item)"
@@ -698,6 +697,12 @@ watch([tab, scope, currentProject, view], () => {
 </template>
 
 <style scoped>
+/* 카드의 선택·즐겨찾기는 마우스를 올리거나 키보드로 들어왔을 때만 (UX-038, 2026-12-27).
+   하나라도 고르는 중이거나 이미 즐겨찾기면 계속 보인다. 마우스가 없는 기기는 항상 보인다. */
+@media (hover: hover) and (pointer: fine) {
+  .lib-hover-action { opacity: 0; transition: opacity .15s; }
+  .group:hover .lib-hover-action, .group:focus-within .lib-hover-action, .lib-hover-action.is-shown { opacity: 1; }
+}
 .library-skeleton { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
 .library-skeleton-card { overflow:hidden; border:1px solid var(--x-border); border-radius:var(--x-radius-lg); background:var(--x-card-muted); padding-bottom:12px; }
 .library-skeleton-thumb,.library-skeleton-line,.library-skeleton-button { background:linear-gradient(100deg,var(--x-elevated) 40%,var(--x-border) 50%,var(--x-elevated) 60%); background-size:200% 100%; animation:library-skeleton-shimmer 1.2s ease-in-out infinite; }
