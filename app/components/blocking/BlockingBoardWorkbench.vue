@@ -127,6 +127,7 @@ const menus = computed(() => ({
       { label: '새 씬 · 프롬프트', act: 'go-create' },
       { label: 'JSON 불러오기', act: 'toast:JSON 불러오기 — 목업이라 파일은 열지 않아요' },
       { label: '라이브러리에 저장', act: 'save' },
+      { label: '내보내기', act: 'go-export' },
       { label: 'Blender JSON 내보내기', act: 'toast:Blender JSON 내보내기 — 목업이라 파일은 만들지 않아요' },
       { label: '오류 보고 복사', act: 'toast:오류 보고를 복사했어요 — 목업이에요' },
       { label: '오픈소스 고지', act: 'open-oss' },
@@ -618,7 +619,7 @@ function onFocusout(e) {
 
     <!-- 내보내기 서랍 — 영상 툴로 보내기 없음 (Cha 2026-12-17, Vibe 다듬기로 보내기만 유지) -->
     <div v-if="s.exportOpen" class="absolute inset-0 z-40 bg-(--x-panel)" role="dialog" aria-modal="true" aria-label="내보내기">
-      <BbExportPanel :device="props.device" :s="s" />
+      <BbExportPanel :device="props.device" :s="s" :cut-seconds="flexCuts.map(c => c.sec)" />
     </div>
 
     <!-- 도움말 / 단축키 안내 -->
