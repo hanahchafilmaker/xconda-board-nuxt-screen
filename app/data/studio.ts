@@ -12,8 +12,8 @@ export type StudioScreen = {
 }
 export const STUDIO_SCREENS: StudioScreen[] = [
   { id: 'sheet', head: '이미지', stage: '준비', label: '시트', en: 'Prepare · Sheets', screen: 7, moScreen: 7, screens: [7, 8, 9], moScreens: [7, 8, 9], modes: [
-    { id: 'character', label: '인물 시트', en: 'Character Sheet', screen: 7, moScreen: 7 },
-    { id: 'background', label: '공간 시트', en: 'Background Sheet', screen: 8, moScreen: 8 },
+    { id: 'character', label: '캐릭터 시트', en: 'Character Sheet', screen: 7, moScreen: 7 },
+    { id: 'background', label: '배경 시트', en: 'Background Sheet', screen: 8, moScreen: 8 },
     { id: 'turn', label: '360° 공간 턴', en: 'Turn', screen: 9, moScreen: 9 },
   ] },
   { id: 'image-create', head: '이미지', stage: '제작', label: '이미지 생성', en: 'Create · Image Generator', screen: 10, moScreen: 10, screens: [10], moScreens: [10], modes: [

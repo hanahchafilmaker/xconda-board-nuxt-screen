@@ -355,11 +355,12 @@ function updateFabAvoidance() {
   }
   fabDocked.value = false
   const panels = [...document.querySelectorAll('.x-scrim > *, .generic-menu, [role="dialog"], [role="alertdialog"], .vibe-float-win, .x-gen-bar')]
+    .filter(p => window.innerWidth >= 768 || !p.matches('.x-gen-bar')) // 좁은 화면의 생성 바는 findFabSpot이 같이 피한다
     .map(p => p.getBoundingClientRect())
     .filter(p => p.width > 40 && p.height > 40)
-  if (!panels.length) { fabAvoidPos.value = null; return }
   // 비켜난 상태에서 다시 계산할 때도 원래 자리 기준으로 본다 (제자리 복귀·재회피 반복 방지)
   if (!fabAvoidPos.value) fabNaturalPos = { left: r.left, top: r.top }
+  if (!panels.length) { fabAvoidPos.value = window.innerWidth < 768 ? findFabSpot(r.width, fabPos.value ?? fabNaturalPos ?? r) : null; return }
   const home = fabPos.value ?? fabNaturalPos ?? { left: r.left, top: r.top }
   const hits = (left: number, top: number) => panels.some(p =>
     left < p.right + 8 && left + r.width > p.left - 8 && top < p.bottom + 40 && top + r.height > p.top - 8)
@@ -699,7 +700,7 @@ function openOperatingTool(screen: HTMLElement, key: string, label: string) {
     toast: msg => toast(msg),
     confirmCost: onConfirm => openShellDialog({
       title: '비용 확인',
-      desc: '견적은 여유 구간을 포함한 실제 생성 길이 기준이에요. 개인 지갑에서 차감되고 개인 라이브러리에 자동 저장돼요. 프로젝트 연결은 선택이에요. 프로토타입이라 실제로 차감되지는 않아요.',
+      desc: costText(),
       confirmLabel: '생성하기', danger: false, input: null, onConfirm,
     }),
     generatingToast,
@@ -1102,8 +1103,8 @@ function openShellScreen(screen: HTMLElement, kind: 'qna' | 'trial') {
       <h2 class="x-h1">체험 선택</h2>
       <p class="service-shell-screen-desc x-subtitle">가입 없이 먼저 눌러 볼 수 있어요. 로그인해도 고른 체험이 이어져요.</p>
       <div class="service-trial-grid">
-        <a class="service-trial-card" href="${prefix}41"><strong>Flex Board 체험</strong><span>대본을 컷으로 나누고 컷마다 그림을 고쳐요</span></a>
-        <a class="service-trial-card" href="${prefix}42"><strong>Blocking Board 체험</strong><span>인물 위치와 카메라를 3D로 먼저 잡아요</span></a>
+        <a class="service-trial-card" href="${prefix}41"><strong>플렉스보드 체험</strong><span>대본을 컷으로 나누고 컷마다 그림을 고쳐요</span></a>
+        <a class="service-trial-card" href="${prefix}42"><strong>블로킹보드 체험</strong><span>인물 위치와 카메라를 3D로 먼저 잡아요</span></a>
       </div>
     </div>`
   el.addEventListener('click', (e) => {
@@ -1312,7 +1313,7 @@ function ensureLandmarksAndTitle(screen: HTMLElement) {
 function flowAction(el: HTMLElement): boolean {
   const label = normalizeKey(el.textContent || '').replace(/^[▶✦·\s]+/, '').trim()
   const S = {
-    signup: 2, gen: 13, imgGen: 10, result: 14, imgResult: 11, library: 19,
+    signup: 2, gen: 13, imgGen: 10, result: 39, imgResult: 11, library: 19,
     pricing: 20, pay: 21, post: 16, studio: 6,
   }
   const inChrome = !!el.closest('header, nav, aside')
@@ -1339,7 +1340,7 @@ function flowAction(el: HTMLElement): boolean {
   if (labelIs(label, '가입하고 시작하기')) {
     goTo(screenN.value === S.signup ? S.gen : S.signup); return true
   }
-  const onGen = screenN.value === S.gen || screenN.value === S.imgGen
+  const onGen = [S.gen, 14, S.imgGen].includes(screenN.value)
   if (onGen && labelIs(label, '길이를 골라 주세요')) {
     // 비용 확인 단계로 가려면 길이부터: 길이 선택 메뉴를 바로 연다.
     const screen = stageRef.value?.querySelector<HTMLElement>('.screen')
@@ -1353,15 +1354,9 @@ function flowAction(el: HTMLElement): boolean {
     const credit = label.match(/✦\s*([\d,]+)/)?.[1] || label.match(/([\d,]+)\s*크레딧/)?.[1]
     openShellDialog({
       title: t('비용 확인'),
-      desc: (credit ? `${t('이번 생성에')} ✦ ${credit} ${t('크레딧이 차감돼요.')}` : t('생성 전에 크레딧이 차감돼요.')) + ' ' + t('청구는 여유 구간을 포함한 실제 생성 길이 기준이에요. 결과 길이와 생성 길이는 견적에서 함께 보여 드려요.') + ' ' + t('생성 실패 시 차감된 크레딧은 자동 복구됩니다.'),
+      desc: costText(credit),
       confirmLabel: t('생성하기'), danger: false, input: null,
-      onConfirm: () => {
-        if ((window as any).__xGenBusy) return
-        ;(window as any).__xGenBusy = true
-        setTimeout(() => { (window as any).__xGenBusy = false }, 1200)
-        generatingToast('생성하고 있어요', '생성이 완료됐어요')
-        setTimeout(() => goTo(screenN.value === S.imgGen ? S.imgResult : S.result), 1100)
-      },
+      onConfirm: () => startGeneration(screenN.value === S.imgGen ? 'image' : 'video'),
     })
     return true
   }
@@ -1586,10 +1581,7 @@ function applyFilter(el: HTMLElement, filter: string, msg: string) {
   } else toast(t(msg))
   el.classList.toggle('service-selected')
 }
-function generatingToast(startMsg: string, doneMsg: string) {
-  const id = toast.loading(t(startMsg))
-  setTimeout(() => toast.success(t(doneMsg), { id }), 1400)
-}
+const { costText, generatingToast, startGeneration } = useGenerationMock({ t, screenN: () => screenN.value, goTo })
 // 정보/편집 패널: 카드 아래에 셸 패널을 토글한다.
 function toggleCardPanel(el: HTMLElement, kind: 'info' | 'edit') {
   const card = cardOf(el)
@@ -2204,6 +2196,7 @@ onMounted(() => {
   }) as EventListener)
   fabObserver = new MutationObserver(scheduleFabAvoidance)
   fabObserver.observe(document.body, { childList: true, subtree: true })
+  document.addEventListener('scroll', scheduleFabAvoidance, { capture: true, passive: true })
   window.addEventListener('resize', () => {
     if (fabPos.value) fabPos.value = clampFabPos(fabPos.value.left, fabPos.value.top)
     scheduleFabAvoidance()
@@ -2223,6 +2216,7 @@ onUnmounted(() => {
   unmountShellPart(shellFooter)
   stageObserver?.disconnect()
   fabObserver?.disconnect()
+  document.removeEventListener('scroll', scheduleFabAvoidance, { capture: true })
 })
 </script>
 

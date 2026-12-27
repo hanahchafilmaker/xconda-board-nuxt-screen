@@ -59,14 +59,14 @@ export const HUB_ITEMS: HubItem[] = [
   },
   {
     slug: 'flex-board-guide', kind: 'video', category: 'guide', duration: '6:40', thumbnail: thumbC,
-    title: 'Flex Board로 컷별 스토리보드 만들기', date: '2026.10.19',
+    title: '플렉스보드로 컷별 스토리보드 만들기', date: '2026.10.19',
     summary: '장면을 컷으로 나누고 연속성을 유지하며 스토리보드를 완성하는 방법이에요.',
     body: ['장면 설명을 컷 단위로 나누고 각 컷의 그림과 설명을 다듬습니다.', '인물·의상·공간이 이어지도록 연속성 참조를 확인한 뒤 영상 생성으로 넘깁니다.'],
     related: ['blocking-board-guide', 'library-assets-guide'],
   },
   {
     slug: 'blocking-board-guide', kind: 'video', category: 'guide', duration: '5:35', thumbnail: thumbD,
-    title: 'Blocking Board로 동선과 카메라 잡기', date: '2026.11.07',
+    title: '블로킹보드로 동선과 카메라 잡기', date: '2026.11.07',
     summary: '도면과 3D 무대에서 인물 위치·동선·카메라를 먼저 설계하는 방법이에요.',
     body: ['공간 도면에 인물과 소품을 배치하고 카메라 위치를 정합니다.', '확정한 블로킹을 영상 프롬프트와 참조 자료로 이어서 사용할 수 있습니다.'],
     related: ['flex-board-guide', 'turn-guide'],
@@ -96,7 +96,7 @@ export const HUB_ITEMS: HubItem[] = [
     slug: 'library-assets-guide', kind: 'video', category: 'guide', duration: '3:55', thumbnail: thumbB,
     title: '라이브러리 에셋을 다른 도구에서 다시 쓰기', date: '2026.12.12',
     summary: '생성물과 프롬프트를 보관하고 레퍼런스로 다시 가져오는 방법이에요.',
-    body: ['생성물에는 사용한 프롬프트와 모델·옵션이 함께 보관됩니다.', '라이브러리에서 고른 에셋은 영상·이미지·Flex Board·Blocking Board의 레퍼런스로 다시 쓸 수 있습니다.'],
+    body: ['생성물에는 사용한 프롬프트와 모델·옵션이 함께 보관됩니다.', '라이브러리에서 고른 에셋은 영상·이미지·플렉스보드·블로킹보드의 레퍼런스로 다시 쓸 수 있습니다.'],
     related: ['getting-started', 'reference-images-qna'],
   },
   {
@@ -173,7 +173,7 @@ export const HUB_ITEMS: HubItem[] = [
     slug: 'ai-video-onboarding-blog', kind: 'article', category: 'blog', date: '2026.11.01',
     title: 'AI 영상 제작 온보딩 — 시나리오에서 프롬프트까지', thumbnail: thumbA,
     summary: '시나리오를 컷으로 나누고 생성 프롬프트로 바꾸는 제작 과정을 소개해요.',
-    body: ['좋은 결과는 장면의 목적과 인물의 행동을 구체적으로 적는 데서 시작합니다.', 'Flex Board와 Blocking Board를 함께 쓰면 컷 구성과 카메라를 먼저 확정할 수 있습니다.'],
+    body: ['좋은 결과는 장면의 목적과 인물의 행동을 구체적으로 적는 데서 시작합니다.', '플렉스보드와 블로킹보드를 함께 쓰면 컷 구성과 카메라를 먼저 확정할 수 있습니다.'],
     related: ['flex-board-guide', 'blocking-board-guide'],
   },
   {

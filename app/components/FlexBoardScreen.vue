@@ -31,7 +31,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
 
 <template>
   
-<section id="screen-41" class="screen flex flex-col" data-title="41 PC · Flex Board" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)" @click="onFlexClick" @keyup="onFlexKey">
+<section id="screen-41" class="screen flex flex-col" data-title="41 PC · 플렉스보드" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)" @click="onFlexClick" @keyup="onFlexKey">
   <ShellStudioModeBar studio="board" current="flex" />
   <div class="flex min-h-0 flex-1">
 
@@ -42,8 +42,8 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
         <!-- F12: 대표 행동(새 프로젝트)은 머리말 오른쪽 주 버튼 하나 -->
         <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div class="x-page-head mb-0!">
-            <p class="x-eyebrow">스튜디오 / Flex Board</p>
-            <h1 class="x-h1">Flex Board</h1>
+            <p class="x-eyebrow">스튜디오 / 플렉스보드</p>
+            <h1 class="x-h1">플렉스보드</h1>
             <p class="x-subtitle">Seedance 2.5에 최적화된 AI 스토리보드 툴이에요. 시나리오를 컷으로 나누고, 컷마다 그림·대사·효과음을 다듬어요.</p>
           </div>
           <XButton data-act="new-project" class="h-11 shrink-0 gap-1.5 px-5 font-bold"><Plus :size="18" aria-hidden="true" />새 프로젝트</XButton>
@@ -196,7 +196,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               <div class="flex-1" />
               <XButton variant="outline" data-act="upload-cut" :class="btn"><Upload :size="13" />이미지 업로드</XButton>
               <XButton variant="outline" data-act="link-toggle" :aria-pressed="linkPanelOpen" class="flex h-9 shrink-0 items-center gap-2 px-3 text-(length:--x-text-sm)">블로킹 연계<XChip class="px-1.5 py-px text-(length:--x-text-xs) font-bold" :active="projectLink">{{ projectLink ? '연결됨' : '연결 전' }}</XChip></XButton>
-              <XButton as="a" href="#screen-42" data-act="blocking" variant="outline" :class="btn">Blocking Board로 보내기</XButton>
+              <XButton as="a" href="#screen-42" data-act="blocking" variant="outline" :class="btn">블로킹보드로 보내기</XButton>
               <XButton as="a" :href="videoHref" data-act="to-video" title="선택한 CUT을 참조로 영상 생성에 넘겨요" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold"><Clapperboard :size="14" aria-hidden="true" />영상으로 만들기</XButton>
             </div>
             <GenFailCard v-if="genFail && genFailIndex >= 0" class="mt-3 shrink-0" :title="`컷 ${genFailIndex + 1} 그림 생성`" meta="장당 ✦8~14" :reason="genFail.reason" :credit="genFail.credit" :guide-href="guideHref" :actions="genFail.reason === 'policy' ? [{ label: '순화해서 다시 보내기', act: 'soften-resend', primary: true, title: '걸린 표현을 순화한 프롬프트로 다시 생성해요' }, { label: '입력 수정', act: 'fail-edit' }] : []" />
@@ -262,11 +262,11 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
               </ul>
             </div>
           </div>
-            <aside v-if="linkPanelOpen" aria-label="Blocking Board 연계" class="w-85 shrink-0 overflow-y-auto border-l border-(--x-border) bg-(--x-card-muted) px-4 py-4">
+            <aside v-if="linkPanelOpen" aria-label="블로킹보드 연계" class="w-85 shrink-0 overflow-y-auto border-l border-(--x-border) bg-(--x-card-muted) px-4 py-4">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <h3 class="m-0 text-(length:--x-text-base) font-bold">블로킹 연계</h3>
-                  <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ cuts.length }}개 CUT을 Blocking Board로 보내요.</p>
+                  <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">{{ cuts.length }}개 CUT을 블로킹보드로 보내요.</p>
                 </div>
                 <XButton variant="outline" data-act="link-close" class="h-8 shrink-0 px-3 text-(length:--x-text-sm)">닫기</XButton>
               </div>
@@ -284,7 +284,7 @@ const onCutEdit = (cut) => { selectCut(cut); step.value = 3 }
                 <li>{{ scenePackage.missingLengthIds.length ? '길이가 비어 있는 컷이 있어요' : '✓ 길이 입력 완료' }}</li>
                 <li>{{ scenePackage.totalSec >= 4 && scenePackage.totalSec <= 30 ? '✓ 장면 길이 권장 범위 안이에요' : '장면 길이는 4~30초를 권장해요' }}</li>
               </ul>
-              <XButton as="a" href="#screen-42" data-act="blocking" variant="outline" class="mt-4 h-11 w-full whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">Blocking Board로 보내기 (컷 그림→3D 위치)</XButton>
+              <XButton as="a" href="#screen-42" data-act="blocking" variant="outline" class="mt-4 h-11 w-full whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">블로킹보드로 보내기 (컷 그림→3D 위치)</XButton>
             </aside>
           </div>
         </div>

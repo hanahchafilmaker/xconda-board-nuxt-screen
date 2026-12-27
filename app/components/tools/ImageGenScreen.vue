@@ -174,9 +174,10 @@ const onLayerKeydown = (event, layer) => {
 
   <div class="flex">
 
-    <main class="min-w-0 flex-1 x-page-pc py-6">
+    <main class="min-w-0 flex-1 x-page-tool">
+      <div class="x-page-head mb-0!"><h1 class="x-h1">이미지 생성</h1></div>
       <!-- 3열 (Cha 확정 2026-12-19): 결과 / 레퍼런스 / 프롬프트·생성. 열 위치는 service-shell.css 그리드. -->
-      <div class="flex gap-4 service-tool-layout">
+      <div class="mt-4 flex gap-4 service-tool-layout">
         <div class="min-w-0 flex-1 service-tool-results"><ProjectResultArea :thumbs="RESULT_THUMBS" /></div>
         <div class="service-tool-refcol">
           <p class="service-tool-refcol-head">레퍼런스</p>
@@ -215,9 +216,10 @@ const onLayerKeydown = (event, layer) => {
               <DeductionLine />
               <XButton as="a" href="#screen-11" class="h-11 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">{{ ctaText }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ priceText }}</span></XButton>
             </div>
-            <div class="flex items-center justify-between text-(length:--x-text-xs)"><span><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span><span class="text-(--x-text-3)">개인 지갑 잔액 <XCreditBadge variant="amount" /></span></div>
+            <div class="flex items-center justify-between text-(length:--x-text-xs)"><span><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span><span class="text-(--x-text-3)"><WalletBalance /></span></div>
             <!-- 레이어 분해·분리는 Seedream 5.5 전용 — 다른 모델에서는 노출하지 않는다 (Cha 지시) -->
-            <div v-if="layerEnabled" class="border-t border-(--x-border) pt-4">
+            <details v-if="layerEnabled" class="border-t border-(--x-border) pt-4" data-layer-tools>
+              <summary class="flex min-h-10 cursor-pointer items-center text-(length:--x-text-sm) font-semibold">레이어 분해·분리</summary>
               <div class="flex items-center gap-1">
                 <p class="text-(length:--x-text-sm) font-semibold">레이어 분해</p>
                 <XHint text="한 장의 이미지를 배경·오브젝트·텍스트 레이어로 나눠요. 정적 PNG/JPEG 1장, 최대 20MiB · 프롬프트는 선택(최대 2000자) · 기본 1K, 투명 배경 PNG로 받아요." />
@@ -258,7 +260,7 @@ const onLayerKeydown = (event, layer) => {
                   <p v-if="layerStatus" role="status" class="mt-2 x-aux">{{ layerStatus }}</p>
                 </div>
               </div>
-            </div>
+            </details>
           </CardContent>
         </XCard>
       </div>

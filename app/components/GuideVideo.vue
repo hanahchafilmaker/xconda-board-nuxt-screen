@@ -45,13 +45,15 @@ function start() {
       v-else
       type="button"
       class="guide-video-placeholder aspect-video"
-      :aria-label="`${title} 가이드 영상 재생`"
+      :class="{ 'has-poster': !!poster }"
+      :style="poster ? { '--guide-poster': `url(${poster})` } : undefined"
       @click="start"
     >
       <span class="guide-video-play" aria-hidden="true"><Play :size="26" fill="currentColor" /></span>
       <span class="guide-video-text">
         <span class="guide-video-title">{{ title }}</span>
         <span class="guide-video-meta">{{ failed ? '영상을 불러오지 못했어요. 다시 눌러 주세요.' : meta }}</span>
+        <span class="sr-only">재생</span>
       </span>
       <span class="guide-video-bar" aria-hidden="true">
         <span class="guide-video-track"><span class="guide-video-fill" /></span>
@@ -85,6 +87,12 @@ function start() {
   color: var(--x-text);
   cursor: pointer; text-align: center;
 }
+/* 첫 장면을 깔아 빈 상자로 보이지 않게 (UX-048). 글자가 읽히게 어둡게 덮는다 */
+.guide-video-placeholder.has-poster {
+  background: linear-gradient(color-mix(in srgb, var(--x-black) 55%, transparent), color-mix(in srgb, var(--x-black) 72%, transparent)), var(--guide-poster) center / cover no-repeat;
+  color: var(--x-white);
+}
+.guide-video-placeholder.has-poster .guide-video-meta { color: var(--x-white); }
 .guide-video-placeholder:focus-visible { outline: 2px solid var(--x-brand); outline-offset: -2px; }
 .guide-video-play {
   display: grid; place-items: center;

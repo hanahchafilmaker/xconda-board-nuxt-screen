@@ -176,10 +176,10 @@ watch(videoModel, (id, prevId) => {
   <template v-if="state === 'no-duration'">
   <div class="flex" style="height:830px" @click="onSidebarToggle">
   <XButton variant="outline" v-show="sidebarCollapsed" data-sidebar-toggle aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch text-(length:--x-text-sm) px-0" title="메뉴 펼치기">»</XButton>
-  <div class="min-w-0 flex-1 overflow-y-auto x-page-pc pt-6 pb-4">
+  <div class="min-w-0 flex-1 overflow-y-auto x-page-tool">
     <div class="flex w-full flex-col gap-0">
-      <h2 class="flex h-(--x-h-42) shrink-0 items-center x-h1">영상 생성</h2>
-      <div class="flex gap-1 service-tool-layout">
+      <div class="x-page-head mb-0!"><h1 class="x-h1">영상 생성</h1></div>
+      <div class="mt-4 flex gap-1 service-tool-layout">
         <!-- 3열 (Cha 확정 2026-12-19): 레퍼런스 / 프롬프트·생성 / 결과. 열 위치는 service-shell.css 그리드. -->
         <div class="service-tool-refcol">
           <p class="service-tool-refcol-head">레퍼런스</p>
@@ -230,7 +230,7 @@ watch(videoModel, (id, prevId) => {
               <SegmentControl :model-value="sound" aria-label="소리" size="sm" class="w-39 shrink-0" :options="soundOptions" @update:model-value="sound = $event" />
             </div>
             
-            <div class="flex h-(--x-h-57) shrink-0 items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">저장 위치</p><p class="min-w-0 flex-1 leading-relaxed x-aux font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
+            <div class="flex h-(--x-h-57) shrink-0 items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">저장 위치</p><p class="min-w-0 flex-1 leading-relaxed x-aux font-semibold"><SaveTarget /></p></div>
             <div class="x-gen-bar">
               <div class="flex h-(--x-h-57) shrink-0 flex-col justify-center gap-1"><div class="flex items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ summaryText }}</p><XButton variant="outline" class="h-(--x-h-32) shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" v-if="!duration" @click="duration = String(recommendedDuration)">{{ recommendedDuration }}초 추천</XButton></div><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ draftFinalText }}<UsdApprox v-if="finalPrice != null" :credits="finalPrice" /></p></div>
               <CostAfterLine :credits="price" />
@@ -238,7 +238,7 @@ watch(videoModel, (id, prevId) => {
               <XButton as="a" href="#screen-14" class="mt-2 h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
             </div>
             
-            <div class="flex h-8 shrink-0 items-center justify-between"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux"><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
+            <div class="flex h-8 shrink-0 items-center justify-between"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux"><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed"><WalletBalance /></p></div>
           </div>
         </div>
         <div class="w-(--x-w-10) shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
@@ -252,7 +252,9 @@ watch(videoModel, (id, prevId) => {
   <template v-else-if="state === 'ready'">
   <div class="flex" style="height:830px" @click="onSidebarToggle">
   <XButton variant="outline" v-show="sidebarCollapsed" data-sidebar-toggle aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch text-(length:--x-text-sm) px-0" title="메뉴 펼치기">»</XButton>
-  <div class="flex min-h-0 flex-1 gap-1 px-6 pt-6 pb-4 service-tool-layout">
+  <div class="min-h-0 min-w-0 flex-1 x-page-tool">
+  <div class="x-page-head mb-0!"><h1 class="x-h1">영상 생성</h1></div>
+  <div class="mt-4 flex gap-1 service-tool-layout">
     <!-- 3열 (Cha 확정 2026-12-19): 레퍼런스 / 프롬프트·생성 / 결과. 열 위치는 service-shell.css 그리드. -->
     <div class="service-tool-refcol">
       <p class="service-tool-refcol-head">레퍼런스</p>
@@ -263,7 +265,7 @@ watch(videoModel, (id, prevId) => {
       <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" ><span data-ref-handle aria-hidden="true" class="ref-chip-handle flex h-8 w-5 shrink-0 items-center justify-center text-(--x-text-dim)"><GripVertical :size="13" /></span><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><XButton variant="outline" data-ref-nodrag class="flex h-9 w-7 shrink-0 items-center justify-center px-0" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></XButton></div><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span></div>
       <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. <span>슬롯을 끌어서 순서를 바꿀 수 있어요.</span></p></div>
     </div>
-    <div class="flex w-(--x-w-520) shrink-0 flex-col gap-0 overflow-y-auto pr-1 service-tool-panel">
+    <div class="flex w-(--x-w-520) shrink-0 flex-col gap-2 overflow-y-auto pr-1 service-tool-panel">
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">모델</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <SelectMenu v-model="videoModel" searchable aria-label="모델" :options="videoModels"><template #default="{ selected }"><XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
@@ -271,7 +273,6 @@ watch(videoModel, (id, prevId) => {
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         
       </div>
-      <div class="flex flex-wrap items-center gap-1.5"><h2 class="text-(length:--x-text-2xl) font-bold leading-tight tracking-[-0.02em]">영상 생성</h2></div>
       <div class="flex shrink-0 flex-col gap-0" role="radiogroup" aria-label="모드" @click="onModeClick">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
       </div>
@@ -316,7 +317,7 @@ watch(videoModel, (id, prevId) => {
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         
       </div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold"><SaveTarget /></p></div>
       <div class="x-gen-bar">
       <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ summaryText }}</p></div>
       <CostAfterLine :credits="price" />
@@ -326,10 +327,11 @@ watch(videoModel, (id, prevId) => {
       <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ draftFinalText }}<UsdApprox v-if="finalPrice != null" :credits="finalPrice" /></span></div>
       
       <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed"><WalletBalance /></p></div>
     </div>
     <div class="w-(--x-w-10) shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
     <div class="flex w-(--x-w-638) shrink-0 flex-col gap-3 overflow-y-auto pr-1 service-tool-results"><ProjectResultArea :thumbs="[resultPoster]" /></div>
+  </div>
   </div>
   </div>
   <ReferenceLightbox v-model="lightboxIndex" :items="refItems" />
@@ -337,7 +339,9 @@ watch(videoModel, (id, prevId) => {
   <template v-else-if="state === 'org-hold'">
   <div class="flex" style="height:830px">
   <XButton variant="outline" v-show="sidebarCollapsed" @click="sidebarCollapsed = false" aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch text-(length:--x-text-sm) px-0" title="메뉴 펼치기">»</XButton>
-  <div class="flex min-h-0 flex-1 gap-1 px-6 pt-6 pb-4 service-tool-layout">
+  <div class="min-h-0 min-w-0 flex-1 x-page-tool">
+  <div class="x-page-head mb-0!"><h1 class="x-h1">영상 생성</h1></div>
+  <div class="mt-4 flex gap-1 service-tool-layout">
     <!-- 3열 (Cha 확정 2026-12-19): 레퍼런스 / 프롬프트·생성 / 결과. 열 위치는 service-shell.css 그리드. -->
     <div class="service-tool-refcol">
       <p class="service-tool-refcol-head">레퍼런스</p>
@@ -346,14 +350,13 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✕ 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</p></div>
       <p class="w-full text-(length:--x-text-xs) leading-relaxed">✕ 프롬프트가 가리키는 레퍼런스 칸이 비어 있어요 @Image1, @Image2, @Image3</p>
     </div>
-    <div class="flex w-(--x-w-520) shrink-0 flex-col gap-0 overflow-y-auto pr-1 service-tool-panel">
+    <div class="flex w-(--x-w-520) shrink-0 flex-col gap-2 overflow-y-auto pr-1 service-tool-panel">
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">모델</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Seedance 2.5 · 최대 30초 · 1080p</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">480p~1080p · 4~30초 · 초안 지원</p></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">참조: 이미지 30 · 영상 10 · 오디오 10 (최대 50개)</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><h2 class="text-(length:--x-text-2xl) font-bold leading-tight tracking-[-0.02em]">영상 생성</h2></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <XTextButton type="button" class="x-mode-chip" :class="{ 'toggle-active': mode === 'reference' }" @click="mode = 'reference'">레퍼런스 영상</XTextButton>
         <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'edit'" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
@@ -398,7 +401,7 @@ watch(videoModel, (id, prevId) => {
       <p class="w-full text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">생성이 꺼진 이유 · 조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요</p>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 1일 간격 3회 재시도 후 15일 보류</p></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 소유자만 수정할 수 있어요</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold"><SaveTarget /></p></div>
       <div class="x-gen-bar">
       <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 5초 · 480p · 예상 차감 205 크레딧<UsdApprox :credits="205" /></p></div>
       <XButton disabled class="h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold" title="조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요">조직 결제 보류 중</XButton>
@@ -406,10 +409,11 @@ watch(videoModel, (id, prevId) => {
       <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 1,130 크레딧<UsdApprox :credits="1130" /></span></div>
       
       <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><Bell :size="14" aria-hidden="true" class="shrink-0 mr-1" />끝나면 알림</span></div>
-      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
+      <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed"><WalletBalance /></p></div>
     </div>
     <div class="w-(--x-w-10) shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
     <div class="flex w-(--x-w-638) shrink-0 flex-col gap-3 overflow-y-auto pr-1 service-tool-results"><ProjectResultArea /></div>
+  </div>
   </div>
   </div>
   </template>
@@ -417,8 +421,8 @@ watch(videoModel, (id, prevId) => {
   <div class="flex h-207.5">
     <main class="x-page-tool flex min-w-0 flex-1 flex-col overflow-hidden">
       <div class="x-page-head mb-0!">
-        <p class="x-eyebrow">영상 / 영상 생성</p>
         <h1 class="x-h1">영상 생성</h1>
+        <p class="x-subtitle" data-mock-note>미리보기 화면이에요. 실제로 생성하거나 크레딧을 차감하지 않아요.</p>
       </div>
       <!-- 크레딧 부족은 첫 화면 맨 위에서 바로 알린다 (UX F4 2026-12-20) -->
       <div v-if="state === 'credit-short'" role="alert" class="x-short-banner mt-4">
@@ -455,7 +459,7 @@ watch(videoModel, (id, prevId) => {
       <p class="mt-4 pl-3 text-(length:--x-text-xs) text-(--x-text)">생성 전 점검</p>
       <p class="mt-1 pl-3 text-sm text-(--x-text)">필수 참조 이미지와 영상 길이가 설정됐어요.</p>
       <div class="mt-4 border-t border-(--x-border)"></div>
-      <p class="mt-4 text-(length:--x-text-xs) text-(--x-text-3)">저장 위치 · 개인 라이브러리 자동 저장 · 프로젝트 미연결</p>
+      <p class="mt-4 text-(length:--x-text-xs) text-(--x-text-3)">저장 위치 · <SaveTarget /></p>
       <div class="mt-4"><DeductionLine v-if="cfg.ctaLabel.startsWith('생성')" /><XButton as="a" :href="cfg.ctaHref" :variant="cfg.ctaVariant" :class="cfg.ctaClass">{{ cfg.ctaLabel }}</XButton></div>
     </div>
       <div class="flex min-w-0 flex-1 flex-col overflow-hidden pt-4">
@@ -528,7 +532,7 @@ watch(videoModel, (id, prevId) => {
           </div>
           <div class="mt-3 flex gap-2">
             <XButton as="a" href="#screen-20" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap">크레딧 구매</XButton>
-            <XButton as="a" href="#screen-35" class="h-10 whitespace-nowrap">1080p 최종 만들기</XButton>
+            <XButton disabled variant="outline" class="h-10 whitespace-nowrap" title="608 크레딧이 부족해요. 크레딧을 채우면 만들 수 있어요">1080p 최종 만들기</XButton>
           </div>
         </XCard>
 </template>

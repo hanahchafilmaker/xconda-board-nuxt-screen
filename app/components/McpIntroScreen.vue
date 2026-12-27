@@ -115,7 +115,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
         @mouseenter="evPlay" @mouseleave="evPause" @click="evToggle"
       ><source :src="connectVideoWebm" type="video/webm"><source :src="connectVideo" type="video/mp4"></video>
       <div class="cta-row connect-cta">
-        <XButton as="a" href="https://claude.ai/settings" target="_blank" rel="noopener" class="cta-btn">
+        <XButton as="a" variant="outline" href="https://claude.ai/settings" target="_blank" rel="noopener" class="cta-btn">
           <ClaudeLogo :size="16" /><span>Claude 설정 열기</span><ExternalLink :size="15" aria-hidden="true" />
         </XButton>
         <XButton variant="outline" class="cta-btn" @click="guideVideo">
@@ -161,7 +161,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
         </div>
         <div class="cta-row">
           <XButton variant="outline" as="a" :href="href(44)" class="cta-btn"><span>연결 상태 확인</span></XButton>
-          <XButton as="a" href="https://hub.xconda.ai" target="_blank" rel="noopener" class="cta-btn">
+          <XButton as="a" variant="outline" href="https://hub.xconda.ai" target="_blank" rel="noopener" class="cta-btn">
             <span>문의하기</span><ArrowRight :size="15" aria-hidden="true" />
           </XButton>
         </div>

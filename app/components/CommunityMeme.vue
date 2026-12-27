@@ -16,10 +16,10 @@ const blockingHref = computed(() => props.device === 'mo' ? '#mo-42' : props.dev
 
 const tab = ref('meme') // meme | asset
 const memes = [
-  { id: 'm1', name: '뒤돌아보기', prompt: '카메라를 향해 천천히 뒤돌아보며 놀란 표정, 5초, 클로즈업', uses: '1,204', refRole: '인물', refHint: '인물 시트' },
-  { id: 'm2', name: '슬로모션 입장', prompt: '문이 열리고 슬로모션으로 걸어 들어오는 주인공, 바람에 옷자락이 날린다, 5초', uses: '986', refRole: '인물', refHint: '인물 시트' },
-  { id: 'm3', name: '줌인 반전', prompt: '평온한 얼굴에서 빠르게 줌인, 마지막에 씨익 웃는다, 5초', uses: '743', refRole: '얼굴', refHint: '인물 시트' },
-  { id: 'm4', name: '비 오는 골목', prompt: '비 오는 골목을 우산 없이 걷다가 하늘을 올려다본다, 5초', uses: '512', refRole: '배경', refHint: '공간 시트' },
+  { id: 'm1', name: '뒤돌아보기', prompt: '카메라를 향해 천천히 뒤돌아보며 놀란 표정, 5초, 클로즈업', uses: '1,204', refRole: '인물', refHint: '캐릭터 시트' },
+  { id: 'm2', name: '슬로모션 입장', prompt: '문이 열리고 슬로모션으로 걸어 들어오는 주인공, 바람에 옷자락이 날린다, 5초', uses: '986', refRole: '인물', refHint: '캐릭터 시트' },
+  { id: 'm3', name: '줌인 반전', prompt: '평온한 얼굴에서 빠르게 줌인, 마지막에 씨익 웃는다, 5초', uses: '743', refRole: '얼굴', refHint: '캐릭터 시트' },
+  { id: 'm4', name: '비 오는 골목', prompt: '비 오는 골목을 우산 없이 걷다가 하늘을 올려다본다, 5초', uses: '512', refRole: '배경', refHint: '배경 시트' },
 ]
 const selected = ref(memes[0])
 const prompt = ref(memes[0].prompt)
@@ -189,8 +189,8 @@ function shareMyAsset() {
           <XButton variant="outline" size="sm" class="gap-2 text-(length:--x-text-xs)" @click="fileInput?.click()"><Upload :size="13" aria-hidden="true" />파일 올리기</XButton>
           <input ref="fileInput" type="file" accept="image/*" class="hidden" aria-label="레퍼런스 파일 올리기" @change="onFile">
           <XChip as="button" type="button" :selected="reference === '라이브러리에서 고름'" class="gap-2 text-(length:--x-text-xs)" @click="setRef('라이브러리에서 고름')"><FolderOpen :size="13" aria-hidden="true" />라이브러리</XChip>
-          <XChip as="button" type="button" :selected="reference === '인물 시트'" class="gap-2 text-(length:--x-text-xs)" @click="setRef('인물 시트')"><User :size="13" aria-hidden="true" />인물 시트</XChip>
-          <XChip as="button" type="button" :selected="reference === '공간 시트'" class="gap-2 text-(length:--x-text-xs)" @click="setRef('공간 시트')"><Home :size="13" aria-hidden="true" />공간 시트</XChip>
+          <XChip as="button" type="button" :selected="reference === '캐릭터 시트'" class="gap-2 text-(length:--x-text-xs)" @click="setRef('캐릭터 시트')"><User :size="13" aria-hidden="true" />캐릭터 시트</XChip>
+          <XChip as="button" type="button" :selected="reference === '배경 시트'" class="gap-2 text-(length:--x-text-xs)" @click="setRef('배경 시트')"><Home :size="13" aria-hidden="true" />배경 시트</XChip>
         </div>
         <p id="meme-make-reason" class="mb-0 mt-1.5 text-(length:--x-text-xs)" :class="reference ? 'text-(--x-brand)' : 'text-(--x-text-3)'">
           {{ reference ? '@Image1 · 역할 ' + selected.refRole + ' — ' + reference : '레퍼런스를 넣어야 만들 수 있어요. 추천: ' + selected.refHint }}
@@ -242,7 +242,7 @@ function shareMyAsset() {
           <template v-else>@Image1 · 역할 {{ detail.item.cat }} — 이 에셋이 레퍼런스로 들어가요</template>
         </p>
         <div v-if="detail.kind === 'meme'" class="mt-2 flex flex-wrap gap-2">
-          <XChip as="button" type="button" v-for="r in ['인물 시트', '공간 시트', '라이브러리에서 고름']" :key="r" :selected="reference === r" class="gap-2 text-(length:--x-text-xs)" @click="setRef(r)">{{ r }}</XChip>
+          <XChip as="button" type="button" v-for="r in ['캐릭터 시트', '배경 시트', '라이브러리에서 고름']" :key="r" :selected="reference === r" class="gap-2 text-(length:--x-text-xs)" @click="setRef(r)">{{ r }}</XChip>
         </div>
 
         <div v-if="detail.kind === 'asset'" class="mt-3 flex flex-wrap gap-2">

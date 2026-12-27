@@ -50,7 +50,7 @@ export function createLibraryCatalog(account: 'personal' | 'org' = 'personal'): 
   // kind: image|video|audio|character|background · type: 화면 뱃지 · origin: 만든 툴
   let seq = account === 'org' ? 1000 : 0 // 두 라이브러리의 번호가 겹치지 않게 한다
   // 생성물과 함께 보관되는 생성 정보: 프롬프트·모델·옵션·레퍼런스·크레딧·일시
-  const modelByOrigin: Record<string, string> = { '이미지 생성': 'Seedream 5.5', '영상 생성': 'Seedance 2.5', 'Flex Board': 'Flex Board AI', 'Blocking Board': 'Blocking Board AI', '오디오': '오디오 생성', '업로드': '—' }
+  const modelByOrigin: Record<string, string> = { '이미지 생성': 'Seedream 5.5', '영상 생성': 'Seedance 2.5', '플렉스보드': '플렉스보드 AI', '블로킹보드': '블로킹보드 AI', '오디오': '오디오 생성', '업로드': '—' }
   const promptByKind: Record<LibraryAssetKind, (n: string) => string> = {
     character: n => `${n}, 정면 전신, 자연스러운 표정, 부드러운 스튜디오 조명, 실사풍, 배경은 단색 회색으로 비워둘 것`,
     background: n => `${n}, 사람이 없는 빈 공간, 넓은 화각, 낮 시간대의 자연광, 인물 합성을 위해 중앙을 비워둘 것`,
@@ -80,7 +80,7 @@ export function createLibraryCatalog(account: 'personal' | 'org' = 'personal'): 
         mk('스튜디오 흰 배경', 'background', '배경', '브랜드 필름', '이미지 생성', '2K · 16:9'),
         mk('브랜드 필름 오프닝', 'video', '영상', '브랜드 필름', '영상 생성', '1080p', { duration: '0:08' }),
         mk('주인공 — 교복', 'character', '인물', '숏드라마 EP01', '이미지 생성', '2048×2048'),
-        mk('교실 창가', 'background', '배경', '숏드라마 EP01', 'Blocking Board', '2K · 16:9'),
+        mk('교실 창가', 'background', '배경', '숏드라마 EP01', '블로킹보드', '2K · 16:9'),
         mk('EP01 복도 추격', 'video', '영상', '숏드라마 EP01', '영상 생성', '720p', { duration: '0:05' }),
         mk('제품 정면 컷', 'image', '소품', '제품 광고', '이미지 생성', '2048×2048'),
       ],
@@ -98,15 +98,15 @@ export function createLibraryCatalog(account: 'personal' | 'org' = 'personal'): 
     mk('아들', 'character', '인물', '안3 가족 SUV 광고', '이미지 생성', '2048×2048'),
     mk('아기', 'character', '인물', '안3 가족 SUV 광고', '이미지 생성', '2048×2048'),
     mk('집 앞 정면', 'background', '배경', '안3 가족 SUV 광고', '이미지 생성', '2K · 16:9', { fav: true }),
-    mk('차 실내 전체', 'background', '배경', '안3 가족 SUV 광고', 'Blocking Board', '2K · 16:9', { links: ['EV 광고'] }),
+    mk('차 실내 전체', 'background', '배경', '안3 가족 SUV 광고', '블로킹보드', '2K · 16:9', { links: ['EV 광고'] }),
     mk('아기 카시트·쪽쪽이', 'image', '소품', '안3 가족 SUV 광고', '이미지 생성', '2048×2048'),
     mk('파트1 · 잘못 탄 가족', 'video', '영상', '안3 가족 SUV 광고', '영상 생성', '1080p', { duration: '0:08' }),
     mk('차 안 · 운전석 아들', 'video', '영상', '안3 가족 SUV 광고', '영상 생성', '720p', { duration: '0:03' }),
-    mk('무기보관실 3D', 'background', '배경', '디비전 제로', 'Blocking Board', '3D 장면'),
+    mk('무기보관실 3D', 'background', '배경', '디비전 제로', '블로킹보드', '3D 장면'),
     mk('유나 — 해변 운전자', 'character', '인물', 'EV 광고', '이미지 생성', '2048×2048', { fav: true }),
     mk('해안 도로', 'background', '배경', 'EV 광고', '이미지 생성', '2K · 16:9'),
     mk('바닷가 주차장', 'background', '배경', 'EV 광고', '이미지 생성', '2K · 16:9'),
-    mk('EV 실내 · 운전석', 'background', '배경', 'EV 광고', 'Blocking Board', '2K · 16:9'),
+    mk('EV 실내 · 운전석', 'background', '배경', 'EV 광고', '블로킹보드', '2K · 16:9'),
     mk('흰색 EV 정면', 'image', '소품', 'EV 광고', '이미지 생성', '2048×2048'),
     mk('재즈 가수', 'character', '인물', '재즈 바 뮤비', '이미지 생성', '2048×2048'),
     mk('1940년대 가수', 'character', '인물', '재즈 바 뮤비', '이미지 생성', '2048×2048'),
@@ -147,8 +147,8 @@ export function createLibraryCatalog(account: 'personal' | 'org' = 'personal'): 
     mk('배너 배경(가로)', 'image', '이미지', 'Seedream 배너', '이미지 생성', '2K · 16:9', { dateLabel: '11월 11일' }),
     mk('배너 배경(세로)', 'image', '이미지', 'Seedream 배너', '이미지 생성', '2K · 9:16', { dateLabel: '11월 11일' }),
     mk('아기 카시트·쪽쪽이', 'image', '이미지', '안3 가족 SUV 광고', '이미지 생성', '2048×2048', { dateLabel: '11월 10일' }),
-    mk('2열 카시트 실내', 'image', '이미지', '안3 가족 SUV 광고', 'Flex Board', '2K · 16:9', { dateLabel: '11월 10일' }),
-    mk('차 실내 운전석', 'image', '이미지', '안3 가족 SUV 광고', 'Flex Board', '2K · 16:9', { dateLabel: '11월 10일' }),
+    mk('2열 카시트 실내', 'image', '이미지', '안3 가족 SUV 광고', '플렉스보드', '2K · 16:9', { dateLabel: '11월 10일' }),
+    mk('차 실내 운전석', 'image', '이미지', '안3 가족 SUV 광고', '플렉스보드', '2K · 16:9', { dateLabel: '11월 10일' }),
     mk('G1 파트1 4차 — 잘못 탄 가족', 'video', '영상', '안3 가족 SUV 광고', '영상 생성', '1080p · 1,808cr', { duration: '0:08', dateLabel: '11월 10일' }),
     mk('G2 파트2 바깥 3차', 'video', '영상', '안3 가족 SUV 광고', '영상 생성', '720p', { duration: '0:05', expired: true, dateLabel: '11월 9일' }),
     mk('G2 파트2 바깥 4차', 'video', '영상', '안3 가족 SUV 광고', '영상 생성', '1080p', { duration: '0:05', dateLabel: '11월 9일' }),

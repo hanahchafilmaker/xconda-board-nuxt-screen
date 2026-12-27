@@ -3,7 +3,7 @@
 // 프리뷰에 전용 화면이 없는 툴: 운영 레포 페이지(app/pages/studio/*.vue,
 // app/pages/seedaudio/studio.vue)의 구조(왼쪽 작업 패널·오른쪽 결과)와
 // 라벨(i18n ko_KR)을 가져와 공통 패널로 재구현한다. 계산 로직은 복사하지 않는다.
-export type OpField = { label: string, kind: 'upload' | 'select' | 'text' | 'textarea' | 'chips', hint?: string, options?: string[] }
+export type OpField = { label: string, kind: 'upload' | 'select' | 'text' | 'textarea' | 'chips' | 'seconds', hint?: string, options?: string[] }
 export const OPERATING_TOOLS: Record<string, { desc: string, fields: OpField[] }> = {
   'face-swap': { desc: '원본 이미지의 얼굴을 다른 얼굴로 교체하세요. 브러시로 교체할 얼굴의 영역을 선택한 뒤, 새로운 얼굴 이미지를 업로드하면 얼굴이 교체됩니다.', fields: [
     { label: '모델', kind: 'select' },
@@ -90,6 +90,9 @@ export const OPERATING_TOOLS: Record<string, { desc: string, fields: OpField[] }
   'lipsync': { desc: '영상과 오디오 파일을 업로드하면 AI가 음성에 맞춰 입 모양을 자동으로 동기화합니다.', fields: [
     { label: '원본 영상', kind: 'upload' },
     { label: '오디오', kind: 'upload' },
+    // 대사 타이밍은 프롬프트 아래 추가 기능에서 초 단위로 (결-53)
+    { label: '대사 시작 (초)', kind: 'seconds', hint: '영상에서 대사가 시작되는 시각이에요' },
+    { label: '대사 끝 (초)', kind: 'seconds', hint: '비워 두면 오디오 길이에 맞춰요' },
   ] },
   'bgm': { desc: '영상의 분위기에 맞는 배경음악을 만들어요. 만든 음악은 립싱크 결과와 라이브러리에서 바로 쓸 수 있어요.', fields: [
     { label: '원본 영상 (선택 사항)', kind: 'upload', hint: '영상을 넣으면 장면 분위기를 읽어요' },

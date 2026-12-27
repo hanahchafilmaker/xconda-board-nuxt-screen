@@ -85,7 +85,7 @@ const href = computed(() => {
         <h2 class="x-h2">워크스페이스</h2>
         <p class="x-subtitle max-w-215">조직 구독·Enterprise 전용이에요.</p>
       </div>
-      <XButton as="a" :href="href.apply" title="신청 후 심사해 안내해요" class="h-11 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold" data-apply>이용 신청</XButton>
+      <XButton as="a" variant="outline" :href="href.apply" title="신청 후 심사해 안내해요" class="h-11 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold" data-apply>이용 신청</XButton>
     </div>
     <PricingOrgCompare />
     <XFaq class="mt-10" />

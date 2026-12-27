@@ -5,6 +5,7 @@ import { GUIDE_TOOLS, guideToolBySlug } from '~/data/guide-content'
 // 목업: 허브 가이드 영상 번호가 확정되지 않아 샘플 영상으로 실제 재생만 확인한다.
 // guide-content의 videoSrc에 허브 URL이 채워지면 그 영상이 재생된다.
 import sampleGuideVideo from '~/assets/media/sample-result.mp4'
+import sampleGuidePoster from '~/assets/media/sample-result-poster.webp'
 
 const props = withDefaults(
   defineProps<{ device?: 'pc' | 'ta' | 'mo'; initialTool?: string }>(),
@@ -32,13 +33,13 @@ function selectTool(slug: string) {
         class="guide-tab" :class="{ active: item.slug === tool.slug }"
         :aria-current="item.slug === tool.slug ? 'page' : undefined"
         @click="selectTool(item.slug)"
-      >{{ item.tab.replace('FlexBoard', 'Flex Board') }}</XTextButton>
+      >{{ item.tab }}</XTextButton>
     </nav>
 
     <main class="guide-main x-page">
       <div class="x-page-head">
         <p class="x-eyebrow">{{ tool.eyebrow }}</p>
-        <h1 class="x-h1">{{ tool.heading.replace('FlexBoard', 'Flex Board') }}</h1>
+        <h1 class="x-h1">{{ tool.heading }}</h1>
         <p v-if="tool.subtitle" class="x-subtitle">{{ tool.subtitle }}</p>
       </div>
 
@@ -48,7 +49,8 @@ function selectTool(slug: string) {
         :key="tool.slug"
         class="guide-video-wrap"
         :src="tool.videoSrc ?? sampleGuideVideo"
-        :title="tool.heading.replace('FlexBoard', 'Flex Board')"
+        :poster="tool.videoSrc ? undefined : sampleGuidePoster"
+        :title="tool.heading"
         :meta="tool.videoSrc ? '가이드 영상' : '가이드 영상 · 샘플 영상(목업)'"
         :duration-label="tool.videoSrc ? '' : '0:05'"
       />

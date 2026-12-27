@@ -69,7 +69,7 @@ const s = reactive({
   transform: '이동',
   extra: '',
   toggles: { grid: true, labels: true, path: true, axis: true, snap: true, sight: true, side: props.device !== 'pc' },
-  selected: { type: '인물', name: '주인공' },
+  selected: { type: '', name: '없음' }, // 처음엔 아무것도 고르지 않음: 타임라인은 재생·배우 선택 때만 (결-53)
   inspectorOpen: props.device !== 'pc',
   camera: 1,
   cameras: [1, 2],
@@ -279,7 +279,7 @@ function runAction(a, v, el, e) {
   else if (a === 'flex-reapply-confirm') {
     s.reapplyOpen = false
     if (flexLink.value && flexNow.value) { flexLink.value = { ...flexLink.value, cuts: flexNow.value.map((c) => ({ ...c })), linkedAt: new Date().toISOString() }; saveFlexBlockingProjectLink(flexLink.value) } toast.success('컷 시간과 카메라 정보를 갱신했어요. 짜 둔 동선은 그대로예요') }
-  else if (a === 'flex-camera') { bbLink.value.confirmed = true; toast.success(`Flex Board 컷 ${flexCuts.value.length}개에 카메라를 반영했어요`) }
+  else if (a === 'flex-camera') { bbLink.value.confirmed = true; toast.success(`플렉스보드 컷 ${flexCuts.value.length}개에 카메라를 반영했어요`) }
   else if (a === 'project-new') { s.viewState = 'start'; s.createStep = 0; s.step = 2 }
   else if (a === 'create-step') s.createStep = Number(v)
   else if (a === 'space-card') {
@@ -351,7 +351,7 @@ function onFocusout(e) {
 
         <div class="min-w-2 flex-1" />
         <span v-if="!isMo" class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">폴더를 열면 자동 저장이 켜집니다</span>
-        <a v-if="flexLink" :href="flexHref" :title="flexBadgeTitle" class="flex shrink-0 items-center rounded-full border border-(--x-brand)/45 bg-(--x-brand)/10 px-2.5 text-(length:--x-text-xs) font-bold text-(--x-brand) hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-6'" data-flex-badge>Flex Board 연결</a>
+        <a v-if="flexLink" :href="flexHref" :title="flexBadgeTitle" class="flex shrink-0 items-center rounded-full border border-(--x-brand)/45 bg-(--x-brand)/10 px-2.5 text-(length:--x-text-xs) font-bold text-(--x-brand) hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-6'" data-flex-badge>플렉스보드 연결</a>
         <span class="shrink-0 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">프로젝트 없음</span>
 
         <XButton variant="outline" aria-label="도움말" title="도움말" class="flex shrink-0 items-center justify-center text-(length:--x-text-sm)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="help">?</XButton>
@@ -366,8 +366,8 @@ function onFocusout(e) {
       <XChip as="button" type="button" :selected="s.viewState === 'start'" class="px-3" :class="ctl" :aria-current="s.viewState === 'start' ? 'step' : undefined" data-act="go-create">2 공간/프롬프트 (새 프로젝트)</XChip>
       <span aria-hidden="true" class="text-(--x-text-3)">→</span>
       <XChip as="button" type="button" :selected="s.viewState === 'workbench'" class="px-3" :class="ctl" :aria-current="s.viewState === 'workbench' ? 'step' : undefined" data-act="go-workbench">3 무대</XChip>
-      <a :href="flexHref" class="ml-1 flex items-center gap-2 rounded-full border border-(--x-border) px-3.5 font-bold text-(--x-text) hover:border-(--x-brand)" :class="ctl">플렉스보드로 보내기</a>
-      <a :href="videoHref" title="무대의 동선과 카메라를 참조로 영상 생성에 넘겨요" class="flex items-center gap-2 rounded-full bg-(--x-brand) px-3.5 font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) x-btn-primary" :class="ctl" data-act="to-video">영상으로 만들기</a>
+      <a v-if="s.viewState === 'workbench'" :href="flexHref" class="ml-1 flex items-center gap-2 rounded-full border border-(--x-border) px-3.5 font-bold text-(--x-text) hover:border-(--x-brand)" :class="ctl">플렉스보드로 보내기</a>
+      <a v-if="s.viewState === 'workbench'" :href="videoHref" title="무대의 동선과 카메라를 참조로 영상 생성에 넘겨요" class="flex items-center gap-2 rounded-full bg-(--x-brand) px-3.5 font-bold text-(--x-on-brand) hover:bg-(--x-brand-hover) x-btn-primary" :class="ctl" data-act="to-video">영상으로 만들기</a>
     </nav>
 
     <!-- ===== view: list (프로젝트 목록) ===== -->
@@ -384,10 +384,10 @@ function onFocusout(e) {
 
         <div v-if="filteredProjects.length" class="mt-4 grid gap-3" :class="isMo ? 'grid-cols-1' : isTa ? 'grid-cols-2' : 'grid-cols-3'">
           <article v-for="p in filteredProjects" :key="p.id" class="flex min-h-33 flex-col rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-card) p-5">
-            <div class="flex min-w-0 items-center gap-2"><XMenuItem type="button" class="min-w-0 truncate text-left text-(length:--x-text-base) font-bold text-(--x-text) hover:text-(--x-brand)" data-act="project-open" :data-val="p.id">{{ p.title }}</XMenuItem><XChip v-if="p.flex" active class="shrink-0 px-2 py-0.5 text-(length:--x-text-xs) font-bold" title="Flex Board 프로젝트와 1:1로 연결돼 있어요">Flex Board</XChip></div>
+            <div class="flex min-w-0 items-center gap-2"><XMenuItem type="button" class="min-w-0 truncate text-left text-(length:--x-text-base) font-bold text-(--x-text) hover:text-(--x-brand)" data-act="project-open" :data-val="p.id">{{ p.title }}</XMenuItem><XChip v-if="p.flex" active class="shrink-0 px-2 py-0.5 text-(length:--x-text-xs) font-bold" title="플렉스보드 프로젝트와 1:1로 연결돼 있어요">플렉스보드</XChip></div>
             <p class="m-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ p.parts }}파트&nbsp;&nbsp;수정 {{ p.updated }}</p>
             <div class="mt-auto flex gap-2 pt-3">
-              <XButton class="flex-1 text-(length:--x-text-sm)" :class="ctl" data-act="project-open" :data-val="p.id">열기</XButton>
+              <XButton variant="outline" class="flex-1 text-(length:--x-text-sm)" :class="ctl" data-act="project-open" :data-val="p.id">열기</XButton>
               <XButton variant="outline" class="flex items-center gap-1 px-3 text-(length:--x-text-sm) text-(--x-error-soft)" :class="ctl" data-act="project-delete" :data-val="p.id"><Trash2 :size="13" />삭제</XButton>
             </div>
           </article>
@@ -564,12 +564,12 @@ function onFocusout(e) {
 
     <!-- ===== view: workbench (작업공간 — 실제 화면 기준: 무대 전체, 레일·패널 없음) ===== -->
     <template v-else>
-      <section v-if="flexLink" class="flex shrink-0 flex-wrap items-center gap-2 border-b border-(--x-border) bg-(--x-card-muted) px-4 py-2" aria-label="Flex Board 연결" data-flex-strip>
-        <div class="flex min-w-50 flex-1 gap-1" role="listbox" aria-label="Flex Board 컷 목록" :title="`${flexCuts.length}컷 · ${flexTotal.toFixed(1)}초`">
+      <section v-if="flexLink" class="flex shrink-0 flex-wrap items-center gap-2 border-b border-(--x-border) bg-(--x-card-muted) px-4 py-2" aria-label="플렉스보드 연결" data-flex-strip>
+        <div class="flex min-w-50 flex-1 gap-1" role="listbox" aria-label="플렉스보드 컷 목록" :title="`${flexCuts.length}컷 · ${flexTotal.toFixed(1)}초`">
           <button v-for="(c, i) in flexCuts" :key="c.id" type="button" role="option" :aria-selected="s.selectedCut === i + 1" :title="`컷 ${i + 1} · ${c.sec.toFixed(1)}초`" class="flex min-w-0 items-center justify-center gap-1 truncate rounded-sm border px-1 text-(length:--x-text-xs) tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :style="{ flexGrow: c.sec }" :class="[ctl, s.selectedCut === i + 1 ? 'border-(--x-brand) bg-(--x-brand)/10 font-bold text-(--x-brand)' : 'border-(--x-border) bg-(--x-card) text-(--x-text-3) hover:text-(--x-text)']" data-act="flex-cut" :data-val="i + 1">컷 {{ i + 1 }}</button>
         </div>
-        <XButton variant="outline" v-if="flexChanged" title="Flex Board에서 바뀐 컷 시간과 카메라 정보만 가져와요. 짜 둔 동선은 그대로예요" class="shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="ctl" data-act="flex-reapply">플렉스 내용 다시 반영</XButton>
-        <XButton variant="outline" title="무대에서 정한 카메라를 Flex Board 컷에 넣어요" class="shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="ctl" data-act="flex-camera">플렉스에 카메라 반영</XButton>
+        <XButton variant="outline" v-if="flexChanged" title="플렉스보드에서 바뀐 컷 시간과 카메라 정보만 가져와요. 짜 둔 동선은 그대로예요" class="shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="ctl" data-act="flex-reapply">플렉스 내용 다시 반영</XButton>
+        <XButton variant="outline" title="무대에서 정한 카메라를 플렉스보드 컷에 넣어요" class="shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="ctl" data-act="flex-camera">플렉스에 카메라 반영</XButton>
       </section>
       <main class="relative flex min-h-0 flex-1 flex-col" aria-label="무대" @pointerdown="onStagePointerDown" @pointerup="onStagePointerUp" @pointerleave="onStagePointerUp">
         <BbStage :device="device" :s="s" />

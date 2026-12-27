@@ -40,7 +40,7 @@ const tools: ToolDownload[] = [
   {
     id: 'blender',
     name: 'Blocking Blender 애드온',
-    desc: 'Blocking Board에서 내보낸 씬 JSON을 Blender에서 열고, 오브젝트·카메라·컷을 고친 뒤 같은 규격으로 다시 가져와요.',
+    desc: '블로킹보드에서 내보낸 씬 JSON을 Blender에서 열고, 오브젝트·카메라·컷을 고친 뒤 같은 규격으로 다시 가져와요.',
     version: '1.0.0',
     size: '9KB',
     file: '/downloads/blocking-blender-addon.zip',

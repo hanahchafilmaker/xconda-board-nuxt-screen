@@ -13,16 +13,16 @@ defineProps({
 })
 
 const pcRecentAssets = [
-  { kind: "인물", name: "아빠", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
-  { kind: "인물", name: "엄마", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
-  { kind: "인물", name: "아들", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
-  { kind: "인물", name: "아기", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
-  { kind: "배경", name: "집 앞 정면", nameClass: "mt-1 text-(length:--x-text-xs) font-medium", meta: "안3 가족 SUV 광고 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
-  { kind: "배경", name: "차 실내 전체", nameClass: "mt-1 text-(length:--x-text-xs) font-medium", meta: "안3 가족 SUV 광고 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+  { kind: "인물", name: "아빠", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "플렉스보드에 쓰기", href: "#screen-41" }] },
+  { kind: "인물", name: "엄마", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "플렉스보드에 쓰기", href: "#screen-41" }] },
+  { kind: "인물", name: "아들", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "플렉스보드에 쓰기", href: "#screen-41" }] },
+  { kind: "인물", name: "아기", meta: "안3 가족 SUV 광고 › 인물", actions: [{ label: "플렉스보드에 쓰기", href: "#screen-41" }] },
+  { kind: "배경", name: "집 앞 정면", nameClass: "mt-1 text-(length:--x-text-xs) font-medium", meta: "안3 가족 SUV 광고 › 배경", actions: [{ label: "플렉스보드에 쓰기", href: "#screen-41" }] },
+  { kind: "배경", name: "차 실내 전체", nameClass: "mt-1 text-(length:--x-text-xs) font-medium", meta: "안3 가족 SUV 광고 › 배경", actions: [{ label: "플렉스보드에 쓰기", href: "#screen-41" }] },
   { kind: "배경", name: "차 실내 운전석", nameClass: "mt-1 text-(length:--x-text-xs) font-medium", meta: "프로젝트 없음", actions: [{ label: "프로젝트로 옮기기", href: "#screen-18" }] },
-  { kind: "소품", name: "아기 카시트·쪽쪽이", nameClass: "mt-1 text-(length:--x-text-xs) font-medium", meta: "안3 가족 SUV 광고 › 소품", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
-  { kind: "배경", name: "소금 사막 · 흩날리는 사진⁠(가로)", nameClass: "mt-1 text-(length:--x-text-xs) leading-snug font-medium", meta: "Seedream 배너 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
-  { kind: "배경", name: "소금 사막 · 흩날리는 사진⁠(세로)", nameClass: "mt-1 text-(length:--x-text-xs) leading-snug font-medium", meta: "Seedream 배너 › 배경", actions: [{ label: "Flex Board에 쓰기", href: "#screen-41" }] },
+  { kind: "소품", name: "아기 카시트·쪽쪽이", nameClass: "mt-1 text-(length:--x-text-xs) font-medium", meta: "안3 가족 SUV 광고 › 소품", actions: [{ label: "플렉스보드에 쓰기", href: "#screen-41" }] },
+  { kind: "배경", name: "소금 사막 · 흩날리는 사진⁠(가로)", nameClass: "mt-1 text-(length:--x-text-xs) leading-snug font-medium", meta: "Seedream 배너 › 배경", actions: [{ label: "플렉스보드에 쓰기", href: "#screen-41" }] },
+  { kind: "배경", name: "소금 사막 · 흩날리는 사진⁠(세로)", nameClass: "mt-1 text-(length:--x-text-xs) leading-snug font-medium", meta: "Seedream 배너 › 배경", actions: [{ label: "플렉스보드에 쓰기", href: "#screen-41" }] },
 ]
 const pcMoreTools = [
   { tool: "이미지 생성", title: "이미지 생성", description: "Seedream 5.5 · GPT Image 2 · Nano Banana 등", href: "#screen-10" },

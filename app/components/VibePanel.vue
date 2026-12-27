@@ -224,8 +224,8 @@
                 </div>
                 <p class="vibe-note">이 레퍼런스를 기준으로 프롬프트를 쓰고, 견적에서 다시 확인할 수 있어요.</p>
                 <div class="vibe-actions">
-                  <XButton variant="outline" v-if="!hasSheet('character')" class="vibe-btn" data-ref-action="sheet-character">인물시트 추가</XButton>
-                  <XButton variant="outline" v-if="!hasSheet('space')" class="vibe-btn" data-ref-action="sheet-space">공간시트 추가</XButton>
+                  <XButton variant="outline" v-if="!hasSheet('character')" class="vibe-btn" data-ref-action="sheet-character">캐릭터 시트 추가</XButton>
+                  <XButton variant="outline" v-if="!hasSheet('space')" class="vibe-btn" data-ref-action="sheet-space">배경 시트 추가</XButton>
                   <XButton variant="outline" class="vibe-btn" data-ref-action="library">다른 레퍼런스 첨부</XButton>
                   <XButton class="vibe-btn" data-ref-action="confirm">이 레퍼런스로 프롬프트 쓰기</XButton>
                 </div>
@@ -234,11 +234,11 @@
                 <XCharacterSheet />
                 <div class="vibe-sheet-choices">
                   <XTextButton type="button" class="vibe-sheet-choice" data-ref-action="sheet-character">
-                    <strong>인물시트 만들기</strong>
+                    <strong>캐릭터 시트 만들기</strong>
                     <span>회색 배경 · 정면 전신 · 후면 전신 · 얼굴 클로즈업</span>
                   </XTextButton>
                   <XTextButton type="button" class="vibe-sheet-choice" data-ref-action="sheet-space">
-                    <strong>공간시트 만들기</strong>
+                    <strong>배경 시트 만들기</strong>
                     <span>도면 · 분위기 레퍼런스 2종</span>
                   </XTextButton>
                 </div>
@@ -1245,7 +1245,7 @@ function startReferenceStep() {
   tools.value = []
   stepTimes.value = {}
   stamp('reference')
-  messages.value.push({ role: 'agent', text: '영상부터 만들지는 않을게요. 먼저 인물·의상·배경의 기준이 될 레퍼런스를 정해 주세요. 인물시트·공간시트를 만들거나, 첨부·첫 프레임 생성을 할 수 있어요.' })
+  messages.value.push({ role: 'agent', text: '영상부터 만들지는 않을게요. 먼저 인물·의상·배경의 기준이 될 레퍼런스를 정해 주세요. 캐릭터 시트·배경 시트를 만들거나, 첨부·첫 프레임 생성을 할 수 있어요.' })
   scrollToBottom()
 }
 
@@ -1256,7 +1256,7 @@ function hasSheet(sheet: 'character' | 'space') {
 function generateSheet(sheet: 'character' | 'space') {
   if (refGenerating.value || hasSheet(sheet)) return
   refGenerating.value = true
-  refGeneratingLabel.value = sheet === 'character' ? '인물시트 생성 중' : '공간시트 생성 중'
+  refGeneratingLabel.value = sheet === 'character' ? '캐릭터 시트 생성 중' : '배경 시트 생성 중'
   scrollToBottom()
   later(() => {
     refGenerating.value = false
@@ -1265,7 +1265,7 @@ function generateSheet(sheet: 'character' | 'space') {
     const fallback = libraryCatalog.value.filter(a => a.kind === 'image')
     const picks = [0, 1, 2].map(i => pool[i] ?? fallback[i] ?? libraryCatalog.value[i])
     const labels = sheet === 'character' ? ['정면 전신', '후면 전신', '얼굴 클로즈업'] : ['도면', '분위기']
-    const name = sheet === 'character' ? '인물시트 — 정면 전신·후면 전신·얼굴 클로즈업' : '공간시트 — 도면·분위기'
+    const name = sheet === 'character' ? '캐릭터 시트 — 정면 전신·후면 전신·얼굴 클로즈업' : '배경 시트 — 도면·분위기'
     attachedRefs.value = [
       ...attachedRefs.value,
       {
@@ -1280,8 +1280,8 @@ function generateSheet(sheet: 'character' | 'space') {
     ]
     refGenCredit.value = attachedRefs.value.filter(r => r.source === 'generated').length * 13
     messages.value.push({ role: 'agent', text: sheet === 'character'
-      ? '인물시트를 만들었어요. 회색 배경 정면 전신·후면 전신·얼굴 클로즈업 3패널을 레퍼런스로 확정할 수 있어요.'
-      : '공간시트를 만들었어요. 도면과 분위기 레퍼런스 2종을 레퍼런스로 확정할 수 있어요.' })
+      ? '캐릭터 시트를 만들었어요. 회색 배경 정면 전신·후면 전신·얼굴 클로즈업 3패널을 레퍼런스로 확정할 수 있어요.'
+      : '배경 시트를 만들었어요. 도면과 분위기 레퍼런스 2종을 레퍼런스로 확정할 수 있어요.' })
     scrollToBottom()
   }, 1400)
 }
@@ -1493,12 +1493,8 @@ function retryGeneration() {
 
 // ---- 결과 액션 ----
 function goResult(kind: 'library' | 'polish' | 'reference') {
-  // 화면 번호: 라이브러리 mo-11/pc-19, 영상 다듬기 mo-09/pc-16, 영상 생성 mo-06/pc-13
-  const screen = kind === 'library'
-    ? (isMobile.value ? 11 : 19)
-    : kind === 'polish'
-      ? (isMobile.value ? 9 : 16)
-      : (isMobile.value ? 6 : 13)
+  // 화면 번호는 기기 공통: 라이브러리 19, 영상 다듬기 16, 영상 생성 13
+  const screen = { library: 19, polish: 16, reference: 13 }[kind]
   emit('navigate', screen)
   emit('close')
 }
