@@ -10,6 +10,7 @@ import { toast } from 'vue-sonner'
 import BbExportPanel from './BbExportPanel.vue'
 import BbSidePanel from './BbSidePanel.vue'
 import BbStage from './BbStage.vue'
+import { findPlaceChange, SCENE_MAX_SEC, sceneSeconds } from '~/data/scene-limits'
 import { FLEX_SAMPLE_CUTS, flexCutsChanged, saveFlexBlockingProjectLink, useFlexBlockingArrive, useFlexBlockingLink, useFlexBlockingProjectLink, useFlexCurrentCuts } from '~/composables/useFlexBlockingLink'
 
 const props = defineProps({ device: { type: String, default: 'pc' } })
@@ -116,6 +117,9 @@ const s = reactive({
 })
 // Flex Board에서 보내기로 들어오면 프로젝트 목록을 건너뛰고 같은 무대로 바로 연다
 if (flexArrive.value && flexLink.value) { s.viewState = 'workbench'; s.step = 3; s.projectName = '카페 장면'; flexArrive.value = false }
+// 파트 하나에는 장소 하나 — 100크레딧을 쓰기 전에 알려 준다. 5분 초과는 막지 않고 경고만 한다
+const placeChange = computed(() => findPlaceChange(s.scenePrompt))
+const sceneTooLong = computed(() => sceneSeconds(s.scenePrompt) > SCENE_MAX_SEC)
 const filteredProjects = computed(() =>
   s.projects.filter((p) => p.title.includes(s.query.trim())),
 )
@@ -299,7 +303,18 @@ function runAction(a, v, el, e) {
   else if (a === 'example-fill') s.scenePrompt = '장면: 콘크리트 카페 / 겨울 오후, 창가 바와 왼쪽 카운터가 있는 따뜻한 카페\n인물: 예은, 진서, 서영\n0-10초: 예은은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고, 서영은 카운터 뒤에서 커피머신으로 커피를 내리고, 진서가 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서 서영을 마주보고 주문한다\n카메라 1대: 카페 전체를 와이드로 촬영, 남쪽 바닥을 따라 천천히 아크로 이동하며 진서를 따라간다'
   else if (a === 'toggle-advanced') s.advanced = !s.advanced
   else if (a === 'ref-add') { s.refCount += 1; toast.success('레퍼런스 이미지를 추가했어요') }
-  else if (a === 'make') {
+  else if (a === 'place-show') {
+    const box = document.getElementById('bb-scene-prompt')
+    if (box && placeChange.value) { box.focus(); box.setSelectionRange(placeChange.value.start, placeChange.value.end) }
+  }
+  else if (a === 'place-copy') {
+    if (placeChange.value) navigator.clipboard.writeText(s.scenePrompt.slice(placeChange.value.start)).then(
+      () => toast.success('뒷부분을 복사했어요 — 새 파트에 붙여 넣어 주세요'),
+      () => toast.info('복사할 수 없어요 — 직접 선택해 복사해 주세요'),
+    )
+  }
+  else if (a === 'make' && placeChange.value) toast.info('장소가 바뀌어요 — 파트를 나누거나 섞인 채로 진행을 눌러 주세요')
+  else if (a === 'make' || a === 'make-mixed') {
     s.projectName = s.place || s.sample || '새 공간'
     s.viewState = 'workbench'; s.step = 3; s.saved = true
     toast.success('장면을 만들었어요 — AI 처음 실행 ✦100')
@@ -555,6 +570,16 @@ function onFocusout(e) {
               <p class="m-0">· 카메라 1대: CAM 1 · arc(left) · 와이드/아이레벨 · 예은 팔로우</p>
               <p class="m-0 truncate">· 비트 1개 (총 10.0초): 0~10초 · 예은은 2번 테이블 왼쪽 의자에 처음부터 앉아서 기다리고, 서영은 카운터 뒤에서 커피머신으로 커피를 내리고, 진서가 정문으로 들어와 서쪽 복도를…</p>
             </div>
+            <div v-if="placeChange" role="alert" class="mt-3 rounded-lg border border-(--x-warning)/50 bg-(--x-warning)/10 px-3.5 py-3 text-(length:--x-text-sm) leading-relaxed text-white/85">
+              <p class="m-0 font-bold">{{ `장소가 ${placeChange.from}에서 ${placeChange.to}로 바뀌어요 (${placeChange.atSec}초 지점)` }}</p>
+              <p class="m-0 mt-1">파트 하나에는 장소 하나만 담아요. 이 지점부터 새 파트로 나눠 주세요. 아직 크레딧은 쓰지 않았어요.</p>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <XButton variant="outline" class="px-3 text-(length:--x-text-sm)" :class="ctl" data-act="place-show">나눌 지점 보기</XButton>
+                <XButton variant="outline" class="px-3 text-(length:--x-text-sm)" :class="ctl" data-act="place-copy" data-own-action>뒷부분 복사</XButton>
+                <XButton variant="outline" class="px-3 text-(length:--x-text-sm)" :class="ctl" data-act="make-mixed">섞인 채로 진행 · ✦100</XButton>
+              </div>
+            </div>
+            <p v-if="sceneTooLong" role="status" class="m-0 mt-3 rounded-lg border border-(--x-warning)/50 bg-(--x-warning)/10 px-3.5 py-2.5 text-(length:--x-text-sm) text-white/85">장면이 5분을 넘어요. 그대로 만들 수 있지만 파트를 나누는 것을 권해요.</p>
             <XButton class="mt-4 w-full text-(length:--x-text-base)" :class="isMo ? 'h-12' : 'h-12'" data-act="make">장면 만들기 · 처음 ✦100 · 재생성 ✦50</XButton>
             <p class="m-0 mt-3 rounded-lg border border-(--x-brand)/25 bg-(--x-brand)/5 px-3.5 py-2.5 text-(length:--x-text-xs) text-white/60">⚠ 다시 배치하면 현재 장면은 <strong class="text-(--x-brand-hover)">새로 분석</strong>됩니다. 기존 장면에 이어 붙이지 않습니다. 되돌리기 Ctrl+Z</p>
           </div>
