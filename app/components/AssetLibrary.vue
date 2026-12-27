@@ -10,6 +10,8 @@ import {
 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { isProjectAdmin, hasWorkspace, libraryAccount, saveAccount } from '~/composables/useAccount'
+import { assetSpecFor, checkAssets, DEFAULT_SPEC_MODEL, readAssetFile } from '~/data/asset-spec'
+import { modelLabel } from '~/data/models'
 import { createLibraryCatalog, LIBRARY_PROJECTS, ORG_LIBRARY_PROJECTS } from '~/data/library-assets'
 import { hasLinks, inProject, isLinkedTo, linkTo, renameProjectIn, unlinkFrom } from '~/data/library-links'
 import { useReferenceTransferStore } from '~/stores/reference-transfer'
@@ -292,21 +294,35 @@ async function copyPrompt(item) {
   try { await navigator.clipboard.writeText(item.prompt || '') } catch { /* 클립보드 불가 환경에서도 안내는 띄운다 */ }
   toast.success('프롬프트를 복사했어요')
 }
-function onUpload(e) {
+// 올린 파일이 스펙에 안 맞으면 경고창을 띄운다 (2026-12-27). 맞는 파일은 바로 올린다.
+// 파일마다 따로 본다: 합계 길이는 레퍼런스로 넣을 때 확인한다.
+const specRejected = ref([])
+async function onUpload(e) {
   const files = [...(e.target.files || [])]
-  for (const f of files) {
-    const kind = f.type.startsWith('video') ? 'video' : f.type.startsWith('audio') ? 'audio' : 'image'
+  e.target.value = ''
+  const read = await Promise.all(files.map(async raw => ({ raw, name: raw.name, file: await readAssetFile(raw) })))
+  const results = read.map(item => checkAssets([item], assetSpecFor(DEFAULT_SPEC_MODEL)))
+  addUploads(results.flatMap(r => r.ok))
+  specRejected.value = [...specRejected.value, ...results.flatMap(r => r.rejected)]
+}
+const specKeepable = computed(() => specRejected.value.map(r => r.item).filter(i => i.file.kind))
+function keepRejected() {
+  addUploads(specKeepable.value)
+  specRejected.value = []
+}
+function addUploads(list) {
+  for (const { raw: f, file } of list) {
+    const kind = file.kind
     const type = kind === 'video' ? '영상' : kind === 'audio' ? '오디오' : '이미지'
     assets.value = [{
       id: ++seq, name: f.name.replace(/\.[^.]+$/, ''), kind, type, project: currentProject.value,
       origin: '업로드', meta: `${Math.max(1, Math.round(f.size / 1024))}KB`,
       thumb: kind === 'audio' ? thumbs[seq % thumbs.length] : URL.createObjectURL(f),
       fav: false, date: seq, prompt: '', model: '—', options: '', refs: [], credit: '—',
-      createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+      createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '), file,
     }, ...assets.value]
   }
-  if (files.length) { switchTab('assets'); scope.value = 'project' }
-  e.target.value = ''
+  if (list.length) { switchTab('assets'); scope.value = 'project' }
 }
 // PC 정본 반응형: 기기가 아니라 폭으로 열 수를 정한다 (모바일 2열)
 const narrow = useMediaQuery('(max-width: 640px)')
@@ -573,6 +589,13 @@ watch([tab, scope, currentProject, view], () => {
       <XIconButton type="button" aria-label="선택 해제" class="flex h-11 w-11 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="clearSelection"><X :size="17" /></XIconButton>
     </div>
   </div>
+
+  <AssetSpecDialog
+    v-if="specRejected.length" :rejected="specRejected" :model="modelLabel(DEFAULT_SPEC_MODEL)"
+    note="그래도 올리면 라이브러리에는 보관되지만, 영상을 만들 때 쓰지 못할 수 있어요."
+    ok-label="이 파일 빼기" :keep-label="specKeepable.length ? '그래도 올리기' : undefined"
+    @close="specRejected = []" @ok="specRejected = []" @keep="keepRejected"
+  />
 
   <!-- 어느 툴로 보낼지 -->
   <XModal sheet v-if="sendOpen" class="z-40" title="어느 도구에서 쓸까요?" @close="closeSend">

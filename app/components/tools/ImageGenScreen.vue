@@ -183,7 +183,7 @@ const onLayerKeydown = (event, layer) => {
           <p class="service-tool-refcol-head">레퍼런스</p>
           <div v-if="spec.refImage">
             <div class="flex items-center justify-between"><p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">참조 이미지<XHint :text="refHint" /></p><span class="x-aux">{{ '0 / ' + spec.refImage + '장' }}</span></div>
-            <LibraryReferencePanel target="image" compact :accept="['image','character','background']" :limit="spec.refImage || 0" class="mt-2" />
+            <LibraryReferencePanel target="image" :model="imageModel" compact :accept="['image','character','background']" :limit="spec.refImage || 0" class="mt-2" />
           </div>
           <p v-else class="x-aux">참조 없이 글만으로 만드는 모델이에요</p>
         </div>

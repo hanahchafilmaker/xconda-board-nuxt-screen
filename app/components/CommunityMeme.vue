@@ -6,6 +6,8 @@
 import { ref, computed } from 'vue'
 import { Play, Share2, Upload, FolderOpen, User, Home, Package, Plus, Check, Box, Download, RotateCcw, Copy } from '@lucide/vue'
 import { toast } from 'vue-sonner'
+import { assetSpecFor, checkAssets, DEFAULT_SPEC_MODEL, readAssetFile } from '~/data/asset-spec'
+import { modelLabel } from '~/data/models'
 import poster from '~/assets/img/1208/fcb47f1a6ac6b67a7f690024fe9af43a1f692f4b.webp'
 
 const props = defineProps({ device: { type: String, default: 'pc' } })
@@ -73,9 +75,14 @@ function importBlenderJson(e) {
 const reference = ref('')
 const fileInput = ref(null)
 function setRef(label) { reference.value = label }
-function onFile(e) {
+const specRejected = ref([]) // 스펙에 안 맞아 넣지 않은 파일 (2026-12-27)
+async function onFile(e) {
   const f = e.target.files?.[0]
-  if (f) setRef(`파일 · ${f.name}`)
+  e.target.value = ''
+  if (!f) return
+  const { ok, rejected } = checkAssets([{ name: f.name, file: await readAssetFile(f) }], assetSpecFor(DEFAULT_SPEC_MODEL))
+  if (ok.length) setRef(`파일 · ${f.name}`)
+  specRejected.value = rejected
 }
 function assetAsRef(a) { setRef(`에셋 · ${a.name}`); toast.success(`「${a.name}」을(를) 레퍼런스로 넣었어요`) }
 
@@ -266,6 +273,11 @@ function shareMyAsset() {
         <p class="mb-0 mt-2 text-center text-(length:--x-text-xs) text-(--x-text-3)">비디오 제너레이터로 이동해요. 실제 생성·차감은 거기서 확인해요.</p>
       </div>
     </XModal>
+    <AssetSpecDialog
+      v-if="specRejected.length" :rejected="specRejected" :model="modelLabel(DEFAULT_SPEC_MODEL)"
+      note="이 파일은 레퍼런스에 넣지 않았어요. 스펙에 맞게 고친 뒤 다시 넣어 주세요." ok-label="확인"
+      @close="specRejected = []" @ok="specRejected = []"
+    />
   </div>
 </template>
 

@@ -764,6 +764,9 @@ export function imagePrice(
   }
 }
 
+/** 모델 id의 화면 이름. 표에 없으면 id 그대로 */
+export const modelLabel = (id: string): string => [...VIDEO_MODELS, ...IMAGE_MODELS].find(m => m.id === id)?.label ?? id
+
 export function videoModelOptions(): { value: string; label: string; badge?: string; desc: string }[] {
   return VIDEO_MODELS.map((m) => ({ value: m.id, label: m.label, badge: m.badge, desc: m.desc }))
 }

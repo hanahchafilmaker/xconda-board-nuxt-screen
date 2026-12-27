@@ -436,6 +436,12 @@
             <p v-if="hintOpen" class="vibe-hint vibe-hint-full">{{ composerHintFull }}</p>
           </div>
 
+          <AssetSpecDialog
+            v-if="specAlert" :rejected="specAlert.rejected" :model="selectedModel"
+            :note="specAlert.mode === 'add' ? '이 파일은 레퍼런스에 넣지 않았어요. 스펙에 맞게 고친 뒤 다시 넣어 주세요.' : '그대로 두면 영상이나 이미지를 만들 때 실패할 수 있어요.'"
+            :ok-label="specAlert.mode === 'add' ? '확인' : '레퍼런스에서 빼기'" :keep-label="specAlert.mode === 'add' ? undefined : '그대로 두기'"
+            @close="specAlert = null" @keep="specAlert = null" @ok="onSpecOk"
+          />
           <!-- 라이브러리 시트: 패널 안에서 열림(기존 카탈로그 재사용).
                LibraryReferencePanel 피커는 z-90이라 패널(z-100) 뒤에 가려져 패널 내부 시트로 둔다. -->
           <div v-if="librarySheetOpen" class="vibe-lib-sheet" role="dialog" aria-modal="true" aria-label="라이브러리에서 가져오기" @keydown.esc.stop="librarySheetOpen = false">
@@ -515,6 +521,8 @@ import {
   MousePointer2, TriangleAlert, Upload, X,
 } from '@lucide/vue'
 import { libraryAccount } from '~/composables/useAccount'
+import { assetSpecFor, checkAssets, readAssetFile, type AssetFile, type RejectedAsset } from '~/data/asset-spec'
+import { VIDEO_MODELS } from '~/data/models'
 import { createLibraryCatalog, type LibraryAsset } from '~/data/library-assets'
 import ResultVideoPlayer from '~/components/ResultVideoPlayer.vue'
 import { parseVoiceCommand, VOICE_COMMAND_HELP } from '~/composables/useVoiceCommands'
@@ -1126,7 +1134,7 @@ function sendPanelMessage() {
 }
 
 // ---- 레퍼런스 첨부 (라이브러리 / 파일 올리기) ----
-interface AttachedRef { id: string; name: string; thumb: string; kind: string; source: 'library' | 'upload' | 'generated'; sheet?: 'character' | 'space'; panels?: { label: string; thumb: string }[] }
+interface AttachedRef { id: string; name: string; thumb: string; kind: string; source: 'library' | 'upload' | 'generated'; file?: AssetFile; sheet?: 'character' | 'space'; panels?: { label: string; thumb: string }[] }
 const attachedRefs = ref<AttachedRef[]>([])
 const refGenerating = ref(false)
 const refGeneratingLabel = ref('첫 프레임 레퍼런스 생성 중')
@@ -1171,18 +1179,41 @@ function moveRef(i: number, dir: -1 | 1) {
   attachedRefs.value = next
 }
 
-function onFilesPicked(e: Event) {
+// 에셋 스펙 경고 (2026-12-27): 안 맞는 파일은 첨부하지 않고 이유를 보여 준다. 모델을 바꿔 안 맞게 된 것은 사용자가 고른다.
+const specModel = computed(() => VIDEO_MODELS.find(m => m.label === selectedModel.value)?.id ?? '')
+const specAlert = ref<{ mode: 'add' | 'slots'; rejected: RejectedAsset<AttachedRef>[] } | null>(null)
+watch(selectedModel, () => {
+  const { rejected } = checkAssets(attachedRefs.value, assetSpecFor(specModel.value))
+  specAlert.value = rejected.length ? { mode: 'slots', rejected } : null
+})
+function onSpecOk() {
+  const alert = specAlert.value
+  specAlert.value = null
+  if (alert?.mode !== 'slots') return
+  for (const { item } of alert.rejected) {
+    const i = attachedRefs.value.findIndex(r => r.id === item.id)
+    if (i >= 0) removeRef(i)
+  }
+}
+
+async function onFilesPicked(e: Event) {
   const input = e.target as HTMLInputElement
   const files = Array.from(input.files ?? [])
-  attachRefs(files.map((f, i) => ({
+  input.value = ''
+  const read = await Promise.all(files.map(async raw => ({ raw, name: raw.name, file: await readAssetFile(raw) })))
+  const picked: AttachedRef[] = read.map(({ raw: f, file }, i) => ({
     id: `upload-${Date.now()}-${i}-${f.name}`,
     name: f.name,
+    file,
     // 영상 파일은 썸네일 대신 아이콘으로 표시한다(브라우저 디코딩 의존 회피).
     thumb: f.type.startsWith('image/') ? URL.createObjectURL(f) : '',
     kind: f.type.startsWith('video/') ? 'video' : 'image',
     source: 'upload' as const,
-  })))
-  input.value = ''
+  }))
+  const { ok, rejected } = checkAssets(picked, assetSpecFor(specModel.value), attachedRefs.value)
+  attachRefs(ok)
+  for (const { item } of rejected) if (item.thumb) URL.revokeObjectURL(item.thumb)
+  if (rejected.length) specAlert.value = { mode: 'add', rejected }
 }
 
 // 라이브러리 시트: 기존 카탈로그(createLibraryCatalog)를 그대로 쓴다.

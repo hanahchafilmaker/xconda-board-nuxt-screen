@@ -4,16 +4,19 @@
      external=true면 슬롯 표시는 부모 화면의 기존 칩이 맡고, 이 컴포넌트는
      가져오기 버튼·피커·전달 수신만 담당한다(@add로 부모에 넘김). -->
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Check, FolderOpen, GripVertical, Play, Search, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { libraryAccount } from '~/composables/useAccount'
+import { assetSpecFor, checkAssets, DEFAULT_SPEC_MODEL, readAssetFile } from '~/data/asset-spec'
+import { modelLabel } from '~/data/models'
 import { createLibraryCatalog } from '~/data/library-assets'
 import { useReferenceTransferStore } from '~/stores/reference-transfer'
 import { referenceTags, useReferenceReorder } from '~/composables/useReferenceReorder'
 
 const props = defineProps({
   target: { type: String, required: true }, // image | video | flex
+  model: { type: String, default: DEFAULT_SPEC_MODEL }, // 스펙을 검사할 모델 id
   limit: { type: Number, default: 0 }, // 0이면 한도 없음
   accept: { type: Array, default: () => ['image', 'character', 'background', 'video', 'audio'] },
   external: { type: Boolean, default: false },
@@ -52,13 +55,28 @@ const overLimit = computed(() => props.limit > 0 && totalCount.value > props.lim
 const limitText = computed(() => props.limit > 0 ? `이 모델은 ${props.limit}개까지 쓸 수 있어요` : '쓸 에셋을 골라주세요')
 const confirmText = computed(() => `${picked.value.size}개 가져오기`)
 
-function deliver(list, { silent = false } = {}) {
+// 에셋 스펙 경고 (2026-12-27): 넣을 때 안 맞는 파일은 빼고 이유를 보여 준다.
+// 모델을 바꿔서 안 맞게 된 레퍼런스는 지우지 않고 알린 뒤 사용자가 고른다.
+const spec = computed(() => assetSpecFor(props.model))
+const specBad = computed(() => checkAssets(slots.value, spec.value).rejected)
+const specAlert = ref(null) // { mode: 'add' | 'slots', rejected }
+watch(() => props.model, () => { specAlert.value = specBad.value.length ? { mode: 'slots', rejected: specBad.value } : null })
+function removeBadSlots() {
+  const bad = new Set(specAlert.value.rejected.map(r => r.item.id))
+  undoStack.value.push([...slots.value])
+  slots.value = slots.value.filter(a => !bad.has(a.id))
+  specAlert.value = null
+}
+
+function deliver(incoming, { silent = false } = {}) {
+  const have = new Set(slots.value.map(a => a.id))
+  const { ok: list, rejected } = checkAssets(incoming.filter(a => !have.has(a.id)), spec.value, slots.value)
+  if (rejected.length) specAlert.value = { mode: 'add', rejected: [...(specAlert.value?.mode === 'add' ? specAlert.value.rejected : []), ...rejected] }
   if (!list.length) return
   if (props.external) {
     emit('add', list)
   } else {
-    const seen = new Set(slots.value.map(a => a.id))
-    slots.value = [...slots.value, ...list.filter(a => !seen.has(a.id))]
+    slots.value = [...slots.value, ...list]
   }
   if (!silent) {
     if (props.limit > 0 && totalCount.value + (props.external ? list.length : 0) > props.limit) {
@@ -86,11 +104,11 @@ let pasteSeq = 0
 function addPastedFiles(files) {
   const images = [...files].filter(f => f.type?.startsWith('image/'))
   if (!images.length) return false
-  deliver(images.map(f => ({
+  Promise.all(images.map(async f => ({
     id: `paste-${Date.now()}-${++pasteSeq}`,
     name: f.name && f.name !== 'image.png' ? f.name : '붙여넣은 이미지',
-    kind: 'image', type: '이미지', thumb: URL.createObjectURL(f), origin: '', project: '',
-  })))
+    kind: 'image', type: '이미지', thumb: URL.createObjectURL(f), origin: '', project: '', file: await readAssetFile(f),
+  }))).then(list => deliver(list))
   return true
 }
 function onPasteImage(e) {
@@ -185,6 +203,7 @@ const reorder = useReferenceReorder({
     <p v-if="!external && slots.length" class="mb-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">프롬프트에서 <span class="font-semibold text-(--x-text)">{{ slotOrderText }}</span>로 불러요{{ slots.length > 1 ? ' · 끌어서 순서 바꾸기' : '' }}</p>
     <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
     <p v-if="overLimit" class="mb-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)">모델 한도를 넘어요. 넘은 레퍼런스는 비활성으로 남아요</p>
+    <p v-if="specBad.length" class="mb-2 flex flex-wrap items-center gap-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)"><span>레퍼런스 {{ specBad.length }}개가 이 모델의 스펙에 맞지 않아요</span><XButton variant="outline" class="h-8 px-3 text-(length:--x-text-xs)" @click="specAlert = { mode: 'slots', rejected: specBad }">이유 보기</XButton></p>
     <div v-if="emptySlots && !external && !slots.length" class="mb-2 grid grid-cols-3 gap-2">
       <XReferenceSlot label="@Image1" hint="이미지 넣기" @click="openPicker" />
       <XReferenceSlot label="@Image2" hint="이미지 넣기" @click="openPicker" />
@@ -254,6 +273,12 @@ const reorder = useReferenceReorder({
           <XButton :disabled="!picked.size" class="flex h-11 items-center px-4 text-(length:--x-text-sm)" @click="confirmPick">{{ confirmText }}</XButton>
         </div>
     </XModal>
+    <AssetSpecDialog
+      v-if="specAlert" :rejected="specAlert.rejected" :model="modelLabel(model)"
+      :note="specAlert.mode === 'add' ? '이 파일은 레퍼런스에 넣지 않았어요. 스펙에 맞게 고친 뒤 다시 넣어 주세요.' : '그대로 두면 영상이나 이미지를 만들 때 실패할 수 있어요.'"
+      :ok-label="specAlert.mode === 'add' ? '확인' : '레퍼런스에서 빼기'" :keep-label="specAlert.mode === 'add' ? undefined : '그대로 두기'"
+      @close="specAlert = null" @keep="specAlert = null" @ok="specAlert.mode === 'add' ? (specAlert = null) : removeBadSlots()"
+    />
     <ReferenceLightbox v-model="lightboxIndex" :items="lightboxItems" />
   </div>
 </template>
