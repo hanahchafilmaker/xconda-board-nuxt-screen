@@ -3,10 +3,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { usdApprox } from '~/data/usd'
-import { CREDIT_BALANCE } from '~/data/wallet'
+import { useWallet } from '~/composables/useWallet'
 
 const props = defineProps<{ credits: number | null, balance?: number }>()
-const after = computed(() => props.credits == null ? -1 : (props.balance ?? CREDIT_BALANCE) - props.credits)
+const { balance: walletBalance } = useWallet()
+const after = computed(() => props.credits == null ? -1 : (props.balance ?? walletBalance.value) - props.credits)
 </script>
 
 <template>

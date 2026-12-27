@@ -1493,12 +1493,8 @@ function retryGeneration() {
 
 // ---- 결과 액션 ----
 function goResult(kind: 'library' | 'polish' | 'reference') {
-  // 화면 번호: 라이브러리 mo-11/pc-19, 영상 다듬기 mo-09/pc-16, 영상 생성 mo-06/pc-13
-  const screen = kind === 'library'
-    ? (isMobile.value ? 11 : 19)
-    : kind === 'polish'
-      ? (isMobile.value ? 9 : 16)
-      : (isMobile.value ? 6 : 13)
+  // 화면 번호는 기기 공통: 라이브러리 19, 영상 다듬기 16, 영상 생성 13
+  const screen = { library: 19, polish: 16, reference: 13 }[kind]
   emit('navigate', screen)
   emit('close')
 }

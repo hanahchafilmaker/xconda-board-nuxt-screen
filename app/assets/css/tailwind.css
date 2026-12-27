@@ -746,7 +746,7 @@ img[alt="Xconda"] {
 .x-tab.is-on { border-color: var(--x-brand); background: color-mix(in srgb, var(--x-brand) 10%, transparent); color: var(--x-brand); font-weight: 700; }
 .x-tab:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
 .x-tab-label { overflow: hidden; text-overflow: ellipsis; }
-.x-tab-count { font-size: var(--x-text-xs); font-weight: 600; opacity: .7; }
+.x-tab-count { font-size: var(--x-text-xs); font-weight: 600; }
 @media (max-width: 639px) {
   .x-tab, .x-tabs--sm .x-tab { height: 44px; }
 }

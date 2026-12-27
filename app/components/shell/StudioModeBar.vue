@@ -23,7 +23,7 @@ const activeId = computed(() => {
 
 <template>
   <nav
-    v-if="ctx"
+    v-if="ctx && def.modes.length > 1"
     class="service-studio-modes"
     :data-studio-screen="def.id"
     :data-active-mode="activeId"

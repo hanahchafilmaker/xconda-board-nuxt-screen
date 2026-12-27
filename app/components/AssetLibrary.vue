@@ -27,9 +27,9 @@ const toolScreens = computed(() => ({ image: 10, video: 13, flex: 41, blocking: 
 const tools = computed(() => [
   { id: 'video', label: '영상 생성', desc: '레퍼런스 영상', icon: Clapperboard, screen: toolScreens.value.video },
   { id: 'image', label: '이미지 생성', desc: '레퍼런스로 이미지 만들기', icon: ImageIcon, screen: toolScreens.value.image },
-  { id: 'flex', label: 'Flex Board', desc: '컷에 에셋 연결하기', icon: LayoutGrid, screen: toolScreens.value.flex },
-  { id: 'blocking', label: 'Blocking Board', desc: '장면에 에셋 배치하기', icon: Box, screen: toolScreens.value.blocking },
-  { id: 'turn', label: 'Turn', desc: '인물·공간 시트 만들기', icon: Orbit, screen: toolScreens.value.turn },
+  { id: 'flex', label: '플렉스보드', desc: '컷에 에셋 연결하기', icon: LayoutGrid, screen: toolScreens.value.flex },
+  { id: 'blocking', label: '블로킹보드', desc: '장면에 에셋 배치하기', icon: Box, screen: toolScreens.value.blocking },
+  { id: 'turn', label: 'Turn', desc: '캐릭터·배경 시트 만들기', icon: Orbit, screen: toolScreens.value.turn },
 ])
 
 // 개인과 조직은 라이브러리가 따로다 (2026-12-25 Cha). 헤더의 계정을 따라 통째로 바뀌고 서로 가져오지 못한다.
@@ -286,7 +286,7 @@ function doCreateProject(name) {
 const detail = ref(null)
 const toolScreenByOrigin = computed(() => ({
   '영상 생성': toolScreens.value.video, '이미지 생성': toolScreens.value.image,
-  'Flex Board': toolScreens.value.flex, 'Blocking Board': toolScreens.value.blocking, '오디오': 17,
+  '플렉스보드': toolScreens.value.flex, '블로킹보드': toolScreens.value.blocking, '오디오': 17,
 }))
 async function copyPrompt(item) {
   try { await navigator.clipboard.writeText(item.prompt || '') } catch { /* 클립보드 불가 환경에서도 안내는 띄운다 */ }

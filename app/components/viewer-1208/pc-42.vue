@@ -4,7 +4,7 @@ import BlockingBoardWorkbench from '~/components/blocking/BlockingBoardWorkbench
 </script>
 
 <template>
-  <section id="screen-42" class="screen flex flex-col" data-title="42 PC · Blocking Board" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
+  <section id="screen-42" class="screen flex flex-col" data-title="42 PC · 블로킹보드" style="position:relative;width:1440px;height:890px;overflow:hidden;background:var(--x-panel);color:var(--x-text)">
     <ShellStudioModeBar studio="board" current="blocking" />
     <BlockingBoardWorkbench device="pc" />
   </section>

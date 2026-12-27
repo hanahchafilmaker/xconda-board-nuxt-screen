@@ -662,7 +662,7 @@ watch(previewRole, (value) => {
                   <Lock :size="14" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
                   <span>일반 멤버는 초대할 수 없어요. 소유자에게 요청하세요.</span>
                 </p>
-                <XButton type="submit" class="ws-primary-btn mt-3.5 w-full" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 초대할 수 없어요. 소유자에게 요청하세요.' : undefined">
+                <XButton type="submit" variant="outline" class="ws-outline-btn mt-3.5 w-full" :disabled="!isAdmin" :title="!isAdmin ? '일반 멤버는 초대할 수 없어요. 소유자에게 요청하세요.' : undefined">
                   <Send :size="15" aria-hidden="true" />초대 보내기
                 </XButton>
               </form>
@@ -746,10 +746,10 @@ watch(previewRole, (value) => {
                 </h2>
                 <p class="m-0 mt-1 flex items-start gap-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">
                   <Sparkles :size="14" class="mt-0.5 shrink-0 text-(--x-brand)" aria-hidden="true" />
-                  <span>Flex Board를 실행하면 프로젝트 예산에서 차감돼요. 개인 크레딧은 쓰지 않아요.</span>
+                  <span>플렉스보드를 실행하면 프로젝트 예산에서 차감돼요. 개인 크레딧은 쓰지 않아요.</span>
                 </p>
               </div>
-              <XButton as="a" variant="outline" :href="hrefs.flex" class="ws-outline-btn shrink-0">Flex Board 열기<ArrowRight :size="15" aria-hidden="true" /></XButton>
+              <XButton as="a" variant="outline" :href="hrefs.flex" class="ws-outline-btn shrink-0">플렉스보드 열기<ArrowRight :size="15" aria-hidden="true" /></XButton>
             </div>
 
             <dl class="m-0 mt-4 grid grid-cols-2 gap-2" aria-label="개인 크레딧과 조직 크레딧">
@@ -761,7 +761,7 @@ watch(previewRole, (value) => {
               <div class="rounded-(--x-radius-md) border border-(--x-brand) bg-(--x-brand)/10 px-3 py-2.5">
                 <dt class="font-semibold x-aux">조직 프로젝트 예산 · 지금 차감처</dt>
                 <dd class="m-0 mt-0.5 x-h2">{{ fmt(orgBalance) }}<span class="ml-1 font-semibold x-aux">크레딧</span></dd>
-                <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">Flex Board 실행은 여기서 차감돼요</p>
+                <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">플렉스보드 실행은 여기서 차감돼요</p>
               </div>
             </dl>
             <dl class="m-0 mt-4 grid grid-cols-3 gap-2">

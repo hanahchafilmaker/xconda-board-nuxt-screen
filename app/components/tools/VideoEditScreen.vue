@@ -83,7 +83,7 @@ const mode = ref('text')
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         
       </div>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
+      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold"><SaveTarget /></p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton as="a" href="#screen-14" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">5초 추천</XButton>
       </div>
@@ -94,7 +94,7 @@ const mode = ref('text')
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton as="a" href="#screen-16" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Bell :size="14" aria-hidden="true" class="shrink-0" />끝나면 알림</XButton>
       </div>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
+      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed"><WalletBalance /></p></div>
     </div>
   </div>
   </div>

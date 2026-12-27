@@ -1,1 +1,5 @@
 / /service 302
+/image /service/?s=10&mode=generate 302
+/images /service/?s=10&mode=generate 302
+/studio/image /service/?s=10&mode=generate 302
+/library /service/?s=19 302

@@ -40,13 +40,17 @@ const pcAiTools = computed(() => [
   
   <div class="flex" style="height:830px">
   <XButton variant="outline" v-show="sidebarCollapsed" @click="sidebarCollapsed = false" aria-label="메뉴 펼치기" class="w-9 shrink-0 self-stretch text-(length:--x-text-sm) px-0" title="메뉴 펼치기">»</XButton>
-  <div class="flex min-h-0 flex-1 gap-1 px-6 pt-6 pb-4">
+  <div class="min-h-0 min-w-0 flex-1 x-page-tool">
+  <div class="x-page-head mb-0!">
+    <h1 class="x-h1">이미지 생성</h1>
+    <p class="x-subtitle" data-mock-note>미리보기 화면이에요. 실제로 생성하거나 크레딧을 차감하지 않아요.</p>
+  </div>
+  <div class="mt-4 flex min-h-0 gap-1">
     <div class="service-ref-zone flex w-(--x-w-520) shrink-0 flex-col gap-2 overflow-y-auto pr-1">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
         <XButton as="a" href="#screen-24" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">만들기 / 이미지 생성</p><p class="shrink-0 text-xs leading-relaxed">thank-you-poster.png · 1K · 최대 출력 15장 · 텍스트 인식 켜짐 · 프롬프트 없음 · [입력 설정으로]</p></div>
-      <div class="flex flex-wrap items-center gap-2"><h2 class="text-(length:--x-text-2xl) font-bold leading-tight tracking-[-0.02em]">이미지 생성</h2></div>
       <div class="flex flex-wrap items-center gap-2"><h2 class="text-(length:--x-text-xl) font-semibold leading-tight">레이어 분해 완료</h2></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">모델</p></div>
       <p class="w-full text-xs leading-relaxed">전체 합성 · 선택 레이어 · 원본 · ✓ 선택 영역</p>
@@ -77,12 +81,12 @@ const pcAiTools = computed(() => [
         <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1장 ▾</XButton>
         
       </div>
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold">개인 라이브러리 자동 저장 · 프로젝트 미연결</p></div>
+      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold"><SaveTarget /></p></div>
       <DeductionLine />
       <XButton as="a" href="#screen-35" class="h-12 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">생성 · 1장 크레딧 확인 중</XButton>
       <div class="flex w-full shrink-0 flex-col gap-2"><span class="w-full text-left text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><Bell :size="14" aria-hidden="true" class="shrink-0 mr-1" />끝나면 알림</span></div>
       <ResultShareBar />
-      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">개인 지갑 잔액 <XCreditBadge variant="amount" /></p></div>
+      <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed"><WalletBalance /></p></div>
     </div>
     <div class="w-(--x-w-10) shrink-0"><div class="mx-auto h-full w-px bg-(--x-border)" /></div>
     <div class="flex w-(--x-w-638) shrink-0 flex-col gap-3 overflow-y-auto pr-1">
@@ -297,6 +301,7 @@ const pcAiTools = computed(() => [
       </div>
       </div></details>
     </div>
+  </div>
   </div>
   </div>
 

@@ -62,7 +62,7 @@ function onClick(e) {
   else if (a === 'png') toast.success(`${el.dataset.val} PNG 저장 — 목업이라 파일은 만들지 않아요`)
   else if (a === 'shotbook') toast.success('샷북을 만들었어요 — 목업이라 파일은 만들지 않아요')
   else if (a === 'source-config') { sourceConfig.value = el.dataset.val; toast(`소스 구성 ${sourceConfig.value} — 프롬프트와 첨부 순서를 함께 바꿔요`) }
-  else if (a === 'flex-tool') toast.info('Flex Board로 보내기 — 카메라 구간→컷')
+  else if (a === 'flex-tool') toast.info('플렉스보드로 보내기 — 카메라 구간→컷')
 }
 </script>
 
@@ -166,15 +166,15 @@ function onClick(e) {
         </section>
 
         <!-- 샷북 + Flex Board로 보내기 (영상 도구로 보내기는 Cha 2026-12-17 제거, Vibe 다듬기로 보내기만 유지) -->
-        <section :class="card" aria-label="샷북과 Flex Board">
+        <section :class="card" aria-label="샷북과 플렉스보드">
           <h3 class="m-0 text-(length:--x-text-base) font-bold text-(--x-text)">📖 샷북</h3>
           <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">컷별 도면·카메라·대사를 한 문서로 묶어요</p>
           <div class="mt-3 flex flex-wrap gap-2">
             <XTextButton type="button" :class="[btnGhost, btn]" data-act="shotbook">샷북 만들기</XTextButton>
           </div>
-          <h3 class="m-0 mt-5 text-(length:--x-text-base) font-bold text-(--x-text)">🎬 Flex Board로 보내기</h3>
+          <h3 class="m-0 mt-5 text-(length:--x-text-base) font-bold text-(--x-text)">🎬 플렉스보드로 보내기</h3>
           <div class="mt-3 flex flex-wrap gap-2">
-            <a href="#screen-41" :class="[btnGhost, btn]" class="inline-flex items-center" data-act="flex-tool">Flex Board로 보내기 (카메라 구간→컷)</a>
+            <a href="#screen-41" :class="[btnGhost, btn]" class="inline-flex items-center" data-act="flex-tool">플렉스보드로 보내기 (카메라 구간→컷)</a>
           </div>
         </section>
       </div>

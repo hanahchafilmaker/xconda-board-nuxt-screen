@@ -48,14 +48,14 @@ export async function startStudioTour(device: 'pc' | 'ta' | 'mo', lang: Lang) {
     {
       element: '[data-tour="studio-flex"]',
       popover: {
-        title: t('Flex Board로 컷 나누기'),
+        title: t('플렉스보드로 컷 나누기'),
         description: t('대본을 넣으면 컷으로 나누고 컷마다 그림을 만들 수 있어요.'),
       },
     },
     {
       element: '[data-tour="studio-blocking"]',
       popover: {
-        title: t('Blocking Board로 동선 잡기'),
+        title: t('블로킹보드로 동선 잡기'),
         description: t('인물 위치와 카메라를 3D로 먼저 잡고 영상으로 보내요.'),
       },
     },

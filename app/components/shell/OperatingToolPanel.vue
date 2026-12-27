@@ -10,6 +10,7 @@ import { OPERATING_TOOLS, type OpField } from '~/data/operating-tools'
 import type { StudioScreen } from '~/data/studio'
 import { STUDIO_CTX, type OpToolCtx, type StudioCtx } from './studio-ctx'
 import StudioModeBar from './StudioModeBar.vue'
+import { useWallet } from '~/composables/useWallet'
 
 const props = defineProps<{
   toolKey: string
@@ -20,6 +21,7 @@ const props = defineProps<{
   ctx: OpToolCtx
 }>()
 provide(STUDIO_CTX, props.studioCtx)
+const { isOrg } = useWallet()
 
 const spec = computed(() => OPERATING_TOOLS[props.toolKey]!)
 type FieldState = { field: OpField, index: number, filled: boolean, value: string, chip: string | null, missing: boolean }
@@ -88,13 +90,14 @@ function generate() {
           <template v-if="promptFields.length">
             <label v-for="f in promptFields" :key="f.index" :ref="el => el && fieldEls.set(f.index, el as HTMLElement)" class="service-op-field" :class="{ 'service-op-missing': f.missing }"><span>{{ f.field.label }}</span>
               <XTextarea v-if="f.field.kind === 'textarea'" v-model="f.value" rows="3" :invalid="f.missing" :placeholder="f.field.hint || ''" @input="f.missing = false" />
+              <XInput v-else-if="f.field.kind === 'seconds'" v-model="f.value" type="number" min="0" max="60" step="0.1" inputmode="decimal" placeholder="0.0" />
               <XInput v-else-if="f.field.kind === 'text'" v-model="f.value" :invalid="f.missing" :placeholder="f.field.hint || ''" @input="f.missing = false" />
               <div v-else-if="f.field.kind === 'chips'" class="service-op-chips"><XTextButton v-for="o in f.field.options || ['기본']" :key="o" type="button" :class="{ 'service-selected': f.chip === o }" @click.prevent.stop="pickChip(f, o)">{{ o }}</XTextButton></div>
               <XTextButton v-else type="button" class="service-op-select" :class="{ 'service-selected': f.filled }" @click.prevent.stop="pickDefault(f)">{{ f.filled ? '기본값 선택됨 ▾' : '고르기 ▾' }}</XTextButton>
               <small v-if="f.field.kind !== 'textarea' && f.field.kind !== 'text' && f.field.hint">{{ f.field.hint }}</small></label>
           </template>
           <p v-else class="service-op-col-empty">추가 입력 없이 생성해요</p>
-          <p class="service-op-quote">개인 지갑에서 차감 · 개인 라이브러리 자동 저장 · 프로젝트 연결은 선택 · 청구는 여유 구간 포함 실제 생성 길이 기준</p>
+          <p class="service-op-quote">{{ isOrg ? '조직 지갑에서 차감 · 조직 라이브러리 자동 저장 · 프로젝트 연결은 선택 · 청구는 여유 구간 포함 실제 생성 길이 기준' : '개인 지갑에서 차감 · 개인 라이브러리 자동 저장 · 프로젝트 연결은 선택 · 청구는 여유 구간 포함 실제 생성 길이 기준' }}</p>
           <XTextButton type="button" class="service-op-cta" @click.prevent.stop="generate">생성하기</XTextButton>
         </section>
         <section class="service-op-result" aria-label="결과">

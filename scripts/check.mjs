@@ -222,7 +222,7 @@ const SHELL_BUDGET = {
   '.style.': { re: /\.style\./g, max: 34 },
   querySelector: { re: /querySelector/g, max: 96 },
   '시간차 재실행': { re: /setTimeout\(\s*\(\)\s*=>\s*enhanceScreen/g, max: 0 },
-  줄: { lines: true, max: 2229 },
+  줄: { lines: true, max: 2223 },
 }
 if (existsSync(SHELL_FILE)) {
   const shellText = readFileSync(SHELL_FILE, 'utf8')

@@ -3,8 +3,8 @@
      하단 타임라인 바 + 확장 패널(마스터 타임라인) + 시점/인물 모양 팝업 + 실행취소·캡처·이름 태그 팝업.
      계산 로직 복사 없음, 전부 목업. @click 위임 1개. -->
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { Camera, Eye, FolderOpen, Layers, LayoutGrid, Pause, Pencil, Play, Redo2, Settings, Undo2 } from '@lucide/vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { Camera, Eye, FolderOpen, Layers, LayoutGrid, Pause, Pencil, Play, Redo2, Settings, Undo2, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 
 const props = defineProps({ device: { type: String, default: 'pc' }, s: { type: Object, required: true } })
@@ -23,7 +23,16 @@ const keyMarks = ref([0, 35, 100])
 const keyModal = ref('')
 const camGizmo = ref(false)
 const bigCapsule = ref(true)
-const masterTab = ref('cut') // '' | motion | camera
+const masterTab = ref('actor') // actor | camera | master (결-53: 배우·카메라·마스터 탭 분리)
+const TRACK_ROWS = [
+  ['예은', 'sit · OFF', 'left:62%;width:36%;background:repeating-linear-gradient(45deg,var(--x-border-strong) 0 6px,var(--x-chip) 6px 12px);color:var(--x-white)', 'actor'],
+  ['진서', 'walk', 'left:1%;width:97%;background:var(--x-bb-blue-500);color:var(--x-white)', 'actor'],
+  ['서영', 'act · OFF', 'left:1%;width:97%;background:repeating-linear-gradient(45deg,var(--x-border-strong) 0 6px,var(--x-chip) 6px 12px);color:var(--x-white)', 'actor'],
+  ['CAM1 · 와이드', 'CAM1 · 와이드 · wide · 진서가 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서…', 'left:1%;width:97%;background:var(--x-bb-green-700);color:var(--x-white)', 'camera'],
+]
+const trackRows = computed(() => masterTab.value === 'master' ? TRACK_ROWS : TRACK_ROWS.filter(r => r[3] === masterTab.value))
+// 타임라인은 재생 중이거나 배우를 골랐을 때만 (결-53). 펼쳐 둔 동안에는 그대로 둔다.
+const timelineOn = computed(() => s.playing || expanded.value || s.selected.type === '인물')
 const agentOpen = ref(false) // Baku 내부 에이전트 편집 (내부 전용, 목업)
 const agentInstruction = ref('장독대를 1.2m 옮기고 렌즈를 24mm에서 35mm로 바꿔줘')
 const agentDiff = ref('') // '' | preview | applied
@@ -40,7 +49,7 @@ function onClick(e) {
   const a = el.dataset.act
   const v = el.dataset.val
   if (a === 'view') { s.stageView = v; viewMenu.value = false; toolMenu.value = false }
-  else if (a === 'draw-path') { s.drawPath = !s.drawPath; toast(s.drawPath ? '동선 그리기 — 무대에서 배우 동선을 그어 주세요' : '동선 그리기를 마쳤어요') }
+  else if (a === 'draw-path') { s.drawPath = !s.drawPath; if (s.drawPath && s.selected.type !== '인물') s.selected = { type: '인물', name: '주인공' }; toast(s.drawPath ? '동선 그리기 — 무대에서 배우 동선을 그어 주세요' : '동선 그리기를 마쳤어요') }
   else if (a === 'cam-view') camPreview.value = !camPreview.value
   else if (a === 'cam-close') camPreview.value = false
   else if (a === 'add-menu') s.addModal = s.addModal === 'add' ? null : 'add'
@@ -50,6 +59,7 @@ function onClick(e) {
   else if (a === 'seek-end') s.playhead = 100
   else if (a === 'key-add') { if (!keyMarks.value.includes(Math.round(s.playhead))) keyMarks.value.push(Math.round(s.playhead)); toast.success('지금 시각에 키를 넣었어요 — 목업이에요') }
   else if (a === 'expand') expanded.value = !expanded.value
+  else if (a === 'timeline-close') { expanded.value = false; s.playing = false; s.selected = { type: '', name: '없음' } }
   else if (a === 'view-menu') { viewMenu.value = !viewMenu.value; toolMenu.value = false }
   else if (a === 'tool-menu') { toolMenu.value = !toolMenu.value; viewMenu.value = false }
   else if (a === 'viewpoint') { viewpoint.value = v; if (v === '탑뷰') s.stageView = '2d'; else s.stageView = '3d'; toast(`시점: ${v} (목업)`) }
@@ -340,12 +350,12 @@ function onClick(e) {
         <label class="flex items-center gap-2">fps <XSelect size="sm" aria-label="fps"><option>24</option><option>30</option></XSelect></label>
         <label class="flex items-center gap-2">무빙 곡선 <XSelect size="sm" aria-label="무빙 곡선"><option>가감속</option><option>일정</option></XSelect></label>
       </div>
-      <XTabs v-model="masterTab" class="mt-1.5" size="sm" label="타임라인 종류" :tabs="[{ value: 'cut', label: '▦ 컷·액션' }, { value: 'master', label: '◉ 마스터 타임라인' }]" />
+      <XTabs v-model="masterTab" class="mt-1.5" size="sm" label="타임라인 종류" :tabs="[{ value: 'actor', label: '배우' }, { value: 'camera', label: '카메라' }, { value: 'master', label: '마스터' }]" />
       <div class="relative mt-2 overflow-hidden rounded-lg bg-black/60">
         <div class="grid text-(length:--x-text-xs)" style="grid-template-columns:110px 1fr">
           <div class="border-b border-white/10 px-2.5 py-1.5 font-bold tracking-wide text-white/85">MASTER TIME</div>
           <div class="relative flex justify-between border-b border-white/10 px-1 py-1.5 tabular-nums text-white/45"><span v-for="n in [0,2,4,6,8,10]" :key="n">|{{ n }}s</span></div>
-          <template v-for="row in [['예은','sit · OFF','left:62%;width:36%;background:repeating-linear-gradient(45deg,var(--x-border-strong) 0 6px,var(--x-chip) 6px 12px);color:var(--x-white)'],['진서','walk','left:1%;width:97%;background:var(--x-bb-blue-500);color:var(--x-white)'],['서영','act · OFF','left:1%;width:97%;background:repeating-linear-gradient(45deg,var(--x-border-strong) 0 6px,var(--x-chip) 6px 12px);color:var(--x-white)'],['CAM1 · 와이드','CAM1 · 와이드 · wide · 진서가 정문으로 들어와 서쪽 복도를 따라 북쪽 복도로 가서 카운터 앞에서…','left:1%;width:97%;background:var(--x-bb-green-700);color:var(--x-white)']]" :key="row[0]">
+          <template v-for="row in trackRows" :key="row[0]">
             <div class="border-b border-white/5 px-2.5 py-2 font-semibold text-white/90">{{ row[0] }}</div>
             <div class="relative border-b border-white/5"><span class="absolute top-1/2 -translate-y-1/2 truncate rounded-sm px-2 py-1 font-semibold" :style="row[2]">{{ row[1] }}</span></div>
           </template>
@@ -426,9 +436,10 @@ function onClick(e) {
       </div>
     </section>
 
-    <div class="absolute bottom-3 left-1/2 z-30 flex w-[min(880px,96%)] -translate-x-1/2 items-center gap-1 bg-(--x-chip)/97 px-2.5 py-1.5 shadow-2xl" :class="expanded ? 'rounded-b-2xl rounded-t-none' : 'rounded-full'" aria-label="타임라인">
-      <XTextButton type="button" :aria-expanded="expanded" aria-label="타임라인 확장" class="flex shrink-0 items-center justify-center rounded-full text-white/70 hover:text-white" :class="isMo ? 'h-11 w-8' : 'h-8 w-6'" data-act="expand">⠿⌃</XTextButton>
-      <XButton :aria-label="s.playing ? '일시정지' : '재생'" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-9 w-9'" data-act="play"><Pause v-if="s.playing" :size="15" /><Play v-else :size="15" /></XButton>
+    <div class="absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 bg-(--x-chip)/97 px-2.5 py-1.5 shadow-2xl" :class="[timelineOn ? 'w-[min(880px,96%)]' : 'w-auto', expanded ? 'rounded-b-2xl rounded-t-none' : 'rounded-full']" role="group" :aria-label="timelineOn ? '타임라인' : '재생과 보기'">
+      <XTextButton v-if="timelineOn" type="button" :aria-expanded="expanded" aria-label="타임라인 확장" class="flex shrink-0 items-center justify-center rounded-full text-white/70 hover:text-white" :class="isMo ? 'h-11 w-8' : 'h-8 w-6'" data-act="expand">⠿⌃</XTextButton>
+      <XButton variant="outline" :aria-label="s.playing ? '일시정지' : '재생'" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-9 w-9'" data-act="play"><Pause v-if="s.playing" :size="15" /><Play v-else :size="15" /></XButton>
+      <template v-if="timelineOn">
       <XTextButton type="button" aria-label="처음으로" class="shrink-0 px-1 text-(length:--x-text-sm) text-white/70 hover:text-white" data-act="seek-start">«</XTextButton>
       <span class="shrink-0 text-(length:--x-text-sm) font-bold tabular-nums text-(--x-brand)">00:{{ String(Math.floor(s.playhead / 10)).padStart(2, '0') }}</span>
       <XTextButton type="button" aria-label="끝으로" class="shrink-0 px-1 text-(length:--x-text-sm) text-white/70 hover:text-white" data-act="seek-end">»⏭</XTextButton>
@@ -436,14 +447,16 @@ function onClick(e) {
         <XIconButton v-for="m in keyMarks" :key="m" type="button" :aria-label="`키프레임 ${m}% 선택`" class="bb-fill-brand-hover absolute -top-1.5 z-10 h-3 min-h-0! w-3 min-w-0! rotate-45 p-0 border border-black/40 bg-(--x-brand-hover) hover:bg-white" :style="{ left: `calc(${m}% - 6px)` }" data-act="key-select" :data-val="m" />
         <input type="range" min="0" max="100" :value="s.playhead" aria-label="재생 위치" class="w-full accent-(--x-brand)" @input="s.playhead = Number($event.target.value)">
       </span>
+      </template>
       <XTextButton type="button" aria-label="추가" class="shrink-0 px-1 text-(length:--x-text-base) text-white/80 hover:text-white" data-act="add-menu">＋</XTextButton>
       <XButton variant="ghost" :aria-expanded="viewMenu" aria-label="시점과 인물 모양" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="view-menu"><Eye :size="15" /></XButton>
-      <span class="group relative shrink-0">
-        <XButton class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="key-add">◆ 키 넣기</XButton>
+      <span v-if="timelineOn" class="group relative shrink-0">
+        <XButton variant="outline" class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="key-add">◆ 키 넣기</XButton>
         <span role="tooltip" class="pointer-events-none absolute bottom-full right-0 z-50 mb-2 hidden w-72 rounded-lg bg-(--x-elevated) p-3 text-left text-(length:--x-text-xs) leading-relaxed text-white/90 shadow-2xl group-hover:block"><strong class="text-white">지금 시각에 키 넣기·K</strong> — 고른 인물·소품(없으면 카메라), 카메라 시점에서는 보이는 구도 — 현재 화면이나 선택 항목에 이 기능을 실행합니다. 실행 전 주변 설명과 현재 선택을 확인하세요.</span>
       </span>
       <XButton variant="ghost" aria-label="폴더" class="hidden shrink-0 items-center justify-center rounded-full px-0 sm:flex" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="toast" data-val="폴더를 열면 자동 저장이 켜집니다 — 목업이에요"><FolderOpen :size="14" /></XButton>
       <XButton variant="ghost" :aria-expanded="toolMenu" aria-label="실행 취소·캡쳐·표시 메뉴" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="tool-menu"><Settings :size="15" /></XButton>
+      <XButton v-if="timelineOn" variant="ghost" aria-label="타임라인 닫기" title="타임라인 닫기" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="timeline-close"><X :size="15" /></XButton>
     </div>
   </div>
 </template>
