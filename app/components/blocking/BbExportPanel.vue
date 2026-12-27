@@ -2,13 +2,15 @@
      (🎬영문 프롬프트/📋연출 노트/🎥무빙 영상/⚡한 번에 내보내기 ZIP/이미지 PNG/샷북/Flex Board로 보내기).
      목업만(변환·녹화·ZIP 생성 없음), @click 위임 1개. -->
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { ArrowLeft } from '@lucide/vue'
 import { toast } from 'vue-sonner'
+import { SPLIT_GROUPS, SPLIT_MODELS, splitByModel } from '~/data/model-split'
 
 const props = defineProps({
   device: { type: String, default: 'pc' },
   s: { type: Object, required: true },
+  cutSeconds: { type: Array, required: true }, // 무대 위 컷 띠와 같은 컷 길이(초)
 })
 const s = props.s
 const btn = props.device === 'mo' ? 'h-11' : 'h-8'
@@ -20,6 +22,16 @@ const card = 'rounded-(--x-radius-md) border border-(--x-border) bg-(--x-card) p
 const promptResult = ref('')
 const sourceConfig = ref('V1')
 const capsule = ref(false)
+// 모델 길이 맞추기 — 'none' 나누지 않음 · 'custom' 직접 입력 · 그 밖은 모델 id
+const splitModel = ref('none')
+const customSec = ref(10)
+const splitLimit = computed(() => {
+  if (splitModel.value === 'none') return { min: 0, max: 0 }
+  if (splitModel.value === 'custom') return { min: 0, max: Math.min(600, Math.max(1, Number(customSec.value) || 10)) }
+  return SPLIT_MODELS.find(m => m.id === splitModel.value) || { min: 0, max: 0 }
+})
+const splitParts = computed(() => splitByModel(props.cutSeconds, splitLimit.value.min, splitLimit.value.max))
+const totalSec = computed(() => Math.round(props.cutSeconds.reduce((a, b) => a + b, 0) * 10) / 10)
 const zipItems = ref([
   { label: '영문 프롬프트', on: true },
   { label: '한국어 연출 노트', on: true },
@@ -45,7 +57,7 @@ function onClick(e) {
   else if (a === 'copy-prompt') copyText(promptResult.value || '변환 결과가 아직 없어요', '영문 프롬프트를')
   else if (a === 'note') toast.success('연출 노트를 만들었어요 — 목업이라 파일은 만들지 않아요')
   else if (a === 'copy-note') copyText('컷 3 · 카메라 1 · 돌리 인 · 주인공이 테이블로 이동', '연출 노트를')
-  else if (a === 'mp4') toast.info('무빙 영상은 동선을 녹화해요 — 목업에서는 녹화하지 않아요')
+  else if (a === 'mp4') toast.info(splitParts.value.length > 1 ? `영상 ${splitParts.value.length}개로 나눠 내보내요 — 목업에서는 녹화하지 않아요` : '무빙 영상은 동선을 녹화해요 — 목업에서는 녹화하지 않아요')
   else if (a === 'zip') toast.success('ZIP 한 번에 내려받기 — 목업이라 파일은 만들지 않아요')
   else if (a === 'png') toast.success(`${el.dataset.val} PNG 저장 — 목업이라 파일은 만들지 않아요`)
   else if (a === 'shotbook') toast.success('샷북을 만들었어요 — 목업이라 파일은 만들지 않아요')
@@ -100,10 +112,33 @@ function onClick(e) {
         <!-- 🎥 무빙 영상 -->
         <section :class="card" aria-label="무빙 영상">
           <h3 class="m-0 text-(length:--x-text-base) font-bold text-(--x-text)">🎥 무빙 영상 <span class="rounded-full border border-(--x-brand) px-1.5 py-0.5 text-(length:--x-text-xs) font-bold text-(--x-brand)">핵심 2</span></h3>
-          <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">동선·카메라 무빙을 MP4 가이드 영상으로 녹화해요 (4–30초)</p>
+          <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">동선·카메라 무빙을 MP4 가이드 영상으로 녹화해요</p>
           <div class="mt-3 flex flex-col gap-2 text-(length:--x-text-sm) text-(--x-text)">
             <label class="flex items-center gap-2"><input v-model="capsule" type="checkbox" class="h-4 w-4 accent-(--x-brand)">캡슐 대역 (사람 → 줄무늬 캡슐) · 끄면 기본: 마네킹 + 인물 사진</label>
             <span class="flex items-center gap-2">인물 표현: <strong>{{ s.actorStyle === 'block' ? '블록프리비즈 (사람 → 블록 대역)' : '마네킹' }}</strong><span class="text-(--x-text-3)">(무대 상단에서 선택)</span></span>
+          </div>
+          <div class="mt-3 border-t border-(--x-border) pt-3">
+            <div class="flex flex-wrap items-center gap-2 text-(length:--x-text-sm) text-(--x-text)">
+              <label class="flex min-w-0 items-center gap-2">AI 모델 길이에 맞추기
+                <XSelect v-model="splitModel" size="sm" aria-label="길이를 맞출 AI 모델">
+                  <option value="none">나누지 않음 (한 파일)</option>
+                  <optgroup v-for="g in SPLIT_GROUPS" :key="g.max" :label="`최대 ${g.max}초`">
+                    <option v-for="m in g.models" :key="m.id" :value="m.id">{{ m.beta ? `${m.label} (베타)` : m.label }}</option>
+                  </optgroup>
+                  <option value="custom">직접 입력</option>
+                </XSelect>
+              </label>
+              <label v-if="splitModel === 'custom'" class="flex items-center gap-1"><XInput v-model="customSec" type="number" min="1" max="600" aria-label="최대 길이(초)" class="w-20" /><span>초</span></label>
+            </div>
+            <!-- 파일마다 한 칸, 폭 = 길이 -->
+            <div class="mt-2 flex gap-1" role="list" aria-label="내보낼 파일">
+              <span v-for="(p, i) in splitParts" :key="i" role="listitem" class="flex h-7 min-w-0 items-center justify-center truncate rounded-sm border border-(--x-border) bg-(--x-chip) px-1 text-(length:--x-text-xs) tabular-nums text-(--x-text)" :style="{ flex: `${p.sec} 1 0` }">{{ p.sec }}초</span>
+            </div>
+            <p class="m-0 mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)" aria-live="polite">
+              <span>{{ splitParts.length > 1 ? `지금 ${totalSec}초 → 파일 ${splitParts.length}개로 나눠요` : `지금 ${totalSec}초 → 한 파일로 내보내요` }}</span>
+              <span v-if="splitParts.some(p => p.midCut)" class="block">최대 길이보다 긴 컷은 중간에서 나눠요</span>
+              <span v-if="splitParts.some(p => p.sec < splitLimit.min)" class="block text-(--x-warning)">{{ `모델 최소 길이 ${splitLimit.min}초보다 짧은 파일이 있어요` }}</span>
+            </p>
           </div>
           <div class="mt-3 flex flex-wrap gap-2">
             <XTextButton type="button" :class="[btnBrand, btn]" data-act="mp4">🎥 무빙 영상 (MP4) 내보내기</XTextButton>
