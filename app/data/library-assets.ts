@@ -1,4 +1,5 @@
 // 라이브러리 에셋 카탈로그 정본. AssetLibrary와 레퍼런스 피커가 같은 목업 데이터를 쓴다.
+import type { AssetFile } from './asset-spec'
 import img1 from '~/assets/img/1208/dc6692c26a343c9c3185a0285b55b64bbde22cfa.webp'
 import img2 from '~/assets/img/1208/0ae501d2ed79d8c0f5b69171aac955d95832944f.webp'
 import img3 from '~/assets/img/1208/dc6fd0a1d9c236caeea17caab072fe6226f9534f.webp'
@@ -35,6 +36,8 @@ export interface LibraryAsset {
   expired?: boolean
   /** 이 에셋을 연결해 쓰는 다른 프로젝트. 원본은 project에 하나만 있다 (data/library-links.ts) */
   links?: string[]
+  /** 직접 올린 파일의 형식·용량·크기·길이. 목업 에셋에는 없다 (data/asset-spec.ts) */
+  file?: AssetFile
 }
 
 export const LIBRARY_PROJECTS = ['안3 가족 SUV 광고', 'EV 광고', '재즈 바 뮤비', '판타지 숲', '패션 룩북', 'Seedream 배너', '디비전 제로', '겨울 캠페인', '아카이브', '프로젝트 없음']
