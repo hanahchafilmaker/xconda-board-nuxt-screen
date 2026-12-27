@@ -2,9 +2,9 @@
 <script setup>
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
-import { useMediaQuery } from '@vueuse/core'
+import { useEventListener, useMediaQuery } from '@vueuse/core'
 import {
-  ArrowUpDown, AudioLines, Box, Building2, Check, ChevronDown, Clapperboard, CopyPlus, Download, Film,
+  ArrowUpDown, AudioLines, Box, Building2, Check, ChevronDown, ChevronUp, Clapperboard, CopyPlus, Download, Film,
   Copy, FolderMinus, FolderOpen, FolderPlus, Image as ImageIcon, Info, LayoutGrid, List, MoreHorizontal, Orbit, Pencil, Play, RefreshCw,
   Plus, RotateCcw, Scissors, Search, Star, Trash2, Upload, User, X,
 } from '@lucide/vue'
@@ -40,6 +40,7 @@ const libraries = reactive({ personal: makeLibrary('personal', LIBRARY_PROJECTS)
 const libraryField = key => computed({ get: () => libraries[libraryAccount.value][key], set: (v) => { libraries[libraryAccount.value][key] = v } })
 const assets = libraryField('assets')
 const history = libraryField('history')
+const libraryOptions = [{ value: 'personal', label: '개인 라이브러리' }, { value: 'org', label: '조직 라이브러리' }]
 const canUseOrg = ref(false)
 onMounted(() => { canUseOrg.value = hasWorkspace() })
 const libraryChoice = computed({
@@ -86,6 +87,10 @@ const scopedCount = (t) => {
   const list = t === 'assets' ? assets.value : history.value
   return scope.value === 'all' ? list.length : list.filter(i => inProject(i, currentProject.value)).length
 }
+const tabItems = computed(() => [
+  { value: 'history', label: '생성 기록', count: scopedCount('history') },
+  { value: 'assets', label: '에셋', count: scopedCount('assets') },
+])
 const isProjectEmpty = computed(() => scope.value === 'project' && scopedItems.value.length === 0)
 const query = ref('')
 const kindFilter = ref('all')
@@ -371,6 +376,68 @@ watch(libraryAccount, () => {
   projMenuOpen.value = createOpen.value = copyOpen.value = renameOpen.value = downloadOpen.value = cardEditOpen.value = false
   showSkeleton()
 })
+// ---- 위쪽 메뉴 접기 (2026-12-27 큐브베리CEO) ----
+// 프로젝트 줄·찾기 줄은 버튼으로 접고, 아래로 스크롤하면 저절로 접힌다. 맨 위로 돌아오면 다시 펴진다.
+// 목록 상자가 스크롤되는 PC·태블릿은 줄을 실제로 숨긴다.
+// 화면 전체가 스크롤되는 휴대폰은 줄이 저절로 밀려 올라간다. 이때 펼치면 제목 줄 아래에 붙여(sticky) 보여 준다.
+const stacked = useMediaQuery('(max-width: 767px)')
+const rootEl = ref(null)
+const foldEl = ref(null)
+const folded = ref(false)
+const pinned = ref(false) // 휴대폰: 스크롤한 자리에서 펼침
+const scrolledPast = ref(false) // 휴대폰: 접히는 줄이 화면 밖으로 밀려남
+let autoFolded = false // 저절로 접힌 것만 저절로 편다
+let foldBase = 0 // 여기서 FOLD_AFTER만큼 내려가면 접는다
+const FOLD_AFTER = 24
+const foldOpen = computed(() => !folded.value && (!scrolledPast.value || pinned.value))
+const screenScroller = ref(null)
+onMounted(() => { screenScroller.value = rootEl.value?.closest('.screen') })
+// 휴대폰에서는 목록 상자가 내용만큼 늘어나 스스로 스크롤되지 않는다
+const pageScrolls = () => stacked.value && !!listScrollEl.value && listScrollEl.value.scrollHeight <= listScrollEl.value.clientHeight + 1
+const scrollTopNow = () => (pageScrolls() ? screenScroller.value : listScrollEl.value)?.scrollTop ?? 0
+function toggleFold() {
+  foldBase = scrollTopNow()
+  autoFolded = false
+  projMenuOpen.value = false
+  if (foldOpen.value) {
+    if (pinned.value) pinned.value = false
+    else folded.value = true
+    return
+  }
+  folded.value = false
+  pinned.value = pageScrolls() && foldBase > 0
+}
+useEventListener(listScrollEl, 'scroll', () => {
+  const el = listScrollEl.value
+  if (!el || pageScrolls()) return
+  const top = el.scrollTop
+  foldBase = Math.min(foldBase, top)
+  if (folded.value) {
+    if (autoFolded && top <= 2) { folded.value = false; autoFolded = false; foldBase = 0 }
+    return
+  }
+  // 접으면 목록 상자가 그만큼 커진다. 목록이 짧으면 맨 위로 튕겨 접힘·펼침이 반복되므로 접지 않는다.
+  const room = el.scrollHeight - el.clientHeight - (foldEl.value?.offsetHeight ?? 0)
+  if (top - foldBase > FOLD_AFTER && room > FOLD_AFTER * 2) {
+    folded.value = autoFolded = true
+    projMenuOpen.value = false
+  }
+}, { passive: true })
+useEventListener(screenScroller, 'scroll', () => {
+  if (!pageScrolls()) return
+  const top = scrollTopNow()
+  foldBase = Math.min(foldBase, top)
+  scrolledPast.value = !folded.value && top > Math.max(8, (foldEl.value?.offsetHeight ?? 0) - 8)
+  if (pinned.value && (top <= 2 || top - foldBase > FOLD_AFTER)) { pinned.value = false; projMenuOpen.value = false }
+}, { passive: true })
+watch(stacked, () => { folded.value = pinned.value = scrolledPast.value = autoFolded = false; foldBase = 0 })
+// 접혀 있을 때 지금 무엇을 보고 있는지 한 줄로 알린다
+const foldSummary = computed(() => [
+  scope.value === 'all' ? '전체 프로젝트' : currentProject.value,
+  kindFilter.value !== 'all' && kindChips.find(c => c.id === kindFilter.value)?.label,
+  favOnly.value && '즐겨찾기만',
+  query.value.trim(),
+].filter(Boolean))
 // 탭·프로젝트·보기 방식이 바뀌면 맨 위부터 보여준다.
 watch([tab, scope, currentProject, view], () => {
   nextTick(() => virtualizer.value.scrollToOffset(0))
@@ -378,29 +445,43 @@ watch([tab, scope, currentProject, view], () => {
 </script>
 
 <template>
-<div class="relative flex min-h-0 flex-1 flex-col" @keydown="onMenuKey">
-  <!-- 머리말: 결과가 먼저 보이게 얇게 둔다 (2026-12-27). 설명 문장은 제목 옆 (i)에, 좁은 화면은 라이브러리·탭이 다음 줄로 내려간다. -->
-  <div :class="isMo ? 'px-4 pt-3' : 'px-6 pt-3'">
-    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-      <div class="flex items-center gap-1.5">
+<div ref="rootEl" class="relative flex min-h-0 flex-1 flex-col" @keydown="onMenuKey">
+  <!-- 머리말: 결과가 먼저 보이게 얇게 둔다 (2026-12-27). 설명 문장은 제목 옆 (i)에, 좁은 화면은 이 줄이 헤더 아래에 붙어 있고 라이브러리·탭은 접히는 줄로 내려간다. -->
+  <div class="px-6 py-2 max-md:sticky max-md:top-(--service-header-bottom,56px) max-md:z-20 max-md:bg-(--x-panel)" :class="{ 'border-b border-(--x-elevated)': !foldOpen }">
+    <div class="flex items-center gap-x-3">
+      <div class="flex shrink-0 items-center gap-1.5">
         <h2 :class="isMo ? 'text-(length:--x-text-base) font-bold' : 'text-(length:--x-text-xl) font-semibold'">라이브러리</h2>
         <XHint :text="aboutText" side="bottom" align="start" />
       </div>
       <!-- 개인·조직 라이브러리는 따로다. 고르면 헤더의 계정과 크레딧도 함께 바뀐다. -->
-      <SegmentControl v-if="canUseOrg" v-model="libraryChoice" class="x-seg-keep w-60 p-0! max-sm:order-1 max-sm:w-full" aria-label="라이브러리 고르기" :options="[{ value: 'personal', label: '개인 라이브러리' }, { value: 'org', label: '조직 라이브러리' }]" />
-      <XTabs
-        v-model="tab" class="max-sm:order-2 max-sm:w-full" label="프로젝트 보기" :fill="narrow"
-        :tabs="[{ value: 'history', label: '생성 기록', count: scopedCount('history') }, { value: 'assets', label: '에셋', count: scopedCount('assets') }]"
-      />
-      <div class="ml-auto flex items-center gap-2">
-        <XButton variant="outline" data-asset-upload class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm)" @click="fileInput?.click()">
-          <Upload :size="16" />에셋 올리기
+      <SegmentControl v-if="canUseOrg && !stacked" v-model="libraryChoice" class="x-seg-keep w-60 min-w-0 p-0!" aria-label="라이브러리 고르기" :options="libraryOptions" />
+      <XTabs v-if="!stacked" v-model="tab" class="shrink-0 flex-nowrap!" label="프로젝트 보기" :tabs="tabItems" />
+      <p v-if="!foldOpen && !stacked" class="flex min-w-0 flex-1 max-lg:hidden items-center gap-1.5 truncate text-(length:--x-text-xs) text-(--x-text-2)">
+        <template v-for="(part, i) in foldSummary" :key="i"><span v-if="i" aria-hidden="true">·</span><span class="truncate">{{ part }}</span></template>
+      </p>
+      <div class="ml-auto flex shrink-0 items-center gap-2">
+        <XButton variant="outline" data-asset-upload aria-label="에셋 올리기" title="에셋 올리기" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm) max-sm:w-11 max-sm:justify-center max-sm:px-0 md:max-lg:w-11 md:max-lg:justify-center md:max-lg:px-0" @click="fileInput?.click()">
+          <Upload :size="16" /><span class="max-sm:hidden md:max-lg:hidden">에셋 올리기</span>
         </XButton>
         <input ref="fileInput" type="file" accept="image/*,video/*,audio/*" multiple class="hidden" aria-label="에셋 올리기" @change="onUpload">
+        <XButton variant="outline" :aria-expanded="foldOpen" aria-controls="library-fold" :aria-label="foldOpen ? '위쪽 메뉴 접기' : '위쪽 메뉴 펼치기'" :title="foldOpen ? '위쪽 메뉴 접기' : '위쪽 메뉴 펼치기'" class="flex h-11 w-11 items-center justify-center px-0" data-own-action @click="toggleFold">
+          <ChevronUp v-if="foldOpen" :size="18" /><ChevronDown v-else :size="18" />
+        </XButton>
       </div>
     </div>
+  </div>
+
+  <!-- 접히는 줄: 프로젝트·찾기 도구막대 -->
+  <Transition name="library-fold">
+  <div v-show="!folded" id="library-fold" ref="foldEl" class="library-fold bg-(--x-panel)" :class="{ 'is-pinned': pinned }">
+  <div class="library-fold-body">
+  <div class="px-6">
+    <div v-if="stacked" class="mb-2 flex flex-col gap-2">
+      <SegmentControl v-if="canUseOrg" v-model="libraryChoice" class="x-seg-keep w-full p-0!" aria-label="라이브러리 고르기" :options="libraryOptions" />
+      <XTabs v-model="tab" label="프로젝트 보기" fill :tabs="tabItems" />
+    </div>
     <!-- 프로젝트 선택 -->
-    <div class="mt-2 flex flex-wrap items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <SelectMenu v-model="projectValue" :options="projectOptions" aria-label="프로젝트 선택" searchable>
         <template #default="{ selected }">
           <XButton variant="outline" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm) max-sm:min-w-0 max-sm:flex-1 sm:min-w-55">
@@ -416,7 +497,7 @@ watch([tab, scope, currentProject, view], () => {
         <XButton variant="outline" aria-label="프로젝트 메뉴" aria-haspopup="menu" :aria-expanded="projMenuOpen" :disabled="!canManageProject"
           class="flex h-11 w-11 items-center justify-center disabled:opacity-40"
           @click="projMenuOpen = !projMenuOpen"><MoreHorizontal :size="18" /></XButton>
-        <div v-if="projMenuOpen" class="x-popover absolute left-0 top-12 z-30 w-55 rounded-xl border border-(--x-border) bg-(--x-elevated) p-1.5 shadow-2xl" role="menu" aria-label="프로젝트 메뉴">
+        <div v-if="projMenuOpen" class="x-popover absolute left-0 top-12 z-30 w-55 max-sm:left-auto max-sm:right-0 rounded-xl border border-(--x-border) bg-(--x-elevated) p-1.5 shadow-2xl" role="menu" aria-label="프로젝트 메뉴">
           <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openCopy"><CopyPlus :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 복사</XMenuItem>
           <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openRename"><Pencil :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 이름 변경</XMenuItem>
         </div>
@@ -437,7 +518,7 @@ watch([tab, scope, currentProject, view], () => {
   </div>
 
   <!-- 찾기 도구막대 -->
-  <div class="sticky top-0 z-10 border-b border-(--x-elevated) bg-(--x-panel)/95 backdrop-blur" :class="isMo ? 'px-4 py-2' : 'px-6 py-2'">
+  <div class="border-b border-(--x-elevated) px-6 py-2">
     <div class="flex flex-wrap items-center gap-2">
       <label class="relative min-w-50 flex-1" :class="isMo ? 'w-full basis-full' : 'max-w-75'">
         <XInput v-model="query" type="search" placeholder="이름·프로젝트·프롬프트로 찾기" aria-label="이름·프로젝트·프롬프트로 찾기" class="w-full"><template #icon><Search :size="16" /></template><template #end><XIconButton v-if="query" type="button" aria-label="검색어 지우기" class="flex h-8 w-8 items-center justify-center rounded-lg text-(--x-text-2) hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="query = ''"><X :size="16" /></XIconButton></template></XInput>
@@ -467,6 +548,9 @@ watch([tab, scope, currentProject, view], () => {
       </div>
     </div>
   </div>
+  </div>
+  </div>
+  </Transition>
 
   <!-- 목록 -->
   <div ref="listScrollEl" class="min-h-0 flex-1 overflow-y-auto" :class="isMo ? 'px-4 pb-28 pt-3' : 'px-6 pb-28 pt-4'">
@@ -740,4 +824,12 @@ watch([tab, scope, currentProject, view], () => {
 .library-skeleton-button { height:44px; margin:16px 12px 0; border-radius:var(--x-radius-md); }
 @keyframes library-skeleton-shimmer { from { background-position:120% 0; } to { background-position:-80% 0; } }
 @media (prefers-reduced-motion: reduce) { .library-skeleton-thumb,.library-skeleton-line,.library-skeleton-button { animation:none; } }
+/* 위쪽 메뉴 접기: 움직이는 동안만 넘치는 부분을 가린다 (프로젝트 ⋯ 메뉴가 잘리지 않게) */
+.library-fold { display: grid; grid-template-rows: 1fr; }
+.library-fold-body { min-width: 0; min-height: 0; }
+.library-fold.is-pinned { position: sticky; top: calc(var(--service-header-bottom, 56px) + 60px); z-index: 15; box-shadow: 0 16px 32px rgba(0,0,0,.45); }
+.library-fold-enter-active, .library-fold-leave-active { transition: grid-template-rows .18s ease-out; }
+.library-fold-enter-active .library-fold-body, .library-fold-leave-active .library-fold-body { overflow: hidden; }
+.library-fold-enter-from, .library-fold-leave-to { grid-template-rows: 0fr; }
+@media (prefers-reduced-motion: reduce) { .library-fold-enter-active, .library-fold-leave-active { transition: none; } }
 </style>
