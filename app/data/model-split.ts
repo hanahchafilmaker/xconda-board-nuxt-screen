@@ -17,6 +17,13 @@ export const SPLIT_MODELS: SplitModel[] = [
 export const SPLIT_GROUPS = [...new Set(SPLIT_MODELS.map(m => m.max))].sort((a, b) => b - a)
   .map(max => ({ max, models: SPLIT_MODELS.filter(m => m.max === max) }))
 
+/** 실제로 파일을 자를 길이 — 모델 최대 길이와 영상 레퍼런스 길이 중 짧은 쪽. 0이나 잘못된 값은 제한 없음 */
+export function withReference(max: number, reference: number | string): number {
+  const ref = Number(reference)
+  if (!(max > 0) || !(ref > 0)) return max
+  return Math.min(max, Math.max(0.5, ref))
+}
+
 const round = (n: number) => Math.round(n * 10) / 10
 
 /**

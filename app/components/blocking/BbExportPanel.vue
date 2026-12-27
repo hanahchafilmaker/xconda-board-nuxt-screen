@@ -5,7 +5,7 @@
 import { computed, ref } from 'vue'
 import { ArrowLeft } from '@lucide/vue'
 import { toast } from 'vue-sonner'
-import { SPLIT_GROUPS, SPLIT_MODELS, splitByModel } from '~/data/model-split'
+import { SPLIT_GROUPS, SPLIT_MODELS, splitByModel, withReference } from '~/data/model-split'
 
 const props = defineProps({
   device: { type: String, default: 'pc' },
@@ -25,11 +25,18 @@ const capsule = ref(false)
 // 모델 길이 맞추기 — 'none' 나누지 않음 · 'custom' 직접 입력 · 그 밖은 모델 id
 const splitModel = ref('none')
 const customSec = ref(10)
-const splitLimit = computed(() => {
+const modelLimit = computed(() => {
   if (splitModel.value === 'none') return { min: 0, max: 0 }
   if (splitModel.value === 'custom') return { min: 0, max: Math.min(600, Math.max(1, Number(customSec.value) || 10)) }
   return SPLIT_MODELS.find(m => m.id === splitModel.value) || { min: 0, max: 0 }
 })
+// 영상 레퍼런스 길이 — 모델마다 따로 기억한다. 비우면 모델 최대 길이, 0은 제한 없음
+const refSecByModel = ref({})
+const refSec = computed({
+  get: () => refSecByModel.value[splitModel.value] ?? modelLimit.value.max,
+  set: (v) => { refSecByModel.value = { ...refSecByModel.value, [splitModel.value]: v === '' || v == null ? undefined : v } },
+})
+const splitLimit = computed(() => ({ min: modelLimit.value.min, max: withReference(modelLimit.value.max, refSec.value) }))
 const splitParts = computed(() => splitByModel(props.cutSeconds, splitLimit.value.min, splitLimit.value.max))
 const totalSec = computed(() => Math.round(props.cutSeconds.reduce((a, b) => a + b, 0) * 10) / 10)
 const zipItems = ref([
@@ -129,7 +136,9 @@ function onClick(e) {
                 </XSelect>
               </label>
               <label v-if="splitModel === 'custom'" class="flex items-center gap-1"><XInput v-model="customSec" type="number" min="1" max="600" aria-label="최대 길이(초)" class="w-20" /><span>초</span></label>
+              <label v-if="splitModel !== 'none'" class="flex items-center gap-2">영상 레퍼런스 길이<XInput v-model="refSec" type="number" min="0" max="600" step="0.5" aria-label="영상 레퍼런스 길이(초), 0은 제한 없음" class="w-20" /><span>초</span></label>
             </div>
+            <p v-if="splitModel !== 'none'" class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">모델마다 따로 기억해요. 0을 넣으면 제한이 없고, 모델 최대 길이보다 길게는 나가지 않아요.</p>
             <!-- 파일마다 한 칸, 폭 = 길이 -->
             <div class="mt-2 flex gap-1" role="list" aria-label="내보낼 파일">
               <span v-for="(p, i) in splitParts" :key="i" role="listitem" class="flex h-7 min-w-0 items-center justify-center truncate rounded-sm border border-(--x-border) bg-(--x-chip) px-1 text-(length:--x-text-xs) tabular-nums text-(--x-text)" :style="{ flex: `${p.sec} 1 0` }">{{ p.sec }}초</span>
