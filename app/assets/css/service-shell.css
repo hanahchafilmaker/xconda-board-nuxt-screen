@@ -1800,6 +1800,9 @@ body:has(.generic-menu) .service-ai-fab {
   transition: opacity .12s ease;
 }
 .x-hint[data-side="bottom"] .x-hint-tip { bottom: auto; top: calc(100% + 6px); }
+.x-hint[data-align="start"] .x-hint-tip { left: 0; transform: none; }
+/* 모바일의 .screen * { max-width: 100% !important }가 말풍선을 아이콘 폭으로 눌러 글자가 한 자씩 세로로 서던 문제 (2026-12-27) */
+.x-hint .x-hint-tip { max-width: min(260px, calc(100vw - 32px)) !important; }
 .x-hint:hover .x-hint-tip, .x-hint:focus-within .x-hint-tip { opacity: 1; visibility: visible; }
 
 /* 셸이 머리말 아래에 넣는 요소는 틀의 왼쪽 선에 맞춘다 (doc/ui-layout-guide.md, 2026-12-20) */
