@@ -56,7 +56,7 @@ const ICONS = { sparkles: Sparkles, play: Play, pencil: Pencil, image: ImageIcon
       :href="item.href"
       :variant="item.buttonVariant"
       :class="item.buttonClass"
-    >
+>
       <span aria-hidden="true" :class="item.iconWrapClass"><component :is="ICONS[item.icon!]" :size="18" /></span>
       <span v-if="item.description"><strong class="text-(length:--x-text-sm)">{{ item.title }}</strong><br><span :class="item.descriptionClass">{{ item.description }}</span></span>
       <span v-else>{{ item.title }}</span>

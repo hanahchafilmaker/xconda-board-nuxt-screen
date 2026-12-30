@@ -146,7 +146,7 @@ function shareMyAsset() {
             <div class="mt-1.5 flex flex-wrap gap-2">
               <XInput id="my-asset-name" v-model="myAssetName" placeholder="예: 우리 주인공 시트" class="min-w-45 flex-1" />
               <XChip as="button" type="button" v-for="c in ['캐릭터', '배경', '소품']" :key="c" :aria-pressed="myAssetCat === c" :selected="myAssetCat === c" class="gap-2 text-(length:--x-text-xs)" @click="myAssetCat = c">{{ c }}</XChip>
-              <XButton class="flex h-9 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="shareMyAsset"><Share2 :size="13" aria-hidden="true" />공유하기</XButton>
+              <XButton class="flex items-center gap-2 px-3 text-(length:--x-text-sm)" @click="shareMyAsset"><Share2 :size="13" aria-hidden="true" />공유하기</XButton>
             </div>
             <p class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-text-3)">가격·판매 정책은 확정 전이라 무료로만 공유돼요. (확인 필요)</p>
           </div>
@@ -172,7 +172,7 @@ function shareMyAsset() {
                 <strong class="block truncate text-(length:--x-text-sm)">{{ a.name }}</strong>
                 <p class="mb-0 mt-0.5 text-(length:--x-text-xs) text-(--x-text-3)"><span v-if="a.mine">내가 공유함 · </span>{{ imported.has(a.id) ? '프로젝트에 있음' : '블로킹보드·블렌더 연동' }}</p>
                 <div class="mt-2.5 flex gap-2">
-                  <XButton class="flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm)" @click="importAsset(a)">
+                  <XButton class="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm)" @click="importAsset(a)">
                     <FolderOpen :size="13" aria-hidden="true" />프로젝트로 가져오기
                   </XButton>
                   <XButton variant="outline" size="sm" class="gap-2 text-(length:--x-text-xs)" @click="openAsset(a)">자세히</XButton>
@@ -193,7 +193,7 @@ function shareMyAsset() {
 
         <p class="mt-4 text-(length:--x-text-xs) font-bold text-(--x-text-3)">2 · 레퍼런스 넣기</p>
         <div class="mt-1.5 flex flex-wrap gap-2">
-          <XButton variant="outline" size="sm" class="gap-2 text-(length:--x-text-xs)" @click="fileInput?.click()"><Upload :size="13" aria-hidden="true" />파일 올리기</XButton>
+          <XButton variant="outline" class="gap-2 text-(length:--x-text-xs)" @click="fileInput?.click()"><Upload :size="13" aria-hidden="true" />파일 올리기</XButton>
           <input ref="fileInput" type="file" accept="image/*" class="hidden" aria-label="레퍼런스 파일 올리기" @change="onFile">
           <XChip as="button" type="button" :selected="reference === '라이브러리에서 고름'" class="gap-2 text-(length:--x-text-xs)" @click="setRef('라이브러리에서 고름')"><FolderOpen :size="13" aria-hidden="true" />라이브러리</XChip>
           <XChip as="button" type="button" :selected="reference === '캐릭터 시트'" class="gap-2 text-(length:--x-text-xs)" @click="setRef('캐릭터 시트')"><User :size="13" aria-hidden="true" />캐릭터 시트</XChip>
@@ -205,13 +205,13 @@ function shareMyAsset() {
 
         <p class="mt-4 text-(length:--x-text-xs) font-bold text-(--x-text-3)">3 · 영상 만들기</p>
         <a v-if="reference" :href="videoGenHref"
-          class="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand)"
+          class="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-bold text-(--x-on-brand)"
           @click="handoff(selected.name, prompt, reference)">
           <Play :size="15" aria-hidden="true" />영상 만들기
         </a>
         <!-- F11: 비활성 이유는 호버·포커스로 (disabled 대신 aria-disabled — 커서를 올리면 이유가 보이게) -->
-        <XButton v-else aria-disabled="true" title="레퍼런스를 먼저 넣어 주세요" aria-describedby="meme-make-reason"
-          class="mt-2 flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 text-(length:--x-text-sm) opacity-50" @click.prevent>
+        <XButton size="lg" v-else aria-disabled="true" title="레퍼런스를 먼저 넣어 주세요" aria-describedby="meme-make-reason"
+          class="mt-2 flex w-full cursor-not-allowed items-center justify-center gap-2 text-(length:--x-text-sm) opacity-50" @click.prevent>
           <Play :size="15" aria-hidden="true" />영상 만들기
         </XButton>
         <p class="mb-0 mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">누르면 프롬프트·레퍼런스를 들고 비디오 제너레이터로 이동해요. 견적·생성은 거기서 해요.</p>
@@ -262,12 +262,12 @@ function shareMyAsset() {
         </div>
 
         <a v-if="detail.kind === 'asset' || reference" :href="videoGenHref"
-          class="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-extrabold text-(--x-on-brand)"
+          class="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-md bg-(--x-brand) text-(length:--x-text-sm) font-extrabold text-(--x-on-brand)"
           @click="handoff(detail.item.name, detailPrompt, detail.kind === 'asset' ? '에셋 · ' + detail.item.name : reference)">
           <Play :size="15" aria-hidden="true" />영상 만들기
         </a>
-        <XButton v-else aria-disabled="true" title="레퍼런스를 먼저 넣어 주세요"
-          class="mt-4 flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 text-(length:--x-text-sm) opacity-50" @click.prevent>
+        <XButton size="lg" v-else aria-disabled="true" title="레퍼런스를 먼저 넣어 주세요"
+          class="mt-4 flex w-full cursor-not-allowed items-center justify-center gap-2 text-(length:--x-text-sm) opacity-50" @click.prevent>
           <Play :size="15" aria-hidden="true" />레퍼런스를 먼저 넣어 주세요
         </XButton>
         <p class="mb-0 mt-2 text-center text-(length:--x-text-xs) text-(--x-text-3)">비디오 제너레이터로 이동해요. 실제 생성·차감은 거기서 확인해요.</p>

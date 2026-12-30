@@ -107,7 +107,7 @@ function onClick(e) {
     <section class="border-t border-(--x-border) pt-3" aria-label="AI 제작 맡기기 단가">
       <p class="m-0 flex items-center gap-2 text-(length:--x-text-sm) font-bold text-(--x-text)"><Sparkles :size="13" class="text-(--x-brand)" />AI 제작 맡기기</p>
       <div class="mt-2 grid grid-cols-2 gap-1">
-        <XButton variant="outline" v-for="item in aiPrices" :key="item.label" class="flex items-center justify-between gap-1 px-3 text-left text-(length:--x-text-sm)" :class="device === 'mo' ? 'h-11' : 'h-8'" data-act="price" :data-val="`${item.label} ${item.price}`"><span class="min-w-0 truncate">{{ item.label }}</span><span class="shrink-0 font-semibold text-(--x-brand)">{{ item.price }}</span></XButton>
+        <XButton :size="device === 'mo' ? 'lg' : 'sm'" variant="outline" v-for="item in aiPrices" :key="item.label" class="flex items-center justify-between gap-1 px-3 text-left text-(length:--x-text-sm)"  data-act="price" :data-val="`${item.label} ${item.price}`"><span class="min-w-0 truncate">{{ item.label }}</span><span class="shrink-0 font-semibold text-(--x-brand)">{{ item.price }}</span></XButton>
       </div>
     </section>
   </div>

@@ -120,11 +120,11 @@ onBeforeUnmount(() => {
             <p class="m-0 truncate text-(length:--x-text-base) font-bold">{{ modelValue.title }}</p>
             <p v-if="modelValue.sub" class="m-0 mt-0.5 truncate text-(length:--x-text-sm) text-(--x-text-3)">{{ modelValue.sub }}</p>
           </div>
-          <XButton variant="outline"
+          <XButton size="icon-lg" variant="outline"
             aria-label="닫기"
-            class="flex h-11 w-11 shrink-0 items-center justify-center px-0"
+            class="flex shrink-0 items-center justify-center px-0"
             @click="close"
-          >
+>
             <X :size="18" />
           </XButton>
         </div>
@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
           <aside class="rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-panel) p-5" aria-label="프롬프트와 레퍼런스">
             <p class="m-0 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">프롬프트</p>
             <p class="m-0 mt-2 text-(length:--x-text-sm) leading-relaxed text-(--x-text)">{{ promptText }}</p>
-            <XButton variant="outline" class="mt-3 h-9 px-3 text-(length:--x-text-sm)" @click="copyPrompt">{{ copied ? '복사됨' : '프롬프트 복사' }}</XButton>
+            <XButton variant="outline" class="mt-3 px-3 text-(length:--x-text-sm)" @click="copyPrompt">{{ copied ? '복사됨' : '프롬프트 복사' }}</XButton>
             <p class="m-0 mt-5 text-(length:--x-text-xs) font-bold tracking-wide text-(--x-text-3)">레퍼런스</p>
             <div class="mt-2 flex flex-wrap gap-2">
               <figure v-for="r in refs" :key="r.label" class="m-0 w-30">
@@ -159,11 +159,11 @@ onBeforeUnmount(() => {
         :aria-label="`${zoomRef.label} 레퍼런스 크게 보기`"
         @click.self="zoomRef = null"
       >
-        <XButton variant="outline"
+        <XButton size="icon-lg" variant="outline"
           aria-label="크게 보기 닫기"
-          class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center px-0"
+          class="absolute right-4 top-4 flex items-center justify-center px-0"
           @click="zoomRef = null"
-        >
+>
           <X :size="18" />
         </XButton>
         <img :src="zoomRef.img" :alt="`${zoomRef.label} ${zoomRef.role} 레퍼런스`" class="max-h-[80dvh] max-w-full rounded-(--x-radius-lg) border border-(--x-border) object-contain" @click="zoomRef = null">

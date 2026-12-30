@@ -366,10 +366,10 @@ function onFocusout(e) {
 
         <div class="min-w-2 flex-1" />
         <span v-if="!isMo" class="shrink-0 text-(length:--x-text-xs) text-(--x-text-3)">폴더를 열면 자동 저장이 켜집니다</span>
-        <a v-if="flexLink" :href="flexHref" :title="flexBadgeTitle" class="flex shrink-0 items-center rounded-full border border-(--x-brand)/45 bg-(--x-brand)/10 px-2.5 text-(length:--x-text-xs) font-bold text-(--x-brand) hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-11' : 'h-6'" data-flex-badge>플렉스보드 연결</a>
+        <a v-if="flexLink" :href="flexHref" :title="flexBadgeTitle" class="flex shrink-0 items-center rounded-full border border-(--x-brand)/45 bg-(--x-brand)/10 px-2.5 text-(length:--x-text-xs) font-bold text-(--x-brand) hover:bg-(--x-brand)/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="isMo ? 'h-10' : 'h-6'" data-flex-badge>플렉스보드 연결</a>
         <span class="shrink-0 text-(length:--x-text-xs) font-semibold text-(--x-text-2)">프로젝트 없음</span>
 
-        <XButton variant="outline" aria-label="도움말" title="도움말" class="flex shrink-0 items-center justify-center text-(length:--x-text-sm)" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="help">?</XButton>
+        <XButton :size="isMo ? 'icon-lg' : 'icon-sm'" variant="outline" aria-label="도움말" title="도움말" class="flex shrink-0 items-center justify-center text-(length:--x-text-sm)"  data-act="help">?</XButton>
 
       </div>
     </div>
@@ -390,7 +390,7 @@ function onFocusout(e) {
       <div class="mx-auto w-full max-w-245">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="m-0 flex items-center gap-2 text-(length:--x-text-xl) font-bold">내 프로젝트 <span class="rounded-full border border-(--x-brand) px-2 py-0.5 text-(length:--x-text-xs) font-bold text-(--x-brand)">베타</span></h2>
-          <XButton class="flex items-center gap-2 px-4 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</XButton>
+          <XButton :size="isMo ? 'lg' : 'md'" class="flex items-center gap-2 px-4 text-(length:--x-text-sm)"  data-act="project-new"><Plus :size="14" />새 프로젝트</XButton>
         </div>
         <label class="mt-4 flex items-center gap-2 rounded-md border border-(--x-border) bg-(--x-card-muted) px-3 focus-within:border-(--x-brand)">
           <Search :size="15" class="shrink-0 text-(--x-text-3)" />
@@ -410,7 +410,7 @@ function onFocusout(e) {
         <div v-else class="mt-4 flex flex-col items-center gap-2 rounded-(--x-radius-md) border border-dashed border-(--x-border-strong) px-4 py-12 text-center">
           <p class="m-0 text-(length:--x-text-base) font-bold text-(--x-text)">{{ s.query ? '찾는 프로젝트가 없어요' : '아직 프로젝트가 없어요' }}</p>
           <p class="m-0 text-(length:--x-text-sm) text-(--x-text-3)">{{ s.query ? '다른 이름으로 찾아보거나 새 프로젝트를 만들어 보세요' : '새 프로젝트를 만들어 첫 장면을 시작해 보세요' }}</p>
-          <XButton class="mt-2 flex items-center gap-2 px-4 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="project-new"><Plus :size="14" />새 프로젝트</XButton>
+          <XButton :size="isMo ? 'lg' : 'md'" class="mt-2 flex items-center gap-2 px-4 text-(length:--x-text-sm)"  data-act="project-new"><Plus :size="14" />새 프로젝트</XButton>
         </div>
       </div>
     </main>
@@ -432,15 +432,15 @@ function onFocusout(e) {
           <h3 class="m-0 flex items-center gap-2.5 text-(length:--x-text-xl) font-bold text-white"><span class="flex h-9 w-9 items-center justify-center rounded-lg border border-(--x-brand)/50 bg-(--x-brand)/10 text-(length:--x-text-base)">◣</span>공간 준비</h3>
           <p class="m-0 mt-2 text-(length:--x-text-sm) text-white/60">장면이 벌어질 방을 준비해요. 네 가지 중 편한 방법을 고르세요.</p>
           <div class="mt-4 grid gap-3" :class="isMo ? 'grid-cols-1' : isTa ? 'grid-cols-2' : 'grid-cols-4'">
-            <XButton variant="outline" class="min-h-11 p-4 text-left" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="draw">
+            <XButton size="lg" variant="outline" class="p-4 text-left" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="draw">
               <span class="block text-(length:--x-text-lg) text-(--x-brand-hover)">▭✎</span><span class="mt-2 block text-(length:--x-text-base) font-bold text-white">그려서 만들기</span>
               <span class="mt-1 block text-(length:--x-text-xs) leading-relaxed text-white/50">그림판처럼 판을 잡고 문·벽·가구·도형을 콕콕 찍어요</span>
             </XButton>
-            <XButton variant="outline" class="min-h-11 p-4 text-left" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="plan">
+            <XButton size="lg" variant="outline" class="p-4 text-left" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="plan">
               <span class="block text-(length:--x-text-lg) text-(--x-brand-hover)">▭〰</span><span class="mt-2 block text-(length:--x-text-base) font-bold text-white">도면 이미지 넣기</span>
               <span class="mt-1 block text-(length:--x-text-xs) leading-relaxed text-white/50">도면 사진을 밑그림으로 깔고 따라 그려요</span>
             </XButton>
-            <XButton variant="outline" class="min-h-11 p-4 text-left" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="json">
+            <XButton size="lg" variant="outline" class="p-4 text-left" style="border:1px solid var(--x-chip);background:var(--x-card);border-radius:14px;min-height:128px" data-act="space-card" data-val="json">
               <span class="block text-(length:--x-text-lg) text-(--x-brand-hover)">&lt;/&gt;</span><span class="mt-2 block text-(length:--x-text-base) font-bold text-white">JSON 코드로 넣기</span>
               <span class="mt-1 block text-(length:--x-text-xs) leading-relaxed text-white/50">공간 JSON을 붙여넣거나 파일로 불러와요</span>
             </XButton>
@@ -463,10 +463,10 @@ function onFocusout(e) {
               <XInput size="sm" model-value="내 공간" aria-label="방 이름" class="w-32" />
             </label>
             <div class="mt-3 flex flex-wrap items-center gap-2">
-              <XButton variant="outline" v-for="tool in ['▭ 문', '▭ 창문', '✎ 벽 긋기', '+ 책상', '+ 의자', '+ 나무', '+ 자동차', '+ 건물']" :key="tool" class="px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" :data-val="tool">{{ tool }}</XButton>
+              <XButton :size="isMo ? 'lg' : 'sm'" variant="outline" v-for="tool in ['▭ 문', '▭ 창문', '✎ 벽 긋기', '+ 책상', '+ 의자', '+ 나무', '+ 자동차', '+ 건물']" :key="tool" class="px-3 text-(length:--x-text-xs)"  data-act="draw-tool" :data-val="tool">{{ tool }}</XButton>
               <span class="mx-1 text-(length:--x-text-xs) text-white/40">도형</span>
-              <XButton variant="outline" class="px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" data-val="사각형">■ 사각형</XButton>
-              <XButton variant="outline" class="px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="draw-tool" data-val="원기둥">● 원기둥</XButton>
+              <XButton :size="isMo ? 'lg' : 'sm'" variant="outline" class="px-3 text-(length:--x-text-xs)"  data-act="draw-tool" data-val="사각형">■ 사각형</XButton>
+              <XButton :size="isMo ? 'lg' : 'sm'" variant="outline" class="px-3 text-(length:--x-text-xs)"  data-act="draw-tool" data-val="원기둥">● 원기둥</XButton>
             </div>
             <div class="relative mt-3 flex h-80 items-center justify-center overflow-hidden rounded-xl bg-black/60">
               <div class="relative h-65 w-[min(420px,80%)] border-4 border-(--x-disabled)" style="background:var(--x-bb-paper-100);background-image:linear-gradient(var(--x-bb-paper-300) 1px,transparent 1px),linear-gradient(90deg,var(--x-bb-paper-300) 1px,transparent 1px);background-size:52px 52px">
@@ -482,7 +482,7 @@ function onFocusout(e) {
               <XSelect size="sm" aria-label="예시로 채우기"><option>예시로 채우기…</option><option>카페</option><option>오피스</option></XSelect>
               <span class="flex-1" />
               <XTextButton type="button" class="rounded-lg bg-white/10 px-3 text-(length:--x-text-sm) font-bold text-white hover:bg-white/15" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-json">{ } JSON으로 보기</XTextButton>
-              <XButton class="bb-fill-brand px-4 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="draw-apply">이 공간 적용</XButton>
+              <XButton :size="isMo ? 'lg' : 'md'" class="bb-fill-brand px-4 text-(length:--x-text-sm)"  data-act="draw-apply">이 공간 적용</XButton>
             </div>
           </section>
 
@@ -516,7 +516,7 @@ function onFocusout(e) {
               <XButton variant="outline" class="px-3 text-(length:--x-text-sm)" :class="ctl" :aria-expanded="s.showJson" data-act="toggle-json">공간 JSON</XButton>
               <XButton variant="outline" class="px-3 text-(length:--x-text-sm)" :class="ctl" data-act="empty-space">빈 공간으로 시작</XButton>
               <div class="flex-1" />
-              <XButton class="px-4 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="create-step" data-val="2">다음 · 프롬프트 →</XButton>
+              <XButton :size="isMo ? 'lg' : 'md'" class="px-4 text-(length:--x-text-sm)"  data-act="create-step" data-val="2">다음 · 프롬프트 →</XButton>
             </div>
             <div v-if="s.showJson" class="mt-3">
               <label class="text-(length:--x-text-xs) font-semibold text-(--x-text-3)" for="bb-space-json">공간 JSON 붙여넣기</label>
@@ -580,7 +580,7 @@ function onFocusout(e) {
               </div>
             </div>
             <p v-if="sceneTooLong" role="status" class="m-0 mt-3 rounded-lg border border-(--x-warning)/50 bg-(--x-warning)/10 px-3.5 py-2.5 text-(length:--x-text-sm) text-white/85">장면이 5분을 넘어요. 그대로 만들 수 있지만 파트를 나누는 것을 권해요.</p>
-            <XButton class="mt-4 w-full text-(length:--x-text-base)" :class="isMo ? 'h-12' : 'h-12'" data-act="make">장면 만들기 · 처음 ✦100 · 재생성 ✦50</XButton>
+            <XButton size="lg" class="mt-4 w-full text-(length:--x-text-base)"  data-act="make">장면 만들기 · 처음 ✦100 · 재생성 ✦50</XButton>
             <p class="m-0 mt-3 rounded-lg border border-(--x-brand)/25 bg-(--x-brand)/5 px-3.5 py-2.5 text-(length:--x-text-xs) text-white/60">⚠ 다시 배치하면 현재 장면은 <strong class="text-(--x-brand-hover)">새로 분석</strong>됩니다. 기존 장면에 이어 붙이지 않습니다. 되돌리기 Ctrl+Z</p>
           </div>
         </section>
@@ -638,7 +638,7 @@ function onFocusout(e) {
         <div class="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="모션 선택">
           <XChip as="button" type="button" :selected="s.motion === m" v-for="m in ['걷기', '앉기', '일어서기', '돌아보기', '손 흔들기', '뛰기']" :key="m" role="radio" :aria-checked="s.motion === m" class="h-9 px-3.5 text-(length:--x-text-xs)"  data-act="motion-pick" :data-val="m">{{ m }}</XChip>
         </div>
-        <XButton class="mt-5 h-11 w-full text-(length:--x-text-sm)" data-act="motion-apply">인물 추가하고 모션 적용 · ✦100</XButton>
+        <XButton size="lg" class="mt-5 w-full text-(length:--x-text-sm)" data-act="motion-apply">인물 추가하고 모션 적용 · ✦100</XButton>
       </template>
     </XModal>
 
@@ -651,8 +651,8 @@ function onFocusout(e) {
     <XModal v-if="s.reapplyOpen" class="z-50" size="sm" role="alertdialog" title="플렉스 내용을 다시 반영할까요?" @close="s.reapplyOpen = false">
       <p class="m-0 text-(length:--x-text-sm) text-(--x-text-3)">컷 시간·카메라 정보만 갱신하고, 짜 둔 동선은 그대로 둬요.</p>
       <div class="mt-4 flex justify-end gap-2">
-        <XButton variant="outline" class="h-10 whitespace-nowrap" @click="s.reapplyOpen = false">취소</XButton>
-        <XButton class="h-10 whitespace-nowrap font-bold" data-act="flex-reapply-confirm">다시 반영</XButton>
+        <XButton size="lg" variant="outline" class="whitespace-nowrap" @click="s.reapplyOpen = false">취소</XButton>
+        <XButton size="lg" class="whitespace-nowrap font-bold" data-act="flex-reapply-confirm">다시 반영</XButton>
       </div>
     </XModal>
     <XModal v-if="s.helpOpen" class="z-50" title="도움말 · 단축키 안내" @close="s.helpOpen = false">

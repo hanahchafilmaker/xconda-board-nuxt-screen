@@ -276,17 +276,17 @@ function onPointerCancel(e) {
       <!-- 상단 컨트롤: 배율 + 확대 초기화 + 닫기 -->
       <div class="flex h-14 shrink-0 items-center justify-end gap-2 px-3 sm:px-4">
         <span class="mr-1 text-(length:--x-text-xs) tabular-nums text-(--x-text-3)">{{ Math.round(scale * 100) }}%</span>
-        <XButton variant="outline"
-          class="flex h-10 items-center gap-2 px-3 text-(length:--x-text-sm)"
+        <XButton size="lg" variant="outline"
+          class="flex items-center gap-2 px-3 text-(length:--x-text-sm)"
           @click="resetZoom"
-        >
+>
           <RotateCcw :size="14" />확대 초기화
         </XButton>
-        <XButton variant="outline"
+        <XButton size="icon-lg" variant="outline"
           aria-label="닫기"
-          class="flex h-10 w-10 items-center justify-center px-0"
+          class="flex items-center justify-center px-0"
           @click="close"
-        >
+>
           <X :size="17" />
         </XButton>
       </div>
@@ -322,22 +322,22 @@ function onPointerCancel(e) {
         </div>
 
         <template v-if="items.length > 1">
-          <XButton variant="outline"
+          <XButton size="icon-lg" variant="outline"
             aria-label="이전 항목"
-            class="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center sm:left-4 px-0"
+            class="absolute left-2 top-1/2 flex -translate-y-1/2 items-center justify-center sm:left-4 px-0"
             @click.stop="step(-1)"
             @pointerdown.stop
             @dblclick.stop
-          >
+>
             <ChevronLeft :size="20" />
           </XButton>
-          <XButton variant="outline"
+          <XButton size="icon-lg" variant="outline"
             aria-label="다음 항목"
-            class="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center sm:right-4 px-0"
+            class="absolute right-2 top-1/2 flex -translate-y-1/2 items-center justify-center sm:right-4 px-0"
             @click.stop="step(1)"
             @pointerdown.stop
             @dblclick.stop
-          >
+>
             <ChevronRight :size="20" />
           </XButton>
         </template>

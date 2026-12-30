@@ -86,7 +86,7 @@ function guideVideo() { toast('가이드 영상은 준비 중이에요. 연결 �
           <h1 :id="`mcp-hero-title-${device}`" class="x-h1">Claude에서 바로 이미지·영상 생성</h1>
           <p class="x-subtitle">서버 URL 하나로 연결. 대화 속 요청 그대로 생성, 결과물은 라이브러리에 자동 저장.</p>
         </div>
-        <XButton as="a" :href="href(44)" class="h-11 shrink-0 gap-1.5 px-5 font-bold"><span>연결하기</span><ArrowRight :size="16" aria-hidden="true" /></XButton>
+        <XButton size="lg" as="a" :href="href(44)" class="shrink-0 gap-1.5 px-5 font-bold"><span>연결하기</span><ArrowRight :size="16" aria-hidden="true" /></XButton>
       </div>
       <div class="hero-copy"><McpCopyField :value="SERVER_URL" :primary="false" /></div>
       <div class="hero-links">

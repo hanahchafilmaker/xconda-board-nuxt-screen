@@ -48,25 +48,25 @@ const pcAiTools = computed(() => [
   <div class="mt-4 flex min-h-0 gap-1">
     <div class="service-ref-zone flex w-(--x-w-520) shrink-0 flex-col gap-2 overflow-y-auto pr-1">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-24" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+        <XButton size="sm" as="a" href="#screen-24" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">만들기 / 이미지 생성</p><p class="shrink-0 text-xs leading-relaxed">thank-you-poster.png · 1K · 최대 출력 15장 · 텍스트 인식 켜짐 · 프롬프트 없음 · [입력 설정으로]</p></div>
       <div class="flex flex-wrap items-center gap-2"><h2 class="text-(length:--x-text-xl) font-semibold leading-tight">레이어 분해 완료</h2></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">모델</p></div>
       <p class="w-full text-xs leading-relaxed">전체 합성 · 선택 레이어 · 원본 · ✓ 선택 영역</p>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="service-model-btn h-9 min-w-0 max-w-full shrink justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><span class="min-w-0 truncate">Seedream 5.5 · 4K UHD까지 · 참조 이미지 10장 · 레이어 분리 · New</span></XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="service-model-btn min-w-0 max-w-full shrink justify-start whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><span class="min-w-0 truncate">Seedream 5.5 · 4K UHD까지 · 참조 이미지 10장 · 레이어 분리 · New</span></XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">참조 이미지 최대 10장</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) italic">· 1K~4K UHD</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) italic">· 레이어 분리</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-19" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
+        <XButton size="sm" as="a" href="#screen-19" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">참조 이미지</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">0 / 10장</p></div>
       <div class="flex flex-wrap items-center gap-2"><XReferenceSlot label="@Image1" hint="이미지 넣기" class="w-31" /><XReferenceSlot label="@Image2" hint="이미지 넣기" class="w-31" /><XReferenceSlot label="@Image3" hint="이미지 넣기" class="w-31" /><XReferenceSlot label="@Image4" hint="이미지 넣기" class="w-31" /></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. 정적 PNG·JPE</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이번만 쓰기</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프로젝트에도 저장</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이번만 쓰기</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">프로젝트에도 저장</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">컴퓨터에서 올린 그림은</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">프롬프트</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">@를 치면 내 에셋을 불러와요</p></div>
@@ -75,15 +75,15 @@ const pcAiTools = computed(() => [
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-sm leading-relaxed">메인 제목 · 텍스트 · [선택 PNG ↓] 1467x715 px · PNG · 투명 배경 인식된 텍스트 [복사] THANK YOU Arial · {{ sampleOcrInk }} · 굵게 인식된 글꼴·스타일은 유사값입니다.</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">695 / 32,000</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">16:9 ▾</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">2K ▾</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경: 자동 ▾</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1장 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">16:9 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">2K ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">배경: 자동 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">1장 ▾</XButton>
         
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold"><SaveTarget /></p></div>
       <DeductionLine />
-      <XButton as="a" href="#screen-35" class="h-12 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">생성 · 1장 크레딧 확인 중</XButton>
+      <XButton size="lg" as="a" href="#screen-35" class="w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">생성 · 1장 크레딧 확인 중</XButton>
       <div class="flex w-full shrink-0 flex-col gap-2"><span class="w-full text-left text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><Bell :size="14" aria-hidden="true" class="shrink-0 mr-1" />끝나면 알림</span></div>
       <ResultShareBar />
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed"><WalletBalance /></p></div>
@@ -92,16 +92,16 @@ const pcAiTools = computed(() => [
     <div class="flex w-(--x-w-638) shrink-0 flex-col gap-3 overflow-y-auto pr-1">
       <img src="~/assets/img/1208/dc2a47acb66531c78e3400c39895132d33ea5a39.webp" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:360px" loading="lazy" decoding="async">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
       </div>
       <!-- F10: 레이어 편집 — 레이어 목록 1개 + 모드(기본/필터·색/AI) 중 고른 것만, 선택한 레이어 도구만 표시 -->
       <section class="ie-layers" aria-label="레이어 편집">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="x-h3 flex items-baseline gap-2"><span>레이어 {{ layerRows.length }}</span><span class="x-aux font-normal">베이스 1 + 레이어 {{ layerRows.length - 1 }}</span></h2>
           <div class="flex gap-2">
-            <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">텍스트 정보 받기</XButton>
-            <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">전체 PNG ↓</XButton>
+            <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">텍스트 정보 받기</XButton>
+            <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">전체 PNG ↓</XButton>
           </div>
         </div>
         <div class="ie-layer-list" role="listbox" aria-label="레이어 선택">
@@ -114,190 +114,190 @@ const pcAiTools = computed(() => [
         <p class="x-aux flex flex-wrap gap-x-2"><span class="font-semibold text-(--x-text-2)">{{ layerRows[pcLayer].name }}</span><span>{{ pcEditMode === 'basic' ? '바로 적용 · 크레딧 없음' : '크레딧은 옵션을 고르면 표시돼요' }}</span></p>
         <div class="flex flex-wrap gap-2">
           <template v-if="pcEditMode === 'basic'">
-            <XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="!layerRows[pcLayer].visible" @click="layerRows[pcLayer].visible = !layerRows[pcLayer].visible"><Eye v-if="layerRows[pcLayer].visible" :size="15" aria-hidden="true" /><EyeOff v-else :size="15" aria-hidden="true" />{{ layerRows[pcLayer].visible ? '숨기기' : '보이기' }}</XButton>
-            <XButton as="a" href="#screen-12" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">자르기·회전</XButton>
-            <XButton as="a" href="#screen-12" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">밝기</XButton>
+            <XButton variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" :aria-pressed="!layerRows[pcLayer].visible" @click="layerRows[pcLayer].visible = !layerRows[pcLayer].visible"><Eye v-if="layerRows[pcLayer].visible" :size="15" aria-hidden="true" /><EyeOff v-else :size="15" aria-hidden="true" />{{ layerRows[pcLayer].visible ? '숨기기' : '보이기' }}</XButton>
+            <XButton as="a" href="#screen-12" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">자르기·회전</XButton>
+            <XButton as="a" href="#screen-12" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">밝기</XButton>
           </template>
           <template v-else-if="pcEditMode === 'color'">
-            <XButton as="a" href="#screen-12" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">필터</XButton>
-            <XButton as="a" href="#screen-12" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">색 보정</XButton>
+            <XButton as="a" href="#screen-12" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">필터</XButton>
+            <XButton as="a" href="#screen-12" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">색 보정</XButton>
           </template>
           <template v-else>
-            <XButton v-for="tool in pcAiTools" :key="tool" as="a" href="#screen-12" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ tool }}</XButton>
+            <XButton v-for="tool in pcAiTools" :key="tool" as="a" href="#screen-12" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ tool }}</XButton>
           </template>
         </div>
       </section>
       <p class="x-h3 mt-2">생성 기록 · 7개</p>
       <img src="~/assets/img/1208/06ff73056ba8fc50521c60223ba914608b0dacf9.webp" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:360px" loading="lazy" decoding="async">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">2K · 1장</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-base) font-semibold leading-snug">회색 카드와 폰</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">Seedream 5.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">31자</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">오늘 10:05 시작 · 12초</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">축제 잔디밭, 회색 카드와 빈 화면 폰을 든 1인칭 사진</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">참조 없이 글만으로 만들었어요</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">9:16</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">1장</p></div>
       <details class="ie-card-more"><summary>작업 더보기</summary><div class="ie-card-more-body">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-38" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed"><RotateCcw :size="15" aria-hidden="true" class="shrink-0 mr-1" />다시 실행</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed"><Copy :size="15" aria-hidden="true" class="shrink-0 mr-1" />프롬프트 복사</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-10" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+        <XButton size="sm" as="a" href="#screen-10" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
+        <XButton size="sm" as="a" href="#screen-18" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
       </div>
       </div></details>
       <img src="~/assets/img/1208/90b3f03be8b6f7c762910752f3560c0e6dc3ace0.webp" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:337px" loading="lazy" decoding="async">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">2K · 1장</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="선택" title="선택"><Check :size="10" /></XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="선택" title="선택"><Check :size="10" /></XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-sm leading-relaxed">집 앞 정면 2K</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">GPT Image 2.5 Flare</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">397자</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 11일 10:41 시작 · 10초</p></div>
       <div class="flex flex-wrap items-center gap-2"></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-sm leading-relaxed">Photorealistic exterior photograph, 16:9, eye leve</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">참조 없이 글만으로 만들었어요</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">16:9</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">1장</p></div>
       <details class="ie-card-more"><summary>작업 더보기</summary><div class="ie-card-more-body">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+        <XButton size="sm" as="a" href="#screen-10" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
+        <XButton size="sm" as="a" href="#screen-38" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
+        <XButton size="sm" as="a" href="#screen-10" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
+        <XButton size="sm" as="a" href="#screen-18" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
       </div>
       </div></details>
       <img src="~/assets/img/1208/b0a045cd6383480c526572f4c3ed36598c50ac4d.webp" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:337px" loading="lazy" decoding="async">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">2K · 1장</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="선택" title="선택"><Check :size="10" /></XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="선택" title="선택"><Check :size="10" /></XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-sm leading-relaxed">차 실내 전체</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">Nano Banana Pro</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">445자</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 11일 10:42 시작 · 11초</p></div>
       <p class="w-full text-sm leading-relaxed">Photorealistic car interior, 16:9, 24 mm lens, see</p>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-sm leading-relaxed">. Beige leather seats, black dashboard, steering w</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-sm leading-relaxed">@Image1</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">, in the same morning light. No people, no text.</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">16:9</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">1장</p></div>
       <details class="ie-card-more"><summary>작업 더보기</summary><div class="ie-card-more-body">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+        <XButton size="sm" as="a" href="#screen-10" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
+        <XButton size="sm" as="a" href="#screen-38" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
+        <XButton size="sm" as="a" href="#screen-10" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
+        <XButton size="sm" as="a" href="#screen-18" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
       </div>
       </div></details>
       <img src="~/assets/img/1208/fc44887f3f7f72a7e5000ec52a9d48ee639ef132.webp" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:360px" loading="lazy" decoding="async">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">2K · 1장</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="선택" title="선택"><Check :size="10" /></XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="선택" title="선택"><Check :size="10" /></XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-base) font-semibold leading-snug">아기 카시트·쪽쪽이</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">Seedream 5.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">331자</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 10일 10:43 시작 · 12초</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">Photorealistic close-up, 4:3, 50 mm lens. The grey</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-sm leading-relaxed">, shot from the open rear door. A light-blue pacif</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">4:3</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">1장</p></div>
       <details class="ie-card-more"><summary>작업 더보기</summary><div class="ie-card-more-body">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+        <XButton size="sm" as="a" href="#screen-10" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
+        <XButton size="sm" as="a" href="#screen-38" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
+        <XButton size="sm" as="a" href="#screen-10" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
+        <XButton size="sm" as="a" href="#screen-18" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
       </div>
       </div></details>
       <img src="~/assets/img/1208/f060d766a83cfa2d69749870a50667608bb4fdb3.webp" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:337px" loading="lazy" decoding="async">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">2K · 2장</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-base) font-semibold leading-snug">배너 배경(가로)</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">Seedream 5.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">695자</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 11일 10:41 시작 · 8초</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-sm leading-relaxed">Advertising banner photograph, 16:9, low angle, 35</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">참조 없이 글만으로 만들었어요</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">16:9</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">2장</p></div>
       <details class="ie-card-more"><summary>작업 더보기</summary><div class="ie-card-more-body">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
-        <XButton as="a" href="#screen-10" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+        <XButton size="sm" as="a" href="#screen-10" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 실행</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Copy :size="15" aria-hidden="true" class="shrink-0" />프롬프트 복사</XButton>
+        <XButton size="sm" as="a" href="#screen-38" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
+        <XButton size="sm" as="a" href="#screen-10" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><PenLine :size="15" aria-hidden="true" class="shrink-0" />프롬프트 다시 쓰기</XButton>
+        <XButton size="sm" as="a" href="#screen-18" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
       </div>
       </div></details>
       <img src="~/assets/img/1208/eee1cab2182107935c4b3071fdbb618aa7a7c7f1.webp" alt="Image" class="shrink-0 rounded-lg object-cover" style="width:326px;height:360px" loading="lazy" decoding="async">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">정보</XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">편집</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">2K · 1장</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
-        <XButton as="a" href="#screen-11" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="레퍼런스로 추가" title="레퍼런스로 추가"><Plus :size="12" /></XButton>
+        <XButton as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" aria-label="즐겨찾기" title="즐겨찾기"><Star :size="12" fill="currentColor" /></XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-(length:--x-text-base) font-semibold leading-snug">배너 배경(세로)</p><p class="shrink-0 text-sm leading-relaxed italic"><Pencil :size="14" /></p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">Seedream 5.5</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-xs leading-relaxed">363자</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">·</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">11월 11일 10:42 시작 · 9초</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">Same scene as</p><p class="shrink-0 text-sm leading-relaxed">, recomposed as a vertical 9:16 mobile banner. Kee</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-sm leading-relaxed">. The model is centred and fills the lower half; t</p><p class="shrink-0 text-sm leading-relaxed">@Image1</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">▼ 전체 프롬프트 보기</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed">9:16</p><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">2K</p><p class="shrink-0 text-xs leading-relaxed">1장</p></div>
       <details class="ie-card-more"><summary>작업 더보기</summary><div class="ie-card-more-body">
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-11" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
-        <XButton as="a" href="#screen-38" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
+        <XButton size="sm" as="a" href="#screen-11" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">이어서 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-38" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Trash2 :size="15" aria-hidden="true" class="shrink-0" />삭제</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-2"><p class="shrink-0 text-xs leading-relaxed"><RotateCcw :size="15" aria-hidden="true" class="shrink-0 mr-1" />다시 실행</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed"><Copy :size="15" aria-hidden="true" class="shrink-0 mr-1" />프롬프트 복사</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-2">
-        <XButton as="a" href="#screen-10" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
-        <XButton as="a" href="#screen-18" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
+        <XButton size="sm" as="a" href="#screen-10" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Import :size="15" aria-hidden="true" class="shrink-0" />프롬프트·참조 가져오기</XButton>
+        <XButton size="sm" as="a" href="#screen-18" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">생성 기록 보기 →</XButton>
       </div>
       </div></details>
     </div>

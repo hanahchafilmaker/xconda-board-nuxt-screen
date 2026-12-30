@@ -28,7 +28,7 @@ const pcStartCards = [
     <div class="landing-hero-left flex w-(--x-w-520) shrink-0 flex-col">
       <p class="x-eyebrow x-rise" style="--i:0">AI로 영상 한 컷부터 작품까지</p>
       <h1 class="x-display x-rise mt-2" style="--i:1">무엇부터 만들까요?</h1>
-      <XButton as="a" href="#screen-13" class="x-rise mt-8 h-14 w-full justify-center gap-2 text-(length:--x-text-base) font-bold" style="--i:2"><Play :size="18" aria-hidden="true" />영상 한 컷 만들기</XButton>
+      <XButton size="lg" as="a" href="#screen-13" class="x-rise mt-8 w-full justify-center gap-2 text-(length:--x-text-base) font-bold" style="--i:2"><Play :size="18" aria-hidden="true" />영상 한 컷 만들기</XButton>
       <p class="x-aux mt-2">참조 이미지와 설명으로 바로 생성</p>
       <BlocksStartCardGrid variant="icon" :items="pcStartCards" grid-class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3" card-class="x-rise x-lift flex h-full min-h-18 flex-row items-center justify-start gap-3 px-4 py-3 text-left" title-class="text-(length:--x-text-sm) font-semibold" description-class="mt-0.5 text-(length:--x-text-xs) leading-snug text-(--x-text-3)" />
       <p class="x-aux x-rise pt-5" style="--i:6">만들기는 가입 후 바로 이어져요.</p>

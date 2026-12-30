@@ -108,20 +108,20 @@ const tab = ref(STATE_CFG[props.state].tab)
         <p class="x-subtitle">{{ cfg.subtitle }}</p>
       </div>
 <div class="flex flex-wrap items-center gap-1.5">
-      <XButton as="a" :href="cfg.historyHref" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">생성 기록 {{ cfg.historyCount }}</XButton>
+      <XButton size="lg" as="a" :href="cfg.historyHref" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">생성 기록 {{ cfg.historyCount }}</XButton>
       <span class="h-(--x-h-25) w-px shrink-0 bg-(--x-border)"></span>
       <span class="shrink-0 whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">에셋</span>
-      <XButton as="a" :href="cfg.assetHref" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">전체 {{ cfg.counts.all }}</XButton>
-      <XButton as="a" :href="cfg.assetHref" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">인물 {{ cfg.counts.person }}</XButton>
-      <XButton as="a" :href="cfg.assetHref" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">배경 {{ cfg.counts.bg }}</XButton>
-      <XButton as="a" :href="cfg.assetHref" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">소품 {{ cfg.counts.prop }}</XButton>
-      <XButton as="a" :href="cfg.assetHref" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">영상 {{ cfg.counts.video }}</XButton>
-      <XButton as="a" href="#screen-24" variant="outline" class="ml-auto h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)">▶ 사용법 따라 하기</XButton>
+      <XButton size="lg" as="a" :href="cfg.assetHref" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">전체 {{ cfg.counts.all }}</XButton>
+      <XButton size="lg" as="a" :href="cfg.assetHref" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">인물 {{ cfg.counts.person }}</XButton>
+      <XButton size="lg" as="a" :href="cfg.assetHref" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">배경 {{ cfg.counts.bg }}</XButton>
+      <XButton size="lg" as="a" :href="cfg.assetHref" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">소품 {{ cfg.counts.prop }}</XButton>
+      <XButton size="lg" as="a" :href="cfg.assetHref" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">영상 {{ cfg.counts.video }}</XButton>
+      <XButton size="lg" as="a" href="#screen-24" variant="outline" class="ml-auto bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)">▶ 사용법 따라 하기</XButton>
     </div>
     <div v-if="state === 'asset-empty'" class="flex items-center gap-2.5 pt-4">
-      <XButton as="a" href="#screen-32" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] w-37.5 shrink-0 justify-start whitespace-nowrap px-3 text-(length:--x-text-sm)">전체</XButton>
+      <XButton size="lg" as="a" href="#screen-32" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] w-37.5 shrink-0 justify-start whitespace-nowrap px-3 text-(length:--x-text-sm)">전체</XButton>
       <XInput aria-label="에셋 검색" value="야경" readonly class="h-(--x-h-39) w-40.5 shrink-0 border-(--x-border) bg-(--x-card) text-xs text-(--x-text)" />
-      <XButton as="a" href="#screen-32" variant="outline" class="h-11 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)"><Star :size="15" aria-hidden="true" class="shrink-0" />즐겨찾기만</XButton>
+      <XButton size="lg" as="a" href="#screen-32" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)"><Star :size="15" aria-hidden="true" class="shrink-0" />즐겨찾기만</XButton>
       <span class="ml-auto whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">썸네일</span>
     </div>
       <div :class="cfg.pcEmptyClass">

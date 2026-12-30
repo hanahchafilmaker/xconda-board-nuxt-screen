@@ -97,7 +97,7 @@ watch(plan, (p) => { recommended.value = p ? p.name : 'Enterprise' }, { immediat
     </div>
     <div v-if="props.cta" class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-(--x-border) pt-4">
       <p class="x-aux">{{ plan ? `${plan.name}면 한 달 ${fmt(seconds)}초를 만들고 ${fmt(leftover)} 크레딧이 남아요` : '필요한 양이 Max보다 많아요. 상담으로 맞춰 드려요' }}</p>
-      <XButton as="a" :href="plan ? '#screen-21' : '#screen-46'" class="h-11 shrink-0 whitespace-nowrap px-6 font-bold">{{ plan ? `${plan.name} 시작하기` : 'Enterprise 상담 신청' }}</XButton>
+      <XButton size="lg" as="a" :href="plan ? '#screen-21' : '#screen-46'" class="shrink-0 whitespace-nowrap px-6 font-bold">{{ plan ? `${plan.name} 시작하기` : 'Enterprise 상담 신청' }}</XButton>
     </div>
     </div>
   </div>

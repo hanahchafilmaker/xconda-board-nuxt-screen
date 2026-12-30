@@ -188,19 +188,19 @@ watch(videoModel, (id, prevId) => {
             <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ spec.refNote }}</p></div>
           </div>
           <div v-if="spec.ref" class="flex shrink-0 flex-col gap-0">
-            <div class="flex h-(--x-h-31) shrink-0 items-center justify-between"><div class="flex items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">레퍼런스 입력</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ refCountText }}</p></div><XButton as="a" href="#screen-19" variant="outline" class="h-8 w-(--x-w-101) shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton></div>
+            <div class="flex h-(--x-h-31) shrink-0 items-center justify-between"><div class="flex items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-xs leading-relaxed">레퍼런스 입력</p><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ refCountText }}</p></div><XButton size="sm" as="a" href="#screen-19" variant="outline" class="w-(--x-w-101) shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton></div>
             <LibraryReferencePanel target="video" :model="videoModel" compact :accept="['image','character','background','video','audio']" :limit="spec.ref?.total || spec.ref?.image || 0" class="my-2" />
           </div>
         </div>
         <div class="flex w-(--x-w-520) shrink-0 flex-col gap-0 px-5 service-tool-panel">
           <div class="flex shrink-0 items-center pb-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">모델</p></div>
-          <div class="flex h-10 shrink-0 items-center"><SelectMenu v-model="videoModel" searchable aria-label="모델" :options="videoModels"><template #default="{ selected }"><XButton variant="outline" class="h-10 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu></div>
+          <div class="flex h-10 shrink-0 items-center"><SelectMenu v-model="videoModel" searchable aria-label="모델" :options="videoModels"><template #default="{ selected }"><XButton size="lg" variant="outline" class="w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu></div>
           <div class="flex shrink-0 items-center pt-4 pb-1.5"><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-sm) leading-relaxed">모드</p></div>
           <div class="flex shrink-0 items-center gap-1" role="radiogroup" aria-label="모드" @click="onModeClick">
-            <XButton variant="outline" class="flex h-11 w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" data-mode="reference" :class="{ 'toggle-active': mode === 'reference' }">레퍼런스 영상</XButton>
-            <XButton variant="outline" class="flex h-11 w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="edit" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
-            <XButton variant="outline" class="flex h-11 w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'extend'" v-if="modeEnabled('extend')" data-mode="extend" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
-            <XButton variant="outline" class="flex h-11 w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'firstlast'" v-if="modeEnabled('firstlast')" data-mode="firstlast" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
+            <XButton size="lg" variant="outline" class="flex w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" data-mode="reference" :class="{ 'toggle-active': mode === 'reference' }">레퍼런스 영상</XButton>
+            <XButton size="lg" variant="outline" class="flex w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="edit" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
+            <XButton size="lg" variant="outline" class="flex w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'extend'" v-if="modeEnabled('extend')" data-mode="extend" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
+            <XButton size="lg" variant="outline" class="flex w-(--x-w-91-2) shrink-0 flex-col items-center justify-center whitespace-normal px-1 text-center text-(length:--x-text-sm) leading-[15px] text-(--x-text)" role="radio" :aria-checked="mode === 'firstlast'" v-if="modeEnabled('firstlast')" data-mode="firstlast" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
           </div>
           <div class="pt-3" @click="onVidSlotClick">
           <p v-if="mode === 'reference'" class="py-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">레퍼런스 유무로 자동 판정돼요 — 없으면 텍스트만으로, 넣으면 참조해서 만들어요.</p>
@@ -223,19 +223,19 @@ watch(videoModel, (id, prevId) => {
           <div class="flex min-h-6 shrink-0 flex-wrap items-center gap-1.5"><span class="ml-auto shrink-0 leading-relaxed x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
           <div class="flex shrink-0 flex-col gap-0 pt-3">
             <div class="flex shrink-0 flex-wrap items-center gap-1.5">
-              <XButton variant="outline" class="h-8 w-20.5 shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)" v-if="spec.draft" :class="{ 'toggle-active': draftOn }" @click="toggleDraft">초안</XButton>
-              <SelectMenu v-model="quality" aria-label="품질" :options="qualities"><template #default="{ selected }"><XButton variant="outline" class="h-8 w-(--x-w-65) shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">{{ draftOn && spec.draft ? quality : selected.label + ' ▾' }}<Lock v-if="draftOn && spec.draft" :size="18" :stroke-width="2" class="size-[18px] shrink-0" /></XButton></template></SelectMenu>
-              <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-8 w-(--x-w-53) shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-model="duration" aria-label="길이" :options="durations"><template #default="{ selected }"><XButton variant="outline" class="h-8 w-13 shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">{{ duration ? selected.label + ' ▾' : '길이 ▾' }}</XButton></template></SelectMenu>
+              <XButton size="sm" variant="outline" class="w-20.5 shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)" v-if="spec.draft" :class="{ 'toggle-active': draftOn }" @click="toggleDraft">초안</XButton>
+              <SelectMenu v-model="quality" aria-label="품질" :options="qualities"><template #default="{ selected }"><XButton size="sm" variant="outline" class="w-(--x-w-65) shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">{{ draftOn && spec.draft ? quality : selected.label + ' ▾' }}<Lock v-if="draftOn && spec.draft" :size="18" :stroke-width="2" class="size-[18px] shrink-0" /></XButton></template></SelectMenu>
+              <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton size="sm" variant="outline" class="w-(--x-w-53) shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-model="duration" aria-label="길이" :options="durations"><template #default="{ selected }"><XButton size="sm" variant="outline" class="w-13 shrink-0 whitespace-nowrap px-0 text-(length:--x-text-sm) text-(--x-text)">{{ duration ? selected.label + ' ▾' : '길이 ▾' }}</XButton></template></SelectMenu>
               <SegmentControl :model-value="sound" aria-label="소리" size="sm" class="w-39 shrink-0" :options="soundOptions" @update:model-value="sound = $event" />
             </div>
             
             <div class="flex h-(--x-h-57) shrink-0 items-center gap-1.5"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">저장 위치</p><p class="min-w-0 flex-1 leading-relaxed x-aux font-semibold"><SaveTarget /></p></div>
             <div class="x-gen-bar">
-              <div class="flex h-(--x-h-57) shrink-0 flex-col justify-center gap-1"><div class="flex items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ summaryText }}</p><XButton variant="outline" class="h-(--x-h-32) shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" v-if="!duration" @click="duration = String(recommendedDuration)">{{ recommendedDuration }}초 추천</XButton></div><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ draftFinalText }}<UsdApprox v-if="finalPrice != null" :credits="finalPrice" /></p></div>
+              <div class="flex h-(--x-h-57) shrink-0 flex-col justify-center gap-1"><div class="flex items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ summaryText }}</p><XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" v-if="!duration" @click="duration = String(recommendedDuration)">{{ recommendedDuration }}초 추천</XButton></div><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux">{{ draftFinalText }}<UsdApprox v-if="finalPrice != null" :credits="finalPrice" /></p></div>
               <CostAfterLine :credits="price" />
               <DeductionLine />
-              <XButton as="a" href="#screen-14" class="mt-2 h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
+              <XButton size="lg" as="a" href="#screen-14" class="mt-2 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
             </div>
             
             <div class="flex h-8 shrink-0 items-center justify-between"><p class="min-w-0 [overflow-wrap:anywhere] leading-relaxed x-aux"><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></p><p class="min-w-0 [overflow-wrap:anywhere] text-(length:--x-text-xs) leading-relaxed"><WalletBalance /></p></div>
@@ -262,13 +262,13 @@ watch(videoModel, (id, prevId) => {
       <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate leading-relaxed x-aux">{{ spec.refNote }}</p></div>
       <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-sm leading-relaxed">레퍼런스 입력</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ refCountText }}</p></div>
       <LibraryReferencePanel v-if="spec.ref" target="video" :model="videoModel" compact :accept="['image','character','background','video','audio']" :limit="spec.ref?.total || spec.ref?.image || 0" class="my-2" />
-      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" ><span data-ref-handle aria-hidden="true" class="ref-chip-handle flex h-8 w-5 shrink-0 items-center justify-center text-(--x-text-dim)"><GripVertical :size="13" /></span><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><XButton variant="outline" data-ref-nodrag class="flex h-9 w-7 shrink-0 items-center justify-center px-0" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></XButton></div><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span></div>
+      <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" ><span data-ref-handle aria-hidden="true" class="ref-chip-handle flex h-8 w-5 shrink-0 items-center justify-center text-(--x-text-dim)"><GripVertical :size="13" /></span><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><XButton variant="outline" data-ref-nodrag class="flex w-7 shrink-0 items-center justify-center px-0" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></XButton></div><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span></div>
       <div v-if="spec.ref" class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed">넣은 순서대로 @Image1, @Image2…로 프롬프트에서 부릅니다. <span>슬롯을 끌어서 순서를 바꿀 수 있어요.</span></p></div>
     </div>
     <div class="flex w-(--x-w-520) shrink-0 flex-col gap-2 overflow-y-auto pr-1 service-tool-panel">
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">모델</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <SelectMenu v-model="videoModel" searchable aria-label="모델" :options="videoModels"><template #default="{ selected }"><XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
+        <SelectMenu v-model="videoModel" searchable aria-label="모델" :options="videoModels"><template #default="{ selected }"><XButton variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
       </div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         
@@ -278,10 +278,10 @@ watch(videoModel, (id, prevId) => {
       </div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <XMenuItem type="button" role="radio" :aria-checked="mode === 'reference'" v-if="modeEnabled('reference')" class="x-mode-chip" :class="{ 'toggle-active': mode === 'reference' }" data-mode="reference">레퍼런스 영상</XMenuItem>
-        <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="edit" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
-        <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'extend'" v-if="modeEnabled('extend')" data-mode="extend" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
-        <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'firstlast'" v-if="modeEnabled('firstlast')" data-mode="firstlast" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
-        <XButton v-if="spec.ref" as="a" href="#screen-19" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
+        <XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'edit'" v-if="modeEnabled('edit')" data-mode="edit" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
+        <XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'extend'" v-if="modeEnabled('extend')" data-mode="extend" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
+        <XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" role="radio" :aria-checked="mode === 'firstlast'" v-if="modeEnabled('firstlast')" data-mode="firstlast" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
+        <XButton size="sm" v-if="spec.ref" as="a" href="#screen-19" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
       </div>
       </div>
       <div @click="onVidSlotClick">
@@ -304,10 +304,10 @@ watch(videoModel, (id, prevId) => {
       <div class="relative"><textarea v-model="prompt" :placeholder="spec.placeholder" aria-label="프롬프트" class="h-26 w-full resize-none rounded-lg border border-(--x-border) bg-white/[0.03] px-3 pb-14 pt-2 text-sm leading-relaxed text-(--x-text) outline-none placeholder:text-(--x-text-3)" /><div class="absolute bottom-2 right-2"><MicButton @transcript="(t) => prompt = prompt.trim() ? prompt.trim() + ' ' + t : t" /></div></div>
       <div class="mt-2 flex flex-wrap items-center gap-3"><p class="min-w-0 flex-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p><span class="ml-auto shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" v-if="spec.draft" :class="{ 'toggle-active': draftOn }" @click="toggleDraft">초안</XButton>
-        <SelectMenu v-model="quality" aria-label="품질" :options="qualities"><template #default="{ selected }"><XButton variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ draftOn && spec.draft ? quality : selected.label + ' ▾' }}<Lock v-if="draftOn && spec.draft" :size="18" :stroke-width="2" class="size-[18px] shrink-0" /></XButton></template></SelectMenu>
-        <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-        <SelectMenu v-model="duration" aria-label="길이" :options="durations"><template #default="{ selected }"><XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ duration ? selected.label + ' ▾' : '길이 ▾' }}</XButton></template></SelectMenu>
+        <XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" v-if="spec.draft" :class="{ 'toggle-active': draftOn }" @click="toggleDraft">초안</XButton>
+        <SelectMenu v-model="quality" aria-label="품질" :options="qualities"><template #default="{ selected }"><XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ draftOn && spec.draft ? quality : selected.label + ' ▾' }}<Lock v-if="draftOn && spec.draft" :size="18" :stroke-width="2" class="size-[18px] shrink-0" /></XButton></template></SelectMenu>
+        <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+        <SelectMenu v-model="duration" aria-label="길이" :options="durations"><template #default="{ selected }"><XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">{{ duration ? selected.label + ' ▾' : '길이 ▾' }}</XButton></template></SelectMenu>
         <SegmentControl :model-value="sound" aria-label="소리" size="sm" class="w-39 shrink-0" :options="soundOptions" @update:model-value="sound = $event" />
         <p v-if="spec.audio !== 'toggle'" class="basis-full text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ spec.audio === 'always' ? '이 모델은 소리가 항상 함께 생성돼요' : '이 모델은 소리를 만들지 않아요' }}</p>
       </div>
@@ -322,7 +322,7 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ summaryText }}</p></div>
       <CostAfterLine :credits="price" />
       <DeductionLine />
-      <XButton as="a" href="#screen-34" class="h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
+      <XButton size="lg" as="a" href="#screen-34" class="w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold">{{ ctaText }}</XButton>
       </div>
       <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ draftFinalText }}<UsdApprox v-if="finalPrice != null" :credits="finalPrice" /></span></div>
       
@@ -346,23 +346,23 @@ watch(videoModel, (id, prevId) => {
     <div class="service-tool-refcol">
       <p class="service-tool-refcol-head">레퍼런스</p>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">레퍼런스 입력</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">0 / 30장</p></div>
-      <div class="flex flex-wrap items-center gap-1.5"><div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" ><span data-ref-handle aria-hidden="true" class="ref-chip-handle flex h-8 w-5 shrink-0 items-center justify-center text-(--x-text-dim)"><GripVertical :size="13" /></span><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><XButton variant="outline" data-ref-nodrag class="flex h-9 w-7 shrink-0 items-center justify-center px-0" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></XButton></div><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span></div>
+      <div class="flex flex-wrap items-center gap-1.5"><div v-for="(slot, i) in refSlots" :key="slot.id" v-bind="refReorder.bind(slot, i)" tabindex="0" :aria-label="`@Image${i + 1} 슬롯, 전체 ${refSlots.length}개 중 ${i + 1}번째. 방향키로 순서 바꾸기`" class="flex items-center gap-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" ><span data-ref-handle aria-hidden="true" class="ref-chip-handle flex h-8 w-5 shrink-0 items-center justify-center text-(--x-text-dim)"><GripVertical :size="13" /></span><XReferenceSlot :label="`@Image${i + 1}`" hint="이미지 넣기" /><XButton variant="outline" data-ref-nodrag class="flex w-7 shrink-0 items-center justify-center px-0" :aria-label="`@Image${i + 1} 크게 보기`" @click="lightboxIndex = i"><Maximize2 :size="12" /></XButton></div><span class="sr-only" role="status" aria-live="polite">{{ refReorder.liveMessage.value }}</span></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✕ 필요한 입력 · @Image1 — 추가하면 생성할 수 있어요</p></div>
       <p class="w-full text-(length:--x-text-xs) leading-relaxed">✕ 프롬프트가 가리키는 레퍼런스 칸이 비어 있어요 @Image1, @Image2, @Image3</p>
     </div>
     <div class="flex w-(--x-w-520) shrink-0 flex-col gap-2 overflow-y-auto pr-1 service-tool-panel">
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-sm) leading-relaxed">모델</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Seedance 2.5 · 최대 30초 · 1080p</XButton>
+        <XButton as="a" href="#screen-15" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">Seedance 2.5 · 최대 30초 · 1080p</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">480p~1080p · 4~30초 · 초안 지원</p></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">참조: 이미지 30 · 영상 10 · 오디오 10 (최대 50개)</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
         <XTextButton type="button" class="x-mode-chip" :class="{ 'toggle-active': mode === 'reference' }" @click="mode = 'reference'">레퍼런스 영상</XTextButton>
-        <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'edit'" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
-        <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'extend'" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
-        <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'firstlast'" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
-        <XButton as="a" href="#screen-19" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
+        <XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'edit'" :class="{ 'toggle-active': mode === 'edit' }">영상 편집</XButton>
+        <XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'extend'" :class="{ 'toggle-active': mode === 'extend' }">영상 연장</XButton>
+        <XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="mode = 'firstlast'" :class="{ 'toggle-active': mode === 'firstlast' }">첫·끝 프레임</XButton>
+        <XButton size="sm" as="a" href="#screen-19" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
         
       </div>
       <div @click="onVidSlotClick">
@@ -385,17 +385,17 @@ watch(videoModel, (id, prevId) => {
       <textarea readonly aria-label="프롬프트" class="h-26 w-full resize-none rounded-lg border border-(--x-border) bg-white/[0.03] px-3 pt-2 text-sm leading-relaxed text-(--x-text) outline-none">Family commercial, everyone in the right seat, 10</textarea>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">작성하는 동안 프롬프트·레퍼런스가 자동 저장됩니다 (창을 닫아도 그대로)</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">초안</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-9 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p<Lock :size="13" aria-hidden="true" class="shrink-0" /></XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">16:9 ▾</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">5초 ▾</XButton>
-        <XButton as="a" href="#screen-15" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Volume2 :size="15" aria-hidden="true" class="shrink-0" />소리 켬</XButton>
+        <XButton size="sm" as="a" href="#screen-15" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">초안</XButton>
+        <XButton size="sm" as="a" href="#screen-15" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">480p<Lock :size="13" aria-hidden="true" class="shrink-0" /></XButton>
+        <XButton size="sm" as="a" href="#screen-15" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">16:9 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-15" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">5초 ▾</XButton>
+        <XButton size="sm" as="a" href="#screen-15" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)"><Volume2 :size="15" aria-hidden="true" class="shrink-0" />소리 켬</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold">생성 전 점검</p></div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✕ 조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요</p></div>
       <div class="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1.5">
-        <XButton as="a" href="#screen-21" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">결제 수정하기</XButton>
-        <XButton as="a" href="#screen-19" variant="outline" class="h-8 shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">추가하러 가기</XButton>
+        <XButton size="sm" as="a" href="#screen-21" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">결제 수정하기</XButton>
+        <XButton size="sm" as="a" href="#screen-19" variant="outline" class="shrink-0 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)">추가하러 가기</XButton>
       </div>
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">✓ 초안 켜짐 — 마음에 들면 고화질 최종(1080p)은 결과 카드에서</p></div>
       <p class="w-full text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">생성이 꺼진 이유 · 조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요</p>
@@ -404,7 +404,7 @@ watch(videoModel, (id, prevId) => {
       <div class="flex flex-wrap items-center gap-1.5"><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">저장 위치</p><p class="shrink-0 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3) font-semibold"><SaveTarget /></p></div>
       <div class="x-gen-bar">
       <div class="flex flex-wrap items-center gap-1.5"><p class="min-w-0 truncate text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 · 5초 · 480p · 예상 차감 205 크레딧<UsdApprox :credits="205" /></p></div>
-      <XButton disabled class="h-11 w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold" title="조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요">조직 결제 보류 중</XButton>
+      <XButton size="lg" disabled class="w-full shrink-0 whitespace-nowrap text-(length:--x-text-sm) font-bold" title="조직 결제가 보류돼 생성할 수 없어요. 작업물은 그대로 볼 수 있어요">조직 결제 보류 중</XButton>
       </div>
       <div class="flex shrink-0 flex-col items-center gap-1"><span class="w-(--x-w-482) text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">1080p 최종은 결과 카드에서 따로 · 1,130 크레딧<UsdApprox :credits="1130" /></span></div>
       
@@ -427,7 +427,7 @@ watch(videoModel, (id, prevId) => {
       <!-- 크레딧 부족은 첫 화면 맨 위에서 바로 알린다 (UX F4 2026-12-20) -->
       <div v-if="state === 'credit-short'" role="alert" class="x-short-banner mt-4">
         <p class="min-w-0 flex-1 text-(length:--x-text-sm) text-(--x-text)">1080p 최종에 608 크레딧이 부족해요</p>
-        <XButton as="a" :href="device === 'ta' ? '#screen-ta-20' : '#screen-20'" class="h-9 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">크레딧 구매</XButton>
+        <XButton as="a" :href="device === 'ta' ? '#screen-ta-20' : '#screen-20'" class="shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">크레딧 구매</XButton>
       </div>
       <div class="mt-4 flex gap-5">
 <div class="flex w-(--x-w-520) shrink-0 flex-col overflow-hidden px-5 pt-5">
@@ -501,7 +501,7 @@ watch(videoModel, (id, prevId) => {
           <p class="text-(length:--x-text-xs) text-(--x-text)">초안은 계속 볼 수 있어요</p>
           <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">Seedance 2.5 · 8초 · 16:9</p>
           <div class="mt-2">
-            <XButton as="a" href="#screen-39" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap px-3 text-(length:--x-text-sm)">초안 보기</XButton>
+            <XButton size="lg" as="a" href="#screen-39" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap px-3 text-(length:--x-text-sm)">초안 보기</XButton>
           </div>
         </div>
       </div>
@@ -531,8 +531,8 @@ watch(videoModel, (id, prevId) => {
             </div>
           </div>
           <div class="mt-3 flex gap-2">
-            <XButton as="a" href="#screen-20" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap">크레딧 구매</XButton>
-            <XButton disabled variant="outline" class="h-10 whitespace-nowrap" title="608 크레딧이 부족해요. 크레딧을 채우면 만들 수 있어요">1080p 최종 만들기</XButton>
+            <XButton size="lg" as="a" href="#screen-20" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap">크레딧 구매</XButton>
+            <XButton size="lg" disabled variant="outline" class="whitespace-nowrap" title="608 크레딧이 부족해요. 크레딧을 채우면 만들 수 있어요">1080p 최종 만들기</XButton>
           </div>
         </XCard>
 </template>
@@ -548,8 +548,8 @@ watch(videoModel, (id, prevId) => {
           </div>
           <p class="mt-1 text-(length:--x-text-sm) text-(--x-text)">480p 초안 · 5초 · 16:9</p>
           <div class="mt-3 flex flex-wrap items-center gap-2">
-            <XButton as="a" :href="cfg.selfHref" variant="outline" class="h-10 whitespace-nowrap px-3 text-(length:--x-text-sm)">영상 보기</XButton>
-            <XButton as="a" :href="device === 'ta' ? '#screen-ta-35' : '#screen-35'" class="h-10 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">1080p 최종 만들기 · 1,130 크레딧</XButton>
+            <XButton size="lg" as="a" :href="cfg.selfHref" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm)">영상 보기</XButton>
+            <XButton size="lg" as="a" :href="device === 'ta' ? '#screen-ta-35' : '#screen-35'" class="whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold">1080p 최종 만들기 · 1,130 크레딧</XButton>
           </div>
           <CostAfterLine class="mt-2" :credits="1130" />
         </div>
@@ -567,8 +567,8 @@ watch(videoModel, (id, prevId) => {
           <p class="text-xs text-(--x-text)">최종 영상</p>
           <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">Seedance 2.5 · 8초 · 16:9</p>
           <div class="mt-2 flex items-center gap-2">
-            <XButton as="a" href="#screen-39" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap px-3 text-(length:--x-text-sm)">영상 보기</XButton>
-            <XButton :as="cfg.deleteAs" :href="cfg.deleteHref" variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap px-3 text-(length:--x-text-sm)" @click="onDeleteClick">삭제</XButton>
+            <XButton size="lg" as="a" href="#screen-39" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap px-3 text-(length:--x-text-sm)">영상 보기</XButton>
+            <XButton size="lg" :as="cfg.deleteAs" :href="cfg.deleteHref" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap px-3 text-(length:--x-text-sm)" @click="onDeleteClick">삭제</XButton>
           </div>
         </div>
       </div>
@@ -609,8 +609,8 @@ watch(videoModel, (id, prevId) => {
       </div>
     </div>
       <div class="mt-4 flex justify-end gap-2">
-        <XButton variant="outline" class="h-10 bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap" @click="showDelete = false">취소</XButton>
-        <XButton as="a" href="#screen-40" variant="destructive" class="h-10 whitespace-nowrap" @click="showDelete = false">영상 삭제</XButton>
+        <XButton size="lg" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] whitespace-nowrap" @click="showDelete = false">취소</XButton>
+        <XButton size="lg" as="a" href="#screen-40" variant="destructive" class="whitespace-nowrap" @click="showDelete = false">영상 삭제</XButton>
       </div>
   </XModal></template>
   </template>

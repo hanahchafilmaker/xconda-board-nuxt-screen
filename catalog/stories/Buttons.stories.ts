@@ -34,6 +34,20 @@ export const Hierarchy: Story = {
   }),
 }
 
+export const Sizes: Story = {
+  name: '높이 4단계 (xs 28 · sm 32 · md 36 · lg 40)',
+  render: () => ({
+    components: { XButton },
+    template: `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <XButton variant="secondary" size="xs">xs 28</XButton>
+        <XButton variant="secondary" size="sm">sm 32</XButton>
+        <XButton variant="secondary">md 36</XButton>
+        <XButton size="lg">lg 40</XButton>
+      </div>`,
+  }),
+}
+
 export const ShadcnButton: Story = {
   name: 'shadcn Button 변형',
   render: () => ({

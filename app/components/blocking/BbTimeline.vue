@@ -92,7 +92,7 @@ function onInput(e) {
       <div class="flex items-center gap-0.5" aria-label="재생 컨트롤">
         <XIconButton type="button" aria-label="처음으로" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="seek" data-val="0"><SkipBack :size="14" /></XIconButton>
         <XIconButton type="button" aria-label="이전 프레임" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="step" data-val="-2"><StepBack :size="14" /></XIconButton>
-        <XButton :aria-label="s.playing ? '일시정지' : '재생'" class="flex items-center justify-center" :class="device === 'mo' ? 'h-11 w-11' : 'h-7 w-9'" data-act="play"><Pause v-if="s.playing" :size="14" /><Play v-else :size="14" /></XButton>
+        <XButton :size="device === 'mo' ? 'icon-lg' : 'xs'" :aria-label="s.playing ? '일시정지' : '재생'" class="flex items-center justify-center" :class="device === 'mo' ? '' : 'w-9'" data-act="play"><Pause v-if="s.playing" :size="14" /><Play v-else :size="14" /></XButton>
         <XIconButton type="button" aria-label="다음 프레임" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="step" data-val="2"><StepForward :size="14" /></XIconButton>
         <XIconButton type="button" aria-label="끝으로" :class="[iconBtn, device === 'mo' ? 'h-11 w-11' : 'h-7 w-7']" data-act="seek" data-val="100"><SkipForward :size="14" /></XIconButton>
       </div>

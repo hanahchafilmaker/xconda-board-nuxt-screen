@@ -192,13 +192,13 @@ const onLayerKeydown = (event, layer) => {
             <XImageSheetTabs />
             <div>
               <p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">모델<XHint :text="spec.guide" side="bottom" /></p>
-              <SelectMenu v-model="imageModel" searchable aria-label="모델" :options="imageModels"><template #default="{ selected }"><XButton variant="outline" class="service-model-btn mt-1 h-9 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
+              <SelectMenu v-model="imageModel" searchable aria-label="모델" :options="imageModels"><template #default="{ selected }"><XButton variant="outline" class="service-model-btn mt-1 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate"><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
             </div>
             <div v-if="spec.refImage" class="flex items-center gap-2">
-              <XButton as="a" href="#screen-10" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="컴퓨터에서 올린 그림을 이번 생성에만 써요">이번만 쓰기</XButton>
-              <XButton as="a" href="#screen-10" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="컴퓨터에서 올린 그림을 프로젝트 에셋에도 저장해요">프로젝트에도 저장</XButton>
+              <XButton size="sm" as="a" href="#screen-10" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="컴퓨터에서 올린 그림을 이번 생성에만 써요">이번만 쓰기</XButton>
+              <XButton size="sm" as="a" href="#screen-10" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="컴퓨터에서 올린 그림을 프로젝트 에셋에도 저장해요">프로젝트에도 저장</XButton>
               <span class="flex-1" />
-              <XButton as="a" href="#screen-19" variant="ghost" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
+              <XButton size="sm" as="a" href="#screen-19" variant="ghost" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">에셋 관리 ›</XButton>
             </div>
             <div>
               <div class="x-prompt-head"><p class="flex items-center gap-1 text-(length:--x-text-xs) font-medium">프롬프트<XHint text="@를 치면 내 에셋을 불러와요. 작성하는 동안 프롬프트·레퍼런스가 자동 저장돼요." /></p></div>
@@ -206,15 +206,15 @@ const onLayerKeydown = (event, layer) => {
               <div class="x-prompt-meta"><span class="flex-1" /><span class="shrink-0 pt-0.5 tabular-nums x-aux" :class="{ 'text-red-400': promptOver }">{{ counterText }}</span></div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutions"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
-<SelectMenu v-if="backgrounds.length" v-model="background" aria-label="배경" :options="backgrounds"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">배경: {{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-model="count" aria-label="장수" :options="counts"><template #default="{ selected }"><XButton variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-model="ratio" aria-label="비율" :options="ratios"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
+<SelectMenu v-if="backgrounds.length" v-model="background" aria-label="배경" :options="backgrounds"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">배경: {{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-model="count" aria-label="장수" :options="counts"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">{{ selected.label }} ▾</XButton></template></SelectMenu>
             </div>
             <div>
               <DeductionLine />
-              <XButton as="a" href="#screen-11" class="h-11 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">{{ ctaText }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ priceText }}</span></XButton>
+              <XButton size="lg" as="a" href="#screen-11" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">{{ ctaText }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ priceText }}</span></XButton>
             </div>
             <div class="flex items-center justify-between text-(length:--x-text-xs)"><span><Bell :size="18" :stroke-width="2" class="inline-block shrink-0 align-[-3px]" /> <span>끝나면 알림</span></span><span class="text-(--x-text-3)"><WalletBalance /></span></div>
             <!-- 레이어 분해·분리는 Seedream 5.5 전용 — 다른 모델에서는 노출하지 않는다 (Cha 지시) -->
@@ -224,7 +224,7 @@ const onLayerKeydown = (event, layer) => {
                 <p class="text-(length:--x-text-sm) font-semibold">레이어 분해</p>
                 <XHint text="한 장의 이미지를 배경·오브젝트·텍스트 레이어로 나눠요. 정적 PNG/JPEG 1장, 최대 20MiB · 프롬프트는 선택(최대 2000자) · 기본 1K, 투명 배경 PNG로 받아요." />
                 <span class="flex-1" />
-                <XButton as="a" href="#screen-11" variant="outline" class="h-10 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">레이어 분해</XButton>
+                <XButton size="lg" as="a" href="#screen-11" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">레이어 분해</XButton>
               </div>
               <div class="mt-4 border-t border-(--x-border) pt-4">
                 <div class="flex items-center gap-2">
@@ -251,10 +251,10 @@ const onLayerKeydown = (event, layer) => {
                         <span aria-hidden="true" class="h-8 w-11 shrink-0 rounded-md border border-(--x-border)" :style="{ background: layer.bg }"></span>
                         <span class="min-w-0 flex-1 truncate text-(length:--x-text-sm) font-semibold" :class="layer.visible ? 'text-(--x-text)' : 'text-(--x-text-3) line-through'">{{ layer.name }}</span>
                       </XMenuItem>
-                      <XButton variant="outline" :aria-pressed="layer.visible" :aria-label="layer.visible ? `${layer.name} 레이어 숨기기` : `${layer.name} 레이어 보이기`" class="flex h-8 w-8 shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'toggle'" :data-layer-index="index"><Eye v-if="layer.visible" :size="18" :stroke-width="2" class="text-(--x-brand)" /><EyeOff v-else :size="18" :stroke-width="2" class="text-(--x-text-dim)" /></XButton>
-                      <XButton variant="outline" :disabled="index === 0" :title="index === 0 ? '이미 맨 앞 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 앞으로`" class="flex h-8 w-8 shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'up'" :data-layer-index="index"><ChevronUp :size="16" /></XButton>
-                      <XButton variant="outline" :disabled="index === layers.length - 1" :title="index === layers.length - 1 ? '이미 맨 뒤 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 뒤로`" class="flex h-8 w-8 shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'down'" :data-layer-index="index"><ChevronDown :size="16" /></XButton>
-                      <XButton variant="outline" :aria-label="`${layer.name} 레이어 다운로드`" class="flex h-8 w-8 shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'download'" :data-layer-index="index"><Download :size="16" /></XButton>
+                      <XButton size="icon-sm" variant="outline" :aria-pressed="layer.visible" :aria-label="layer.visible ? `${layer.name} 레이어 숨기기` : `${layer.name} 레이어 보이기`" class="flex shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'toggle'" :data-layer-index="index"><Eye v-if="layer.visible" :size="18" :stroke-width="2" class="text-(--x-brand)" /><EyeOff v-else :size="18" :stroke-width="2" class="text-(--x-text-dim)" /></XButton>
+                      <XButton size="icon-sm" variant="outline" :disabled="index === 0" :title="index === 0 ? '이미 맨 앞 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 앞으로`" class="flex shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'up'" :data-layer-index="index"><ChevronUp :size="16" /></XButton>
+                      <XButton size="icon-sm" variant="outline" :disabled="index === layers.length - 1" :title="index === layers.length - 1 ? '이미 맨 뒤 레이어예요' : undefined" :aria-label="`${layer.name} 레이어 뒤로`" class="flex shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'down'" :data-layer-index="index"><ChevronDown :size="16" /></XButton>
+                      <XButton size="icon-sm" variant="outline" :aria-label="`${layer.name} 레이어 다운로드`" class="flex shrink-0 items-center justify-center disabled:cursor-not-allowed px-0" :data-layer-action="'download'" :data-layer-index="index"><Download :size="16" /></XButton>
                     </li>
                   </ul>
                   <p v-if="layerStatus" role="status" class="mt-2 x-aux">{{ layerStatus }}</p>

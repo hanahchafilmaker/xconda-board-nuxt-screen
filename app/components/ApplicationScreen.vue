@@ -292,8 +292,8 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
               </li>
             </ol>
             <div class="mt-6 flex flex-col gap-2" :class="{ 'sm:flex-row': !isMo }">
-              <a :href="workspaceHref" class="flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card)">워크스페이스 보기</a>
-              <a :href="pricingHref" class="flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-semibold text-(--x-text) outline-none transition hover:bg-(--x-hover) focus-visible:ring-2 focus-visible:ring-(--x-brand)">요금제 보기</a>
+              <a :href="workspaceHref" class="flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-black outline-none transition hover:bg-(--x-brand)/90 focus-visible:ring-2 focus-visible:ring-(--x-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--x-card)">워크스페이스 보기</a>
+              <a :href="pricingHref" class="flex min-h-10 flex-1 items-center justify-center whitespace-nowrap rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-semibold text-(--x-text) outline-none transition hover:bg-(--x-hover) focus-visible:ring-2 focus-visible:ring-(--x-brand)">요금제 보기</a>
             </div>
             <XMenuItem type="button" class="mt-2 flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-(--x-radius-md) px-4 text-(length:--x-text-sm) font-medium text-(--x-text-soft) outline-none transition hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="resetForm">
               새 신청 작성하기
@@ -551,10 +551,10 @@ const errorClass = 'mt-1.5 flex items-start gap-1 text-(length:--x-text-xs) font
 
             <!-- F12: 신청 버튼은 폼 아래쪽에 고정 — 첫 화면에서도 대표 행동이 보이게 (버튼은 하나) -->
             <div class="app-submit-bar">
-            <XButton
+            <XButton size="lg"
               type="submit" :disabled="submitting" :aria-busy="submitting"
-              class="flex min-h-11 w-full items-center justify-center gap-2 px-4 text-(length:--x-text-sm)"
-            >
+              class="flex w-full items-center justify-center gap-2 px-4 text-(length:--x-text-sm)"
+>
               <LoaderCircle v-if="submitting" :size="18" class="animate-spin" aria-hidden="true" />
               <Check v-else :size="18" aria-hidden="true" />
               <span>{{ submitting ? '신청 중이에요' : '이용 신청하기' }}</span>

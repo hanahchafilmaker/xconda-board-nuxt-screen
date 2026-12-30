@@ -59,7 +59,7 @@ function confirmPick() {
           <p class="service-tool-refcol-head">레퍼런스</p>
           <p class="text-(length:--x-text-xs)">사진 넣기</p>
           <div class="flex h-49.5 items-center justify-center rounded-md border border-dashed border-(--x-border) bg-(--x-white)/3">
-            <XButton as="a" href="#screen-07" variant="outline" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">사진 넣기</XButton>
+            <XButton size="sm" as="a" href="#screen-07" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">사진 넣기</XButton>
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div v-for="slot in [{ id: 'outfit', label: '의상' }, { id: 'prop', label: '소품' }]" :key="slot.id">
@@ -71,7 +71,7 @@ function confirmPick() {
                 </XMenuItem>
                 <XIconButton type="button" :aria-label="`${slot.label} 빼기`" title="빼기" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-black)/60 text-(--x-white)" @click="picks[slot.id] = null"><X :size="13" /></XIconButton>
               </div>
-              <XButton v-else variant="outline" class="mt-2 h-8 gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="프로젝트 에셋에서 골라요" :data-pick="slot.id" @click="openPicker(slot.id)"><Plus :size="14" />프로젝트에서</XButton>
+              <XButton size="sm" v-else variant="outline" class="mt-2 gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="프로젝트 에셋에서 골라요" :data-pick="slot.id" @click="openPicker(slot.id)"><Plus :size="14" />프로젝트에서</XButton>
             </div>
           </div>
         </div>
@@ -81,7 +81,7 @@ function confirmPick() {
           <div class="pt-4"><label for="pc-07-name" class="block text-(length:--x-text-xs)">이름</label><XInput id="pc-07-name" v-model="sheetName" placeholder="예) 유나 — 해변 운전자" class="mt-2 h-10 border-(--x-border) bg-(--x-white)/3 text-(--x-text)" /></div>
           <div class="flex items-center gap-3 pt-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)"><SaveTarget /></p></div>
           <div class="pt-2">
-            <XButton type="button" class="h-10 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="makeSheet">캐릭터 시트 만들기<span class="text-(length:--x-text-xs) font-normal text-black/70">크레딧 확인 중</span></XButton>
+            <XButton size="lg" type="button" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="makeSheet">캐릭터 시트 만들기<span class="text-(length:--x-text-xs) font-normal text-black/70">크레딧 확인 중</span></XButton>
           </div>
         </CardContent>
       </XCard>
@@ -94,8 +94,8 @@ function confirmPick() {
           <CardContent class="px-3 pt-2 pb-3">
             <p class="truncate text-(length:--x-text-sm) font-medium" :title="`${sh.name} · 개인 라이브러리에 저장됨`">{{ sh.name }}</p>
             <div v-if="!sh.busy" class="mt-2 flex flex-col gap-1.5">
-              <XButton as="a" href="#screen-41" variant="outline" class="h-8 w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 플렉스보드 참조로 써요">플렉스보드에 쓰기</XButton>
-              <XButton as="a" href="#screen-13" variant="outline" class="h-8 w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 영상 생성 참조 @Image1로 보내요" data-send-video>영상 생성으로 보내기</XButton>
+              <XButton size="sm" as="a" href="#screen-41" variant="outline" class="w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 플렉스보드 참조로 써요">플렉스보드에 쓰기</XButton>
+              <XButton size="sm" as="a" href="#screen-13" variant="outline" class="w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 영상 생성 참조 @Image1로 보내요" data-send-video>영상 생성으로 보내기</XButton>
             </div>
           </CardContent>
         </XCard>
@@ -114,8 +114,8 @@ function confirmPick() {
           </XMenuItem>
         </div>
         <div class="mt-4 flex justify-end gap-2">
-          <XButton variant="outline" class="h-9 px-4" @click="pickerFor = null">취소</XButton>
-          <XButton class="h-9 px-4 font-bold" :disabled="draft === null" data-pick-confirm @click="confirmPick">가져오기</XButton>
+          <XButton variant="outline" class="px-4" @click="pickerFor = null">취소</XButton>
+          <XButton class="px-4 font-bold" :disabled="draft === null" data-pick-confirm @click="confirmPick">가져오기</XButton>
         </div>
       </XModal>
     </main>

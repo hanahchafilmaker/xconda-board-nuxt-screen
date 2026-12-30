@@ -29,8 +29,8 @@ const title = computed(() => `파일 ${props.rejected.length}개가 스펙에 �
     </ul>
     <p id="asset-spec-note" class="m-0 mt-3 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">{{ note }}</p>
     <div class="mt-4 flex gap-2">
-      <XButton v-if="keepLabel" variant="outline" class="flex h-11 flex-1 items-center justify-center text-(length:--x-text-sm)" data-own-action @click="emit('keep')">{{ keepLabel }}</XButton>
-      <XButton class="flex h-11 flex-1 items-center justify-center text-(length:--x-text-sm)" data-own-action @click="emit('ok')">{{ okLabel }}</XButton>
+      <XButton size="lg" v-if="keepLabel" variant="outline" class="flex flex-1 items-center justify-center text-(length:--x-text-sm)" data-own-action @click="emit('keep')">{{ keepLabel }}</XButton>
+      <XButton size="lg" class="flex flex-1 items-center justify-center text-(length:--x-text-sm)" data-own-action @click="emit('ok')">{{ okLabel }}</XButton>
     </div>
   </XModal>
 </template>

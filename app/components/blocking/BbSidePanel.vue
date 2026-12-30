@@ -179,7 +179,7 @@ function onChange(e) {
     </section>
     <!-- ④에서 ⑤ 내보내기 서랍으로 -->
     <div class="p-3">
-      <XButton class="w-full text-(length:--x-text-sm)" :class="device === 'mo' ? 'h-11' : 'h-9'" data-act="next-export">다음 →</XButton>
+      <XButton :size="device === 'mo' ? 'lg' : 'md'" class="w-full text-(length:--x-text-sm)"  data-act="next-export">다음 →</XButton>
     </div>
   </div>
 </template>

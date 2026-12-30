@@ -94,9 +94,9 @@ function onSearchKeydown(e: KeyboardEvent) {
   <DropdownMenuRoot v-model:open="open">
     <DropdownMenuTrigger as-child :aria-label="triggerAriaLabel">
       <slot :selected="selected">
-        <XButton variant="outline"
-          class="flex h-10 items-center justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm)"
-        >
+        <XButton size="lg" variant="outline"
+          class="flex items-center justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm)"
+>
           <span>{{ selected?.label }}</span>
           <ChevronDown :size="14" class="text-(--x-text-2)" />
         </XButton>
