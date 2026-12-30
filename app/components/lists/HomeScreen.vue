@@ -68,7 +68,7 @@ const pcDirectCards = [
       <div class="x-page-head">
         <div class="flex items-center gap-4">
           <h1 class="x-h1">무엇을 만들까요?</h1>
-          <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-32.5 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+          <XButton size="sm" as="a" href="#screen-24" variant="outline" class="w-32.5 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
         </div>
         <p class="x-subtitle">스튜디오 도구는 모두 프로젝트의 같은 인물·배경을 씁니다.</p>
       </div>
@@ -77,7 +77,7 @@ const pcDirectCards = [
 
       <BlocksScreenSection title="라이브러리 · 최근 에셋" head-class="x-section-head mt-12">
         <template #action>
-          <XButton as="a" href="#screen-18" variant="outline" class="h-9 whitespace-nowrap px-4 text-(length:--x-text-sm) font-medium text-(--x-text)">모두 보기 →</XButton>
+          <XButton as="a" href="#screen-18" variant="outline" class="whitespace-nowrap px-4 text-(length:--x-text-sm) font-medium text-(--x-text)">모두 보기 →</XButton>
         </template>
       </BlocksScreenSection>
       <BlocksAssetCardGrid :items="pcRecentAssets" grid-class="mt-5 grid grid-cols-5 gap-4" card-class="gap-0 py-0 h-full w-full border-(--x-border) bg-(--x-card) text-(--x-text)" content-class="flex h-full flex-col p-3" actions-class="mt-auto flex flex-row flex-wrap items-center gap-2 pt-3" />
@@ -87,7 +87,7 @@ const pcDirectCards = [
 
       <BlocksScreenSection title="더 많은 도구" description="이미지·영상·오디오 도구 19개" head-class="x-section-head mt-12">
         <template #action>
-          <XButton as="a" href="#screen-12" variant="outline" class="h-8 w-30 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기 →</XButton>
+          <XButton size="sm" as="a" href="#screen-12" variant="outline" class="w-30 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">전체 도구 보기 →</XButton>
         </template>
       </BlocksScreenSection>
       <BlocksToolCardGrid :items="pcMoreTools" grid-class="mt-5 flex flex-wrap gap-5 pb-4" card-class="gap-0 py-0 w-52.5 shrink-0 border-(--x-border) bg-(--x-card) text-(--x-text)" />

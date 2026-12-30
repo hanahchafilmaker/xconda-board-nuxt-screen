@@ -145,10 +145,10 @@ function confirmPhone() {
               @input="error = ''" />
           </template>
           <p v-if="error" role="alert" class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-error-soft)">{{ error }}</p>
-          <XButton
+          <XButton size="lg"
             type="submit"
-            class="mt-4 h-11 w-full text-(length:--x-text-sm)"
-          >
+            class="mt-4 w-full text-(length:--x-text-sm)"
+>
             {{ emailSent ? '이메일 인증 확인' : '인증번호 보내기' }}
           </XButton>
         </form>
@@ -184,10 +184,10 @@ function confirmPhone() {
               @input="error = ''" />
           </template>
           <p v-if="error" role="alert" class="mb-0 mt-2 text-(length:--x-text-xs) text-(--x-error-soft)">{{ error }}</p>
-          <XButton
+          <XButton size="lg"
             type="submit"
-            class="mt-4 h-11 w-full text-(length:--x-text-sm)"
-          >
+            class="mt-4 w-full text-(length:--x-text-sm)"
+>
             {{ phoneSent ? '휴대폰 인증 확인' : '인증번호 보내기' }}
           </XButton>
         </form>
@@ -199,10 +199,10 @@ function confirmPhone() {
         <CircleCheck :size="40" class="mx-auto text-(--x-brand)" aria-hidden="true" />
         <p class="mb-0 mt-3 text-(length:--x-text-base) font-bold">인증이 완료됐어요</p>
         <p class="mb-0 mt-1.5 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">무료 도구 하루 1회 제한이 풀렸어요. 이제 제한 없이 쓸 수 있어요.</p>
-        <XButton
-          class="mt-5 h-11 w-full text-(length:--x-text-sm)"
+        <XButton size="lg"
+          class="mt-5 w-full text-(length:--x-text-sm)"
           @click="emit('close')"
-        >
+>
           닫기
         </XButton>
       </div>

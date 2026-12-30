@@ -296,6 +296,21 @@ for (const file of walk(join(root, 'app'), ['.vue'])) {
   for (const m of text.matchAll(FIELD_RE)) errors.push(`${relPath}:${lineOf(text, m.index)} 글 입력칸을 직접 만들지 말고 <XInput>·<XTextarea>·<XSelect>를 쓸 것 (예외면 scripts/check.mjs FIELD_EXCEPTIONS에 이유와 함께 추가)`)
 }
 
+// ── 6-6. 버튼 높이는 size로만 (2026-12-30) ──────────────────────────────
+// XButton 높이 = size: xs 28 · sm 32 · md 36(기본) · lg 40, 아이콘만 = icon-xs·icon-sm·icon·icon-lg.
+// class에 한 줄 버튼 높이(h-6~h-14, h-[34px] 등)를 직접 쓰면 실패한다. 카드형 큰 버튼(h-16 이상)은 대상이 아니다.
+const BTN_TAG = /<XButton\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/g
+const BTN_HEIGHT = /(?<![\w-])(?:min-h|max-h|h|size)-(?:(?:[6-9]|1[0-4])(?:\.5)?(?![\w.])|\[[1-5]?\d(?:\.\d+)?px\]|\(--x-h-[1-5]?\d\))/
+for (const file of walk(join(root, 'app'), ['.vue'])) {
+  const text = readFileSync(file, 'utf8')
+  for (const m of text.matchAll(BTN_TAG)) {
+    for (const c of m[1].matchAll(/(?<![\w-])class="([^"]*)"/g)) {
+      const hit = c[1].match(BTN_HEIGHT)
+      if (hit) errors.push(`${relative(root, file).split(sep).join('/')}:${lineOf(text, m.index)} XButton 높이를 class(${hit[0]})로 정하지 말고 size="xs|sm|md|lg"(아이콘만이면 icon-*)를 쓸 것`)
+    }
+  }
+}
+
 // ── 7. UI 라이브러리 하나 (2026-12-21) ─────────────────────────────────
 // 화면은 common/X* 공통 부품(바탕: shadcn-vue·Reka)만 쓴다. Nuxt UI·PrimeVue 등
 // 다른 UI 라이브러리를 다시 들이지 않는다.

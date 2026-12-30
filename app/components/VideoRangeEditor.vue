@@ -306,9 +306,9 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
         <span class="ml-auto flex items-center gap-2">
           <XButton variant="outline"
             v-if="!isFull"
-            class="flex h-9 items-center gap-1 px-3 text-(length:--x-text-xs)"
+            class="flex items-center gap-1 px-3 text-(length:--x-text-xs)"
             @click="selectFull"
-          >
+>
             <ChevronsLeftRight :size="14" />전체 선택
           </XButton>
           <XChip as="button" type="button" :selected="loopRange"
@@ -461,10 +461,10 @@ defineExpose({ setMode: (m) => { if (m !== 'extend') return; mode.value = m; sub
           rows="2" class="w-full resize-none"
           placeholder="예: 불씨가 커지면서 남자가 고개를 들어 카메라를 봐요" />
 
-        <XButton
-          class="mt-3 flex min-h-11 w-full items-center justify-center px-3 text-(length:--x-text-sm)"
+        <XButton size="lg"
+          class="mt-3 flex w-full items-center justify-center px-3 text-(length:--x-text-sm)"
           @click="submitted = true"
-        >
+>
 선택 구간 늘리기 시작
         </XButton>
         <p class="mb-0 mt-2 text-center text-(length:--x-text-xs) leading-5 text-(--x-text-3)">크레딧은 시작 전에 확인해요.</p>

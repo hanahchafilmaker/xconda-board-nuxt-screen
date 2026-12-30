@@ -460,11 +460,11 @@ watch([tab, scope, currentProject, view], () => {
         <template v-for="(part, i) in foldSummary" :key="i"><span v-if="i" aria-hidden="true">·</span><span class="truncate">{{ part }}</span></template>
       </p>
       <div class="ml-auto flex shrink-0 items-center gap-2">
-        <XButton variant="outline" data-asset-upload aria-label="에셋 올리기" title="에셋 올리기" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm) max-sm:w-11 max-sm:justify-center max-sm:px-0 md:max-lg:w-11 md:max-lg:justify-center md:max-lg:px-0" @click="fileInput?.click()">
+        <XButton size="lg" variant="outline" data-asset-upload aria-label="에셋 올리기" title="에셋 올리기" class="flex items-center gap-2 px-4 text-(length:--x-text-sm) max-sm:w-11 max-sm:justify-center max-sm:px-0 md:max-lg:w-11 md:max-lg:justify-center md:max-lg:px-0" @click="fileInput?.click()">
           <Upload :size="16" /><span class="max-sm:hidden md:max-lg:hidden">에셋 올리기</span>
         </XButton>
         <input ref="fileInput" type="file" accept="image/*,video/*,audio/*" multiple class="hidden" aria-label="에셋 올리기" @change="onUpload">
-        <XButton variant="outline" :aria-expanded="foldOpen" aria-controls="library-fold" :aria-label="foldOpen ? '위쪽 메뉴 접기' : '위쪽 메뉴 펼치기'" :title="foldOpen ? '위쪽 메뉴 접기' : '위쪽 메뉴 펼치기'" class="flex h-11 w-11 items-center justify-center px-0" data-own-action @click="toggleFold">
+        <XButton size="icon-lg" variant="outline" :aria-expanded="foldOpen" aria-controls="library-fold" :aria-label="foldOpen ? '위쪽 메뉴 접기' : '위쪽 메뉴 펼치기'" :title="foldOpen ? '위쪽 메뉴 접기' : '위쪽 메뉴 펼치기'" class="flex items-center justify-center px-0" data-own-action @click="toggleFold">
           <ChevronUp v-if="foldOpen" :size="18" /><ChevronDown v-else :size="18" />
         </XButton>
       </div>
@@ -484,7 +484,7 @@ watch([tab, scope, currentProject, view], () => {
     <div class="flex flex-wrap items-center gap-2">
       <SelectMenu v-model="projectValue" :options="projectOptions" aria-label="프로젝트 선택" searchable>
         <template #default="{ selected }">
-          <XButton variant="outline" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm) max-sm:min-w-0 max-sm:flex-1 sm:min-w-55">
+          <XButton size="lg" variant="outline" class="flex items-center gap-2 px-3 text-(length:--x-text-sm) max-sm:min-w-0 max-sm:flex-1 sm:min-w-55">
             <FolderOpen :size="16" class="shrink-0 text-(--x-brand)" />
             <span class="min-w-0 flex-1 truncate text-left">{{ selected?.label }}</span>
             <XChip class="shrink-0 px-1.5 py-px text-(length:--x-text-xs) font-semibold text-(--x-text-2)">{{ selected?.badge }}</XChip>
@@ -492,10 +492,10 @@ watch([tab, scope, currentProject, view], () => {
           </XButton>
         </template>
       </SelectMenu>
-      <XButton v-if="isProjectAdmin" variant="outline" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm)" data-own-action @click="createOpen = true"><FolderPlus :size="16" />새 프로젝트</XButton>
+      <XButton size="lg" v-if="isProjectAdmin" variant="outline" class="flex items-center gap-2 px-4 text-(length:--x-text-sm)" data-own-action @click="createOpen = true"><FolderPlus :size="16" />새 프로젝트</XButton>
       <div v-if="isProjectAdmin" class="relative">
-        <XButton variant="outline" aria-label="프로젝트 메뉴" aria-haspopup="menu" :aria-expanded="projMenuOpen" :disabled="!canManageProject"
-          class="flex h-11 w-11 items-center justify-center disabled:opacity-40"
+        <XButton size="icon-lg" variant="outline" aria-label="프로젝트 메뉴" aria-haspopup="menu" :aria-expanded="projMenuOpen" :disabled="!canManageProject"
+          class="flex items-center justify-center disabled:opacity-40"
           @click="projMenuOpen = !projMenuOpen"><MoreHorizontal :size="18" /></XButton>
         <div v-if="projMenuOpen" class="x-popover absolute left-0 top-12 z-30 w-55 max-sm:left-auto max-sm:right-0 rounded-xl border border-(--x-border) bg-(--x-elevated) p-1.5 shadow-2xl" role="menu" aria-label="프로젝트 메뉴">
           <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openCopy"><CopyPlus :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 복사</XMenuItem>
@@ -505,10 +505,10 @@ watch([tab, scope, currentProject, view], () => {
       <!-- 좁은 화면에서는 줄을 늘리지 않고 옆으로 민다 (종류 필터와 같은 방식) -->
       <div class="flex min-w-0 items-center gap-2 max-lg:overflow-x-auto max-sm:basis-full sm:max-lg:flex-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <span class="flex h-11 shrink-0 items-center rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-xs) font-bold text-(--x-text-2)">{{ projectKind }} 프로젝트</span>
-        <a v-if="projectKind === '블로킹보드'" :href="href(42)" class="flex h-11 shrink-0 items-center gap-2 rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) no-underline hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><FolderOpen :size="15" />블로킹보드에서 열기</a>
-        <XButton variant="outline" :disabled="!canManageProject" title="영상을 컷 카드로 이어 붙이고 AI에게 맡겨요" class="flex h-11 shrink-0 items-center gap-2 px-4 text-(length:--x-text-sm) disabled:opacity-40" data-own-action @click="cardEditOpen = true"><Scissors :size="15" />컷 편집</XButton>
-        <XButton variant="outline" :disabled="!canManageProject || !projectVideos.length" :title="projectVideos.length ? undefined : '이 프로젝트에는 영상이 없어요'" class="flex h-11 shrink-0 items-center gap-2 px-4 text-(length:--x-text-sm) disabled:opacity-40" data-own-action @click="downloadOpen = true"><Download :size="15" />영상 전체 다운로드</XButton>
-        <a :href="href(45)" class="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-(length:--x-text-sm) font-semibold text-(--x-text) no-underline transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Building2 :size="16" class="text-(--x-brand)" />워크스페이스</a>
+        <a v-if="projectKind === '블로킹보드'" :href="href(42)" class="flex h-10 shrink-0 items-center gap-2 rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) no-underline hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><FolderOpen :size="15" />블로킹보드에서 열기</a>
+        <XButton size="lg" variant="outline" :disabled="!canManageProject" title="영상을 컷 카드로 이어 붙이고 AI에게 맡겨요" class="flex shrink-0 items-center gap-2 px-4 text-(length:--x-text-sm) disabled:opacity-40" data-own-action @click="cardEditOpen = true"><Scissors :size="15" />컷 편집</XButton>
+        <XButton size="lg" variant="outline" :disabled="!canManageProject || !projectVideos.length" :title="projectVideos.length ? undefined : '이 프로젝트에는 영상이 없어요'" class="flex shrink-0 items-center gap-2 px-4 text-(length:--x-text-sm) disabled:opacity-40" data-own-action @click="downloadOpen = true"><Download :size="15" />영상 전체 다운로드</XButton>
+        <a :href="href(45)" class="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-(length:--x-text-sm) font-semibold text-(--x-text) no-underline transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Building2 :size="16" class="text-(--x-brand)" />워크스페이스</a>
       </div>
       <p v-if="!isProjectAdmin" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><Info :size="13" />프로젝트 만들기와 이름 변경은 조직 관리자(소유자)만 할 수 있어요</p>
       <p v-if="scope === 'all'" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-2)">
@@ -591,14 +591,14 @@ watch([tab, scope, currentProject, view], () => {
           <p class="mt-1.5 flex flex-wrap items-center gap-2"><span v-if="linkedHere(item)" class="text-(length:--x-text-xs) text-(--x-text-3)">원본 프로젝트</span><span v-if="linkedHere(item)" class="rounded-md bg-(--x-brand)/15 px-1.5 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-brand)">{{ item.project }}</span></p>
           <p v-if="item.expired" class="mt-1.5 text-(length:--x-text-xs) text-(--x-error)">다운로드 링크가 만료됐어요</p>
           <div class="mt-2.5 flex flex-wrap gap-2">
-            <XButton variant="outline" class="flex h-11 min-w-35 flex-1 items-center justify-center gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm)" @click="openSend(item)">
+            <XButton size="lg" variant="outline" class="flex min-w-35 flex-1 items-center justify-center gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm)" @click="openSend(item)">
               레퍼런스로 쓰기<ChevronDown :size="14" />
             </XButton>
-            <XButton variant="outline" v-if="tab === 'history'" aria-label="에셋으로 저장" title="에셋으로 저장" class="flex h-11 w-11 shrink-0 items-center justify-center" @click="saveToAssets(item)"><Plus :size="17" /></XButton>
-            <a :href="item.thumb" :download="item.name" aria-label="다운로드" title="다운로드" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="16" /></a>
+            <XButton size="icon-lg" variant="outline" v-if="tab === 'history'" aria-label="에셋으로 저장" title="에셋으로 저장" class="flex shrink-0 items-center justify-center" @click="saveToAssets(item)"><Plus :size="17" /></XButton>
+            <a :href="item.thumb" :download="item.name" aria-label="다운로드" title="다운로드" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="16" /></a>
           </div>
-          <XButton variant="outline" v-if="canImport(item)"
-            class="mt-1.5 flex h-11 w-full items-center justify-center gap-2 px-3 text-(length:--x-text-sm)"
+          <XButton size="lg" variant="outline" v-if="canImport(item)"
+            class="mt-1.5 flex w-full items-center justify-center gap-2 px-3 text-(length:--x-text-sm)"
             @click="importItems([item])"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
         </div>
       </article>
@@ -624,9 +624,9 @@ watch([tab, scope, currentProject, view], () => {
           <p class="mt-0.5 truncate text-(length:--x-text-xs) text-(--x-text-3)"><span>{{ item.project }}</span> › <span>{{ item.type }}</span> · <span>{{ item.meta }}</span> · <span>{{ item.origin }}</span><span v-if="linkedHere(item)"> · </span><span v-if="linkedHere(item)">원본 프로젝트</span></p>
         </div>
         <span class="hidden shrink-0 rounded-md bg-white/[0.06] px-1.5 py-0.5 text-(length:--x-text-xs) font-semibold text-(--x-text-soft) sm:block">{{ item.type }}</span>
-        <XButton variant="outline" v-if="canImport(item)" class="flex h-11 shrink-0 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="importItems([item])"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
-        <XButton variant="outline" aria-label="상세 보기" title="상세 보기" class="flex h-11 w-11 shrink-0 items-center justify-center" @click="detail = item"><Info :size="16" /></XButton>
-        <XButton variant="outline" class="flex h-11 shrink-0 items-center gap-1 px-3 text-(length:--x-text-sm)" @click="openSend(item)">레퍼런스로 쓰기<ChevronDown :size="14" /></XButton>
+        <XButton size="lg" variant="outline" v-if="canImport(item)" class="flex shrink-0 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="importItems([item])"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
+        <XButton size="icon-lg" variant="outline" aria-label="상세 보기" title="상세 보기" class="flex shrink-0 items-center justify-center" @click="detail = item"><Info :size="16" /></XButton>
+        <XButton size="lg" variant="outline" class="flex shrink-0 items-center gap-1 px-3 text-(length:--x-text-sm)" @click="openSend(item)">레퍼런스로 쓰기<ChevronDown :size="14" /></XButton>
         </template>
       </li>
     </ul>
@@ -638,21 +638,21 @@ watch([tab, scope, currentProject, view], () => {
         <p class="mt-4 text-(length:--x-text-sm) font-bold text-(--x-text)">이 프로젝트에 에셋이 없어요</p>
         <p class="mt-1 max-w-95 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">다른 프로젝트 에셋을 가져오거나 새로 올려서 이 프로젝트에 쌓아보세요.</p>
         <div class="mt-5 flex flex-wrap justify-center gap-2">
-          <XButton class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm)" @click="scope = 'all'"><CopyPlus :size="16" />전체에서 가져오기</XButton>
-          <XButton variant="outline" class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm)" @click="fileInput?.click()"><Upload :size="16" />에셋 올리기</XButton>
+          <XButton size="lg" class="flex items-center gap-2 px-4 text-(length:--x-text-sm)" @click="scope = 'all'"><CopyPlus :size="16" />전체에서 가져오기</XButton>
+          <XButton size="lg" variant="outline" class="flex items-center gap-2 px-4 text-(length:--x-text-sm)" @click="fileInput?.click()"><Upload :size="16" />에셋 올리기</XButton>
         </div>
       </template>
       <template v-else-if="scopedItems.length">
         <p class="mt-4 text-(length:--x-text-sm) font-bold text-(--x-text)">검색 결과가 없어요</p>
         <p class="mt-1 text-(length:--x-text-sm) text-(--x-text-3)">검색어나 필터를 바꿔보세요.</p>
-        <XButton variant="outline" class="mt-5 flex h-11 items-center px-4 text-(length:--x-text-sm)" @click="resetFilters">필터 초기화</XButton>
+        <XButton size="lg" variant="outline" class="mt-5 flex items-center px-4 text-(length:--x-text-sm)" @click="resetFilters">필터 초기화</XButton>
       </template>
       <template v-else>
         <p class="mt-4 text-(length:--x-text-sm) font-bold text-(--x-text)">{{ tab === 'assets' ? '아직 에셋이 없어요' : '아직 만든 결과가 없어요' }}</p>
         <p class="mt-1 max-w-90 text-(length:--x-text-sm) leading-relaxed text-(--x-text-3)">인물·배경·소품을 올려두면 모든 도구에서 레퍼런스로 바로 쓸 수 있어요.</p>
         <div class="mt-5 flex flex-wrap justify-center gap-2">
-          <XButton class="flex h-11 items-center gap-2 px-4 text-(length:--x-text-sm)" @click="fileInput?.click()"><Upload :size="16" />에셋 올리기</XButton>
-          <a :href="href(toolScreens.create)" class="flex h-11 items-center rounded-xl border border-(--x-border) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이미지 만들기</a>
+          <XButton size="lg" class="flex items-center gap-2 px-4 text-(length:--x-text-sm)" @click="fileInput?.click()"><Upload :size="16" />에셋 올리기</XButton>
+          <a :href="href(toolScreens.create)" class="flex h-10 items-center rounded-xl border border-(--x-border) bg-(--x-elevated) px-4 text-(length:--x-text-sm) font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)">이미지 만들기</a>
         </div>
       </template>
     </div>
@@ -670,11 +670,11 @@ watch([tab, scope, currentProject, view], () => {
       <span class="px-2 text-(length:--x-text-sm) font-bold text-(--x-text)"><span>{{ selected.size }}</span><span>개 선택됨</span></span>
       <XTextButton type="button" class="flex h-11 items-center rounded-xl px-3 text-(length:--x-text-sm) font-bold text-(--x-text-soft) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="selectAllVisible">보이는 것 모두 선택</XTextButton>
       <span class="flex-1" />
-      <XButton variant="outline" v-if="importableSelected.length" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="importItems(importableSelected)"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
-      <XButton class="flex h-11 items-center gap-1 px-4 text-(length:--x-text-sm)" @click="openSend()">레퍼런스로 쓰기<ChevronDown :size="15" /></XButton>
-      <a v-if="selectedItems[0]" :href="selectedItems[0].thumb" :download="selectedItems[0].name" class="flex h-11 items-center gap-2 rounded-xl border border-(--x-border) px-3.5 text-(length:--x-text-sm) font-semibold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="15" />다운로드</a>
-      <XButton v-if="selectedLinked.length" variant="outline" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="unlinkItems(selectedLinked)"><FolderMinus :size="15" />이 프로젝트에서 빼기</XButton>
-      <XButton v-if="selectedOriginals.length" variant="outline" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm) text-(--x-error-soft)" @click="askDelete(selectedOriginals)"><Trash2 :size="15" />삭제</XButton>
+      <XButton size="lg" variant="outline" v-if="importableSelected.length" class="flex items-center gap-2 px-3 text-(length:--x-text-sm)" @click="importItems(importableSelected)"><CopyPlus :size="15" />이 프로젝트로 가져오기</XButton>
+      <XButton size="lg" class="flex items-center gap-1 px-4 text-(length:--x-text-sm)" @click="openSend()">레퍼런스로 쓰기<ChevronDown :size="15" /></XButton>
+      <a v-if="selectedItems[0]" :href="selectedItems[0].thumb" :download="selectedItems[0].name" class="flex h-10 items-center gap-2 rounded-xl border border-(--x-border) px-3.5 text-(length:--x-text-sm) font-semibold text-(--x-text) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="15" />다운로드</a>
+      <XButton size="lg" v-if="selectedLinked.length" variant="outline" class="flex items-center gap-2 px-3 text-(length:--x-text-sm)" @click="unlinkItems(selectedLinked)"><FolderMinus :size="15" />이 프로젝트에서 빼기</XButton>
+      <XButton size="lg" v-if="selectedOriginals.length" variant="outline" class="flex items-center gap-2 px-3 text-(length:--x-text-sm) text-(--x-error-soft)" @click="askDelete(selectedOriginals)"><Trash2 :size="15" />삭제</XButton>
       <XIconButton type="button" aria-label="선택 해제" class="flex h-11 w-11 items-center justify-center rounded-xl text-(--x-text-2) transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="clearSelection"><X :size="17" /></XIconButton>
     </div>
   </div>
@@ -703,8 +703,8 @@ watch([tab, scope, currentProject, view], () => {
   <XModal sheet v-if="deleteAsk" class="z-40" title="연결된 프로젝트가 있어요" @close="deleteAsk = null">
       <p class="text-(length:--x-text-sm) text-(--x-text-2)">삭제하면 연결된 프로젝트에서도 보이지 않아요.</p>
       <div class="mt-4 flex gap-2">
-        <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center text-(length:--x-text-sm)" @click="deleteAsk = null">취소</XButton>
-        <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center gap-2 text-(length:--x-text-sm) text-(--x-error-soft)" data-own-action @click="confirmDelete"><Trash2 :size="15" />삭제</XButton>
+        <XButton size="lg" variant="outline" class="flex flex-1 items-center justify-center text-(length:--x-text-sm)" @click="deleteAsk = null">취소</XButton>
+        <XButton size="lg" variant="outline" class="flex flex-1 items-center justify-center gap-2 text-(length:--x-text-sm) text-(--x-error-soft)" data-own-action @click="confirmDelete"><Trash2 :size="15" />삭제</XButton>
       </div>
   </XModal>
 
@@ -724,8 +724,8 @@ watch([tab, scope, currentProject, view], () => {
         <input v-model="copySwitch" type="checkbox" class="h-5 w-5 accent-(--x-brand)">복사 후 새 프로젝트로 전환
       </label>
       <div class="mt-4 flex gap-2">
-        <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center text-(length:--x-text-sm)" @click="copyOpen = false">취소</XButton>
-        <XButton class="flex h-11 flex-1 items-center justify-center gap-2 text-(length:--x-text-sm)" @click="doCopyProject"><CopyPlus :size="16" />복사하기</XButton>
+        <XButton size="lg" variant="outline" class="flex flex-1 items-center justify-center text-(length:--x-text-sm)" @click="copyOpen = false">취소</XButton>
+        <XButton size="lg" class="flex flex-1 items-center justify-center gap-2 text-(length:--x-text-sm)" @click="doCopyProject"><CopyPlus :size="16" />복사하기</XButton>
       </div>
   </XModal>
 
@@ -734,8 +734,8 @@ watch([tab, scope, currentProject, view], () => {
       <label class="block text-(length:--x-text-xs) font-bold text-(--x-text-2)">새 프로젝트 이름</label>
       <XInput v-model="renameName" aria-label="새 프로젝트 이름" class="mt-1.5 w-full" @keydown.enter="doRenameProject" />
       <div class="mt-4 flex gap-2">
-        <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center text-(length:--x-text-sm)" @click="renameOpen = false">취소</XButton>
-        <XButton class="flex h-11 flex-1 items-center justify-center text-(length:--x-text-sm)" @click="doRenameProject">이름 변경</XButton>
+        <XButton size="lg" variant="outline" class="flex flex-1 items-center justify-center text-(length:--x-text-sm)" @click="renameOpen = false">취소</XButton>
+        <XButton size="lg" class="flex flex-1 items-center justify-center text-(length:--x-text-sm)" @click="doRenameProject">이름 변경</XButton>
       </div>
   </XModal>
 
@@ -750,8 +750,8 @@ watch([tab, scope, currentProject, view], () => {
         </div>
       </div>
       <div class="mt-4 flex gap-2">
-        <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center text-(length:--x-text-sm)" @click="downloadOpen = false">취소</XButton>
-        <XButton class="flex h-11 flex-1 items-center justify-center gap-2 text-(length:--x-text-sm)" data-own-action @click="doDownloadAll"><Download :size="15" />ZIP으로 받기</XButton>
+        <XButton size="lg" variant="outline" class="flex flex-1 items-center justify-center text-(length:--x-text-sm)" @click="downloadOpen = false">취소</XButton>
+        <XButton size="lg" class="flex flex-1 items-center justify-center gap-2 text-(length:--x-text-sm)" data-own-action @click="doDownloadAll"><Download :size="15" />ZIP으로 받기</XButton>
       </div>
   </XModal>
 
@@ -771,7 +771,7 @@ watch([tab, scope, currentProject, view], () => {
 
         <div class="mt-4 flex items-center gap-2">
           <p class="flex-1 text-(length:--x-text-xs) font-bold text-(--x-text-2)">사용한 프롬프트</p>
-          <XButton variant="outline" v-if="detail.prompt" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm)" @click="copyPrompt(detail)"><Copy :size="14" />프롬프트 복사</XButton>
+          <XButton size="lg" variant="outline" v-if="detail.prompt" class="flex items-center gap-2 px-3 text-(length:--x-text-sm)" @click="copyPrompt(detail)"><Copy :size="14" />프롬프트 복사</XButton>
         </div>
         <p v-if="detail.prompt" class="mt-1.5 rounded-xl border border-(--x-border) bg-(--x-panel) p-3.5 text-(length:--x-text-sm) leading-relaxed text-(--x-text)">{{ detail.prompt }}</p>
         <p v-else class="mt-1.5 rounded-xl border border-dashed border-(--x-border) p-3.5 text-(length:--x-text-sm) text-(--x-text-3)">직접 올린 파일이라 프롬프트가 없어요</p>
@@ -794,13 +794,13 @@ watch([tab, scope, currentProject, view], () => {
         <div v-if="detail.kind === 'video'" class="mt-5 rounded-xl border border-(--x-border) bg-(--x-panel) p-3">
           <p class="text-(length:--x-text-xs) font-bold text-(--x-text)">1080p 최종 생성</p>
           <p class="mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">초안 결과는 1080p 최종으로 올릴 수 있어요. 전환 기한 D-11 · 기한이 지나면 최종 생성 버튼이 사라지고 초안만 남아요.</p>
-          <a :href="href(14)" class="mt-2.5 flex h-11 items-center justify-center rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="detail = null">1080p 최종 생성</a>
+          <a :href="href(14)" class="mt-2.5 flex h-10 items-center justify-center rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="detail = null">1080p 최종 생성</a>
         </div>
 
         <div class="mt-5 flex flex-wrap gap-2">
-          <a v-if="toolScreenByOrigin[detail.origin]" :href="href(toolScreenByOrigin[detail.origin])" class="flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="detail = null"><RefreshCw :size="15" />같은 설정으로 다시 만들기</a>
-          <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap px-4 text-(length:--x-text-sm)" @click="detail = null; openSend(detail)">레퍼런스로 쓰기<ChevronDown :size="15" /></XButton>
-          <a :href="detail.thumb" :download="detail.name" aria-label="다운로드" title="다운로드" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="16" /></a>
+          <a v-if="toolScreenByOrigin[detail.origin]" :href="href(toolScreenByOrigin[detail.origin])" class="flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) transition hover:bg-(--x-brand)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="detail = null"><RefreshCw :size="15" />같은 설정으로 다시 만들기</a>
+          <XButton size="lg" variant="outline" class="flex flex-1 items-center justify-center gap-1 whitespace-nowrap px-4 text-(length:--x-text-sm)" @click="detail = null; openSend(detail)">레퍼런스로 쓰기<ChevronDown :size="15" /></XButton>
+          <a :href="detail.thumb" :download="detail.name" aria-label="다운로드" title="다운로드" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-(--x-border) bg-(--x-elevated) text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Download :size="16" /></a>
         </div>
       </div>
   </XModal>

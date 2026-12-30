@@ -65,7 +65,7 @@ const pcHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
           <div class="flex items-center gap-3">
             <p class="text-(length:--x-text-sm) font-medium">Division 0</p>
             <div class="flex-1" />
-            <XButton variant="outline" class="h-10 w-(--x-w-111) justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcPlayingCut = pcHeroCut"><span class="text-(length:--x-text-xl) leading-none"><Play :size="22" /></span>예시 보기</XButton>
+            <XButton size="lg" variant="outline" class="w-(--x-w-111) justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcPlayingCut = pcHeroCut"><span class="text-(length:--x-text-xl) leading-none"><Play :size="22" /></span>예시 보기</XButton>
           </div>
           <p class="mt-0 text-(length:--x-text-xs) text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
           <p class="mt-3 text-(length:--x-text-xs) font-medium">이 컷의 설명</p>
@@ -80,8 +80,8 @@ const pcHeroCut = { title: 'Division 0', sub: '오컬트 스릴러 · 공식 공
     <p class="text-(length:--x-text-xs) text-(--x-text-3)">가입하면 고른 화면으로 바로 돌아가요.</p>
     <p class="mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">신규 회원은 이메일이나 휴대폰 인증을 마치면 500 크레딧을 자동으로 받아요. 기존 회원은 제외돼요.</p>
     <div class="signup-actions mt-4 flex gap-2">
-      <XButton as="a" href="#screen-13" class="h-10 flex-1 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">가입하고 계속</XButton>
-      <XButton variant="outline" class="h-10 flex-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcShowSignup = false">이미 계정이 있어요</XButton>
+      <XButton size="lg" as="a" href="#screen-13" class="flex-1 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold">가입하고 계속</XButton>
+      <XButton size="lg" variant="outline" class="flex-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="pcShowSignup = false">이미 계정이 있어요</XButton>
     </div>
     <p class="mt-2 text-center text-(length:--x-text-xs) text-(--x-text-3)">이용약관 · 개인정보 처리방침</p>
   </XModal>

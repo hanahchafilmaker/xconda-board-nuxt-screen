@@ -472,6 +472,8 @@
   --x-space-48: 48px; --x-space-56: 56px; --x-space-64: 64px;
   --x-space-96: 96px; --x-space-112: 112px;
   --x-control-height: 32px; --x-input-height: 36px; --x-touch-min: 44px;
+  /* 버튼 높이 4단계 (2026-12-30): xs 도구 막대·표 안 / sm 카드 안 / md 기본 / lg 화면의 주요 행동 */
+  --x-btn-xs: 28px; --x-btn-sm: 32px; --x-btn-md: 36px; --x-btn-lg: 40px;
   /* 플로팅 AI 버튼(최대 120px)과 이름표가 마지막 내용을 가리지 않게 비워 두는 하단 여백. 간격 리듬이 아닌 배치용 값. */
   --x-fab-clearance: 190px; --x-fab-clearance-mo: 260px;
   --x-icon-size: 18px; --x-icon-stroke: 2;
@@ -780,7 +782,7 @@ img[alt="Xconda"] {
    레이어 밖에 두어 화면마다 붙은 text-*·px-*·font-* 유틸리티보다 우선한다.
    정사각 아이콘 버튼(size-8~11, w-8~11)과 둥근 칩은 크기를 화면이 정하므로 제외. */
 :is(.x-btn-primary, .x-btn--primary, .service-op-cta, .guide-cta, .x-start-next, .ws-primary-btn, .mcp-copy-btn.primary, .dl-btn, .btn-yellow, .driver-popover.xconda-tour-popover .driver-popover-next-btn, :is(a, button)[class~="bg-(--x-brand)"], :is(a, button)[class~="bg-primary"]):not(:is([class~="size-8"], [class~="size-9"], [class~="size-10"], [class~="size-11"], [class~="w-8"], [class~="w-9"], [class~="w-10"], [class~="w-11"], .rounded-full)) {
-  min-height: var(--x-touch-min);
+  min-height: var(--btn-h, var(--x-btn-lg));
   height: auto;
   padding-inline: var(--x-space-16);
   border-radius: var(--x-radius-md);
@@ -802,7 +804,27 @@ img[alt="Xconda"] {
    변형 4종: primary(노랑) · secondary(elevated+테두리) · ghost(투명) · danger.
    shadcn outline(bg-input/30)은 secondary와 같은 면으로 맞춘다.
    글자: 13px(sm) 한 가지, 굵기 500(기본)·700(강조) 두 가지.
-   높이: 한 줄 버튼 44(service-shell.css 높이 단일화 규칙). */
+   높이: 28·32·36·40 네 단계 (2026-12-30, 아래 --btn-h). */
+/* 버튼 높이 단계. XButton은 size로, XIconButton·XTextButton은 h-7~h-11 클래스로 고른다.
+   실제 높이는 service-shell.css의 버튼 높이 규칙이 --btn-h를 읽어 정한다.
+   칩은 36. 메뉴 줄·탭·이미지 클릭 영역은 --btn-h가 없어 44px 그대로고, 머리글도 44px이다. */
+/* :is()로 묶지 않는다: button.x-chip-common이 우선순위를 올려 아래 단계가 모두 무시된다. */
+.x-btn, .x-press--icon, .x-press--text, .x-chip-common { --btn-h: var(--x-btn-md); }
+.x-mode-chip { --btn-h: var(--x-btn-sm); }
+:is(.x-btn--xs, .x-btn--icon-xs), :is(.x-press--icon, .x-press--text):is([class~="h-6"], [class~="h-7"]) { --btn-h: var(--x-btn-xs); }
+:is(.x-btn--sm, .x-btn--icon-sm), :is(.x-press--icon, .x-press--text)[class~="h-8"] { --btn-h: var(--x-btn-sm); }
+:is(.x-btn--lg, .x-btn--icon-lg), :is(.x-press--icon, .x-press--text):is([class~="h-10"], [class~="h-11"], [class~="h-12"], [class~="min-h-11"]) { --btn-h: var(--x-btn-lg); }
+.service-common-header :is(.x-btn, .x-press--icon, .x-press--text) { --btn-h: var(--x-touch-min); }
+/* 터치 화면: 보이는 높이는 그대로 두고 누르는 자리만 위아래로 44px까지 넓힌다. */
+@media (pointer: coarse) {
+  @layer components {
+    :is(.x-btn, .x-press--icon, .x-press--text, button.x-chip-common) { position: relative; isolation: isolate; }
+  }
+  :is(.x-btn, .x-press--icon, .x-press--text, button.x-chip-common):not(.service-model-btn)::after {
+    content: ''; z-index: -1; position: absolute; left: 0; right: 0; top: 50%;
+    height: max(100%, var(--x-touch-min)); transform: translateY(-50%);
+  }
+}
 /* components 레이어: 화면이 붙인 선택 상태 색(text-(--x-brand) 등) 유틸리티가 이긴다. */
 @layer components {
   .x-btn--outline { background: var(--x-elevated); border: 1px solid var(--x-border-strong); color: var(--x-text); box-shadow: none; }

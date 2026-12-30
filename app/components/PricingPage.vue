@@ -85,7 +85,7 @@ const href = computed(() => {
         <h2 class="x-h2">워크스페이스</h2>
         <p class="x-subtitle max-w-215">조직 구독·Enterprise 전용이에요.</p>
       </div>
-      <XButton as="a" variant="outline" :href="href.apply" title="신청 후 심사해 안내해요" class="h-11 shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold" data-apply>이용 신청</XButton>
+      <XButton size="lg" as="a" variant="outline" :href="href.apply" title="신청 후 심사해 안내해요" class="shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold" data-apply>이용 신청</XButton>
     </div>
     <PricingOrgCompare />
     <XFaq class="mt-10" />
@@ -102,8 +102,8 @@ const href = computed(() => {
         <p class="m-0 mt-5 border-t border-(--x-border) pt-4 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)"><span v-if="payMode === 'org'">실제 청구 금액: ₩{{ fmt(payAmount) }} · 부가세 포함 매월 자동결제돼요. 크레딧은 매월 지급되고 지급일부터 1년 동안 쓸 수 있어요. 다음 결제일: {{ renewDate }} 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요. 조직에 할당한 크레딧은 사용한 것으로 봐요.</span><span v-else>실제 청구 금액: ₩{{ fmt(payAmount) }} · 부가세 포함 매월 자동결제돼요. 다음 결제일: {{ renewDate }} 쓰지 않은 구독 크레딧은 다음 결제일에 사라지고 이월되지 않아요. 환불 조건: 결제 후 7일 이내, 미사용 크레딧은 전액 환불돼요. 수수료는 없어요.</span></p>
         <p v-if="payMode === 'personal'" class="m-0 mt-3 text-(length:--x-text-sm) text-(--x-brand)">요금제를 바꾸면 지금 남은 구독 크레딧 <XCreditBadge variant="amount" />개는 사라져요</p>
         <div class="mt-6 flex justify-end gap-2">
-          <XButton variant="outline" class="h-11 px-5" @click="showPay = false">취소</XButton>
-          <XButton as="a" :href="href.afterPay" class="h-11 px-6 font-bold">결제하기</XButton>
+          <XButton size="lg" variant="outline" class="px-5" @click="showPay = false">취소</XButton>
+          <XButton size="lg" as="a" :href="href.afterPay" class="px-6 font-bold">결제하기</XButton>
         </div>
     </XModal>
 
@@ -122,8 +122,8 @@ const href = computed(() => {
           <p class="m-0 mt-1 text-(length:--x-text-xs) text-(--x-text-3)">카드사에서 등록을 승인하지 않았어요. 카드 정보와 한도를 확인한 뒤 다시 등록해 주세요. 등록만으로는 청구되지 않아요.</p>
         </div>
         <div class="mt-6 flex justify-end gap-2">
-          <XButton variant="outline" class="h-11 px-5" @click="showFail = false">요금제 보기</XButton>
-          <XButton class="h-11 px-6 font-bold" @click="showFail = false; showPay = true">결제 다시 시도</XButton>
+          <XButton size="lg" variant="outline" class="px-5" @click="showFail = false">요금제 보기</XButton>
+          <XButton size="lg" class="px-6 font-bold" @click="showFail = false; showPay = true">결제 다시 시도</XButton>
         </div>
     </XModal>
   </div>

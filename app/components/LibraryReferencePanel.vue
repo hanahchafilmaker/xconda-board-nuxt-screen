@@ -197,13 +197,13 @@ const reorder = useReferenceReorder({
       </div>
     </div>
     <div v-if="!external && (slots.length || undoStack.length)" class="mb-2 flex items-center gap-2">
-      <XButton variant="outline" class="h-8 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) disabled:opacity-40" :disabled="!undoStack.length" @click="undoSlots">되돌리기</XButton>
-      <XButton variant="outline" class="ml-auto h-8 shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) disabled:opacity-40" :disabled="!slots.length" @click="clearSlots">참조 모두 빼기</XButton>
+      <XButton size="sm" variant="outline" class="shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) disabled:opacity-40" :disabled="!undoStack.length" @click="undoSlots">되돌리기</XButton>
+      <XButton size="sm" variant="outline" class="ml-auto shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm) disabled:opacity-40" :disabled="!slots.length" @click="clearSlots">참조 모두 빼기</XButton>
     </div>
     <p v-if="!external && slots.length" class="mb-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">프롬프트에서 <span class="font-semibold text-(--x-text)">{{ slotOrderText }}</span>로 불러요{{ slots.length > 1 ? ' · 끌어서 순서 바꾸기' : '' }}</p>
     <span class="sr-only" role="status" aria-live="polite">{{ reorder.liveMessage.value }}</span>
     <p v-if="overLimit" class="mb-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)">모델 한도를 넘어요. 넘은 레퍼런스는 비활성으로 남아요</p>
-    <p v-if="specBad.length" class="mb-2 flex flex-wrap items-center gap-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)"><span>레퍼런스 {{ specBad.length }}개가 이 모델의 스펙에 맞지 않아요</span><XButton variant="outline" class="h-8 px-3 text-(length:--x-text-xs)" @click="specAlert = { mode: 'slots', rejected: specBad }">이유 보기</XButton></p>
+    <p v-if="specBad.length" class="mb-2 flex flex-wrap items-center gap-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)"><span>레퍼런스 {{ specBad.length }}개가 이 모델의 스펙에 맞지 않아요</span><XButton size="sm" variant="outline" class="px-3 text-(length:--x-text-xs)" @click="specAlert = { mode: 'slots', rejected: specBad }">이유 보기</XButton></p>
     <div v-if="emptySlots && !external && !slots.length" class="mb-2 grid grid-cols-3 gap-2">
       <XReferenceSlot label="@Image1" hint="이미지 넣기" @click="openPicker" />
       <XReferenceSlot label="@Image2" hint="이미지 넣기" @click="openPicker" />
@@ -219,11 +219,11 @@ const reorder = useReferenceReorder({
       >
         <FolderOpen :size="16" />라이브러리에서 가져오기
       </XMenuItem>
-      <XButton variant="outline"
-        class="mt-2 flex h-11 items-center gap-2 whitespace-nowrap px-4 text-(length:--x-text-sm)"
+      <XButton size="lg" variant="outline"
+        class="mt-2 flex items-center gap-2 whitespace-nowrap px-4 text-(length:--x-text-sm)"
         :class="compact ? 'w-full justify-center' : ''"
         @click="pasteFromClipboard"
-      >붙여넣기</XButton>
+>붙여넣기</XButton>
     </div>
 
     <!-- 가져오기 피커: 라이브러리와 같은 검색·종류 필터·그리드 -->
@@ -269,8 +269,8 @@ const reorder = useReferenceReorder({
         <div class="flex items-center gap-2 border-t border-(--x-chip) p-3">
           <span class="px-1 text-(length:--x-text-sm) font-bold text-(--x-text)"><span>{{ picked.size }}</span><span>개 선택됨</span></span>
           <span class="flex-1" />
-          <XButton variant="outline" class="flex h-11 items-center px-4 text-(length:--x-text-sm)" @click="pickerOpen = false">취소</XButton>
-          <XButton :disabled="!picked.size" class="flex h-11 items-center px-4 text-(length:--x-text-sm)" @click="confirmPick">{{ confirmText }}</XButton>
+          <XButton size="lg" variant="outline" class="flex items-center px-4 text-(length:--x-text-sm)" @click="pickerOpen = false">취소</XButton>
+          <XButton size="lg" :disabled="!picked.size" class="flex items-center px-4 text-(length:--x-text-sm)" @click="confirmPick">{{ confirmText }}</XButton>
         </div>
     </XModal>
     <AssetSpecDialog

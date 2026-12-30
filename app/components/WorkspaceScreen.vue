@@ -421,7 +421,7 @@ watch(previewRole, (value) => {
             <CircleCheck v-else :size="16" class="shrink-0 text-(--x-brand)" aria-hidden="true" />
             <span class="min-w-0 flex-1">{{ notice }}</span>
             <XTextButton v-if="lastCancelledInvite" type="button" class="ws-text-btn" @click="undoCancelInvite">되돌리기</XTextButton>
-            <XButton variant="outline" size="icon" class="ws-icon-btn !h-11 !w-11" aria-label="알림 닫기" @click="notice = ''; lastCancelledInvite = null">
+            <XButton variant="outline" size="icon" class="ws-icon-btn" aria-label="알림 닫기" @click="notice = ''; lastCancelledInvite = null">
               <X :size="15" />
             </XButton>
           </div>
@@ -519,7 +519,7 @@ watch(previewRole, (value) => {
                 </h2>
                 <SelectMenu v-model="memberFilter" aria-label="역할로 거르기" :options="memberFilterOptions">
                   <template #default="{ selected }">
-                    <XButton variant="outline" class="flex h-11 items-center gap-2 px-3 text-(length:--x-text-sm)">
+                    <XButton size="lg" variant="outline" class="flex items-center gap-2 px-3 text-(length:--x-text-sm)">
                       {{ selected?.label }}<ChevronDown :size="14" class="text-(--x-text-2)" aria-hidden="true" />
                     </XButton>
                   </template>
@@ -793,7 +793,7 @@ watch(previewRole, (value) => {
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <a
                     :href="hrefs.projects"
-                    class="flex min-h-11 items-center gap-2 rounded-lg px-1 text-(length:--x-text-sm) font-bold text-(--x-text) no-underline hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+                    class="flex min-h-10 items-center gap-2 rounded-lg px-1 text-(length:--x-text-sm) font-bold text-(--x-text) no-underline hover:text-(--x-brand) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
                     :aria-label="`${project.name} 프로젝트 열기`"
                   >
                     <Folder :size="16" class="text-(--x-text-2)" aria-hidden="true" />{{ project.name }}
@@ -841,7 +841,7 @@ watch(previewRole, (value) => {
                 :disabled="!isAdmin || overBudget || !budgetDirty"
                 :title="!isAdmin ? '일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.' : overBudget ? '배정 합계가 조직 잔액을 넘어서 저장할 수 없어요. 어느 프로젝트든 줄여주세요.' : !budgetDirty ? '저장할 변경이 없어요. 예산을 바꾸면 저장할 수 있어요.' : undefined"
                 @click="saveBudget"
-              >
+>
                 <Check :size="15" aria-hidden="true" />예산 저장
               </XButton>
               <XButton variant="outline" class="ws-outline-btn" :disabled="!isAdmin || !budgetDirty" :title="!isAdmin ? '일반 멤버는 프로젝트 예산을 바꿀 수 없어요. 소유자에게 요청하세요.' : !budgetDirty ? '되돌릴 변경이 없어요.' : undefined" @click="resetBudget">되돌리기</XButton>
@@ -1206,7 +1206,7 @@ watch(previewRole, (value) => {
 .ws-chip { min-height: 44px; padding: 0 14px; }
 .ws-primary-btn,
 .ws-outline-btn,
-.ws-danger-btn { gap: 6px; min-height: 44px; padding: 0 16px; font-size: var(--x-text-sm); text-decoration: none; }
+.ws-danger-btn { gap: 6px; min-height: var(--btn-h, var(--x-btn-lg)); padding: 0 16px; font-size: var(--x-text-sm); text-decoration: none; }
 .ws-upgrade-link {
   display: inline-flex; align-items: center; gap: 2px; min-height: 24px;
   font-weight: 700; color: var(--x-brand); text-decoration: none;
@@ -1214,7 +1214,7 @@ watch(previewRole, (value) => {
 .ws-upgrade-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ws-upgrade-link:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; border-radius: 4px; }
 .ws-text-btn {
-  min-height: 44px;
+  min-height: var(--btn-h, var(--x-btn-lg));
   padding: 0 10px;
   border: 0;
   background: transparent;
@@ -1225,7 +1225,7 @@ watch(previewRole, (value) => {
   cursor: pointer;
   border-radius: var(--x-radius-md);
 }
-.ws-icon-btn { width: 44px; height: 44px; flex-shrink: 0; text-decoration: none; }
+.ws-icon-btn { width: var(--btn-h, var(--x-btn-lg)); height: var(--btn-h, var(--x-btn-lg)); flex-shrink: 0; text-decoration: none; }
 .ws-bottom-link {
   display: flex;
   flex: 1;

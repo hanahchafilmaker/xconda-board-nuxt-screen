@@ -56,7 +56,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
         ? [buttonClass, modelValue === option.value ? activeClass : '']
         : (modelValue === option.value ? activeClass : inactiveClass))"
       @click="option.href ? undefined : emit('update:modelValue', option.value)"
-    >{{ option.label }}</XButton>
+>{{ option.label }}</XButton>
   </div>
 </template>
 

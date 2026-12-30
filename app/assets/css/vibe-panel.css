@@ -26,8 +26,8 @@
 .vibe-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--x-success); display: inline-block; }
 .vibe-head-btns { display: flex; gap:6px; flex-shrink: 0; }
 /* 모양은 XButton(outline)이 정한다. 여기는 크기만 (통일 2026-12-22) */
-.vibe-mini { min-height: 44px; padding:4px 12px; font-size: var(--x-text-xs); }
-.vibe-mini-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding:0; }
+.vibe-mini { min-height: var(--btn-h, var(--x-btn-sm)); padding:4px 12px; font-size: var(--x-text-xs); }
+.vibe-mini-icon { display: inline-flex; align-items: center; justify-content: center; width: var(--btn-h, var(--x-btn-sm)); padding:0; }
 .vibe-modebar { display: flex; align-items: center; gap:10px; padding:10px 16px; border-bottom: 1px solid var(--x-border); }
 .vibe-mode { display: inline-flex; flex-shrink: 0; background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-pill); padding:2px; }
 .vibe-mode button { min-height: 44px; min-width: 64px; border: 0; border-radius: var(--x-radius-pill); background: transparent; color: var(--x-text-3); font-size: var(--x-text-sm); font-weight: 600; cursor: pointer; padding:0 16px; }
@@ -122,7 +122,7 @@
 .vibe-note { font-size: var(--x-text-xs); color: var(--x-text-3); margin:10px 0 0; line-height: 1.55; }
 .vibe-actions { display: flex; gap:8px; margin-top:12px; }
 /* 모양(주·보조·위험)은 XButton variant가 정한다. 여기는 배치·크기만 (통일 2026-12-22) */
-.vibe-btn { flex: 1; min-height: 44px; height: auto; padding:8px 10px; font-size: var(--x-text-sm); white-space: normal; }
+.vibe-btn { flex: 1; min-height: var(--btn-h, var(--x-btn-lg)); height: auto; padding:8px 10px; font-size: var(--x-text-sm); white-space: normal; }
 .vibe-sim-link { display: block; margin:10px auto 0; min-height: 44px; background: none; border: 0; color: var(--x-text-dim); font-size: var(--x-text-xs); text-decoration: underline; cursor: pointer; padding:4px 8px; }
 .vibe-failed { border-color: var(--x-error-bg); }
 .vibe-refund { display: flex; align-items: center; gap:6px; font-size: var(--x-text-sm); font-weight: 700; color: var(--x-success); margin:0; }
@@ -136,7 +136,7 @@
 .vibe-input-row { display: flex; gap:8px; align-items: center; }
 .vibe-input { flex: 1; height: var(--x-touch-min); background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); color: var(--x-text); padding:0 12px; font-size: var(--x-text-sm); min-width: 0; }
 .vibe-input::placeholder { color: var(--x-text-dim); }
-.vibe-send { width: 44px; height: 44px; flex-shrink: 0; border-radius: var(--x-radius-md); border: none; background: var(--x-brand); color: var(--x-on-brand); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.vibe-send { width: var(--x-btn-lg); height: var(--x-btn-lg); flex-shrink: 0; border-radius: var(--x-radius-md); border: none; background: var(--x-brand); color: var(--x-on-brand); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .vibe-send:disabled { background: var(--x-border); color: var(--x-text-dim); cursor: default; }
 .vibe-hint { font-size: var(--x-text-xs); color: var(--x-text-3); margin:8px 0 0; }
 .vibe-hint-toggle { border: 0; background: transparent; color: var(--x-brand); font-size: var(--x-text-xs); font-weight: 700; cursor: pointer; padding:2px 4px; }
@@ -146,7 +146,7 @@
 /* 레퍼런스 첨부 */
 .vibe-attach-row { display: flex; align-items: center; gap:6px; flex-wrap: wrap; margin-bottom:8px; }
 .vibe-attach-label { font-size: var(--x-text-xs); font-weight: 700; color: var(--x-text-3); margin-right:2px; }
-.vibe-attach-btn { min-height: 44px; display: inline-flex; align-items: center; gap:6px; background: rgba(253,203,29,0.08); border: 1px solid rgba(253,203,29,0.45); color: var(--x-brand); border-radius: var(--x-radius-md); padding:6px 12px; font-size: var(--x-text-xs); font-weight: 700; cursor: pointer; }
+.vibe-attach-btn { min-height: var(--x-btn-lg); display: inline-flex; align-items: center; gap:6px; background: rgba(253,203,29,0.08); border: 1px solid rgba(253,203,29,0.45); color: var(--x-brand); border-radius: var(--x-radius-md); padding:6px 12px; font-size: var(--x-text-xs); font-weight: 700; cursor: pointer; }
 .vibe-attach-btn:hover { background: rgba(253,203,29,0.16); }
 .vibe-file-input { display: none; }
 .vibe-ref-empty { font-size: var(--x-text-xs); color: var(--x-text-dim); margin:0 0 8px; line-height: 1.5; }
@@ -233,7 +233,7 @@
 .vibe-followup-chip:hover { border-color: var(--x-brand); color: var(--x-brand); }
 .vibe-promptbar { display: flex; align-items: center; gap:6px; margin-bottom:8px; flex-wrap: wrap; }
 /* 모양은 XChip이 정한다. 여기는 크기만 (통일 2026-12-22) */
-.vibe-prompt-btn { min-height: 44px; padding:6px 12px; }
+.vibe-prompt-btn { min-height: var(--btn-h, var(--x-btn-lg)); padding:6px 12px; }
 .vibe-model-picker { margin-left:auto; display: inline-flex; align-items: center; gap:6px; font-size: var(--x-text-xs); font-weight: 700; color: var(--x-text-3); }
 .vibe-model-picker .x-select { min-width: 120px; } /* 모양은 공통 선택칸(XSelect size="sm") */
 .vibe-command-menu { display: flex; flex-direction: column; gap:4px; background: var(--x-elevated); border: 1px solid var(--x-border); border-radius: var(--x-radius-md); padding:6px; margin-bottom:8px; }
@@ -303,7 +303,7 @@
 .vibe-conv-main { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
 .vibe-conv-main strong { font-size:var(--x-text-sm); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .vibe-conv-main small { font-size:var(--x-text-xs); color:var(--x-text-3); }
-.vibe-conv-detach { flex-shrink:0; min-height:44px; display:inline-flex; align-items:center; padding:0 10px; border-radius:var(--x-radius-md); border:1px solid var(--x-border); font-size:var(--x-text-xs); font-weight:700; color:var(--x-brand); }
+.vibe-conv-detach { flex-shrink:0; min-height:var(--btn-h, var(--x-btn-lg)); display:inline-flex; align-items:center; padding:0 10px; border-radius:var(--x-radius-md); border:1px solid var(--x-border); font-size:var(--x-text-xs); font-weight:700; color:var(--x-brand); }
 .vibe-float-win { position:fixed; width:340px; max-width:calc(100vw - 16px); height:420px; max-height:calc(100vh - 24px); display:flex; flex-direction:column; background:var(--x-panel); border:1px solid var(--x-border-strong); border-radius:var(--x-radius-lg); box-shadow:0 20px 56px rgba(0,0,0,.6); overflow:hidden; }
 .vibe-float-head { display:flex; align-items:center; gap:8px; min-height:44px; padding:6px 8px 6px 14px; border-bottom:1px solid var(--x-border); cursor:grab; touch-action:none; user-select:none; }
 .vibe-float-head strong { flex:1; min-width:0; font-size:var(--x-text-sm); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -312,7 +312,7 @@
 .vibe-float-empty { font-size:var(--x-text-xs); color:var(--x-text-3); margin:0; }
 .vibe-float-form { display:flex; gap:6px; padding:10px; border-top:1px solid var(--x-border); }
 .vibe-float-form input { flex:1; min-width:0; height:var(--x-touch-min); padding:0 12px; border:1px solid var(--x-border); border-radius:var(--x-radius-md); background:var(--x-elevated); color:var(--x-text); font-size:var(--x-text-sm); }
-.vibe-float-form button { min-height:44px; padding:0 14px; border:0; border-radius:var(--x-radius-md); background:var(--x-brand); color:var(--x-on-brand); font-size:var(--x-text-sm); font-weight:800; cursor:pointer; }
+.vibe-float-form button { min-height:var(--x-btn-lg); padding:0 14px; border:0; border-radius:var(--x-radius-md); background:var(--x-brand); color:var(--x-on-brand); font-size:var(--x-text-sm); font-weight:800; cursor:pointer; }
 @media (max-width:480px) { .vibe-float-win { width:calc(100vw - 16px); height:56vh; } }
 
 /* 모바일 플로팅 대화창 없음 (Cha 확정 2026-12-19): 패널 안에서만 대화 */

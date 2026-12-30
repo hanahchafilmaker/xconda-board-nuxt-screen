@@ -18,12 +18,16 @@ export const buttonVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-8 px-3 py-1.5 has-[>svg]:px-3',
-        sm: 'h-7 rounded-sm gap-2 px-3 has-[>svg]:px-3',
-        lg: 'h-9 rounded-md px-4 has-[>svg]:px-4',
-        icon: 'size-8',
+        // 높이 4단계 (tailwind.css의 --x-btn-*): xs 28 · sm 32 · md 36 · lg 40
+        default: 'h-9 px-3 py-1 has-[>svg]:px-3',
+        xs: 'h-7 px-3 py-0.5 has-[>svg]:px-3',
+        sm: 'h-8 px-3 py-1 has-[>svg]:px-3',
+        md: 'h-9 px-3 py-1 has-[>svg]:px-3',
+        lg: 'h-10 px-3 py-1 has-[>svg]:px-3',
+        'icon-xs': 'size-7',
         'icon-sm': 'size-8',
-        'icon-lg': 'size-9',
+        icon: 'size-9',
+        'icon-lg': 'size-10',
       },
     },
     defaultVariants: {

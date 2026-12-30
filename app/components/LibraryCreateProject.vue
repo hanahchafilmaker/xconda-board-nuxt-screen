@@ -23,8 +23,8 @@ function submit() {
     <XInput v-model="name" aria-label="프로젝트 이름" class="mt-1.5 w-full" @keydown.enter="submit" />
     <p v-if="account === 'org'" class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">프로젝트 예산은 워크스페이스에서 배정해요.</p>
     <div class="mt-4 flex gap-2">
-      <XButton variant="outline" class="flex h-11 flex-1 items-center justify-center text-(length:--x-text-sm)" @click="emit('close')">취소</XButton>
-      <XButton class="flex h-11 flex-1 items-center justify-center gap-2 text-(length:--x-text-sm)" :disabled="!trimmed" data-own-action @click="submit"><FolderPlus :size="16" />프로젝트 만들기</XButton>
+      <XButton size="lg" variant="outline" class="flex flex-1 items-center justify-center text-(length:--x-text-sm)" @click="emit('close')">취소</XButton>
+      <XButton size="lg" class="flex flex-1 items-center justify-center gap-2 text-(length:--x-text-sm)" :disabled="!trimmed" data-own-action @click="submit"><FolderPlus :size="16" />프로젝트 만들기</XButton>
     </div>
   </XModal>
 </template>

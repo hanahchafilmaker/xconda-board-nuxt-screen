@@ -66,9 +66,9 @@ const allActions = computed(() => [...props.actions, defaultAction.value])
         :data-act="a.act"
         :data-arg="a.arg"
         :title="a.title"
-        class="h-9 whitespace-nowrap px-3 text-(length:--x-text-sm)"
+        class="whitespace-nowrap px-3 text-(length:--x-text-sm)"
         :class="a.primary ? 'border-(--x-brand) font-bold text-(--x-brand)' : ''"
-      >{{ a.label }}</XButton>
+>{{ a.label }}</XButton>
     </div>
   </XCard>
 </template>

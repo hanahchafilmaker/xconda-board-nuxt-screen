@@ -218,7 +218,7 @@
 .shell-dialog-desc { margin:8px 0 0; font-size: var(--x-text-sm); line-height: 1.55; color: var(--x-text-2); }
 .shell-dialog-input { margin-top:14px; } /* 모양은 .x-field (XInput과 같음) */
 .shell-dialog-actions { display: flex; gap:8px; margin-top:16px; }
-.shell-dialog-actions button { flex: 1; min-height: 44px; border-radius: var(--x-radius-md); font-size: var(--x-text-sm); font-weight: 700; cursor: pointer; }
+.shell-dialog-actions button { flex: 1; min-height: var(--x-btn-lg); border-radius: var(--x-radius-md); font-size: var(--x-text-sm); font-weight: 700; cursor: pointer; }
 .shell-dialog-cancel { border: 1px solid var(--x-border); background: transparent; color: var(--x-text); }
 .shell-dialog-confirm { border: 0; background: var(--x-brand); color: var(--x-on-brand); }
 .shell-dialog-confirm.danger { background: var(--x-error); color: var(--x-white); }
@@ -549,13 +549,11 @@
 
 .service-footer-nav a { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--x-text-sm); }
 .service .screen button, .service .screen a[class*="rounded"] { min-height: 36px; }
-/* 일반 버튼 높이 단일화 (Cha 2026-12-19 결정): 한 줄 버튼은 44px 한 가지.
+/* 버튼 높이 4단계 (2026-12-30 결정, 12-19의 44px 한 가지를 대체): 28·32·36·40.
+   단계는 tailwind.css의 --btn-h가 정하고, --btn-h가 없는 것(메뉴 줄·탭)은 44px 그대로다.
    카드형 클릭 요소(62px 이상 명시 높이·이미지 포함·업로드 드롭존)는 제외.
-   유틸리티 레이어가 이 파일(무레이어)에 밀려 화면별 높이 클래스가
-   제각각 먹던 것을 공통 레벨에서 강제한다. 단 높이를 44로 고정하면
-   두 줄 텍스트 진입 카드가 실기기(iOS 폰트·줄바꿈)에서 넘쳐 겹치므로
-   (2026-12-19 실기기 깨짐), 최소 44 + 내용 높이로 둔다: 한 줄은 44,
-   두 줄 카드·리스트형은 내용만큼 자란다. */
+   높이를 고정하지 않고 최소 높이 + 내용 높이로 둔다: 한 줄은 단계 높이,
+   두 줄 카드·리스트형은 내용만큼 자란다 (2026-12-19 실기기 깨짐 방지). */
 .service .screen :is(button, a.x-btn):not(:has(img, video)):not(:is(
   [class*="aspect-"],
   :is([class*="h-[6"], [class*="h-(--x-h-6"]),
@@ -620,11 +618,11 @@
   [class~="min-h-32"],
   .service-op-upload
 )) {
-  height: fit-content; min-height: 44px; max-height: none;
-  padding-top: 4px; padding-bottom: 4px;
+  height: fit-content; min-height: var(--btn-h, var(--x-touch-min)); max-height: none;
+  padding-top: 2px; padding-bottom: 2px;
 }
-/* 정사각 아이콘 버튼·아바타는 너비도 44로 맞춰 타원이 되지 않게 한다. */
-.service .screen :is(button, a.x-btn):is([class~="w-8"], [class~="w-9"], [class~="w-10"], [class~="w-11"], [class~="w-[32px]"], [class~="w-[34px]"], [class~="w-[36px]"], [class~="w-[40px]"]) { width: 44px; }
+/* 정사각 아이콘 버튼·아바타는 너비도 높이와 같게 맞춰 타원이 되지 않게 한다. */
+.service .screen :is(button, a.x-btn):is([class~="w-8"], [class~="w-9"], [class~="w-10"], [class~="w-11"], [class~="w-[32px]"], [class~="w-[34px]"], [class~="w-[36px]"], [class~="w-[40px]"]) { width: var(--btn-h, var(--x-touch-min)); }
 .service .screen .service-account-thumb { width: 44px; height: 44px; }
 .service-mo-menu-btn { width: 44px; height: 44px; }
 .service-tools-fab { width: 44px; height: 44px; }
@@ -686,11 +684,11 @@
   background: color-mix(in srgb, var(--x-brand) 4%, transparent);
 }
 .service-ref-import-btn {
-  min-height: 44px !important; font-size: var(--x-text-sm) !important; font-weight: 800 !important;
+  min-height: var(--x-btn-lg) !important; font-size: var(--x-text-sm) !important; font-weight: 800 !important;
   border: 1.5px solid var(--x-brand) !important; justify-content: center;
 }
 .service-ref-slot-btn {
-  min-height: 44px !important; font-size: var(--x-text-sm) !important; font-weight: 700 !important;
+  min-height: var(--x-btn-lg) !important; font-size: var(--x-text-sm) !important; font-weight: 700 !important;
   border: 1.5px dashed var(--x-border-strong) !important; background: rgba(255,255,255,.03) !important;
   justify-content: center; text-align: center;
 }
@@ -1148,7 +1146,7 @@ main[class*="overflow-y-auto"] > .service-site-footer { margin-left:-40px; margi
 .service-result-next-btn:hover { border-color:var(--x-brand); color:var(--x-brand); }
 /* 버튼 간격 규칙 (Cha 2026-12-17): 세로 쌓임 8px, 가로 줄 8px로 통일 */
 .service-result-next-bar { display:flex; gap:8px; margin-top:8px; }
-.service-result-next-bar .service-result-next-btn { flex:1; height:44px; font-size:var(--x-text-sm); padding:0 8px; }
+.service-result-next-bar .service-result-next-btn { flex:1; height:var(--x-btn-lg); font-size:var(--x-text-sm); padding:0 8px; }
 .service-result-next-bar .is-share { border-color:color-mix(in srgb, var(--x-brand) 70%, transparent); color:var(--x-brand); }
 .service-sheet-next-bar { max-width:560px; margin:8px 0 16px; }
 .service-sheet-next-bar .service-result-next-btn { height:40px; font-size:var(--x-text-sm); }
@@ -1275,7 +1273,7 @@ main .service-studio-modes { padding:8px 0; border-bottom: 0; background: transp
 
 /* 결과 액션 고정 5개 (Cha 2026-12-17): 결과 있을 때만, 첫 번째만 강조 */
 .service-result-actions { display: flex; flex-wrap: wrap; gap:8px; margin-top:16px; }
-.service-result-actions .service-result-next-btn { flex: 1 1 140px; height: 44px; font-size: var(--x-text-sm); }
+.service-result-actions .service-result-next-btn { flex: 1 1 140px; height: var(--x-btn-lg); font-size: var(--x-text-sm); }
 .service-result-actions .service-result-next-btn.is-primary { background: transparent; border-color: color-mix(in srgb, var(--x-brand) 70%, transparent); color: var(--x-brand); }
 
 /* 태블릿·모바일 시트 (2026-12-17): 스크롤 컨테이너 안 main이 flex로
@@ -1812,7 +1810,7 @@ body:has(.generic-menu) .service-ai-fab {
 .service:has(.x-modal-scrim:not([style*="display: none"])) .service-ai-fab { display: none; }
 /* F7: 프로젝트 화면 ⋯ 더보기 메뉴 (새 프로젝트·상세·공유) */
 .service-uiux-more { position: relative; flex: 0 0 auto; }
-.service-uiux-more-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--x-radius-lg, 12px); border: 1px solid var(--x-border); background: var(--x-elevated); color: var(--x-text); font-size: var(--x-text-lg); font-weight: 700; cursor: pointer; }
+.service-uiux-more-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--x-btn-lg); height: var(--x-btn-lg); border-radius: var(--x-radius-lg, 12px); border: 1px solid var(--x-border); background: var(--x-elevated); color: var(--x-text); font-size: var(--x-text-lg); font-weight: 700; cursor: pointer; }
 .service-uiux-more-btn:hover { background: var(--x-hover); }
 .service-uiux-more-btn:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
 .service-uiux-more-menu { position: absolute; right: 0; top: 50px; z-index: 40; min-width: 240px; padding: 6px; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg, 12px); background: var(--x-elevated); box-shadow: 0 16px 40px rgba(0,0,0,.5); }

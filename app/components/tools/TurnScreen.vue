@@ -18,7 +18,7 @@ const DEG = { 앞: '0°', 오른쪽: '90°', 뒤: '180°', 왼쪽: '270°' }
       <div class="x-page-head mb-0!">
         <div class="flex items-center gap-4">
           <h1 class="x-h1">Turn</h1>
-          <XButton as="a" href="#screen-24" variant="outline" class="h-8 w-32.5 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
+          <XButton size="sm" as="a" href="#screen-24" variant="outline" class="w-32.5 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">▶ 사용법 따라 하기</XButton>
         </div>
         <p class="x-subtitle max-w-180">사진 1장(방향별 최대 4장)으로 360° 공간을 만들고, 원하는 시점을 프레임으로 저장합니다.</p>
       </div>
@@ -46,7 +46,7 @@ const DEG = { 앞: '0°', 오른쪽: '90°', 뒤: '180°', 왼쪽: '270°' }
             <div><p class="text-(length:--x-text-xs)">글로 설명</p><p class="mt-2 min-h-22.5 rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs)">현대식 2층 주택 앞마당과 차고, 맑은 여름 아침</p></div>
             <div class="flex items-center gap-2.5 pt-3"><p class="shrink-0 whitespace-nowrap text-(length:--x-text-xs)">저장 위치</p><p class="min-w-0 flex-1 text-(length:--x-text-xs) leading-snug text-(--x-text-3)"><SaveTarget /></p></div>
             <div class="pt-3.5">
-              <XButton as="a" href="#screen-35" variant="outline" class="h-10 w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 만들기<span class="text-(length:--x-text-xs) font-medium text-(--x-text-3)">✦90~156</span></XButton>
+              <XButton size="lg" as="a" href="#screen-35" variant="outline" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)"><RotateCcw :size="15" aria-hidden="true" class="shrink-0" />다시 만들기<span class="text-(length:--x-text-xs) font-medium text-(--x-text-3)">✦90~156</span></XButton>
             </div>
           </CardContent>
         </XCard>
@@ -59,16 +59,16 @@ const DEG = { 앞: '0°', 오른쪽: '90°', 뒤: '180°', 왼쪽: '270°' }
           <CardContent class="space-y-0 px-4 py-3">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
               <div class="flex gap-0.5 rounded-lg border border-(--x-border) bg-(--x-chip) p-0.5" role="group" aria-label="카메라 각도">
-                <XButton v-for="v in HEIGHTS" :key="v" type="button" variant="ghost" :aria-pressed="height === v" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="height === v ? 'bg-(--x-elevated) font-bold text-(--x-text) hover:bg-(--x-elevated)' : 'text-(--x-text-3)'" data-own-action @click="height = v">{{ v }}</XButton>
+                <XButton size="sm" v-for="v in HEIGHTS" :key="v" type="button" variant="ghost" :aria-pressed="height === v" class="whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="height === v ? 'bg-(--x-elevated) font-bold text-(--x-text) hover:bg-(--x-elevated)' : 'text-(--x-text-3)'" data-own-action @click="height = v">{{ v }}</XButton>
               </div>
               <div class="flex gap-0.5 rounded-lg border border-(--x-border) bg-(--x-chip) p-0.5" role="group" aria-label="시점 방향">
-                <XButton v-for="v in SIDES" :key="v" type="button" variant="ghost" :aria-pressed="side === v" class="h-8 whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="side === v ? 'bg-(--x-elevated) font-bold text-(--x-text) hover:bg-(--x-elevated)' : 'text-(--x-text-3)'" data-own-action @click="side = v">{{ v }}</XButton>
+                <XButton size="sm" v-for="v in SIDES" :key="v" type="button" variant="ghost" :aria-pressed="side === v" class="whitespace-nowrap px-3 text-(length:--x-text-sm)" :class="side === v ? 'bg-(--x-elevated) font-bold text-(--x-text) hover:bg-(--x-elevated)' : 'text-(--x-text-3)'" data-own-action @click="side = v">{{ v }}</XButton>
               </div>
               <div class="flex-1" />
               <div class="flex items-center gap-2">
-                <XButton as="a" href="#screen-19" variant="outline" class="h-10 whitespace-nowrap px-4 text-(length:--x-text-sm) text-(--x-text)">내보내기</XButton>
-                <XButton as="a" href="#screen-09" variant="outline" class="h-10 whitespace-nowrap px-4 text-(length:--x-text-sm) text-(--x-text)">부분 고치기</XButton>
-                <XButton as="a" href="#screen-19" class="h-10 whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold"><Pin :size="15" aria-hidden="true" class="shrink-0" />이 시점 저장</XButton>
+                <XButton size="lg" as="a" href="#screen-19" variant="outline" class="whitespace-nowrap px-4 text-(length:--x-text-sm) text-(--x-text)">내보내기</XButton>
+                <XButton size="lg" as="a" href="#screen-09" variant="outline" class="whitespace-nowrap px-4 text-(length:--x-text-sm) text-(--x-text)">부분 고치기</XButton>
+                <XButton size="lg" as="a" href="#screen-19" class="whitespace-nowrap px-4 text-(length:--x-text-sm) font-bold"><Pin :size="15" aria-hidden="true" class="shrink-0" />이 시점 저장</XButton>
               </div>
             </div>
             <div class="mt-3 border-t border-(--x-border) pt-3">

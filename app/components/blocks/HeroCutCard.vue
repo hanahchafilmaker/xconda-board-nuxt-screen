@@ -74,7 +74,7 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
       <CardContent class="px-4 pb-3 pt-3">
         <strong class="text-(length:--x-text-sm)">Division 0</strong>
         <p class="mb-2.5 mt-0 text-(length:--x-text-sm) text-(--x-text-3)">오컬트 스릴러 · 공식 공개 영상 중 한 컷</p>
-        <XButton variant="outline" class="h-10 w-full justify-center whitespace-nowrap text-(--x-text)" @click="playingCut = heroCut">▶&nbsp; 예시 보기</XButton>
+        <XButton size="lg" variant="outline" class="w-full justify-center whitespace-nowrap text-(--x-text)" @click="playingCut = heroCut">▶&nbsp; 예시 보기</XButton>
       </CardContent>
     </XCard>
     <div ref="emblaRef" class="mt-3 overflow-hidden" @pointerdown="onDragPointerDown" @click.capture="onDragClickCapture">
@@ -117,15 +117,15 @@ onBeforeUnmount(() => { if (heroTimer) clearInterval(heroTimer) })
       <div class="flex items-center gap-3">
         <p class="text-(length:--x-text-sm) font-medium">{{ currentSlide.title }}</p>
         <div class="flex-1" />
-        <XButton v-if="device === 'pc'" variant="outline" class="h-8 w-auto justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="playCut(currentSlide)"><Play :size="14" />예시 보기</XButton>
-        <XButton v-else variant="outline" class="h-8 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="playCut(currentSlide)">예시 보기</XButton>
+        <XButton size="sm" v-if="device === 'pc'" variant="outline" class="w-auto justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="playCut(currentSlide)"><Play :size="14" />예시 보기</XButton>
+        <XButton size="sm" v-else variant="outline" class="whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="playCut(currentSlide)">예시 보기</XButton>
       </div>
       <p :class="device === 'pc' ? 'mt-0 text-(length:--x-text-xs) text-(--x-text-3)' : 'mt-1 text-(length:--x-text-xs) text-(--x-text-3)'">{{ currentSlide.sub }}</p>
       <p class="mt-2 text-(length:--x-text-xs) font-medium">이 컷의 설명</p>
       <p v-if="device === 'pc'" class="mt-1.5 line-clamp-2 min-h-(--x-h-42) text-(length:--x-text-xs) leading-relaxed">{{ currentSlide.desc || currentSlide.sub }}</p>
       <p v-else class="mt-2 text-(length:--x-text-xs) leading-relaxed">어두운 콘크리트 벽 앞, 검은 코트를 입은 남자가 오른손을 앞으로 내민다. 손바닥 아래에서</p>
-      <XButton v-if="device === 'pc'" variant="outline" class="mt-2.5 h-8 w-auto whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="copyText(currentSlide.desc || currentSlide.sub)">프롬프트 복사</XButton>
-      <XButton v-else variant="outline" class="h-8 mt-2.5 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="copyText(promptText)">프롬프트 복사</XButton>
+      <XButton size="sm" v-if="device === 'pc'" variant="outline" class="mt-2.5 w-auto whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" @click="copyText(currentSlide.desc || currentSlide.sub)">프롬프트 복사</XButton>
+      <XButton size="sm" v-else variant="outline" class="mt-2.5 whitespace-nowrap text-(length:--x-text-sm) text-(--x-text)" @click="copyText(promptText)">프롬프트 복사</XButton>
     </CardContent>
   </XCard>
   <PublicCutLightbox v-model="playingCut" />

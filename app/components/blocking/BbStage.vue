@@ -303,7 +303,7 @@ function onClick(e) {
         <XChip as="button" type="button" :selected="camZ === z" v-for="[label, z] in [['웜즈 0.15',0.15],['로우 0.5',0.5],['눈높이 1.55',1.55],['하이 2.8',2.8],['부감 7.5',7.5]]" :key="label" class="px-2.5 py-1 text-(length:--x-text-xs)"  data-act="cam-z" :data-val="z">{{ label }}</XChip>
       </div>
       <p class="m-0 mt-2 text-(length:--x-text-xs) text-white/45">피사체 눈높이 -0.10m</p>
-      <XButton variant="outline" class="mt-3 h-10 w-full text-(length:--x-text-sm) text-(--x-error-soft) border-(--x-error)/50 hover:border-(--x-error)" data-act="cam-delete">🗑 이 카메라 삭제</XButton>
+      <XButton size="lg" variant="outline" class="mt-3 w-full text-(length:--x-text-sm) text-(--x-error-soft) border-(--x-error)/50 hover:border-(--x-error)" data-act="cam-delete">🗑 이 카메라 삭제</XButton>
     </div>
 
     <!-- 시점/인물 모양 팝업 -->
@@ -319,10 +319,10 @@ function onClick(e) {
     <!-- 실행취소·캡처·이름 태그 팝업 -->
     <div v-if="toolMenu" class="absolute bottom-19 right-3 z-40 max-h-[calc(100%-96px)] w-[min(240px,calc(100%-24px))] overflow-y-auto rounded-xl bg-(--x-chip) p-2 shadow-2xl" role="menu" aria-label="실행 취소와 표시">
       <div class="flex gap-2">
-        <XButton variant="outline" class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="undo"><Undo2 :size="14" />실행 취소</XButton>
-        <XButton variant="outline" class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="redo"><Redo2 :size="14" />다시 실행</XButton>
+        <XButton :size="isMo ? 'lg' : 'md'" variant="outline" class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap text-(length:--x-text-sm)"  data-act="undo"><Undo2 :size="14" />실행 취소</XButton>
+        <XButton :size="isMo ? 'lg' : 'md'" variant="outline" class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap text-(length:--x-text-sm)"  data-act="redo"><Redo2 :size="14" />다시 실행</XButton>
       </div>
-      <XButton variant="outline" class="mt-1.5 flex w-full items-center justify-center gap-2 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="capture"><Camera :size="14" />캡쳐</XButton>
+      <XButton :size="isMo ? 'lg' : 'md'" variant="outline" class="mt-1.5 flex w-full items-center justify-center gap-2 text-(length:--x-text-sm)"  data-act="capture"><Camera :size="14" />캡쳐</XButton>
       <p class="m-0 px-1 pb-1 pt-2.5 text-(length:--x-text-xs) text-white/50">표시</p>
       <XMenuItem type="button" :aria-pressed="s.toggles.labels" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left hover:bg-white/10" data-act="labels">
         <span class="flex h-6 w-6 items-center justify-center rounded-sm bg-(--x-warning-bg) text-(--x-brand-hover)">🏷</span>
@@ -393,7 +393,7 @@ function onClick(e) {
           <XChip as="button" type="button" :selected="camZ === z" v-for="[label, z] in [['웜즈 0.15',0.15],['로우 0.5',0.5],['눈높이 1.55',1.55],['하이 2.8',2.8],['부감 7.5',7.5]]" :key="label" class="px-2.5 py-1 text-(length:--x-text-xs)"  data-act="cam-z" :data-val="z">{{ label }}</XChip>
         </div>
       </template>
-      <XButton class="mt-4 h-11 w-full text-(length:--x-text-sm)" data-act="key-modal-close">수정 적용</XButton>
+      <XButton size="lg" class="mt-4 w-full text-(length:--x-text-sm)" data-act="key-modal-close">수정 적용</XButton>
     </XModal>
 
     <!-- 하단 타임라인 바 -->
@@ -408,7 +408,7 @@ function onClick(e) {
       <label class="mt-3 block text-(length:--x-text-xs) font-semibold text-white/70">자연어 지시
         <XTextarea v-model="agentInstruction" rows="3" aria-label="자연어 지시 입력" class="mt-1.5" placeholder="예: 장독대를 1.2m 옮기고 렌즈를 35mm로 바꿔줘" />
       </label>
-      <XButton class="mt-2 w-full text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-9'" data-act="agent-preview">diff 미리보기</XButton>
+      <XButton :size="isMo ? 'lg' : 'md'" class="mt-2 w-full text-(length:--x-text-sm)"  data-act="agent-preview">diff 미리보기</XButton>
       <div v-if="agentDiff" class="mt-3 rounded-lg border border-white/12 bg-black/40 p-3" aria-label="diff 미리보기">
         <p class="m-0 text-(length:--x-text-xs) font-bold text-white">변경 diff {{ agentDiff === 'applied' ? '· 반영됨' : '· 승인 전' }}</p>
         <ul class="m-0 mt-2 list-none space-y-1 p-0 font-mono text-(length:--x-text-xs) leading-relaxed">
@@ -419,8 +419,8 @@ function onClick(e) {
         </ul>
         <p class="m-0 mt-2 text-(length:--x-text-xs) text-white/50">의도 외 변경 0건 · 승인해야 반영돼요</p>
         <div class="mt-2.5 flex gap-2">
-          <XButton v-if="agentDiff === 'preview'" class="flex-1 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-8'" data-act="agent-apply">승인 후 반영</XButton>
-          <XButton variant="outline" class="flex-1 text-(length:--x-text-sm)" :class="isMo ? 'h-11' : 'h-8'" data-act="agent-rollback">롤백</XButton>
+          <XButton :size="isMo ? 'lg' : 'sm'" v-if="agentDiff === 'preview'" class="flex-1 text-(length:--x-text-sm)"  data-act="agent-apply">승인 후 반영</XButton>
+          <XButton :size="isMo ? 'lg' : 'sm'" variant="outline" class="flex-1 text-(length:--x-text-sm)"  data-act="agent-rollback">롤백</XButton>
         </div>
         <p v-if="agentSnapshot" class="m-0 mt-2 text-(length:--x-text-xs) text-(--x-success)">{{ agentSnapshot }}</p>
       </div>
@@ -438,7 +438,7 @@ function onClick(e) {
 
     <div class="absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 bg-(--x-chip)/97 px-2.5 py-1.5 shadow-2xl" :class="[timelineOn ? 'w-[min(880px,96%)]' : 'w-auto', expanded ? 'rounded-b-2xl rounded-t-none' : 'rounded-full']" role="group" :aria-label="timelineOn ? '타임라인' : '재생과 보기'">
       <XTextButton v-if="timelineOn" type="button" :aria-expanded="expanded" aria-label="타임라인 확장" class="flex shrink-0 items-center justify-center rounded-full text-white/70 hover:text-white" :class="isMo ? 'h-11 w-8' : 'h-8 w-6'" data-act="expand">⠿⌃</XTextButton>
-      <XButton variant="outline" :aria-label="s.playing ? '일시정지' : '재생'" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-9 w-9'" data-act="play"><Pause v-if="s.playing" :size="15" /><Play v-else :size="15" /></XButton>
+      <XButton :size="isMo ? 'icon-lg' : 'icon'" variant="outline" :aria-label="s.playing ? '일시정지' : '재생'" class="flex shrink-0 items-center justify-center rounded-full px-0"  data-act="play"><Pause v-if="s.playing" :size="15" /><Play v-else :size="15" /></XButton>
       <template v-if="timelineOn">
       <XTextButton type="button" aria-label="처음으로" class="shrink-0 px-1 text-(length:--x-text-sm) text-white/70 hover:text-white" data-act="seek-start">«</XTextButton>
       <span class="shrink-0 text-(length:--x-text-sm) font-bold tabular-nums text-(--x-brand)">00:{{ String(Math.floor(s.playhead / 10)).padStart(2, '0') }}</span>
@@ -449,14 +449,14 @@ function onClick(e) {
       </span>
       </template>
       <XTextButton type="button" aria-label="추가" class="shrink-0 px-1 text-(length:--x-text-base) text-white/80 hover:text-white" data-act="add-menu">＋</XTextButton>
-      <XButton variant="ghost" :aria-expanded="viewMenu" aria-label="시점과 인물 모양" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="view-menu"><Eye :size="15" /></XButton>
+      <XButton :size="isMo ? 'icon-lg' : 'icon-sm'" variant="ghost" :aria-expanded="viewMenu" aria-label="시점과 인물 모양" class="flex shrink-0 items-center justify-center rounded-full px-0"  data-act="view-menu"><Eye :size="15" /></XButton>
       <span v-if="timelineOn" class="group relative shrink-0">
-        <XButton variant="outline" class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs)" :class="isMo ? 'h-11' : 'h-8'" data-act="key-add">◆ 키 넣기</XButton>
+        <XButton :size="isMo ? 'lg' : 'sm'" variant="outline" class="flex items-center gap-1 rounded-full px-3 text-(length:--x-text-xs)"  data-act="key-add">◆ 키 넣기</XButton>
         <span role="tooltip" class="pointer-events-none absolute bottom-full right-0 z-50 mb-2 hidden w-72 rounded-lg bg-(--x-elevated) p-3 text-left text-(length:--x-text-xs) leading-relaxed text-white/90 shadow-2xl group-hover:block"><strong class="text-white">지금 시각에 키 넣기·K</strong> — 고른 인물·소품(없으면 카메라), 카메라 시점에서는 보이는 구도 — 현재 화면이나 선택 항목에 이 기능을 실행합니다. 실행 전 주변 설명과 현재 선택을 확인하세요.</span>
       </span>
-      <XButton variant="ghost" aria-label="폴더" class="hidden shrink-0 items-center justify-center rounded-full px-0 sm:flex" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="toast" data-val="폴더를 열면 자동 저장이 켜집니다 — 목업이에요"><FolderOpen :size="14" /></XButton>
-      <XButton variant="ghost" :aria-expanded="toolMenu" aria-label="실행 취소·캡쳐·표시 메뉴" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="tool-menu"><Settings :size="15" /></XButton>
-      <XButton v-if="timelineOn" variant="ghost" aria-label="타임라인 닫기" title="타임라인 닫기" class="flex shrink-0 items-center justify-center rounded-full px-0" :class="isMo ? 'h-11 w-11' : 'h-8 w-8'" data-act="timeline-close"><X :size="15" /></XButton>
+      <XButton :size="isMo ? 'icon-lg' : 'icon-sm'" variant="ghost" aria-label="폴더" class="hidden shrink-0 items-center justify-center rounded-full px-0 sm:flex"  data-act="toast" data-val="폴더를 열면 자동 저장이 켜집니다 — 목업이에요"><FolderOpen :size="14" /></XButton>
+      <XButton :size="isMo ? 'icon-lg' : 'icon-sm'" variant="ghost" :aria-expanded="toolMenu" aria-label="실행 취소·캡쳐·표시 메뉴" class="flex shrink-0 items-center justify-center rounded-full px-0"  data-act="tool-menu"><Settings :size="15" /></XButton>
+      <XButton :size="isMo ? 'icon-lg' : 'icon-sm'" v-if="timelineOn" variant="ghost" aria-label="타임라인 닫기" title="타임라인 닫기" class="flex shrink-0 items-center justify-center rounded-full px-0"  data-act="timeline-close"><X :size="15" /></XButton>
     </div>
   </div>
 </template>

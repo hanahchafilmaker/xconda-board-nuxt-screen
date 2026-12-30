@@ -46,7 +46,7 @@ withDefaults(defineProps<{
             :href="action.href"
             variant="outline"
             :class="action.class || actionClass"
-          >{{ action.label }}</XButton>
+>{{ action.label }}</XButton>
         </div>
       </CardContent>
       <template v-else>
@@ -61,7 +61,7 @@ withDefaults(defineProps<{
             :href="action.href"
             variant="outline"
             :class="action.class || actionClass"
-          >{{ action.label }}</XButton>
+>{{ action.label }}</XButton>
         </div>
       </template>
     </XCard>
