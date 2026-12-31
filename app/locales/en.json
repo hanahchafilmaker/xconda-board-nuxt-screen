@@ -5707,5 +5707,17 @@
   "아직 만든 시트가 없어요. 인물 사진이나 프롬프트를 넣고 만들어 보세요.": "No sheets yet. Add a person photo or a prompt and create one.",
   "만든 시트 ·": "Made sheet ·",
   "중앙에 보기": "View in center",
-  "인물 사진이나 프롬프트 중 하나를 넣어 주세요.": "Add either a person photo or a prompt."
+  "인물 사진이나 프롬프트 중 하나를 넣어 주세요.": "Add either a person photo or a prompt.",
+  "의상 프롬프트": "Outfit prompt",
+  "예) 검은 정장, 흰 셔츠, 안경": "e.g. Black suit, white shirt, glasses",
+  "의상 사진 올리기": "Upload outfit photos",
+  "의상 사진 빼기": "Remove outfit photo",
+  "최대": "Up to",
+  "장 넣음": "photos added",
+  "여러 장 고를 수 있어요. 최대": "You can choose multiple. Up to",
+  "장까지, 지금": "photos, currently",
+  "장 넣었고": "added and",
+  "장 골랐어요.": "selected.",
+  "의상 사진이나 의상 프롬프트 둘 중 하나만 쓰면 돼요. 둘 다 넣어도 돼요.": "Use either outfit photos or the outfit prompt — one is enough. You can also add both.",
+  "사진이나 프롬프트 둘 중 하나만 쓰면 돼요. 둘 다 넣어도 되는데, 그때는 사진이 기준이고 프롬프트는 추가 지시로 붙어요.": "Use either a photo or a prompt — one is enough. You can also add both; then the photo is the reference and the prompt is an extra instruction."
 }

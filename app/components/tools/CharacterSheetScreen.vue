@@ -1,7 +1,10 @@
 <!-- 캐릭터 시트 — 실제 동작 화면 (2026-12-31)
      인물 사진과 프롬프트를 왼쪽 열에 같이 둔다(탭으로 나누지 않음, 2026-12-31 Cha).
+     왼쪽 열에 입력·실행(사진/프롬프트/이름/모델·해상도/저장 안내/만들기 버튼),
+     중앙 열에 미리보기·결과와 그 아래 의상을 둔다(2026-12-31 Cha 위치 교체).
      둘 중 하나는 필수, 둘 다 넣어도 된다. 둘 다 있으면 사진이 정본이고
-     프롬프트는 추가 지시로 붙는다. 의상·착용 액세서리는 선택.
+     프롬프트는 추가 지시로 붙는다. 의상은 하나로 통합(액세서리 포함, 사진 최대 6장,
+     의상 프롬프트)이며 선택이다(2026-12-31 Cha).
      생성 전 중앙은 템플릿 예시, 생성 후에는 최신 결과가 그 자리에 표시되고
      오른쪽 목록에서 고른 시트도 중앙에 표시된다.
      → 견적 확인·승인 → 서버 생성 → 이 화면 세션에서만 표시(로컬 저장 안 함)
@@ -18,7 +21,7 @@ import { createLibraryCatalog } from '~/data/library-assets'
 import { useReferenceTransferStore } from '~/stores/reference-transfer'
 import { IMAGE_MODELS, imagePrice } from '~/data/models'
 import {
-  CHARACTER_SHEET_DEFAULT_MODEL, CHARACTER_SHEET_DEFAULT_RESOLUTION,
+  CHARACTER_SHEET_DEFAULT_MODEL, CHARACTER_SHEET_DEFAULT_RESOLUTION, CHARACTER_SHEET_LIMITS,
   characterSheetPrice, checkSheetFile, isCharacterSheetGeneratable,
   validateCharacterSheetInputs,
 } from '#shared/character-sheet'
@@ -31,10 +34,9 @@ defineProps({
 const sheetName = ref('')
 const extraPrompt = ref('')
 const reference = ref(null) // { name, dataUrl }
-const slots = ref({
-  outfit: { text: '', image: null }, // image: { name, dataUrl }
-  accessory: { text: '', image: null },
-})
+// 의상은 하나로 통합한다 (착용 액세서리 포함). 사진은 최대 6장.
+const outfit = ref({ text: '', images: [] }) // images: [{ name, dataUrl }]
+const outfitImagesMax = CHARACTER_SHEET_LIMITS.outfitImagesMax
 const fieldError = ref({}) // field -> message
 const formError = ref('')
 
@@ -59,19 +61,52 @@ async function pickFile(event, apply, field) {
   apply({ name: file.name, dataUrl: await readFile(file) })
 }
 
-// 의상·착용 액세서리 참고 이미지는 프로젝트 에셋에서도 고를 수 있다 (기존 피커 유지)
+async function pickOutfitFiles(event) {
+  const files = [...(event.target.files ?? [])]
+  event.target.value = ''
+  if (!files.length) return
+  const room = outfitImagesMax - outfit.value.images.length
+  if (room <= 0) {
+    fieldError.value = { ...fieldError.value, outfitImages: `의상 사진은 최대 ${outfitImagesMax}장까지 넣을 수 있어요.` }
+    return
+  }
+  const accepted = []
+  let problem = files.length > room ? `의상 사진은 최대 ${outfitImagesMax}장까지 넣을 수 있어요.` : ''
+  for (const file of files.slice(0, room)) {
+    const fileProblem = checkSheetFile(file)
+    if (fileProblem) { problem = fileProblem; continue }
+    accepted.push({ name: file.name, dataUrl: await readFile(file) })
+  }
+  outfit.value.images = [...outfit.value.images, ...accepted]
+  fieldError.value = { ...fieldError.value, outfitImages: problem }
+}
+function removeOutfitImage(index) {
+  outfit.value.images = outfit.value.images.filter((_, i) => i !== index)
+  fieldError.value = { ...fieldError.value, outfitImages: '' }
+}
+
+// 의상 참고 이미지는 프로젝트 에셋에서도 여러 장 고를 수 있다 (기존 피커 유지)
 const catalog = computed(() => createLibraryCatalog(libraryAccount.value).assets.filter(a => a.kind === 'image'))
 const projects = computed(() => ['전체', ...new Set(catalog.value.map(a => a.project))])
-const pickerFor = ref(null) // 'outfit' | 'accessory' | null
+const pickerOpen = ref(false)
 const project = ref('전체')
-const draft = ref(null)
+const draft = ref([]) // 고른 에셋 id 배열 (여러 장)
 const pickerItems = computed(() => catalog.value.filter(a => project.value === '전체' || a.project === project.value))
-const pickerTitle = computed(() => (pickerFor.value === 'outfit' ? '의상 고르기' : '착용 액세서리 고르기'))
-function openPicker(kind) { pickerFor.value = kind; project.value = '전체'; draft.value = null }
+const pickerRoom = computed(() => outfitImagesMax - outfit.value.images.length)
+function openPicker() { pickerOpen.value = true; project.value = '전체'; draft.value = [] }
+function togglePick(id) {
+  if (draft.value.includes(id)) draft.value = draft.value.filter(v => v !== id)
+  else if (draft.value.length < pickerRoom.value) draft.value = [...draft.value, id]
+}
 function confirmPick() {
-  const asset = catalog.value.find(a => a.id === draft.value)
-  if (asset) slots.value[pickerFor.value].image = { name: asset.name, dataUrl: asset.thumb }
-  pickerFor.value = null
+  const picked = draft.value
+    .map(id => catalog.value.find(a => a.id === id))
+    .filter(Boolean)
+    .slice(0, pickerRoom.value)
+    .map(asset => ({ name: asset.name, dataUrl: asset.thumb }))
+  outfit.value.images = [...outfit.value.images, ...picked]
+  fieldError.value = { ...fieldError.value, outfitImages: '' }
+  pickerOpen.value = false
 }
 
 // ── 모델·해상도·품질 (우선 Nano Banana Pro만 연다, 2026-12-31 Cha) ──────
@@ -95,10 +130,7 @@ watch(modelId, () => {
     ? 'Medium'
     : (spec.value.qualityOptions?.[0] ?? 'Medium')
 })
-const refCount = computed(() =>
-  (reference.value ? 1 : 0)
-  + (slots.value.outfit.image ? 1 : 0)
-  + (slots.value.accessory.image ? 1 : 0))
+const refCount = computed(() => (reference.value ? 1 : 0) + outfit.value.images.length)
 // 견적 1장 기준. imagePrice가 null인 Kling Image O1·Grok Imagine Pro는
 // 정책 별표5의 개명 단가(Kling Image 4.0·Grok Imagine Image 2.0)로 보완한다.
 const localPrice = computed(() =>
@@ -109,10 +141,8 @@ function currentInputs() {
   return {
     name: sheetName.value.trim(),
     referenceImage: reference.value?.dataUrl || '',
-    outfitText: slots.value.outfit.text.trim(),
-    outfitImage: slots.value.outfit.image?.dataUrl || '',
-    accessoryText: slots.value.accessory.text.trim(),
-    accessoryImage: slots.value.accessory.image?.dataUrl || '',
+    outfitText: outfit.value.text.trim(),
+    outfitImages: outfit.value.images.map(image => image.dataUrl),
     extraPrompt: extraPrompt.value.trim(),
   }
 }
@@ -159,8 +189,7 @@ function askMake(inputs = currentInputs()) {
     model: modelId.value,
     resolution: resolution.value,
     quality: qualityOptions.value.length ? quality.value : undefined,
-    refCount: [inputs.referenceImage, inputs.outfitImage, inputs.accessoryImage]
-      .filter(v => (v || '').trim()).length,
+    refCount: (inputs.referenceImage?.trim() ? 1 : 0) + (inputs.outfitImages?.length ?? 0),
   }
   serverQuote.value = null
   confirmOpen.value = true
@@ -273,7 +302,7 @@ function stageSheet(sheet, target) {
         </div>
         <p class="x-subtitle max-w-(--x-w-885)">회색 배경에 정면 전신 · 후면 전신 · 얼굴 클로즈업 3패널로 만들어요. 항상 이 템플릿 형태예요.</p>
       </div>
-      <!-- 전 도구 3열 (결-45): 레퍼런스 / 입력·견적·만들기 / 결과 -->
+      <!-- 전 도구 3열 (결-45): 입력·견적·만들기 / 미리보기·의상 / 결과 -->
       <div class="mt-4 flex gap-4 service-tool-layout">
         <div class="service-tool-refcol">
           <p class="service-tool-refcol-head">레퍼런스</p>
@@ -295,27 +324,29 @@ function stageSheet(sheet, target) {
           <div>
             <label for="pc-07-extra-prompt" class="block text-(length:--x-text-xs)">프롬프트 · 선택 (사진과 둘 중 하나)</label>
             <XTextarea id="pc-07-extra-prompt" v-model="extraPrompt" rows="3" maxlength="1000" placeholder="예) 30대 여성, 긴 검은 머리 / 표정은 부드럽게" aria-label="프롬프트" :invalid="Boolean(fieldError.extraPrompt)" class="mt-2 w-full" data-extra-prompt />
-            <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">둘 다 넣으면 사진이 기준이고 프롬프트는 추가 지시로 붙어요. 3패널 템플릿 구조는 바뀌지 않아요. {{ extraPrompt.length.toLocaleString('ko-KR') }} / 1,000자</p>
+            <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">사진이나 프롬프트 둘 중 하나만 쓰면 돼요. 둘 다 넣어도 되는데, 그때는 사진이 기준이고 프롬프트는 추가 지시로 붙어요. 3패널 템플릿 구조는 바뀌지 않아요. {{ extraPrompt.length.toLocaleString('ko-KR') }} / 1,000자</p>
             <p v-if="fieldError.extraPrompt" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.extraPrompt }}</p>
           </div>
-          <div v-for="slot in [{ id: 'outfit', label: '의상 · 선택', hint: '예) 검은 정장, 흰 셔츠' }, { id: 'accessory', label: '착용 액세서리 · 선택', hint: '예) 안경, 손목시계' }]" :key="slot.id">
-            <p class="text-(length:--x-text-xs)">{{ slot.label }}</p>
-            <div v-if="slots[slot.id].image" class="relative mt-2 overflow-hidden rounded-(--x-radius-md) border border-(--x-border)">
-              <img :src="slots[slot.id].image.dataUrl" :alt="slots[slot.id].image.name" class="block aspect-square w-full object-cover">
-              <span class="block truncate px-2 py-1 text-(length:--x-text-xs) text-(--x-text)">{{ slots[slot.id].image.name }}</span>
-              <XIconButton type="button" :aria-label="`${slot.label} 사진 빼기`" title="빼기" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-black)/60 text-(--x-white)" @click="slots[slot.id].image = null"><X :size="13" /></XIconButton>
-            </div>
-            <div v-else class="mt-2 flex flex-wrap gap-1.5">
-              <label class="inline-flex cursor-pointer items-center gap-1 rounded-md border border-(--x-border) px-3 py-1.5 text-(length:--x-text-sm) focus-within:ring-2 focus-within:ring-(--x-brand)">
-                <Plus :size="14" aria-hidden="true" />사진 올리기
-                <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" :aria-label="`${slot.label} 사진 올리기`" @change="pickFile($event, v => (slots[slot.id].image = v), `${slot.id}Image`)">
-              </label>
-              <XButton size="sm" variant="outline" class="gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" :data-pick="slot.id" @click="openPicker(slot.id)"><Plus :size="14" />프로젝트에서</XButton>
-            </div>
-            <XInput v-model="slots[slot.id].text" :placeholder="slot.hint" :aria-label="`${slot.label} 설명`" maxlength="300" class="mt-2 w-full" />
-            <p v-if="fieldError[`${slot.id}Image`] || fieldError[`${slot.id}Text`]" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError[`${slot.id}Image`] || fieldError[`${slot.id}Text`] }}</p>
+          <div>
+            <label for="pc-07-name" class="block text-(length:--x-text-xs)">이름 · 필수</label>
+            <XInput id="pc-07-name" v-model="sheetName" placeholder="예) 유나 — 해변 운전자" maxlength="60" :invalid="Boolean(fieldError.name)" class="mt-2 w-full" data-sheet-name />
+            <p v-if="fieldError.name" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.name }}</p>
           </div>
-          <p class="text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">손에 드는 소품은 만들지 않아요. 안경·모자처럼 착용하는 것만 넣을 수 있어요.</p>
+          <div>
+            <p class="text-(length:--x-text-xs) font-medium">모델</p>
+            <SelectMenu v-model="modelId" searchable aria-label="모델" :options="modelOptions"><template #default="{ selected }"><XButton variant="outline" class="service-model-btn mt-1 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate" data-sheet-model><span>{{ selected.label }}</span></XButton></template></SelectMenu>
+            <p class="mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ spec.desc }}</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutionOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-sheet-resolution>{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
+            </div>
+            <p v-if="!generatable" class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)" data-model-not-connected>이 모델은 생성 서버 연동 전이에요. 견적만 확인할 수 있어요.</p>
+          </div>
+          <div class="flex items-center gap-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 안 함 · 새로고침하면 사라져요</p></div>
+          <p v-if="formError" class="rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert" data-form-error>{{ formError }}</p>
+          <div>
+            <XButton size="lg" type="button" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="askMake()">{{ making ? '만드는 중' : '캐릭터 시트 만들기' }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ quoteLabel }}</span></XButton>
+          </div>
         </div>
       <XCard class="gap-0 py-0 h-fit w-full service-tool-panel">
         <CardContent class="space-y-0 p-5">
@@ -323,24 +354,28 @@ function stageSheet(sheet, target) {
           <XCharacterSheet v-if="selectedSheet" :image="selectedSheet.image" :alt="`만든 시트 ${selectedSheet.name} — 정면 전신·후면 전신·얼굴 클로즈업 3패널`" :caption="false" data-center-result />
           <XCharacterSheet v-else />
           <div class="pt-4">
-            <p class="text-(length:--x-text-xs) font-medium">모델</p>
-            <SelectMenu v-model="modelId" searchable aria-label="모델" :options="modelOptions"><template #default="{ selected }"><XButton variant="outline" class="service-model-btn mt-1 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate" data-sheet-model><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
-            <div class="mt-2 flex flex-wrap gap-2">
-              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutionOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-sheet-resolution>{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
+            <p class="text-(length:--x-text-xs)">의상 · 선택</p>
+            <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">의상 사진이나 의상 프롬프트 둘 중 하나만 쓰면 돼요. 둘 다 넣어도 돼요.</p>
+            <div v-if="outfit.images.length" class="mt-2 flex flex-wrap gap-2" data-outfit-images>
+              <div v-for="(image, index) in outfit.images" :key="`${image.name}-${index}`" class="relative w-[calc((100%-1rem)/3)] shrink-0 overflow-hidden rounded-(--x-radius-md) border border-(--x-border)">
+                <img :src="image.dataUrl" :alt="image.name" class="block aspect-square w-full object-cover">
+                <span class="block truncate px-2 py-1 text-(length:--x-text-xs) text-(--x-text)">{{ image.name }}</span>
+                <XIconButton type="button" :aria-label="`의상 사진 빼기 ${image.name}`" title="빼기" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-black)/60 text-(--x-white)" data-remove-outfit @click="removeOutfitImage(index)"><X :size="13" /></XIconButton>
+              </div>
             </div>
-            <p v-if="!generatable" class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)" data-model-not-connected>이 모델은 생성 서버 연동 전이에요. 견적만 확인할 수 있어요.</p>
+            <div class="mt-2 flex flex-wrap items-center gap-1.5">
+              <label class="inline-flex cursor-pointer items-center gap-1 rounded-md border border-(--x-border) px-3 py-1.5 text-(length:--x-text-sm) focus-within:ring-2 focus-within:ring-(--x-brand)" :class="outfit.images.length >= outfitImagesMax ? 'pointer-events-none opacity-50' : ''">
+                <Plus :size="14" aria-hidden="true" />사진 올리기
+                <input type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only" aria-label="의상 사진 올리기" data-outfit-input @change="pickOutfitFiles">
+              </label>
+              <XButton size="sm" variant="outline" class="gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" :disabled="outfit.images.length >= outfitImagesMax" data-pick="outfit" @click="openPicker"><Plus :size="14" />프로젝트에서</XButton>
+              <span class="text-(length:--x-text-xs) text-(--x-text-3)">최대 {{ outfitImagesMax }}장 · {{ outfit.images.length }}장 넣음</span>
+            </div>
+            <label for="pc-07-outfit-prompt" class="mt-3 block text-(length:--x-text-xs)">의상 프롬프트</label>
+            <XInput id="pc-07-outfit-prompt" v-model="outfit.text" placeholder="예) 검은 정장, 흰 셔츠, 안경" aria-label="의상 프롬프트" maxlength="300" class="mt-2 w-full" data-outfit-prompt />
+            <p v-if="fieldError.outfitImages || fieldError.outfitText" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.outfitImages || fieldError.outfitText }}</p>
           </div>
-          <div class="pt-4">
-            <label for="pc-07-name" class="block text-(length:--x-text-xs)">이름 · 필수</label>
-            <XInput id="pc-07-name" v-model="sheetName" placeholder="예) 유나 — 해변 운전자" maxlength="60" :invalid="Boolean(fieldError.name)" class="mt-2 w-full" data-sheet-name />
-            <p v-if="fieldError.name" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.name }}</p>
-          </div>
-          <div class="flex items-center gap-3 pt-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 안 함 · 새로고침하면 사라져요</p></div>
-          <p v-if="formError" class="mt-3 rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert" data-form-error>{{ formError }}</p>
-          <div class="pt-3">
-            <XButton size="lg" type="button" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="askMake()">{{ making ? '만드는 중' : '캐릭터 시트 만들기' }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ quoteLabel }}</span></XButton>
-          </div>
+          <p class="pt-3 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">손에 드는 소품은 만들지 않아요. 안경·모자처럼 착용하는 것만 넣을 수 있어요.</p>
         </CardContent>
       </XCard>
       <div class="min-w-0 flex-1 service-tool-results">
@@ -426,20 +461,21 @@ function stageSheet(sheet, target) {
       </XModal>
 
       <!-- 프로젝트 에셋 고르기 -->
-      <XModal v-if="pickerFor" :title="pickerTitle" size="xl" sheet @close="pickerFor = null">
+      <XModal v-if="pickerOpen" title="의상 고르기" size="xl" sheet @close="pickerOpen = false">
         <div class="flex flex-wrap gap-1.5" role="radiogroup" aria-label="프로젝트">
           <XChip v-for="p in projects" :key="p" as="button" type="button" role="radio" :aria-checked="project === p" :active="project === p" class="px-2.5 py-1 text-(length:--x-text-xs)" @click="project = p">{{ p }}</XChip>
         </div>
-        <div class="mt-3 grid max-h-[50vh] grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-4" role="listbox" :aria-label="pickerTitle">
-          <XMenuItem v-for="a in pickerItems" :key="a.id" type="button" role="option" :aria-selected="draft === a.id" :title="`${a.name} · ${a.project}`" class="relative overflow-hidden rounded-(--x-radius-md) border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="draft === a.id ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border) hover:border-(--x-border-strong)'" data-pick-item @click="draft = a.id">
+        <p class="mt-2 text-(length:--x-text-xs) text-(--x-text-3)">여러 장 고를 수 있어요. 최대 {{ outfitImagesMax }}장까지, 지금 {{ outfit.images.length }}장 넣었고 {{ draft.length }}장 골랐어요.</p>
+        <div class="mt-3 grid max-h-[50vh] grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-4" role="listbox" aria-label="의상 고르기" aria-multiselectable="true">
+          <XMenuItem v-for="a in pickerItems" :key="a.id" type="button" role="option" :aria-selected="draft.includes(a.id)" :title="`${a.name} · ${a.project}`" class="relative overflow-hidden rounded-(--x-radius-md) border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="draft.includes(a.id) ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border) hover:border-(--x-border-strong)'" data-pick-item @click="togglePick(a.id)">
             <img :src="a.thumb" :alt="a.name" class="block aspect-square w-full object-cover" loading="lazy">
             <span class="block truncate px-2 py-1 text-(length:--x-text-xs) text-(--x-text)">{{ a.name }}</span>
-            <span v-if="draft === a.id" class="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-(--x-on-brand)"><Check :size="12" /></span>
+            <span v-if="draft.includes(a.id)" class="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-(--x-on-brand)"><Check :size="12" /></span>
           </XMenuItem>
         </div>
         <div class="mt-4 flex justify-end gap-2">
-          <XButton variant="outline" class="px-4" @click="pickerFor = null">취소</XButton>
-          <XButton class="px-4 font-bold" :disabled="draft === null" data-pick-confirm @click="confirmPick">가져오기</XButton>
+          <XButton variant="outline" class="px-4" @click="pickerOpen = false">취소</XButton>
+          <XButton class="px-4 font-bold" :disabled="!draft.length" data-pick-confirm @click="confirmPick">가져오기</XButton>
         </div>
       </XModal>
     </main>

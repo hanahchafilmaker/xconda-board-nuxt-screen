@@ -39,10 +39,10 @@ export interface CharacterSheetInputs {
    * 탭으로 나누지 말기"). 사진과 프롬프트 중 하나는 필수, 둘 다 넣어도 된다.
    */
   referenceImage?: string
+  /** 의상 프롬프트. 의상·착용 액세서리를 글로 적는다 (2026-12-31 Cha 통합). */
   outfitText?: string
-  outfitImage?: string
-  accessoryText?: string
-  accessoryImage?: string
+  /** 의상 사진 여러 장 (최대 6장). 착용 액세서리 사진도 여기에 넣는다. */
+  outfitImages?: string[]
   /**
    * 프롬프트. 사진과 둘 중 하나는 필수, 둘 다 넣어도 된다.
    * 둘 다 있으면 사진이 정본이고 프롬프트는 추가 지시로 붙는다.
@@ -55,6 +55,10 @@ export const CHARACTER_SHEET_LIMITS = {
   nameMax: 60,
   textMax: 300,
   extraPromptMax: 1000,
+  /** 의상 사진 최대 장수. 인물 사진 포함 참조 총 14장 제한 안에서 정한다. */
+  outfitImagesMax: 6,
+  /** 모델 참조 이미지 총 상한 (Nano Banana Pro image_input 최대 14장) */
+  referenceImagesMax: 14,
   /** 이미지 1장 최대 바이트 (data URI 디코딩 기준 근사) */
   imageMaxBytes: 10 * 1024 * 1024,
   imageTypes: ['image/jpeg', 'image/png', 'image/webp'],
@@ -62,7 +66,7 @@ export const CHARACTER_SHEET_LIMITS = {
 
 export type CharacterSheetErrorCode =
   | 'NAME_REQUIRED' | 'NAME_TOO_LONG' | 'REFERENCE_OR_PROMPT_REQUIRED'
-  | 'IMAGE_TYPE' | 'IMAGE_TOO_LARGE' | 'TEXT_TOO_LONG'
+  | 'IMAGE_TYPE' | 'IMAGE_TOO_LARGE' | 'TEXT_TOO_LONG' | 'OUTFIT_IMAGES_TOO_MANY'
 
 export interface CharacterSheetValidationError { code: CharacterSheetErrorCode, field: string, message: string }
 
@@ -107,14 +111,22 @@ export function validateCharacterSheetInputs(input: Partial<CharacterSheetInputs
       message: '인물 사진이나 프롬프트 중 하나를 넣어 주세요.',
     })
   }
-  for (const field of ['referenceImage', 'outfitImage', 'accessoryImage'] as const) {
-    const e = checkSheetImage(input[field] || '', field)
-    if (e) errors.push(e)
+  const refError = checkSheetImage(input.referenceImage || '', 'referenceImage')
+  if (refError) errors.push(refError)
+  const outfitImages = (input.outfitImages ?? []).map(v => (v || '').trim()).filter(Boolean)
+  if (outfitImages.length > CHARACTER_SHEET_LIMITS.outfitImagesMax) {
+    errors.push({
+      code: 'OUTFIT_IMAGES_TOO_MANY',
+      field: 'outfitImages',
+      message: `의상 사진은 최대 ${CHARACTER_SHEET_LIMITS.outfitImagesMax}장까지 넣을 수 있어요.`,
+    })
   }
-  for (const field of ['outfitText', 'accessoryText'] as const) {
-    if ((input[field] || '').trim().length > CHARACTER_SHEET_LIMITS.textMax) {
-      errors.push({ code: 'TEXT_TOO_LONG', field, message: `설명은 ${CHARACTER_SHEET_LIMITS.textMax}자까지 쓸 수 있어요.` })
-    }
+  for (const image of outfitImages) {
+    const e = checkSheetImage(image, 'outfitImages')
+    if (e) { errors.push(e); break }
+  }
+  if ((input.outfitText || '').trim().length > CHARACTER_SHEET_LIMITS.textMax) {
+    errors.push({ code: 'TEXT_TOO_LONG', field: 'outfitText', message: `의상 프롬프트는 ${CHARACTER_SHEET_LIMITS.textMax}자까지 쓸 수 있어요.` })
   }
   if ((input.extraPrompt || '').trim().length > CHARACTER_SHEET_LIMITS.extraPromptMax) {
     errors.push({ code: 'TEXT_TOO_LONG', field: 'extraPrompt', message: `프롬프트는 ${CHARACTER_SHEET_LIMITS.extraPromptMax}자까지 쓸 수 있어요.` })
@@ -151,16 +163,16 @@ export const CHARACTER_SHEET_PROMPT_NO_REFERENCE = CHARACTER_SHEET_FIXED_PROMPT
  * - 사진이 있으면(프롬프트가 있어도): 고정 프롬프트 원문. 정체성·얼굴·헤어·체형은
  *   사진이 정본이고, 프롬프트는 추가 지시로 뒤에 붙는다. 의상/액세서리만 입력값이 우선한다.
  * - 사진이 없으면: 프롬프트를 외형 설명으로 쓰는 분기. 같은 3패널 규격.
- * 의상·착용 액세서리는 선택이다. 손에 드는 소품은 만들지 않는다.
+ * 의상은 하나로 통합했다(2026-12-31 Cha). 사진 여러 장 + 의상 프롬프트, 선택이다.
+ * 착용 액세서리도 의상에 포함한다. 손에 드는 소품은 만들지 않는다.
  */
-export function buildCharacterSheetPrompt(input: Pick<CharacterSheetInputs, 'referenceImage' | 'outfitText' | 'outfitImage' | 'accessoryText' | 'accessoryImage' | 'extraPrompt'>): string {
+export function buildCharacterSheetPrompt(input: Pick<CharacterSheetInputs, 'referenceImage' | 'outfitText' | 'outfitImages' | 'extraPrompt'>): string {
   const hasReference = Boolean((input.referenceImage || '').trim())
   const outfitText = (input.outfitText || '').trim()
-  const accessoryText = (input.accessoryText || '').trim()
-  const hasOutfit = Boolean(outfitText || (input.outfitImage || '').trim())
-  const hasAccessory = Boolean(accessoryText || (input.accessoryImage || '').trim())
+  const outfitImages = (input.outfitImages ?? []).map(v => (v || '').trim()).filter(Boolean)
+  const hasOutfit = Boolean(outfitText || outfitImages.length)
   const extraPrompt = (input.extraPrompt || '').trim()
-  if (hasReference && !hasOutfit && !hasAccessory && !extraPrompt) return CHARACTER_SHEET_FIXED_PROMPT
+  if (hasReference && !hasOutfit && !extraPrompt) return CHARACTER_SHEET_FIXED_PROMPT
 
   const base = hasReference ? CHARACTER_SHEET_FIXED_PROMPT : CHARACTER_SHEET_PROMPT_NO_REFERENCE
   const lines: string[] = ['']
@@ -168,25 +180,20 @@ export function buildCharacterSheetPrompt(input: Pick<CharacterSheetInputs, 'ref
     lines.push(`APPEARANCE DESCRIPTION — ${extraPrompt}`)
     lines.push('The appearance description above defines the person. Do not add a different person, and do not change the described age, face, hairstyle, body proportions, or skin tone between panels.')
   }
-  if (hasOutfit || hasAccessory) {
+  if (hasOutfit) {
     lines.push(hasReference
       ? 'INPUT PRIORITY — The first uploaded image is the person reference and remains the single source of truth for identity, face, age, hairstyle, body proportions, and skin tone. Never change the person.'
-      : 'INPUT PRIORITY — The appearance description remains the single source of truth for identity, face, age, hairstyle, body proportions, and skin tone. Uploaded images below define only the outfit or worn accessories, never the person.')
-  }
-  let imageNo = hasReference ? 1 : 0
-  if (hasOutfit) {
-    imageNo += (input.outfitImage || '').trim() ? 1 : 0
-    const imgRef = (input.outfitImage || '').trim() ? ` The outfit reference is uploaded image ${imageNo}.` : ''
+      : 'INPUT PRIORITY — The appearance description remains the single source of truth for identity, face, age, hairstyle, body proportions, and skin tone. Uploaded images below define only the outfit and worn accessories, never the person.')
+    const startNo = hasReference ? 2 : 1
+    const numbers = outfitImages.map((_, i) => startNo + i)
+    const imgRef = numbers.length === 1
+      ? ` The outfit reference is uploaded image ${numbers[0]}.`
+      : numbers.length > 1
+        ? ` The outfit references are uploaded images ${numbers.join(', ')}, in that order. Combine them into one outfit.`
+        : ''
     lines.push(hasReference
-      ? `OUTFIT OVERRIDE — Replace the clothing from the person reference with the following outfit, worn identically in all three panels:${imgRef}${outfitText ? ` ${outfitText}` : ''} Keep footwear consistent with this outfit.`
-      : `OUTFIT — Dress the character in the following outfit, worn identically in all three panels:${imgRef}${outfitText ? ` ${outfitText}` : ''} Keep footwear consistent with this outfit.`)
-  }
-  if (hasAccessory) {
-    imageNo += (input.accessoryImage || '').trim() ? 1 : 0
-    const imgRef = (input.accessoryImage || '').trim() ? ` The accessory reference is uploaded image ${imageNo}.` : ''
-    lines.push(`WORN ACCESSORY OVERRIDE — Add only these worn accessories, identical in all three panels:${imgRef}${accessoryText ? ` ${accessoryText}` : ''} Worn accessories only (glasses, hat, jewelry, watch, bag worn on the body). No hand-held props, no furniture, no objects in the hands.`)
-  }
-  if (hasOutfit || hasAccessory) {
+      ? `OUTFIT OVERRIDE — Replace the clothing from the person reference with the following outfit, including any worn accessories, worn identically in all three panels:${imgRef}${outfitText ? ` ${outfitText}` : ''} Keep footwear consistent with this outfit. Worn accessories only (glasses, hat, jewelry, watch, bag worn on the body). No hand-held props, no furniture, no objects in the hands.`
+      : `OUTFIT — Dress the character in the following outfit, including any worn accessories, worn identically in all three panels:${imgRef}${outfitText ? ` ${outfitText}` : ''} Keep footwear consistent with this outfit. Worn accessories only (glasses, hat, jewelry, watch, bag worn on the body). No hand-held props, no furniture, no objects in the hands.`)
     lines.push('Everything else in the fixed template above stays unchanged: three equal panels, seamless #808080 background, no text, no logos, no divider lines.')
   }
   if (hasReference && extraPrompt) {
@@ -196,9 +203,9 @@ export function buildCharacterSheetPrompt(input: Pick<CharacterSheetInputs, 'ref
   return base + '\n' + lines.join('\n')
 }
 
-/** 모델에 보낼 이미지 순서: 인물 사진 → 의상 → 착용 액세서리. 프롬프트의 이미지 번호와 맞춘다. 참고 이미지가 하나도 없으면 빈 배열(참조 수 0)이다. */
+/** 모델에 보낼 이미지 순서: 인물 사진 → 의상 사진들(넣은 순서). 프롬프트의 이미지 번호와 맞춘다. 참고 이미지가 하나도 없으면 빈 배열(참조 수 0)이다. */
 export function characterSheetImages(input: CharacterSheetInputs): string[] {
-  return [input.referenceImage, input.outfitImage, input.accessoryImage]
+  return [input.referenceImage, ...(input.outfitImages ?? [])]
     .map(v => (v || '').trim())
     .filter(Boolean)
 }

@@ -23,7 +23,7 @@ describe('character-sheet prompt', () => {
 
   test('사진이 있고 선택 입력이 없으면 원문 그대로다', () => {
     assert.equal(buildCharacterSheetPrompt({ referenceImage: img }), CHARACTER_SHEET_FIXED_PROMPT)
-    assert.equal(buildCharacterSheetPrompt({ referenceImage: img, outfitText: '  ', accessoryText: '' }), CHARACTER_SHEET_FIXED_PROMPT)
+    assert.equal(buildCharacterSheetPrompt({ referenceImage: img, outfitText: '  ', outfitImages: [] }), CHARACTER_SHEET_FIXED_PROMPT)
   })
 
   test('의상 입력 시에만 우선순위 규칙이 붙고 인물 정체성은 레퍼런스가 기준이다', () => {
@@ -32,28 +32,36 @@ describe('character-sheet prompt', () => {
     assert.match(prompt, /INPUT PRIORITY/)
     assert.match(prompt, /OUTFIT OVERRIDE/)
     assert.match(prompt, /검은 정장/)
-    assert.doesNotMatch(prompt, /WORN ACCESSORY OVERRIDE/)
+    assert.match(prompt, /including any worn accessories/)
   })
 
-  test('착용 액세서리는 착용만 허용하고 손에 드는 소품을 금지한다', () => {
-    const prompt = buildCharacterSheetPrompt({ referenceImage: img, accessoryText: '안경' })
-    assert.match(prompt, /WORN ACCESSORY OVERRIDE/)
+  test('의상에 액세서리를 합쳤다: 착용만 허용하고 손에 드는 소품을 금지한다', () => {
+    const prompt = buildCharacterSheetPrompt({ referenceImage: img, outfitText: '검은 정장, 안경' })
+    assert.match(prompt, /OUTFIT OVERRIDE/)
+    assert.match(prompt, /안경/)
+    assert.match(prompt, /Worn accessories only/)
     assert.match(prompt, /No hand-held props/)
   })
 
-  test('참고 이미지 번호가 전송 순서(인물→의상→액세서리)와 맞는다', () => {
+  test('의상 사진 여러 장: 번호가 전송 순서(인물→의상 사진들)와 맞는다', () => {
     const inputs = {
       name: '유나', referenceImage: img,
-      outfitText: '', outfitImage: img,
-      accessoryText: '', accessoryImage: img,
+      outfitText: '', outfitImages: [img, img, img],
     }
-    assert.equal(characterSheetImages(inputs).length, 3)
+    assert.equal(characterSheetImages(inputs).length, 4)
     const prompt = buildCharacterSheetPrompt(inputs)
-    assert.match(prompt, /outfit reference is uploaded image 2/)
-    assert.match(prompt, /accessory reference is uploaded image 3/)
-    // 의상 이미지 없이 액세서리 이미지만 있으면 액세서리가 2번이다
-    const prompt2 = buildCharacterSheetPrompt({ referenceImage: img, accessoryImage: img })
-    assert.match(prompt2, /accessory reference is uploaded image 2/)
+    assert.match(prompt, /outfit references are uploaded images 2, 3, 4, in that order/)
+    // 의상 사진 1장이면 단수 표기다
+    const prompt2 = buildCharacterSheetPrompt({ referenceImage: img, outfitImages: [img] })
+    assert.match(prompt2, /outfit reference is uploaded image 2\./)
+  })
+
+  test('의상 사진은 최대 6장, 초과하면 막는다', () => {
+    const ok = validateCharacterSheetInputs({ name: '유나', referenceImage: img, outfitImages: Array(6).fill(img) })
+    assert.deepEqual(ok, [])
+    const tooMany = validateCharacterSheetInputs({ name: '유나', referenceImage: img, outfitImages: Array(7).fill(img) })
+    assert.deepEqual(tooMany.map(e => e.code), ['OUTFIT_IMAGES_TOO_MANY'])
+    assert.match(tooMany[0].message, /최대 6장/)
   })
 })
 
@@ -217,11 +225,10 @@ describe('character-sheet no-reference (사진 없음 분기)', () => {
   })
 
   test('사진 없이 의상 이미지만 있으면 의상이 1번 이미지다', () => {
-    const inputs = { name: '유나', extraPrompt: '30대 여성', outfitImage: img, accessoryImage: img }
+    const inputs = { name: '유나', extraPrompt: '30대 여성', outfitImages: [img, img] }
     assert.equal(characterSheetImages(inputs).length, 2)
     const prompt = buildCharacterSheetPrompt(inputs)
-    assert.match(prompt, /outfit reference is uploaded image 1/)
-    assert.match(prompt, /accessory reference is uploaded image 2/)
+    assert.match(prompt, /outfit references are uploaded images 1, 2, in that order/)
     assert.match(prompt, /never the person/)
   })
 
@@ -241,7 +248,7 @@ describe('character-sheet no-reference (사진 없음 분기)', () => {
 
 describe('character-sheet 사진+프롬프트 같이 둠 (탭 없음)', () => {
   test('둘 다 있으면 사진이 정본이고 프롬프트는 추가 지시로 붙는다', () => {
-    const inputs = { name: '유나', referenceImage: img, extraPrompt: '표정은 부드럽게', outfitImage: img }
+    const inputs = { name: '유나', referenceImage: img, extraPrompt: '표정은 부드럽게', outfitImages: [img] }
     const prompt = buildCharacterSheetPrompt(inputs)
     assert.ok(prompt.startsWith(CHARACTER_SHEET_FIXED_PROMPT))
     assert.match(prompt, /USER ADDITIONAL INSTRUCTIONS — 표정은 부드럽게/)

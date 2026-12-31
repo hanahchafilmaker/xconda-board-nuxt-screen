@@ -28,9 +28,10 @@ export default defineEventHandler(async (event) => {
     // 사진과 프롬프트는 같이 받는다. 둘 중 하나는 필수, 둘 다 있어도 된다.
     referenceImage: String(body!.referenceImage ?? ''),
     outfitText: String(body!.outfitText ?? ''),
-    outfitImage: String(body!.outfitImage ?? ''),
-    accessoryText: String(body!.accessoryText ?? ''),
-    accessoryImage: String(body!.accessoryImage ?? ''),
+    // 의상 사진 배열 (최대 6장, 착용 액세서리 포함). 상한 초과는 검증에서 400.
+    outfitImages: Array.isArray(body!.outfitImages)
+      ? body!.outfitImages.map(v => String(v ?? ''))
+      : [],
     extraPrompt: String(body!.extraPrompt ?? ''),
   }
   const errors = validateCharacterSheetInputs(inputs)
