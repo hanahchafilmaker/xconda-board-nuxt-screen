@@ -5719,5 +5719,10 @@
   "장 넣었고": "added and",
   "장 골랐어요.": "selected.",
   "의상 사진이나 의상 프롬프트 둘 중 하나만 쓰면 돼요. 둘 다 넣어도 돼요.": "Use either outfit photos or the outfit prompt — one is enough. You can also add both.",
-  "사진이나 프롬프트 둘 중 하나만 쓰면 돼요. 둘 다 넣어도 되는데, 그때는 사진이 기준이고 프롬프트는 추가 지시로 붙어요.": "Use either a photo or a prompt — one is enough. You can also add both; then the photo is the reference and the prompt is an extra instruction."
+  "사진이나 프롬프트 둘 중 하나만 쓰면 돼요. 둘 다 넣어도 되는데, 그때는 사진이 기준이고 프롬프트는 추가 지시로 붙어요.": "Use either a photo or a prompt — one is enough. You can also add both; then the photo is the reference and the prompt is an extra instruction.",
+  "로컬 저장": "Save locally",
+  "라이브러리 저장": "Save to library",
+  "운영 연동 후 계정 라이브러리에 저장돼요": "Saving to your account library will be available after the production integration",
+  "라이브러리 저장은 운영 연동 후 가능해요 · 새로고침하면 사라지니 로컬 저장해 주세요": "Library saving comes after the production integration · Save locally before refreshing",
+  "만든 시트는 이 화면에서만 보여요. 새로고침하면 사라지니 로컬 저장해 주세요.": "Sheets only show on this screen. Save them locally before refreshing."
 }

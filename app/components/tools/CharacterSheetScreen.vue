@@ -7,14 +7,15 @@
      의상 프롬프트)이며 선택이다(2026-12-31 Cha).
      생성 전 중앙은 템플릿 예시, 생성 후에는 최신 결과가 그 자리에 표시되고
      오른쪽 목록에서 고른 시트도 중앙에 표시된다.
-     → 견적 확인·승인 → 서버 생성 → 이 화면 세션에서만 표시(로컬 저장 안 함)
-     → 다운로드·플렉스보드·영상 생성으로 전달.
+     → 견적 확인·승인 → 서버 생성 → 이 화면 세션에서만 표시
+     → 로컬 저장(기기 다운로드)·라이브러리 저장(계정, 운영 연동 전 안내만)
+     → 플렉스보드·영상 생성으로 전달 (2026-12-31 Cha 저장 버튼 2개).
      과금은 모델별 정책 단가(별표5). 기본 Nano Banana Pro 2K = 59cr 확정(2026-12-31 Cha).
      우선 Nano Banana Pro만 연다(2026-12-31 Cha). 토큰 미설정·단가 미확인은
      가짜 차감·가짜 성공 없이 안내로 막는다. 레이아웃은 폭 기준 반응형, 헤더·메뉴는 공통 셸. -->
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { Check, Download, ImagePlus, Pencil, Plus, RefreshCw, Trash2, X } from '@lucide/vue'
+import { Check, Download, ImagePlus, Library, Pencil, Plus, RefreshCw, Trash2, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { libraryAccount } from '~/composables/useAccount'
 import { createLibraryCatalog } from '~/data/library-assets'
@@ -205,7 +206,7 @@ async function confirmMake() {
       method: 'POST',
       body: { ...pendingInputs.value, ...pendingSelection.value, approved: true, approvedCreditCost: serverQuote.value.creditCost },
     })
-    // 로컬 저장 안 함 (2026-12-31 Cha). 이 화면 세션에서만 보여준다.
+    // 브라우저 저장은 안 한다. 이 화면 세션에서만 보여주고, 저장은 버튼으로 한다.
     const made = {
       id: `sheet-${Date.now()}-${sheets.value.length}`,
       name: pendingInputs.value.name,
@@ -229,8 +230,9 @@ async function confirmMake() {
   }
 }
 
-// ── 만든 시트 (이 화면 세션에서만, 저장 안 함) ──────────────────────────
-// 새로고침하면 사라진다. 계정 저장은 운영 이식 때 붙인다.
+// ── 만든 시트 (이 화면 세션에서만 표시) ─────────────────────────────────
+// 새로고침하면 사라진다. 로컬 저장은 기기 다운로드, 라이브러리 저장은
+// 계정 저장이라 운영 연동 전에는 안내만 띄운다 (2026-12-31 Cha).
 const sheets = ref([])
 // 중앙에 보여줄 시트. 생성 직후에는 최신 결과, 목록에서 고르면 그 시트.
 // 고른 시트가 삭제되면 최신 시트로 돌아가고, 없으면 템플릿 예시를 보여준다.
@@ -255,11 +257,15 @@ function confirmDelete() {
   deleteTarget.value = null
   toast.success('시트를 삭제했어요')
 }
-function downloadSheet(sheet) {
+function saveSheetLocally(sheet) {
   const a = document.createElement('a')
   a.href = sheet.image
   a.download = `${sheet.name || 'character-sheet'}.png`
   a.click()
+}
+function saveSheetToLibrary() {
+  // 운영 연동 전에는 저장된 것처럼 하지 않는다.
+  toast.info('운영 연동 후 계정 라이브러리에 저장돼요')
 }
 function regenerate(sheet) {
   askMake({ name: sheet.name, ...sheet.inputs })
@@ -361,6 +367,10 @@ function stageSheet(sheet, target) {
           <p class="mb-2 text-(length:--x-text-xs) text-(--x-text-3)" data-center-title>{{ selectedSheet ? `만든 시트 · ${selectedSheet.name}` : '시트 미리보기 · 템플릿' }}</p>
           <XCharacterSheet v-if="selectedSheet" :image="selectedSheet.image" :alt="`만든 시트 ${selectedSheet.name} — 정면 전신·후면 전신·얼굴 클로즈업 3패널`" :caption="false" data-center-result />
           <XCharacterSheet v-else />
+          <div v-if="selectedSheet" class="mt-3 flex flex-wrap gap-1.5" data-center-save>
+            <XButton size="sm" variant="outline" class="gap-1 px-3 text-(length:--x-text-sm) text-(--x-text)" title="내 기기에 파일로 받아요" data-local-save @click="saveSheetLocally(selectedSheet)"><Download :size="14" />로컬 저장</XButton>
+            <XButton size="sm" variant="outline" class="gap-1 px-3 text-(length:--x-text-sm) text-(--x-text)" title="계정 라이브러리에 저장해요" data-library-save @click="saveSheetToLibrary"><Library :size="14" />라이브러리 저장</XButton>
+          </div>
           <div class="pt-4">
             <p class="text-(length:--x-text-xs) font-medium">모델</p>
             <SelectMenu v-model="modelId" searchable aria-label="모델" :options="modelOptions"><template #default="{ selected }"><XButton variant="outline" class="service-model-btn mt-1 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate" data-sheet-model><span>{{ selected.label }}</span></XButton></template></SelectMenu>
@@ -371,7 +381,7 @@ function stageSheet(sheet, target) {
             </div>
             <p v-if="!generatable" class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)" data-model-not-connected>이 모델은 생성 서버 연동 전이에요. 견적만 확인할 수 있어요.</p>
           </div>
-          <div class="mt-3 flex items-center gap-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 안 함 · 새로고침하면 사라져요</p></div>
+          <div class="mt-3 flex items-start gap-3"><p class="shrink-0 text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">라이브러리 저장은 운영 연동 후 가능해요 · 새로고침하면 사라지니 로컬 저장해 주세요</p></div>
           <p v-if="formError" class="mt-3 rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert" data-form-error>{{ formError }}</p>
           <div class="mt-3">
             <XButton size="lg" type="button" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="askMake()">{{ making ? '만드는 중' : '캐릭터 시트 만들기' }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ quoteLabel }}</span></XButton>
@@ -380,7 +390,7 @@ function stageSheet(sheet, target) {
       </XCard>
       <div class="min-w-0 flex-1 service-tool-results">
       <h2 class="m-0 text-(length:--x-text-sm) font-semibold">만든 시트 · {{ sheets.length }}장</h2>
-      <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">만든 시트는 이 화면에서만 보여요. 새로고침하면 사라지니 다운로드해 주세요.</p>
+      <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">만든 시트는 이 화면에서만 보여요. 새로고침하면 사라지니 로컬 저장해 주세요.</p>
       <p v-if="!sheets.length" class="mt-3 rounded-md border border-dashed border-(--x-border) px-3 py-6 text-center text-(length:--x-text-xs) text-(--x-text-3)">아직 만든 시트가 없어요. 인물 사진이나 프롬프트를 넣고 만들어 보세요.</p>
       <div v-else class="mt-2 grid grid-cols-2 gap-2 pb-4" data-made-sheets>
         <XCard v-for="sh in sheets" :key="sh.id" class="w-full min-w-0 gap-0 overflow-hidden py-0" :class="selectedSheet?.id === sh.id ? 'ring-2 ring-(--x-brand)' : ''" data-sheet-card>
@@ -395,7 +405,8 @@ function stageSheet(sheet, target) {
               <div class="flex flex-wrap gap-1.5">
                 <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" :disabled="making" @click="regenerate(sh)"><RefreshCw :size="13" />다시 만들기</XButton>
                 <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" @click="renameTarget = sh; renameText = sh.name"><Pencil :size="13" />이름 수정</XButton>
-                <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" @click="downloadSheet(sh)"><Download :size="13" />다운로드</XButton>
+                <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" title="내 기기에 파일로 받아요" data-local-save @click="saveSheetLocally(sh)"><Download :size="13" />로컬 저장</XButton>
+                <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" title="계정 라이브러리에 저장해요" data-library-save @click="saveSheetToLibrary"><Library :size="13" />라이브러리 저장</XButton>
                 <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" @click="deleteTarget = sh"><Trash2 :size="13" />삭제</XButton>
               </div>
             </div>

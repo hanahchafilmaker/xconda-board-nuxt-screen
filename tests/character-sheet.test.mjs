@@ -1,6 +1,7 @@
 // 캐릭터 시트 공유 로직 검증 — 고정 프롬프트, 우선순위 규칙, 입력 검증.
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import {
   CHARACTER_SHEET_FIXED_PROMPT,
   buildCharacterSheetPrompt,
@@ -266,5 +267,22 @@ describe('character-sheet 사진+프롬프트 같이 둠 (탭 없음)', () => {
     const prompt = buildCharacterSheetPrompt({ extraPrompt: '30대 여성' })
     assert.ok(prompt.startsWith(CHARACTER_SHEET_PROMPT_NO_REFERENCE))
     assert.match(prompt, /APPEARANCE DESCRIPTION — 30대 여성/)
+  })
+})
+
+describe('character-sheet 저장 버튼 2개', () => {
+  const screen = readFileSync(new URL('../app/components/tools/CharacterSheetScreen.vue', import.meta.url), 'utf8')
+
+  test('로컬 저장·라이브러리 저장 버튼이 카드와 중앙 결과에 있다', () => {
+    assert.equal((screen.match(/data-local-save/g) ?? []).length, 2)
+    assert.equal((screen.match(/data-library-save/g) ?? []).length, 2)
+    assert.match(screen, /로컬 저장/)
+    assert.match(screen, /라이브러리 저장/)
+    assert.doesNotMatch(screen, />다운로드<\/XButton>/)
+  })
+
+  test('라이브러리 저장은 운영 연동 전 안내만 하고 가짜 성공을 표시하지 않는다', () => {
+    assert.match(screen, /운영 연동 후 계정 라이브러리에 저장돼요/)
+    assert.doesNotMatch(screen, /라이브러리에 저장됐어요|라이브러리 저장 완료/)
   })
 })
