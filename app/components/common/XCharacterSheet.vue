@@ -2,7 +2,7 @@
      무조건 이 형태: 회색 배경, 정면 전신 · 후면 전신 · 얼굴 클로즈업 3패널.
      인물 준비 화면과 AI 제작 맡기기 레퍼런스 단계가 같은 미리보기를 쓴다. -->
 <script setup>
-import templateImg from '~/assets/img/character-sheet-template.png'
+import templateImg from '~/assets/character-sheet-template'
 
 defineProps({
   caption: { type: Boolean, default: true },

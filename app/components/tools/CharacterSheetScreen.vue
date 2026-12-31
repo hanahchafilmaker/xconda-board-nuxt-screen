@@ -1,16 +1,22 @@
 <!-- 캐릭터 시트 — 실제 동작 화면 (2026-12-31)
-     인물 레퍼런스(필수) + 의상·착용 액세서리(선택) → 견적 확인·승인 → 서버 생성
+     인물 레퍼런스(필수) + 의상·착용 액세서리(선택) → 모델별 견적 확인·승인 → 서버 생성
      → 개인 라이브러리(브라우저 IndexedDB) 자동 저장 → 플렉스보드·영상 생성으로 전달.
-     크레딧 단가/토큰이 서버에 설정되지 않으면 가짜 차감·가짜 성공 없이 미설정으로 막는다.
-     레이아웃은 폭 기준 반응형, 헤더·메뉴는 공통 셸. -->
+     과금은 모델별 정책 단가(별표5). 기본 Nano Banana Pro 2K = 59cr 확정(2026-12-31 Cha).
+     실제 생성은 nano-banana-pro만 연동됨. 다른 모델·토큰 미설정·단가 미확인은
+     가짜 차감·가짜 성공 없이 안내로 막는다. 레이아웃은 폭 기준 반응형, 헤더·메뉴는 공통 셸. -->
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { Check, Download, ImagePlus, Pencil, Plus, RefreshCw, Trash2, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { libraryAccount } from '~/composables/useAccount'
 import { createLibraryCatalog } from '~/data/library-assets'
 import { useReferenceTransferStore } from '~/stores/reference-transfer'
-import { checkSheetFile, validateCharacterSheetInputs } from '#shared/character-sheet'
+import { IMAGE_MODELS, imagePrice } from '~/data/models'
+import {
+  CHARACTER_SHEET_DEFAULT_MODEL, CHARACTER_SHEET_DEFAULT_RESOLUTION,
+  characterSheetPrice, checkSheetFile, isCharacterSheetGeneratable,
+  validateCharacterSheetInputs,
+} from '#shared/character-sheet'
 import {
   addCharacterSheet, deleteCharacterSheet, listCharacterSheets, renameCharacterSheet,
 } from '~/composables/useCharacterSheetLibrary'
@@ -21,6 +27,7 @@ defineProps({
 
 // ── 입력 ────────────────────────────────────────────────────────────────
 const sheetName = ref('')
+const extraPrompt = ref('')
 const reference = ref(null) // { name, dataUrl }
 const slots = ref({
   outfit: { text: '', image: null }, // image: { name, dataUrl }
@@ -65,6 +72,37 @@ function confirmPick() {
   pickerFor.value = null
 }
 
+// ── 모델·해상도·품질 (참조 이미지를 받는 모델만, Z Image 제외) ──────────
+const sheetModels = IMAGE_MODELS.filter(m => m.refImage > 0)
+const modelId = ref(CHARACTER_SHEET_DEFAULT_MODEL)
+const spec = computed(() => sheetModels.find(m => m.id === modelId.value) ?? sheetModels[0])
+const resolution = ref(CHARACTER_SHEET_DEFAULT_RESOLUTION)
+const quality = ref('Medium')
+const modelOptions = computed(() => sheetModels.map(m => ({
+  value: m.id,
+  label: m.label,
+  badge: isCharacterSheetGeneratable(m.id) ? undefined : '연동 전',
+  desc: m.desc,
+})))
+const resolutionOptions = computed(() => spec.value.resolutions.map(v => ({ value: v, label: v })))
+const qualityOptions = computed(() => (spec.value.qualityOptions ?? []).map(v => ({ value: v, label: v })))
+const generatable = computed(() => isCharacterSheetGeneratable(modelId.value))
+watch(modelId, () => {
+  resolution.value = spec.value.resolutions.includes('2K') ? '2K' : spec.value.resolutions[0]
+  quality.value = (spec.value.qualityOptions ?? []).includes('Medium')
+    ? 'Medium'
+    : (spec.value.qualityOptions?.[0] ?? 'Medium')
+})
+const refCount = computed(() =>
+  (reference.value ? 1 : 0)
+  + (slots.value.outfit.image ? 1 : 0)
+  + (slots.value.accessory.image ? 1 : 0))
+// 견적 1장 기준. imagePrice가 null인 Kling Image O1·Grok Imagine Pro는
+// 정책 별표5의 개명 단가(Kling Image 4.0·Grok Imagine Image 2.0)로 보완한다.
+const localPrice = computed(() =>
+  imagePrice(spec.value, resolution.value, 1, { refImages: refCount.value, quality: quality.value })
+  ?? characterSheetPrice(modelId.value, resolution.value, refCount.value, quality.value))
+
 function currentInputs() {
   return {
     name: sheetName.value.trim(),
@@ -73,34 +111,37 @@ function currentInputs() {
     outfitImage: slots.value.outfit.image?.dataUrl || '',
     accessoryText: slots.value.accessory.text.trim(),
     accessoryImage: slots.value.accessory.image?.dataUrl || '',
+    extraPrompt: extraPrompt.value.trim(),
   }
 }
 
 // ── 견적 → 승인 → 생성 ──────────────────────────────────────────────────
-const quote = ref(null) // { configured, creditCost, model, tokenConfigured }
+const serverQuote = ref(null) // 서버 재계산 견적 { creditCost, generatable, tokenConfigured, configured }
 const quoteLoading = ref(false)
 const confirmOpen = ref(false)
 const making = ref(false)
 const pendingInputs = ref(null)
+const pendingSelection = ref(null) // { model, resolution, quality, refCount }
 
-async function loadQuote() {
+const quoteLabel = computed(() =>
+  localPrice.value === null ? '단가 확인 중' : `${localPrice.value.toLocaleString('ko-KR')}크레딧`)
+
+async function loadServerQuote(selection) {
   quoteLoading.value = true
   try {
-    quote.value = await $fetch('/api/character-sheet/quote')
+    serverQuote.value = await $fetch('/api/character-sheet/quote', { query: selection })
   } catch {
     // 정적 배포 등 서버 라우트가 없는 환경 — 미연결로 취급한다 (가짜 견적 금지)
-    quote.value = { configured: false, creditCost: null, model: '', tokenConfigured: false }
+    serverQuote.value = {
+      creditCost: localPrice.value,
+      generatable: generatable.value,
+      tokenConfigured: false,
+      configured: false,
+    }
   } finally {
     quoteLoading.value = false
   }
 }
-onMounted(loadQuote)
-
-const quoteLabel = computed(() => {
-  if (quoteLoading.value) return '크레딧 확인 중'
-  if (quote.value?.configured) return `${quote.value.creditCost.toLocaleString('ko-KR')}크레딧`
-  return '크레딧 단가 미설정'
-})
 
 function askMake(inputs = currentInputs()) {
   if (making.value) return
@@ -112,18 +153,26 @@ function askMake(inputs = currentInputs()) {
     return
   }
   pendingInputs.value = inputs
+  pendingSelection.value = {
+    model: modelId.value,
+    resolution: resolution.value,
+    quality: qualityOptions.value.length ? quality.value : undefined,
+    refCount: [inputs.referenceImage, inputs.outfitImage, inputs.accessoryImage]
+      .filter(v => (v || '').trim()).length,
+  }
+  serverQuote.value = null
   confirmOpen.value = true
-  if (!quote.value) loadQuote()
+  loadServerQuote(pendingSelection.value)
 }
 
 async function confirmMake() {
-  if (making.value || !pendingInputs.value || !quote.value?.configured) return
+  if (making.value || !pendingInputs.value || !serverQuote.value?.configured) return
   making.value = true
   formError.value = ''
   try {
     const result = await $fetch('/api/character-sheet/generate', {
       method: 'POST',
-      body: { ...pendingInputs.value, approved: true, approvedCreditCost: quote.value.creditCost },
+      body: { ...pendingInputs.value, ...pendingSelection.value, approved: true, approvedCreditCost: serverQuote.value.creditCost },
     })
     const saved = await addCharacterSheet({
       name: pendingInputs.value.name,
@@ -136,6 +185,7 @@ async function confirmMake() {
         outfitImage: pendingInputs.value.outfitImage,
         accessoryText: pendingInputs.value.accessoryText,
         accessoryImage: pendingInputs.value.accessoryImage,
+        extraPrompt: pendingInputs.value.extraPrompt,
       },
     })
     sheets.value = [saved, ...sheets.value]
@@ -272,9 +322,24 @@ function stageSheet(sheet, target) {
         <CardContent class="space-y-0 p-5">
           <p class="mb-2 text-(length:--x-text-xs) text-(--x-text-3)">시트 미리보기 · 템플릿</p><XCharacterSheet />
           <div class="pt-4">
+            <p class="text-(length:--x-text-xs) font-medium">모델</p>
+            <SelectMenu v-model="modelId" searchable aria-label="모델" :options="modelOptions"><template #default="{ selected }"><XButton variant="outline" class="service-model-btn mt-1 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate" data-sheet-model><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutionOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-sheet-resolution>{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
+            </div>
+            <p v-if="!generatable" class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)" data-model-not-connected>이 모델은 생성 서버 연동 전이에요. 견적만 확인할 수 있어요.</p>
+          </div>
+          <div class="pt-4">
             <label for="pc-07-name" class="block text-(length:--x-text-xs)">이름 · 필수</label>
             <XInput id="pc-07-name" v-model="sheetName" placeholder="예) 유나 — 해변 운전자" maxlength="60" :invalid="Boolean(fieldError.name)" class="mt-2 w-full" data-sheet-name />
             <p v-if="fieldError.name" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.name }}</p>
+          </div>
+          <div class="pt-4">
+            <label for="pc-07-extra-prompt" class="block text-(length:--x-text-xs)">추가 프롬프트 · 선택</label>
+            <XTextarea id="pc-07-extra-prompt" v-model="extraPrompt" rows="3" maxlength="1000" placeholder="예) 표정은 부드럽게, 머리는 단정하게" aria-label="추가 프롬프트" :invalid="Boolean(fieldError.extraPrompt)" class="mt-2 w-full" data-extra-prompt />
+            <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">3패널 템플릿 구조는 바뀌지 않아요. {{ extraPrompt.length.toLocaleString('ko-KR') }} / 1,000자</p>
+            <p v-if="fieldError.extraPrompt" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.extraPrompt }}</p>
           </div>
           <div class="flex items-center gap-3 pt-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)"><SaveTarget /></p></div>
           <p v-if="formError" class="mt-3 rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert" data-form-error>{{ formError }}</p>
@@ -311,19 +376,35 @@ function stageSheet(sheet, target) {
       <!-- 견적 확인·승인 -->
       <XModal v-if="confirmOpen" title="만들기 전에 확인해 주세요" size="sm" sheet @close="confirmOpen = false">
         <div v-if="quoteLoading" class="py-2 text-(length:--x-text-sm) text-(--x-text-3)" role="status">크레딧 확인 중</div>
-        <template v-else-if="quote?.configured">
-          <p class="text-(length:--x-text-sm) leading-relaxed"><strong>{{ pendingInputs?.name }}</strong> 시트를 만들면 <strong>{{ quote.creditCost.toLocaleString('ko-KR') }}크레딧</strong>이 필요해요.</p>
+        <template v-else-if="serverQuote && serverQuote.creditCost === null">
+          <p class="text-(length:--x-text-sm) font-semibold leading-relaxed" data-quote-unknown>단가 확인 중이라 만들 수 없어요.</p>
+          <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">입력은 그대로 남아 있어요. 차감된 크레딧은 없어요.</p>
+          <div class="mt-4 flex justify-end gap-2">
+            <XButton class="px-4 font-bold" @click="confirmOpen = false">확인</XButton>
+          </div>
+        </template>
+        <template v-else-if="serverQuote && !serverQuote.generatable">
+          <p class="text-(length:--x-text-sm) leading-relaxed"><strong>{{ pendingInputs?.name }}</strong> 시트 견적은 <strong>{{ serverQuote.creditCost.toLocaleString('ko-KR') }}크레딧</strong>이에요.</p>
+          <p class="mt-2 text-(length:--x-text-sm) font-semibold leading-relaxed" data-quote-not-connected>이 모델은 생성 서버 연동 전이에요. 견적만 확인할 수 있어요.</p>
+          <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">입력은 그대로 남아 있어요. 차감된 크레딧은 없어요.</p>
+          <div class="mt-4 flex justify-end gap-2">
+            <XButton class="px-4 font-bold" @click="confirmOpen = false">확인</XButton>
+          </div>
+        </template>
+        <template v-else-if="serverQuote && !serverQuote.configured">
+          <p class="text-(length:--x-text-sm) leading-relaxed"><strong>{{ pendingInputs?.name }}</strong> 시트 견적은 <strong>{{ serverQuote.creditCost.toLocaleString('ko-KR') }}크레딧</strong>이에요.</p>
+          <p class="mt-2 text-(length:--x-text-sm) font-semibold leading-relaxed" data-quote-unconfigured>생성 서버가 아직 연결되지 않았어요.</p>
+          <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">입력은 그대로 남아 있어요. 차감된 크레딧은 없어요.</p>
+          <div class="mt-4 flex justify-end gap-2">
+            <XButton class="px-4 font-bold" @click="confirmOpen = false">확인</XButton>
+          </div>
+        </template>
+        <template v-else-if="serverQuote">
+          <p class="text-(length:--x-text-sm) leading-relaxed"><strong>{{ pendingInputs?.name }}</strong> 시트를 만들면 <strong>{{ serverQuote.creditCost.toLocaleString('ko-KR') }}크레딧</strong>이 필요해요.</p>
           <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">실패하면 결과물이 저장되지 않아요. 이 프리뷰에서는 실제 잔액 차감이 일어나지 않아요.</p>
           <div class="mt-4 flex justify-end gap-2">
             <XButton variant="outline" class="px-4" :disabled="making" @click="confirmOpen = false">취소</XButton>
             <XButton class="px-4 font-bold" :disabled="making" data-confirm-make @click="confirmMake">{{ making ? '만드는 중' : '승인하고 만들기' }}</XButton>
-          </div>
-        </template>
-        <template v-else>
-          <p class="text-(length:--x-text-sm) font-semibold leading-relaxed" data-quote-unconfigured>크레딧 단가/서버 견적이 아직 설정되지 않아 만들 수 없어요.</p>
-          <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">입력은 그대로 남아 있어요. 차감된 크레딧은 없어요.</p>
-          <div class="mt-4 flex justify-end gap-2">
-            <XButton class="px-4 font-bold" @click="confirmOpen = false">확인</XButton>
           </div>
         </template>
       </XModal>

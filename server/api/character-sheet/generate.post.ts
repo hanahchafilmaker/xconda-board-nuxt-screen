@@ -1,12 +1,16 @@
 // 캐릭터 시트 생성. 견적 확인 → 승인 → 실행 순서가 서버에서도 강제된다.
-// - 크레딧 단가 미설정: 유료 호출 없이 503 (견적 없는 유료 도구는 열지 않는다)
+// - 과금은 모델별 정책 단가(별표5)로 서버가 재계산한다. 단가 없는 조합은 막는다
+// - 실제 생성 호출은 nano-banana-pro만 연결됨. 다른 모델은 미지원 오류로 막는다
 // - 토큰 미설정: 유료 호출 없이 503 미연결 오류
-// - 승인(approved)과 승인한 견적 금액이 서버 단가와 다르면 409로 막는다
+// - 승인(approved)과 승인한 견적 금액이 서버 계산 견적과 다르면 409로 막는다
 // 실제 잔액 차감·복구는 운영 계정 연동 몫이다. 이 프리뷰 서버는 차감을 흉내 내지 않는다.
 import { CHARACTER_SHEET_PROMPT_VERSION, validateCharacterSheetInputs, type CharacterSheetInputs } from '#shared/character-sheet'
-import { buildReplicateInput, characterSheetConfig, isSupportedSheetModel } from '../../utils/character-sheet'
+import { buildReplicateInput, characterSheetQuote, characterSheetToken, CHARACTER_SHEET_REPLICATE_MODEL } from '../../utils/character-sheet'
 
 interface GenerateBody extends Partial<CharacterSheetInputs> {
+  model?: string
+  resolution?: string
+  quality?: string
   approved?: boolean
   approvedCreditCost?: number
 }
@@ -26,6 +30,7 @@ export default defineEventHandler(async (event) => {
     outfitImage: String(body!.outfitImage ?? ''),
     accessoryText: String(body!.accessoryText ?? ''),
     accessoryImage: String(body!.accessoryImage ?? ''),
+    extraPrompt: String(body!.extraPrompt ?? ''),
   }
   const errors = validateCharacterSheetInputs(inputs)
   if (errors.length) {
@@ -36,31 +41,39 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const { token, model, creditCost } = characterSheetConfig()
+  const model = String(body!.model || 'nano-banana-pro')
+  const resolution = String(body!.resolution || '2K')
+  const quality = body!.quality ? String(body!.quality) : undefined
+  // 참조 수는 클라이언트 신고값이 아니라 실제 첨부 이미지 수로 센다
+  const refCount = [inputs.referenceImage, inputs.outfitImage, inputs.accessoryImage]
+    .filter(v => (v || '').trim()).length
+  const quote = characterSheetQuote(model, resolution, refCount, quality)
+  const creditCost = quote.creditCost
   if (creditCost === null) {
-    fail(503, 'CREDIT_NOT_CONFIGURED', '크레딧 단가/서버 견적이 아직 설정되지 않아 만들 수 없어요. 차감된 크레딧은 없어요.')
-  }
-  if (!token) {
-    fail(503, 'GENERATOR_NOT_CONNECTED', '생성 서버가 아직 연결되지 않았어요. 차감된 크레딧은 없어요.')
-  }
-  if (!isSupportedSheetModel(model)) {
-    fail(503, 'MODEL_NOT_SUPPORTED', '설정된 생성 모델의 입력 방식을 확인하지 못해 만들 수 없어요. 차감된 크레딧은 없어요.')
+    fail(400, 'PRICE_UNKNOWN', '이 모델·해상도 조합은 단가 확인 중이라 만들 수 없어요. 차감된 크레딧은 없어요.')
   }
   if (body!.approved !== true || body!.approvedCreditCost !== creditCost) {
     fail(409, 'QUOTE_NOT_APPROVED', '견적을 확인하고 승인한 뒤에 만들 수 있어요.')
+  }
+  if (!quote.generatable) {
+    fail(503, 'MODEL_NOT_CONNECTED', '이 모델은 생성 서버 연동 전이라 아직 만들 수 없어요. 견적만 확인할 수 있어요. 차감된 크레딧은 없어요.')
+  }
+  const token = characterSheetToken()
+  if (!token) {
+    fail(503, 'GENERATOR_NOT_CONNECTED', '생성 서버가 아직 연결되지 않았어요. 차감된 크레딧은 없어요.')
   }
 
   // Replicate 공식 prediction API. Prefer: wait로 완료까지 기다린다.
   let prediction: { id?: string, status?: string, output?: unknown, error?: string }
   try {
-    const res = await fetch(`https://api.replicate.com/v1/models/${model}/predictions`, {
+    const res = await fetch(`https://api.replicate.com/v1/models/${CHARACTER_SHEET_REPLICATE_MODEL}/predictions`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
         Prefer: 'wait=120',
       },
-      body: JSON.stringify({ input: buildReplicateInput(model, inputs) }),
+      body: JSON.stringify({ input: buildReplicateInput(inputs, resolution) }),
       signal: AbortSignal.timeout(180_000),
     })
     prediction = await res.json().catch(() => ({}))
@@ -108,6 +121,7 @@ export default defineEventHandler(async (event) => {
   return {
     image,
     model,
+    resolution,
     creditCost,
     promptVersion: CHARACTER_SHEET_PROMPT_VERSION,
     predictionId: prediction!.id ?? null,

@@ -5676,5 +5676,15 @@
   "의상 · 선택 사진 빼기": "Remove outfit photo",
   "착용 액세서리 · 선택 사진 빼기": "Remove worn accessory photo",
   "프로젝트를 열면 장면 설정 레퍼런스에 들어가요": "Open a project and it will be added to the scene references",
-  "영상 생성 레퍼런스에 넣었어요": "Added to video generation references"
+  "영상 생성 레퍼런스에 넣었어요": "Added to video generation references",
+  "연동 전": "Not connected yet",
+  "이 모델은 생성 서버 연동 전이에요. 견적만 확인할 수 있어요.": "This model is not connected to the generation server yet. You can only check the quote.",
+  "단가 확인 중이라 만들 수 없어요.": "Pricing is still being confirmed, so this cannot be created yet.",
+  "생성 서버가 아직 연결되지 않았어요.": "The generation server is not connected yet.",
+  "시트 견적은": "sheet quote is",
+  "이에요.": "credits.",
+  "추가 프롬프트 · 선택": "Additional prompt · Optional",
+  "추가 프롬프트": "Additional prompt",
+  "예) 표정은 부드럽게, 머리는 단정하게": "e.g. Softer expression, neat hair",
+  "3패널 템플릿 구조는 바뀌지 않아요.": "The 3-panel template structure stays fixed."
 }

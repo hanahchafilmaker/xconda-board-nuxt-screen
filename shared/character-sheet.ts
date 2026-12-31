@@ -39,11 +39,14 @@ export interface CharacterSheetInputs {
   outfitImage?: string
   accessoryText?: string
   accessoryImage?: string
+  /** 사용자 추가 지시 (선택). 고정 템플릿·우선순위 규칙 뒤에 붙고, 충돌 시 템플릿이 우선한다 */
+  extraPrompt?: string
 }
 
 export const CHARACTER_SHEET_LIMITS = {
   nameMax: 60,
   textMax: 300,
+  extraPromptMax: 1000,
   /** 이미지 1장 최대 바이트 (data URI 디코딩 기준 근사) */
   imageMaxBytes: 10 * 1024 * 1024,
   imageTypes: ['image/jpeg', 'image/png', 'image/webp'],
@@ -100,6 +103,9 @@ export function validateCharacterSheetInputs(input: Partial<CharacterSheetInputs
       errors.push({ code: 'TEXT_TOO_LONG', field, message: `설명은 ${CHARACTER_SHEET_LIMITS.textMax}자까지 쓸 수 있어요.` })
     }
   }
+  if ((input.extraPrompt || '').trim().length > CHARACTER_SHEET_LIMITS.extraPromptMax) {
+    errors.push({ code: 'TEXT_TOO_LONG', field: 'extraPrompt', message: `추가 프롬프트는 ${CHARACTER_SHEET_LIMITS.extraPromptMax}자까지 쓸 수 있어요.` })
+  }
   return errors
 }
 
@@ -109,17 +115,18 @@ export function validateCharacterSheetInputs(input: Partial<CharacterSheetInputs
  * 인물 정체성·얼굴·헤어·체형은 언제나 레퍼런스가 기준이고,
  * 의상/액세서리만 입력값이 레퍼런스보다 우선한다. 손에 드는 소품은 만들지 않는다.
  */
-export function buildCharacterSheetPrompt(input: Pick<CharacterSheetInputs, 'outfitText' | 'outfitImage' | 'accessoryText' | 'accessoryImage'>): string {
+export function buildCharacterSheetPrompt(input: Pick<CharacterSheetInputs, 'outfitText' | 'outfitImage' | 'accessoryText' | 'accessoryImage' | 'extraPrompt'>): string {
   const outfitText = (input.outfitText || '').trim()
   const accessoryText = (input.accessoryText || '').trim()
   const hasOutfit = Boolean(outfitText || (input.outfitImage || '').trim())
   const hasAccessory = Boolean(accessoryText || (input.accessoryImage || '').trim())
-  if (!hasOutfit && !hasAccessory) return CHARACTER_SHEET_FIXED_PROMPT
+  const extraPrompt = (input.extraPrompt || '').trim()
+  if (!hasOutfit && !hasAccessory && !extraPrompt) return CHARACTER_SHEET_FIXED_PROMPT
 
-  const lines = [
-    '',
-    'INPUT PRIORITY — The first uploaded image is the person reference and remains the single source of truth for identity, face, age, hairstyle, body proportions, and skin tone. Never change the person.',
-  ]
+  const lines: string[] = ['']
+  if (hasOutfit || hasAccessory) {
+    lines.push('INPUT PRIORITY — The first uploaded image is the person reference and remains the single source of truth for identity, face, age, hairstyle, body proportions, and skin tone. Never change the person.')
+  }
   let imageNo = 1
   if (hasOutfit) {
     imageNo += (input.outfitImage || '').trim() ? 1 : 0
@@ -131,7 +138,13 @@ export function buildCharacterSheetPrompt(input: Pick<CharacterSheetInputs, 'out
     const imgRef = (input.accessoryImage || '').trim() ? ` The accessory reference is uploaded image ${imageNo}.` : ''
     lines.push(`WORN ACCESSORY OVERRIDE — Add only these worn accessories, identical in all three panels:${imgRef}${accessoryText ? ` ${accessoryText}` : ''} Worn accessories only (glasses, hat, jewelry, watch, bag worn on the body). No hand-held props, no furniture, no objects in the hands.`)
   }
-  lines.push('Everything else in the fixed template above stays unchanged: three equal panels, seamless #808080 background, no text, no logos, no divider lines.')
+  if (hasOutfit || hasAccessory) {
+    lines.push('Everything else in the fixed template above stays unchanged: three equal panels, seamless #808080 background, no text, no logos, no divider lines.')
+  }
+  if (extraPrompt) {
+    lines.push(`USER ADDITIONAL INSTRUCTIONS — ${extraPrompt}`)
+    lines.push('TEMPLATE GUARDRAIL — The fixed template above is locked. If any additional instruction conflicts with the template structure (three equal panels, seamless #808080 background, head-omitted full-body front view, full-body rear view, face close-up, same identity and outfit across panels, no text, no logos, no hand-held props), the fixed template wins and the conflicting part must be ignored.')
+  }
   return CHARACTER_SHEET_FIXED_PROMPT + '\n' + lines.join('\n')
 }
 
@@ -140,4 +153,61 @@ export function characterSheetImages(input: CharacterSheetInputs): string[] {
   return [input.referenceImage, input.outfitImage, input.accessoryImage]
     .map(v => (v || '').trim())
     .filter(Boolean)
+}
+
+// ── 모델별 과금 (정책시트 이미지 차감 별표5, 2026-12-31 Cha "모델별로 받아야지") ──
+// 캐릭터 시트 전용 단가는 없다. 이미지 생성과 같은 모델·해상도·품질·참조 수 단가를 쓴다.
+// 기본값 Nano Banana Pro 2K = 59cr 확정 (2026-12-31 Cha).
+// 화면 견적은 app/data/models.ts의 imagePrice를 먼저 쓰고, imagePrice가 null인
+// Kling Image O1(=정책 Kling Image 4.0, 이전 이름)·Grok Imagine Pro(=정책
+// Grok Imagine Image 2.0, 이전 이름)만 이 표로 보완한다. 서버는 이 표로 재계산해
+// 클라이언트 금액을 믿지 않는다. 단가 없는 조합은 null(단가 확인 중, 생성 차단).
+export const CHARACTER_SHEET_DEFAULT_MODEL = 'nano-banana-pro'
+export const CHARACTER_SHEET_DEFAULT_RESOLUTION = '2K'
+export const CHARACTER_SHEET_DEFAULT_CREDIT = 59
+/** 실제 생성 호출이 연결된 모델. 나머지는 견적만 표시하고 생성은 막는다. */
+export const CHARACTER_SHEET_GENERATABLE_MODELS = ['nano-banana-pro'] as const
+
+export function characterSheetPrice(
+  modelId: string,
+  resolution: string,
+  refCount: number,
+  quality?: string,
+): number | null {
+  const refs = Math.max(0, Math.floor(refCount) || 0)
+  const byResolution = (table: Record<string, number>): number | null => table[resolution] ?? null
+  switch (modelId) {
+    case 'seedream-5.5': {
+      const base = byResolution({ '1K': 8, '1.5K': 8, '2K': 14, '4K UHD': 31 })
+      return base === null ? null : base + refs * 3 // 참조 1장당 +3
+    }
+    case 'seedream-5.0-lite':
+      return byResolution({ '2K': 14, '3K': 14 })
+    case 'seedream-5.0-pro': {
+      const base = byResolution({ '1K': 18, '2K': 35 })
+      return base === null ? null : base + Math.max(0, refs - 1) // 참조 2장째부터 +1
+    }
+    case 'nano-banana-2':
+      return byResolution({ '1K': 26, '2K': 40, '4K': 59 })
+    case 'nano-banana-2-lite':
+      return byResolution({ '1K': 13 })
+    case 'nano-banana-pro':
+      return byResolution({ '1K': 59, '2K': 59, '4K': 118 })
+    case 'kling-image-o1': // 정책명 Kling Image 4.0 (2K만, 1K 없음)
+      return byResolution({ '2K': 25 })
+    case 'grok-imagine-image':
+      return byResolution({ '1K': 8 })
+    case 'grok-imagine-pro': // 정책명 Grok Imagine Image 2.0
+      return byResolution({ '1K': 24, '2K': 31 })
+    case 'gpt-image-2.5': {
+      const byQuality: Record<string, number> = { Low: 5, Medium: 18, High: 50, XHigh: 98, Max: 197 }
+      return quality ? (byQuality[quality] ?? null) : null
+    }
+    default:
+      return null
+  }
+}
+
+export function isCharacterSheetGeneratable(modelId: string): boolean {
+  return (CHARACTER_SHEET_GENERATABLE_MODELS as readonly string[]).includes(modelId)
 }

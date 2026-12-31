@@ -83,3 +83,103 @@ describe('character-sheet validation', () => {
     assert.match(checkSheetFile({ type: 'image/png', size: 0 }), /빈 파일/)
   })
 })
+
+import {
+  CHARACTER_SHEET_DEFAULT_CREDIT,
+  CHARACTER_SHEET_DEFAULT_MODEL,
+  CHARACTER_SHEET_DEFAULT_RESOLUTION,
+  characterSheetPrice,
+  isCharacterSheetGeneratable,
+} from '../shared/character-sheet.ts'
+import { IMAGE_MODELS, imagePrice } from '../app/data/models.ts'
+
+describe('character-sheet model pricing (정책 별표5)', () => {
+  test('기본값 Nano Banana Pro 2K = 59cr 확정', () => {
+    assert.equal(CHARACTER_SHEET_DEFAULT_MODEL, 'nano-banana-pro')
+    assert.equal(CHARACTER_SHEET_DEFAULT_RESOLUTION, '2K')
+    assert.equal(CHARACTER_SHEET_DEFAULT_CREDIT, 59)
+    assert.equal(characterSheetPrice('nano-banana-pro', '2K', 1), 59)
+    assert.equal(characterSheetPrice('nano-banana-pro', '1K', 1), 59)
+    assert.equal(characterSheetPrice('nano-banana-pro', '4K', 1), 118)
+  })
+
+  test('참조 수 가산: Seedream 5.5는 장당 +3, 5.0 Pro는 2장째부터 +1', () => {
+    assert.equal(characterSheetPrice('seedream-5.5', '2K', 1), 14 + 3)
+    assert.equal(characterSheetPrice('seedream-5.5', '2K', 3), 14 + 9)
+    assert.equal(characterSheetPrice('seedream-5.0-pro', '2K', 1), 35)
+    assert.equal(characterSheetPrice('seedream-5.0-pro', '2K', 3), 35 + 2)
+  })
+
+  test('GPT Image 2.5는 품질별 단가, 품질 없으면 null', () => {
+    assert.equal(characterSheetPrice('gpt-image-2.5', '2K', 1, 'Low'), 5)
+    assert.equal(characterSheetPrice('gpt-image-2.5', '2K', 1, 'Medium'), 18)
+    assert.equal(characterSheetPrice('gpt-image-2.5', '2K', 1, 'High'), 50)
+    assert.equal(characterSheetPrice('gpt-image-2.5', '2K', 1, 'XHigh'), 98)
+    assert.equal(characterSheetPrice('gpt-image-2.5', '2K', 1, 'Max'), 197)
+    assert.equal(characterSheetPrice('gpt-image-2.5', '2K', 1), null)
+  })
+
+  test('개명 모델은 정책 단가로 보완한다 (Kling Image 4.0 · Grok Imagine Image 2.0)', () => {
+    assert.equal(characterSheetPrice('kling-image-o1', '2K', 1), 25)
+    assert.equal(characterSheetPrice('kling-image-o1', '1K', 1), null) // 정책에 1K 없음
+    assert.equal(characterSheetPrice('grok-imagine-pro', '1K', 1), 24)
+    assert.equal(characterSheetPrice('grok-imagine-pro', '2K', 1), 31)
+  })
+
+  test('서버 단가표와 클라이언트 imagePrice가 일치한다 (1장 기준)', () => {
+    // imagePrice가 null인 개명 모델 2종은 정책표 보완 대상이라 제외하고 위에서 따로 검증
+    const renamed = new Set(['kling-image-o1', 'grok-imagine-pro'])
+    for (const spec of IMAGE_MODELS.filter(m => m.refImage > 0 && !renamed.has(m.id))) {
+      for (const resolution of spec.resolutions) {
+        for (const refCount of [1, 3]) {
+          const qualities = spec.qualityOptions ?? [undefined]
+          for (const quality of qualities) {
+            assert.equal(
+              characterSheetPrice(spec.id, resolution, refCount, quality),
+              imagePrice(spec, resolution, 1, { refImages: refCount, quality }),
+              `${spec.id} ${resolution} ref=${refCount} quality=${quality}`,
+            )
+          }
+        }
+      }
+    }
+  })
+
+  test('실제 생성 연결 모델은 nano-banana-pro뿐이다', () => {
+    assert.equal(isCharacterSheetGeneratable('nano-banana-pro'), true)
+    assert.equal(isCharacterSheetGeneratable('seedream-5.5'), false)
+    assert.equal(isCharacterSheetGeneratable('gpt-image-2.5'), false)
+  })
+})
+
+describe('character-sheet extra prompt', () => {
+  test('추가 프롬프트가 없으면 고정 프롬프트 그대로다', () => {
+    assert.equal(buildCharacterSheetPrompt({ extraPrompt: '  ' }), CHARACTER_SHEET_FIXED_PROMPT)
+  })
+
+  test('추가 프롬프트는 고정 프롬프트 뒤에 가드레일과 함께 붙는다', () => {
+    const prompt = buildCharacterSheetPrompt({ extraPrompt: '표정은 부드럽게' })
+    assert.ok(prompt.startsWith(CHARACTER_SHEET_FIXED_PROMPT))
+    assert.match(prompt, /USER ADDITIONAL INSTRUCTIONS — 표정은 부드럽게/)
+    assert.match(prompt, /TEMPLATE GUARDRAIL/)
+    assert.match(prompt, /the fixed template wins/)
+    assert.doesNotMatch(prompt, /INPUT PRIORITY/)
+  })
+
+  test('의상 규칙 뒤에 추가 프롬프트가 붙는다 (조립 순서)', () => {
+    const prompt = buildCharacterSheetPrompt({ outfitText: '검은 정장', extraPrompt: '미소' })
+    assert.ok(prompt.indexOf('OUTFIT OVERRIDE') < prompt.indexOf('USER ADDITIONAL INSTRUCTIONS'))
+    assert.ok(prompt.indexOf('USER ADDITIONAL INSTRUCTIONS') < prompt.indexOf('TEMPLATE GUARDRAIL'))
+  })
+
+  test('추가 프롬프트 1,000자 초과를 막는다', () => {
+    const errors = validateCharacterSheetInputs({
+      name: '유나', referenceImage: img, extraPrompt: '가'.repeat(1001),
+    })
+    assert.deepEqual(errors.map(e => e.field), ['extraPrompt'])
+    assert.deepEqual(
+      validateCharacterSheetInputs({ name: '유나', referenceImage: img, extraPrompt: '가'.repeat(1000) }),
+      [],
+    )
+  })
+})
