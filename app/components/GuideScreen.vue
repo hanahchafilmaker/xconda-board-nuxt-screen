@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { ArrowRight, Globe, Menu } from '@lucide/vue'
 import { GUIDE_TOOLS, guideToolBySlug } from '~/data/guide-content'
 // 드라이브 가이드 영상 연동(2026-12-31): guide-content의 driveFileId가 있는 도구는
@@ -8,7 +8,7 @@ import sampleGuideVideo from '~/assets/media/sample-result.mp4'
 
 const props = withDefaults(
   defineProps<{ device?: 'pc' | 'ta' | 'mo'; initialTool?: string }>(),
-  { device: 'mo', initialTool: 'sheet' },
+  { device: 'mo', initialTool: '17-turn' },
 )
 
 const selectedSlug = ref(props.initialTool)
@@ -35,6 +35,16 @@ function selectTool(slug: string) {
   selectedSlug.value = slug
   selectedVideoId.value = undefined
 }
+// 탭 27개는 가로 스크롤 행으로 두고, 선택한 탭이 보이도록 스크롤한다.
+const tabsEl = ref<HTMLElement | null>(null)
+watch(() => tool.value.slug, async () => {
+  await nextTick()
+  tabsEl.value?.querySelector('.guide-tab.active')
+    ?.scrollIntoView({ block: 'nearest', inline: 'center' })
+}, { immediate: true })
+const statusLabel = computed(() =>
+  tool.value.status === 'planned' ? '제작 예정'
+    : tool.value.status === 'proposed' ? '번호 제안' : '')
 </script>
 
 <template>
@@ -56,30 +66,35 @@ function selectTool(slug: string) {
     </XHeader>
 
     <!-- 도구 탭 행 -->
-    <nav class="guide-tabs" aria-label="도구 가이드">
+    <nav ref="tabsEl" class="guide-tabs" aria-label="도구 가이드">
       <button
         v-for="item in GUIDE_TOOLS" :key="item.slug" type="button"
         class="guide-tab" :class="{ active: item.slug === tool.slug }"
         :aria-current="item.slug === tool.slug ? 'page' : undefined"
         @click="selectTool(item.slug)"
-      >{{ item.tab.replace('FlexBoard', 'Flex Board') }}</button>
+      ><span class="guide-tab-num">{{ item.number }}</span>{{ item.name.replace('FlexBoard', 'Flex Board') }}</button>
     </nav>
 
     <main class="guide-main">
-      <p class="guide-eyebrow">{{ tool.eyebrow }}</p>
-      <h1 class="guide-title">{{ tool.heading.replace('FlexBoard', 'Flex Board') }}</h1>
+      <p class="guide-eyebrow">{{ tool.number }} · {{ tool.eyebrow }}<span v-if="statusLabel" class="guide-status">{{ statusLabel }}</span></p>
+      <h1 class="guide-title">{{ tool.name.replace('FlexBoard', 'Flex Board') }}</h1>
       <p v-if="tool.subtitle" class="guide-subtitle">{{ tool.subtitle }}</p>
 
       <!-- 가이드 영상: 운영 GuideVideo 방식(플레이스홀더 → 클릭 재생).
            드라이브 파일이 연결된 도구는 드라이브 임베드, 나머지는 샘플 목업. -->
+      <div v-if="tool.status" class="guide-video-wrap guide-video-empty">
+        <p class="guide-video-empty-title">{{ tool.number }} {{ tool.name.replace('FlexBoard', 'Flex Board') }}</p>
+        <p class="guide-video-empty-meta">가이드 영상 {{ statusLabel }}</p>
+      </div>
       <GuideVideo
+        v-else
         :key="`${tool.slug}-${currentVideo?.id ?? 'sample'}`"
         class="guide-video-wrap"
-        :src="tool.videoSrc ?? sampleGuideVideo"
+        :src="sampleGuideVideo"
         :drive-file-id="currentVideo?.id"
-        :title="currentVideo?.title ?? tool.heading.replace('FlexBoard', 'Flex Board')"
-        :meta="currentVideo || tool.videoSrc ? '가이드 영상' : '가이드 영상 · 샘플 영상(목업)'"
-        :duration-label="currentVideo || tool.videoSrc ? '' : '0:05'"
+        :title="currentVideo?.title ?? tool.name.replace('FlexBoard', 'Flex Board')"
+        :meta="currentVideo ? '가이드 영상' : '가이드 영상 · 샘플 영상(목업)'"
+        :duration-label="currentVideo ? '' : '0:05'"
       />
       <div v-if="(tool.driveVideos?.length ?? 0) > 1" class="guide-video-list" aria-label="가이드 영상 목록">
         <button
@@ -91,7 +106,7 @@ function selectTool(slug: string) {
       </div>
 
       <!-- 설명 카드: 실제 가이드 영상이 없어 빈 영상 상자 대신 공통 카드로 -->
-      <XCard class="guide-card">
+      <XCard v-if="tool.description || tool.modes.length" class="guide-card">
         <p v-if="tool.description" class="guide-desc">{{ tool.description }}</p>
         <div v-if="tool.modes.length" class="guide-modes" aria-label="화면 안 모드">
           <XChip v-for="mode in tool.modes" :key="mode">{{ mode }}</XChip>
@@ -122,7 +137,7 @@ function selectTool(slug: string) {
         <span>허브에서 전체 가이드 보기</span>
         <ArrowRight :size="22" aria-hidden="true" />
       </a>
-      <a :href="tool.href[props.device]" class="guide-use">
+      <a v-if="tool.href && tool.useLabel" :href="tool.href[props.device]" class="guide-use">
         <span>{{ tool.useLabel }}</span>
         <span class="guide-use-tag">STUDIO</span>
       </a>
@@ -149,6 +164,11 @@ function selectTool(slug: string) {
 .guide-tabs { display:flex; gap:var(--x-space-8); overflow-x:auto; padding:var(--x-space-12) var(--x-space-16); border-bottom:1px solid var(--x-border); scrollbar-width:none; }
 .guide-tabs::-webkit-scrollbar { display:none; }
 .guide-tab { height:44px; min-height:44px; flex-shrink:0; padding:0 var(--x-space-16) !important; border:0; border-radius:var(--x-radius-md); background:var(--x-elevated); color:var(--x-text-2); font-size:var(--x-text-sm); font-weight:600; cursor:pointer; white-space:nowrap; }
+.guide-tab-num { margin-right:var(--x-space-8); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-weight:800; opacity:.65; }
+.guide-status { margin-left:var(--x-space-8); padding:2px var(--x-space-8); border:1px solid var(--x-border-strong); border-radius:999px; letter-spacing:0; }
+.guide-video-empty { box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--x-space-8); aspect-ratio:16/9; border:1px dashed var(--x-border-strong); border-radius:var(--x-radius-lg, 16px); background:var(--x-panel); text-align:center; padding:var(--x-space-24); }
+.guide-video-empty-title { margin:0; font-size:var(--x-text-base); font-weight:800; }
+.guide-video-empty-meta { margin:0; color:var(--x-text-2); font-size:var(--x-text-sm); }
 .guide-tab.active { background:rgba(253,203,29,0.14); color:var(--x-brand); font-weight:800; box-shadow:inset 0 0 0 1px rgba(253,203,29,0.55); }
 .guide-main { padding:var(--x-space-32) var(--x-space-16) var(--x-space-48); }
 .guide-eyebrow { margin:0 0 var(--x-space-8); color:var(--x-text-3); font-size:var(--x-text-sm); font-weight:600; letter-spacing:.14em; }

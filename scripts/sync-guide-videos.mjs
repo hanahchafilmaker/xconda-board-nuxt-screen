@@ -16,54 +16,43 @@ const OUT = join(ROOT, 'app/data/guide-videos.generated.json')
 const KOREAN_FOLDER = '1I-yQ2IWA8cumPKaRqws4bP-OuV4xQGd9' // xconda_video_guide/Korean
 const CLI = '/opt/hatch/bin/hatch_gws_cli'
 
-// 영상 번호 -> 가이드 도구 slug. 도구당 여러 개 가능. 새 도구가 생기면 여기 한 줄만 추가한다.
-// 23_xx는 웹사이트 매뉴얼 시리즈라 하위 번호까지 키로 쓴다.
+// 영상 번호 -> 가이드 항목 slug. 정책시트 결정 114의 01~27 번호 매핑 기준이다.
+// 23_xx는 웹사이트 매뉴얼 하위 영상이라 23번 항목 목록으로 들어간다.
+// 20은 Video Upscaler(제작 예정)로 바뀌어 기존 20_Turn_Video 파일은 배정하지 않는다(미배정 보고).
+// 22 Lip Sync(제작 예정)·27 MCP Guide(번호 제안)는 아직 영상이 없다.
 const NUMBER_TO_SLUG = {
-  '01': 'image-create',
-  '02': 'video',
-  '03': 'post',
-  '04': 'image-polish',
-  '05': 'image-polish',
-  '06': 'image-polish',
-  '07': 'image-polish',
-  '08': 'video',
-  '09': 'image-polish',
-  '10': 'video',
-  '11': 'image-polish',
-  '12': 'video',
-  '13': 'image-polish',
-  '14': 'post',
-  '15': 'image-polish',
-  '16': 'video',
-  '17': 'sheet',
-  '18': 'blocking-board',
-  '19': 'flex-board',
-  '20': 'video',
-  '21': 'library',
-  '23_01': 'start',
-  '23_02': 'start',
-  '23_04': 'flex-board',
-  '23_05': 'start',
-  '23_06': 'sheet',
-  '23_07': 'video',
-  '23_08': 'image-polish',
-  '23_09': 'blocking-board',
-  '23_10': 'flex-board',
-  '24': 'start',
-  '25': 'workspace',
-  '26': 'start',
-}
-
-// 도구별 대표 영상 번호. 목록 첫 번째로 고정한다. 나머지는 번호순.
-const PRIMARY_NUMBER = {
-  sheet: '17',
-  'image-create': '01',
-  'flex-board': '19',
-  'blocking-board': '18',
-  video: '02',
-  library: '21',
-  workspace: '25',
-  start: '26',
+  '01': '01-image-generator',
+  '02': '02-video-generator',
+  '03': '03-upscale',
+  '04': '04-face-swap',
+  '05': '05-auto-angle-generator',
+  '06': '06-cinematic-image-blender',
+  '07': '07-expression-transformer',
+  '08': '08-directors-cut',
+  '09': '09-art-director-pro',
+  '10': '10-scene-snap',
+  '11': '11-cloth-swap',
+  '12': '12-youtube-ref',
+  '13': '13-spinangle',
+  '14': '14-cinegrade-ai',
+  '15': '15-arrow-view',
+  '16': '16-directors-sequence',
+  '17': '17-turn',
+  '18': '18-blocking-board',
+  '19': '19-flexboard',
+  '21': '21-asset-library',
+  '23_01': '23-website-manual',
+  '23_02': '23-website-manual',
+  '23_04': '23-website-manual',
+  '23_05': '23-website-manual',
+  '23_06': '23-website-manual',
+  '23_07': '23-website-manual',
+  '23_08': '23-website-manual',
+  '23_09': '23-website-manual',
+  '23_10': '23-website-manual',
+  '24': '24-ai-web-drama',
+  '25': '25-workspace-guide',
+  '26': '26-website-quickstart',
 }
 
 function listFolder(folderId) {
@@ -110,12 +99,8 @@ for (const [slug, list] of Object.entries(videos)) {
   }
   videos[slug] = [...byNumber.values()]
 }
-for (const [slug, list] of Object.entries(videos)) {
-  list.sort((a, b) => {
-    const pa = a.number === PRIMARY_NUMBER[slug] ? 0 : 1
-    const pb = b.number === PRIMARY_NUMBER[slug] ? 0 : 1
-    return pa - pb || a.number.localeCompare(b.number)
-  })
+for (const list of Object.values(videos)) {
+  list.sort((a, b) => a.number.localeCompare(b.number))
 }
 
 // 이전 파일(도구당 1개 형식 포함)과 영상 단위로 비교한다.
@@ -141,7 +126,7 @@ if (!process.argv.includes('--check')) {
   writeFileSync(OUT, JSON.stringify(result, null, 2) + '\n')
 }
 const total = nowList.length
-console.log(`연결 ${total}개 (도구 ${Object.keys(videos).length}개): ` +
+console.log(`연결 ${total}개 (항목 ${Object.keys(videos).length}개): ` +
   Object.entries(videos).map(([slug, list]) => `${slug} ${list.length}`).join(', '))
 if (added.length) console.log(`추가됨: ${added.map((e) => `${e.number}(${e.slug})`).join(', ')}`)
 if (removed.length) console.log(`삭제됨(매핑에서 제거): ${removed.map((e) => `${e.number}(${e.slug})`).join(', ')}`)
