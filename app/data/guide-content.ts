@@ -6,6 +6,8 @@
  * 본문은 기존 가이드 문구 재사용 — 없는 콘텐츠는 지어내지 않는다.
  * Turn은 운영 화면 스크린샷(2026-12-12) 문구를 그대로 옮겼다.
  */
+import guideVideos from './guide-videos.generated.json'
+
 export interface GuideTool {
   slug: string
   tab: string
@@ -174,6 +176,15 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     href: { mo: '#mo-43', pc: '#screen-43', ta: '#screen-ta-43' },
   },
 ]
+
+// 드라이브 영상 매핑은 scripts/sync-guide-videos.mjs가 생성한 파일이 정본이다.
+// 영상 추가·삭제·교체는 드라이브에서 하고 스크립트를 다시 돌리면 반영된다.
+const generatedVideos = (guideVideos as { videos: Record<string, { id: string }> }).videos
+for (const tool of GUIDE_TOOLS) {
+  const generated = generatedVideos[tool.slug]
+  if (generated) tool.driveFileId = generated.id
+  else if (tool.driveFileId) delete tool.driveFileId
+}
 
 /** 옛 도구 slug → IA v0.9 화면 slug (기존 딥링크·초기 도구 유지) */
 const GUIDE_SLUG_ALIAS: Record<string, string> = {
