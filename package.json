@@ -2,6 +2,7 @@
   "dependencies": {
     "@formkit/auto-animate": "^0.11.0",
     "@lucide/vue": "^1.0.0",
+    "@nuxt/ui": "^4.13.2",
     "@panzoom/panzoom": "^4.6.2",
     "@pinia/nuxt": "^0.11.1",
     "@tanstack/vue-virtual": "^3.13.60",

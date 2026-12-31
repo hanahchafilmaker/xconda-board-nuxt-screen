@@ -4,9 +4,9 @@ import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { useEventListener, useMediaQuery } from '@vueuse/core'
 import {
-  ArrowUpDown, AudioLines, Box, Building2, Check, ChevronDown, ChevronUp, Clapperboard, CopyPlus, Download, Film,
-  Copy, FolderMinus, FolderOpen, FolderPlus, Image as ImageIcon, Info, LayoutGrid, List, MoreHorizontal, Orbit, Pencil, Play, RefreshCw,
-  Plus, RotateCcw, Scissors, Search, Star, Trash2, Upload, User, X,
+  AudioLines, Box, Check, ChevronDown, ChevronUp, Clapperboard, CopyPlus, Download, Film,
+  Copy, FolderMinus, FolderOpen, Image as ImageIcon, Info, LayoutGrid, List, Orbit, Play, RefreshCw,
+  Plus, RotateCcw, Star, Trash2, Upload, User, X,
 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { isProjectAdmin, hasWorkspace, libraryAccount, saveAccount } from '~/composables/useAccount'
@@ -15,6 +15,10 @@ import { modelLabel } from '~/data/models'
 import { createLibraryCatalog, LIBRARY_PROJECTS, ORG_LIBRARY_PROJECTS } from '~/data/library-assets'
 import { hasLinks, inProject, isLinkedTo, linkTo, renameProjectIn, unlinkFrom } from '~/data/library-links'
 import { useReferenceTransferStore } from '~/stores/reference-transfer'
+import LibraryHeader from '~/components/library/LibraryHeader.vue'
+import LibraryProjectBar from '~/components/library/LibraryProjectBar.vue'
+import LibraryProjectMenu from '~/components/library/LibraryProjectMenu.vue'
+import LibraryFilterBar from '~/components/library/LibraryFilterBar.vue'
 
 const props = defineProps({
   device: { type: String, default: 'pc' }, // pc | ta | mo
@@ -87,10 +91,6 @@ const scopedCount = (t) => {
   const list = t === 'assets' ? assets.value : history.value
   return scope.value === 'all' ? list.length : list.filter(i => inProject(i, currentProject.value)).length
 }
-const tabItems = computed(() => [
-  { value: 'history', label: '생성 기록', count: scopedCount('history') },
-  { value: 'assets', label: '에셋', count: scopedCount('assets') },
-])
 const isProjectEmpty = computed(() => scope.value === 'project' && scopedItems.value.length === 0)
 const query = ref('')
 const kindFilter = ref('all')
@@ -113,6 +113,7 @@ const kindChips = [
   { id: 'background', label: '배경', icon: ImageIcon },
 ]
 const kindCount = id => scopedItems.value.filter(i => id === 'all' || i.kind === id).length
+const kindChipsWithCount = computed(() => kindChips.map(c => ({ id: c.id, label: c.label, count: kindCount(c.id) })))
 
 const visible = computed(() => {
   const q = query.value.trim().toLowerCase()
@@ -446,108 +447,81 @@ watch([tab, scope, currentProject, view], () => {
 
 <template>
 <div ref="rootEl" class="relative flex min-h-0 flex-1 flex-col" @keydown="onMenuKey">
-  <!-- 머리말: 결과가 먼저 보이게 얇게 둔다 (2026-12-27). 설명 문장은 제목 옆 (i)에, 좁은 화면은 이 줄이 헤더 아래에 붙어 있고 라이브러리·탭은 접히는 줄로 내려간다. -->
-  <div class="px-6 py-2 max-md:sticky max-md:top-(--service-header-bottom,56px) max-md:z-20 max-md:bg-(--x-panel)" :class="{ 'border-b border-(--x-elevated)': !foldOpen }">
-    <div class="flex items-center gap-x-3">
-      <div class="flex shrink-0 items-center gap-1.5">
-        <h2 :class="isMo ? 'text-(length:--x-text-base) font-bold' : 'text-(length:--x-text-xl) font-semibold'">라이브러리</h2>
-        <XHint :text="aboutText" side="bottom" align="start" />
-      </div>
-      <!-- 개인·조직 라이브러리는 따로다. 고르면 헤더의 계정과 크레딧도 함께 바뀐다. -->
-      <SegmentControl v-if="canUseOrg && !stacked" v-model="libraryChoice" class="x-seg-keep w-60 min-w-0 p-0!" aria-label="라이브러리 고르기" :options="libraryOptions" />
-      <XTabs v-if="!stacked" v-model="tab" class="shrink-0 flex-nowrap!" label="프로젝트 보기" :tabs="tabItems" />
-      <p v-if="!foldOpen && !stacked" class="flex min-w-0 flex-1 max-lg:hidden items-center gap-1.5 truncate text-(length:--x-text-xs) text-(--x-text-2)">
-        <template v-for="(part, i) in foldSummary" :key="i"><span v-if="i" aria-hidden="true">·</span><span class="truncate">{{ part }}</span></template>
-      </p>
-      <div class="ml-auto flex shrink-0 items-center gap-2">
-        <XButton size="lg" variant="outline" data-asset-upload aria-label="에셋 올리기" title="에셋 올리기" class="flex items-center gap-2 px-4 text-(length:--x-text-sm) max-sm:w-11 max-sm:justify-center max-sm:px-0 md:max-lg:w-11 md:max-lg:justify-center md:max-lg:px-0" @click="fileInput?.click()">
-          <Upload :size="16" /><span class="max-sm:hidden md:max-lg:hidden">에셋 올리기</span>
-        </XButton>
-        <input ref="fileInput" type="file" accept="image/*,video/*,audio/*" multiple class="hidden" aria-label="에셋 올리기" @change="onUpload">
-        <XButton size="icon-lg" variant="outline" :aria-expanded="foldOpen" aria-controls="library-fold" :aria-label="foldOpen ? '위쪽 메뉴 접기' : '위쪽 메뉴 펼치기'" :title="foldOpen ? '위쪽 메뉴 접기' : '위쪽 메뉴 펼치기'" class="flex items-center justify-center px-0" data-own-action @click="toggleFold">
-          <ChevronUp v-if="foldOpen" :size="18" /><ChevronDown v-else :size="18" />
-        </XButton>
-      </div>
-    </div>
-  </div>
+  <!-- 머리말·프로젝트·탭·찾기 도구막대: 공통 컴포넌트(library/) 두 줄로 정리 (2026-12-31).
+       첫 줄 제목+개인/조직+탭+프로젝트+에셋 올리기, 둘째 줄 검색+종류 드롭다운+정렬+보기+더보기.
+       노란 강조는 선택된 탭 하나만. 접기(2026-12-27)는 둘째 줄에만 건다. -->
+  <LibraryHeader
+    :mobile="stacked"
+    :tab="tab"
+    :history-count="scopedCount('history')"
+    :assets-count="scopedCount('assets')"
+    @upload="fileInput?.click()"
+    @update:tab="switchTab"
+  >
+    <template #title-extra><XHint :text="aboutText" side="bottom" align="start" /></template>
+    <!-- 개인·조직 라이브러리는 따로다. 고르면 헤더의 계정과 크레딧도 함께 바뀐다. -->
+    <template v-if="canUseOrg" #account>
+      <SegmentControl v-model="libraryChoice" class="x-seg-keep p-0!" :class="stacked ? 'w-full' : 'w-60 min-w-0'" aria-label="라이브러리 고르기" :options="libraryOptions" />
+    </template>
+    <template #upload-input>
+      <input ref="fileInput" type="file" accept="image/*,video/*,audio/*" multiple class="hidden" aria-label="에셋 올리기" @change="onUpload">
+    </template>
+    <template #project>
+      <LibraryProjectBar
+        :mobile="stacked"
+        :project-value="projectValue"
+        :project-options="projectOptions"
+        @update:project-value="projectValue = $event"
+      />
+    </template>
+    <template #trailing>
+      <XButton size="icon-lg" variant="outline" :aria-expanded="foldOpen" aria-controls="library-fold" :aria-label="foldOpen ? '위쪽 메뉴 접기' : '위쪽 메뉴 펼치기'" :title="foldOpen ? '위쪽 메뉴 접기' : '위쪽 메뉴 펼치기'" class="flex items-center justify-center px-0" data-own-action @click="toggleFold">
+        <ChevronUp v-if="foldOpen" :size="18" /><ChevronDown v-else :size="18" />
+      </XButton>
+    </template>
+  </LibraryHeader>
+  <p v-if="!foldOpen" class="flex min-w-0 items-center gap-1.5 truncate px-6 pt-1 text-(length:--x-text-xs) text-(--x-text-2)">
+    <template v-for="(part, i) in foldSummary" :key="i"><span v-if="i" aria-hidden="true">·</span><span class="truncate">{{ part }}</span></template>
+  </p>
 
-  <!-- 접히는 줄: 프로젝트·찾기 도구막대 -->
+  <!-- 접히는 줄: 찾기 도구막대 -->
   <Transition name="library-fold">
   <div v-show="!folded" id="library-fold" ref="foldEl" class="library-fold bg-(--x-panel)" :class="{ 'is-pinned': pinned }">
   <div class="library-fold-body">
-  <div class="px-6">
-    <div v-if="stacked" class="mb-2 flex flex-col gap-2">
-      <SegmentControl v-if="canUseOrg" v-model="libraryChoice" class="x-seg-keep w-full p-0!" aria-label="라이브러리 고르기" :options="libraryOptions" />
-      <XTabs v-model="tab" label="프로젝트 보기" fill :tabs="tabItems" />
-    </div>
-    <!-- 프로젝트 선택 -->
-    <div class="flex flex-wrap items-center gap-2">
-      <SelectMenu v-model="projectValue" :options="projectOptions" aria-label="프로젝트 선택" searchable>
-        <template #default="{ selected }">
-          <XButton size="lg" variant="outline" class="flex items-center gap-2 px-3 text-(length:--x-text-sm) max-sm:min-w-0 max-sm:flex-1 sm:min-w-55">
-            <FolderOpen :size="16" class="shrink-0 text-(--x-brand)" />
-            <span class="min-w-0 flex-1 truncate text-left">{{ selected?.label }}</span>
-            <XChip class="shrink-0 px-1.5 py-px text-(length:--x-text-xs) font-semibold text-(--x-text-2)">{{ selected?.badge }}</XChip>
-            <ChevronDown :size="15" class="shrink-0 text-(--x-text-3)" />
-          </XButton>
-        </template>
-      </SelectMenu>
-      <XButton size="lg" v-if="isProjectAdmin" variant="outline" class="flex items-center gap-2 px-4 text-(length:--x-text-sm)" data-own-action @click="createOpen = true"><FolderPlus :size="16" />새 프로젝트</XButton>
-      <div v-if="isProjectAdmin" class="relative">
-        <XButton size="icon-lg" variant="outline" aria-label="프로젝트 메뉴" aria-haspopup="menu" :aria-expanded="projMenuOpen" :disabled="!canManageProject"
-          class="flex items-center justify-center disabled:opacity-40"
-          @click="projMenuOpen = !projMenuOpen"><MoreHorizontal :size="18" /></XButton>
-        <div v-if="projMenuOpen" class="x-popover absolute left-0 top-12 z-30 w-55 max-sm:left-auto max-sm:right-0 rounded-xl border border-(--x-border) bg-(--x-elevated) p-1.5 shadow-2xl" role="menu" aria-label="프로젝트 메뉴">
-          <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openCopy"><CopyPlus :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 복사</XMenuItem>
-          <XMenuItem type="button" role="menuitem" class="flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap break-keep rounded-(--x-radius-md) px-3 text-left text-(length:--x-text-sm) font-bold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="openRename"><Pencil :size="16" class="shrink-0 text-(--x-brand)" />프로젝트 이름 변경</XMenuItem>
-        </div>
-      </div>
-      <!-- 좁은 화면에서는 줄을 늘리지 않고 옆으로 민다 (종류 필터와 같은 방식) -->
-      <div class="flex min-w-0 items-center gap-2 max-lg:overflow-x-auto max-sm:basis-full sm:max-lg:flex-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <span class="flex h-11 shrink-0 items-center rounded-xl border border-(--x-border) bg-(--x-card-muted) px-3 text-(length:--x-text-xs) font-bold text-(--x-text-2)">{{ projectKind }} 프로젝트</span>
-        <a v-if="projectKind === '블로킹보드'" :href="href(42)" class="flex h-10 shrink-0 items-center gap-2 rounded-xl bg-(--x-brand) px-4 text-(length:--x-text-sm) font-bold text-(--x-on-brand) no-underline hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><FolderOpen :size="15" />블로킹보드에서 열기</a>
-        <XButton size="lg" variant="outline" :disabled="!canManageProject" title="영상을 컷 카드로 이어 붙이고 AI에게 맡겨요" class="flex shrink-0 items-center gap-2 px-4 text-(length:--x-text-sm) disabled:opacity-40" data-own-action @click="cardEditOpen = true"><Scissors :size="15" />컷 편집</XButton>
-        <XButton size="lg" variant="outline" :disabled="!canManageProject || !projectVideos.length" :title="projectVideos.length ? undefined : '이 프로젝트에는 영상이 없어요'" class="flex shrink-0 items-center gap-2 px-4 text-(length:--x-text-sm) disabled:opacity-40" data-own-action @click="downloadOpen = true"><Download :size="15" />영상 전체 다운로드</XButton>
-        <a :href="href(45)" class="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-(--x-border) bg-(--x-elevated) px-3.5 text-(length:--x-text-sm) font-semibold text-(--x-text) no-underline transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"><Building2 :size="16" class="text-(--x-brand)" />워크스페이스</a>
-      </div>
-      <p v-if="!isProjectAdmin" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-3)"><Info :size="13" />프로젝트 만들기와 이름 변경은 조직 관리자(소유자)만 할 수 있어요</p>
-      <p v-if="scope === 'all'" class="flex items-center gap-2 text-(length:--x-text-xs) text-(--x-text-2)">
-        <span>현재 프로젝트</span><span class="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-semibold text-(--x-text)">{{ currentProject }}</span><span>가져오기 대상</span>
-      </p>
-    </div>
-  </div>
-
-  <!-- 찾기 도구막대 -->
-  <div class="border-b border-(--x-elevated) px-6 py-2">
-    <div class="flex flex-wrap items-center gap-2">
-      <label class="relative min-w-50 flex-1" :class="isMo ? 'w-full basis-full' : 'max-w-75'">
-        <XInput v-model="query" type="search" placeholder="이름·프로젝트·프롬프트로 찾기" aria-label="이름·프로젝트·프롬프트로 찾기" class="w-full"><template #icon><Search :size="16" /></template><template #end><XIconButton v-if="query" type="button" aria-label="검색어 지우기" class="flex h-8 w-8 items-center justify-center rounded-lg text-(--x-text-2) hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" @click="query = ''"><X :size="16" /></XIconButton></template></XInput>
-      </label>
-      <XSelect v-model="sort" aria-label="정렬"><template #icon><ArrowUpDown :size="14" /></template>
-          <option value="recent">최신순</option>
-          <option value="name">이름순</option>
-        </XSelect>
-      <div role="group" aria-label="보기 방식" class="flex gap-1 rounded-xl border border-(--x-border) bg-(--x-card-muted)">
-        <XIconButton type="button" aria-label="그리드 보기" :aria-pressed="view === 'grid'" class="flex h-9 w-11 items-center justify-center rounded-(--x-radius-md) transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="view === 'grid' ? 'bg-white/10 text-(--x-text)' : 'text-(--x-text-3) hover:bg-white/5'" @click="view = 'grid'"><LayoutGrid :size="17" /></XIconButton>
-        <XIconButton type="button" aria-label="리스트 보기" :aria-pressed="view === 'list'" class="flex h-9 w-11 items-center justify-center rounded-(--x-radius-md) transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="view === 'list' ? 'bg-white/10 text-(--x-text)' : 'text-(--x-text-3) hover:bg-white/5'" @click="view = 'list'"><List :size="17" /></XIconButton>
-      </div>
-      <!-- F7: 종류 필터·즐겨찾기를 같은 줄에 (도구막대 1줄) -->
-      <div class="flex gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" :class="isMo ? 'w-full basis-full' : ''" role="group" aria-label="종류 필터">
-      <XChip as="button" type="button" :selected="kindFilter === chip.id" v-for="chip in kindChips" :key="chip.id" :aria-pressed="kindFilter === chip.id"
-        class="flex h-11 shrink-0 items-center gap-2 px-3.5 text-(length:--x-text-sm)"
-        
-        @click="kindFilter = chip.id">
-        {{ chip.label }}<span class="text-(length:--x-text-xs) opacity-70">{{ kindCount(chip.id) }}</span>
-      </XChip>
-      <XChip as="button" type="button" :selected="favOnly" :aria-pressed="favOnly"
-        class="flex h-11 shrink-0 items-center gap-2 px-3.5 text-(length:--x-text-sm)"
-        
-        @click="favOnly = !favOnly">
-        <Star :size="14" :class="favOnly ? 'fill-(--x-brand)' : 'fill-none'" /><span>즐겨찾기만</span>
-      </XChip>
-      </div>
-    </div>
-  </div>
+  <LibraryFilterBar
+    :mobile="stacked"
+    :query="query"
+    :sort="sort"
+    :view="view"
+    :kind-filter="kindFilter"
+    :fav-only="favOnly"
+    :chips="kindChipsWithCount"
+    @update:query="query = $event"
+    @update:sort="sort = $event"
+    @update:view="view = $event"
+    @update:kind-filter="kindFilter = $event"
+    @update:fav-only="favOnly = $event"
+  >
+    <template #actions>
+      <LibraryProjectMenu
+        :menu-open="projMenuOpen"
+        :can-manage="canManageProject"
+        :project-kind="projectKind"
+        :scope="scope"
+        :current-project="currentProject"
+        :workspace-href="href(45)"
+        :blocking-href="href(42)"
+        :is-admin="isProjectAdmin"
+        :can-download="!!projectVideos.length"
+        @toggle-menu="projMenuOpen = !projMenuOpen"
+        @copy="openCopy"
+        @rename="openRename"
+        @create="projMenuOpen = false; createOpen = true"
+        @cut-edit="projMenuOpen = false; cardEditOpen = true"
+        @download="projMenuOpen = false; downloadOpen = true"
+      />
+    </template>
+  </LibraryFilterBar>
   </div>
   </div>
   </Transition>

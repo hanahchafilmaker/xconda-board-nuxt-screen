@@ -29,9 +29,14 @@ export default defineNuxtConfig({
   // 나중에 필요하면 ssr: true 로 뒤집으면 된다.
   ssr: true,
   devtools: { enabled: false },
-  modules: ['@pinia/nuxt', 'shadcn-nuxt', '@vueuse/nuxt'],
+  modules: ['@pinia/nuxt', 'shadcn-nuxt', '@vueuse/nuxt', '@nuxt/ui'],
   // PostHog: 키가 없으면 분석 연동은 완전히 비활성(전송 없음).
   // NUXT_PUBLIC_POSTHOG_KEY / NUXT_PUBLIC_POSTHOG_HOST 환경변수로 주입한다.
+  // Nuxt UI(백오피스 대시보드 기준): 다크는 기존 html.dark 고정이라 color-mode·fonts 모듈은 끔.
+  ui: {
+    colorMode: false,
+    fonts: false,
+  },
   runtimeConfig: {
     // 캐릭터 시트 생성 (서버 전용, 클라이언트에 노출되지 않는다)
     // NUXT_REPLICATE_API_TOKEN — 과금은 모델별 정책 단가(별표5)로 서버가 계산한다.

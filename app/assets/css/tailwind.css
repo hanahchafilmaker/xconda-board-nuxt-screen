@@ -1,4 +1,8 @@
 @import "tailwindcss";
+/* 카탈로그(Storybook) 빌드는 루트가 catalog/라 app 컴포넌트의 토큰 유틸리티
+   (h-(--x-touch-min) 등)가 자동 스캔에서 빠진다. 라이브러리 공통 컴포넌트를 명시 스캔. */
+@source "../../components/library";
+@import "@nuxt/ui";
 @import "tw-animate-css";
 @import "shadcn-vue/tailwind.css";
 
@@ -383,7 +387,19 @@
   --sidebar-accent-foreground: var(--x-text);
   --sidebar-border: var(--x-border);
   --sidebar-ring: var(--x-brand);
-
+  /* Nuxt UI 변수 -> 정본 매핑 (백오피스) */
+  --ui-primary: var(--x-brand);
+  --ui-bg: var(--x-bg);
+  --ui-bg-muted: var(--x-card-muted);
+  --ui-bg-elevated: var(--x-elevated);
+  --ui-bg-accented: var(--x-hover);
+  --ui-border: var(--x-border);
+  --ui-border-muted: var(--x-chip);
+  --ui-border-accented: var(--x-border-strong);
+  --ui-text: var(--x-text);
+  --ui-text-muted: var(--x-text-2);
+  --ui-text-dimmed: var(--x-text-3);
+  --ui-radius: var(--x-radius-md);
 }
 
 /* 정본 토큰을 Tailwind 유틸리티로도 노출 (bg-x-card, text-x-text-2, border-x-border 등) */
@@ -417,10 +433,11 @@
   --color-x-link: var(--x-link);
 }
 
-/* primary(bg-primary 등)는 브랜드 노랑으로 고정한다.
-   shadcn 기본값(var(--primary))은 다크에서 흰색이다. (Nuxt UI 제거 2026-12-21, 값은 그대로) */
+/* shadcn --color-primary(var(--primary), 다크에서 흰색)와 Nuxt UI primary가
+   같은 Tailwind 테마 변수명을 두고 충돌해 UButton/USlider가 흰색으로 나옴.
+   기본 variant 버튼 실사용이 2건뿐(둘 다 bg 직접 지정)이라 primary를 브랜드 노랑으로 통일. */
 @theme inline {
-  --color-primary: var(--x-brand);
+  --color-primary: var(--ui-primary);
 }
 
 /* 모션 이징 토큰을 Tailwind 유틸리티로 노출 (ease-x-out 등) */
