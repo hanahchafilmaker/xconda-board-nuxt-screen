@@ -3,7 +3,7 @@
      -> 경계 보정(기준면 pz 고정) -> WebGL2 스플랫 뷰어 -> 캡처 PNG가 최종 산출물.
      모델(약 143MB)은 "3D 만들기"를 눌렀을 때만 내려받는다. -->
 <script setup>
-import { Camera, Move, RotateCcw, Upload } from '@lucide/vue'
+import { Camera, Download, FileJson, Move, RotateCcw, Upload } from '@lucide/vue'
 
 const ORDER = ['pz', 'px', 'nx', 'nz', 'py', 'ny']
 const NAMES = { pz: '앞', px: '오른쪽', nx: '왼쪽', nz: '뒤', py: '위', ny: '아래' }
@@ -20,6 +20,11 @@ const ready = ref(false)
 const planeFix = ref(true)
 const canvasRef = ref(null)
 const fileRef = ref(null)
+const roomFileRef = ref(null)
+const warnings = ref([])
+const meta = ref(null)
+const roomPlan = ref(null)
+let baseSplats = null
 
 function sampleUrls(id) {
   const urls = {}
@@ -31,8 +36,20 @@ faceUrls.value = sampleUrls('spaceship')
 function pickSample(id) {
   source.value = id
   faceUrls.value = sampleUrls(id)
+  warnings.value = []
   ready.value = false
   status.value = '샘플 6면을 불러왔어요. 3D 만들기를 누르세요.'
+}
+async function validateFaces(urls) {
+  const warns = []
+  for (const f of ORDER) {
+    const img = new Image()
+    await new Promise((res) => { img.onload = res; img.onerror = res; img.src = urls[f] })
+    if (!img.naturalWidth) { warns.push(`${NAMES[f]} 면을 읽지 못했어요`); continue }
+    if (img.naturalWidth !== img.naturalHeight) warns.push(`${NAMES[f]} 면이 정사각이 아니에요 (${img.naturalWidth}×${img.naturalHeight})`)
+    if (Math.min(img.naturalWidth, img.naturalHeight) < 512) warns.push(`${NAMES[f]} 면이 512px보다 작아요 (${img.naturalWidth}×${img.naturalHeight})`)
+  }
+  warnings.value = warns
 }
 function onFiles(e) {
   const files = [...e.target.files]
@@ -49,6 +66,7 @@ function onFiles(e) {
   }
   source.value = 'upload'
   faceUrls.value = urls
+  validateFaces(urls)
   ready.value = false
   status.value = '올린 6면을 불러왔어요. 3D 만들기를 누르세요.'
 }
@@ -133,8 +151,9 @@ function solveCorrection(depths) {
   const scale = { pz: 1 }, shift = { pz: 0 }
   free.forEach((f, i) => { scale[f] = M[2 * i][n] / M[2 * i][2 * i]; shift[f] = M[2 * i + 1][n] / M[2 * i + 1][2 * i + 1] })
   const rmse = arr => Math.sqrt(arr.reduce((s, x) => s + x * x, 0) / arr.length)
+  const before = rmse(pairs.map(([fa, da, fb, db]) => da - db))
   const after = rmse(pairs.map(([fa, da, fb, db]) => (scale[fa] * da + shift[fa]) - (scale[fb] * db + shift[fb])))
-  return { scale, shift, after }
+  return { scale, shift, before, after }
 }
 // 옆면 깊이 색 가이드 스무딩(가벼운 근사): 색이 비슷한 이웃만 평균해 등고선 계단을 줄인다
 function guidedSmooth(img, dep) {
@@ -429,6 +448,95 @@ function capture() {
   status.value = '캡처 PNG를 저장했어요. 이 이미지가 최종 산출물이에요.'
 }
 
+
+// ---- 프로토타입 기능 이식: PLY·메타데이터·roomPlan ----
+function download(blob, name) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob); a.download = name; a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000)
+}
+function exportPly() {
+  if (!splats) return
+  const fields = ['x','y','z','nx','ny','nz','f_dc_0','f_dc_1','f_dc_2','opacity','scale_0','scale_1','scale_2','rot_0','rot_1','rot_2','rot_3']
+  const header = `ply\nformat binary_little_endian 1.0\nelement vertex ${splats.n}\n`
+    + fields.map(f => `property float ${f}\n`).join('') + 'end_header\n'
+  const rec = new Float32Array(splats.n * 17)
+  const shC0 = 0.28209479177387814
+  for (let i = 0; i < splats.n; i++) {
+    const o = i * 17
+    rec[o] = splats.posOp[i*4]; rec[o+1] = splats.posOp[i*4+1]; rec[o+2] = splats.posOp[i*4+2]
+    for (let c = 0; c < 3; c++) rec[o+6+c] = (splats.col[i*4+c] - 0.5) / shC0
+    rec[o+9] = 2.2
+    for (let c = 0; c < 3; c++) rec[o+10+c] = Math.log(Math.max(splats.scale[i*4+c], 1e-4))
+    rec[o+13] = splats.rot[i*4]; rec[o+14] = splats.rot[i*4+1]
+    rec[o+15] = splats.rot[i*4+2]; rec[o+16] = splats.rot[i*4+3]
+  }
+  download(new Blob([header, rec.buffer], { type: 'application/octet-stream' }), `turn-3d-${Date.now()}.ply`)
+  status.value = 'PLY를 저장했어요.'
+}
+function exportMeta() {
+  if (!meta.value) return
+  download(new Blob([JSON.stringify(meta.value, null, 2)], { type: 'application/json' }), `turn-3d-meta-${Date.now()}.json`)
+  status.value = '메타데이터 JSON을 저장했어요.'
+}
+function mergeSplats(a, b) {
+  const cat = (x, y) => { const o = new Float32Array(x.length + y.length); o.set(x); o.set(y, x.length); return o }
+  return { n: a.n + b.n, posOp: cat(a.posOp, b.posOp), col: cat(a.col, b.col), scale: cat(a.scale, b.scale), rot: cat(a.rot, b.rot) }
+}
+function roomPlanSplats(plan, imgCanvas) {
+  const W = plan.width_m || plan.width || 4, D = plan.depth_m || plan.depth || 3
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = Math.max(64, Math.round(512 * D / W))
+  const ctx = cv.getContext('2d')
+  ctx.fillStyle = '#e8e4da'; ctx.fillRect(0, 0, cv.width, cv.height)
+  if (imgCanvas) ctx.drawImage(imgCanvas, 0, 0, cv.width, cv.height)
+  // 프로토타입 roomplan.py와 같은 스키마: elements {type, name, x, z, w, d, color}
+  // x/z는 방 중심 기준 m(+X 오른쪽, +Z 앞쪽), w/d는 가로·세로 크기 m
+  const colors = { wall: '#333333', door: '#c98a2d', window: '#4a90c2', furniture: '#8a7f6a', label: '#666666' }
+  for (const el of plan.elements || []) {
+    ctx.fillStyle = el.color || colors[el.type] || '#666666'
+    const w = el.w || 0.1, d = el.d || 0.1
+    const x = ((el.x || 0) + W / 2 - w / 2) / W * cv.width
+    const y = ((el.z || 0) + D / 2 - d / 2) / D * cv.height
+    ctx.fillRect(x, y, Math.max(2, w / W * cv.width), Math.max(2, d / D * cv.height))
+  }
+  const px = ctx.getImageData(0, 0, cv.width, cv.height).data
+  const step = 4, pos = [], col = [], scl = [], rot = []
+  const spacing = W / cv.width * step
+  for (let gy = 0; gy < cv.height; gy += step) for (let gx = 0; gx < cv.width; gx += step) {
+    const o = (gy * cv.width + gx) * 4
+    pos.push((gx / cv.width - 0.5) * W, -1.49, (gy / cv.height - 0.5) * D, 0.95)
+    col.push(px[o]/255, px[o+1]/255, px[o+2]/255, 1)
+    scl.push(spacing * 0.6, spacing * 0.6, 0.005, 0)
+    rot.push(0.7071, 0.7071, 0, 0)
+  }
+  return { n: pos.length / 4, posOp: new Float32Array(pos), col: new Float32Array(col), scale: new Float32Array(scl), rot: new Float32Array(rot) }
+}
+async function onRoomPlan(e) {
+  const file = e.target.files[0]
+  if (!file) return
+  try {
+    let plan = { width_m: 4, depth_m: 3, elements: [] }, imgCanvas = null
+    if (file.type.includes('json') || file.name.endsWith('.json')) {
+      plan = JSON.parse(await file.text())
+    } else {
+      const img = new Image()
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = URL.createObjectURL(file) })
+      imgCanvas = img
+      plan = { width_m: 4, depth_m: 3 * img.naturalHeight / Math.max(img.naturalWidth, 1), elements: [], image: file.name }
+    }
+    roomPlan.value = plan
+    if (baseSplats && ready.value) {
+      uploadSplats(mergeSplats(baseSplats, roomPlanSplats(plan, imgCanvas)))
+      if (meta.value) meta.value = { ...meta.value, roomPlan: plan }
+      status.value = '평면도를 바닥에 붙였어요.'
+    } else {
+      status.value = '평면도를 불러왔어요. 3D 만들기를 누르면 바닥에 붙어요.'
+      pendingRoom = { plan, imgCanvas }
+    }
+  } catch (err) { status.value = `평면도 오류: ${err?.message || err}` }
+}
+let pendingRoom = null
+
 let estimator = null
 async function run() {
   if (busy.value) return
@@ -489,8 +597,34 @@ async function run() {
     status.value = '3D 공간 만드는 중…'
     await new Promise(r => setTimeout(r, 10))
     const data = buildSplats(colors, depths, corr)
+    baseSplats = data
+    const median = arr => { const a = [...arr].filter(Number.isFinite).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null }
+    const medians = {}, bbox = { min: [1e9,1e9,1e9], max: [-1e9,-1e9,-1e9] }
+    for (const f of ORDER) medians[f] = +(corr.scale[f] * median(depths[f].data) + corr.shift[f]).toFixed(3)
+    for (let i = 0; i < data.n; i++) for (let c = 0; c < 3; c++) {
+      const v = data.posOp[i*4+c]
+      if (v < bbox.min[c]) bbox.min[c] = v
+      if (v > bbox.max[c]) bbox.max[c] = v
+    }
+    let jumps = 0, total = 0
+    for (const f of ['pz','px','nx','nz']) {
+      const d = depths[f]
+      for (let y = 0; y < d.h; y += 4) for (let x = 4; x < d.w; x += 4) {
+        total++
+        if (Math.abs(d.data[y*d.w+x] - d.data[y*d.w+x-4]) > 0.3) jumps++
+      }
+    }
+    meta.value = {
+      createdAt: new Date().toISOString(), source: source.value, model: 'Metric3D (browser)',
+      faceMedianM: medians,
+      correction: { scale: corr.scale, shift: corr.shift, rmseBeforeM: +corr.before.toFixed(3), rmseAfterM: +corr.after.toFixed(3) },
+      spaceSizeM: bbox.max.map((v, c) => +(v - bbox.min[c]).toFixed(2)),
+      splatCount: data.n, planeFix: planeFix.value,
+      depthJumpRatio: +(jumps / Math.max(total, 1)).toFixed(4),
+      roomPlan: roomPlan.value,
+    }
     resetView()
-    uploadSplats(data)
+    uploadSplats(pendingRoom ? mergeSplats(data, roomPlanSplats(pendingRoom.plan, pendingRoom.imgCanvas)) : data)
     ready.value = true
     status.value = `완료 · 경계 오차 ${corr.after.toFixed(2)}m · 끌어서 둘러보고, 구도를 잡아 캡처하세요.`
   } catch (e) {
@@ -547,6 +681,14 @@ onBeforeUnmount(() => { textures.forEach(t => gl?.deleteTexture(t)) })
         <span v-else class="pointer-events-none absolute right-3 bottom-2.5 rounded bg-black/60 px-2 py-1 text-[12px] text-white">끌어서 둘러보기</span>
       </div>
 
+      <ul v-if="warnings.length" class="mt-2 space-y-0.5 text-[12px] text-amber-600 dark:text-amber-400">
+        <li v-for="w in warnings" :key="w">⚠ {{ w }}</li>
+      </ul>
+      <p v-if="meta" class="mt-2 text-[12px] leading-relaxed text-(--x-text-3)">
+        경계 오차 {{ meta.correction.rmseBeforeM }}→{{ meta.correction.rmseAfterM }}m ·
+        공간 {{ meta.spaceSizeM.join('×') }}m · 스플랫 {{ meta.splatCount.toLocaleString() }}개 ·
+        깊이 급변 {{ (meta.depthJumpRatio * 100).toFixed(1) }}%
+      </p>
       <p class="mt-2.5 min-h-[18px] text-[12px] leading-relaxed text-(--x-text-3)" role="status">{{ status }}</p>
 
       <div class="mt-2 flex flex-wrap items-center gap-2">
@@ -572,8 +714,25 @@ onBeforeUnmount(() => { textures.forEach(t => gl?.deleteTexture(t)) })
           <Camera :size="15" aria-hidden="true" class="shrink-0" />이 구도 캡처
         </XButton>
       </div>
+      <div class="mt-2 flex flex-wrap items-center gap-1.5">
+        <XButton type="button" variant="outline" class="h-8 whitespace-nowrap px-2.5 text-[12px] text-(--x-text)" @click="roomFileRef?.click()">
+          <Upload :size="14" aria-hidden="true" class="shrink-0" />평면도 붙이기
+        </XButton>
+        <input ref="roomFileRef" type="file" accept=".json,image/*" class="hidden" @change="onRoomPlan">
+        <template v-if="ready">
+          <XButton type="button" variant="outline" class="h-8 whitespace-nowrap px-2.5 text-[12px] text-(--x-text)" @click="exportPly">
+            <Download :size="14" aria-hidden="true" class="shrink-0" />PLY 저장
+          </XButton>
+          <XButton type="button" variant="outline" class="h-8 whitespace-nowrap px-2.5 text-[12px] text-(--x-text)" @click="exportMeta">
+            <FileJson :size="14" aria-hidden="true" class="shrink-0" />메타데이터
+          </XButton>
+        </template>
+      </div>
       <p class="mt-2 text-[11px] leading-relaxed text-(--x-text-3)">
         깊이는 브라우저에서 만들어요(서버 전송 없음). 거리 스케일은 근사라 이동 느낌이 실제와 다를 수 있어요.
+        정밀 변환은 프로토타입(DA3)에서 해요.
+        <a href="https://github.com/hanahchafilmaker/turn-3d-prototype" target="_blank" rel="noopener" class="underline">프로토타입 레포</a> ·
+        <a href="https://github.com/hanahchafilmaker/turn-3d-prototype/blob/main/patches/turn-face-download.patch" target="_blank" rel="noopener" class="underline">원본 면 다운로드 패치</a>
       </p>
     </CardContent>
   </XCard>
