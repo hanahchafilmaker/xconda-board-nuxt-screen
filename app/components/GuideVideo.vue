@@ -1,8 +1,9 @@
 <!-- 가이드 영상 플레이어: 운영 GuideVideo 방식 (2026-12-19).
      처음엔 플레이스홀더(재생 버튼 + 제목·메타 문구 + 하단 바)를 보여주고,
      클릭하면 네이티브 controls 영상으로 교체해 재생한다.
-     src는 허브 MP4(https://hub.xconda.ai/assets/guides/current/video/{no}_{ko|en}.mp4)
-     패턴을 그대로 받을 수 있고, 프리뷰에서는 샘플 영상을 목업으로 연결한다. -->
+     src는 허브 MP4 패턴을 그대로 받을 수 있고, driveFileId가 있으면
+     구글 드라이브 임베드(file/d/{id}/preview iframe)로 재생한다.
+     둘 다 없으면 프리뷰 샘플 영상을 목업으로 연결한다. -->
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Play } from '@lucide/vue'
@@ -10,12 +11,14 @@ import { Play } from '@lucide/vue'
 withDefaults(
   defineProps<{
     src: string
+    /** 구글 드라이브 파일 id. 있으면 클릭 후 드라이브 임베드로 재생 */
+    driveFileId?: string
     title: string
     meta?: string
     durationLabel?: string
     poster?: string
   }>(),
-  { meta: '가이드 영상', durationLabel: '', poster: undefined },
+  { meta: '가이드 영상', durationLabel: '', poster: undefined, driveFileId: undefined },
 )
 
 const playing = ref(false)
@@ -29,8 +32,17 @@ function start() {
 
 <template>
   <div class="guide-video">
+    <iframe
+      v-if="playing && driveFileId"
+      class="guide-video-el"
+      :src="`https://drive.google.com/file/d/${driveFileId}/preview`"
+      :title="`${title} 가이드 영상`"
+      allow="autoplay; fullscreen"
+      allowfullscreen
+      loading="lazy"
+    />
     <video
-      v-if="playing && !failed"
+      v-else-if="playing && !failed"
       class="guide-video-el"
       :src="src"
       :poster="poster"
@@ -41,25 +53,23 @@ function start() {
       :aria-label="`${title} 가이드 영상`"
       @error="failed = true"
     />
-    <XTextButton
+    <button
       v-else
       type="button"
       class="guide-video-placeholder aspect-video"
-      :class="{ 'has-poster': !!poster }"
-      :style="poster ? { '--guide-poster': `url(${poster})` } : undefined"
+      :aria-label="`${title} 가이드 영상 재생`"
       @click="start"
     >
       <span class="guide-video-play" aria-hidden="true"><Play :size="26" fill="currentColor" /></span>
       <span class="guide-video-text">
         <span class="guide-video-title">{{ title }}</span>
         <span class="guide-video-meta">{{ failed ? '영상을 불러오지 못했어요. 다시 눌러 주세요.' : meta }}</span>
-        <span class="sr-only">재생</span>
       </span>
       <span class="guide-video-bar" aria-hidden="true">
         <span class="guide-video-track"><span class="guide-video-fill" /></span>
         <span class="guide-video-time">0:00{{ durationLabel ? ` / ${durationLabel}` : '' }}</span>
       </span>
-    </XTextButton>
+    </button>
   </div>
 </template>
 
@@ -74,31 +84,25 @@ function start() {
   border-radius: var(--x-radius-lg, 16px);
   background: var(--x-bg);
 }
-.guide-video-el { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: var(--x-bg); }
+.guide-video-el { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: var(--x-bg); }
 .guide-video-placeholder {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: var(--x-space-16, 16px);
   min-height: 44px; max-height: none;
-  padding: var(--x-space-24, 24px) var(--x-space-20, 20px) var(--x-space-48, 48px);
+  padding: var(--x-space-24, 24px) var(--x-space-20, 20px) 52px;
   border: 0; background:
-    radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--x-brand) 14%, transparent), transparent 55%),
+    radial-gradient(120% 140% at 50% 0%, rgba(253, 203, 29, 0.14), transparent 55%),
     var(--x-panel);
   color: var(--x-text);
   cursor: pointer; text-align: center;
 }
-/* 첫 장면을 깔아 빈 상자로 보이지 않게 (UX-048). 글자가 읽히게 어둡게 덮는다 */
-.guide-video-placeholder.has-poster {
-  background: linear-gradient(color-mix(in srgb, var(--x-black) 55%, transparent), color-mix(in srgb, var(--x-black) 72%, transparent)), var(--guide-poster) center / cover no-repeat;
-  color: var(--x-white);
-}
-.guide-video-placeholder.has-poster .guide-video-meta { color: var(--x-white); }
 .guide-video-placeholder:focus-visible { outline: 2px solid var(--x-brand); outline-offset: -2px; }
 .guide-video-play {
   display: grid; place-items: center;
   width: 64px; height: 64px; border-radius: 50%;
   background: var(--x-brand); color: var(--x-on-brand);
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--x-black) 45%, transparent);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 .guide-video-text { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
 .guide-video-title {
@@ -110,19 +114,19 @@ function start() {
   position: absolute; left: 0; right: 0; bottom: 0;
   display: flex; align-items: center; gap: 12px;
   min-height: 44px; padding: 0 16px;
-  background: linear-gradient(transparent, color-mix(in srgb, var(--x-black) 55%, transparent));
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
 }
 .guide-video-track {
-  position: relative; flex: 1; height: 4px; border-radius: var(--x-radius-pill);
-  background: color-mix(in srgb, var(--x-white) 28%, transparent);
+  position: relative; flex: 1; height: 4px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
 }
 .guide-video-fill {
   position: absolute; left: 0; top: 0; bottom: 0; width: 0;
-  border-radius: var(--x-radius-pill); background: var(--x-brand);
+  border-radius: 999px; background: var(--x-brand);
 }
 .guide-video-time {
   color: var(--x-text-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: var(--x-text-sm); font-weight: 700; white-space: nowrap;
+  font-size: 13px; font-weight: 700; white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) { .guide-video * { transition: none !important; } }
 </style>
