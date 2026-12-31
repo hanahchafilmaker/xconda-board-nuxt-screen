@@ -4,7 +4,7 @@
 // - 토큰 미설정: 유료 호출 없이 503 미연결 오류
 // - 승인(approved)과 승인한 견적 금액이 서버 계산 견적과 다르면 409로 막는다
 // 실제 잔액 차감·복구는 운영 계정 연동 몫이다. 이 프리뷰 서버는 차감을 흉내 내지 않는다.
-import { CHARACTER_SHEET_PROMPT_VERSION, validateCharacterSheetInputs, type CharacterSheetInputs } from '#shared/character-sheet'
+import { CHARACTER_SHEET_PROMPT_VERSION, characterSheetImages, validateCharacterSheetInputs, type CharacterSheetInputs } from '#shared/character-sheet'
 import { buildReplicateInput, characterSheetQuote, characterSheetToken, CHARACTER_SHEET_REPLICATE_MODEL } from '../../utils/character-sheet'
 
 interface GenerateBody extends Partial<CharacterSheetInputs> {
@@ -25,7 +25,9 @@ export default defineEventHandler(async (event) => {
 
   const inputs: CharacterSheetInputs = {
     name: String(body!.name ?? ''),
-    referenceImage: String(body!.referenceImage ?? ''),
+    mode: body!.mode === 'prompt' ? 'prompt' : body!.mode === 'reference' ? 'reference' : undefined,
+    // 프롬프트 방식에서는 인물 사진을 받지 않는다 (방식 택일, 섞지 않음)
+    referenceImage: body!.mode === 'prompt' ? '' : String(body!.referenceImage ?? ''),
     outfitText: String(body!.outfitText ?? ''),
     outfitImage: String(body!.outfitImage ?? ''),
     accessoryText: String(body!.accessoryText ?? ''),
@@ -44,9 +46,8 @@ export default defineEventHandler(async (event) => {
   const model = String(body!.model || 'nano-banana-pro')
   const resolution = String(body!.resolution || '2K')
   const quality = body!.quality ? String(body!.quality) : undefined
-  // 참조 수는 클라이언트 신고값이 아니라 실제 첨부 이미지 수로 센다
-  const refCount = [inputs.referenceImage, inputs.outfitImage, inputs.accessoryImage]
-    .filter(v => (v || '').trim()).length
+  // 참조 수는 클라이언트 신고값이 아니라 실제 전송 이미지 수로 센다 (방식 반영)
+  const refCount = characterSheetImages(inputs).length
   const quote = characterSheetQuote(model, resolution, refCount, quality)
   const creditCost = quote.creditCost
   if (creditCost === null) {
@@ -100,8 +101,8 @@ export default defineEventHandler(async (event) => {
     fail(502, 'GENERATION_FAILED', '생성에 실패했어요. 입력은 그대로 있으니 다시 시도해 주세요.')
   }
 
-  // 결과 이미지를 data URI로 바꿔 돌려준다. 브라우저 라이브러리(IndexedDB)에
-  // 그대로 저장되고, 원본 URL이 만료돼도 시트가 남는다.
+  // 결과 이미지를 data URI로 바꿔 돌려준다. 화면 세션에서만 보여주고
+  // 로컬 저장하지 않으므로, 원본 URL이 만료돼도 다운로드·전달이 된다.
   let image = imageUrl
   try {
     const img = await fetch(imageUrl, { signal: AbortSignal.timeout(60_000) })

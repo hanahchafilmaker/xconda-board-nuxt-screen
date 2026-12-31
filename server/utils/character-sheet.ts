@@ -58,10 +58,12 @@ export function buildReplicateInput(
   inputs: CharacterSheetInputs,
   resolution: string,
 ): Record<string, unknown> {
+  const images = characterSheetImages(inputs)
   return {
     prompt: buildCharacterSheetPrompt(inputs),
     resolution,
-    image_input: characterSheetImages(inputs),
+    // 인물 사진·참고 이미지가 하나도 없으면(외형 설명만) image_input을 보내지 않는다
+    ...(images.length ? { image_input: images } : {}),
     aspect_ratio: '16:9',
     output_format: 'png',
   }

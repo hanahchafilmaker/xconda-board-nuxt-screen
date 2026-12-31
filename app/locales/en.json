@@ -5686,5 +5686,18 @@
   "추가 프롬프트 · 선택": "Additional prompt · Optional",
   "추가 프롬프트": "Additional prompt",
   "예) 표정은 부드럽게, 머리는 단정하게": "e.g. Softer expression, neat hair",
-  "3패널 템플릿 구조는 바뀌지 않아요.": "The 3-panel template structure stays fixed."
+  "3패널 템플릿 구조는 바뀌지 않아요.": "The 3-panel template structure stays fixed.",
+  "인물 사진 · 선택": "Person photo · Optional",
+  "사진이 없으면 추가 프롬프트에 외형 설명을 써 주세요.": "Without a photo, describe the appearance in the additional prompt.",
+  "외형 설명 · 필수": "Appearance description · Required",
+  "예) 30대 여성, 긴 검은 머리, 둥근 얼굴": "e.g. Woman in her 30s, long black hair, round face",
+  "저장 안 함 · 새로고침하면 사라져요": "Not saved · Gone on refresh",
+  "만든 시트는 이 화면에서만 보여요. 새로고침하면 사라지니 다운로드해 주세요.": "Sheets only show on this screen. Download them before refreshing.",
+  "아직 만든 시트가 없어요. 인물 사진을 넣거나 외형 설명을 써서 만들어 보세요.": "No sheets yet. Add a person photo or write an appearance description.",
+  "캐릭터 시트를 만들었어요 · 이 화면에서만 보여요": "Character sheet made · Only on this screen",
+  "시트가 이 화면에서 삭제돼요.": "This sheet will be deleted from this screen.",
+  "레퍼런스로 만들기": "From reference",
+  "프롬프트로 만들기": "From prompt",
+  "인물 사진": "Person photo",
+  "프롬프트 방식에서는 인물 사진을 넣지 않아요. 외형 설명으로 만들어요.": "Prompt mode doesn't use a person photo. It creates from your appearance description."
 }

@@ -1,11 +1,14 @@
 <!-- 캐릭터 시트 — 실제 동작 화면 (2026-12-31)
-     인물 레퍼런스(필수) + 의상·착용 액세서리(선택) → 모델별 견적 확인·승인 → 서버 생성
-     → 개인 라이브러리(브라우저 IndexedDB) 자동 저장 → 플렉스보드·영상 생성으로 전달.
+     만드는 방식 택일: 레퍼런스로 만들기(인물 사진 필수·추가 프롬프트 선택) /
+     프롬프트로 만들기(외형 설명 필수·인물 사진 없음). 섞지 않는다.
+     의상·착용 액세서리는 두 방식 모두 선택.
+     → 견적 확인·승인 → 서버 생성 → 이 화면 세션에서만 표시(로컬 저장 안 함)
+     → 다운로드·플렉스보드·영상 생성으로 전달.
      과금은 모델별 정책 단가(별표5). 기본 Nano Banana Pro 2K = 59cr 확정(2026-12-31 Cha).
-     실제 생성은 nano-banana-pro만 연동됨. 다른 모델·토큰 미설정·단가 미확인은
+     우선 Nano Banana Pro만 연다(2026-12-31 Cha). 토큰 미설정·단가 미확인은
      가짜 차감·가짜 성공 없이 안내로 막는다. 레이아웃은 폭 기준 반응형, 헤더·메뉴는 공통 셸. -->
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { Check, Download, ImagePlus, Pencil, Plus, RefreshCw, Trash2, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { libraryAccount } from '~/composables/useAccount'
@@ -17,15 +20,14 @@ import {
   characterSheetPrice, checkSheetFile, isCharacterSheetGeneratable,
   validateCharacterSheetInputs,
 } from '#shared/character-sheet'
-import {
-  addCharacterSheet, deleteCharacterSheet, listCharacterSheets, renameCharacterSheet,
-} from '~/composables/useCharacterSheetLibrary'
-
 defineProps({
   device: { type: String, required: true }, // 호환용. 레이아웃은 폭 기준 반응형
 })
 
 // ── 입력 ────────────────────────────────────────────────────────────────
+// 만드는 방식 택일 (2026-12-31 Cha 정정). 전환해도 입력값은 지우지 않고
+// 그대로 두되, 보낼 때는 고른 방식의 입력만 쓴다.
+const mode = ref('reference') // 'reference' | 'prompt'
 const sheetName = ref('')
 const extraPrompt = ref('')
 const reference = ref(null) // { name, dataUrl }
@@ -72,8 +74,9 @@ function confirmPick() {
   pickerFor.value = null
 }
 
-// ── 모델·해상도·품질 (참조 이미지를 받는 모델만, Z Image 제외) ──────────
-const sheetModels = IMAGE_MODELS.filter(m => m.refImage > 0)
+// ── 모델·해상도·품질 (우선 Nano Banana Pro만 연다, 2026-12-31 Cha) ──────
+// 다른 모델 단가표(shared/character-sheet.ts)는 남겨 두고 화면 노출만 제거한다.
+const sheetModels = IMAGE_MODELS.filter(m => m.id === CHARACTER_SHEET_DEFAULT_MODEL)
 const modelId = ref(CHARACTER_SHEET_DEFAULT_MODEL)
 const spec = computed(() => sheetModels.find(m => m.id === modelId.value) ?? sheetModels[0])
 const resolution = ref(CHARACTER_SHEET_DEFAULT_RESOLUTION)
@@ -81,7 +84,6 @@ const quality = ref('Medium')
 const modelOptions = computed(() => sheetModels.map(m => ({
   value: m.id,
   label: m.label,
-  badge: isCharacterSheetGeneratable(m.id) ? undefined : '연동 전',
   desc: m.desc,
 })))
 const resolutionOptions = computed(() => spec.value.resolutions.map(v => ({ value: v, label: v })))
@@ -94,7 +96,7 @@ watch(modelId, () => {
     : (spec.value.qualityOptions?.[0] ?? 'Medium')
 })
 const refCount = computed(() =>
-  (reference.value ? 1 : 0)
+  (mode.value === 'reference' && reference.value ? 1 : 0)
   + (slots.value.outfit.image ? 1 : 0)
   + (slots.value.accessory.image ? 1 : 0))
 // 견적 1장 기준. imagePrice가 null인 Kling Image O1·Grok Imagine Pro는
@@ -106,7 +108,9 @@ const localPrice = computed(() =>
 function currentInputs() {
   return {
     name: sheetName.value.trim(),
-    referenceImage: reference.value?.dataUrl || '',
+    mode: mode.value,
+    // 프롬프트 방식에서는 인물 사진을 보내지 않는다 (입력값 자체는 유지)
+    referenceImage: mode.value === 'reference' ? (reference.value?.dataUrl || '') : '',
     outfitText: slots.value.outfit.text.trim(),
     outfitImage: slots.value.outfit.image?.dataUrl || '',
     accessoryText: slots.value.accessory.text.trim(),
@@ -174,23 +178,18 @@ async function confirmMake() {
       method: 'POST',
       body: { ...pendingInputs.value, ...pendingSelection.value, approved: true, approvedCreditCost: serverQuote.value.creditCost },
     })
-    const saved = await addCharacterSheet({
+    // 로컬 저장 안 함 (2026-12-31 Cha). 이 화면 세션에서만 보여준다.
+    sheets.value = [{
+      id: `sheet-${Date.now()}-${sheets.value.length}`,
       name: pendingInputs.value.name,
       image: result.image,
       model: result.model,
       promptVersion: result.promptVersion,
-      inputs: {
-        referenceImage: pendingInputs.value.referenceImage,
-        outfitText: pendingInputs.value.outfitText,
-        outfitImage: pendingInputs.value.outfitImage,
-        accessoryText: pendingInputs.value.accessoryText,
-        accessoryImage: pendingInputs.value.accessoryImage,
-        extraPrompt: pendingInputs.value.extraPrompt,
-      },
-    })
-    sheets.value = [saved, ...sheets.value]
+      createdAt: Date.now(),
+      inputs: { ...pendingInputs.value },
+    }, ...sheets.value]
     confirmOpen.value = false
-    toast.success('캐릭터 시트를 만들었어요 · 개인 라이브러리에 저장됨')
+    toast.success('캐릭터 시트를 만들었어요 · 이 화면에서만 보여요')
   } catch (e) {
     // 입력은 그대로 두고 재시도할 수 있게 한다. 차감 흉내는 내지 않는다.
     formError.value = e?.data?.message || e?.response?._data?.message
@@ -201,34 +200,23 @@ async function confirmMake() {
   }
 }
 
-// ── 만든 시트 (개인 라이브러리 · 브라우저 저장) ─────────────────────────
+// ── 만든 시트 (이 화면 세션에서만, 저장 안 함) ──────────────────────────
+// 새로고침하면 사라진다. 계정 저장은 운영 이식 때 붙인다.
 const sheets = ref([])
-const sheetsLoading = ref(true)
-onMounted(async () => {
-  try {
-    sheets.value = await listCharacterSheets()
-  } catch {
-    formError.value = '저장된 시트를 불러오지 못했어요.'
-  } finally {
-    sheetsLoading.value = false
-  }
-})
 
 const renameTarget = ref(null)
 const renameText = ref('')
-async function confirmRename() {
+function confirmRename() {
   const name = renameText.value.trim()
   if (!name || !renameTarget.value) return
-  await renameCharacterSheet(renameTarget.value.id, name)
   const sheet = sheets.value.find(s => s.id === renameTarget.value.id)
   if (sheet) sheet.name = name
   renameTarget.value = null
   toast.success('이름을 바꿨어요')
 }
 const deleteTarget = ref(null)
-async function confirmDelete() {
+function confirmDelete() {
   if (!deleteTarget.value) return
-  await deleteCharacterSheet(deleteTarget.value.id)
   sheets.value = sheets.value.filter(s => s.id !== deleteTarget.value.id)
   deleteTarget.value = null
   toast.success('시트를 삭제했어요')
@@ -240,6 +228,7 @@ function downloadSheet(sheet) {
   a.click()
 }
 function regenerate(sheet) {
+  mode.value = sheet.inputs.mode ?? (sheet.inputs.referenceImage ? 'reference' : 'prompt')
   askMake({ name: sheet.name, ...sheet.inputs })
 }
 
@@ -254,7 +243,7 @@ function stageSheet(sheet, target) {
     name: sheet.name,
     kind: 'character',
     type: '인물',
-    project: '개인 라이브러리',
+    project: '캐릭터 시트',
     origin: '캐릭터 시트',
     meta: '3패널',
     thumb: sheet.image,
@@ -285,6 +274,17 @@ function stageSheet(sheet, target) {
         <div class="service-tool-refcol">
           <p class="service-tool-refcol-head">레퍼런스</p>
           <div>
+            <p class="text-(length:--x-text-xs)">만드는 방식</p>
+            <div class="mt-2 grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="만드는 방식">
+              <XButton size="sm" :variant="mode === 'reference' ? 'primary' : 'outline'" class="justify-center whitespace-nowrap px-2 text-(length:--x-text-sm)" role="radio" :aria-checked="mode === 'reference'" data-mode-reference @click="mode = 'reference'">레퍼런스로 만들기</XButton>
+              <XButton size="sm" :variant="mode === 'prompt' ? 'primary' : 'outline'" class="justify-center whitespace-nowrap px-2 text-(length:--x-text-sm)" role="radio" :aria-checked="mode === 'prompt'" data-mode-prompt @click="mode = 'prompt'">프롬프트로 만들기</XButton>
+            </div>
+          </div>
+          <div v-if="mode === 'prompt'">
+            <p class="text-(length:--x-text-xs)">인물 사진</p>
+            <p class="mt-2 rounded-md border border-dashed border-(--x-border) px-3 py-4 text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">프롬프트 방식에서는 인물 사진을 넣지 않아요. 외형 설명으로 만들어요.</p>
+          </div>
+          <div v-else>
             <p class="text-(length:--x-text-xs)">인물 사진 · 필수</p>
             <div v-if="reference" class="relative mt-2 overflow-hidden rounded-(--x-radius-md) border border-(--x-border)">
               <img :src="reference.dataUrl" :alt="reference.name" class="block aspect-[4/3] w-full object-cover">
@@ -336,12 +336,12 @@ function stageSheet(sheet, target) {
             <p v-if="fieldError.name" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.name }}</p>
           </div>
           <div class="pt-4">
-            <label for="pc-07-extra-prompt" class="block text-(length:--x-text-xs)">추가 프롬프트 · 선택</label>
-            <XTextarea id="pc-07-extra-prompt" v-model="extraPrompt" rows="3" maxlength="1000" placeholder="예) 표정은 부드럽게, 머리는 단정하게" aria-label="추가 프롬프트" :invalid="Boolean(fieldError.extraPrompt)" class="mt-2 w-full" data-extra-prompt />
+            <label for="pc-07-extra-prompt" class="block text-(length:--x-text-xs)">{{ mode === 'reference' ? '추가 프롬프트 · 선택' : '외형 설명 · 필수' }}</label>
+            <XTextarea id="pc-07-extra-prompt" v-model="extraPrompt" rows="3" maxlength="1000" :placeholder="mode === 'reference' ? '예) 표정은 부드럽게, 머리는 단정하게' : '예) 30대 여성, 긴 검은 머리, 둥근 얼굴'" aria-label="추가 프롬프트" :invalid="Boolean(fieldError.extraPrompt)" class="mt-2 w-full" data-extra-prompt />
             <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">3패널 템플릿 구조는 바뀌지 않아요. {{ extraPrompt.length.toLocaleString('ko-KR') }} / 1,000자</p>
             <p v-if="fieldError.extraPrompt" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.extraPrompt }}</p>
           </div>
-          <div class="flex items-center gap-3 pt-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)"><SaveTarget /></p></div>
+          <div class="flex items-center gap-3 pt-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 안 함 · 새로고침하면 사라져요</p></div>
           <p v-if="formError" class="mt-3 rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert" data-form-error>{{ formError }}</p>
           <div class="pt-3">
             <XButton size="lg" type="button" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="askMake()">{{ making ? '만드는 중' : '캐릭터 시트 만들기' }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ quoteLabel }}</span></XButton>
@@ -350,13 +350,13 @@ function stageSheet(sheet, target) {
       </XCard>
       <div class="min-w-0 flex-1 service-tool-results">
       <h2 class="m-0 text-(length:--x-text-sm) font-semibold">만든 시트 · {{ sheets.length }}장</h2>
-      <p v-if="sheetsLoading" class="mt-3 text-(length:--x-text-xs) text-(--x-text-3)" role="status">불러오는 중</p>
-      <p v-else-if="!sheets.length" class="mt-3 rounded-md border border-dashed border-(--x-border) px-3 py-6 text-center text-(length:--x-text-xs) text-(--x-text-3)">아직 만든 시트가 없어요. 인물 사진을 넣고 만들어 보세요.</p>
+      <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">만든 시트는 이 화면에서만 보여요. 새로고침하면 사라지니 다운로드해 주세요.</p>
+      <p v-if="!sheets.length" class="mt-3 rounded-md border border-dashed border-(--x-border) px-3 py-6 text-center text-(length:--x-text-xs) text-(--x-text-3)">아직 만든 시트가 없어요. 인물 사진을 넣거나 외형 설명을 써서 만들어 보세요.</p>
       <div v-else class="mt-2 grid grid-cols-2 gap-2 pb-4" data-made-sheets>
         <XCard v-for="sh in sheets" :key="sh.id" class="w-full min-w-0 gap-0 overflow-hidden py-0" data-sheet-card>
           <img :src="sh.image" :alt="sh.name" class="block aspect-[16/9] w-full object-cover" loading="lazy">
           <CardContent class="px-3 pt-2 pb-3">
-            <p class="truncate text-(length:--x-text-sm) font-medium" :title="`${sh.name} · 개인 라이브러리에 저장됨`">{{ sh.name }}</p>
+            <p class="truncate text-(length:--x-text-sm) font-medium" :title="sh.name">{{ sh.name }}</p>
             <div class="mt-2 flex flex-col gap-1.5">
               <XButton size="sm" as="a" href="#screen-41" variant="outline" class="w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 플렉스보드 참조로 써요" @click="stageSheet(sh, 'flex')">플렉스보드에 쓰기</XButton>
               <XButton size="sm" as="a" href="#screen-13" variant="outline" class="w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 영상 생성 참조로 보내요" data-send-video @click="stageSheet(sh, 'video')">영상 생성으로 보내기</XButton>
@@ -421,7 +421,7 @@ function stageSheet(sheet, target) {
 
       <!-- 삭제 확인 -->
       <XModal v-if="deleteTarget" title="시트를 삭제할까요?" size="sm" sheet role="alertdialog" @close="deleteTarget = null">
-        <p class="text-(length:--x-text-sm) leading-relaxed"><strong>{{ deleteTarget.name }}</strong> 시트가 개인 라이브러리에서 삭제돼요.</p>
+        <p class="text-(length:--x-text-sm) leading-relaxed"><strong>{{ deleteTarget.name }}</strong> 시트가 이 화면에서 삭제돼요.</p>
         <div class="mt-4 flex justify-end gap-2">
           <XButton variant="outline" class="px-4" @click="deleteTarget = null">취소</XButton>
           <XButton variant="danger" class="px-4 font-bold" @click="confirmDelete">삭제</XButton>
