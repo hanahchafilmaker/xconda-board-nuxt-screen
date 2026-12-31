@@ -281,6 +281,11 @@ describe('character-sheet 저장 버튼 2개', () => {
     assert.doesNotMatch(screen, />다운로드<\/XButton>/)
   })
 
+test('카드 액션은 로컬 저장·라이브러리 저장·삭제만 남는다', () => {
+    assert.doesNotMatch(screen, /플렉스보드에 쓰기|영상 생성으로 보내기|다시 만들기|이름 수정/)
+    assert.match(screen, />삭제<\/XButton>/)
+  })
+
   test('라이브러리 저장은 운영 연동 전 안내만 하고 가짜 성공을 표시하지 않는다', () => {
     assert.match(screen, /운영 연동 후 계정 라이브러리에 저장돼요/)
     assert.doesNotMatch(screen, /라이브러리에 저장됐어요|라이브러리 저장 완료/)

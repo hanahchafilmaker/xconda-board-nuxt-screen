@@ -9,17 +9,17 @@
      오른쪽 목록에서 고른 시트도 중앙에 표시된다.
      → 견적 확인·승인 → 서버 생성 → 이 화면 세션에서만 표시
      → 로컬 저장(기기 다운로드)·라이브러리 저장(계정, 운영 연동 전 안내만)
-     → 플렉스보드·영상 생성으로 전달 (2026-12-31 Cha 저장 버튼 2개).
+     (2026-12-31 Cha 저장 버튼 2개). 만든 시트 카드 액션은 로컬 저장·
+     라이브러리 저장·삭제만 남긴다 (2026-12-31 Cha 카드 버튼 정리).
      과금은 모델별 정책 단가(별표5). 기본 Nano Banana Pro 2K = 59cr 확정(2026-12-31 Cha).
      우선 Nano Banana Pro만 연다(2026-12-31 Cha). 토큰 미설정·단가 미확인은
      가짜 차감·가짜 성공 없이 안내로 막는다. 레이아웃은 폭 기준 반응형, 헤더·메뉴는 공통 셸. -->
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { Check, Download, ImagePlus, Library, Pencil, Plus, RefreshCw, Trash2, X } from '@lucide/vue'
+import { Check, Download, ImagePlus, Library, Plus, Trash2, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { libraryAccount } from '~/composables/useAccount'
 import { createLibraryCatalog } from '~/data/library-assets'
-import { useReferenceTransferStore } from '~/stores/reference-transfer'
 import { IMAGE_MODELS, imagePrice } from '~/data/models'
 import {
   CHARACTER_SHEET_DEFAULT_MODEL, CHARACTER_SHEET_DEFAULT_RESOLUTION, CHARACTER_SHEET_LIMITS,
@@ -240,16 +240,6 @@ const selectedSheetId = ref(null)
 const selectedSheet = computed(() =>
   sheets.value.find(s => s.id === selectedSheetId.value) ?? sheets.value[0] ?? null)
 
-const renameTarget = ref(null)
-const renameText = ref('')
-function confirmRename() {
-  const name = renameText.value.trim()
-  if (!name || !renameTarget.value) return
-  const sheet = sheets.value.find(s => s.id === renameTarget.value.id)
-  if (sheet) sheet.name = name
-  renameTarget.value = null
-  toast.success('이름을 바꿨어요')
-}
 const deleteTarget = ref(null)
 function confirmDelete() {
   if (!deleteTarget.value) return
@@ -266,36 +256,6 @@ function saveSheetLocally(sheet) {
 function saveSheetToLibrary() {
   // 운영 연동 전에는 저장된 것처럼 하지 않는다.
   toast.info('운영 연동 후 계정 라이브러리에 저장돼요')
-}
-function regenerate(sheet) {
-  askMake({ name: sheet.name, ...sheet.inputs })
-}
-
-// ── 플렉스보드·영상 생성으로 전달 ───────────────────────────────────────
-// 기존 라이브러리 전달 방식(Pinia 스토어 + #screen-N 이동)을 그대로 쓴다.
-// 도착 화면의 레퍼런스 슬롯이 소비한다. 슬롯 한도를 넘으면 도착 화면이
-// 넘은 레퍼런스를 비활성으로 표시한다 (LibraryReferencePanel 기존 동작).
-const referenceTransfer = useReferenceTransferStore()
-function stageSheet(sheet, target) {
-  referenceTransfer.stage(target, [{
-    id: sheet.id,
-    name: sheet.name,
-    kind: 'character',
-    type: '인물',
-    project: '캐릭터 시트',
-    origin: '캐릭터 시트',
-    meta: '3패널',
-    thumb: sheet.image,
-    fav: false,
-    date: sheet.createdAt,
-    prompt: '',
-    model: sheet.model,
-    options: '3패널',
-    refs: [],
-    credit: '',
-    createdAt: new Date(sheet.createdAt).toISOString().slice(0, 16).replace('T', ' '),
-  }])
-  toast.success(target === 'flex' ? '프로젝트를 열면 장면 설정 레퍼런스에 들어가요' : '영상 생성 레퍼런스에 넣었어요')
 }
 </script>
 
@@ -400,11 +360,7 @@ function stageSheet(sheet, target) {
           <CardContent class="px-3 pt-2 pb-3">
             <p class="truncate text-(length:--x-text-sm) font-medium" :title="sh.name">{{ sh.name }}</p>
             <div class="mt-2 flex flex-col gap-1.5">
-              <XButton size="sm" as="a" href="#screen-41" variant="outline" class="w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 플렉스보드 참조로 써요" @click="stageSheet(sh, 'flex')">플렉스보드에 쓰기</XButton>
-              <XButton size="sm" as="a" href="#screen-13" variant="outline" class="w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 영상 생성 참조로 보내요" data-send-video @click="stageSheet(sh, 'video')">영상 생성으로 보내기</XButton>
               <div class="flex flex-wrap gap-1.5">
-                <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" :disabled="making" @click="regenerate(sh)"><RefreshCw :size="13" />다시 만들기</XButton>
-                <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" @click="renameTarget = sh; renameText = sh.name"><Pencil :size="13" />이름 수정</XButton>
                 <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" title="내 기기에 파일로 받아요" data-local-save @click="saveSheetLocally(sh)"><Download :size="13" />로컬 저장</XButton>
                 <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" title="계정 라이브러리에 저장해요" data-library-save @click="saveSheetToLibrary"><Library :size="13" />라이브러리 저장</XButton>
                 <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" @click="deleteTarget = sh"><Trash2 :size="13" />삭제</XButton>
@@ -452,15 +408,6 @@ function stageSheet(sheet, target) {
         </template>
       </XModal>
 
-      <!-- 이름 수정 -->
-      <XModal v-if="renameTarget" title="이름 수정" size="sm" sheet @close="renameTarget = null">
-        <label for="sheet-rename" class="block text-(length:--x-text-xs)">이름</label>
-        <XInput id="sheet-rename" v-model="renameText" maxlength="60" class="mt-2 w-full" @keydown.enter="confirmRename" />
-        <div class="mt-4 flex justify-end gap-2">
-          <XButton variant="outline" class="px-4" @click="renameTarget = null">취소</XButton>
-          <XButton class="px-4 font-bold" :disabled="!renameText.trim()" @click="confirmRename">저장</XButton>
-        </div>
-      </XModal>
 
       <!-- 삭제 확인 -->
       <XModal v-if="deleteTarget" title="시트를 삭제할까요?" size="sm" sheet role="alertdialog" @close="deleteTarget = null">
