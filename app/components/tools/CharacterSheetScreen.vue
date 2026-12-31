@@ -1,7 +1,7 @@
 <!-- 캐릭터 시트 — 실제 동작 화면 (2026-12-31)
      인물 사진과 프롬프트를 왼쪽 열에 같이 둔다(탭으로 나누지 않음, 2026-12-31 Cha).
-     왼쪽 열에 입력·실행(사진/프롬프트/이름/모델·해상도/저장 안내/만들기 버튼),
-     중앙 열에 미리보기·결과와 그 아래 의상을 둔다(2026-12-31 Cha 위치 교체).
+     왼쪽 열에 입력(사진/프롬프트/이름/의상), 중앙 열에 미리보기·결과와
+     그 아래 모델·해상도/저장 안내/만들기 버튼을 둔다(2026-12-31 Cha 자리 교체).
      둘 중 하나는 필수, 둘 다 넣어도 된다. 둘 다 있으면 사진이 정본이고
      프롬프트는 추가 지시로 붙는다. 의상은 하나로 통합(액세서리 포함, 사진 최대 6장,
      의상 프롬프트)이며 선택이다(2026-12-31 Cha).
@@ -302,7 +302,7 @@ function stageSheet(sheet, target) {
         </div>
         <p class="x-subtitle max-w-(--x-w-885)">회색 배경에 정면 전신 · 후면 전신 · 얼굴 클로즈업 3패널로 만들어요. 항상 이 템플릿 형태예요.</p>
       </div>
-      <!-- 전 도구 3열 (결-45): 입력·견적·만들기 / 미리보기·의상 / 결과 -->
+      <!-- 전 도구 3열 (결-45): 입력(사진·프롬프트·이름·의상) / 미리보기·견적·만들기 / 결과 -->
       <div class="mt-4 flex gap-4 service-tool-layout">
         <div class="service-tool-refcol">
           <p class="service-tool-refcol-head">레퍼런스</p>
@@ -333,27 +333,6 @@ function stageSheet(sheet, target) {
             <p v-if="fieldError.name" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.name }}</p>
           </div>
           <div>
-            <p class="text-(length:--x-text-xs) font-medium">모델</p>
-            <SelectMenu v-model="modelId" searchable aria-label="모델" :options="modelOptions"><template #default="{ selected }"><XButton variant="outline" class="service-model-btn mt-1 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate" data-sheet-model><span>{{ selected.label }}</span></XButton></template></SelectMenu>
-            <p class="mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ spec.desc }}</p>
-            <div class="mt-2 flex flex-wrap gap-2">
-              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutionOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-sheet-resolution>{{ selected.label }} ▾</XButton></template></SelectMenu>
-              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
-            </div>
-            <p v-if="!generatable" class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)" data-model-not-connected>이 모델은 생성 서버 연동 전이에요. 견적만 확인할 수 있어요.</p>
-          </div>
-          <div class="flex items-center gap-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 안 함 · 새로고침하면 사라져요</p></div>
-          <p v-if="formError" class="rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert" data-form-error>{{ formError }}</p>
-          <div>
-            <XButton size="lg" type="button" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="askMake()">{{ making ? '만드는 중' : '캐릭터 시트 만들기' }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ quoteLabel }}</span></XButton>
-          </div>
-        </div>
-      <XCard class="gap-0 py-0 h-fit w-full service-tool-panel">
-        <CardContent class="space-y-0 p-5">
-          <p class="mb-2 text-(length:--x-text-xs) text-(--x-text-3)" data-center-title>{{ selectedSheet ? `만든 시트 · ${selectedSheet.name}` : '시트 미리보기 · 템플릿' }}</p>
-          <XCharacterSheet v-if="selectedSheet" :image="selectedSheet.image" :alt="`만든 시트 ${selectedSheet.name} — 정면 전신·후면 전신·얼굴 클로즈업 3패널`" :caption="false" data-center-result />
-          <XCharacterSheet v-else />
-          <div class="pt-4">
             <p class="text-(length:--x-text-xs)">의상 · 선택</p>
             <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">의상 사진이나 의상 프롬프트 둘 중 하나만 쓰면 돼요. 둘 다 넣어도 돼요.</p>
             <div v-if="outfit.images.length" class="mt-2 flex flex-wrap gap-2" data-outfit-images>
@@ -376,6 +355,27 @@ function stageSheet(sheet, target) {
             <p v-if="fieldError.outfitImages || fieldError.outfitText" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.outfitImages || fieldError.outfitText }}</p>
           </div>
           <p class="pt-3 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">손에 드는 소품은 만들지 않아요. 안경·모자처럼 착용하는 것만 넣을 수 있어요.</p>
+        </div>
+      <XCard class="gap-0 py-0 h-fit w-full service-tool-panel">
+        <CardContent class="space-y-0 p-5">
+          <p class="mb-2 text-(length:--x-text-xs) text-(--x-text-3)" data-center-title>{{ selectedSheet ? `만든 시트 · ${selectedSheet.name}` : '시트 미리보기 · 템플릿' }}</p>
+          <XCharacterSheet v-if="selectedSheet" :image="selectedSheet.image" :alt="`만든 시트 ${selectedSheet.name} — 정면 전신·후면 전신·얼굴 클로즈업 3패널`" :caption="false" data-center-result />
+          <XCharacterSheet v-else />
+          <div class="pt-4">
+            <p class="text-(length:--x-text-xs) font-medium">모델</p>
+            <SelectMenu v-model="modelId" searchable aria-label="모델" :options="modelOptions"><template #default="{ selected }"><XButton variant="outline" class="service-model-btn mt-1 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate" data-sheet-model><span>{{ selected.label }}</span></XButton></template></SelectMenu>
+            <p class="mt-1.5 text-(length:--x-text-xs) text-(--x-text-3)">{{ spec.desc }}</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <SelectMenu v-model="resolution" aria-label="화질" :options="resolutionOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" data-sheet-resolution>{{ selected.label }} ▾</XButton></template></SelectMenu>
+              <SelectMenu v-if="qualityOptions.length" v-model="quality" aria-label="품질" :options="qualityOptions"><template #default="{ selected }"><XButton size="sm" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">품질: {{ selected.label }} ▾</XButton></template></SelectMenu>
+            </div>
+            <p v-if="!generatable" class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)" data-model-not-connected>이 모델은 생성 서버 연동 전이에요. 견적만 확인할 수 있어요.</p>
+          </div>
+          <div class="mt-3 flex items-center gap-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 안 함 · 새로고침하면 사라져요</p></div>
+          <p v-if="formError" class="mt-3 rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert" data-form-error>{{ formError }}</p>
+          <div class="mt-3">
+            <XButton size="lg" type="button" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="askMake()">{{ making ? '만드는 중' : '캐릭터 시트 만들기' }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ quoteLabel }}</span></XButton>
+          </div>
         </CardContent>
       </XCard>
       <div class="min-w-0 flex-1 service-tool-results">
