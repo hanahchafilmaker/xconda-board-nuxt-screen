@@ -1,51 +1,228 @@
-<!-- 캐릭터 시트 — 반응형 단일 마크업 (2026-12-18 Cha "반응형이 우선")
-     기기별 pc/ta/mo 복제 템플릿·자체 헤더·사이드바를 제거했다.
-     헤더·메뉴는 공통 셸, 레이아웃은 폭 기준 반응형. -->
+<!-- 캐릭터 시트 — 실제 동작 화면 (2026-12-31)
+     인물 레퍼런스(필수) + 의상·착용 액세서리(선택) → 견적 확인·승인 → 서버 생성
+     → 개인 라이브러리(브라우저 IndexedDB) 자동 저장 → 플렉스보드·영상 생성으로 전달.
+     크레딧 단가/토큰이 서버에 설정되지 않으면 가짜 차감·가짜 성공 없이 미설정으로 막는다.
+     레이아웃은 폭 기준 반응형, 헤더·메뉴는 공통 셸. -->
 <script setup>
-import { computed, ref } from 'vue'
-import { Check, Plus, X } from '@lucide/vue'
+import { computed, onMounted, ref } from 'vue'
+import { Check, Download, ImagePlus, Pencil, Plus, RefreshCw, Trash2, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { libraryAccount } from '~/composables/useAccount'
 import { createLibraryCatalog } from '~/data/library-assets'
-import sheetImg from '~/assets/img/character-sheet-template.png'
+import { useReferenceTransferStore } from '~/stores/reference-transfer'
+import { checkSheetFile, validateCharacterSheetInputs } from '#shared/character-sheet'
+import {
+  addCharacterSheet, deleteCharacterSheet, listCharacterSheets, renameCharacterSheet,
+} from '~/composables/useCharacterSheetLibrary'
 
 defineProps({
   device: { type: String, required: true }, // 호환용. 레이아웃은 폭 기준 반응형
 })
 
-// 의상·소품: 프로젝트 에셋에서 고르는 모달 (이미지 종류만)
+// ── 입력 ────────────────────────────────────────────────────────────────
+const sheetName = ref('')
+const reference = ref(null) // { name, dataUrl }
+const slots = ref({
+  outfit: { text: '', image: null }, // image: { name, dataUrl }
+  accessory: { text: '', image: null },
+})
+const fieldError = ref({}) // field -> message
+const formError = ref('')
+
+function readFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result))
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(file)
+  })
+}
+async function pickFile(event, apply, field) {
+  const file = event.target.files?.[0]
+  event.target.value = ''
+  if (!file) return
+  const problem = checkSheetFile(file)
+  if (problem) {
+    fieldError.value = { ...fieldError.value, [field]: problem }
+    return
+  }
+  fieldError.value = { ...fieldError.value, [field]: '' }
+  apply({ name: file.name, dataUrl: await readFile(file) })
+}
+
+// 의상·착용 액세서리 참고 이미지는 프로젝트 에셋에서도 고를 수 있다 (기존 피커 유지)
 const catalog = computed(() => createLibraryCatalog(libraryAccount.value).assets.filter(a => a.kind === 'image'))
 const projects = computed(() => ['전체', ...new Set(catalog.value.map(a => a.project))])
-const picks = ref({ outfit: null, prop: null })
-const pickerFor = ref(null) // 'outfit' | 'prop' | null
+const pickerFor = ref(null) // 'outfit' | 'accessory' | null
 const project = ref('전체')
 const draft = ref(null)
-const items = computed(() => catalog.value.filter(a => project.value === '전체' || a.project === project.value))
-const pickerTitle = computed(() => (pickerFor.value === 'outfit' ? '의상 고르기' : '소품 고르기'))
-function openPicker(kind) { pickerFor.value = kind; project.value = '전체'; draft.value = picks.value[kind]?.id ?? null }
-// 만든 시트: 만들기를 누르면 이 화면에서 바로 목록 맨 앞에 추가(목업). 영상 생성으로는 카드의 보내기 버튼으로만 간다
-const sheets = ref(['아빠', '엄마', '아들', '아기'].map((name, i) => ({ id: i + 1, name, thumb: sheetImg, busy: false })))
-const sheetName = ref('')
-const making = ref(false)
-function makeSheet() {
-  making.value = true
-  const id = Date.now()
-  sheets.value.unshift({ id, name: sheetName.value.trim() || '새 캐릭터', thumb: sheetImg, busy: true })
-  setTimeout(() => {
-    const sh = sheets.value.find(x => x.id === id)
-    if (sh) sh.busy = false
-    making.value = false
-    toast.success('캐릭터 시트를 만들었어요 · 개인 라이브러리에 저장됨')
-  }, 1200)
-}
+const pickerItems = computed(() => catalog.value.filter(a => project.value === '전체' || a.project === project.value))
+const pickerTitle = computed(() => (pickerFor.value === 'outfit' ? '의상 고르기' : '착용 액세서리 고르기'))
+function openPicker(kind) { pickerFor.value = kind; project.value = '전체'; draft.value = null }
 function confirmPick() {
-  picks.value[pickerFor.value] = catalog.value.find(a => a.id === draft.value) ?? null
+  const asset = catalog.value.find(a => a.id === draft.value)
+  if (asset) slots.value[pickerFor.value].image = { name: asset.name, dataUrl: asset.thumb }
   pickerFor.value = null
+}
+
+function currentInputs() {
+  return {
+    name: sheetName.value.trim(),
+    referenceImage: reference.value?.dataUrl || '',
+    outfitText: slots.value.outfit.text.trim(),
+    outfitImage: slots.value.outfit.image?.dataUrl || '',
+    accessoryText: slots.value.accessory.text.trim(),
+    accessoryImage: slots.value.accessory.image?.dataUrl || '',
+  }
+}
+
+// ── 견적 → 승인 → 생성 ──────────────────────────────────────────────────
+const quote = ref(null) // { configured, creditCost, model, tokenConfigured }
+const quoteLoading = ref(false)
+const confirmOpen = ref(false)
+const making = ref(false)
+const pendingInputs = ref(null)
+
+async function loadQuote() {
+  quoteLoading.value = true
+  try {
+    quote.value = await $fetch('/api/character-sheet/quote')
+  } catch {
+    // 정적 배포 등 서버 라우트가 없는 환경 — 미연결로 취급한다 (가짜 견적 금지)
+    quote.value = { configured: false, creditCost: null, model: '', tokenConfigured: false }
+  } finally {
+    quoteLoading.value = false
+  }
+}
+onMounted(loadQuote)
+
+const quoteLabel = computed(() => {
+  if (quoteLoading.value) return '크레딧 확인 중'
+  if (quote.value?.configured) return `${quote.value.creditCost.toLocaleString('ko-KR')}크레딧`
+  return '크레딧 단가 미설정'
+})
+
+function askMake(inputs = currentInputs()) {
+  if (making.value) return
+  formError.value = ''
+  const errors = validateCharacterSheetInputs(inputs)
+  fieldError.value = Object.fromEntries(errors.map(e => [e.field, e.message]))
+  if (errors.length) {
+    formError.value = errors[0].message
+    return
+  }
+  pendingInputs.value = inputs
+  confirmOpen.value = true
+  if (!quote.value) loadQuote()
+}
+
+async function confirmMake() {
+  if (making.value || !pendingInputs.value || !quote.value?.configured) return
+  making.value = true
+  formError.value = ''
+  try {
+    const result = await $fetch('/api/character-sheet/generate', {
+      method: 'POST',
+      body: { ...pendingInputs.value, approved: true, approvedCreditCost: quote.value.creditCost },
+    })
+    const saved = await addCharacterSheet({
+      name: pendingInputs.value.name,
+      image: result.image,
+      model: result.model,
+      promptVersion: result.promptVersion,
+      inputs: {
+        referenceImage: pendingInputs.value.referenceImage,
+        outfitText: pendingInputs.value.outfitText,
+        outfitImage: pendingInputs.value.outfitImage,
+        accessoryText: pendingInputs.value.accessoryText,
+        accessoryImage: pendingInputs.value.accessoryImage,
+      },
+    })
+    sheets.value = [saved, ...sheets.value]
+    confirmOpen.value = false
+    toast.success('캐릭터 시트를 만들었어요 · 개인 라이브러리에 저장됨')
+  } catch (e) {
+    // 입력은 그대로 두고 재시도할 수 있게 한다. 차감 흉내는 내지 않는다.
+    formError.value = e?.data?.message || e?.response?._data?.message
+      || '생성에 실패했어요. 입력은 그대로 있으니 다시 시도해 주세요.'
+    confirmOpen.value = false
+  } finally {
+    making.value = false
+  }
+}
+
+// ── 만든 시트 (개인 라이브러리 · 브라우저 저장) ─────────────────────────
+const sheets = ref([])
+const sheetsLoading = ref(true)
+onMounted(async () => {
+  try {
+    sheets.value = await listCharacterSheets()
+  } catch {
+    formError.value = '저장된 시트를 불러오지 못했어요.'
+  } finally {
+    sheetsLoading.value = false
+  }
+})
+
+const renameTarget = ref(null)
+const renameText = ref('')
+async function confirmRename() {
+  const name = renameText.value.trim()
+  if (!name || !renameTarget.value) return
+  await renameCharacterSheet(renameTarget.value.id, name)
+  const sheet = sheets.value.find(s => s.id === renameTarget.value.id)
+  if (sheet) sheet.name = name
+  renameTarget.value = null
+  toast.success('이름을 바꿨어요')
+}
+const deleteTarget = ref(null)
+async function confirmDelete() {
+  if (!deleteTarget.value) return
+  await deleteCharacterSheet(deleteTarget.value.id)
+  sheets.value = sheets.value.filter(s => s.id !== deleteTarget.value.id)
+  deleteTarget.value = null
+  toast.success('시트를 삭제했어요')
+}
+function downloadSheet(sheet) {
+  const a = document.createElement('a')
+  a.href = sheet.image
+  a.download = `${sheet.name || 'character-sheet'}.png`
+  a.click()
+}
+function regenerate(sheet) {
+  askMake({ name: sheet.name, ...sheet.inputs })
+}
+
+// ── 플렉스보드·영상 생성으로 전달 ───────────────────────────────────────
+// 기존 라이브러리 전달 방식(Pinia 스토어 + #screen-N 이동)을 그대로 쓴다.
+// 도착 화면의 레퍼런스 슬롯이 소비한다. 슬롯 한도를 넘으면 도착 화면이
+// 넘은 레퍼런스를 비활성으로 표시한다 (LibraryReferencePanel 기존 동작).
+const referenceTransfer = useReferenceTransferStore()
+function stageSheet(sheet, target) {
+  referenceTransfer.stage(target, [{
+    id: sheet.id,
+    name: sheet.name,
+    kind: 'character',
+    type: '인물',
+    project: '개인 라이브러리',
+    origin: '캐릭터 시트',
+    meta: '3패널',
+    thumb: sheet.image,
+    fav: false,
+    date: sheet.createdAt,
+    prompt: '',
+    model: sheet.model,
+    options: '3패널',
+    refs: [],
+    credit: '',
+    createdAt: new Date(sheet.createdAt).toISOString().slice(0, 16).replace('T', ' '),
+  }])
+  toast.success(target === 'flex' ? '프로젝트를 열면 장면 설정 레퍼런스에 들어가요' : '영상 생성 레퍼런스에 넣었어요')
 }
 </script>
 
 <template>
-    <main class="x-responsive-tool x-page-tool">
+    <main class="x-responsive-tool x-page-tool" data-own-action>
       <div class="x-page-head mb-0!">
         <div class="flex items-center gap-2">
         <h1 class="x-h1">캐릭터 시트</h1>
@@ -57,57 +234,126 @@ function confirmPick() {
       <div class="mt-4 flex gap-4 service-tool-layout">
         <div class="service-tool-refcol">
           <p class="service-tool-refcol-head">레퍼런스</p>
-          <p class="text-(length:--x-text-xs)">사진 넣기</p>
-          <div class="flex h-49.5 items-center justify-center rounded-md border border-dashed border-(--x-border) bg-(--x-white)/3">
-            <XButton size="sm" as="a" href="#screen-07" variant="outline" class="whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)">사진 넣기</XButton>
-          </div>
-          <div class="grid grid-cols-2 gap-4">
-            <div v-for="slot in [{ id: 'outfit', label: '의상' }, { id: 'prop', label: '소품' }]" :key="slot.id">
-              <p class="text-(length:--x-text-xs)">{{ slot.label }}</p>
-              <div v-if="picks[slot.id]" class="relative mt-2 overflow-hidden rounded-(--x-radius-md) border border-(--x-border)" :title="`${picks[slot.id].name} · ${picks[slot.id].project}`">
-                <XMenuItem type="button" class="block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :aria-label="`${slot.label} 바꾸기`" :data-pick="slot.id" @click="openPicker(slot.id)">
-                  <img :src="picks[slot.id].thumb" :alt="picks[slot.id].name" class="block aspect-square w-full object-cover">
-                  <span class="block truncate px-2 py-1 text-left text-(length:--x-text-xs) text-(--x-text)">{{ picks[slot.id].name }}</span>
-                </XMenuItem>
-                <XIconButton type="button" :aria-label="`${slot.label} 빼기`" title="빼기" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-black)/60 text-(--x-white)" @click="picks[slot.id] = null"><X :size="13" /></XIconButton>
-              </div>
-              <XButton size="sm" v-else variant="outline" class="mt-2 gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="프로젝트 에셋에서 골라요" :data-pick="slot.id" @click="openPicker(slot.id)"><Plus :size="14" />프로젝트에서</XButton>
+          <div>
+            <p class="text-(length:--x-text-xs)">인물 사진 · 필수</p>
+            <div v-if="reference" class="relative mt-2 overflow-hidden rounded-(--x-radius-md) border border-(--x-border)">
+              <img :src="reference.dataUrl" :alt="reference.name" class="block aspect-[4/3] w-full object-cover">
+              <span class="block truncate px-2 py-1 text-(length:--x-text-xs) text-(--x-text)">{{ reference.name }}</span>
+              <XIconButton type="button" aria-label="인물 사진 빼기" title="빼기" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-black)/60 text-(--x-white)" @click="reference = null"><X :size="13" /></XIconButton>
             </div>
+            <label v-else class="mt-2 flex h-49.5 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-(--x-border) bg-(--x-white)/3 px-3 text-center focus-within:ring-2 focus-within:ring-(--x-brand)">
+              <ImagePlus :size="20" aria-hidden="true" />
+              <span class="text-(length:--x-text-sm) font-semibold">사진 넣기</span>
+              <span class="text-(length:--x-text-xs) text-(--x-text-3)">JPG·PNG·WebP · 10MB까지</span>
+              <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" aria-label="인물 레퍼런스 사진 넣기" data-reference-input @change="pickFile($event, v => (reference = v), 'referenceImage')">
+            </label>
+            <p v-if="fieldError.referenceImage" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.referenceImage }}</p>
           </div>
+          <div v-for="slot in [{ id: 'outfit', label: '의상 · 선택', hint: '예) 검은 정장, 흰 셔츠' }, { id: 'accessory', label: '착용 액세서리 · 선택', hint: '예) 안경, 손목시계' }]" :key="slot.id">
+            <p class="text-(length:--x-text-xs)">{{ slot.label }}</p>
+            <div v-if="slots[slot.id].image" class="relative mt-2 overflow-hidden rounded-(--x-radius-md) border border-(--x-border)">
+              <img :src="slots[slot.id].image.dataUrl" :alt="slots[slot.id].image.name" class="block aspect-square w-full object-cover">
+              <span class="block truncate px-2 py-1 text-(length:--x-text-xs) text-(--x-text)">{{ slots[slot.id].image.name }}</span>
+              <XIconButton type="button" :aria-label="`${slot.label} 사진 빼기`" title="빼기" class="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-md bg-(--x-black)/60 text-(--x-white)" @click="slots[slot.id].image = null"><X :size="13" /></XIconButton>
+            </div>
+            <div v-else class="mt-2 flex flex-wrap gap-1.5">
+              <label class="inline-flex cursor-pointer items-center gap-1 rounded-md border border-(--x-border) px-3 py-1.5 text-(length:--x-text-sm) focus-within:ring-2 focus-within:ring-(--x-brand)">
+                <Plus :size="14" aria-hidden="true" />사진 올리기
+                <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" :aria-label="`${slot.label} 사진 올리기`" @change="pickFile($event, v => (slots[slot.id].image = v), `${slot.id}Image`)">
+              </label>
+              <XButton size="sm" variant="outline" class="gap-1 whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" :data-pick="slot.id" @click="openPicker(slot.id)"><Plus :size="14" />프로젝트에서</XButton>
+            </div>
+            <XInput v-model="slots[slot.id].text" :placeholder="slot.hint" :aria-label="`${slot.label} 설명`" maxlength="300" class="mt-2 w-full" />
+            <p v-if="fieldError[`${slot.id}Image`] || fieldError[`${slot.id}Text`]" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError[`${slot.id}Image`] || fieldError[`${slot.id}Text`] }}</p>
+          </div>
+          <p class="text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">손에 드는 소품은 만들지 않아요. 안경·모자처럼 착용하는 것만 넣을 수 있어요.</p>
         </div>
       <XCard class="gap-0 py-0 h-fit w-full service-tool-panel">
         <CardContent class="space-y-0 p-5">
           <p class="mb-2 text-(length:--x-text-xs) text-(--x-text-3)">시트 미리보기 · 템플릿</p><XCharacterSheet />
-          <div class="pt-4"><label for="pc-07-name" class="block text-(length:--x-text-xs)">이름</label><XInput id="pc-07-name" v-model="sheetName" placeholder="예) 유나 — 해변 운전자" class="mt-2 h-10 border-(--x-border) bg-(--x-white)/3 text-(--x-text)" /></div>
+          <div class="pt-4">
+            <label for="pc-07-name" class="block text-(length:--x-text-xs)">이름 · 필수</label>
+            <XInput id="pc-07-name" v-model="sheetName" placeholder="예) 유나 — 해변 운전자" maxlength="60" :invalid="Boolean(fieldError.name)" class="mt-2 w-full" data-sheet-name />
+            <p v-if="fieldError.name" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.name }}</p>
+          </div>
           <div class="flex items-center gap-3 pt-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)"><SaveTarget /></p></div>
-          <div class="pt-2">
-            <XButton size="lg" type="button" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="makeSheet">캐릭터 시트 만들기<span class="text-(length:--x-text-xs) font-normal text-black/70">크레딧 확인 중</span></XButton>
+          <p v-if="formError" class="mt-3 rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert" data-form-error>{{ formError }}</p>
+          <div class="pt-3">
+            <XButton size="lg" type="button" class="w-full justify-center gap-2 whitespace-nowrap px-3 text-(length:--x-text-sm) font-bold" :disabled="making" data-make-sheet @click="askMake()">{{ making ? '만드는 중' : '캐릭터 시트 만들기' }}<span class="text-(length:--x-text-xs) font-normal text-black/70">{{ quoteLabel }}</span></XButton>
           </div>
         </CardContent>
       </XCard>
       <div class="min-w-0 flex-1 service-tool-results">
       <h2 class="m-0 text-(length:--x-text-sm) font-semibold">만든 시트 · {{ sheets.length }}장</h2>
-      <div class="mt-2 grid grid-cols-2 gap-2 pb-4" data-made-sheets>
+      <p v-if="sheetsLoading" class="mt-3 text-(length:--x-text-xs) text-(--x-text-3)" role="status">불러오는 중</p>
+      <p v-else-if="!sheets.length" class="mt-3 rounded-md border border-dashed border-(--x-border) px-3 py-6 text-center text-(length:--x-text-xs) text-(--x-text-3)">아직 만든 시트가 없어요. 인물 사진을 넣고 만들어 보세요.</p>
+      <div v-else class="mt-2 grid grid-cols-2 gap-2 pb-4" data-made-sheets>
         <XCard v-for="sh in sheets" :key="sh.id" class="w-full min-w-0 gap-0 overflow-hidden py-0" data-sheet-card>
-          <div v-if="sh.busy" class="flex aspect-[16/9] items-center justify-center bg-(--x-card-muted) text-(length:--x-text-xs) text-(--x-text-3)" role="status">만드는 중</div>
-          <img v-else :src="sh.thumb" :alt="sh.name" class="block aspect-[16/9] w-full object-cover" loading="lazy">
+          <img :src="sh.image" :alt="sh.name" class="block aspect-[16/9] w-full object-cover" loading="lazy">
           <CardContent class="px-3 pt-2 pb-3">
             <p class="truncate text-(length:--x-text-sm) font-medium" :title="`${sh.name} · 개인 라이브러리에 저장됨`">{{ sh.name }}</p>
-            <div v-if="!sh.busy" class="mt-2 flex flex-col gap-1.5">
-              <XButton size="sm" as="a" href="#screen-41" variant="outline" class="w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 플렉스보드 참조로 써요">플렉스보드에 쓰기</XButton>
-              <XButton size="sm" as="a" href="#screen-13" variant="outline" class="w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 영상 생성 참조 @Image1로 보내요" data-send-video>영상 생성으로 보내기</XButton>
+            <div class="mt-2 flex flex-col gap-1.5">
+              <XButton size="sm" as="a" href="#screen-41" variant="outline" class="w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 플렉스보드 참조로 써요" @click="stageSheet(sh, 'flex')">플렉스보드에 쓰기</XButton>
+              <XButton size="sm" as="a" href="#screen-13" variant="outline" class="w-full justify-center whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text)" title="이 시트를 영상 생성 참조로 보내요" data-send-video @click="stageSheet(sh, 'video')">영상 생성으로 보내기</XButton>
+              <div class="flex flex-wrap gap-1.5">
+                <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" :disabled="making" @click="regenerate(sh)"><RefreshCw :size="13" />다시 만들기</XButton>
+                <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" @click="renameTarget = sh; renameText = sh.name"><Pencil :size="13" />이름 수정</XButton>
+                <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" @click="downloadSheet(sh)"><Download :size="13" />다운로드</XButton>
+                <XButton size="sm" variant="outline" class="gap-1 px-2.5 text-(length:--x-text-xs)" @click="deleteTarget = sh"><Trash2 :size="13" />삭제</XButton>
+              </div>
             </div>
           </CardContent>
         </XCard>
       </div>
       </div>
       </div>
+
+      <!-- 견적 확인·승인 -->
+      <XModal v-if="confirmOpen" title="만들기 전에 확인해 주세요" size="sm" sheet @close="confirmOpen = false">
+        <div v-if="quoteLoading" class="py-2 text-(length:--x-text-sm) text-(--x-text-3)" role="status">크레딧 확인 중</div>
+        <template v-else-if="quote?.configured">
+          <p class="text-(length:--x-text-sm) leading-relaxed"><strong>{{ pendingInputs?.name }}</strong> 시트를 만들면 <strong>{{ quote.creditCost.toLocaleString('ko-KR') }}크레딧</strong>이 필요해요.</p>
+          <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">실패하면 결과물이 저장되지 않아요. 이 프리뷰에서는 실제 잔액 차감이 일어나지 않아요.</p>
+          <div class="mt-4 flex justify-end gap-2">
+            <XButton variant="outline" class="px-4" :disabled="making" @click="confirmOpen = false">취소</XButton>
+            <XButton class="px-4 font-bold" :disabled="making" data-confirm-make @click="confirmMake">{{ making ? '만드는 중' : '승인하고 만들기' }}</XButton>
+          </div>
+        </template>
+        <template v-else>
+          <p class="text-(length:--x-text-sm) font-semibold leading-relaxed" data-quote-unconfigured>크레딧 단가/서버 견적이 아직 설정되지 않아 만들 수 없어요.</p>
+          <p class="mt-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">입력은 그대로 남아 있어요. 차감된 크레딧은 없어요.</p>
+          <div class="mt-4 flex justify-end gap-2">
+            <XButton class="px-4 font-bold" @click="confirmOpen = false">확인</XButton>
+          </div>
+        </template>
+      </XModal>
+
+      <!-- 이름 수정 -->
+      <XModal v-if="renameTarget" title="이름 수정" size="sm" sheet @close="renameTarget = null">
+        <label for="sheet-rename" class="block text-(length:--x-text-xs)">이름</label>
+        <XInput id="sheet-rename" v-model="renameText" maxlength="60" class="mt-2 w-full" @keydown.enter="confirmRename" />
+        <div class="mt-4 flex justify-end gap-2">
+          <XButton variant="outline" class="px-4" @click="renameTarget = null">취소</XButton>
+          <XButton class="px-4 font-bold" :disabled="!renameText.trim()" @click="confirmRename">저장</XButton>
+        </div>
+      </XModal>
+
+      <!-- 삭제 확인 -->
+      <XModal v-if="deleteTarget" title="시트를 삭제할까요?" size="sm" sheet role="alertdialog" @close="deleteTarget = null">
+        <p class="text-(length:--x-text-sm) leading-relaxed"><strong>{{ deleteTarget.name }}</strong> 시트가 개인 라이브러리에서 삭제돼요.</p>
+        <div class="mt-4 flex justify-end gap-2">
+          <XButton variant="outline" class="px-4" @click="deleteTarget = null">취소</XButton>
+          <XButton variant="danger" class="px-4 font-bold" @click="confirmDelete">삭제</XButton>
+        </div>
+      </XModal>
+
+      <!-- 프로젝트 에셋 고르기 -->
       <XModal v-if="pickerFor" :title="pickerTitle" size="xl" sheet @close="pickerFor = null">
         <div class="flex flex-wrap gap-1.5" role="radiogroup" aria-label="프로젝트">
           <XChip v-for="p in projects" :key="p" as="button" type="button" role="radio" :aria-checked="project === p" :active="project === p" class="px-2.5 py-1 text-(length:--x-text-xs)" @click="project = p">{{ p }}</XChip>
         </div>
         <div class="mt-3 grid max-h-[50vh] grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-4" role="listbox" :aria-label="pickerTitle">
-          <XMenuItem v-for="a in items" :key="a.id" type="button" role="option" :aria-selected="draft === a.id" :title="`${a.name} · ${a.project}`" class="relative overflow-hidden rounded-(--x-radius-md) border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="draft === a.id ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border) hover:border-(--x-border-strong)'" data-pick-item @click="draft = a.id">
+          <XMenuItem v-for="a in pickerItems" :key="a.id" type="button" role="option" :aria-selected="draft === a.id" :title="`${a.name} · ${a.project}`" class="relative overflow-hidden rounded-(--x-radius-md) border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)" :class="draft === a.id ? 'border-(--x-brand) ring-1 ring-(--x-brand)' : 'border-(--x-border) hover:border-(--x-border-strong)'" data-pick-item @click="draft = a.id">
             <img :src="a.thumb" :alt="a.name" class="block aspect-square w-full object-cover" loading="lazy">
             <span class="block truncate px-2 py-1 text-(length:--x-text-xs) text-(--x-text)">{{ a.name }}</span>
             <span v-if="draft === a.id" class="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-(--x-brand) text-(--x-on-brand)"><Check :size="12" /></span>

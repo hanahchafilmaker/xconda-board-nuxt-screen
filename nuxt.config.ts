@@ -33,6 +33,12 @@ export default defineNuxtConfig({
   // PostHog: 키가 없으면 분석 연동은 완전히 비활성(전송 없음).
   // NUXT_PUBLIC_POSTHOG_KEY / NUXT_PUBLIC_POSTHOG_HOST 환경변수로 주입한다.
   runtimeConfig: {
+    // 캐릭터 시트 생성 (서버 전용, 클라이언트에 노출되지 않는다)
+    // NUXT_REPLICATE_API_TOKEN / NUXT_CHARACTER_SHEET_MODEL / NUXT_CHARACTER_SHEET_CREDIT_COST
+    // 토큰이나 크레딧 단가가 없으면 생성 라우트는 유료 호출 없이 미연결 오류를 반환한다.
+    replicateApiToken: '',
+    characterSheetModel: 'google/nano-banana-pro',
+    characterSheetCreditCost: '',
     public: {
       posthogKey: '',
       posthogHost: 'https://us.i.posthog.com',
