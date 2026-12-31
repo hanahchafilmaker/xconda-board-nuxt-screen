@@ -8,6 +8,13 @@
  */
 import guideVideos from './guide-videos.generated.json'
 
+export interface GuideVideoItem {
+  number: string
+  file: string
+  id: string
+  title: string
+}
+
 export interface GuideTool {
   slug: string
   tab: string
@@ -26,6 +33,8 @@ export interface GuideTool {
   /** 구글 드라이브 가이드 영상 파일 id (Korean 폴더 실파일, 2026-12-31 확인).
    *  재생은 drive.google.com/file/d/{id}/preview 임베드. 없으면 샘플 목업. */
   driveFileId?: string
+  /** 드라이브 가이드 영상 목록 (generated json에서 주입, 첫 번째가 대표) */
+  driveVideos?: GuideVideoItem[]
   useLabel: string
   href: { mo: string; pc: string; ta: string }
 }
@@ -163,6 +172,16 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
     href: { mo: '#mo-45', pc: '#screen-45', ta: '#screen-ta-45' },
   },
   {
+    slug: 'start', tab: '시작하기', eyebrow: '시작', heading: '시작하기',
+    subtitle: '처음 쓰는 순서와 크레딧 확인, 도구 선택을 모아둔 영상입니다.',
+    description: '웹사이트 퀵스타트와 매뉴얼, AI 웹드라마 입문 영상을 한곳에 모았습니다.',
+    modes: [],
+    steps: [],
+    tip: [],
+    useLabel: '스튜디오 바로 사용하기',
+    href: { mo: '#mo-07', pc: '#screen-07', ta: '#screen-ta-07' },
+  },
+  {
     slug: 'mcp', tab: 'MCP', eyebrow: '관리', heading: 'MCP',
     subtitle: '외부 도구에서 Xconda를 연결하고 견적을 승인한 뒤 실행하는 방법이에요.',
     description: '연결 후에는 실행 전에 예상 크레딧 견적을 먼저 확인합니다. 승인한 작업만 실행되며 실패한 작업의 크레딧 처리 상태를 확인할 수 있습니다.',
@@ -179,10 +198,17 @@ export const GUIDE_TOOLS: [GuideTool, ...GuideTool[]] = [
 
 // 드라이브 영상 매핑은 scripts/sync-guide-videos.mjs가 생성한 파일이 정본이다.
 // 영상 추가·삭제·교체는 드라이브에서 하고 스크립트를 다시 돌리면 반영된다.
-const generatedVideos = (guideVideos as { videos: Record<string, { id: string }> }).videos
+type GeneratedVideo = { number: string, file: string, id: string }
+const generatedVideos = (guideVideos as { videos: Record<string, GeneratedVideo[]> }).videos
+const videoTitle = (file: string) => file
+  .replace(/_KO\.mp4$/i, '')
+  .replace(/^\d{2}(_\d{2})?_/, '')
+  .replace(/^Website_Manual_/, '')
+  .replaceAll('_', ' ')
 for (const tool of GUIDE_TOOLS) {
-  const generated = generatedVideos[tool.slug]
-  if (generated) tool.driveFileId = generated.id
+  const list = generatedVideos[tool.slug] ?? []
+  tool.driveVideos = list.map((v) => ({ ...v, title: videoTitle(v.file) }))
+  if (list[0]) tool.driveFileId = list[0].id
   else if (tool.driveFileId) delete tool.driveFileId
 }
 

@@ -1,232 +1,225 @@
 {
-  "generatedAt": "2026-12-31T04:19:51.582Z",
+  "generatedAt": "2026-12-31T04:25:30.226Z",
   "source": "Google Drive xconda_video_guide/Korean",
   "videos": {
-    "image-create": {
-      "number": "01",
-      "file": "01_Image_Generator_KO.mp4",
-      "id": "16oeinmopTX6ynhPrxjXRGyF4QrP1lAh8",
-      "modified": "2026-11-30T01:16:16.827Z"
-    },
-    "video": {
-      "number": "02",
-      "file": "02_Video_Generator_KO.mp4",
-      "id": "1TjyKbBqA2UbRvvzHQeDPg1pf9Axg_xiw",
-      "modified": "2026-11-30T01:16:18.658Z"
-    },
-    "sheet": {
-      "number": "17",
-      "file": "17_Turn_KO.mp4",
-      "id": "1mva5dTweOEcIvh7je54tTHJ4fU6tvIwN",
-      "modified": "2026-11-29T08:37:41.244Z"
-    },
-    "blocking-board": {
-      "number": "18",
-      "file": "18_Blocking_Board_KO.mp4",
-      "id": "176Nc4x9XarZ_PYuFToNhcIr6g2y_rXCX",
-      "modified": "2026-12-28T11:14:57.385Z"
-    },
-    "flex-board": {
-      "number": "19",
-      "file": "19_FlexBoard_KO.mp4",
-      "id": "1pUu7WD1LZbtFvqAfqZhS6PWP1p7BVP4N",
-      "modified": "2026-12-28T11:15:01.829Z"
-    },
-    "library": {
-      "number": "21",
-      "file": "21_Asset_Library_KO.mp4",
-      "id": "1le6TTi7YIRMqs_9tev85w76Z-1lt-xd-",
-      "modified": "2026-11-30T03:54:32.770Z"
-    },
-    "workspace": {
-      "number": "25",
-      "file": "25_Workspace_KO.mp4",
-      "id": "1AOsJQMoAn2qDajQWZGPbjktC8_5ApA_x",
-      "modified": "2026-11-30T01:52:30.066Z"
-    }
+    "post": [
+      {
+        "number": "03",
+        "file": "03_Upscale_KO.mp4",
+        "id": "1wyd-4Q0nOzARBNGsbNMDNCviwkydbJTg",
+        "modified": "2026-11-30T03:21:49.407Z"
+      },
+      {
+        "number": "14",
+        "file": "14_CineGrade_AI_KO.mp4",
+        "id": "1x_yW0wrAqEJXINiiLok4q1tLu7kNdNlE",
+        "modified": "2026-11-30T03:54:35.182Z"
+      }
+    ],
+    "image-polish": [
+      {
+        "number": "04",
+        "file": "04_FaceSwap_KO.mp4",
+        "id": "1-8bNUTUj6L5cZhQUgjJzRi9USoWmMnd3",
+        "modified": "2026-11-30T03:21:52.582Z"
+      },
+      {
+        "number": "05",
+        "file": "05_Auto_Angle_Generator_KO.mp4",
+        "id": "1sgyNXlSfavE7E59MtQJxgMWNIgAE7Z6B",
+        "modified": "2026-11-30T02:28:20.411Z"
+      },
+      {
+        "number": "06",
+        "file": "06_Cinematic_Image_Blender_KO.mp4",
+        "id": "1Di4mTEdwgdvs44oQ0z84hr7OwAN7sc2V",
+        "modified": "2026-11-30T03:21:56.101Z"
+      },
+      {
+        "number": "07",
+        "file": "07_Expression_Transformer_KO.mp4",
+        "id": "1WztDV88J7Wto7NNtke_9vqic_cvD-Diy",
+        "modified": "2026-11-30T03:21:58.828Z"
+      },
+      {
+        "number": "09",
+        "file": "09_Art_Director_Pro_KO.mp4",
+        "id": "1rx54VXi2awQZ-CFEXQM5U0EHUFdDNHK8",
+        "modified": "2026-11-30T01:52:34.612Z"
+      },
+      {
+        "number": "11",
+        "file": "11_Cloth_Swap_KO.mp4",
+        "id": "1ETft-XWWSDnJBC-Gmp9vsoc-uPfKmmgv",
+        "modified": "2026-11-30T03:22:01.871Z"
+      },
+      {
+        "number": "13",
+        "file": "13_Spin_Angle_KO.mp4",
+        "id": "1VoMloNjwSA6ZcMepU774Ls5Dzx4jSoov",
+        "modified": "2026-11-30T02:28:22.013Z"
+      },
+      {
+        "number": "15",
+        "file": "15_Arrow_View_KO.mp4",
+        "id": "1flHKbcLwZd88LT9Od3dd-5WGzjZyE0lF",
+        "modified": "2026-11-30T02:28:23.350Z"
+      },
+      {
+        "number": "23_08",
+        "file": "23_08_Website_Manual_Refine_a_Generated_Image_KO.mp4",
+        "id": "1WwlP34KJCkZit3WTOKBsxYWuXe_O8ntM",
+        "modified": "2026-11-18T04:29:55.276Z"
+      }
+    ],
+    "image-create": [
+      {
+        "number": "01",
+        "file": "01_Image_Generator_KO.mp4",
+        "id": "16oeinmopTX6ynhPrxjXRGyF4QrP1lAh8",
+        "modified": "2026-11-30T01:16:16.827Z"
+      }
+    ],
+    "video": [
+      {
+        "number": "02",
+        "file": "02_Video_Generator_KO.mp4",
+        "id": "1TjyKbBqA2UbRvvzHQeDPg1pf9Axg_xiw",
+        "modified": "2026-11-30T01:16:18.658Z"
+      },
+      {
+        "number": "08",
+        "file": "08_Directors_Cut_KO.mp4",
+        "id": "1lLQklAMtxKetq6EW5Rds8RxalvaLTLzy",
+        "modified": "2026-11-30T01:52:33.587Z"
+      },
+      {
+        "number": "10",
+        "file": "10_Scene_Snap_KO.mp4",
+        "id": "1tdWXwIwR1PHbnb9QOJxm6E9-UBrwqpB1",
+        "modified": "2026-11-30T01:52:37.284Z"
+      },
+      {
+        "number": "12",
+        "file": "12_YouTube_Ref_KO.mp4",
+        "id": "1wNzTHzWMU50X92Wtvj0LXqaQmG1Ll67l",
+        "modified": "2026-11-30T01:52:35.438Z"
+      },
+      {
+        "number": "16",
+        "file": "16_Directors_Sequence_KO.mp4",
+        "id": "1gn9ugH2NKutAB6OfM1QBiAFQ-lC0ZflV",
+        "modified": "2026-11-30T02:28:17.191Z"
+      },
+      {
+        "number": "20",
+        "file": "20_Turn_Video_KO.mp4",
+        "id": "1ZENRpmBNcQpKqTk2zfIMaG9htkVyOqwp",
+        "modified": "2026-11-30T01:16:12.352Z"
+      },
+      {
+        "number": "23_07",
+        "file": "23_07_Website_Manual_Start_a_Video_with_Text_or_Reference_Frames_KO.mp4",
+        "id": "1Hhy-4xseZpdCVUgo_EVwIlRfCR3FDSlA",
+        "modified": "2026-11-18T04:29:54.790Z"
+      }
+    ],
+    "sheet": [
+      {
+        "number": "17",
+        "file": "17_Turn_KO.mp4",
+        "id": "1mva5dTweOEcIvh7je54tTHJ4fU6tvIwN",
+        "modified": "2026-11-29T08:37:41.244Z"
+      },
+      {
+        "number": "23_06",
+        "file": "23_06_Website_Manual_Turn_Create_a_360_Set_KO.mp4",
+        "id": "1v9FHYtD7v48I141j8f3RrTezswSk1u7-",
+        "modified": "2026-11-18T04:29:29.356Z"
+      }
+    ],
+    "blocking-board": [
+      {
+        "number": "18",
+        "file": "18_Blocking_Board_KO.mp4",
+        "id": "176Nc4x9XarZ_PYuFToNhcIr6g2y_rXCX",
+        "modified": "2026-12-28T11:14:57.385Z"
+      },
+      {
+        "number": "23_09",
+        "file": "23_09_Website_Manual_Blocking_Board_Rehearse_Actor_and_Camera_Positions_KO.mp4",
+        "id": "11ZEnui4lJH4rKmA-x8r9kYcUoXdQ3pR8",
+        "modified": "2026-11-18T04:29:55.144Z"
+      }
+    ],
+    "flex-board": [
+      {
+        "number": "19",
+        "file": "19_FlexBoard_KO.mp4",
+        "id": "1pUu7WD1LZbtFvqAfqZhS6PWP1p7BVP4N",
+        "modified": "2026-12-28T11:15:01.829Z"
+      },
+      {
+        "number": "23_04",
+        "file": "23_04_Website_Manual_FlexBoard_Turn_a_Script_into_Shots_KO.mp4",
+        "id": "19_DAs9MYlOl7uEy53V84vykQHeYgcgbt",
+        "modified": "2026-11-18T04:29:53.216Z"
+      },
+      {
+        "number": "23_10",
+        "file": "23_10_Website_Manual_Finalize_Storyboard_and_Movement_Before_Video_Generation_KO.mp4",
+        "id": "114VHIZuaMWpHnWwcBgO52Xw2JfD939Ur",
+        "modified": "2026-11-18T04:29:55.495Z"
+      }
+    ],
+    "start": [
+      {
+        "number": "26",
+        "file": "26_XCONDA_Website_Quickstart_KO.mp4",
+        "id": "1FuLTNN_ohfxIC9hDGxvndXY1vj8cstgI",
+        "modified": "2026-12-16T01:59:46.731Z"
+      },
+      {
+        "number": "23_01",
+        "file": "23_01_Website_Manual_Plan_Before_You_Generate_KO.mp4",
+        "id": "1xmtvAnNF0kzIm5mVaMziZdr0cJxmZmfD",
+        "modified": "2026-11-18T04:29:53.149Z"
+      },
+      {
+        "number": "23_02",
+        "file": "23_02_Website_Manual_Check_Your_Credit_Balance_KO.mp4",
+        "id": "1tFQtTFqFgEfqKdv33KbV0G7dQ2s8Sa3m",
+        "modified": "2026-11-18T04:29:53.249Z"
+      },
+      {
+        "number": "23_05",
+        "file": "23_05_Website_Manual_Choose_a_Storyboard_Tool_for_Your_Shot_KO.mp4",
+        "id": "1vgYftboI_izUoCkeROuYyYfW8LzUFq2d",
+        "modified": "2026-11-18T04:29:53.235Z"
+      },
+      {
+        "number": "24",
+        "file": "24_AI_Web_Drama_for_Beginners_KO.mp4",
+        "id": "1mtEtcF2l5BrK1NUoEwhxClrZvFSwYXxb",
+        "modified": "2026-11-30T03:54:39.634Z"
+      }
+    ],
+    "library": [
+      {
+        "number": "21",
+        "file": "21_Asset_Library_KO.mp4",
+        "id": "1le6TTi7YIRMqs_9tev85w76Z-1lt-xd-",
+        "modified": "2026-11-30T03:54:32.770Z"
+      }
+    ],
+    "workspace": [
+      {
+        "number": "25",
+        "file": "25_Workspace_KO.mp4",
+        "id": "1AOsJQMoAn2qDajQWZGPbjktC8_5ApA_x",
+        "modified": "2026-11-30T01:52:30.066Z"
+      }
+    ]
   },
-  "unassigned": [
-    {
-      "number": "14",
-      "name": "CineGrade_AI",
-      "file": "14_CineGrade_AI_KO.mp4",
-      "id": "1x_yW0wrAqEJXINiiLok4q1tLu7kNdNlE",
-      "modified": "2026-11-30T03:54:35.182Z"
-    },
-    {
-      "number": "11",
-      "name": "Cloth_Swap",
-      "file": "11_Cloth_Swap_KO.mp4",
-      "id": "1ETft-XWWSDnJBC-Gmp9vsoc-uPfKmmgv",
-      "modified": "2026-11-30T03:22:01.871Z"
-    },
-    {
-      "number": "07",
-      "name": "Expression_Transformer",
-      "file": "07_Expression_Transformer_KO.mp4",
-      "id": "1WztDV88J7Wto7NNtke_9vqic_cvD-Diy",
-      "modified": "2026-11-30T03:21:58.828Z"
-    },
-    {
-      "number": "06",
-      "name": "Cinematic_Image_Blender",
-      "file": "06_Cinematic_Image_Blender_KO.mp4",
-      "id": "1Di4mTEdwgdvs44oQ0z84hr7OwAN7sc2V",
-      "modified": "2026-11-30T03:21:56.101Z"
-    },
-    {
-      "number": "04",
-      "name": "FaceSwap",
-      "file": "04_FaceSwap_KO.mp4",
-      "id": "1-8bNUTUj6L5cZhQUgjJzRi9USoWmMnd3",
-      "modified": "2026-11-30T03:21:52.582Z"
-    },
-    {
-      "number": "03",
-      "name": "Upscale",
-      "file": "03_Upscale_KO.mp4",
-      "id": "1wyd-4Q0nOzARBNGsbNMDNCviwkydbJTg",
-      "modified": "2026-11-30T03:21:49.407Z"
-    },
-    {
-      "number": "15",
-      "name": "Arrow_View",
-      "file": "15_Arrow_View_KO.mp4",
-      "id": "1flHKbcLwZd88LT9Od3dd-5WGzjZyE0lF",
-      "modified": "2026-11-30T02:28:23.350Z"
-    },
-    {
-      "number": "13",
-      "name": "Spin_Angle",
-      "file": "13_Spin_Angle_KO.mp4",
-      "id": "1VoMloNjwSA6ZcMepU774Ls5Dzx4jSoov",
-      "modified": "2026-11-30T02:28:22.013Z"
-    },
-    {
-      "number": "05",
-      "name": "Auto_Angle_Generator",
-      "file": "05_Auto_Angle_Generator_KO.mp4",
-      "id": "1sgyNXlSfavE7E59MtQJxgMWNIgAE7Z6B",
-      "modified": "2026-11-30T02:28:20.411Z"
-    },
-    {
-      "number": "20",
-      "name": "Turn_Video",
-      "file": "20_Turn_Video_KO.mp4",
-      "id": "1ZENRpmBNcQpKqTk2zfIMaG9htkVyOqwp",
-      "modified": "2026-11-30T01:16:12.352Z"
-    },
-    {
-      "number": "16",
-      "name": "Directors_Sequence",
-      "file": "16_Directors_Sequence_KO.mp4",
-      "id": "1gn9ugH2NKutAB6OfM1QBiAFQ-lC0ZflV",
-      "modified": "2026-11-30T02:28:17.191Z"
-    },
-    {
-      "number": "10",
-      "name": "Scene_Snap",
-      "file": "10_Scene_Snap_KO.mp4",
-      "id": "1tdWXwIwR1PHbnb9QOJxm6E9-UBrwqpB1",
-      "modified": "2026-11-30T01:52:37.284Z"
-    },
-    {
-      "number": "12",
-      "name": "YouTube_Ref",
-      "file": "12_YouTube_Ref_KO.mp4",
-      "id": "1wNzTHzWMU50X92Wtvj0LXqaQmG1Ll67l",
-      "modified": "2026-11-30T01:52:35.438Z"
-    },
-    {
-      "number": "09",
-      "name": "Art_Director_Pro",
-      "file": "09_Art_Director_Pro_KO.mp4",
-      "id": "1rx54VXi2awQZ-CFEXQM5U0EHUFdDNHK8",
-      "modified": "2026-11-30T01:52:34.612Z"
-    },
-    {
-      "number": "08",
-      "name": "Directors_Cut",
-      "file": "08_Directors_Cut_KO.mp4",
-      "id": "1lLQklAMtxKetq6EW5Rds8RxalvaLTLzy",
-      "modified": "2026-11-30T01:52:33.587Z"
-    },
-    {
-      "number": "26",
-      "name": "XCONDA_Website_Quickstart",
-      "file": "26_XCONDA_Website_Quickstart_KO.mp4",
-      "id": "1FuLTNN_ohfxIC9hDGxvndXY1vj8cstgI",
-      "modified": "2026-12-16T01:59:46.731Z"
-    },
-    {
-      "number": "24",
-      "name": "AI_Web_Drama_for_Beginners",
-      "file": "24_AI_Web_Drama_for_Beginners_KO.mp4",
-      "id": "1mtEtcF2l5BrK1NUoEwhxClrZvFSwYXxb",
-      "modified": "2026-11-30T03:54:39.634Z"
-    },
-    {
-      "number": "23",
-      "name": "10_Website_Manual_Finalize_Storyboard_and_Movement_Before_Video_Generation",
-      "file": "23_10_Website_Manual_Finalize_Storyboard_and_Movement_Before_Video_Generation_KO.mp4",
-      "id": "114VHIZuaMWpHnWwcBgO52Xw2JfD939Ur",
-      "modified": "2026-11-18T04:29:55.495Z"
-    },
-    {
-      "number": "23",
-      "name": "08_Website_Manual_Refine_a_Generated_Image",
-      "file": "23_08_Website_Manual_Refine_a_Generated_Image_KO.mp4",
-      "id": "1WwlP34KJCkZit3WTOKBsxYWuXe_O8ntM",
-      "modified": "2026-11-18T04:29:55.276Z"
-    },
-    {
-      "number": "23",
-      "name": "09_Website_Manual_Blocking_Board_Rehearse_Actor_and_Camera_Positions",
-      "file": "23_09_Website_Manual_Blocking_Board_Rehearse_Actor_and_Camera_Positions_KO.mp4",
-      "id": "11ZEnui4lJH4rKmA-x8r9kYcUoXdQ3pR8",
-      "modified": "2026-11-18T04:29:55.144Z"
-    },
-    {
-      "number": "23",
-      "name": "07_Website_Manual_Start_a_Video_with_Text_or_Reference_Frames",
-      "file": "23_07_Website_Manual_Start_a_Video_with_Text_or_Reference_Frames_KO.mp4",
-      "id": "1Hhy-4xseZpdCVUgo_EVwIlRfCR3FDSlA",
-      "modified": "2026-11-18T04:29:54.790Z"
-    },
-    {
-      "number": "23",
-      "name": "02_Website_Manual_Check_Your_Credit_Balance",
-      "file": "23_02_Website_Manual_Check_Your_Credit_Balance_KO.mp4",
-      "id": "1tFQtTFqFgEfqKdv33KbV0G7dQ2s8Sa3m",
-      "modified": "2026-11-18T04:29:53.249Z"
-    },
-    {
-      "number": "23",
-      "name": "05_Website_Manual_Choose_a_Storyboard_Tool_for_Your_Shot",
-      "file": "23_05_Website_Manual_Choose_a_Storyboard_Tool_for_Your_Shot_KO.mp4",
-      "id": "1vgYftboI_izUoCkeROuYyYfW8LzUFq2d",
-      "modified": "2026-11-18T04:29:53.235Z"
-    },
-    {
-      "number": "23",
-      "name": "04_Website_Manual_FlexBoard_Turn_a_Script_into_Shots",
-      "file": "23_04_Website_Manual_FlexBoard_Turn_a_Script_into_Shots_KO.mp4",
-      "id": "19_DAs9MYlOl7uEy53V84vykQHeYgcgbt",
-      "modified": "2026-11-18T04:29:53.216Z"
-    },
-    {
-      "number": "23",
-      "name": "01_Website_Manual_Plan_Before_You_Generate",
-      "file": "23_01_Website_Manual_Plan_Before_You_Generate_KO.mp4",
-      "id": "1xmtvAnNF0kzIm5mVaMziZdr0cJxmZmfD",
-      "modified": "2026-11-18T04:29:53.149Z"
-    },
-    {
-      "number": "23",
-      "name": "06_Website_Manual_Turn_Create_a_360_Set",
-      "file": "23_06_Website_Manual_Turn_Create_a_360_Set_KO.mp4",
-      "id": "1v9FHYtD7v48I141j8f3RrTezswSk1u7-",
-      "modified": "2026-11-18T04:29:29.356Z"
-    }
-  ]
+  "unassigned": []
 }

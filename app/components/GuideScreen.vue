@@ -26,8 +26,14 @@ const guideHref = computed(() =>
 const mcpHref = computed(() =>
   props.device === 'mo' ? '#mo-43' : props.device === 'ta' ? '#screen-ta-43' : '#screen-43')
 
+const selectedVideoId = ref<string | undefined>(undefined)
+const currentVideo = computed(() =>
+  tool.value.driveVideos?.find((v) => v.id === selectedVideoId.value)
+  ?? tool.value.driveVideos?.[0])
+
 function selectTool(slug: string) {
   selectedSlug.value = slug
+  selectedVideoId.value = undefined
 }
 </script>
 
@@ -67,14 +73,22 @@ function selectTool(slug: string) {
       <!-- 가이드 영상: 운영 GuideVideo 방식(플레이스홀더 → 클릭 재생).
            드라이브 파일이 연결된 도구는 드라이브 임베드, 나머지는 샘플 목업. -->
       <GuideVideo
-        :key="tool.slug"
+        :key="`${tool.slug}-${currentVideo?.id ?? 'sample'}`"
         class="guide-video-wrap"
         :src="tool.videoSrc ?? sampleGuideVideo"
-        :drive-file-id="tool.driveFileId"
-        :title="tool.heading.replace('FlexBoard', 'Flex Board')"
-        :meta="tool.driveFileId || tool.videoSrc ? '가이드 영상' : '가이드 영상 · 샘플 영상(목업)'"
-        :duration-label="tool.driveFileId || tool.videoSrc ? '' : '0:05'"
+        :drive-file-id="currentVideo?.id"
+        :title="currentVideo?.title ?? tool.heading.replace('FlexBoard', 'Flex Board')"
+        :meta="currentVideo || tool.videoSrc ? '가이드 영상' : '가이드 영상 · 샘플 영상(목업)'"
+        :duration-label="currentVideo || tool.videoSrc ? '' : '0:05'"
       />
+      <div v-if="(tool.driveVideos?.length ?? 0) > 1" class="guide-video-list" aria-label="가이드 영상 목록">
+        <button
+          v-for="v in tool.driveVideos" :key="v.id" type="button"
+          class="guide-video-item" :class="{ active: v.id === currentVideo?.id }"
+          :aria-current="v.id === currentVideo?.id ? 'true' : undefined"
+          @click="selectedVideoId = v.id"
+        >{{ v.title }}</button>
+      </div>
 
       <!-- 설명 카드: 실제 가이드 영상이 없어 빈 영상 상자 대신 공통 카드로 -->
       <XCard class="guide-card">
@@ -141,6 +155,9 @@ function selectTool(slug: string) {
 .guide-title { margin:0; font-size:var(--x-text-2xl); font-weight:800; line-height:1.12; letter-spacing:-.02em; }
 .guide-subtitle { margin:var(--x-space-12) 0 0; font-size:var(--x-text-lg); font-weight:750; line-height:1.45; }
 .guide-video-wrap { margin-top:var(--x-space-24); }
+.guide-video-list { display:flex; flex-wrap:wrap; gap:var(--x-space-8); margin-top:var(--x-space-12); }
+.guide-video-item { min-height:44px; padding:0 var(--x-space-16); border:0; border-radius:var(--x-radius-md); background:var(--x-elevated); color:var(--x-text-2); font-size:var(--x-text-sm); font-weight:600; cursor:pointer; text-align:left; }
+.guide-video-item.active { background:rgba(253,203,29,0.14); color:var(--x-brand); font-weight:800; box-shadow:inset 0 0 0 1px rgba(253,203,29,0.55); }
 .guide-card { margin-top:var(--x-space-16); padding:var(--x-space-20); }
 .guide-desc { margin:0; color:var(--x-text-2); font-size:var(--x-text-base); line-height:1.7; }
 .guide-modes { display:flex; flex-wrap:wrap; gap:var(--x-space-8); margin-top:var(--x-space-16); }
