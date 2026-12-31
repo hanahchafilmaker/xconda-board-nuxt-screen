@@ -96,8 +96,8 @@ function pickKind(id) {
         <select
           :value="sort"
           aria-label="정렬"
-          style="padding-left:var(--x-space-28)"
-          class="h-(--x-touch-min) appearance-none rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) pr-(--x-space-24) text-(length:--x-text-sm) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
+          style="padding-left:36px;min-width:132px"
+          class="h-(--x-touch-min) appearance-none rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) pr-(--x-space-28) text-(length:--x-text-sm) text-(--x-text) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand)"
           @change="$emit('update:sort', $event.target.value)"
         >
           <option value="recent">최신순</option>

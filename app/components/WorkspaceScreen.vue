@@ -122,6 +122,8 @@ function simulateCohortEnd() {
 function resetCohort() { cohortCleaned.value = false }
 // ---------- 조직 로그인 세션 유지 ----------
 const orgSessionKeep = ref(true)
+const orgName = ref('큐브베리 스튜디오')
+const orgNameDraft = ref('큐브베리 스튜디오')
 const orgSessionState = ref('active') // active | expiring | expired | restored
 function simulateSession(state) {
   orgSessionState.value = state
@@ -990,30 +992,35 @@ watch(previewRole, (value) => {
 
           <h2 class="ws-subhead x-h3">세부 설정</h2>
           <div class="mt-3 flex flex-col gap-2">
-          <XSettingRow title="조직 설정" desc="조직 이름과 기본 정보를 확인해요" status="큐브베리 스튜디오"><template #icon><Settings2 :size="16" aria-hidden="true" /></template>
+          <XSettingRow title="조직 설정" desc="조직 이름과 기본 정보를 확인해요" :status="orgName"><template #icon><Settings2 :size="16" aria-hidden="true" /></template>
             <section class="ws-card mt-2" aria-label="조직 설정">
-              <ul class="m-0 list-none p-0 text-(length:--x-text-sm)">
-                <li class="py-3">조직 이름 · 큐브베리 스튜디오</li>
-              </ul>
+              <label class="flex flex-wrap items-center gap-2 text-(length:--x-text-sm) font-medium">조직 이름
+                <XInput v-model="orgNameDraft" class="min-w-56 flex-1" aria-label="조직 이름" />
+                <XButton class="ws-primary-btn" :disabled="!orgNameDraft.trim() || orgNameDraft === orgName" @click="orgName = orgNameDraft.trim()">저장</XButton>
+              </label>
+              <p class="m-0 mt-2 text-(length:--x-text-xs) text-(--x-text-3)">예시 데이터예요. 저장해도 이 화면 안에서만 바뀌어요.</p>
             </section>
           </XSettingRow>
           <XSettingRow title="감사 로그" desc="멤버 초대·크레딧 배분 같은 조직 변경 기록이에요" status="최근 오늘"><template #icon><History :size="16" aria-hidden="true" /></template>
             <section class="ws-card mt-2" aria-label="감사 로그">
-              <ul class="m-0 list-none p-0 text-(length:--x-text-sm) text-(--x-text-2)">
-                <li class="border-b border-(--x-chip) py-3">멤버 초대 · 오늘</li>
-                <li class="border-b border-(--x-chip) py-3">크레딧 배분 · 어제</li>
-                <li class="py-3">프로젝트 공유 상태 변경 · 어제</li>
-              </ul>
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-105 border-collapse text-left text-(length:--x-text-sm)">
+                  <thead><tr class="border-b border-(--x-border) text-(length:--x-text-xs) text-(--x-text-3)"><th class="py-2 pr-3 font-semibold">시각</th><th class="py-2 pr-3 font-semibold">행위</th><th class="py-2 font-semibold">대상</th></tr></thead>
+                  <tbody class="text-(--x-text-2)">
+                    <tr class="border-b border-(--x-chip)"><td class="py-2.5 pr-3 whitespace-nowrap">오늘 10:24</td><td class="py-2.5 pr-3">멤버 초대</td><td class="py-2.5">새 멤버 1명</td></tr>
+                    <tr class="border-b border-(--x-chip)"><td class="py-2.5 pr-3 whitespace-nowrap">어제 16:02</td><td class="py-2.5 pr-3">크레딧 배분</td><td class="py-2.5">프로젝트 지갑</td></tr>
+                    <tr><td class="py-2.5 pr-3 whitespace-nowrap">어제 11:47</td><td class="py-2.5 pr-3">프로젝트 공유 상태 변경</td><td class="py-2.5">브랜드 필름</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="m-0 mt-2 text-(length:--x-text-xs) text-(--x-text-3)">예시 기록이에요.</p>
             </section>
           </XSettingRow>
           <XSettingRow title="회차 조직 · 종료일 자동 정리" desc="종료일이 되면 접근 종료·크레딧 회수·아카이브를 자동으로 해요" :status="cohortCleaned ? '정리 완료' : `종료일 ${cohortEndDate}`"><template #icon><CalendarClock :size="16" aria-hidden="true" /></template>
           <!-- 회차 조직 종료일 자동 정리 -->
-          <section class="ws-card mt-2" :aria-labelledby="id('cohort-title')">
+          <section class="ws-card mt-2" aria-label="회차 조직 종료일 자동 정리">
             <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="min-w-0">
-                <h2 :id="id('cohort-title')" class="m-0 x-h2">회차 조직 · 종료일 자동 정리</h2>
-                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">드라마협회 2차 수강생 조직 · 수강생 {{ members.length }}명 · 종료일 {{ cohortEndDate }}</p>
-              </div>
+              <p class="m-0 min-w-0 text-(length:--x-text-sm) text-(--x-text-2)">드라마협회 2차 수강생 조직 · 수강생 {{ members.length }}명 · 종료일 {{ cohortEndDate }}</p>
               <XChip class="px-2.5 py-1 text-(length:--x-text-xs) font-semibold">{{ cohortCleaned ? '정리 완료' : '진행 중' }}</XChip>
             </div>
             <div class="mt-3 flex flex-wrap items-center gap-3">
@@ -1043,13 +1050,9 @@ watch(previewRole, (value) => {
 
           <XSettingRow title="조직 로그인 유지" desc="활동 중에는 로그인이 자동 연장되고 만료 전에 알려드려요" :status="orgSessionKeep ? '자동 연장 켜짐' : '자동 연장 꺼짐'"><template #icon><KeyRound :size="16" aria-hidden="true" /></template>
           <!-- 조직 로그인 세션 유지 -->
-          <section class="ws-card mt-2" :aria-labelledby="id('session-title')">
+          <section class="ws-card mt-2" aria-label="조직 로그인 유지">
             <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="min-w-0">
-                <h2 :id="id('session-title')" class="m-0 x-h2">조직 로그인 유지</h2>
-                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">활동 중에는 조직 로그인이 자동 연장돼요. 만료가 가까우면 미리 알려드려요.</p>
-                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">만료돼도 작업 내용과 조직 컨텍스트는 그대로예요. 다시 로그인하면 원래 화면으로 돌아와요. 생성 중 만료돼도 차감과 결과는 끊기지 않아요.</p>
-              </div>
+              <p class="m-0 min-w-0 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">활동 중에는 자동 연장되고, 만료돼도 작업 내용은 그대로예요.</p>
               <span class="rounded-full border border-(--x-border) bg-(--x-chip) px-2.5 py-1 text-(length:--x-text-xs) font-semibold">{{ orgSessionState === 'active' ? '로그인 유지 중' : orgSessionState === 'expiring' ? '만료 임박 · 자동 연장' : orgSessionState === 'expired' ? '만료됨 · 작업 보존' : '재로그인 · 화면 복귀' }}</span>
             </div>
             <div class="mt-3 flex flex-wrap items-center gap-3">
@@ -1068,14 +1071,9 @@ watch(previewRole, (value) => {
 
           <XSettingRow title="조직 구독과 Enterprise" desc="월 결제 구독과 Enterprise 신청 조건이에요" :status="`${plan.label} 플랜`"><template #icon><CreditCard :size="16" aria-hidden="true" /></template>
           <!-- 조직 구독 · 신청 -->
-          <section class="ws-card mt-2" :aria-labelledby="id('apply-title')">
+          <section class="ws-card mt-2" aria-label="조직 구독과 Enterprise">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="min-w-0">
-                <h2 :id="id('apply-title')" class="m-0 x-h2">조직 구독과 Enterprise</h2>
-                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">월 결제 · 매월 자동결제 · 매월 크레딧 지급. 크레딧은 다음 주기로 넘어가고, 지급일부터 1년 동안 써요.</p>
-                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">Enterprise는 신청 후 심사하며, 멤버 수와 생성 크레딧은 따로 정해져요.</p>
-                <p class="m-0 mt-1 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">개인 지갑과 조직 지갑은 분리돼요. 조직에 할당한 크레딧은 개인 지갑으로 되돌릴 수 없고, 조직이 직접 크레딧 팩을 살 수 없어요(개인 지갑을 거쳐 조직으로 옮겨요). 삭제한 조직·프로젝트는 30일 안에 원래 소유자만 복원할 수 있고, 개인 지갑으로 자동 이관되지 않아요.</p>
-              </div>
+              <p class="m-0 min-w-0 flex-1 text-(length:--x-text-sm) leading-relaxed text-(--x-text-2)">월 자동결제 · 매월 크레딧 지급(지급일부터 1년). Enterprise는 신청 후 심사해요. 개인·조직 지갑은 분리돼요.</p>
               <div class="flex shrink-0 flex-wrap gap-2">
                 <XButton as="a" variant="outline" :href="hrefs.pricing" class="ws-outline-btn">조직 플랜 보기</XButton>
                 <XButton as="a" variant="outline" :href="hrefs.apply" class="ws-outline-btn">조직 워크스페이스 신청<ArrowRight :size="15" aria-hidden="true" /></XButton>

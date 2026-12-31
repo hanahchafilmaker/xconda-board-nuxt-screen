@@ -35,6 +35,7 @@ defineEmits(['upload', 'update:tab'])
       </div>
       <button
         type="button"
+        data-asset-upload
         class="order-2 flex h-(--x-touch-min) shrink-0 items-center gap-(--x-space-8) rounded-(--x-radius-lg) border border-(--x-border) bg-(--x-elevated) px-(--x-space-16) text-(length:--x-text-sm) font-semibold text-(--x-text) transition hover:bg-(--x-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--x-brand) sm:order-6"
         @click="$emit('upload')"
       >

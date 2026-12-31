@@ -1809,7 +1809,7 @@ body:has(.generic-menu) .service-ai-fab {
 /* F5: 모달(결제 확인 등)이 열려 있으면 플로팅 버튼을 숨긴다 — 모달 위에는 다른 요소 없음 */
 .service:has(.x-modal-scrim:not([style*="display: none"])) .service-ai-fab { display: none; }
 /* F7: 프로젝트 화면 ⋯ 더보기 메뉴 (새 프로젝트·상세·공유) */
-.service-uiux-more { position: relative; flex: 0 0 auto; }
+.service-uiux-more { position: relative; flex: 0 0 auto; order: 8; }
 .service-uiux-more-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--x-btn-lg); height: var(--x-btn-lg); border-radius: var(--x-radius-lg, 12px); border: 1px solid var(--x-border); background: var(--x-elevated); color: var(--x-text); font-size: var(--x-text-lg); font-weight: 700; cursor: pointer; }
 .service-uiux-more-btn:hover { background: var(--x-hover); }
 .service-uiux-more-btn:focus-visible { outline: 2px solid var(--x-brand); outline-offset: 2px; }
@@ -1901,9 +1901,14 @@ main .service-studio-modes,
 .service-stage.device-mo .service-studio-modes,
 .service-stage.device-mo .service-uiux-bar-actions { padding: var(--x-space-8) var(--x-space-12); }
 
-/* 화면 제목 머리말: 왼쪽 정렬, 제목 아래 설명까지 같은 간격 */
-.x-page-head { text-align: left; }
-.x-page-head .x-subtitle { margin-top: var(--x-space-8); }
+/* 화면 제목 머리말: 본문 틀(.x-page 1120·좌우 40) 왼쪽 선에 맞추고
+   눈썹 12/700 · 제목 32/800(모바일 26) · 설명 15/400, 간격 8, 아래 여백 32로 통일.
+   큰 제목 화면(요금제·커뮤니티·가이드·MCP·워크스페이스) 전부 이 규격 하나를 쓴다. */
+.x-page-head { text-align: left; margin: 0 0 var(--x-space-32); }
+.x-page-head > * { margin: 0; }
+.x-page-head > * + * { margin-top: var(--x-space-8); }
+.x-page-head .x-eyebrow { font-size: var(--x-text-xs); font-weight: 700; color: var(--x-text-3); }
+.x-page-head .x-subtitle { font-size: var(--x-text-base); font-weight: 400; color: var(--x-text-2); line-height: 1.55; }
 
 /* 프로필 메뉴: 행 높이 40, 글자 13, 아이콘 자리 20으로 통일 */
 .service-account-menu-wrap { position: fixed; z-index: 120; }

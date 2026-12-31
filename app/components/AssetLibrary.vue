@@ -461,7 +461,7 @@ watch([tab, scope, currentProject, view], () => {
     <template #title-extra><XHint :text="aboutText" side="bottom" align="start" /></template>
     <!-- 개인·조직 라이브러리는 따로다. 고르면 헤더의 계정과 크레딧도 함께 바뀐다. -->
     <template v-if="canUseOrg" #account>
-      <SegmentControl v-model="libraryChoice" class="x-seg-keep p-0!" :class="stacked ? 'w-full' : 'w-60 min-w-0'" aria-label="라이브러리 고르기" :options="libraryOptions" />
+      <SegmentControl v-model="libraryChoice" tone="neutral" class="x-seg-keep p-0!" :class="stacked ? 'w-full' : 'w-60 min-w-0'" aria-label="라이브러리 고르기" :options="libraryOptions" />
     </template>
     <template #upload-input>
       <input ref="fileInput" type="file" accept="image/*,video/*,audio/*" multiple class="hidden" aria-label="에셋 올리기" @change="onUpload">
