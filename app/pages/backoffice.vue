@@ -370,13 +370,7 @@ function exportPayments() {
             </div>
           </template>
         </UDashboardNavbar>
-        <UDashboardToolbar v-if="activeGroup && activeGroup.items.length > 1">
-          <div class="bo-tabs" role="tablist" :aria-label="`${activeGroup.group} 탭`">
-            <button v-for="i in activeGroup.items" :key="i.id" role="tab" :aria-selected="page === i.id" :class="{ on: page === i.id }" @click="selectTab(i.id)">
-              {{ i.label }}
-            </button>
-          </div>
-        </UDashboardToolbar>
+        <!-- 세부 화면 이동은 사이드바 하나로만 (2026-12-31 중복 탭 제거) -->
       </template>
 
       <template #body>
@@ -1010,16 +1004,6 @@ function exportPayments() {
 .bo-nav button:hover { background: var(--x-hover); }
 .bo-nav button.on { background: var(--x-warning-bg); font-weight: 700; box-shadow: inset 3px 0 0 var(--x-brand); }
 .bo-main { min-width: 0; }
-.bo-tabs {
-  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
-  border-bottom: 1px solid var(--x-border); scrollbar-width: thin;
-}
-.bo-tabs button {
-  flex: 0 0 auto; border: 1px solid var(--x-border); background: transparent; color: var(--x-text-2);
-  padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; white-space: nowrap;
-}
-.bo-tabs button:hover { background: var(--x-hover); }
-.bo-tabs button.on { background: var(--x-brand); border-color: var(--x-brand); color: var(--x-on-brand); font-weight: 700; }
 .bo-main h1 { font-size: 20px; margin: 0 0 4px; color: var(--x-text-strong); }
 .bo-main h2 { font-size: 15px; margin: 0 0 12px; color: var(--x-text-strong); }
 .bo-desc { color: var(--x-text-2); font-size: 13px; margin: 0 0 18px; line-height: 1.55; }

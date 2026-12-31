@@ -9,7 +9,7 @@
 import { orgRole } from '~/composables/useAccount'
 import { PRICING_PLANS } from '~/data/pricing'
 import { computed, nextTick, ref, useId, watch } from 'vue'
-import { ArrowRight, Building2, Check, ChevronDown, CircleCheck, Clock, Crown, Ellipsis, Folder, FolderKanban, Info, Lock, Mail, Search, Send, Sparkles, TriangleAlert, UserPlus, Users, Wallet, X } from '@lucide/vue'
+import { ArrowRight, Building2, CalendarClock, CreditCard, History, KeyRound, Settings2, Check, ChevronDown, CircleCheck, Clock, Crown, Ellipsis, Folder, FolderKanban, Info, Lock, Mail, Search, Send, Sparkles, TriangleAlert, UserPlus, Users, Wallet, X } from '@lucide/vue'
 
 const props = defineProps({
   device: { type: String, default: 'pc' }, // pc | ta | mo
@@ -989,14 +989,15 @@ watch(previewRole, (value) => {
           </div>
 
           <h2 class="ws-subhead x-h3">세부 설정</h2>
-          <details class="ws-fold-card mt-3"><summary>조직 설정</summary>
+          <div class="mt-3 flex flex-col gap-2">
+          <XSettingRow title="조직 설정" desc="조직 이름과 기본 정보를 확인해요" status="큐브베리 스튜디오"><template #icon><Settings2 :size="16" aria-hidden="true" /></template>
             <section class="ws-card mt-2" aria-label="조직 설정">
               <ul class="m-0 list-none p-0 text-(length:--x-text-sm)">
                 <li class="py-3">조직 이름 · 큐브베리 스튜디오</li>
               </ul>
             </section>
-          </details>
-          <details class="ws-fold-card mt-4"><summary>감사 로그</summary>
+          </XSettingRow>
+          <XSettingRow title="감사 로그" desc="멤버 초대·크레딧 배분 같은 조직 변경 기록이에요" status="최근 오늘"><template #icon><History :size="16" aria-hidden="true" /></template>
             <section class="ws-card mt-2" aria-label="감사 로그">
               <ul class="m-0 list-none p-0 text-(length:--x-text-sm) text-(--x-text-2)">
                 <li class="border-b border-(--x-chip) py-3">멤버 초대 · 오늘</li>
@@ -1004,8 +1005,8 @@ watch(previewRole, (value) => {
                 <li class="py-3">프로젝트 공유 상태 변경 · 어제</li>
               </ul>
             </section>
-          </details>
-          <details class="ws-fold-card mt-4"><summary>회차 조직 · 종료일 자동 정리</summary>
+          </XSettingRow>
+          <XSettingRow title="회차 조직 · 종료일 자동 정리" desc="종료일이 되면 접근 종료·크레딧 회수·아카이브를 자동으로 해요" :status="cohortCleaned ? '정리 완료' : `종료일 ${cohortEndDate}`"><template #icon><CalendarClock :size="16" aria-hidden="true" /></template>
           <!-- 회차 조직 종료일 자동 정리 -->
           <section class="ws-card mt-2" :aria-labelledby="id('cohort-title')">
             <div class="flex flex-wrap items-start justify-between gap-3">
@@ -1038,9 +1039,9 @@ watch(previewRole, (value) => {
             <p v-else class="m-0 mt-3 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">수강생 결과물은 종료 후에도 개인 계정으로 복사해 갈 수 있어요.</p>
           </section>
 
-          </details>
+          </XSettingRow>
 
-          <details class="ws-fold-card mt-4"><summary>조직 로그인 유지</summary>
+          <XSettingRow title="조직 로그인 유지" desc="활동 중에는 로그인이 자동 연장되고 만료 전에 알려드려요" :status="orgSessionKeep ? '자동 연장 켜짐' : '자동 연장 꺼짐'"><template #icon><KeyRound :size="16" aria-hidden="true" /></template>
           <!-- 조직 로그인 세션 유지 -->
           <section class="ws-card mt-2" :aria-labelledby="id('session-title')">
             <div class="flex flex-wrap items-start justify-between gap-3">
@@ -1063,9 +1064,9 @@ watch(previewRole, (value) => {
             <p v-if="orgSessionState === 'expired'" class="m-0 mt-3 rounded-(--x-radius-md) border border-(--x-border) bg-(--x-chip) px-3 py-2 text-(length:--x-text-xs) leading-relaxed text-(--x-text-2)">조직 로그인이 만료됐어요. 작성 중이던 내용과 조직 컨텍스트는 보존돼 있고, 진행 중이던 생성의 차감·결과도 끊기지 않아요.</p>
           </section>
 
-          </details>
+          </XSettingRow>
 
-          <details class="ws-fold-card mt-4"><summary>조직 구독과 Enterprise</summary>
+          <XSettingRow title="조직 구독과 Enterprise" desc="월 결제 구독과 Enterprise 신청 조건이에요" :status="`${plan.label} 플랜`"><template #icon><CreditCard :size="16" aria-hidden="true" /></template>
           <!-- 조직 구독 · 신청 -->
           <section class="ws-card mt-2" :aria-labelledby="id('apply-title')">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1082,7 +1083,8 @@ watch(previewRole, (value) => {
             </div>
           </section>
 
-          </details>
+          </XSettingRow>
+          </div>
           </template>
           <div :class="isMo ? 'h-2' : 'h-4'" />
         </div>

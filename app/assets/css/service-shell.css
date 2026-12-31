@@ -1846,3 +1846,101 @@ body:has(.generic-menu) .service-ai-fab {
     height: calc(56px * var(--fab-scale, 1)); min-height: 0; max-height: none;
   }
 }
+
+/* ── 상단 통일 표준 (2026-12-31 Cha "상단 통일 안됨") ──────────────────
+   전 화면 상단은 이 블록 하나가 정한다. 위쪽 옛 규칙보다 뒤에 있어 우선한다.
+   ① 공통 헤더 56px 한 종류 ② 헤더 아래 줄(모드 탭·보조 액션)은 같은 높이·여백
+   ③ 화면 제목 머리말은 왼쪽 정렬·같은 간격 ④ 프로필 메뉴 행 한 종류.
+   색·간격·높이는 토큰만 쓴다. */
+.service-common-header {
+  height: var(--x-space-56); min-height: var(--x-space-56); max-height: var(--x-space-56);
+  padding: 0 var(--x-space-24); gap: var(--x-space-4);
+  background: var(--x-panel); border-bottom: 1px solid var(--x-border);
+}
+.service-common-header--mo { padding: 0 var(--x-space-12); }
+.service-common-header .service-topnav-item,
+.service-common-header .service-common-ko,
+.service-common-header .service-account-credit {
+  height: var(--x-touch-min); padding: 0 var(--x-space-10);
+  font-size: var(--x-text-sm); font-weight: 600; color: var(--x-text-2);
+  border-radius: var(--x-radius-md); text-decoration: none;
+}
+.service-common-header .service-topnav-item:hover,
+.service-common-header .service-common-ko:hover { background: var(--x-hover); color: var(--x-text); }
+.service-common-header .service-account-credit { color: var(--x-text); font-weight: 700; }
+.service-common-header .service-common-logo img[alt="Xconda"] { height: 22px; width: auto; }
+
+/* 헤더 아래 줄: 모드 탭과 보조 액션 줄을 같은 규격으로 */
+.service-studio-modes,
+.service-uiux-bar-actions {
+  display: flex; align-items: center; flex-wrap: nowrap; gap: var(--x-space-8);
+  min-height: 52px; box-sizing: border-box;
+  padding: var(--x-space-8) var(--x-space-24);
+  border-bottom: 1px solid var(--x-border); background: var(--x-panel);
+  overflow-x: auto; scrollbar-width: none;
+}
+.service-studio-modes::-webkit-scrollbar,
+.service-uiux-bar-actions::-webkit-scrollbar { display: none; }
+.service-studio-mode,
+.service-uiux-bar-actions button {
+  height: 36px; min-height: 36px; padding: 0 var(--x-space-14);
+  border: 1px solid var(--x-border); border-radius: var(--x-radius-md);
+  background: transparent; color: var(--x-text-2);
+  font-size: var(--x-text-sm); font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.service-studio-mode:hover,
+.service-uiux-bar-actions button:hover { color: var(--x-text); border-color: var(--x-border-strong, var(--x-border)); }
+.service-studio-mode.is-on {
+  border-color: var(--x-brand); color: var(--x-brand);
+  background: color-mix(in srgb, var(--x-brand) 10%, transparent);
+}
+.service-uiux-bar-actions button:first-child { background: transparent; border-color: var(--x-border); color: var(--x-text-2); }
+main .service-studio-modes,
+.service-tool-panel > .service-studio-modes,
+.service-op-panel > .service-studio-modes { border-bottom: 1px solid var(--x-border); background: var(--x-panel); }
+.service-stage.device-mo .service-studio-modes,
+.service-stage.device-mo .service-uiux-bar-actions { padding: var(--x-space-8) var(--x-space-12); }
+
+/* 화면 제목 머리말: 왼쪽 정렬, 제목 아래 설명까지 같은 간격 */
+.x-page-head { text-align: left; }
+.x-page-head .x-subtitle { margin-top: var(--x-space-8); }
+
+/* 프로필 메뉴: 행 높이 40, 글자 13, 아이콘 자리 20으로 통일 */
+.service-account-menu-wrap { position: fixed; z-index: 120; }
+.service-account-menu-wrap[hidden] { display: none; }
+.service-account-menu {
+  position: static; width: 248px; min-width: 248px; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 2px; padding: var(--x-space-6);
+  background: var(--x-card); border: 1px solid var(--x-border-strong, var(--x-border));
+  border-radius: var(--x-radius-lg); box-shadow: var(--x-shadow-pop);
+}
+.service-account-menu-group {
+  margin: var(--x-space-8) var(--x-space-10) var(--x-space-4);
+  font-size: var(--x-text-xs); font-weight: 700; letter-spacing: .04em; color: var(--x-text-3);
+}
+.service-account-menu-group:first-child { margin-top: var(--x-space-4); }
+.service-account-menu > a.service-account-row {
+  display: flex; align-items: center; gap: var(--x-space-10);
+  width: 100%; height: 40px; min-height: 40px; box-sizing: border-box;
+  padding: 0 var(--x-space-10); border-radius: var(--x-radius-md);
+  font-size: var(--x-text-sm); font-weight: 500; color: var(--x-text);
+  text-decoration: none; white-space: nowrap;
+}
+.service-account-menu > a.service-account-row:hover { background: var(--x-hover); }
+.service-account-row.is-current { background: var(--x-chip); }
+.service-account-avatar {
+  flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--x-brand); color: var(--x-on-brand);
+  font-size: var(--x-text-xs); font-weight: 800;
+}
+.service-account-avatar.is-org { background: var(--x-elevated); color: var(--x-text); border: 1px solid var(--x-border-strong, var(--x-border)); }
+.service-account-row-icon { flex: 0 0 20px; width: 20px; color: var(--x-text-3); }
+.service-account-row-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.service-account-row-credit { flex-shrink: 0; font-size: var(--x-text-xs); font-weight: 600; color: var(--x-text-3); }
+.service-account-row-check { flex: 0 0 15px; width: 15px; color: var(--x-brand); }
+.service-account-menu > a.service-account-row.is-logout {
+  margin-top: var(--x-space-4); padding-top: 0;
+  border-top: 1px solid var(--x-border); border-radius: 0 0 var(--x-radius-md) var(--x-radius-md);
+  color: var(--x-text-2);
+}

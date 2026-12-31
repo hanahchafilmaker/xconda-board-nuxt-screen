@@ -10,6 +10,7 @@ import type { ShellLink } from '~/data/nav'
 import { STUDIO_SCREENS, studioMenuRows } from '~/data/studio'
 import type { StudioMenuRow } from '~/data/studio'
 import { CREDIT_BALANCE_LABEL, ORG_CREDIT_LABEL } from '~/data/wallet'
+import ServiceAccountMenu from './ServiceAccountMenu.vue'
 import ShellStudioSearch from './ShellStudioSearch.vue'
 import type { AccountKind, ShellCtx } from './types'
 
@@ -208,20 +209,16 @@ onBeforeUnmount(() => {
         >{{ account === 'org' ? '큐' : 'J' }}</button>
       </span>
       <Teleport to="body">
-        <nav ref="acctMenu" class="service-account-menu" :aria-label="t('계정 전환 메뉴')" :hidden="!acctOpen" :style="acctPos">
-          <p class="service-account-menu-group">{{ t('계정 전환') }}</p>
-          <a
-            v-for="[kind, rowLabel, credit] in accountRows"
-            :key="kind"
-            href="#"
-            :aria-current="account === kind ? 'true' : 'false'"
-            @click.prevent="ctx.switchAccount(kind)"
-          >{{ account === kind ? '✓ ' : '' }}{{ t(rowLabel) }} · {{ credit }}</a>
-          <template v-for="group in accountGroups" :key="group.head">
-            <p v-if="group.head" class="service-account-menu-group">{{ t(group.head) }}</p>
-            <a v-for="link in group.links" :key="link.label" :href="shellHref(link, prefix)">{{ t(link.label) }}</a>
-          </template>
-        </nav>
+        <div ref="acctMenu" :hidden="!acctOpen" :style="acctPos" class="service-account-menu-wrap">
+          <ServiceAccountMenu
+            :account="account"
+            :rows="accountRows"
+            :groups="accountGroups"
+            :prefix="prefix"
+            :t="t"
+            @switch="ctx.switchAccount"
+          />
+        </div>
       </Teleport>
     </template>
     <button
