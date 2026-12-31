@@ -59,7 +59,7 @@ export const MOBILE_MENU: { head: string, links: ShellLink[] }[] = [
 // 계정 메뉴 (썸네일 클릭). 개인일 때만 "내 계정" 묶음과 로그아웃이 보인다.
 export const ACCOUNT_MENU = {
   personal: [
-    { head: '내 계정', links: [{ label: '라이브러리', screen: 18 }, { label: '어드민', screen: 47 }] },
+    { head: '내 계정', links: [{ label: '라이브러리', screen: 18 }, { label: '백오피스', href: '/backoffice/' }, { label: '어드민', screen: 47 }] },
     { head: '', links: [{ label: '로그아웃', screen: 1 }] },
   ],
   org: [
@@ -76,7 +76,7 @@ export const FOOTER_COMPANY_LINES = [
 export const FOOTER_COLUMNS: { head: string, links: ShellLink[] }[] = [
   { head: '회사', links: [{ label: '회사 소개', href: 'https://www.xconda.ai/' }] },
   { head: '커뮤니티', links: [{ label: '커뮤니티 갤러리', screen: 22 }] },
-  { head: '어드민', links: [{ label: '어드민', screen: 47 }] },
+  { head: '어드민', links: [{ label: '백오피스', href: '/backoffice/' }, { label: '어드민', screen: 47 }] },
   { head: '약관 및 정책', links: [
     { label: '이용약관', href: 'https://www.xconda.ai/legal/terms' },
     { label: '개인정보처리방침', href: 'https://www.xconda.ai/legal/privacy' },

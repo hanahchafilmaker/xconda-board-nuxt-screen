@@ -1002,7 +1002,7 @@ function uiuxTopBar(screen: HTMLElement, items: [string, UiuxKind, number?][]) {
 function uiuxMoreMenu(screen: HTMLElement, items: [string, UiuxKind, number?][]) {
   if (screen.querySelector('.service-uiux-more')) return
   const anchor = screen.querySelector<HTMLElement>('[data-asset-upload]')
-  if (!anchor?.parentElement) { uiuxTopBar(screen, items); return }
+  if (!anchor?.parentElement) return // 올리기 버튼이 없는 화면(빈 상태 등)에는 별도 줄을 만들지 않는다
   const wrap = document.createElement('div'); wrap.className = 'service-uiux-more'
   const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'service-uiux-more-btn'
   toggle.setAttribute('aria-label', '프로젝트 작업 더보기'); toggle.setAttribute('aria-haspopup', 'menu'); toggle.setAttribute('aria-expanded', 'false')

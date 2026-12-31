@@ -118,9 +118,9 @@ const tab = ref(STATE_CFG[props.state].tab)
       <XButton size="lg" as="a" :href="cfg.assetHref" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-4 text-(length:--x-text-sm)">영상 {{ cfg.counts.video }}</XButton>
       <XButton size="lg" as="a" href="#screen-24" variant="outline" class="ml-auto bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)">▶ 사용법 따라 하기</XButton>
     </div>
-    <div v-if="state === 'asset-empty'" class="flex items-center gap-2.5 pt-4">
+    <div v-if="state === 'asset-empty'" class="flex flex-wrap items-center gap-2.5 pt-4">
       <XButton size="lg" as="a" href="#screen-32" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] w-37.5 shrink-0 justify-start whitespace-nowrap px-3 text-(length:--x-text-sm)">전체</XButton>
-      <XInput aria-label="에셋 검색" value="야경" readonly class="h-(--x-h-39) w-40.5 shrink-0 border-(--x-border) bg-(--x-card) text-xs text-(--x-text)" />
+      <XInput aria-label="에셋 검색" value="야경" readonly class="h-(--x-h-39) w-40.5 min-w-0 flex-1 border-(--x-border) bg-(--x-card) text-xs text-(--x-text)" />
       <XButton size="lg" as="a" href="#screen-32" variant="outline" class="bg-white/[0.03] font-medium text-(--x-text) hover:bg-white/[0.06] shrink-0 whitespace-nowrap px-3 text-(length:--x-text-sm)"><Star :size="15" aria-hidden="true" class="shrink-0" />즐겨찾기만</XButton>
       <span class="ml-auto whitespace-nowrap text-(length:--x-text-xs) text-(--x-text-3)">썸네일</span>
     </div>

@@ -2,7 +2,7 @@
      행 높이·글자 크기·아이콘 자리를 한 종류로 맞춘다. 스타일 정본은
      assets/css/service-shell.css의 "상단 통일 표준" 블록. -->
 <script setup lang="ts">
-import { Building2, Check, FolderOpen, Library, LogOut, Shield, User } from '@lucide/vue'
+import { Building2, Check, FolderOpen, LayoutDashboard, Library, LogOut, Shield, User } from '@lucide/vue'
 import { shellHref } from '~/data/nav'
 import type { ShellLink } from '~/data/nav'
 import type { AccountKind } from './types'
@@ -20,6 +20,7 @@ const emit = defineEmits<{ switch: [kind: AccountKind] }>()
 const ICONS: Record<string, unknown> = {
   '라이브러리': Library,
   '어드민': Shield,
+  '백오피스': LayoutDashboard,
   '워크스페이스': Building2,
   '프로젝트': FolderOpen,
   '로그아웃': LogOut,
