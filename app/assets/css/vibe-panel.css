@@ -509,3 +509,12 @@
 /* 모바일 바텀시트: 버튼 3개 줄에서 긴 주 버튼이 4줄로 접히던 문제 — 3개 이상이면 주 버튼을 맨 아래 한 줄로 (2026-12-22) */
 .vibe-panel-sheet .vibe-actions:has(> :nth-child(3)) { flex-wrap: wrap; }
 .vibe-panel-sheet .vibe-actions:has(> :nth-child(3)) > .x-btn-primary { order: 9; flex-basis: 100%; }
+
+/* 확장 패널 요소 (2026-12-31): 만들 종류 선택 + 새 장면 */
+.vibe-kindbar { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.vibe-kinds { display: flex; gap: 6px; flex-wrap: wrap; }
+.vibe-kind { min-height: 36px; padding: 6px 12px; }
+.vibe-kind.active { background: var(--x-brand); color: var(--x-on-brand, #111); border-color: var(--x-brand); font-weight: 700; }
+.vibe-new-shot { margin-left: auto; min-height: 36px; padding: 6px 8px; font-size: var(--x-text-xs); font-weight: 600; color: var(--x-text-3); background: none; border: 0; cursor: pointer; white-space: nowrap; }
+.vibe-new-shot:hover { color: var(--x-brand); }
+.vibe-control-status { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; font-size: var(--x-text-xs); font-weight: 700; color: var(--x-text-soft); white-space: nowrap; }

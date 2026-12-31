@@ -27,7 +27,7 @@
             <div class="vibe-title">
               <span class="vibe-title-icon"><XcondaLogoMark :size="17" animated :loading="stage === 'planning' || stage === 'running'" /></span>
               <span>AI 제작 맡기기</span>
-              <span class="vibe-conn"><i class="vibe-dot" />에이전트 연결됨</span>
+              <span class="vibe-conn"><i class="vibe-dot" />{{ controlStatus }}</span>
             </div>
             <div class="vibe-head-btns">
               <div ref="convAnchor" class="vibe-conv-anchor">
@@ -69,7 +69,7 @@
           </div>
 
           <!-- 사이드 패널은 제작 전용 (Cha 확정 2026-12-19): 질문은 X 버튼 길게 누르기 -->
-          <div class="vibe-modebar"><p class="vibe-mode-note">제작 전용 · 계획·견적 먼저 확인 · 질문은 X 버튼을 길게 누르세요</p></div>
+          <div class="vibe-modebar"><span class="vibe-control-status"><i class="vibe-dot" />{{ controlStatus }}</span><p class="vibe-mode-note">제작 전용 · 계획·견적 먼저 확인 · 질문은 X 버튼을 길게 누르세요</p></div>
 
           <!-- 제작 대화 탭 (Cha 2026-12-20): 새 대화는 플로팅 창이 아니라 패널 안 탭, 최대 3개 -->
           <div v-if="openTabs.length" class="vibe-tabs" role="tablist" aria-label="열린 제작 대화">
@@ -83,8 +83,14 @@
           <div ref="bodyRef" class="vibe-body">
             <div class="vibe-context">
               <p class="vibe-context-label">지금 보고 있는 화면</p>
-              <p class="vibe-context-title">{{ context }}</p>
-              <div class="vibe-chips"><span>선택 컷 1개</span><span v-if="attachedRefs.length"><span>레퍼런스</span> <span>{{ attachedRefs.length }}</span><span>개</span></span><span v-else>레퍼런스 필요</span><span>16:9 · 8초</span></div>
+              <template v-if="screenConnected">
+                <p class="vibe-context-title">{{ context }}</p>
+                <div class="vibe-chips"><span>선택 컷 1개</span><span v-if="attachedRefs.length"><span>레퍼런스</span> <span>{{ attachedRefs.length }}</span><span>개</span></span><span v-else>레퍼런스 필요</span><span>16:9 · 8초</span></div>
+              </template>
+              <template v-else>
+                <p class="vibe-context-title">연결된 XCONDA 화면 없음</p>
+                <p class="vibe-context-note">XCONDA 비디오 화면을 열고 툴바의 XCONDA Vibe 아이콘을 눌러 주세요. 지금 화면: {{ context }}</p>
+              </template>
             </div>
 
             <!-- 진행 단계 스테퍼: 레퍼런스 → 프롬프트 → 견적 → 승인 → 생성 중 → 완료 -->
@@ -130,17 +136,15 @@
 
             <!-- 예시 칩: 제작 요청 / 질문 분기 -->
             <div v-if="stage === 'idle'" class="vibe-examples">
-              <template>
               <p class="vibe-examples-label">제작 요청 예시</p>
               <div class="vibe-suggest">
-                <XTextButton type="button" class="vibe-sug" @click="submitRequest(CREATE_EXAMPLES[0])">
-                  <strong>8초 영상 만들기</strong><span>레퍼런스부터 정하고 프롬프트와 견적을 확인해요</span>
+                <XTextButton type="button" class="vibe-sug" @click="submitExample(EXTENSION_EXAMPLES[0])">
+                  <strong>참조로 광고 첫 컷 만들기</strong><span>화면의 참조로 광고 장면, 5초 · 16:9 · 480p</span>
                 </XTextButton>
-                <XTextButton type="button" class="vibe-sug" @click="submitRequest(CREATE_EXAMPLES[1])">
-                  <strong>컷 3개로 나눠 스토리보드 만들기</strong><span>현재 장면을 기준으로 구도를 먼저 잡아요</span>
+                <XTextButton type="button" class="vibe-sug" @click="submitExample(EXTENSION_EXAMPLES[1])">
+                  <strong>카메라가 따라가는 세로 영상</strong><span>비 오는 밤거리 장면, 5초 · 9:16</span>
                 </XTextButton>
               </div>
-              </template>
             </div>
 
             <!-- 에이전트 작업 로그: 도구 호출 단위 카드 -->
@@ -403,6 +407,13 @@
             </div>
             <!-- 하단 축소 (Cha 2026-12-19): 레퍼런스·소스·명령·모델을 입력창 위
                  작은 아이콘 한 줄로. 기능 삭제 아님, 배치 축소. -->
+            <!-- 확장 패널 요소 (2026-12-31): 만들 종류 선택 + 새 장면. 제작/질문 전환은 제작 전용 결정 유지로 넣지 않음 -->
+            <div class="vibe-kindbar">
+              <div class="vibe-kinds" role="group" aria-label="만들 종류">
+                <XChip v-for="k in MAKE_KINDS" :key="k.id" as="button" type="button" class="vibe-kind" :class="{ active: makeKind === k.id }" :aria-pressed="makeKind === k.id" @click="makeKind = k.id">{{ k.label }}</XChip>
+              </div>
+              <XTextButton type="button" class="vibe-new-shot" @click="newShot">새 장면</XTextButton>
+            </div>
             <div class="vibe-promptbar">
               <XChip as="button" type="button" class="vibe-prompt-btn" aria-label="레퍼런스 첨부: 라이브러리에서 가져오기" title="라이브러리에서 가져오기" @click="openLibrarySheet"><FolderOpen :size="15" /><span>라이브러리</span></XChip>
               <XChip as="button" type="button" class="vibe-prompt-btn" aria-label="레퍼런스 첨부: 파일 올리기" title="파일 올리기" @click="fileInputRef?.click()"><Upload :size="15" /><span>파일</span></XChip>
@@ -527,7 +538,7 @@ import { createLibraryCatalog, type LibraryAsset } from '~/data/library-assets'
 import ResultVideoPlayer from '~/components/ResultVideoPlayer.vue'
 import { parseVoiceCommand, VOICE_COMMAND_HELP } from '~/composables/useVoiceCommands'
 import { toast } from 'vue-sonner'
-import { COMMANDS, CREATE_EXAMPLES, MODEL_OPTIONS, PROMPT_BLOCKS, QUESTION_EXAMPLES, QUOTE_BUFFER_SECONDS, QUOTE_CREDIT, QUOTE_GENERATION_SECONDS, QUOTE_RESULT_SECONDS, QUOTE_TTL, SKILL_RULES } from '~/data/vibe-panel'
+import { COMMANDS, CREATE_EXAMPLES, EXTENSION_EXAMPLES, MODEL_OPTIONS, PROMPT_BLOCKS, QUESTION_EXAMPLES, QUOTE_BUFFER_SECONDS, QUOTE_CREDIT, QUOTE_GENERATION_SECONDS, QUOTE_RESULT_SECONDS, QUOTE_TTL, SKILL_RULES } from '~/data/vibe-panel'
 
 const props = defineProps<{ open: boolean; context: string; initialMode?: 'question' | 'create'; openNonce?: number }>()
 const emit = defineEmits<{ close: []; navigate: [screen: number] }>()
@@ -568,6 +579,26 @@ interface Message { role: 'user' | 'agent'; text: string; streaming?: boolean }
 
 
 const stage = ref<Stage>('idle')
+// 확장 패널 요소 (2026-12-31): 조작 상태, 화면 연결, 만들 종류
+const controlStatus = computed(() => (stage.value === 'planning' || stage.value === 'running') ? 'AI가 조작 중' : '내가 조작 중')
+const screenConnected = computed(() => /영상 생성/.test(props.context))
+type MakeKind = 'shot' | 'character' | 'space'
+const MAKE_KINDS: { id: MakeKind; label: string }[] = [
+  { id: 'shot', label: '장면' },
+  { id: 'character', label: '캐릭터 시트' },
+  { id: 'space', label: '공간 시트' },
+]
+const makeKind = ref<MakeKind>('shot')
+function newShot() {
+  resetPanel()
+  makeKind.value = 'shot'
+  toast('새 장면을 시작했어요.')
+  nextTick(() => inputRef.value?.focus())
+}
+function submitExample(text: string) {
+  makeKind.value = 'shot'
+  submitRequest(text)
+}
 // 하나의 입구에서 질문(챗봇)/제작(에이전트) 모드를 오간다. 전환해도 대화는 유지된다.
 const mode = ref<'question' | 'create'>(props.initialMode ?? 'create')
 function setMode(next: 'question' | 'create') { mode.value = next }
@@ -707,7 +738,10 @@ const inputPlaceholder = computed(() => {
   if (stage.value === 'reference') return '레퍼런스를 첨부하거나 생성해 주세요'
   if (stage.value === 'running') return '방향 수정 내용을 적어주세요'
   if (stage.value === 'quote') return '수정할 내용을 적어주세요'
-  return mode.value === 'question' ? '궁금한 점을 물어보세요' : '무엇을 만들지 적어주세요'
+  if (mode.value === 'question') return '궁금한 점을 물어보세요'
+  if (makeKind.value === 'character') return '캐릭터 시트로 만들 인물을 적어주세요'
+  if (makeKind.value === 'space') return '공간 시트로 만들 장소를 적어주세요'
+  return '무엇을 만들지 적어주세요'
 })
 
 const composerHint = computed(() => 'Enter 전송 · 말로 명령 가능')
@@ -1130,7 +1164,8 @@ function sendPanelMessage() {
     scrollToBottom()
     return
   }
-  submitRequest(text)
+  const kindLabel = MAKE_KINDS.find(k => k.id === makeKind.value)?.label
+  submitRequest(makeKind.value === 'shot' || !kindLabel ? text : `[${kindLabel}] ${text}`)
 }
 
 // ---- 레퍼런스 첨부 (라이브러리 / 파일 올리기) ----
