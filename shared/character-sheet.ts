@@ -31,26 +31,22 @@ Clean soft even lighting, large diffused key light with gentle fill, soft natura
 NEGATIVE
 No text, labels, typography, logos, measurements, props, furniture, environmental objects, decorative graphic design, divider lines, borders, frames, gutters, panel gaps, or visible seams between panels. No unequal panel widths, and no panel wider or narrower than the others. No rim light, colored lighting, harsh spotlight, or theatrical lighting.`
 
-/** 만드는 방식 택일 (2026-12-31 Cha 정정: "프롬프트 or 레퍼런스", 섞지 않는다) */
-export type CharacterSheetMode = 'reference' | 'prompt'
-
 export interface CharacterSheetInputs {
   name: string
   /**
-   * 만드는 방식. reference: 인물 사진 필수·추가 프롬프트 선택.
-   * prompt: 외형 설명 프롬프트 필수·인물 사진 없음.
-   * 없으면 사진 유무로 판단한다 (기존 API 호환).
+   * 인물 레퍼런스 이미지 (data URI 또는 https URL).
+   * 프롬프트와 나란히 둔다 (2026-12-31 Cha: "프롬프트랑 레퍼런스는 같이 둬야지.
+   * 탭으로 나누지 말기"). 사진과 프롬프트 중 하나는 필수, 둘 다 넣어도 된다.
    */
-  mode?: CharacterSheetMode
-  /** 인물 레퍼런스 이미지 (data URI 또는 https URL). 레퍼런스 방식에서만 쓴다 */
   referenceImage?: string
   outfitText?: string
   outfitImage?: string
   accessoryText?: string
   accessoryImage?: string
   /**
-   * 추가 프롬프트. 사진이 있으면 선택 추가 지시, 사진이 없으면 외형 설명으로 필수다.
-   * 고정 템플릿·우선순위 규칙 뒤에 붙고, 충돌 시 템플릿이 우선한다.
+   * 프롬프트. 사진과 둘 중 하나는 필수, 둘 다 넣어도 된다.
+   * 둘 다 있으면 사진이 정본이고 프롬프트는 추가 지시로 붙는다.
+   * 사진이 없으면 외형 설명으로 쓴다. 충돌 시 고정 템플릿이 우선한다.
    */
   extraPrompt?: string
 }
@@ -65,14 +61,8 @@ export const CHARACTER_SHEET_LIMITS = {
 } as const
 
 export type CharacterSheetErrorCode =
-  | 'NAME_REQUIRED' | 'NAME_TOO_LONG' | 'REFERENCE_REQUIRED' | 'APPEARANCE_REQUIRED'
+  | 'NAME_REQUIRED' | 'NAME_TOO_LONG' | 'REFERENCE_OR_PROMPT_REQUIRED'
   | 'IMAGE_TYPE' | 'IMAGE_TOO_LARGE' | 'TEXT_TOO_LONG'
-
-/** 방식 확정: mode가 있으면 그 방식, 없으면 사진 유무로 판단한다. */
-export function characterSheetMode(input: Pick<CharacterSheetInputs, 'mode' | 'referenceImage'>): CharacterSheetMode {
-  if (input.mode === 'reference' || input.mode === 'prompt') return input.mode
-  return (input.referenceImage || '').trim() ? 'reference' : 'prompt'
-}
 
 export interface CharacterSheetValidationError { code: CharacterSheetErrorCode, field: string, message: string }
 
@@ -109,13 +99,13 @@ export function validateCharacterSheetInputs(input: Partial<CharacterSheetInputs
   else if (name.length > CHARACTER_SHEET_LIMITS.nameMax) {
     errors.push({ code: 'NAME_TOO_LONG', field: 'name', message: `이름은 ${CHARACTER_SHEET_LIMITS.nameMax}자까지 쓸 수 있어요.` })
   }
-  // 방식 택일: 레퍼런스 방식은 인물 사진 필수, 프롬프트 방식은 외형 설명 필수.
-  const mode = characterSheetMode(input)
-  if (mode === 'reference' && !(input.referenceImage || '').trim()) {
-    errors.push({ code: 'REFERENCE_REQUIRED', field: 'referenceImage', message: '인물 사진을 넣어 주세요.' })
-  }
-  if (mode === 'prompt' && !(input.extraPrompt || '').trim()) {
-    errors.push({ code: 'APPEARANCE_REQUIRED', field: 'extraPrompt', message: '외형 설명 프롬프트를 입력해 주세요.' })
+  // 사진과 프롬프트는 같이 둔다. 둘 중 하나는 필수, 둘 다 넣어도 된다.
+  if (!(input.referenceImage || '').trim() && !(input.extraPrompt || '').trim()) {
+    errors.push({
+      code: 'REFERENCE_OR_PROMPT_REQUIRED',
+      field: 'extraPrompt',
+      message: '인물 사진이나 프롬프트 중 하나를 넣어 주세요.',
+    })
   }
   for (const field of ['referenceImage', 'outfitImage', 'accessoryImage'] as const) {
     const e = checkSheetImage(input[field] || '', field)
@@ -127,7 +117,7 @@ export function validateCharacterSheetInputs(input: Partial<CharacterSheetInputs
     }
   }
   if ((input.extraPrompt || '').trim().length > CHARACTER_SHEET_LIMITS.extraPromptMax) {
-    errors.push({ code: 'TEXT_TOO_LONG', field: 'extraPrompt', message: `추가 프롬프트는 ${CHARACTER_SHEET_LIMITS.extraPromptMax}자까지 쓸 수 있어요.` })
+    errors.push({ code: 'TEXT_TOO_LONG', field: 'extraPrompt', message: `프롬프트는 ${CHARACTER_SHEET_LIMITS.extraPromptMax}자까지 쓸 수 있어요.` })
   }
   return errors
 }
@@ -157,14 +147,14 @@ export const CHARACTER_SHEET_PROMPT_NO_REFERENCE = CHARACTER_SHEET_FIXED_PROMPT
   )
 
 /**
- * 고정 프롬프트 + 선택 입력 우선순위 규칙. 방식은 택일이며 섞지 않는다.
- * - 레퍼런스 방식: 고정 프롬프트 원문. 정체성·얼굴·헤어·체형은 레퍼런스가
- *   기준이고, 의상/액세서리만 입력값이 레퍼런스보다 우선한다. 추가 프롬프트 선택.
- * - 프롬프트 방식: 외형 설명(필수) 기반 분기. 인물 사진은 보내지 않는다. 같은 3패널 규격.
- * 의상·착용 액세서리는 두 방식 모두 선택이다. 손에 드는 소품은 만들지 않는다.
+ * 고정 프롬프트 + 선택 입력 우선순위 규칙. 사진과 프롬프트는 같이 둔다.
+ * - 사진이 있으면(프롬프트가 있어도): 고정 프롬프트 원문. 정체성·얼굴·헤어·체형은
+ *   사진이 정본이고, 프롬프트는 추가 지시로 뒤에 붙는다. 의상/액세서리만 입력값이 우선한다.
+ * - 사진이 없으면: 프롬프트를 외형 설명으로 쓰는 분기. 같은 3패널 규격.
+ * 의상·착용 액세서리는 선택이다. 손에 드는 소품은 만들지 않는다.
  */
-export function buildCharacterSheetPrompt(input: Pick<CharacterSheetInputs, 'mode' | 'referenceImage' | 'outfitText' | 'outfitImage' | 'accessoryText' | 'accessoryImage' | 'extraPrompt'>): string {
-  const hasReference = characterSheetMode(input) === 'reference'
+export function buildCharacterSheetPrompt(input: Pick<CharacterSheetInputs, 'referenceImage' | 'outfitText' | 'outfitImage' | 'accessoryText' | 'accessoryImage' | 'extraPrompt'>): string {
+  const hasReference = Boolean((input.referenceImage || '').trim())
   const outfitText = (input.outfitText || '').trim()
   const accessoryText = (input.accessoryText || '').trim()
   const hasOutfit = Boolean(outfitText || (input.outfitImage || '').trim())
@@ -206,10 +196,9 @@ export function buildCharacterSheetPrompt(input: Pick<CharacterSheetInputs, 'mod
   return base + '\n' + lines.join('\n')
 }
 
-/** 모델에 보낼 이미지 순서: 인물 레퍼런스(레퍼런스 방식만) → 의상 → 착용 액세서리. 프롬프트의 이미지 번호와 맞춘다. 참고 이미지가 하나도 없으면 빈 배열(참조 수 0)이다. */
+/** 모델에 보낼 이미지 순서: 인물 사진 → 의상 → 착용 액세서리. 프롬프트의 이미지 번호와 맞춘다. 참고 이미지가 하나도 없으면 빈 배열(참조 수 0)이다. */
 export function characterSheetImages(input: CharacterSheetInputs): string[] {
-  const person = characterSheetMode(input) === 'reference' ? input.referenceImage : ''
-  return [person, input.outfitImage, input.accessoryImage]
+  return [input.referenceImage, input.outfitImage, input.accessoryImage]
     .map(v => (v || '').trim())
     .filter(Boolean)
 }

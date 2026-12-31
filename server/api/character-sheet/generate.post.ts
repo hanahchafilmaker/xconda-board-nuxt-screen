@@ -25,9 +25,8 @@ export default defineEventHandler(async (event) => {
 
   const inputs: CharacterSheetInputs = {
     name: String(body!.name ?? ''),
-    mode: body!.mode === 'prompt' ? 'prompt' : body!.mode === 'reference' ? 'reference' : undefined,
-    // 프롬프트 방식에서는 인물 사진을 받지 않는다 (방식 택일, 섞지 않음)
-    referenceImage: body!.mode === 'prompt' ? '' : String(body!.referenceImage ?? ''),
+    // 사진과 프롬프트는 같이 받는다. 둘 중 하나는 필수, 둘 다 있어도 된다.
+    referenceImage: String(body!.referenceImage ?? ''),
     outfitText: String(body!.outfitText ?? ''),
     outfitImage: String(body!.outfitImage ?? ''),
     accessoryText: String(body!.accessoryText ?? ''),
@@ -36,8 +35,9 @@ export default defineEventHandler(async (event) => {
   }
   const errors = validateCharacterSheetInputs(inputs)
   if (errors.length) {
+    // 사진·프롬프트 둘 다 없음 등 입력 검증 실패는 400으로 막는다.
     throw createError({
-      statusCode: 422,
+      statusCode: 400,
       statusMessage: 'VALIDATION',
       data: { code: 'VALIDATION', message: errors[0]!.message, errors },
     })
@@ -46,7 +46,7 @@ export default defineEventHandler(async (event) => {
   const model = String(body!.model || 'nano-banana-pro')
   const resolution = String(body!.resolution || '2K')
   const quality = body!.quality ? String(body!.quality) : undefined
-  // 참조 수는 클라이언트 신고값이 아니라 실제 전송 이미지 수로 센다 (방식 반영)
+  // 참조 수는 클라이언트 신고값이 아니라 실제 전송 이미지 수로 센다
   const refCount = characterSheetImages(inputs).length
   const quote = characterSheetQuote(model, resolution, refCount, quality)
   const creditCost = quote.creditCost

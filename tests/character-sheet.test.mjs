@@ -58,22 +58,20 @@ describe('character-sheet prompt', () => {
 })
 
 describe('character-sheet validation', () => {
-  test('방식 택일: 레퍼런스 방식은 사진 필수, 프롬프트 방식은 외형 설명 필수', () => {
-    // 레퍼런스 방식 + 사진 없음: 사진 요구 (추가 프롬프트가 있어도)
-    const refErrors = validateCharacterSheetInputs({ name: '유나', mode: 'reference', extraPrompt: '미소' })
-    assert.deepEqual(refErrors.map(e => e.code), ['REFERENCE_REQUIRED'])
-    assert.equal(refErrors[0].field, 'referenceImage')
-    // 레퍼런스 방식 + 사진 있음: 통과 (추가 프롬프트 선택)
-    assert.deepEqual(validateCharacterSheetInputs({ name: '유나', mode: 'reference', referenceImage: img }), [])
-    // 프롬프트 방식 + 외형 설명 없음: 설명 요구 (사진이 있어도 섞지 않음)
-    const promptErrors = validateCharacterSheetInputs({ name: '유나', mode: 'prompt', referenceImage: img })
-    assert.deepEqual(promptErrors.map(e => e.code), ['APPEARANCE_REQUIRED'])
-    assert.equal(promptErrors[0].field, 'extraPrompt')
-    // 프롬프트 방식 + 외형 설명 있음: 통과
-    assert.deepEqual(validateCharacterSheetInputs({ name: '유나', mode: 'prompt', extraPrompt: '30대 여성, 긴 검은 머리' }), [])
-    // 이름은 두 방식 모두 필수
+  test('사진과 프롬프트 중 하나는 필수, 둘 다 넣어도 된다', () => {
+    // 둘 다 없음: 차단
+    const none = validateCharacterSheetInputs({ name: '유나' })
+    assert.deepEqual(none.map(e => e.code), ['REFERENCE_OR_PROMPT_REQUIRED'])
+    assert.match(none[0].message, /인물 사진이나 프롬프트 중 하나/)
+    // 사진만: 통과
+    assert.deepEqual(validateCharacterSheetInputs({ name: '유나', referenceImage: img }), [])
+    // 프롬프트만: 통과
+    assert.deepEqual(validateCharacterSheetInputs({ name: '유나', extraPrompt: '30대 여성, 긴 검은 머리' }), [])
+    // 둘 다: 통과
+    assert.deepEqual(validateCharacterSheetInputs({ name: '유나', referenceImage: img, extraPrompt: '미소' }), [])
+    // 이름은 항상 필수
     assert.deepEqual(
-      validateCharacterSheetInputs({ name: ' ', mode: 'prompt', extraPrompt: '30대 여성' }).map(e => e.code),
+      validateCharacterSheetInputs({ name: ' ', extraPrompt: '30대 여성' }).map(e => e.code),
       ['NAME_REQUIRED'],
     )
   })
@@ -187,7 +185,7 @@ describe('character-sheet extra prompt', () => {
     assert.ok(prompt.indexOf('USER ADDITIONAL INSTRUCTIONS') < prompt.indexOf('TEMPLATE GUARDRAIL'))
   })
 
-  test('추가 프롬프트 1,000자 초과를 막는다', () => {
+  test('프롬프트 1,000자 초과를 막는다', () => {
     const errors = validateCharacterSheetInputs({
       name: '유나', referenceImage: img, extraPrompt: '가'.repeat(1001),
     })
@@ -241,24 +239,25 @@ describe('character-sheet no-reference (사진 없음 분기)', () => {
   })
 })
 
-describe('character-sheet mode 택일 (섞지 않음)', () => {
-  test('프롬프트 방식은 사진이 있어도 외형 설명 분기로 만들고 사진을 보내지 않는다', () => {
-    const inputs = { name: '유나', mode: 'prompt', referenceImage: img, extraPrompt: '30대 여성', outfitImage: img }
+describe('character-sheet 사진+프롬프트 같이 둠 (탭 없음)', () => {
+  test('둘 다 있으면 사진이 정본이고 프롬프트는 추가 지시로 붙는다', () => {
+    const inputs = { name: '유나', referenceImage: img, extraPrompt: '표정은 부드럽게', outfitImage: img }
     const prompt = buildCharacterSheetPrompt(inputs)
-    assert.ok(prompt.startsWith(CHARACTER_SHEET_PROMPT_NO_REFERENCE))
-    assert.match(prompt, /APPEARANCE DESCRIPTION — 30대 여성/)
-    assert.match(prompt, /outfit reference is uploaded image 1/)
-    assert.equal(characterSheetImages(inputs).length, 1) // 의상만
+    assert.ok(prompt.startsWith(CHARACTER_SHEET_FIXED_PROMPT))
+    assert.match(prompt, /USER ADDITIONAL INSTRUCTIONS — 표정은 부드럽게/)
+    assert.doesNotMatch(prompt, /APPEARANCE DESCRIPTION/)
+    // 사진이 1번, 의상이 2번 이미지다
+    assert.match(prompt, /outfit reference is uploaded image 2/)
+    assert.equal(characterSheetImages(inputs).length, 2)
   })
 
-  test('레퍼런스 방식은 고정 프롬프트 원문 + 추가 프롬프트 선택이다', () => {
-    assert.equal(
-      buildCharacterSheetPrompt({ mode: 'reference', referenceImage: img }),
-      CHARACTER_SHEET_FIXED_PROMPT,
-    )
-    const prompt = buildCharacterSheetPrompt({ mode: 'reference', referenceImage: img, extraPrompt: '미소' })
-    assert.ok(prompt.startsWith(CHARACTER_SHEET_FIXED_PROMPT))
-    assert.match(prompt, /USER ADDITIONAL INSTRUCTIONS — 미소/)
-    assert.doesNotMatch(prompt, /APPEARANCE DESCRIPTION/)
+  test('사진만 있으면 고정 프롬프트 원문 그대로다', () => {
+    assert.equal(buildCharacterSheetPrompt({ referenceImage: img }), CHARACTER_SHEET_FIXED_PROMPT)
+  })
+
+  test('프롬프트만 있으면 외형 설명 분기로 만든다', () => {
+    const prompt = buildCharacterSheetPrompt({ extraPrompt: '30대 여성' })
+    assert.ok(prompt.startsWith(CHARACTER_SHEET_PROMPT_NO_REFERENCE))
+    assert.match(prompt, /APPEARANCE DESCRIPTION — 30대 여성/)
   })
 })

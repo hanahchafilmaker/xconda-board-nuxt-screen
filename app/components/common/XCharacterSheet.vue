@@ -6,6 +6,9 @@ import templateImg from '~/assets/character-sheet-template'
 
 defineProps({
   caption: { type: Boolean, default: true },
+  // 생성 결과를 같은 자리에 보여줄 때 쓴다. 없으면 템플릿 예시 이미지.
+  image: { type: String, default: '' },
+  alt: { type: String, default: '' },
 })
 const panels = ['정면 전신', '후면 전신', '얼굴 클로즈업']
 </script>
@@ -13,7 +16,7 @@ const panels = ['정면 전신', '후면 전신', '얼굴 클로즈업']
 <template>
   <figure class="x-char-sheet">
     <div class="x-char-sheet-frame">
-      <img :src="templateImg" alt="캐릭터 시트 템플릿 — 회색 배경, 정면 전신·후면 전신·얼굴 클로즈업 3패널" loading="lazy" decoding="async">
+      <img :src="image || templateImg" :alt="alt || '캐릭터 시트 템플릿 — 회색 배경, 정면 전신·후면 전신·얼굴 클로즈업 3패널'" loading="lazy" decoding="async">
       <span v-for="(label, i) in panels" :key="label" class="x-char-sheet-label" :style="{ left: `${(i * 100) / 3}%` }">{{ label }}</span>
     </div>
     <figcaption v-if="caption" class="x-char-sheet-caption">

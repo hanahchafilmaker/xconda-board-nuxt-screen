@@ -1,7 +1,9 @@
 <!-- 캐릭터 시트 — 실제 동작 화면 (2026-12-31)
-     만드는 방식 택일: 레퍼런스로 만들기(인물 사진 필수·추가 프롬프트 선택) /
-     프롬프트로 만들기(외형 설명 필수·인물 사진 없음). 섞지 않는다.
-     의상·착용 액세서리는 두 방식 모두 선택.
+     인물 사진과 프롬프트를 왼쪽 열에 같이 둔다(탭으로 나누지 않음, 2026-12-31 Cha).
+     둘 중 하나는 필수, 둘 다 넣어도 된다. 둘 다 있으면 사진이 정본이고
+     프롬프트는 추가 지시로 붙는다. 의상·착용 액세서리는 선택.
+     생성 전 중앙은 템플릿 예시, 생성 후에는 최신 결과가 그 자리에 표시되고
+     오른쪽 목록에서 고른 시트도 중앙에 표시된다.
      → 견적 확인·승인 → 서버 생성 → 이 화면 세션에서만 표시(로컬 저장 안 함)
      → 다운로드·플렉스보드·영상 생성으로 전달.
      과금은 모델별 정책 단가(별표5). 기본 Nano Banana Pro 2K = 59cr 확정(2026-12-31 Cha).
@@ -25,9 +27,7 @@ defineProps({
 })
 
 // ── 입력 ────────────────────────────────────────────────────────────────
-// 만드는 방식 택일 (2026-12-31 Cha 정정). 전환해도 입력값은 지우지 않고
-// 그대로 두되, 보낼 때는 고른 방식의 입력만 쓴다.
-const mode = ref('reference') // 'reference' | 'prompt'
+// 인물 사진과 프롬프트를 같이 둔다. 둘 중 하나는 필수, 둘 다 넣어도 된다.
 const sheetName = ref('')
 const extraPrompt = ref('')
 const reference = ref(null) // { name, dataUrl }
@@ -96,7 +96,7 @@ watch(modelId, () => {
     : (spec.value.qualityOptions?.[0] ?? 'Medium')
 })
 const refCount = computed(() =>
-  (mode.value === 'reference' && reference.value ? 1 : 0)
+  (reference.value ? 1 : 0)
   + (slots.value.outfit.image ? 1 : 0)
   + (slots.value.accessory.image ? 1 : 0))
 // 견적 1장 기준. imagePrice가 null인 Kling Image O1·Grok Imagine Pro는
@@ -108,9 +108,7 @@ const localPrice = computed(() =>
 function currentInputs() {
   return {
     name: sheetName.value.trim(),
-    mode: mode.value,
-    // 프롬프트 방식에서는 인물 사진을 보내지 않는다 (입력값 자체는 유지)
-    referenceImage: mode.value === 'reference' ? (reference.value?.dataUrl || '') : '',
+    referenceImage: reference.value?.dataUrl || '',
     outfitText: slots.value.outfit.text.trim(),
     outfitImage: slots.value.outfit.image?.dataUrl || '',
     accessoryText: slots.value.accessory.text.trim(),
@@ -179,7 +177,7 @@ async function confirmMake() {
       body: { ...pendingInputs.value, ...pendingSelection.value, approved: true, approvedCreditCost: serverQuote.value.creditCost },
     })
     // 로컬 저장 안 함 (2026-12-31 Cha). 이 화면 세션에서만 보여준다.
-    sheets.value = [{
+    const made = {
       id: `sheet-${Date.now()}-${sheets.value.length}`,
       name: pendingInputs.value.name,
       image: result.image,
@@ -187,7 +185,9 @@ async function confirmMake() {
       promptVersion: result.promptVersion,
       createdAt: Date.now(),
       inputs: { ...pendingInputs.value },
-    }, ...sheets.value]
+    }
+    sheets.value = [made, ...sheets.value]
+    selectedSheetId.value = made.id // 최신 결과를 중앙 예시 자리에 보여준다
     confirmOpen.value = false
     toast.success('캐릭터 시트를 만들었어요 · 이 화면에서만 보여요')
   } catch (e) {
@@ -203,6 +203,11 @@ async function confirmMake() {
 // ── 만든 시트 (이 화면 세션에서만, 저장 안 함) ──────────────────────────
 // 새로고침하면 사라진다. 계정 저장은 운영 이식 때 붙인다.
 const sheets = ref([])
+// 중앙에 보여줄 시트. 생성 직후에는 최신 결과, 목록에서 고르면 그 시트.
+// 고른 시트가 삭제되면 최신 시트로 돌아가고, 없으면 템플릿 예시를 보여준다.
+const selectedSheetId = ref(null)
+const selectedSheet = computed(() =>
+  sheets.value.find(s => s.id === selectedSheetId.value) ?? sheets.value[0] ?? null)
 
 const renameTarget = ref(null)
 const renameText = ref('')
@@ -228,7 +233,6 @@ function downloadSheet(sheet) {
   a.click()
 }
 function regenerate(sheet) {
-  mode.value = sheet.inputs.mode ?? (sheet.inputs.referenceImage ? 'reference' : 'prompt')
   askMake({ name: sheet.name, ...sheet.inputs })
 }
 
@@ -274,18 +278,7 @@ function stageSheet(sheet, target) {
         <div class="service-tool-refcol">
           <p class="service-tool-refcol-head">레퍼런스</p>
           <div>
-            <p class="text-(length:--x-text-xs)">만드는 방식</p>
-            <div class="mt-2 grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="만드는 방식">
-              <XButton size="sm" :variant="mode === 'reference' ? 'primary' : 'outline'" class="justify-center whitespace-nowrap px-2 text-(length:--x-text-sm)" role="radio" :aria-checked="mode === 'reference'" data-mode-reference @click="mode = 'reference'">레퍼런스로 만들기</XButton>
-              <XButton size="sm" :variant="mode === 'prompt' ? 'primary' : 'outline'" class="justify-center whitespace-nowrap px-2 text-(length:--x-text-sm)" role="radio" :aria-checked="mode === 'prompt'" data-mode-prompt @click="mode = 'prompt'">프롬프트로 만들기</XButton>
-            </div>
-          </div>
-          <div v-if="mode === 'prompt'">
-            <p class="text-(length:--x-text-xs)">인물 사진</p>
-            <p class="mt-2 rounded-md border border-dashed border-(--x-border) px-3 py-4 text-center text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">프롬프트 방식에서는 인물 사진을 넣지 않아요. 외형 설명으로 만들어요.</p>
-          </div>
-          <div v-else>
-            <p class="text-(length:--x-text-xs)">인물 사진 · 필수</p>
+            <p class="text-(length:--x-text-xs)">인물 사진 · 선택 (프롬프트와 둘 중 하나)</p>
             <div v-if="reference" class="relative mt-2 overflow-hidden rounded-(--x-radius-md) border border-(--x-border)">
               <img :src="reference.dataUrl" :alt="reference.name" class="block aspect-[4/3] w-full object-cover">
               <span class="block truncate px-2 py-1 text-(length:--x-text-xs) text-(--x-text)">{{ reference.name }}</span>
@@ -298,6 +291,12 @@ function stageSheet(sheet, target) {
               <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" aria-label="인물 레퍼런스 사진 넣기" data-reference-input @change="pickFile($event, v => (reference = v), 'referenceImage')">
             </label>
             <p v-if="fieldError.referenceImage" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.referenceImage }}</p>
+          </div>
+          <div>
+            <label for="pc-07-extra-prompt" class="block text-(length:--x-text-xs)">프롬프트 · 선택 (사진과 둘 중 하나)</label>
+            <XTextarea id="pc-07-extra-prompt" v-model="extraPrompt" rows="3" maxlength="1000" placeholder="예) 30대 여성, 긴 검은 머리 / 표정은 부드럽게" aria-label="프롬프트" :invalid="Boolean(fieldError.extraPrompt)" class="mt-2 w-full" data-extra-prompt />
+            <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">둘 다 넣으면 사진이 기준이고 프롬프트는 추가 지시로 붙어요. 3패널 템플릿 구조는 바뀌지 않아요. {{ extraPrompt.length.toLocaleString('ko-KR') }} / 1,000자</p>
+            <p v-if="fieldError.extraPrompt" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.extraPrompt }}</p>
           </div>
           <div v-for="slot in [{ id: 'outfit', label: '의상 · 선택', hint: '예) 검은 정장, 흰 셔츠' }, { id: 'accessory', label: '착용 액세서리 · 선택', hint: '예) 안경, 손목시계' }]" :key="slot.id">
             <p class="text-(length:--x-text-xs)">{{ slot.label }}</p>
@@ -320,7 +319,9 @@ function stageSheet(sheet, target) {
         </div>
       <XCard class="gap-0 py-0 h-fit w-full service-tool-panel">
         <CardContent class="space-y-0 p-5">
-          <p class="mb-2 text-(length:--x-text-xs) text-(--x-text-3)">시트 미리보기 · 템플릿</p><XCharacterSheet />
+          <p class="mb-2 text-(length:--x-text-xs) text-(--x-text-3)" data-center-title>{{ selectedSheet ? `만든 시트 · ${selectedSheet.name}` : '시트 미리보기 · 템플릿' }}</p>
+          <XCharacterSheet v-if="selectedSheet" :image="selectedSheet.image" :alt="`만든 시트 ${selectedSheet.name} — 정면 전신·후면 전신·얼굴 클로즈업 3패널`" :caption="false" data-center-result />
+          <XCharacterSheet v-else />
           <div class="pt-4">
             <p class="text-(length:--x-text-xs) font-medium">모델</p>
             <SelectMenu v-model="modelId" searchable aria-label="모델" :options="modelOptions"><template #default="{ selected }"><XButton variant="outline" class="service-model-btn mt-1 w-full justify-start whitespace-nowrap px-3 text-(length:--x-text-sm) text-(--x-text) min-w-0 max-w-full truncate" data-sheet-model><span>{{ selected.label }}</span><span class="shrink-0"> · </span><span class="min-w-0 truncate">{{ spec.desc }}</span></XButton></template></SelectMenu>
@@ -335,12 +336,6 @@ function stageSheet(sheet, target) {
             <XInput id="pc-07-name" v-model="sheetName" placeholder="예) 유나 — 해변 운전자" maxlength="60" :invalid="Boolean(fieldError.name)" class="mt-2 w-full" data-sheet-name />
             <p v-if="fieldError.name" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.name }}</p>
           </div>
-          <div class="pt-4">
-            <label for="pc-07-extra-prompt" class="block text-(length:--x-text-xs)">{{ mode === 'reference' ? '추가 프롬프트 · 선택' : '외형 설명 · 필수' }}</label>
-            <XTextarea id="pc-07-extra-prompt" v-model="extraPrompt" rows="3" maxlength="1000" :placeholder="mode === 'reference' ? '예) 표정은 부드럽게, 머리는 단정하게' : '예) 30대 여성, 긴 검은 머리, 둥근 얼굴'" aria-label="추가 프롬프트" :invalid="Boolean(fieldError.extraPrompt)" class="mt-2 w-full" data-extra-prompt />
-            <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">3패널 템플릿 구조는 바뀌지 않아요. {{ extraPrompt.length.toLocaleString('ko-KR') }} / 1,000자</p>
-            <p v-if="fieldError.extraPrompt" class="mt-1.5 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert">{{ fieldError.extraPrompt }}</p>
-          </div>
           <div class="flex items-center gap-3 pt-3"><p class="text-(length:--x-text-xs)">저장 위치</p><p class="text-(length:--x-text-xs) text-(--x-text-3)">저장 안 함 · 새로고침하면 사라져요</p></div>
           <p v-if="formError" class="mt-3 rounded-md border border-(--x-border) bg-(--x-white)/3 px-3 py-2 text-(length:--x-text-xs) font-semibold text-(--x-error-soft)" role="alert" data-form-error>{{ formError }}</p>
           <div class="pt-3">
@@ -351,10 +346,12 @@ function stageSheet(sheet, target) {
       <div class="min-w-0 flex-1 service-tool-results">
       <h2 class="m-0 text-(length:--x-text-sm) font-semibold">만든 시트 · {{ sheets.length }}장</h2>
       <p class="mt-1.5 text-(length:--x-text-xs) leading-relaxed text-(--x-text-3)">만든 시트는 이 화면에서만 보여요. 새로고침하면 사라지니 다운로드해 주세요.</p>
-      <p v-if="!sheets.length" class="mt-3 rounded-md border border-dashed border-(--x-border) px-3 py-6 text-center text-(length:--x-text-xs) text-(--x-text-3)">아직 만든 시트가 없어요. 인물 사진을 넣거나 외형 설명을 써서 만들어 보세요.</p>
+      <p v-if="!sheets.length" class="mt-3 rounded-md border border-dashed border-(--x-border) px-3 py-6 text-center text-(length:--x-text-xs) text-(--x-text-3)">아직 만든 시트가 없어요. 인물 사진이나 프롬프트를 넣고 만들어 보세요.</p>
       <div v-else class="mt-2 grid grid-cols-2 gap-2 pb-4" data-made-sheets>
-        <XCard v-for="sh in sheets" :key="sh.id" class="w-full min-w-0 gap-0 overflow-hidden py-0" data-sheet-card>
-          <img :src="sh.image" :alt="sh.name" class="block aspect-[16/9] w-full object-cover" loading="lazy">
+        <XCard v-for="sh in sheets" :key="sh.id" class="w-full min-w-0 gap-0 overflow-hidden py-0" :class="selectedSheet?.id === sh.id ? 'ring-2 ring-(--x-brand)' : ''" data-sheet-card>
+          <XMenuItem type="button" class="block w-full cursor-pointer p-0" :aria-label="`${sh.name} 중앙에 보기`" :aria-pressed="selectedSheet?.id === sh.id" :title="`${sh.name} 중앙에 보기`" data-select-sheet @click="selectedSheetId = sh.id">
+            <img :src="sh.image" :alt="sh.name" class="block aspect-[16/9] w-full object-cover" loading="lazy">
+          </XMenuItem>
           <CardContent class="px-3 pt-2 pb-3">
             <p class="truncate text-(length:--x-text-sm) font-medium" :title="sh.name">{{ sh.name }}</p>
             <div class="mt-2 flex flex-col gap-1.5">
